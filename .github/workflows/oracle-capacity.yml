@@ -35,6 +35,8 @@ jobs:
       OCI_API_KEY: ${{ secrets.OCI_API_KEY }}
       SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
       GH_TOKEN: ${{ github.token }}
+      # The key works without Oracle's "OCI_API_KEY" label line; no warning for it.
+      SUPPRESS_LABEL_WARNING: 'True'
     steps:
       - id: ready
         name: Is the API key set?

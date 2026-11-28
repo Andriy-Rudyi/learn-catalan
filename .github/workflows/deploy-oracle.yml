@@ -40,6 +40,8 @@ jobs:
       OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
       OCI_REGION: ${{ secrets.OCI_REGION }}
       OCI_API_KEY: ${{ secrets.OCI_API_KEY }}
+      # The key works without Oracle's "OCI_API_KEY" label line; no warning for it.
+      SUPPRESS_LABEL_WARNING: 'True'
     steps:
       - name: Deploy the latest dev
         run: |
