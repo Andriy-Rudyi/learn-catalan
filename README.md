@@ -1132,8 +1132,10 @@ running until the new server is checked.
    (the private key) and `ORACLE_APP_ENV` (the site's settings, one
    `KEY=value` per line, as on Render: `SECRET_KEY`, `DATABASE_URL`, ...).
    When Oracle has no room ("Out of capacity", common in Madrid), the
-   workflow `.github/workflows/oracle-capacity.yml` catches it: every 10
-   minutes it runs `deploy/oracle/cloudshell-launch.sh once`, which tries
+   workflow `.github/workflows/oracle-capacity.yml` catches it: each run
+   keeps running `deploy/oracle/cloudshell-launch.sh for 50` (50 minutes)
+   and then starts the next run itself (the hourly schedule is a backup);
+   the script tries
    Ampere 2/12, Ampere 1/6 and the small AMD server in the network
    `langsite-vcn` (made with the VCN wizard), opens ports 80 and 443, and
    when a server is created starts the deploy. It needs an Oracle API key

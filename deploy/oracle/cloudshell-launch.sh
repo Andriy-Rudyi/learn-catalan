@@ -7,6 +7,7 @@
 #   bash launch.sh check     # is there room right now? (creates nothing)
 #   bash launch.sh           # try every 2 minutes until a server is created
 #   bash launch.sh once      # one round only (exit 3: no room yet)
+#   bash launch.sh for 50    # keep trying for 50 minutes (exit 3: no room yet)
 #
 # The GitHub workflow .github/workflows/oracle-capacity.yml runs "once"
 # every 10 minutes with an API key (OCI_TENANCY and the CLI config set by
@@ -23,6 +24,8 @@ set -uo pipefail
 
 T="${OCI_TENANCY:?Run this in Oracle Cloud Shell (or set OCI_TENANCY)}"
 MODE="${1:-loop}"
+LIMIT_MINUTES="${2:-0}"
+STARTED=$(date +%s)
 NAME=langsite
 INIT='#!/bin/bash
 curl -fsSL https://raw.githubusercontent.com/Andriy-Rudyi/learn-catalan/dev/deploy/oracle/setup.sh | bash'
@@ -138,6 +141,9 @@ else
     done
     if [ -z "$instance" ]; then
       [ "$MODE" = once ] && { echo "No room yet."; exit 3; }
+      if [ "$MODE" = for ] && [ $(( $(date +%s) - STARTED )) -ge $(( LIMIT_MINUTES * 60 )) ]; then
+        echo "No room yet after $LIMIT_MINUTES minutes."; exit 3
+      fi
       sleep 120
     fi
   done

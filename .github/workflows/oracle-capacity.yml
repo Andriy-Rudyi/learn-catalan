@@ -1,7 +1,10 @@
-# Catch room for the free Oracle Cloud server: every 10 minutes, try to
-# create it (deploy/oracle/cloudshell-launch.sh once). When it is created,
-# start "Deploy to Oracle", which waits for the first boot and puts the
-# site on it. Once the server exists, each run only notices that and stops.
+# Catch room for the free Oracle Cloud server: each run keeps trying to
+# create it for 50 minutes (deploy/oracle/cloudshell-launch.sh for 50) and,
+# if there was no room, starts the next run itself, so the attempts go on
+# without a gap (GitHub's schedule below is only a backup: it is often late
+# or skipped). When the server is created it starts "Deploy to Oracle",
+# which waits for the first boot and puts the site on it. Once the server
+# exists, a run only notices that and stops, and so does the chain.
 #
 # Needs an Oracle API key (Profile -> User settings -> API keys -> Add API
 # key) as repository secrets: OCI_USER_OCID, OCI_TENANCY_OCID,
@@ -12,7 +15,7 @@ name: Oracle capacity
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +29,7 @@ permissions:
 jobs:
   launch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 70
     env:
       OCI_USER: ${{ secrets.OCI_USER_OCID }}
       OCI_TENANCY: ${{ secrets.OCI_TENANCY_OCID }}
@@ -76,10 +79,13 @@ jobs:
           SSH_PUBLIC_KEY_FILE: /home/runner/.ssh/langsite.pub
         run: |
           set +e
-          bash deploy/oracle/cloudshell-launch.sh once
+          bash deploy/oracle/cloudshell-launch.sh for 50
           code=$?
-          if [ "$code" = 3 ]; then exit 0; fi
+          if [ "$code" = 3 ]; then echo "again=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
           exit "$code"
+      - if: steps.launch.outputs.again == 'yes'
+        name: No room yet; try again in a new run
+        run: gh workflow run oracle-capacity.yml -R "$GITHUB_REPOSITORY" --ref dev
       - if: steps.launch.outputs.created == 'yes'
         name: Deploy the site to the new server
         run: gh workflow run deploy-oracle.yml -R "$GITHUB_REPOSITORY" --ref dev
