@@ -1,0 +1,83 @@
+# Catch room for the free Oracle Cloud server: every 10 minutes, try to
+# create it (deploy/oracle/cloudshell-launch.sh once). When it is created,
+# start "Deploy to Oracle", which waits for the first boot and puts the
+# site on it. Once the server exists, each run only notices that and stops.
+#
+# Needs an Oracle API key (Profile -> User settings -> API keys -> Add API
+# key) as repository secrets: OCI_USER_OCID, OCI_TENANCY_OCID,
+# OCI_FINGERPRINT, OCI_REGION (eu-madrid-1), OCI_API_KEY (the private key),
+# and ORACLE_SSH_KEY (the server's SSH key; its public half goes on the
+# server). Without them it does nothing.
+name: Oracle capacity
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: oracle-capacity
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OCI_USER: ${{ secrets.OCI_USER_OCID }}
+      OCI_TENANCY: ${{ secrets.OCI_TENANCY_OCID }}
+      OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+      OCI_REGION: ${{ secrets.OCI_REGION }}
+      OCI_API_KEY: ${{ secrets.OCI_API_KEY }}
+      SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - id: ready
+        name: Is the API key set?
+        run: |
+          if [ -z "$OCI_USER" ] || [ -z "$OCI_TENANCY" ] || [ -z "$OCI_FINGERPRINT" ] || [ -z "$OCI_REGION" ] || [ -z "$OCI_API_KEY" ] || [ -z "$SSH_KEY" ]; then
+            echo "Oracle API key or SSH key not set: nothing to do."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.go == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.go == 'yes'
+        name: Oracle CLI
+        run: |
+          pip install -q oci-cli
+          mkdir -p ~/.oci ~/.ssh
+          printf '%s\n' "$OCI_API_KEY" > ~/.oci/key.pem
+          chmod 600 ~/.oci/key.pem
+          cat > ~/.oci/config <<CONFIG
+          [DEFAULT]
+          user=$OCI_USER
+          fingerprint=$OCI_FINGERPRINT
+          tenancy=$OCI_TENANCY
+          region=$OCI_REGION
+          key_file=$HOME/.oci/key.pem
+          CONFIG
+          sed -i 's/^ *//' ~/.oci/config
+          chmod 600 ~/.oci/config
+          oci setup repair-file-permissions --file ~/.oci/config >/dev/null 2>&1 || true
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/langsite
+          chmod 600 ~/.ssh/langsite
+          ssh-keygen -y -f ~/.ssh/langsite > ~/.ssh/langsite.pub
+      - if: steps.ready.outputs.go == 'yes'
+        id: launch
+        name: Try to create the server
+        env:
+          SSH_PUBLIC_KEY_FILE: /home/runner/.ssh/langsite.pub
+        run: |
+          set +e
+          bash deploy/oracle/cloudshell-launch.sh once
+          code=$?
+          if [ "$code" = 3 ]; then exit 0; fi
+          exit "$code"
+      - if: steps.launch.outputs.created == 'yes'
+        name: Deploy the site to the new server
+        run: gh workflow run deploy-oracle.yml -R "$GITHUB_REPOSITORY" --ref dev

@@ -1131,6 +1131,16 @@ running until the new server is checked.
 3. Repository secrets: `ORACLE_HOST` (the public IP), `ORACLE_SSH_KEY`
    (the private key) and `ORACLE_APP_ENV` (the site's settings, one
    `KEY=value` per line, as on Render: `SECRET_KEY`, `DATABASE_URL`, ...).
+   When Oracle has no room ("Out of capacity", common in Madrid), the
+   workflow `.github/workflows/oracle-capacity.yml` catches it: every 10
+   minutes it runs `deploy/oracle/cloudshell-launch.sh once`, which tries
+   Ampere 2/12, Ampere 1/6 and the small AMD server in the network
+   `langsite-vcn` (made with the VCN wizard), opens ports 80 and 443, and
+   when a server is created starts the deploy. It needs an Oracle API key
+   as secrets (`OCI_USER_OCID`, `OCI_TENANCY_OCID`, `OCI_FINGERPRINT`,
+   `OCI_REGION`, `OCI_API_KEY`) and `ORACLE_SSH_KEY`, whose public half is
+   put on the server; `ORACLE_HOST` is then looked up by itself. The same
+   script runs by hand in Oracle's Cloud Shell (`bash launch.sh check`).
 4. `.github/workflows/deploy-oracle.yml` then deploys after every push to
    `dev` (and after the Audiobooks workflow): it updates the repository on
    the server and runs `deploy/oracle/deploy.sh`, which installs the

@@ -1,14 +1,18 @@
 # Deploy the site to the Oracle Cloud server (deploy/oracle/).
 #
-# After every push to dev, and after the Audiobooks workflow (whose commits
-# of flaskblog/audiobooks.json do not start workflows themselves), this
-# logs in to the server over SSH and runs deploy/oracle/deploy.sh with the
-# latest dev. Needs three repository secrets; without them it does nothing:
+# After every push to dev, after the Audiobooks workflow (whose commits of
+# flaskblog/audiobooks.json do not start workflows themselves), and when
+# "Oracle capacity" has just created the server, this logs in to the
+# server over SSH and runs deploy/oracle/deploy.sh with the latest dev.
+# Repository secrets; without them it does nothing:
 #
-#   ORACLE_HOST      the server's public IP address (or, later, its domain)
-#   ORACLE_SSH_KEY   the private SSH key made when the server was created
+#   ORACLE_SSH_KEY   the server's private SSH key
 #   ORACLE_APP_ENV   the site's settings, one KEY=value per line
 #                    (SECRET_KEY, DATABASE_URL, ... as on Render)
+#   ORACLE_HOST      the server's public IP (or, later, its domain); if it is
+#                    not set, the IP is looked up with the Oracle API key
+#                    (OCI_USER_OCID, OCI_TENANCY_OCID, OCI_FINGERPRINT,
+#                    OCI_REGION, OCI_API_KEY)
 name: Deploy to Oracle
 
 on:
@@ -26,22 +30,51 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       HOST: ${{ secrets.ORACLE_HOST }}
       SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
       APP_ENV: ${{ secrets.ORACLE_APP_ENV }}
+      OCI_USER: ${{ secrets.OCI_USER_OCID }}
+      OCI_TENANCY: ${{ secrets.OCI_TENANCY_OCID }}
+      OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+      OCI_REGION: ${{ secrets.OCI_REGION }}
+      OCI_API_KEY: ${{ secrets.OCI_API_KEY }}
     steps:
       - name: Deploy the latest dev
         run: |
-          if [ -z "$HOST" ] || [ -z "$SSH_KEY" ] || [ -z "$APP_ENV" ]; then
+          if [ -z "$SSH_KEY" ] || [ -z "$APP_ENV" ]; then
             echo "The Oracle server is not set up yet: nothing to do."; exit 0
           fi
+          if [ -z "$HOST" ] && [ -n "$OCI_API_KEY" ]; then
+            # The IP of the server named "langsite", from the Oracle API.
+            pip install -q oci-cli
+            mkdir -p ~/.oci
+            printf '%s\n' "$OCI_API_KEY" > ~/.oci/key.pem
+            printf '[DEFAULT]\nuser=%s\nfingerprint=%s\ntenancy=%s\nregion=%s\nkey_file=%s\n' \
+              "$OCI_USER" "$OCI_FINGERPRINT" "$OCI_TENANCY" "$OCI_REGION" "$HOME/.oci/key.pem" > ~/.oci/config
+            chmod 600 ~/.oci/key.pem ~/.oci/config
+            id=$(oci compute instance list --compartment-id "$OCI_TENANCY" --display-name langsite \
+              --lifecycle-state RUNNING --query 'data[0].id' --raw-output 2>/dev/null)
+            if [ -n "$id" ] && [ "$id" != null ]; then
+              HOST=$(oci compute instance list-vnics --instance-id "$id" --query 'data[0]."public-ip"' --raw-output)
+            fi
+          fi
+          if [ -z "$HOST" ] || [ "$HOST" = null ]; then
+            echo "No Oracle server yet: nothing to do."; exit 0
+          fi
+          echo "Server: $HOST"
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/oracle
           chmod 600 ~/.ssh/oracle
-          ssh-keyscan -T 20 -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          ssh="ssh -i $HOME/.ssh/oracle -o ServerAliveInterval=30 ubuntu@$HOST"
+          # A new server takes a few minutes to answer and ~10 more to set itself up.
+          for attempt in $(seq 1 60); do
+            ssh-keyscan -T 10 -H "$HOST" > ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ] && break
+            sleep 10
+          done
+          ssh="ssh -i $HOME/.ssh/oracle -o ServerAliveInterval=30 -o ConnectTimeout=20 ubuntu@$HOST"
+          $ssh "cloud-init status --wait >/dev/null 2>&1; test -d /srv/app/site/.git" || {
+            echo "The server has not finished its first-boot setup (deploy/oracle/setup.sh)." >&2; exit 1; }
           # Bring the repository up to date first, so deploy.sh itself is current.
           $ssh "sudo -u app git -C /srv/app/site fetch -q origin dev && sudo -u app git -C /srv/app/site checkout -q --force origin/dev"
           printf '%s\n' "$APP_ENV" | $ssh "sudo bash /srv/app/site/deploy/oracle/deploy.sh origin/dev $HOST"

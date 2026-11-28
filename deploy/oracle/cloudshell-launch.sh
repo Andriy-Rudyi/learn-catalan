@@ -6,6 +6,11 @@
 #   curl -fsSL https://raw.githubusercontent.com/Andriy-Rudyi/learn-catalan/dev/deploy/oracle/cloudshell-launch.sh -o launch.sh
 #   bash launch.sh check     # is there room right now? (creates nothing)
 #   bash launch.sh           # try every 2 minutes until a server is created
+#   bash launch.sh once      # one round only (exit 3: no room yet)
+#
+# The GitHub workflow .github/workflows/oracle-capacity.yml runs "once"
+# every 10 minutes with an API key (OCI_TENANCY and the CLI config set by
+# the workflow, SSH_PUBLIC_KEY_FILE the public half of ORACLE_SSH_KEY).
 #
 # Needs the network made by the VCN wizard, named "langsite-vcn". It tries,
 # in this order: Ampere 2 OCPU / 12 GB, Ampere 1 OCPU / 6 GB, the small AMD
@@ -16,7 +21,8 @@
 # run it again, it picks up where it was.
 set -uo pipefail
 
-T="${OCI_TENANCY:?Run this in Oracle Cloud Shell}"
+T="${OCI_TENANCY:?Run this in Oracle Cloud Shell (or set OCI_TENANCY)}"
+MODE="${1:-loop}"
 NAME=langsite
 INIT='#!/bin/bash
 curl -fsSL https://raw.githubusercontent.com/Andriy-Rudyi/learn-catalan/dev/deploy/oracle/setup.sh | bash'
@@ -40,7 +46,27 @@ capacity() {  # shape, settings -> AVAILABLE / OUT_OF_HOST_CAPACITY / ...
     --query 'data."shape-availabilities"[0]."availability-status"' --raw-output 2>/dev/null || echo UNKNOWN
 }
 
-if [ "${1:-}" = check ]; then
+# Ports 80 and 443 in the public subnet's security list (the VCN wizard
+# only opens SSH).
+open_web_ports() {
+  local subnet="$1" list rules
+  list=$(oci network subnet get --subnet-id "$subnet" --query 'data."security-list-ids"[0]' --raw-output)
+  rules=$(oci network security-list get --security-list-id "$list" --query 'data."ingress-security-rules"')
+  if printf '%s' "$rules" | python3 -c 'import json,sys; r=json.load(sys.stdin); sys.exit(0 if any((x.get("tcp-options") or {}).get("destination-port-range",{}).get("min")==443 for x in r) else 1)'; then
+    return 0
+  fi
+  rules=$(printf '%s' "$rules" | python3 -c '
+import json, sys
+rules = json.load(sys.stdin)
+for port in (80, 443):
+    rules.append({"protocol": "6", "source": "0.0.0.0/0", "source-type": "CIDR_BLOCK", "is-stateless": False,
+                  "tcp-options": {"destination-port-range": {"min": port, "max": port}}})
+print(json.dumps(rules))')
+  oci network security-list update --security-list-id "$list" --ingress-security-rules "$rules" --force >/dev/null &&
+    echo "Opened ports 80 and 443 in the security list."
+}
+
+if [ "$MODE" = check ]; then
   for try in "${TRIES[@]}"; do
     IFS='|' read -r shape config _disk <<< "$try"
     echo "$shape ${config:-}: $(capacity "$shape" "$config")"
@@ -49,9 +75,11 @@ if [ "${1:-}" = check ]; then
 fi
 
 existing=$(oci compute instance list --compartment-id "$T" --display-name "$NAME" \
-  --lifecycle-state RUNNING --query 'data[0].id' --raw-output 2>/dev/null)
+  --query 'data[?"lifecycle-state"!=`TERMINATED` && "lifecycle-state"!=`TERMINATING`] | [0].id' \
+  --raw-output 2>/dev/null)
+created=no
 if [ -n "$existing" ] && [ "$existing" != null ]; then
-  echo "A server named $NAME is already running."
+  echo "A server named $NAME already exists."
   instance="$existing"
 else
   vcn=$(oci network vcn list --compartment-id "$T" --display-name langsite-vcn --query 'data[0].id' --raw-output)
@@ -64,13 +92,17 @@ else
     echo "langsite-vcn has no public subnet." >&2; exit 1
   fi
 
-  mkdir -p ~/.ssh
-  # RSA: Cloud Shell runs in FIPS mode, which refuses ED25519 keys.
-  [ -f ~/.ssh/langsite.pub ] || { rm -f ~/.ssh/langsite; ssh-keygen -t rsa -b 4096 -m PEM -N '' -C langsite -f ~/.ssh/langsite -q; }
-  if [ ! -f ~/.ssh/langsite.pub ]; then
-    echo "Could not make the SSH key ~/.ssh/langsite." >&2; exit 1
+  pubkey="${SSH_PUBLIC_KEY_FILE:-$HOME/.ssh/langsite.pub}"
+  if [ -z "${SSH_PUBLIC_KEY_FILE:-}" ]; then
+    mkdir -p ~/.ssh
+    # RSA: Cloud Shell runs in FIPS mode, which refuses ED25519 keys.
+    [ -f ~/.ssh/langsite.pub ] || { rm -f ~/.ssh/langsite; ssh-keygen -t rsa -b 4096 -m PEM -N '' -C langsite -f ~/.ssh/langsite -q; }
+  fi
+  if [ ! -f "$pubkey" ]; then
+    echo "No SSH public key at $pubkey." >&2; exit 1
   fi
   printf '%s\n' "$INIT" > ~/langsite-init.sh
+  open_web_ports "$subnet"
 
   declare -A images=()  # the newest Ubuntu 24.04 image for each shape
   instance=""
@@ -87,12 +119,13 @@ else
       image="${images[$shape]}"
       args=(--compartment-id "$T" --availability-domain "$AD" --shape "$shape" --image-id "$image"
             --subnet-id "$subnet" --assign-public-ip true --display-name "$NAME"
-            --ssh-authorized-keys-file ~/.ssh/langsite.pub --user-data-file ~/langsite-init.sh
+            --ssh-authorized-keys-file "$pubkey" --user-data-file ~/langsite-init.sh
             --boot-volume-size-in-gbs "$disk" --query 'data.id' --raw-output)
       [ -n "$config" ] && args+=(--shape-config "$config")
       echo "$(date +%H:%M) round $round: $shape ${config:-}"
       if out=$(oci compute instance launch "${args[@]}" 2>&1); then
         instance="$out"
+        created=yes
         echo "Created: $shape ${config:-}"
         break
       fi
@@ -103,13 +136,22 @@ else
            exit 1 ;;
       esac
     done
-    [ -n "$instance" ] || sleep 120
+    if [ -z "$instance" ]; then
+      [ "$MODE" = once ] && { echo "No room yet."; exit 3; }
+      sleep 120
+    fi
   done
 fi
 
 echo "Waiting for the server to start..."
 oci compute instance get --instance-id "$instance" --wait-for-state RUNNING >/dev/null 2>&1
 ip=$(oci compute instance list-vnics --instance-id "$instance" --query 'data[0]."public-ip"' --raw-output)
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  echo "ip=$ip" >> "$GITHUB_OUTPUT"
+  echo "created=$created" >> "$GITHUB_OUTPUT"
+  echo "Server running at $ip."
+  exit 0
+fi
 cat <<DONE
 
 The server is running. GitHub secrets (Settings -> Secrets and variables -> Actions):
@@ -117,7 +159,7 @@ The server is running. GitHub secrets (Settings -> Secrets and variables -> Acti
   ORACLE_HOST     $ip
   ORACLE_SSH_KEY  the whole of the key printed by:  cat ~/.ssh/langsite
 
-Also open ports 80 and 443 in langsite-vcn's Default Security List, and add
+Ports 80 and 443 are open in langsite-vcn's security list. Also add
 ORACLE_APP_ENV (the settings from Render). The first boot installs everything
 in about 10 minutes.
 DONE
