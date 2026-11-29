@@ -1,12 +1,39 @@
 {
- "_about": "Azure neural voices for the audiobooks (scripts/azure_audiobooks.py), in the order the languages are read: short works first, so that the free monthly quota reaches every language early.",
- "order": ["uk", "es", "fr", "de", "ca", "en"],
+ "_about": "Azure neural voices for the audiobooks (scripts/azure_audiobooks.py). Read first every part of the languages in \"order\" (the short works), then the languages in \"alternate\" one part each in turn (a Catalan part, an English part, a Catalan part, ...), so that every language moves on each month within the free quota.",
+ "order": [
+  "uk",
+  "es",
+  "fr",
+  "de"
+ ],
  "voices": {
-  "uk": {"voice": "uk-UA-PolinaNeural", "label": "Azure · Polina"},
-  "es": {"voice": "es-ES-ElviraNeural", "label": "Azure · Elvira"},
-  "fr": {"voice": "fr-FR-DeniseNeural", "label": "Azure · Denise"},
-  "de": {"voice": "de-DE-KatjaNeural", "label": "Azure · Katja"},
-  "ca": {"voice": "ca-ES-JoanaNeural", "label": "Azure · Joana"},
-  "en": {"voice": "en-US-JennyNeural", "label": "Azure · Jenny"}
- }
+  "uk": {
+   "voice": "uk-UA-PolinaNeural",
+   "label": "Azure · Polina"
+  },
+  "es": {
+   "voice": "es-ES-ElviraNeural",
+   "label": "Azure · Elvira"
+  },
+  "fr": {
+   "voice": "fr-FR-DeniseNeural",
+   "label": "Azure · Denise"
+  },
+  "de": {
+   "voice": "de-DE-KatjaNeural",
+   "label": "Azure · Katja"
+  },
+  "ca": {
+   "voice": "ca-ES-JoanaNeural",
+   "label": "Azure · Joana"
+  },
+  "en": {
+   "voice": "en-US-JennyNeural",
+   "label": "Azure · Jenny"
+  }
+ },
+ "alternate": [
+  "ca",
+  "en"
+ ]
 }

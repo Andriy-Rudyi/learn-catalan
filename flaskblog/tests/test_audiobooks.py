@@ -296,4 +296,12 @@ class AzureScriptTests(unittest.TestCase):
         self.assertIn('xml:lang="uk-UA"', document)
         self.assertIn('<voice name="uk-UA-PolinaNeural">Він &amp; вона</voice>', document)
         self.assertEqual('uk-martin-eden-azure-01.mp3', module.file_name('uk', 'martin-eden', 1))
-        self.assertEqual(set(module.config()['order']), set(module.config()['voices']))
+        settings = module.config()
+        self.assertEqual(set(settings['order']) | set(settings['alternate']), set(settings['voices']))
+        # Short works first, then a Catalan part and an English part in turn.
+        order = [(lang, slug, number) for lang, slug, number, _title, _pieces in module.queue(settings)]
+        self.assertEqual(('uk', 'martin-eden', 1), order[0])
+        start = [item[0] for item in order].index('ca')
+        self.assertEqual({'uk', 'es', 'fr', 'de'}, {item[0] for item in order[:start]})
+        self.assertEqual([('ca', 'martin-eden', 1), ('en', 'martin-eden', 1), ('ca', 'martin-eden', 2),
+                          ('en', 'martin-eden', 2)], order[start:start + 4])

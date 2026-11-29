@@ -150,10 +150,30 @@ def done(out, name):
         return json.load(handle).get('version') == VERSION
 
 
+def queue(settings, langs=None):
+    """[(lang, slug, number, title, pieces)] in the order to read them:
+    every part of the languages in "order", then the languages in
+    "alternate" one part each in turn (ca 1, en 1, ca 2, en 2, ...)."""
+    from flaskblog import audiobook_text
+
+    def wanted(lang):
+        return not langs or lang in langs
+
+    found = []
+    for lang in settings['order']:
+        if wanted(lang):
+            found.extend((lang,) + part for part in audiobook_text.parts(lang))
+    lists = [[(lang,) + part for part in audiobook_text.parts(lang)]
+             for lang in settings.get('alternate', []) if wanted(lang)]
+    for position in range(max((len(items) for items in lists), default=0)):
+        for items in lists:
+            if position < len(items):
+                found.append(items[position])
+    return found
+
+
 def run(out, langs=None, budget=None):
     import azure.cognitiveservices.speech as speechsdk
-
-    from flaskblog import audiobook_text
 
     settings = config()
     speech = speechsdk.SpeechConfig(subscription=os.environ['AZURE_SPEECH_KEY'],
@@ -162,37 +182,34 @@ def run(out, langs=None, budget=None):
     synthesizer = speechsdk.SpeechSynthesizer(speech_config=speech, audio_config=None)
     os.makedirs(out, exist_ok=True)
     used = 0
-    for lang in settings['order']:
-        if langs and lang not in langs:
-            continue
+    for lang, slug, number, title, pieces in queue(settings, langs):
         voice = settings['voices'][lang]
-        for slug, number, title, pieces in audiobook_text.parts(lang):
-            name = file_name(lang, slug, number)
-            if done(out, name):
-                continue
-            size = sum(len(piece) for piece in pieces)
-            if budget and used + size > budget:
-                print('Budget of {} characters reached.'.format(budget))
-                return QUOTA_EXHAUSTED
-            started = time.time()
-            path = os.path.join(out, name)
-            try:
-                seconds, length, sentences, sent = synthesize(synthesizer, voice['voice'], pieces, path)
-            except QuotaExhausted as error:
-                print('Azure quota used up for now: {}'.format(error))
-                if os.path.exists(path):
-                    os.remove(path)
-                return QUOTA_EXHAUSTED
-            used += sent
-            info = {'lang': lang, 'slug': slug, 'number': number, 'title': title, 'seconds': seconds,
-                    'bytes': length, 'version': VERSION, 'source': SOURCE, 'voice': VOICE_ID,
-                    'label': voice['label'],
-                    'credit': 'Microsoft Azure neural voice "{}"'.format(voice['voice'])}
-            with io.open(path + '.json', 'w', encoding='utf-8') as handle:
-                json.dump(info, handle, ensure_ascii=False)
-            with io.open(path[:-len('.mp3')] + '.timing.json', 'w', encoding='utf-8') as handle:
-                json.dump({'version': VERSION, 'sentences': sentences}, handle, separators=(',', ':'))
-            print('{} {}s, {} characters, {:.0f}s'.format(name, seconds, sent, time.time() - started), flush=True)
+        name = file_name(lang, slug, number)
+        if done(out, name):
+            continue
+        size = sum(len(piece) for piece in pieces)
+        if budget and used + size > budget:
+            print('Budget of {} characters reached.'.format(budget))
+            return QUOTA_EXHAUSTED
+        started = time.time()
+        path = os.path.join(out, name)
+        try:
+            seconds, length, sentences, sent = synthesize(synthesizer, voice['voice'], pieces, path)
+        except QuotaExhausted as error:
+            print('Azure quota used up for now: {}'.format(error))
+            if os.path.exists(path):
+                os.remove(path)
+            return QUOTA_EXHAUSTED
+        used += sent
+        info = {'lang': lang, 'slug': slug, 'number': number, 'title': title, 'seconds': seconds,
+                'bytes': length, 'version': VERSION, 'source': SOURCE, 'voice': VOICE_ID,
+                'label': voice['label'],
+                'credit': 'Microsoft Azure neural voice "{}"'.format(voice['voice'])}
+        with io.open(path + '.json', 'w', encoding='utf-8') as handle:
+            json.dump(info, handle, ensure_ascii=False)
+        with io.open(path[:-len('.mp3')] + '.timing.json', 'w', encoding='utf-8') as handle:
+            json.dump({'version': VERSION, 'sentences': sentences}, handle, separators=(',', ':'))
+        print('{} {}s, {} characters, {:.0f}s'.format(name, seconds, sent, time.time() - started), flush=True)
     return 0
 
 
