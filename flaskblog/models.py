@@ -411,6 +411,24 @@ class UiTranslation(db.Model):
     updated_by = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='SET NULL'), nullable=True)
 
 
+class VoiceListen(db.Model):
+    """How much each voice of an audiobook is listened to: one count for a
+    part heard for at least a minute (flaskblog/audiobooks.py). The voice
+    listened to most in a language becomes its default for new listeners.
+    Counts only, nothing about who listened."""
+
+    __tablename__ = 'voice_listen'
+    __table_args__ = (
+        db.UniqueConstraint('lang', 'slug', 'voice', name='uq_voice_listen'),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    lang = db.Column(db.String(10), nullable=False, index=True)
+    slug = db.Column(db.String(80), nullable=False)
+    voice = db.Column(db.String(40), nullable=False)
+    count = db.Column(db.Integer, nullable=False, default=0)
+
+
 class TranslationMemory(db.Model):
     """A sentence and its translation for the translator (/translator):
     proposed by someone on the site, used once a translator of the language

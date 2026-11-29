@@ -678,7 +678,7 @@
   "ca": {
    "martin-eden": {
     "azure": {
-     "label": "Azure · Joana",
+     "label": "Azure-Joana",
      "credit": "Microsoft Azure neural voice \"ca-ES-JoanaNeural\"",
      "parts": [
       {
@@ -742,7 +742,7 @@
   "de": {
    "martin-eden": {
     "azure": {
-     "label": "Azure · Katja",
+     "label": "Azure-Katja",
      "credit": "Microsoft Azure neural voice \"de-DE-KatjaNeural\"",
      "parts": [
       {
@@ -758,7 +758,7 @@
   "en": {
    "martin-eden": {
     "azure": {
-     "label": "Azure · Jenny",
+     "label": "Azure-Jenny",
      "credit": "Microsoft Azure neural voice \"en-US-JennyNeural\"",
      "parts": [
       {
@@ -822,7 +822,7 @@
   "es": {
    "martin-eden": {
     "azure": {
-     "label": "Azure · Elvira",
+     "label": "Azure-Elvira",
      "credit": "Microsoft Azure neural voice \"es-ES-ElviraNeural\"",
      "parts": [
       {
@@ -838,7 +838,7 @@
   "fr": {
    "martin-eden": {
     "azure": {
-     "label": "Azure · Denise",
+     "label": "Azure-Denise",
      "credit": "Microsoft Azure neural voice \"fr-FR-DeniseNeural\"",
      "parts": [
       {
@@ -854,7 +854,7 @@
   "uk": {
    "martin-eden": {
     "azure": {
-     "label": "Azure · Polina",
+     "label": "Azure-Polina",
      "credit": "Microsoft Azure neural voice \"uk-UA-PolinaNeural\"",
      "parts": [
       {

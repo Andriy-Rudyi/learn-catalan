@@ -1028,7 +1028,13 @@ stay. Azure gives the time of every word it says, so the highlighting is
 exact (the words are matched as for LibriVox). The player shows a "Voice"
 picker when a work has more than one: switching goes on with the sentence
 being read, the choice is kept in the browser, and a part not yet read in
-the chosen voice plays in the work's own voice, with a note. The
+the chosen voice plays in the work's own voice, with a note. Which voice a
+new listener hears first is decided by the listeners: a part heard for a
+minute counts as a listen of its voice (`POST /audio/listened`, table
+`voice_listen`, counts only, once a session per part), and after
+`MIN_LISTENS` (20) listens in a language its most listened voice becomes the
+default there; until then it is Azure where a work has it. The names shown
+come from `scripts/azure_voices.json` ("Azure-Polina"). The
 workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
 `AZURE_SPEECH_REGION` (none: it does nothing), shortest works first; the
 free tier's 500,000 characters a month cover only part of the ~2 million,

@@ -133,6 +133,19 @@ MANIFEST = os.path.join(ROOT, 'flaskblog', 'audiobooks.json')
 TIMINGS = os.path.join(ROOT, 'flaskblog', 'audiobook_timings')
 
 
+def voice_label(lang, voice_id):
+    """The name shown in the player for a voice, as scripts/azure_voices.json
+    has it now (so a renamed voice changes without making the parts again)."""
+    if voice_id != 'azure':
+        return None
+    path = os.path.join(ROOT, 'scripts', 'azure_voices.json')
+    try:
+        with io.open(path, encoding='utf-8') as handle:
+            return json.load(handle)['voices'][lang]['label']
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def write_manifest(out, base=RELEASE):
     """flaskblog/audiobooks.json from the .json files next to the MP3s.
 
@@ -147,6 +160,7 @@ def write_manifest(out, base=RELEASE):
                                  'bytes': info['bytes']})
         if info.get('voice'):
             item[1]['number'] = info['number']  # an edition may not have every part yet
+            info['label'] = voice_label(info['lang'], info['voice']) or info.get('label')
             edition = editions.setdefault(info['lang'], {}).setdefault(info['slug'], {}).setdefault(
                 info['voice'], {'label': info.get('label') or info['voice'], 'credit': info.get('credit', ''),
                                 'parts': []})

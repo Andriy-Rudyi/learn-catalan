@@ -49,8 +49,10 @@
   // -- voices: the work's own audio ("default") and others (Azure), chosen in the player -----
   var voices = config.voices || [];
   var VOICE_KEY = config.store + ':voice';
-  var chosen = 'default';
-  try { chosen = window.localStorage.getItem(VOICE_KEY) || 'default'; } catch (e) { /* nothing kept */ }
+  // The listener's own choice, else the voice the site picks: the most
+  // listened one in this language (or, until there are enough listens, Azure).
+  var chosen = config.preferred || 'default';
+  try { chosen = window.localStorage.getItem(VOICE_KEY) || chosen; } catch (e) { /* nothing kept */ }
   function voiceById(id) {
     for (var i = 0; i < voices.length; i++) { if (voices[i].id === id) { return voices[i]; } }
     return null;
@@ -396,6 +398,29 @@
       showPaused();
     }
   });
+  // A part heard for a minute counts as a listen of its voice (the site's
+  // statistics of the voices people prefer; no personal data is sent).
+  var heardSeconds = 0, lastTime = null, counted = {};
+  function countListen() {
+    var heardVoice = partOf(current).voice;
+    var key = current + '|' + heardVoice;
+    if (counted[key] || !config.listened || !window.fetch) { return; }
+    counted[key] = true;
+    var body = JSON.stringify({ lang: config.listened.lang, slug: config.listened.slug,
+                                voice: heardVoice, part: current + 1 });
+    fetch(config.listened.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                 body: body, keepalive: true, credentials: 'same-origin' })
+      .catch(function () { /* statistics are optional */ });
+  }
+  audio.addEventListener('timeupdate', function () {
+    if (!audio.paused && lastTime !== null) {
+      var step = audio.currentTime - lastTime;
+      if (step > 0 && step < 5) { heardSeconds += step; }
+      if (heardSeconds >= 60) { heardSeconds = 0; countListen(); }
+    }
+    lastTime = audio.currentTime;
+  });
+  audio.addEventListener('emptied', function () { heardSeconds = 0; lastTime = null; });
   audio.addEventListener('timeupdate', function () {
     if (!seeking) { els.seek.value = Math.floor(audio.currentTime); }
     els.time.textContent = clock(audio.currentTime);

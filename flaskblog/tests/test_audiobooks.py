@@ -240,6 +240,30 @@ class VoicesTests(AppTestCase):
             self.client.get('/ukrainian/reading/martin-eden/listen/1.json?voice=nothing')
         self.assertEqual(['uk-martin-eden-azure-01.mp3', 'uk-martin-eden-01.mp3', 'uk-martin-eden-01.mp3'], seen)
 
+    def test_default_voice_is_azure_until_listens_decide(self):
+        self.assertEqual('azure', audiobooks.preferred_voice('uk', 'martin-eden'))
+        self.assertEqual('default', audiobooks.preferred_voice('ca', 'othello'))  # no other voice
+        body = self.client.get('/ukrainian/reading/martin-eden/listen').get_data(as_text=True)
+        self.assertEqual('azure', self.config(body)['preferred'])
+
+    def test_listens_are_counted_and_pick_the_default(self):
+        from flaskblog.models import VoiceListen
+        url = '/audio/listened'
+        sent = {'lang': 'uk', 'slug': 'martin-eden', 'voice': 'default', 'part': 1}
+        self.assertEqual(200, self.client.post(url, json=sent).status_code)
+        self.client.post(url, json=sent)  # the same part again in this session: not counted twice
+        self.assertEqual(1, VoiceListen.query.filter_by(lang='uk', voice='default').one().count)
+        self.assertEqual(400, self.client.post(url, json=dict(sent, voice='nothing')).status_code)
+        self.assertEqual(400, self.client.post(url, json=dict(sent, part='1')).status_code)
+        # Enough listens in a language: its most listened voice becomes the default.
+        row = VoiceListen.query.filter_by(lang='uk', voice='default').one()
+        row.count = audiobooks.MIN_LISTENS
+        from flaskblog import db
+        db.session.commit()
+        self.assertEqual('default', audiobooks.favourite_voice('uk'))
+        self.assertEqual('default', audiobooks.preferred_voice('uk', 'martin-eden'))
+        self.assertIsNone(audiobooks.favourite_voice('ca'))
+
     def test_relay_knows_the_other_voices(self):
         self.assertIsNotNone(audiobooks._published('uk-martin-eden-azure-01.mp3'))
 
@@ -274,7 +298,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(['uk-martin-eden-01.mp3'], [p['file'] for p in data['works']['uk']['martin-eden']])
         self.assertEqual({}, data['credits'])
         azure = data['editions']['uk']['martin-eden']['azure']
-        self.assertEqual('Azure · Polina', azure['label'])
+        self.assertEqual('Azure-Polina', azure['label'])  # the name from scripts/azure_voices.json
         self.assertEqual([{'file': 'uk-martin-eden-azure-01.mp3', 'seconds': 12, 'bytes': 6, 'number': 1}], azure['parts'])
 
 

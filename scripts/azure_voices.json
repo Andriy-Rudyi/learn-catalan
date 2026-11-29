@@ -9,27 +9,27 @@
  "voices": {
   "uk": {
    "voice": "uk-UA-PolinaNeural",
-   "label": "Azure · Polina"
+   "label": "Azure-Polina"
   },
   "es": {
    "voice": "es-ES-ElviraNeural",
-   "label": "Azure · Elvira"
+   "label": "Azure-Elvira"
   },
   "fr": {
    "voice": "fr-FR-DeniseNeural",
-   "label": "Azure · Denise"
+   "label": "Azure-Denise"
   },
   "de": {
    "voice": "de-DE-KatjaNeural",
-   "label": "Azure · Katja"
+   "label": "Azure-Katja"
   },
   "ca": {
    "voice": "ca-ES-JoanaNeural",
-   "label": "Azure · Joana"
+   "label": "Azure-Joana"
   },
   "en": {
    "voice": "en-US-JennyNeural",
-   "label": "Azure · Jenny"
+   "label": "Azure-Jenny"
   }
  },
  "alternate": [

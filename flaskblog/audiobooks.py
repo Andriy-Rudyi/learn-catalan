@@ -32,12 +32,17 @@ import os
 import re
 import urllib.request
 
-from flask import Blueprint, Response, abort, redirect, request
+from flask import Blueprint, Response, abort, jsonify, redirect, request, session
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, 'audiobooks.json')
 TIMINGS = os.path.join(HERE, 'audiobook_timings')
 PIECE = 1024 * 1024  # bytes of audio passed on per request
+# Listens (a part heard for a minute) a language needs before its most
+# listened voice becomes the default; until then the default is Azure where
+# a work has it (a better voice than Piper), else the work's own.
+MIN_LISTENS = 20
+PREFERRED_UNTIL_THEN = 'azure'
 
 audio_files = Blueprint('audiobooks', __name__)
 
@@ -81,6 +86,57 @@ def editions(lang, slug):
             found.append({'id': voice_id, 'label': edition.get('label', voice_id),
                           'credit': edition.get('credit', ''), 'parts': numbered})
     return found
+
+
+def favourite_voice(lang):
+    """The voice listened to most in a language, once there are enough
+    listens to tell (MIN_LISTENS), else None."""
+    from sqlalchemy import func
+
+    from flaskblog import db
+    from flaskblog.models import VoiceListen
+
+    rows = (db.session.query(VoiceListen.voice, func.sum(VoiceListen.count))
+            .filter(VoiceListen.lang == lang).group_by(VoiceListen.voice).all())
+    if sum(total or 0 for _voice, total in rows) < MIN_LISTENS:
+        return None
+    return max(rows, key=lambda row: row[1] or 0)[0]
+
+
+def preferred_voice(lang, slug):
+    """The voice a new listener hears first: the language's favourite when
+    the work has it, else Azure where there is one, else the work's own."""
+    ids = [edition['id'] for edition in editions(lang, slug)]
+    for wanted in (favourite_voice(lang), PREFERRED_UNTIL_THEN):
+        if wanted and wanted in ids:
+            return wanted
+    return 'default'
+
+
+@audio_files.route('/audio/listened', methods=['POST'])
+def listened():
+    """A part was heard for a minute in a voice: count it (once a session
+    for each work, voice and part)."""
+    from flaskblog import db
+    from flaskblog.models import VoiceListen
+
+    data = request.get_json(force=True, silent=True) or {}
+    lang, slug, voice_id = str(data.get('lang', '')), str(data.get('slug', '')), str(data.get('voice', ''))
+    part = data.get('part')
+    if voice_id not in [edition['id'] for edition in editions(lang, slug)] or not isinstance(part, int):
+        return jsonify(ok=False), 400
+    key = '{}:{}:{}:{}'.format(lang, slug, voice_id, part)
+    heard = session.get('voices_heard', [])
+    if key in heard:
+        return jsonify(ok=True)
+    session['voices_heard'] = (heard + [key])[-200:]
+    row = VoiceListen.query.filter_by(lang=lang, slug=slug, voice=voice_id).first()
+    if row is None:
+        row = VoiceListen(lang=lang, slug=slug, voice=voice_id, count=0)
+        db.session.add(row)
+    row.count = (row.count or 0) + 1
+    db.session.commit()
+    return jsonify(ok=True)
 
 
 @functools.lru_cache(maxsize=16)
@@ -222,7 +278,8 @@ def page(lang, slug, title, author, labels, read_urls, text_urls=()):
             for index in range(len(items))]})
     book['voices'] = voices
     config = {'title': title, 'author': author, 'store': 'audiobook:{}:{}'.format(lang, slug),
-              'voices': voices,
+              'voices': voices, 'preferred': preferred_voice(lang, slug) if len(voices) > 1 else 'default',
+              'listened': {'url': url_for('audiobooks.listened'), 'lang': lang, 'slug': slug},
               'artwork': url_for('static', filename='og-image.png', _external=True),
               'parts': [{'title': item['title'], 'url': item['url'], 'seconds': item['seconds'],
                          'text': item['text_url'], 'proxy': item['proxy']} for item in items],
