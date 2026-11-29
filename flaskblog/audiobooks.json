@@ -673,5 +673,199 @@
     }
    ]
   }
+ },
+ "editions": {
+  "ca": {
+   "martin-eden": {
+    "azure": {
+     "label": "Azure · Joana",
+     "credit": "Microsoft Azure neural voice \"ca-ES-JoanaNeural\"",
+     "parts": [
+      {
+       "file": "ca-martin-eden-azure-01.mp3",
+       "seconds": 1993,
+       "bytes": 9966000,
+       "number": 1
+      },
+      {
+       "file": "ca-martin-eden-azure-02.mp3",
+       "seconds": 1721,
+       "bytes": 8607360,
+       "number": 2
+      },
+      {
+       "file": "ca-martin-eden-azure-03.mp3",
+       "seconds": 1284,
+       "bytes": 6419640,
+       "number": 3
+      },
+      {
+       "file": "ca-martin-eden-azure-04.mp3",
+       "seconds": 861,
+       "bytes": 4305600,
+       "number": 4
+      },
+      {
+       "file": "ca-martin-eden-azure-05.mp3",
+       "seconds": 1046,
+       "bytes": 5228760,
+       "number": 5
+      },
+      {
+       "file": "ca-martin-eden-azure-06.mp3",
+       "seconds": 1327,
+       "bytes": 6634200,
+       "number": 6
+      },
+      {
+       "file": "ca-martin-eden-azure-07.mp3",
+       "seconds": 1873,
+       "bytes": 9366240,
+       "number": 7
+      },
+      {
+       "file": "ca-martin-eden-azure-08.mp3",
+       "seconds": 1436,
+       "bytes": 7181400,
+       "number": 8
+      },
+      {
+       "file": "ca-martin-eden-azure-09.mp3",
+       "seconds": 1487,
+       "bytes": 7437360,
+       "number": 9
+      }
+     ]
+    }
+   }
+  },
+  "de": {
+   "martin-eden": {
+    "azure": {
+     "label": "Azure · Katja",
+     "credit": "Microsoft Azure neural voice \"de-DE-KatjaNeural\"",
+     "parts": [
+      {
+       "file": "de-martin-eden-azure-01.mp3",
+       "seconds": 1833,
+       "bytes": 9164040,
+       "number": 1
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "martin-eden": {
+    "azure": {
+     "label": "Azure · Jenny",
+     "credit": "Microsoft Azure neural voice \"en-US-JennyNeural\"",
+     "parts": [
+      {
+       "file": "en-martin-eden-azure-01.mp3",
+       "seconds": 1548,
+       "bytes": 7739280,
+       "number": 1
+      },
+      {
+       "file": "en-martin-eden-azure-02.mp3",
+       "seconds": 1351,
+       "bytes": 6752880,
+       "number": 2
+      },
+      {
+       "file": "en-martin-eden-azure-03.mp3",
+       "seconds": 991,
+       "bytes": 4953600,
+       "number": 3
+      },
+      {
+       "file": "en-martin-eden-azure-04.mp3",
+       "seconds": 651,
+       "bytes": 3255480,
+       "number": 4
+      },
+      {
+       "file": "en-martin-eden-azure-05.mp3",
+       "seconds": 806,
+       "bytes": 4029120,
+       "number": 5
+      },
+      {
+       "file": "en-martin-eden-azure-06.mp3",
+       "seconds": 1022,
+       "bytes": 5108280,
+       "number": 6
+      },
+      {
+       "file": "en-martin-eden-azure-07.mp3",
+       "seconds": 1462,
+       "bytes": 7312560,
+       "number": 7
+      },
+      {
+       "file": "en-martin-eden-azure-08.mp3",
+       "seconds": 1115,
+       "bytes": 5576760,
+       "number": 8
+      },
+      {
+       "file": "en-martin-eden-azure-09.mp3",
+       "seconds": 1169,
+       "bytes": 5844480,
+       "number": 9
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "martin-eden": {
+    "azure": {
+     "label": "Azure · Elvira",
+     "credit": "Microsoft Azure neural voice \"es-ES-ElviraNeural\"",
+     "parts": [
+      {
+       "file": "es-martin-eden-azure-01.mp3",
+       "seconds": 1588,
+       "bytes": 7942080,
+       "number": 1
+      }
+     ]
+    }
+   }
+  },
+  "fr": {
+   "martin-eden": {
+    "azure": {
+     "label": "Azure · Denise",
+     "credit": "Microsoft Azure neural voice \"fr-FR-DeniseNeural\"",
+     "parts": [
+      {
+       "file": "fr-martin-eden-azure-01.mp3",
+       "seconds": 1576,
+       "bytes": 7881720,
+       "number": 1
+      }
+     ]
+    }
+   }
+  },
+  "uk": {
+   "martin-eden": {
+    "azure": {
+     "label": "Azure · Polina",
+     "credit": "Microsoft Azure neural voice \"uk-UA-PolinaNeural\"",
+     "parts": [
+      {
+       "file": "uk-martin-eden-azure-01.mp3",
+       "seconds": 1650,
+       "bytes": 8249520,
+       "number": 1
+      }
+     ]
+    }
+   }
+  }
  }
 }
