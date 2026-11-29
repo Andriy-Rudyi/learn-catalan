@@ -134,26 +134,41 @@ TIMINGS = os.path.join(ROOT, 'flaskblog', 'audiobook_timings')
 
 
 def write_manifest(out, base=RELEASE):
-    """flaskblog/audiobooks.json from the .json files next to the MP3s."""
-    works = {}
+    """flaskblog/audiobooks.json from the .json files next to the MP3s.
+
+    Parts without a "voice" (Piper, LibriVox) are the work's own audio
+    ("works"); parts with one (scripts/azure_audiobooks.py: "azure") are
+    other voices of the same work ("editions"), offered in the player."""
+    works, credits, editions = {}, {}, {}
     for path in sorted(glob.glob(os.path.join(out, '*.mp3.json'))):
         with io.open(path, encoding='utf-8') as handle:
             info = json.load(handle)
-        works.setdefault(info['lang'], {}).setdefault(info['slug'], []).append(
-            (info['number'], {'file': os.path.basename(path)[:-5], 'seconds': info['seconds'],
-                              'bytes': info['bytes']}))
-    credits = {}
-    for path in sorted(glob.glob(os.path.join(out, '*.mp3.json'))):
-        with io.open(path, encoding='utf-8') as handle:
-            info = json.load(handle)
+        item = (info['number'], {'file': os.path.basename(path)[:-5], 'seconds': info['seconds'],
+                                 'bytes': info['bytes']})
+        if info.get('voice'):
+            item[1]['number'] = info['number']  # an edition may not have every part yet
+            edition = editions.setdefault(info['lang'], {}).setdefault(info['slug'], {}).setdefault(
+                info['voice'], {'label': info.get('label') or info['voice'], 'credit': info.get('credit', ''),
+                                'parts': []})
+            edition['parts'].append(item)
+            continue
+        works.setdefault(info['lang'], {}).setdefault(info['slug'], []).append(item)
         if info.get('credit'):
             credits.setdefault(info['lang'], {})[info['slug']] = info['credit']
+
+    def ordered(found):
+        return [part for _number, part in sorted(found, key=lambda pair: pair[0])]
+
+    for slugs in editions.values():
+        for voices in slugs.values():
+            for edition in voices.values():
+                edition['parts'] = ordered(edition['parts'])
     data = {'base': base,
             'voices': {lang: VOICES[lang][1] for lang in works},
             'credits': credits,
-            'works': {lang: {slug: [item for _number, item in sorted(found, key=lambda pair: pair[0])]
-                             for slug, found in sorted(slugs.items())}
-                      for lang, slugs in sorted(works.items())}}
+            'works': {lang: {slug: ordered(found) for slug, found in sorted(slugs.items())}
+                      for lang, slugs in sorted(works.items())},
+            'editions': editions}
     with io.open(MANIFEST, 'w', encoding='utf-8') as handle:
         json.dump(data, handle, ensure_ascii=False, indent=1)
         handle.write('\n')

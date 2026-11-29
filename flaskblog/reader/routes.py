@@ -204,7 +204,7 @@ def listen_text(slug, number):
     from flaskblog import audiobooks
 
     _reading_on()
-    found = audiobooks.text('ca', slug, number)
+    found = audiobooks.text('ca', slug, number, request.args.get('voice'))
     if found is None:
         abort(404)
     return jsonify(found)

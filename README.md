@@ -1019,6 +1019,23 @@ and LibriVox. The workflow runs it in the job `librivox` (chapters in
 shards, about 8 times faster than real time on a runner);
 `make_audiobooks.py` leaves these works alone.
 
+**Several voices (Azure).** `scripts/azure_audiobooks.py` reads the works
+again with Azure neural voices (`scripts/azure_voices.json`: Polina,
+Elvira, Denise, Katja, Joana, Jenny) as a second voice of each work:
+files `<lang>-<slug>-azure-<NN>.mp3` with `"voice": "azure"`, listed under
+`editions` in `flaskblog/audiobooks.json`; the recordings already there
+stay. Azure gives the time of every word it says, so the highlighting is
+exact (the words are matched as for LibriVox). The player shows a "Voice"
+picker when a work has more than one: switching goes on with the sentence
+being read, the choice is kept in the browser, and a part not yet read in
+the chosen voice plays in the work's own voice, with a note. The
+workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
+`AZURE_SPEECH_REGION` (none: it does nothing), shortest works first; the
+free tier's 500,000 characters a month cover only part of the ~2 million,
+so it stops when they are used up (nothing is charged on F0) and the
+monthly run (2nd of each month) goes on. GitHub Pages keeps only the
+works' own voices (its 1 GB); R2 has them all.
+
 **Old devices.** If a browser cannot load the sound from where it is
 published (an old Android tablet), the player switches to `/audio/<file>`,
 which passes the part on through the site 1 MB per request (so the single

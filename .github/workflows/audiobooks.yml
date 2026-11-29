@@ -21,11 +21,16 @@ on:
       - scripts/make_audiobooks.py
       - scripts/librivox_audiobooks.py
       - scripts/librivox.json
+      - scripts/azure_audiobooks.py
+      - scripts/azure_voices.json
       - flaskblog/audiobook_text.py
       - .github/workflows/audiobooks.yml
       - flaskblog/reader/data/works/**
       - flaskblog/langsites/data/*/works/**
   workflow_dispatch:
+  # Monthly, for the Azure voices: the free tier's characters come back each month.
+  schedule:
+    - cron: '23 4 2 * *'
 
 permissions:
   contents: write
@@ -143,12 +148,68 @@ jobs:
             gh release upload "$RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
           done
 
+  # The works read again by Azure neural voices (scripts/azure_audiobooks.py,
+  # scripts/azure_voices.json), as a second voice to choose in the player;
+  # the recordings already published stay. Needs AZURE_SPEECH_KEY and
+  # AZURE_SPEECH_REGION; without them it does nothing. The free tier's
+  # monthly characters run out after a few works: the job then stops, keeps
+  # what it made, and the monthly run goes on from there.
+  azure:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+    steps:
+      - id: ready
+        name: Is Azure set up?
+        run: |
+          if [ -z "$AZURE_SPEECH_KEY" ] || [ -z "$AZURE_SPEECH_REGION" ]; then
+            echo "Azure is not set up: nothing to do."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.go == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.go == 'yes'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - if: steps.ready.outputs.go == 'yes'
+        name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libasound2t64 || sudo apt-get install -y -qq libasound2
+          pip install -r requirements.txt azure-cognitiveservices-speech lameenc
+      - if: steps.ready.outputs.go == 'yes'
+        name: Parts already published
+        run: |
+          mkdir -p out
+          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*-azure-*.mp3.json" --dir out || true
+      - if: steps.ready.outputs.go == 'yes'
+        name: Read aloud with Azure
+        run: |
+          set +e
+          python scripts/azure_audiobooks.py --out out --budget 480000
+          code=$?
+          if [ "$code" = 3 ]; then echo "Quota or budget reached; the next monthly run goes on."; exit 0; fi
+          exit "$code"
+      - if: steps.ready.outputs.go == 'yes'
+        name: Publish the new parts
+        run: |
+          shopt -s nullglob
+          for mp3 in out/*-azure-*.mp3; do
+            gh release upload "$RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
+          done
+
   # The MP3s again on GitHub Pages, which serves them as audio/mpeg (the
   # release serves downloads, which iPhones and older Android refuse to
   # play). Needs Settings → Pages → Source: GitHub Actions; until then this
   # job fails and the site keeps playing from the release.
   pages:
-    needs: [speak, librivox]
+    needs: [speak, librivox, azure]
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -165,6 +226,9 @@ jobs:
         run: |
           mkdir -p site/audio
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3" --dir site/audio
+          # Only the works' own voices: with the Azure ones it would pass
+          # GitHub Pages' 1 GB (R2, where the site plays from, has them all).
+          rm -f site/audio/*-azure-*.mp3
           touch site/.nojekyll
           echo '<!doctype html><meta charset="utf-8"><title>Audiobooks</title><p>Audio of the reading works of the site (one MP3 per chapter or scene).</p>' > site/index.html
           du -sh site
@@ -184,7 +248,7 @@ jobs:
   # address). The site then plays from there; without them this job does
   # nothing and GitHub Pages stays in use.
   r2:
-    needs: [speak, librivox]
+    needs: [speak, librivox, azure]
     if: always()
     runs-on: ubuntu-latest
     outputs:
@@ -215,7 +279,7 @@ jobs:
           echo "synced=yes" >> "$GITHUB_OUTPUT"
 
   manifest:
-    needs: [speak, librivox, pages, r2]
+    needs: [speak, librivox, azure, pages, r2]
     if: always()
     runs-on: ubuntu-latest
     steps:

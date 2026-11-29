@@ -46,8 +46,31 @@
   try { throughSite = window.localStorage.getItem(PROXY_KEY) === '1'; } catch (e) { /* nothing kept */ }
   var wantsToPlay = false;
 
+  // -- voices: the work's own audio ("default") and others (Azure), chosen in the player -----
+  var voices = config.voices || [];
+  var VOICE_KEY = config.store + ':voice';
+  var chosen = 'default';
+  try { chosen = window.localStorage.getItem(VOICE_KEY) || 'default'; } catch (e) { /* nothing kept */ }
+  function voiceById(id) {
+    for (var i = 0; i < voices.length; i++) { if (voices[i].id === id) { return voices[i]; } }
+    return null;
+  }
+  if (!voiceById(chosen)) { chosen = 'default'; }
+
+  // The part as it is heard: in the chosen voice if it has this part yet,
+  // otherwise in the work's own voice.
+  function partOf(index) {
+    var voice = voiceById(chosen);
+    var own = voice && voice.parts && voice.parts[index];
+    if (chosen !== 'default' && own) {
+      return { url: own.url, proxy: own.proxy, seconds: own.seconds, voice: chosen };
+    }
+    return { url: parts[index].url, proxy: parts[index].proxy, seconds: parts[index].seconds, voice: 'default' };
+  }
+
   function urlOf(index) {
-    return throughSite && parts[index].proxy ? parts[index].proxy : parts[index].url;
+    var part = partOf(index);
+    return throughSite && part.proxy ? part.proxy : part.url;
   }
 
   function clock(seconds) {
@@ -97,8 +120,9 @@
     audio.src = urlOf(index);
     audio.playbackRate = rate;
     els.title.textContent = parts[index].title;
-    els.seek.max = parts[index].seconds || 0;
-    els.total.textContent = clock(parts[index].seconds);
+    els.seek.max = partOf(index).seconds || 0;
+    els.total.textContent = clock(partOf(index).seconds);
+    noteVoice(index);
     mark();
     metadata();
     showText(index);
@@ -163,7 +187,7 @@
     return letters + 1;
   }
 
-  function addWords(holder, text, from, to, starts) {
+  function addWords(holder, text, from, to, starts, key) {
     // *starts*: each word's own start, when known (a recording matched word
     // by word); otherwise the words share the sentence's time by length.
     var found = [], pattern = /\S+/g, match;
@@ -183,7 +207,7 @@
         length = (position + 1 < starts.length ? starts[position + 1] : to) - time;
       }
       span.setAttribute('data-i', String(words.length));
-      words.push({ el: span, sentence: holder, from: time, to: time + length });
+      words.push({ el: span, sentence: holder, from: time, to: time + length, key: key });
       time += length;
       holder.appendChild(span);
       at = item.index + item[0].length;
@@ -207,34 +231,78 @@
         if (item[1] > at) { paragraph.appendChild(document.createTextNode(piece.slice(at, item[1]))); }
         var sentence = document.createElement('span');
         sentence.className = 'ab-s';
-        addWords(sentence, piece.slice(item[1], item[2]), item[3], item[4], item[5]);
+        addWords(sentence, piece.slice(item[1], item[2]), item[3], item[4], item[5], item[0] + ':' + item[1]);
         paragraph.appendChild(sentence);
         at = item[2];
       });
       if (at < piece.length) { paragraph.appendChild(document.createTextNode(piece.slice(at))); }
       textBox.appendChild(paragraph);
     });
+    if (pendingSentence) {  // the voice was changed: on with the same sentence
+      for (var i = 0; i < words.length; i++) {
+        if (words[i].key === pendingSentence) { seekTo(words[i].from); break; }
+      }
+      pendingSentence = null;
+    }
     light(audio.currentTime || 0);
   }
 
+  var pendingSentence = null;
+  function seekTo(time) {
+    if (audio.readyState >= 1) {
+      audio.currentTime = time;
+    } else {
+      audio.addEventListener('loadedmetadata', function () { audio.currentTime = time; }, { once: true });
+    }
+  }
+
   function showText(index) {
-    if (!textBox || shownFor === index) { return; }
-    shownFor = index;
+    var voice = partOf(index).voice;
+    var shown = index + '|' + voice;  // the timings differ from voice to voice
+    if (!textBox || shownFor === shown) { return; }
+    shownFor = shown;
     words = [];
     lit = -1;
     if (!parts[index].text || !window.fetch) { textBox.textContent = ''; return; }
+    var keepScroll = pendingSentence !== null;
     textBox.innerHTML = '<p class="text-muted">' + S.loading + '</p>';
-    textBox.scrollTop = 0;
-    fetch(parts[index].text)
+    if (!keepScroll) { textBox.scrollTop = 0; }
+    var address = parts[index].text + (voice !== 'default' ? '?voice=' + encodeURIComponent(voice) : '');
+    fetch(address)
       .then(function (response) { return response.ok ? response.json() : null; })
       .then(function (data) {
-        if (shownFor !== index) { return; }
+        if (shownFor !== shown) { return; }
         if (!data || !data.pieces) { textBox.innerHTML = '<p class="text-muted">' + S.no_text + '</p>'; return; }
         renderText(data);
       })
       .catch(function () {
-        if (shownFor === index) { textBox.innerHTML = '<p class="text-muted">' + S.no_text + '</p>'; }
+        if (shownFor === shown) { textBox.innerHTML = '<p class="text-muted">' + S.no_text + '</p>'; }
       });
+  }
+
+  // -- the voice picker ------------------------------------------------------------------------
+  var voicePicker = document.getElementById('ab-voice');
+  var voiceNote = document.getElementById('ab-voice-note');
+  function noteVoice(index) {
+    if (!voiceNote) { return; }
+    var heard = partOf(index).voice;
+    if (chosen !== 'default' && heard === 'default') {
+      var own = voiceById('default');
+      voiceNote.textContent = S.other_voice.replace('{voice}', own ? own.label : '');
+      voiceNote.hidden = false;
+    } else {
+      voiceNote.hidden = true;
+    }
+  }
+  if (voicePicker) {
+    voicePicker.value = chosen;
+    voicePicker.addEventListener('change', function () {
+      chosen = voicePicker.value;
+      try { window.localStorage.setItem(VOICE_KEY, chosen); } catch (e) { /* nothing kept */ }
+      // On with the sentence being read, in the other voice.
+      pendingSentence = lit >= 0 && words[lit] ? words[lit].key : null;
+      select(current, 0, !audio.paused);
+    });
   }
 
   function find(time) {
@@ -307,7 +375,7 @@
   audio.addEventListener('play', function () { showPlaying(); metadata(); startTicking(); });
   audio.addEventListener('seeked', function () { light(audio.currentTime); });
   audio.addEventListener('error', function () {
-    if (!throughSite && parts[current].proxy) {
+    if (!throughSite && partOf(current).proxy) {
       // This browser cannot load it from where it is published: through the site.
       throughSite = true;
       try { window.localStorage.setItem(PROXY_KEY, '1'); } catch (e) { /* nothing kept */ }

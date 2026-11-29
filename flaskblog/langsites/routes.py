@@ -252,7 +252,7 @@ def listen(slug, work_slug):
 @langsites.route(_PREFIX + '/reading/<work_slug>/listen/<int:number>.json')
 def listen_text(slug, work_slug, number):
     site = _section(slug)
-    found = audiobooks.text(site.code, work_slug, number)
+    found = audiobooks.text(site.code, work_slug, number, request.args.get('voice'))
     if found is None:
         abort(404)
     return jsonify(found)

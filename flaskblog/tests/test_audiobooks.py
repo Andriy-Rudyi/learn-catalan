@@ -2,6 +2,7 @@
 
 import io
 import json
+import unittest
 from unittest import mock
 
 from flaskblog import audiobooks
@@ -195,3 +196,104 @@ class LibrivoxMatchTests(AppTestCase):
             body = self.client.get('/english/reading/othello/listen').get_data(as_text=True)
         self.assertIn('Dramatic reading by LibriVox volunteers', body)
         self.assertIn('https://librivox.org', body)
+
+
+class VoicesTests(AppTestCase):
+    """Several voices of a work (scripts/azure_audiobooks.py) and the choice in the player."""
+
+    def setUp(self):
+        super().setUp()
+        manifest = dict(MANIFEST, editions={'uk': {'martin-eden': {'azure': {
+            'label': 'Azure · Polina', 'credit': 'Microsoft Azure neural voice "uk-UA-PolinaNeural"',
+            'parts': [{'file': 'uk-martin-eden-azure-01.mp3', 'seconds': 1800, 'bytes': 1, 'number': 1}]}}}})
+        patcher = mock.patch.object(audiobooks, 'manifest', return_value=manifest)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        audiobooks.timing.cache_clear()
+        self.addCleanup(audiobooks.timing.cache_clear)
+
+    def config(self, body):
+        start = body.index('id="audiobook-config">') + len('id="audiobook-config">')
+        return json.loads(body[start:body.index('</script>', start)])
+
+    def test_editions(self):
+        found = audiobooks.editions('uk', 'martin-eden')
+        self.assertEqual(['default', 'azure'], [item['id'] for item in found])
+        self.assertEqual(BASE + 'uk-martin-eden-azure-01.mp3', found[1]['parts'][1]['url'])
+        self.assertEqual(['default'], [item['id'] for item in audiobooks.editions('ca', 'othello')])
+
+    def test_picker_on_the_page(self):
+        body = self.client.get('/ukrainian/reading/martin-eden/listen').get_data(as_text=True)
+        self.assertIn('id="ab-voice"', body)
+        self.assertIn('Azure · Polina', body)
+        voices = self.config(body)['voices']
+        self.assertEqual('azure', voices[1]['id'])
+        self.assertEqual('/audio/uk-martin-eden-azure-01.mp3', voices[1]['parts'][0]['proxy'])
+        # One voice only: no picker.
+        self.assertNotIn('id="ab-voice"', self.client.get('/reading/othello/listen').get_data(as_text=True))
+
+    def test_text_in_the_chosen_voice(self):
+        seen = []
+        with mock.patch.object(audiobooks, 'timing', side_effect=lambda name: seen.append(name) or []):
+            self.client.get('/ukrainian/reading/martin-eden/listen/1.json?voice=azure')
+            self.client.get('/ukrainian/reading/martin-eden/listen/1.json')
+            self.client.get('/ukrainian/reading/martin-eden/listen/1.json?voice=nothing')
+        self.assertEqual(['uk-martin-eden-azure-01.mp3', 'uk-martin-eden-01.mp3', 'uk-martin-eden-01.mp3'], seen)
+
+    def test_relay_knows_the_other_voices(self):
+        self.assertIsNotNone(audiobooks._published('uk-martin-eden-azure-01.mp3'))
+
+
+class ManifestTests(unittest.TestCase):
+    """scripts/make_audiobooks.py --manifest: own audio and other voices apart."""
+
+    def test_editions_apart(self):
+        import importlib.util
+        import os
+        import sys
+        import tempfile
+        scripts = os.path.join(os.path.dirname(__file__), '..', '..', 'scripts')
+        sys.path.insert(0, scripts)
+        self.addCleanup(sys.path.remove, scripts)
+        spec = importlib.util.spec_from_file_location('make_audiobooks', os.path.join(scripts, 'make_audiobooks.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as out:
+            parts = {'uk-martin-eden-01.mp3.json': {'lang': 'uk', 'slug': 'martin-eden', 'number': 1, 'seconds': 10, 'bytes': 5},
+                     'uk-martin-eden-azure-01.mp3.json': {'lang': 'uk', 'slug': 'martin-eden', 'number': 1, 'seconds': 12,
+                                                          'bytes': 6, 'voice': 'azure', 'label': 'Azure · Polina',
+                                                          'credit': 'Azure'}}
+            for name, info in parts.items():
+                with open(os.path.join(out, name), 'w') as handle:
+                    json.dump(info, handle)
+            target = os.path.join(out, 'manifest.json')
+            with mock.patch.object(module, 'MANIFEST', target), mock.patch.object(module, 'TIMINGS', os.path.join(out, 't')):
+                module.write_manifest(out, 'https://x/')
+            with open(target) as handle:
+                data = json.load(handle)
+        self.assertEqual(['uk-martin-eden-01.mp3'], [p['file'] for p in data['works']['uk']['martin-eden']])
+        self.assertEqual({}, data['credits'])
+        azure = data['editions']['uk']['martin-eden']['azure']
+        self.assertEqual('Azure · Polina', azure['label'])
+        self.assertEqual([{'file': 'uk-martin-eden-azure-01.mp3', 'seconds': 12, 'bytes': 6, 'number': 1}], azure['parts'])
+
+
+class AzureScriptTests(unittest.TestCase):
+
+    def test_chunks_and_ssml(self):
+        import importlib.util
+        import os
+        import sys
+        scripts = os.path.join(os.path.dirname(__file__), '..', '..', 'scripts')
+        sys.path.insert(0, scripts)
+        self.addCleanup(sys.path.remove, scripts)
+        spec = importlib.util.spec_from_file_location('azure_audiobooks', os.path.join(scripts, 'azure_audiobooks.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        pieces = ['a' * 2000, 'b' * 900, 'c' * 500, '«Він & вона»']
+        self.assertEqual([[0, 1], [2, 3]], module.chunks(pieces))
+        document = module.ssml('uk-UA-PolinaNeural', pieces, [3])
+        self.assertIn('xml:lang="uk-UA"', document)
+        self.assertIn('<voice name="uk-UA-PolinaNeural">Він &amp; вона</voice>', document)
+        self.assertEqual('uk-martin-eden-azure-01.mp3', module.file_name('uk', 'martin-eden', 1))
+        self.assertEqual(set(module.config()['order']), set(module.config()['voices']))

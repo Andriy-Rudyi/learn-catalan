@@ -59,6 +59,30 @@ def parts(lang, slug):
             for number, part in enumerate(found, 1)]
 
 
+def editions(lang, slug):
+    """The voices of a work: [{id, label, credit, parts: {number: part}}],
+    its own audio ("default": Piper or LibriVox) first, then the other
+    voices (scripts/azure_audiobooks.py), which may not have every part."""
+    from flaskblog.i18n import gettext as _
+
+    data = manifest()
+    base = data.get('base', '')
+    found = []
+    own = parts(lang, slug)
+    if own:
+        human = bool(data.get('credits', {}).get(lang, {}).get(slug))
+        found.append({'id': 'default', 'label': _('Жива людина (LibriVox)') if human else _('Синтезатор (Piper)'),
+                      'credit': voice(lang, slug), 'parts': {part['number']: part for part in own}})
+    for voice_id, edition in sorted(data.get('editions', {}).get(lang, {}).get(slug, {}).items()):
+        numbered = {}
+        for part in edition.get('parts', []):
+            numbered[part['number']] = dict(part, url=base + part['file'])
+        if numbered:
+            found.append({'id': voice_id, 'label': edition.get('label', voice_id),
+                          'credit': edition.get('credit', ''), 'parts': numbered})
+    return found
+
+
 @functools.lru_cache(maxsize=16)
 def timing(file_name):
     """The sentences' timings of a part ([[piece, start, end, from, to]]), or []."""
@@ -72,8 +96,9 @@ def timing(file_name):
         return []
 
 
-def text(lang, slug, number):
-    """{pieces, sentences} of a part for the listening page, or None."""
+def text(lang, slug, number, voice_id=None):
+    """{pieces, sentences} of a part for the listening page, or None; the
+    timings are those of *voice_id* when it has this part."""
     from flaskblog import audiobook_text
 
     found = parts(lang, slug)
@@ -82,16 +107,28 @@ def text(lang, slug, number):
     pieces = audiobook_text.pieces(lang, slug, number)
     if pieces is None:
         return None
-    return {'pieces': pieces, 'sentences': timing(found[number - 1]['file'])}
+    file_name = found[number - 1]['file']
+    if voice_id and voice_id != 'default':
+        for edition in editions(lang, slug):
+            if edition['id'] == voice_id and number in edition['parts']:
+                file_name = edition['parts'][number]['file']
+    return {'pieces': pieces, 'sentences': timing(file_name)}
 
 
 def _published(name):
     """The manifest's entry of a file, or None."""
-    for works in manifest().get('works', {}).values():
+    data = manifest()
+    for works in data.get('works', {}).values():
         for found in works.values():
             for part in found:
                 if part.get('file') == name:
                     return part
+    for works in data.get('editions', {}).values():
+        for voices in works.values():
+            for edition in voices.values():
+                for part in edition.get('parts', []):
+                    if part.get('file') == name:
+                        return part
     return None
 
 
@@ -175,7 +212,17 @@ def page(lang, slug, title, author, labels, read_urls, text_urls=()):
     book = {'lang': lang, 'title': title, 'author': author, 'parts': items,
             'duration': clock(sum(item['seconds'] for item in items)), 'voice': voice(lang, slug),
             'human': bool(manifest().get('credits', {}).get(lang, {}).get(slug))}
+    # The voices: for each, the part at each place of the list (or None).
+    voices = []
+    for edition in editions(lang, slug):
+        voices.append({'id': edition['id'], 'label': edition['label'], 'credit': edition['credit'], 'parts': [
+            {'url': edition['parts'][index + 1]['url'], 'seconds': edition['parts'][index + 1].get('seconds', 0),
+             'proxy': url_for('audiobooks.audio', name=edition['parts'][index + 1]['file'])}
+            if index + 1 in edition['parts'] else None
+            for index in range(len(items))]})
+    book['voices'] = voices
     config = {'title': title, 'author': author, 'store': 'audiobook:{}:{}'.format(lang, slug),
+              'voices': voices,
               'artwork': url_for('static', filename='og-image.png', _external=True),
               'parts': [{'title': item['title'], 'url': item['url'], 'seconds': item['seconds'],
                          'text': item['text_url'], 'proxy': item['proxy']} for item in items],
@@ -183,5 +230,6 @@ def page(lang, slug, title, author, labels, read_urls, text_urls=()):
                           'resume': _('Ви зупинилися на «{part}», {time}. Натисніть ▶, щоб продовжити.'),
                           'error': _('Не вдалося завантажити звук. Перевірте інтернет і натисніть ▶ ще раз.'),
                           'loading': _('Завантаження тексту…'),
-                          'no_text': _('Текст цієї частини не вдалося завантажити.')}}
+                          'no_text': _('Текст цієї частини не вдалося завантажити.'),
+                          'other_voice': _('Цю частину цим голосом ще не озвучено: звучить {voice}.')}}
     return book, config
