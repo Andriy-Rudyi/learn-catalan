@@ -240,7 +240,7 @@ jobs:
       - name: Wait for the artifact to be listed
         run: sleep 45
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # The MP3s also in Cloudflare R2 (10 GB free, downloads not charged),
   # once its secrets are set: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID,
