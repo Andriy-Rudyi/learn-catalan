@@ -1194,8 +1194,10 @@ running until the new server is checked.
 
 ### An old laptop (VirtualBox)
 
-While Oracle has no room, the site can run on an old laptop at home that
-stays on (tried for: Windows 7 64-bit, Pentium N3710, 4 GB of memory). The
+While Oracle has no room, the site runs on an old laptop at home that
+stays on: the laptop is the main server until the Oracle server is caught,
+then the domain moves to Oracle and the laptop is switched off (Render stays
+as the fallback all along). Tried for: Windows 7 64-bit, Pentium N3710, 4 GB of memory). The
 database stays on Neon; the laptop only runs the site, in a virtual machine,
 and a Cloudflare Tunnel brings the visitors to it, so no router port is
 opened and the laptop's own files stay untouched.
