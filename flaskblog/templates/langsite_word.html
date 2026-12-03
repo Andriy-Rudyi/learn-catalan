@@ -4,9 +4,31 @@
 {% include "partials/langsite_search.html" %}
 <h1 lang="{{ lang_site.code }}">{{ entries[0].w }}</h1>
 {% for entry in entries %}
+{% set about = info(entry._n) if info else {'level': '', 'topics': [], 'dialects': []} %}
 <section class="mb-4">
-  {% if entries | length > 1 %}<h2 class="h5" lang="{{ lang_site.code }}">{{ entry.w }}</h2>{% endif %}
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    {% if entries | length > 1 %}<h2 class="h5" lang="{{ lang_site.code }}">{{ entry.w }}</h2>{% else %}<span></span>{% endif %}
+    {% if current_user.is_authenticated %}
+      {% if entry.k in saved %}
+        <span class="badge bg-body-secondary text-body-secondary">{{ _('у словнику') }}</span>
+      {% else %}
+        <form method="POST" action="{{ url_for('langsites.save_word', slug=lang_site.slug) }}">
+          {{ action_form.hidden_tag() }}
+          <input type="hidden" name="word" value="{{ entry.k }}">
+          <input type="hidden" name="pos" value="{{ entry.pos }}">
+          <button class="btn btn-sm btn-outline-info" type="submit" title="{{ _('Додати до мого словника') }}" aria-label="{{ _('Додати до мого словника') }}">+</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </div>
   {% include "partials/langsite_entry.html" %}
+  {% if about.level or about.topics or about.dialects %}
+  <div class="small text-muted">
+    {% for topic in about.topics %}{{ topic_label(topic) }} · {% endfor %}
+    {% for dialect in about.dialects %}{{ dialect_label(dialect) }} · {% endfor %}
+    {% if about.level %}<span title="{{ _('Приблизний рівень: за тим, наскільки слово поширене') }}">{{ about.level }}</span>{% endif %}
+  </div>
+  {% endif %}
 </section>
 {% endfor %}
 {% if sources %}<p class="small text-muted mt-4">{{ _('Джерела') }}: <span lang="en">{{ sources | join('; ') }}</span>.</p>{% endif %}

@@ -1,38 +1,49 @@
 {% extends "layout.html" %}
 {% from "partials/icons.html" import icon %}
+{#- The Catalan "My dictionary", and that of a language section, which
+    passes ``links`` (its own addresses), ``item_url`` and the examples. -#}
+{% set links = links if links is defined else {
+  'dictionary': url_for('vocabulary.dictionary'),
+  'all': url_for('vocabulary.my_dictionary'),
+  'learning': url_for('vocabulary.my_dictionary', status='learning'),
+  'known': url_for('vocabulary.my_dictionary', status='known'),
+  'add': url_for('vocabulary.add_my_word'),
+  'export': url_for('vocabulary.export_my_dictionary')} %}
 {% block content %}
+{% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
 <div class="my-dictionary">
   <div class="page-head">
     <div>
       <h1 class="mb-1">{{ _('Мій словник') }}</h1>
       <p class="text-muted mb-0">{{ _('Слова, які ви вчите. Позначайте вивчені й додавайте нотатки.') }}</p>
     </div>
-    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('vocabulary.dictionary') }}">{{ _('Загальний словник') }}</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ links.dictionary }}">{{ _('Загальний словник') }}</a>
   </div>
 
   <nav class="segmented" aria-label="{{ _('Фільтр') }}">
-    <a class="segmented-item{% if not status %} active{% endif %}" href="{{ url_for('vocabulary.my_dictionary') }}">
+    <a class="segmented-item{% if not status %} active{% endif %}" href="{{ links.all }}">
       {{ _('Усі') }} <span class="segmented-count">{{ counts.all }}</span>
     </a>
-    <a class="segmented-item{% if status == 'learning' %} active{% endif %}" href="{{ url_for('vocabulary.my_dictionary', status='learning') }}">
+    <a class="segmented-item{% if status == 'learning' %} active{% endif %}" href="{{ links.learning }}">
       {{ _('Вчу') }} <span class="segmented-count">{{ counts.learning }}</span>
     </a>
-    <a class="segmented-item{% if status == 'known' %} active{% endif %}" href="{{ url_for('vocabulary.my_dictionary', status='known') }}">
+    <a class="segmented-item{% if status == 'known' %} active{% endif %}" href="{{ links.known }}">
       {{ _('Знаю') }} <span class="segmented-count">{{ counts.known }}</span>
     </a>
   </nav>
 
   <details class="content-section add-word"{% if not counts.all or form.errors %} open{% endif %}>
     <summary>{{ _('Додати своє слово') }}</summary>
-    <form class="row g-2 align-items-end" method="POST" action="{{ url_for('vocabulary.add_my_word') }}" novalidate>
+    <form class="row g-2 align-items-end" method="POST" action="{{ links.add }}" novalidate>
       {{ form.hidden_tag() }}
       <div class="col-md-4">
-        {{ form.term.label(class="form-label small text-muted") }}
-        {{ form.term(class="form-control", placeholder="parlar") }}
+        {% if term_label is defined %}<label class="form-label small text-muted" for="term">{{ term_label }}</label>
+        {% else %}{{ form.term.label(class="form-label small text-muted") }}{% endif %}
+        {{ form.term(class="form-control", placeholder=term_example if term_example is defined else "parlar") }}
       </div>
       <div class="col-md-4">
         {{ form.translation.label(class="form-label small text-muted") }}
-        {{ form.translation(class="form-control", placeholder=_('говорити')) }}
+        {{ form.translation(class="form-control", placeholder=translation_example if translation_example is defined else _('говорити')) }}
       </div>
       <div class="col-md-4">
         {{ form.note.label(class="form-label small text-muted") }}
@@ -52,6 +63,8 @@
             <div class="my-word-term">
               {% if item.word %}
                 <a href="{{ url_for('vocabulary.word', slug=item.word.slug) }}">{{ item.display_term }}</a>
+              {% elif item_url is defined and item_url(item) %}
+                <a href="{{ item_url(item) }}"{% if lang_site is defined %} lang="{{ lang_site.code }}"{% endif %}>{{ item.display_term }}</a>
               {% else %}
                 {{ item.display_term }}
               {% endif %}
@@ -84,7 +97,7 @@
     </ul>
 
     <p class="small mt-3">
-      <a class="text-muted" href="{{ url_for('vocabulary.export_my_dictionary') }}">{{ _('Завантажити мій словник у CSV') }}</a>
+      <a class="text-muted" href="{{ links.export }}">{{ _('Завантажити мій словник у CSV') }}</a>
     </p>
   {% else %}
     <div class="empty-state">
@@ -93,8 +106,8 @@
         <p>{{ _('У цій категорії поки нічого немає.') }}</p>
       {% else %}
         <p>{{ _('Ваш словник порожній. Додайте слово вище або оберіть його') }}
-          <a href="{{ url_for('vocabulary.dictionary') }}">{{ _('у загальному словнику') }}</a>.</p>
-        <a class="btn btn-outline-info" href="{{ url_for('vocabulary.dictionary') }}">{{ _('Відкрити словник') }}</a>
+          <a href="{{ links.dictionary }}">{{ _('у загальному словнику') }}</a>.</p>
+        <a class="btn btn-outline-info" href="{{ links.dictionary }}">{{ _('Відкрити словник') }}</a>
       {% endif %}
     </div>
   {% endif %}

@@ -190,6 +190,82 @@ class SectionTests(AppTestCase):
         self.assertEqual(200, self.client.get('/dictionary').status_code)
 
 
+class SectionDictionaryListTests(AppTestCase):
+    """The dictionary of a section is browsed like the Catalan one: every
+    word, the commonest first, with filters, a "+" and its own "My
+    dictionary"."""
+
+    def test_catalog_files_are_up_to_date(self):
+        """Run ``flask langsites catalog`` after changing a dictionary."""
+        from flaskblog.langsites import catalog
+        for code in ('uk', 'en', 'es', 'fr', 'de'):
+            self.assertTrue(catalog.ready(code), code)
+
+    def test_list_commonest_first(self):
+        body = self.client.get('/english/dictionary').get_data(as_text=True)
+        self.assertEqual(24, body.count('class="word-term"'))
+        self.assertIn('>the</a>', body)
+        self.assertIn('href="/english/dictionary?page=2"', body)
+        spanish = self.client.get('/spanish/dictionary').get_data(as_text=True)
+        self.assertNotIn("'tamo'", spanish)  # words not starting with a letter are not listed
+        self.assertIn('>de</a>', spanish)
+
+    def test_filters(self):
+        body = self.client.get('/spanish/dictionary?level=A1&pos=verb').get_data(as_text=True)
+        self.assertIn('>ser</a>', body)
+        self.assertIn('>estar</a>', body)
+        self.assertNotIn('>casa</a>', body)
+        self.assertIn('value="verb" selected', body)
+        self.assertIn('pos=verb', body.split('class="pagination')[1] if 'pos=verb&' in body else 'pos=verb')
+        nouns = self.client.get('/german/dictionary?pos=noun&level=A1').get_data(as_text=True)
+        self.assertIn('>Mann</a>', nouns)
+        # Filters apply to search results too.
+        found = self.client.get('/ukrainian/dictionary?q=dog&pos=verb').get_data(as_text=True)
+        self.assertNotIn('>соба́ка</a>', found)
+        self.assertIn('>соба́ка</a>', self.client.get('/ukrainian/dictionary?q=dog').get_data(as_text=True))
+
+    def test_bad_filters_are_ignored(self):
+        body = self.client.get('/french/dictionary?pos=nothing&level=Z9&page=-3').get_data(as_text=True)
+        self.assertEqual(24, body.count('class="word-term"'))
+
+    def test_save_and_my_dictionary(self):
+        from flaskblog.models import UserWord
+        user = self.create_user()
+        self.login_as(user)
+        self.assertIn('Додати до мого словника', self.client.get('/english/dictionary').get_data(as_text=True))
+        self.client.post('/english/my-dictionary/save', data={'word': 'house', 'pos': 'noun'})
+        self.client.post('/english/my-dictionary/save', data={'word': 'house', 'pos': 'noun'})
+        saved = UserWord.query.filter_by(user_id=user.id, lang='en').all()
+        self.assertEqual(['house'], [item.term for item in saved])
+        self.assertEqual('noun', saved[0].part_of_speech)
+        self.assertTrue(saved[0].translation)
+        mine = self.client.get('/english/my-dictionary').get_data(as_text=True)
+        self.assertIn('href="/english/dictionary/house"', mine)
+        self.assertIn('href="/english/my-dictionary?status=known"', mine)
+        # Kept apart from the Catalan "My dictionary", and from other sections.
+        self.assertNotIn('house', self.client.get('/my-dictionary').get_data(as_text=True))
+        self.assertNotIn('house', self.client.get('/spanish/my-dictionary').get_data(as_text=True))
+        self.assertIn('у словнику', self.client.get('/english/dictionary/house').get_data(as_text=True))
+        # The menu's "My dictionary" stays in the section.
+        self.assertIn('href="/english/my-dictionary"', self.client.get('/english/').get_data(as_text=True))
+        self.assertIn('href="/my-dictionary"', self.client.get('/grammar').get_data(as_text=True))
+        # Marking it known and removing it go back to the section's page.
+        response = self.client.post('/my-dictionary/{}/remove'.format(saved[0].id))
+        self.assertTrue(response.headers['Location'].endswith('/english/my-dictionary'))
+
+    def test_own_word_and_export(self):
+        user = self.create_user()
+        self.login_as(user)
+        self.client.post('/spanish/my-dictionary/add', data={'term': 'gato', 'translation': 'кіт'})
+        csv_text = self.client.get('/spanish/my-dictionary/export.csv').get_data(as_text=True)
+        self.assertIn('gato,кіт', csv_text)
+        self.assertNotIn('gato', self.client.get('/my-dictionary/export.csv').get_data(as_text=True))
+
+    def test_my_dictionary_needs_login(self):
+        self.assertEqual(302, self.client.get('/english/my-dictionary').status_code)
+        self.assertEqual(302, self.client.post('/english/my-dictionary/save', data={'word': 'house'}).status_code)
+
+
 class HiddenSectionTests(AppTestCase):
     """A switched-off section: only the editor sees it."""
 

@@ -195,8 +195,8 @@
             {% if current_user.is_authenticated %}
               <li><a class="lc-menu-link{% if endpoint == 'users.account' %} active{% endif %}"
                      href="{{ url_for('users.account') }}">{{ icon('account') }}<span>{{ _('Моя сторінка') }}</span></a></li>
-              <li><a class="lc-menu-link{% if endpoint == 'vocabulary.my_dictionary' %} active{% endif %}"
-                     href="{{ url_for('vocabulary.my_dictionary') }}">{{ icon('my-dictionary') }}<span>{{ _('Мій словник') }}</span></a></li>
+              <li><a class="lc-menu-link{% if endpoint in ('vocabulary.my_dictionary', 'langsites.my_dictionary') %} active{% endif %}"
+                     href="{{ url_for('langsites.my_dictionary', slug=lang_site.slug) if in_section else url_for('vocabulary.my_dictionary') }}">{{ icon('my-dictionary') }}<span>{{ _('Мій словник') }}</span></a></li>
               <li class="lc-menu-sep" role="separator"></li>
             {% endif %}
             {% if in_section %}

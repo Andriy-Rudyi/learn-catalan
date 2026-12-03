@@ -84,7 +84,9 @@ class _Index(object):
     def read(self, position):
         with io.open(self.path, 'rb') as handle:
             handle.seek(self.offsets[position])
-            return json.loads(handle.readline().decode('utf-8'))
+            entry = json.loads(handle.readline().decode('utf-8'))
+        entry['_n'] = position  # its line, for the list of words (catalog.py)
+        return entry
 
     def positions(self, word_key):
         start = bisect.bisect_left(self.keys, word_key)

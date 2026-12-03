@@ -546,9 +546,16 @@ class UserWord(db.Model):
     note = db.Column(db.String(255), nullable=True)
     status = db.Column(db.String(10), nullable=False, default=STATUS_LEARNING)
     date_added = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    # A word of a language section (flaskblog/langsites): its language
+    # code ("en", "es"...) and part of speech; empty for Catalan words.
+    lang = db.Column(db.String(5), nullable=True, index=True)
+    part_of_speech = db.Column(db.String(20), nullable=True)
 
     __table_args__ = (
         db.UniqueConstraint('user_id', 'word_id', name='uq_user_word'),
+        db.Index('uq_user_section_word', 'user_id', 'lang', 'term', 'part_of_speech', unique=True,
+                 postgresql_where=db.text('lang IS NOT NULL'),
+                 sqlite_where=db.text('lang IS NOT NULL')),
     )
 
     @property

@@ -813,6 +813,25 @@ The extracts are kaikki.org's files made from the English Wiktionary
 `flask langsites build de <extract>` (German needs one; Spanish and French
 take one for the English meanings). They are not kept in the project.
 
+**The list of words.** Like the Catalan dictionary, a section's
+dictionary page lists every word, 24 a page, the commonest first, with
+filters for the part of speech and the level (topics and varieties of the
+language come next), a search box (the same search as before, the filters
+apply to its results too) and a "+" that adds the word to the section's own
+"My dictionary" (`/<section>/my-dictionary`: the user's words of that
+language, apart from the Catalan ones; the menu's "My dictionary" leads
+there inside a section). The list comes from `data/<code>/catalog.tsv`
+(`flaskblog/langsites/catalog.py`, written by `flask langsites catalog`):
+one line per word with its parts of speech and its rank in FrequencyWords
+(Hermit Dave, the subtitles of OpenSubtitles 2018, CC BY-SA 4.0), which
+gives an approximate level (A1 the 500 commonest words, then A2 to 1,200,
+B1 to 2,500, B2 to 5,000, C1 to 10,000, C2 to 20,000); an inflected form
+counts for its dictionary form. Words that do not start with a letter and
+proper names are left out of the list. On the server only arrays of about
+12 bytes a word are kept. The saved words are rows of `user_word` with
+`lang` (and `part_of_speech`) set; the Catalan pages only show the rows
+without it.
+
 **Word forms.** `flask langsites forms <code> <extract>` writes
 `langsites/data/<code>/forms.tsv` (`flaskblog/langsites/kaikki.py`): every
 inflected form of the section's words, sorted, with its dictionary forms

@@ -2,12 +2,19 @@
 
 import re
 
-from flask import Blueprint, abort, jsonify, render_template, request, url_for
+from flask import (Blueprint, Response, abort, flash, jsonify, redirect, render_template, request,
+                   url_for)
+from flask_login import current_user, login_required
+from flask_sqlalchemy.pagination import Pagination
 
-from flaskblog import audiobooks, sites
+from flaskblog import audiobooks, db, sites
 from flaskblog.i18n import get_locale, gettext as _
-from flaskblog.langsites import content as sections_content, conjugator, dictionary, reading
-from flaskblog.vocabulary.constants import part_of_speech_label
+from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
+                                 reading)
+from flaskblog.models import UserWord
+from flaskblog.vocabulary import service as vocabulary_service
+from flaskblog.vocabulary.constants import part_of_speech_label, topic_label
+from flaskblog.vocabulary.forms import ActionForm, UserWordForm, UserWordNoteForm
 from flaskblog.permissions import is_admin
 
 langsites = Blueprint('langsites', __name__)
@@ -144,14 +151,241 @@ def page(slug, page):
                            **_common(site))
 
 
+WORDS_PER_PAGE = 24
+
+# Varieties of each language in the dictionary filter (catalog.DIALECTS).
+_DIALECT_LABELS = {
+    'uk': 'британська', 'us': 'американська', 'au': 'австралійська', 'ca': 'канадська',
+    'ie': 'ірландська', 'scotland': 'шотландська',
+    'spain': 'Іспанія', 'latam': 'Латинська Америка', 'mexico': 'Мексика', 'argentina': 'Аргентина',
+    'caribbean': 'Карибський басейн', 'andes': 'Анди',
+    'france': 'Франція', 'quebec': 'Квебек', 'belgium': 'Бельгія', 'switzerland': 'Швейцарія',
+    'africa': 'Африка',
+    'germany': 'Німеччина', 'austria': 'Австрія', 'south': 'південь', 'north': 'північ',
+    'dialectal': 'діалектне', 'southwestern': 'південно-західне', 'western': 'західне',
+    'eastern': 'східне',
+}
+# An example word for the "add your own word" form.
+_EXAMPLE_WORD = {'uk': ('дім', 'house'), 'en': ('house', 'дім'), 'es': ('casa', 'дім'),
+                 'fr': ('maison', 'дім'), 'de': ('Haus', 'дім')}
+
+
+def dialect_label(code):
+    return _(_DIALECT_LABELS[code]) if code in _DIALECT_LABELS else code
+
+
+class _ListPage(Pagination):
+    """A page of a list that is not a database query, with the interface of
+    Flask-SQLAlchemy's (``items``, ``total``, ``iter_pages``...)."""
+
+    def __init__(self, fetch, page, per_page):
+        self._fetch = fetch
+        self._found = None
+        super().__init__(page=page, per_page=per_page, max_per_page=per_page, error_out=False)
+
+    def _query_items(self):
+        items, self._found = self._fetch(self._query_offset, self.per_page)
+        return items
+
+    def _query_count(self):
+        return self._found
+
+
+def _filters(site):
+    """The filters of the dictionary page from the address, checked."""
+    args = request.args
+    return {
+        'pos': args.get('pos') if args.get('pos') in catalog.PARTS_OF_SPEECH else None,
+        'level': args.get('level') if args.get('level') in catalog.LEVELS else None,
+        'topic': args.get('topic') if args.get('topic') in catalog.TOPICS else None,
+        'dialect': args.get('dialect') if args.get('dialect') in catalog.DIALECTS.get(site.code, ()) else None,
+    }
+
+
+def _card_translation(entries, languages):
+    """A short translation of a word for its card: in the first language of
+    *languages* that has one."""
+    for lang in languages:
+        texts = []
+        for entry in entries:
+            for text in dictionary.translations(entry, lang):
+                text = dictionary.item_word(text).replace('\u0301', '')
+                if len(text) > 70:  # a long English explanation: its beginning
+                    text = text[:67].rsplit(' ', 1)[0] + '…'
+                if text not in texts:
+                    texts.append(text)
+        if texts:
+            return lang, ', '.join(texts[:4])
+    return None, ''
+
+
+def _shown_entry(entries):
+    """The entry whose spelling stands for the word on its card: the one in
+    lower case where there is one (French "le", not the abbreviation "LE")."""
+    for entry in entries:
+        if catalog.plain(entry):
+            return entry
+    return entries[0]
+
+
+def _saved_terms(site):
+    """Keys of the words of this section the user saved."""
+    if not current_user.is_authenticated:
+        return set()
+    rows = db.session.query(UserWord.term).filter(
+        UserWord.user_id == current_user.id, UserWord.lang == site.code).all()
+    return {dictionary.key(term) for (term,) in rows}
+
+
+def _card(site, entries, languages, info, pos=None):
+    entries = catalog.ordered(entries, pos)
+    shown = entries[0]
+    lang, translation = _card_translation(entries, languages)
+    parts = catalog.main_parts(entries)
+    if pos in parts:
+        parts = [pos] + [part for part in parts if part != pos]
+    return {'k': shown['k'], 'w': shown['w'], 'pos': parts, 'g': shown.get('g'),
+            'save_pos': shown['pos'], 'translation': translation, 'translation_lang': lang,
+            'level': info['level'], 'topics': info['topics'], 'dialects': info['dialects']}
+
+
 @langsites.route(_PREFIX + '/dictionary')
 def dictionary_page(slug):
+    """The section's dictionary, like the Catalan one: every word, the
+    commonest first, with filters; or the results of a search."""
     site = _section(slug)
     query = (request.args.get('q') or '').strip()[:100]
-    entries, how = dictionary.search(site.code, query, _languages(site)) if query else ([], None)
+    filters = _filters(site)
+    page = max(request.args.get('page', 1, type=int), 1)
+    languages = _languages(site)
+    listing = catalog.load(site.code)
+    entries, how = dictionary.search(site.code, query, languages) if query else ([], None)
+    if query and listing is not None and any(filters.values()):
+        entries = [entry for entry in entries if listing.passes(entry['_n'], entry, **filters)]
+    words = None
+    if not query and listing is not None:
+        idx = dictionary.index(site.code)
+
+        def fetch(offset, limit):
+            positions, total = listing.page(offset, limit, **filters)
+            cards = []
+            for first in positions:
+                row = listing.row_of(first)
+                group = [idx.read(n) for n in range(first, first + listing.counts[row])]
+                cards.append(_card(site, group, languages, listing.info(first), filters['pos']))
+            return cards, total
+
+        words = _ListPage(fetch, page, WORDS_PER_PAGE)
+    present = listing.present() if listing is not None else {}
     return render_template('langsite_dictionary.html', title=_('Словник'), query=query,
-                           entries=entries, how=how, languages=_languages(site),
-                           words=dictionary.size(site.code), **_common(site))
+                           entries=entries, how=how, languages=languages, words=words,
+                           filters=filters, present=present, total=dictionary.size(site.code),
+                           listed=len(listing) if listing is not None else 0,
+                           saved=_saved_terms(site), action_form=ActionForm(),
+                           info=listing.info if listing is not None else None,
+                           dialect_label=dialect_label, topic_label=topic_label,
+                           level_source=catalog.FREQUENCY_SOURCE, **_common(site))
+
+
+def _translation_snapshot(site, entries):
+    lang, translation = _card_translation(entries, _languages(site))
+    return translation[:255]
+
+
+@langsites.route(_PREFIX + '/my-dictionary/save', methods=['POST'])
+@login_required
+def save_word(slug):
+    """Add a word of the section's dictionary to "My dictionary"."""
+    site = _section(slug)
+    form = ActionForm()
+    if not form.validate_on_submit():
+        abort(400)
+    word_key = dictionary.key(request.form.get('word', ''))
+    entries = dictionary.lookup(site.code, word_key)
+    if not entries:
+        abort(404)
+    pos = request.form.get('pos')
+    entry = next((entry for entry in entries if entry['pos'] == pos), _shown_entry(entries))
+    term = entry['w'].replace('\u0301', '')[:100]
+    existing = UserWord.query.filter_by(user_id=current_user.id, lang=site.code, term=term,
+                                        part_of_speech=entry['pos']).first()
+    if existing is None:
+        db.session.add(UserWord(user_id=current_user.id, lang=site.code, term=term,
+                                part_of_speech=entry['pos'],
+                                translation=_translation_snapshot(site, [entry]) or None))
+        db.session.commit()
+        flash(_('«{term}» додано до вашого словника.', term=term), 'success')
+    else:
+        flash(_('«{term}» вже є у вашому словнику.', term=term), 'info')
+    return redirect(request.referrer or url_for('langsites.dictionary_page', slug=site.slug))
+
+
+@langsites.route(_PREFIX + '/my-dictionary')
+@login_required
+def my_dictionary(slug):
+    """The user's own words of this language."""
+    site = _section(slug)
+    status = request.args.get('status') or ''
+    query = UserWord.query.filter_by(user_id=current_user.id, lang=site.code)
+    if status in (UserWord.STATUS_LEARNING, UserWord.STATUS_KNOWN):
+        query = query.filter(UserWord.status == status)
+    items = query.order_by(UserWord.date_added.desc()).all()
+    example = _EXAMPLE_WORD.get(site.code, ('', ''))
+    return render_template(
+        'my_dictionary.html', title=_('Мій словник'), items=items,
+        counts=vocabulary_service.user_word_counts(current_user.id, lang=site.code),
+        status=status, form=UserWordForm(), note_form=UserWordNoteForm(), action_form=ActionForm(),
+        links={
+            'dictionary': url_for('langsites.dictionary_page', slug=site.slug),
+            'all': url_for('langsites.my_dictionary', slug=site.slug),
+            'learning': url_for('langsites.my_dictionary', slug=site.slug, status='learning'),
+            'known': url_for('langsites.my_dictionary', slug=site.slug, status='known'),
+            'add': url_for('langsites.add_my_word', slug=site.slug),
+            'export': url_for('langsites.export_my_dictionary', slug=site.slug),
+        },
+        item_url=lambda item: url_for('langsites.word', slug=site.slug, word=dictionary.key(item.term))
+        if item.part_of_speech else None,
+        term_label=site.native, term_example=example[0], translation_example=example[1],
+        **_common(site))
+
+
+@langsites.route(_PREFIX + '/my-dictionary/add', methods=['POST'])
+@login_required
+def add_my_word(slug):
+    """Add a word of your own in this language."""
+    site = _section(slug)
+    form = UserWordForm()
+    if form.validate_on_submit():
+        term = form.term.data.strip()
+        entries = dictionary.lookup(site.code, term)
+        pos = entries[0]['pos'] if entries else None
+        duplicate = UserWord.query.filter(
+            UserWord.user_id == current_user.id, UserWord.lang == site.code,
+            db.func.lower(UserWord.term) == term.lower()).first()
+        if duplicate is None:
+            db.session.add(UserWord(user_id=current_user.id, lang=site.code, term=term[:100],
+                                    part_of_speech=pos, translation=form.translation.data.strip(),
+                                    note=form.note.data or None))
+            db.session.commit()
+            flash(_('«{term}» додано до вашого словника.', term=term), 'success')
+        else:
+            flash(_('«{term}» вже є у вашому словнику.', term=term), 'info')
+    else:
+        for errors in form.errors.values():
+            for error in errors:
+                flash(error, 'warning')
+    return redirect(url_for('langsites.my_dictionary', slug=site.slug))
+
+
+@langsites.route(_PREFIX + '/my-dictionary/export.csv')
+@login_required
+def export_my_dictionary(slug):
+    site = _section(slug)
+    items = (UserWord.query.filter_by(user_id=current_user.id, lang=site.code)
+             .order_by(UserWord.date_added.desc()).all())
+    return Response(vocabulary_service.export_user_words_csv(items),
+                    mimetype='text/csv; charset=utf-8',
+                    headers={'Content-Disposition': 'attachment; filename=my-dictionary-{}.csv'.format(site.code)})
 
 
 @langsites.route(_PREFIX + '/dictionary/<path:word>')
@@ -160,8 +394,11 @@ def word(slug, word):
     entries = dictionary.lookup(site.code, word)
     if not entries:
         abort(404)
+    listing = catalog.load(site.code)
     return render_template('langsite_word.html', title=entries[0]['w'].replace('́', ''),
-                           entries=entries, languages=_languages(site), **_common(site))
+                           entries=entries, languages=_languages(site), saved=_saved_terms(site),
+                           action_form=ActionForm(), info=listing.info if listing is not None else None,
+                           dialect_label=dialect_label, topic_label=topic_label, **_common(site))
 
 
 def _names():

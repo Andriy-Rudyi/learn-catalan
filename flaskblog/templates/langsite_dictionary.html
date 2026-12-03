@@ -1,28 +1,157 @@
 {% extends "layout.html" %}
+{#- The dictionary of a language section, with the look of the Catalan one
+    (dictionary.html): every word, the commonest first, with filters; or
+    the results of a search, each word in full. -#}
 {% block content %}
 {% include "partials/langsite_header.html" %}
-<h1>{{ _('Словник') }}</h1>
-{% include "partials/langsite_search.html" %}
-{% if query %}
-  {% if entries %}
-    {% if how == 'prefix' %}
-    <p class="text-muted">{{ _('Слова, що починаються з «{query}»', query=query) }}:</p>
-    {% elif how == 'translation' %}
-    <p class="text-muted">{{ _('Слова з перекладом «{query}»', query=query) }}:</p>
+{% macro save_button(word_key, pos) -%}
+  {% if current_user.is_authenticated %}
+    {% if word_key in saved %}
+      <span class="badge bg-body-secondary text-body-secondary align-self-center">{{ _('у словнику') }}</span>
+    {% else %}
+      <form method="POST" action="{{ url_for('langsites.save_word', slug=lang_site.slug) }}">
+        {{ action_form.hidden_tag() }}
+        <input type="hidden" name="word" value="{{ word_key }}">
+        <input type="hidden" name="pos" value="{{ pos }}">
+        <button class="btn btn-sm btn-outline-info" type="submit" title="{{ _('Додати до мого словника') }}" aria-label="{{ _('Додати до мого словника') }}">+</button>
+      </form>
     {% endif %}
-    <ul class="list-unstyled">
-      {% for entry in entries %}
-      <li class="mb-3">
-        <a class="h5" href="{{ url_for('langsites.word', slug=lang_site.slug, word=entry.k) }}" lang="{{ lang_site.code }}">{{ entry.w }}</a>
-        {% include "partials/langsite_entry.html" %}
-      </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p>{{ _('Для «{query}» нічого не знайдено.', query=query) }}</p>
   {% endif %}
-{% else %}
-  <p class="text-muted">{{ plural(words, ('слово', 'слова', 'слів'), ('word', 'words')) }}.</p>
-{% endif %}
-{% if sources %}<p class="small text-muted mt-4">{{ _('Джерела') }}: <span lang="en">{{ sources | join('; ') }}</span>.</p>{% endif %}
+{%- endmacro %}
+{% macro meta(pos_list, level, topics, dialects) -%}
+  <div class="word-meta">
+    {% for pos in pos_list %}<span>{{ part_of_speech_label(pos) }}</span>{% endfor %}
+    {% for topic in topics %}<span>{{ topic_label(topic) }}</span>{% endfor %}
+    {% for dialect in dialects %}<span>{{ dialect_label(dialect) }}</span>{% endfor %}
+    {% if level %}<span title="{{ _('Приблизний рівень: за тим, наскільки слово поширене') }}">{{ level }}</span>{% endif %}
+  </div>
+{%- endmacro %}
+<div class="dictionary">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+    <h1 class="mb-0">{{ _('Словник') }}</h1>
+    {% if current_user.is_authenticated %}
+      <a class="btn btn-sm btn-outline-info" href="{{ url_for('langsites.my_dictionary', slug=lang_site.slug) }}">{{ _('Мій словник') }}</a>
+    {% endif %}
+  </div>
+  {% set filtering = filters.pos or filters.level or filters.topic or filters.dialect %}
+  {% if query %}
+    <p class="search-summary mb-2">{{ _('Результати для «{query}»', query=query) }}: <strong>{{ entries | length }}</strong></p>
+  {% else %}
+    <p class="text-muted">
+      <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span>: {{ plural(total, ('слово', 'слова', 'слів'), ('word', 'words')) }}.
+      {{ _('Найуживаніші слова першими.') }}
+    </p>
+  {% endif %}
+
+  <button class="btn btn-sm btn-outline-secondary d-md-none mb-3" type="button"
+          data-bs-toggle="collapse" data-bs-target="#dictFilters"
+          aria-expanded="{{ 'false' if query and not filtering else 'true' }}" aria-controls="dictFilters">
+    {{ _('Фільтри') }}
+  </button>
+  <form class="row g-2 align-items-end mb-4 collapse d-md-flex{% if not query or filtering %} show{% endif %}" id="dictFilters"
+        method="GET" action="{{ url_for('langsites.dictionary_page', slug=lang_site.slug) }}" role="search">
+    <div class="col-md-6">
+      <label class="form-label small text-muted" for="dict-q">{{ _('Пошук') }}</label>
+      <input class="form-control" type="search" id="dict-q" name="q" value="{{ query or '' }}" maxlength="100"
+             placeholder="{{ _('Слово цією мовою або перекладом') }}">
+    </div>
+    {% if present.topics %}
+    <div class="col-md-6">
+      <label class="form-label small text-muted" for="dict-topic">{{ _('Тема') }}</label>
+      <select class="form-select" id="dict-topic" name="topic">
+        <option value="">{{ _('Усі теми') }}</option>
+        {% for topic in present.topics %}<option value="{{ topic }}"{% if filters.topic == topic %} selected{% endif %}>{{ topic_label(topic) }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    <div class="col-6 col-md-3">
+      <label class="form-label small text-muted" for="dict-level">{{ _('Рівень') }}</label>
+      <select class="form-select" id="dict-level" name="level">
+        <option value="">{{ _('Усі рівні') }}</option>
+        {% for level in present.levels or () %}<option value="{{ level }}"{% if filters.level == level %} selected{% endif %}>{{ level }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label small text-muted" for="dict-pos">{{ _('Частина мови') }}</label>
+      <select class="form-select" id="dict-pos" name="pos">
+        <option value="">{{ _('Усі частини мови') }}</option>
+        {% for pos in present.pos or () %}<option value="{{ pos }}"{% if filters.pos == pos %} selected{% endif %}>{{ part_of_speech_label(pos) }}</option>{% endfor %}
+      </select>
+    </div>
+    {% if present.dialects %}
+    <div class="col-md-4">
+      <label class="form-label small text-muted" for="dict-dialect">{{ _('Варіант мови') }}</label>
+      <select class="form-select" id="dict-dialect" name="dialect">
+        <option value="">{{ _('Усі варіанти') }}</option>
+        {% for dialect in present.dialects %}<option value="{{ dialect }}"{% if filters.dialect == dialect %} selected{% endif %}>{{ dialect_label(dialect) }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    <div class="col-md-2">
+      <button class="btn btn-outline-info w-100" type="submit">{{ _('Знайти') }}</button>
+    </div>
+  </form>
+
+  {% if query %}
+    {% if entries %}
+      {% if how == 'prefix' %}
+      <p class="text-muted">{{ _('Слова, що починаються з «{query}»', query=query) }}:</p>
+      {% elif how == 'translation' %}
+      <p class="text-muted">{{ _('Слова з перекладом «{query}»', query=query) }}:</p>
+      {% endif %}
+      <ul class="list-unstyled">
+        {% for entry in entries %}
+        {% set about = info(entry._n) if info else {'level': '', 'topics': [], 'dialects': []} %}
+        <li class="mb-3">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <a class="h5" href="{{ url_for('langsites.word', slug=lang_site.slug, word=entry.k) }}" lang="{{ lang_site.code }}">{{ entry.w }}</a>
+            {{ save_button(entry.k, entry.pos) }}
+          </div>
+          {% if about.level or about.topics or about.dialects %}{{ meta([], about.level, about.topics, about.dialects) }}{% endif %}
+          {% include "partials/langsite_entry.html" %}
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>{{ _('Для «{query}» нічого не знайдено.', query=query) }}</p>
+    {% endif %}
+  {% elif words is not none %}
+    {% if words.items %}
+      <div class="row">
+        {% for card in words.items %}
+          <div class="col-md-6">
+            <div class="word-card{% if card.dialects %} word-regional{% endif %}">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <a class="word-term" href="{{ url_for('langsites.word', slug=lang_site.slug, word=card.k) }}" lang="{{ lang_site.code }}">{{ card.w }}</a>
+                  {% if card.g %}<span class="text-muted small">({{ gender_text(card.g) }})</span>{% endif %}
+                  <div class="word-translation"{% if card.translation_lang %} lang="{{ card.translation_lang }}"{% endif %}>{{ card.translation }}</div>
+                </div>
+                {{ save_button(card.k, card.save_pos) }}
+              </div>
+              {{ meta(card.pos, card.level, card.topics, card.dialects) }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="pagination d-flex justify-content-center mt-4">
+        {% for page_num in words.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+          {% if page_num %}
+            <a class="btn mb-4 {% if words.page == page_num %}btn-outline-info{% else %}btn-outline-link{% endif %}"
+               href="{{ url_for('langsites.dictionary_page', slug=lang_site.slug, page=page_num, pos=filters.pos, level=filters.level, topic=filters.topic, dialect=filters.dialect) }}">{{ page_num }}</a>
+          {% else %}
+            <span class="btn mb-4 disabled">…</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-secondary">{{ _('За цим запитом слів не знайдено.') }}</div>
+    {% endif %}
+  {% endif %}
+  <p class="small text-muted mt-4">
+    {% if sources %}{{ _('Джерела') }}: <span lang="en">{{ sources | join('; ') }}</span>.{% endif %}
+    {{ _('Рівні приблизні: за тим, наскільки слово поширене') }} (<span lang="en">{{ level_source }}</span>).
+  </p>
+</div>
 {% endblock %}

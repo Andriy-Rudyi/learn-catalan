@@ -264,7 +264,7 @@ def export_dictionary():
 @login_required
 def my_dictionary():
     status = request.args.get('status') or ''
-    query = UserWord.query.filter_by(user_id=current_user.id)
+    query = UserWord.query.filter_by(user_id=current_user.id, lang=None)
     if status in (UserWord.STATUS_LEARNING, UserWord.STATUS_KNOWN):
         query = query.filter(UserWord.status == status)
     items = query.order_by(UserWord.date_added.desc()).all()
@@ -339,6 +339,17 @@ def add_my_word():
     return redirect(url_for('vocabulary.my_dictionary'))
 
 
+def _my_dictionary_of(item):
+    """The "My dictionary" page an entry belongs to: the Catalan one, or
+    that of its language section."""
+    if item.lang:
+        from flaskblog import sites
+        site = next((site for site in sites.SECTIONS if site.code == item.lang), None)
+        if site is not None:
+            return url_for('langsites.my_dictionary', slug=site.slug)
+    return url_for('vocabulary.my_dictionary')
+
+
 def _own_word_or_404(item_id):
     item = UserWord.query.get_or_404(item_id)
     if item.user_id != current_user.id:
@@ -356,7 +367,7 @@ def remove_my_word(item_id):
     db.session.delete(item)
     db.session.commit()
     flash(_('Слово вилучено з вашого словника.'), 'success')
-    return redirect(url_for('vocabulary.my_dictionary'))
+    return redirect(_my_dictionary_of(item))
 
 
 @vocabulary.route('/my-dictionary/<int:item_id>/status', methods=['POST'])
@@ -371,7 +382,7 @@ def toggle_my_word(item_id):
         UserWord.STATUS_LEARNING if item.is_known else UserWord.STATUS_KNOWN
     )
     db.session.commit()
-    return redirect(request.referrer or url_for('vocabulary.my_dictionary'))
+    return redirect(request.referrer or _my_dictionary_of(item))
 
 
 @vocabulary.route('/my-dictionary/<int:item_id>/note', methods=['POST'])
@@ -383,14 +394,14 @@ def edit_my_note(item_id):
         item.note = form.note.data or None
         db.session.commit()
         flash(_('Нотатку збережено.'), 'success')
-    return redirect(url_for('vocabulary.my_dictionary'))
+    return redirect(_my_dictionary_of(item))
 
 
 @vocabulary.route('/my-dictionary/export.csv')
 @login_required
 def export_my_dictionary():
     items = (
-        UserWord.query.filter_by(user_id=current_user.id)
+        UserWord.query.filter_by(user_id=current_user.id, lang=None)
         .order_by(UserWord.date_added.desc())
         .all()
     )

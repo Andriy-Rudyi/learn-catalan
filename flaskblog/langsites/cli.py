@@ -33,6 +33,24 @@ def translations_command(codes):
         click.echo('{}: {} рядків.'.format(code, dictionary.write_translations(code)))
 
 
+@langsites_cli.command('catalog')
+@click.argument('codes', nargs=-1)
+@click.option('--frequencies', type=click.Path(file_okay=False), default=None,
+              help='Folder for the frequency lists (downloaded there when missing).')
+def catalog_command(codes, frequencies):
+    """Rewrite catalog.tsv (the list of words, with levels) of the given
+    sections, or of every section with a dictionary."""
+    import os
+    import tempfile
+    from flaskblog.langsites import catalog
+    folder = frequencies or os.path.join(tempfile.gettempdir(), 'frequency-words')
+    os.makedirs(folder, exist_ok=True)
+    codes = codes or sorted(name for name in os.listdir(dictionary.DATA_DIR) if dictionary.available(name))
+    for code in codes:
+        listed = catalog.write_catalog(code, catalog.download_frequencies(code, folder))
+        click.echo('{}: {} слів у списку.'.format(code, listed))
+
+
 @langsites_cli.command('import-play')
 @click.argument('xml_path', type=click.Path(exists=True, dir_okay=False))
 @click.argument('code')

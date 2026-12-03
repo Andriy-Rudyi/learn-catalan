@@ -220,9 +220,10 @@ def suggestions(prefix, limit=8):
     return words
 
 
-def user_word_counts(user_id):
-    """How many words someone has in "My dictionary": all, learning, known."""
-    words = UserWord.query.filter_by(user_id=user_id)
+def user_word_counts(user_id, lang=None):
+    """How many words someone has in "My dictionary": all, learning, known
+    (Catalan, or the words of the language section *lang*)."""
+    words = UserWord.query.filter_by(user_id=user_id, lang=lang)
     return {
         'all': words.count(),
         'learning': words.filter(UserWord.status == UserWord.STATUS_LEARNING).count(),
