@@ -498,6 +498,7 @@ MESSAGES = {
     'Дійові особи': 'Personnages',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Cliquez sur un mot : traduction, forme et synonymes.',
     'Сцени': 'Scènes',
+    'Сервіс розпізнавання зараз перевантажений. Спробуйте за кілька хвилин.': 'Le service de lecture est surchargé en ce moment. Réessayez dans quelques minutes.',
     'Це не схоже на фото. Підходять JPG, PNG або WEBP.': 'Ce n’est pas une photo. JPG, PNG ou WEBP conviennent.',
     'Забагато фото за короткий час. Спробуйте за хвилину.': 'Trop de photos en peu de temps. Réessayez dans une minute.',
     'Не вдалося розпізнати фото. Спробуйте пізніше.': 'Impossible de lire la photo. Réessayez plus tard.',

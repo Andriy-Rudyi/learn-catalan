@@ -7,7 +7,8 @@ its translation where the notes give one), and the answer, JSON, is
 checked. Nothing of the photo is kept.
 
 Settings: GEMINI_API_KEY (Google AI Studio), GEMINI_MODEL (default
-"gemini-flash-latest"). On Google's free tier the photos may be used to
+"gemini-flash-latest"); when that model is busy or slow, FALLBACK_MODELS
+are tried in turn. On Google's free tier the photos may be used to
 improve Google's products: the upload page says so.
 """
 
@@ -86,8 +87,18 @@ def shrink(data):
     return out.getvalue()
 
 
-def _ask(jpeg):
-    """The JSON answer of Gemini for a photo (separate, for the tests)."""
+# Tried in turn when a model is busy (503), over its limit (429) or slow:
+# the one set in GEMINI_MODEL first. Each gets its share of about 100
+# seconds, so that the whole request ends before the server gives up (120).
+FALLBACK_MODELS = ('gemini-flash-lite-latest', 'gemini-2.5-flash')
+TIMEOUTS = (45, 30, 25)
+
+
+class _Busy(Exception):
+    """This model cannot answer now: try the next one."""
+
+
+def _ask_model(model, jpeg, timeout):
     config = current_app.config
     body = {
         'contents': [{'parts': [
@@ -98,24 +109,39 @@ def _ask(jpeg):
                              'temperature': 0},
     }
     request = urllib.request.Request(
-        API.format(config.get('GEMINI_MODEL') or DEFAULT_MODEL),
-        data=json.dumps(body).encode('utf-8'),
+        API.format(model), data=json.dumps(body).encode('utf-8'),
         headers={'Content-Type': 'application/json', 'x-goog-api-key': config['GEMINI_API_KEY']})
     try:
-        with urllib.request.urlopen(request, timeout=90) as reply:
+        with urllib.request.urlopen(request, timeout=timeout) as reply:
             answer = json.loads(reply.read().decode('utf-8'))
     except urllib.error.HTTPError as error:
-        current_app.logger.warning('Gemini: HTTP %s %s', error.code, error.read()[:300])
-        if error.code == 429:
-            raise ScanError(_('Забагато фото за короткий час. Спробуйте за хвилину.'))
+        current_app.logger.warning('Gemini %s: HTTP %s %s', model, error.code, error.read()[:300])
+        if error.code in (429, 500, 503, 504):
+            raise _Busy(error.code)
         raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
-    except (urllib.error.URLError, OSError, ValueError) as error:
-        current_app.logger.warning('Gemini: %s', error)
+    except (urllib.error.URLError, OSError) as error:  # a timeout among them
+        current_app.logger.warning('Gemini %s: %s', model, error)
+        raise _Busy(str(error))
+    except ValueError:
         raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
     try:
         return json.loads(answer['candidates'][0]['content']['parts'][0]['text'])
     except (KeyError, IndexError, TypeError, ValueError):
-        raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
+        current_app.logger.warning('Gemini %s: unexpected answer %s', model, str(answer)[:300])
+        raise _Busy('no text')
+
+
+def _ask(jpeg):
+    """The JSON answer of Gemini for a photo: from the first model that
+    answers (separate, for the tests)."""
+    first = current_app.config.get('GEMINI_MODEL') or DEFAULT_MODEL
+    models = [first] + [model for model in FALLBACK_MODELS if model != first]
+    for model, timeout in zip(models, TIMEOUTS):
+        try:
+            return _ask_model(model, jpeg, timeout)
+        except _Busy:
+            continue
+    raise ScanError(_('Сервіс розпізнавання зараз перевантажений. Спробуйте за кілька хвилин.'))
 
 
 def _clean(text, limit):

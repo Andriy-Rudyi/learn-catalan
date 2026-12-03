@@ -157,3 +157,45 @@ class PhotoNotesTests(AppTestCase):
     def test_without_key(self):
         self.app.config['GEMINI_API_KEY'] = None
         self.assertIn('ще не налаштоване', self.client.get('/my-notes/photo').get_data(as_text=True))
+
+
+class GeminiFallbackTests(AppTestCase):
+    """A busy model (503) or a slow one: the next model is asked."""
+
+    def _reply(self, text):
+        import io
+        import json
+        body = {'candidates': [{'content': {'parts': [{'text': json.dumps(text)}]}}]}
+
+        class Reply(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+        return Reply(json.dumps(body).encode('utf-8'))
+
+    def test_next_model_when_busy(self):
+        import io
+        import socket
+        import urllib.error
+        from unittest import mock
+        from flaskblog.notes import scan
+        busy = urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{"error": "high demand"}'))
+        good = self._reply({'title': 't', 'text': 'hola', 'words': []})
+        with mock.patch('urllib.request.urlopen', side_effect=[busy, socket.timeout('slow'), good]) as opened:
+            found = scan._ask(b'jpeg')
+        self.assertEqual('hola', found['text'])
+        models = [call.args[0].full_url.split('/models/')[1].split(':')[0] for call in opened.call_args_list]
+        self.assertEqual(['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'], models)
+
+    def test_all_busy(self):
+        import io
+        import urllib.error
+        from unittest import mock
+        from flaskblog.notes import scan
+        errors = [urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{}')) for _ in range(3)]
+        with mock.patch('urllib.request.urlopen', side_effect=errors):
+            with self.assertRaises(scan.ScanError) as caught:
+                scan._ask(b'jpeg')
+        self.assertIn('перевантажений', str(caught.exception))
