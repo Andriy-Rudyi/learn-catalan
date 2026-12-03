@@ -30,6 +30,7 @@ import array
 import functools
 import io
 import os
+import re
 import urllib.request
 
 from flaskblog.langsites import dictionary
@@ -216,6 +217,178 @@ def write_catalog(code, frequency_file=None, topics=None, dialects=None):
                 ','.join(sorted(row['topics'])), ','.join(sorted(row['dialects']))))
     load.cache_clear()
     return len(rows)
+
+
+# -- topics and varieties ----------------------------------------------------------------------
+
+# Wiktionary's topics (the fields a meaning belongs to) -> the site's topics.
+_WIKTIONARY_TOPICS = {
+    'food': ('food', 'cooking', 'beverages', 'drinks', 'gastronomy', 'baking', 'culinary',
+             'alcoholic-beverages', 'wine', 'oenology', 'confectionery'),
+    'body': ('anatomy', 'medicine', 'physiology', 'pathology', 'health', 'dentistry',
+             'pharmacology', 'diseases', 'surgery', 'cardiology', 'ophthalmology'),
+    'animals': ('zoology', 'ornithology', 'ichthyology', 'entomology', 'mammalogy', 'herpetology',
+                'animals', 'birds', 'fish', 'insects', 'veterinary'),
+    'nature': ('botany', 'geology', 'geography', 'meteorology', 'weather', 'ecology',
+               'mineralogy', 'mycology', 'oceanography', 'climatology'),
+    'work': ('business', 'economics', 'law', 'education', 'employment', 'industry', 'agriculture',
+             'management', 'accounting', 'manufacturing'),
+    'shopping': ('commerce', 'trading', 'money', 'finance', 'banking', 'retail', 'numismatics'),
+    'city': ('architecture', 'urbanism', 'roads', 'railways', 'automotive', 'vehicles'),
+    'travel': ('travel', 'tourism', 'nautical', 'aviation', 'aeronautics', 'transport'),
+    'clothes': ('clothing', 'fashion', 'textiles', 'sewing', 'footwear'),
+    'home': ('furniture', 'household', 'housekeeping', 'gardening'),
+    'leisure': ('sports', 'games', 'hobbies', 'music', 'entertainment', 'video-games', 'ball-games',
+                'soccer', 'football', 'martial-arts', 'card-games', 'chess', 'film', 'television',
+                'dance', 'theater', 'cycling', 'tennis', 'basketball', 'baseball', 'golf'),
+    'society': ('politics', 'government', 'military', 'war', 'religion', 'sociology', 'history',
+                'nobility', 'monarchy', 'crime', 'christianity', 'islam', 'judaism'),
+    'communication': ('linguistics', 'grammar', 'media', 'journalism', 'publishing', 'broadcasting',
+                      'telecommunications', 'computing', 'internet', 'telephony', 'writing'),
+    'feelings': ('psychology', 'emotions', 'psychiatry'),
+    'time': ('calendar', 'chronology', 'time', 'horology'),
+    'numbers': ('mathematics', 'arithmetic', 'geometry', 'algebra', 'statistics'),
+    'colors': ('colors', 'colours'),
+    'family': ('kinship', 'family', 'genealogy'),
+}
+_TOPIC_OF = {name: topic for topic, names in _WIKTIONARY_TOPICS.items() for name in names}
+
+# Wiktionary's regional labels -> the varieties of catalog.DIALECTS.
+_REGIONS = {
+    'en': {'UK': ('uk',), 'British': ('uk',), 'England': ('uk',), 'US': ('us',), 'American': ('us',),
+           'Australia': ('au',), 'Australian': ('au',), 'New-Zealand': ('au',), 'Canada': ('ca',),
+           'Canadian': ('ca',), 'Ireland': ('ie',), 'Irish': ('ie',), 'Scotland': ('scotland',),
+           'Scottish': ('scotland',)},
+    'es': {'Spain': ('spain',), 'Canary-Islands': ('spain',), 'Andalusia': ('spain',),
+           'Aragon': ('spain',), 'Asturias': ('spain',), 'Navarre': ('spain',), 'Galicia': ('spain',),
+           'Catalonia': ('spain',), 'Valencia': ('spain',), 'Madrid': ('spain',),
+           'Latin-America': ('latam',), 'South-America': ('latam',), 'Central-America': ('latam',),
+           'North-America': ('latam',), 'Americas': ('latam',),
+           'Mexico': ('mexico', 'latam'), 'Rioplatense': ('argentina', 'latam'),
+           'Argentina': ('argentina', 'latam'), 'Uruguay': ('argentina', 'latam'),
+           'Paraguay': ('argentina', 'latam'), 'Caribbean': ('caribbean', 'latam'),
+           'Cuba': ('caribbean', 'latam'), 'Puerto-Rico': ('caribbean', 'latam'),
+           'Dominican-Republic': ('caribbean', 'latam'), 'Venezuela': ('caribbean', 'latam'),
+           'Peru': ('andes', 'latam'), 'Bolivia': ('andes', 'latam'), 'Ecuador': ('andes', 'latam'),
+           'Colombia': ('andes', 'latam'), 'Chile': ('andes', 'latam'),
+           'Guatemala': ('latam',), 'Honduras': ('latam',), 'El-Salvador': ('latam',),
+           'Nicaragua': ('latam',), 'Costa-Rica': ('latam',), 'Panama': ('latam',)},
+    'fr': {'France': ('france',), 'Paris': ('france',), 'Southern-France': ('france',),
+           'Quebec': ('quebec',), 'Canada': ('quebec',), 'Acadia': ('quebec',),
+           'Louisiana': ('quebec',), 'Belgium': ('belgium',), 'Switzerland': ('switzerland',),
+           'Africa': ('africa',), 'West-Africa': ('africa',), 'Ivory-Coast': ('africa',),
+           'Senegal': ('africa',), 'Cameroon': ('africa',), 'Congo': ('africa',),
+           'Democratic-Republic-of-the-Congo': ('africa',), 'Maghreb': ('africa',),
+           'Algeria': ('africa',), 'Morocco': ('africa',), 'Tunisia': ('africa',),
+           'Mali': ('africa',), 'Burkina-Faso': ('africa',), 'Benin': ('africa',),
+           'Togo': ('africa',), 'Gabon': ('africa',), 'Madagascar': ('africa',)},
+    'de': {'Germany': ('germany',), 'Austria': ('austria',), 'Austrian': ('austria',),
+           'Switzerland': ('switzerland',), 'Swiss': ('switzerland',),
+           'Southern-Germany': ('south', 'germany'), 'Bavaria': ('south', 'germany'),
+           'Swabia': ('south', 'germany'), 'Baden-Württemberg': ('south', 'germany'),
+           'South-Tyrol': ('south',), 'Northern-Germany': ('north', 'germany'),
+           'Berlin': ('north', 'germany'), 'Hamburg': ('north', 'germany')},
+    'uk': {'Southwestern': ('southwestern',), 'Western': ('western',), 'Galicia': ('western',),
+           'Eastern': ('eastern',)},
+}
+
+
+# Names of people and places, described in English ("a surname", "a town
+# in..."): they take no topic (the Catalan "cognom", surname, is a greeting word).
+_NAME_GLOSS = re.compile(
+    r'\b(surname|given name|placename|place name|nickname|hypocorism|toponym|'
+    r'(a|an|the) (town|village|city|municipality|river|province|region|commune|county|district|'
+    r'island|mountain|lake|state|country|capital|department|parish|hamlet|neighbourhood|'
+    r'neighborhood|suburb|locality|barrio|valley|company|brand|band|team))\b', re.I)
+
+
+def _is_name(entry):
+    senses = entry.get('senses') or ()
+    gloss = senses[0].get('en', '') if senses else ''
+    return bool(entry.get('proper') or _NAME_GLOSS.search(gloss))
+
+
+def _catalan_topics():
+    """{Catalan word: topic} from the curated Catalan dictionary (not
+    "culture": Catalan culture)."""
+    import csv
+    found = {}
+    data = os.path.join(os.path.dirname(dictionary.DATA_DIR), '..', 'vocabulary', 'data', 'words.csv')
+    with io.open(data, encoding='utf-8') as handle:
+        for row in csv.DictReader(handle):
+            if row.get('topic') and row['topic'] != 'culture':
+                found.setdefault(dictionary.key(row['term']), row['topic'])
+    return found
+
+
+def section_topics_and_dialects(code, wiktionary_file=None):
+    """({(key, pos): topics}, {(key, pos): varieties}) for a section: topics
+    from the Catalan words its entries translate into (directly, or through
+    the English dictionary for German and French), and from Wiktionary's
+    fields; varieties from Wiktionary's regional labels (Ukrainian: also
+    the labels kept in the dictionary)."""
+    import json
+    catalan = _catalan_topics()
+    english = dictionary.index('en') if code != 'en' and dictionary.available('en') else None
+    topics, dialects = {}, {}
+
+    def catalan_topics_of(entry):
+        found = set()
+        for item in entry.get('ca', ()):
+            topic = catalan.get(dictionary.key(dictionary.item_word(item)))
+            if topic:
+                found.add(topic)
+        return found
+
+    with io.open(dictionary.path(code), encoding='utf-8') as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            entry = json.loads(line)
+            name = (entry['k'], entry['pos'])
+            if _is_name(entry):
+                continue
+            found = catalan_topics_of(entry)
+            if not found and english is not None:
+                # Through English: the first meaning's words, when the English
+                # dictionary has them with the same part of speech.
+                texts = [item_word for item_word in (dictionary.item_word(item) for item in entry.get('en', ()))]
+                senses = entry.get('senses') or ()
+                if senses:
+                    texts.append(senses[0].get('en', ''))
+                for phrase in sorted(dictionary._phrases(texts[:2]), key=len)[:2]:
+                    for n in english.positions(phrase):
+                        other = english.read(n)
+                        if other['pos'] == entry['pos'] and not _is_name(other):
+                            found |= catalan_topics_of(other)
+            if found:
+                topics[name] = found
+            if code == 'uk' and entry.get('senses'):
+                # Regional only when every meaning is ("під" has one dialectal meaning).
+                labels = None
+                for sense in entry['senses']:
+                    own = set(sense.get('tags') or ())
+                    labels = own if labels is None else labels & own
+                regional = {'dialectal'} if 'dialectal' in labels else set()
+                for label in labels:
+                    regional.update(_REGIONS['uk'].get(label, ()))
+                if regional:
+                    dialects[name] = regional
+    if wiktionary_file and os.path.exists(wiktionary_file):
+        regions = _REGIONS.get(code, {})
+        with io.open(wiktionary_file, encoding='utf-8') as handle:
+            for line in handle:
+                item = json.loads(line)
+                name = (dictionary.key(item['k']), item['pos'])
+                mapped = {_TOPIC_OF[topic] for topic in item.get('topics', ()) if topic in _TOPIC_OF}
+                if mapped:
+                    topics.setdefault(name, set()).update(mapped)
+                varieties = set()
+                for tag in item.get('tags', ()):
+                    varieties.update(regions.get(tag, ()))
+                if varieties:
+                    dialects.setdefault(name, set()).update(varieties)
+    return topics, dialects
 
 
 def ready(code):

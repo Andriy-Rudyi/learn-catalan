@@ -37,9 +37,12 @@ def translations_command(codes):
 @click.argument('codes', nargs=-1)
 @click.option('--frequencies', type=click.Path(file_okay=False), default=None,
               help='Folder for the frequency lists (downloaded there when missing).')
-def catalog_command(codes, frequencies):
-    """Rewrite catalog.tsv (the list of words, with levels) of the given
-    sections, or of every section with a dictionary."""
+@click.option('--wiktionary', type=click.Path(file_okay=False), default=None,
+              help='Folder with <code>.jsonl: topics and regional labels taken from the '
+                   'Wiktionary extracts (scripts/wiktionary_labels.py).')
+def catalog_command(codes, frequencies, wiktionary):
+    """Rewrite catalog.tsv (the list of words, with levels, topics and
+    varieties) of the given sections, or of every section with a dictionary."""
     import os
     import tempfile
     from flaskblog.langsites import catalog
@@ -47,7 +50,9 @@ def catalog_command(codes, frequencies):
     os.makedirs(folder, exist_ok=True)
     codes = codes or sorted(name for name in os.listdir(dictionary.DATA_DIR) if dictionary.available(name))
     for code in codes:
-        listed = catalog.write_catalog(code, catalog.download_frequencies(code, folder))
+        labels = os.path.join(wiktionary, code + '.jsonl') if wiktionary else None
+        topics, dialects = catalog.section_topics_and_dialects(code, labels)
+        listed = catalog.write_catalog(code, catalog.download_frequencies(code, folder), topics, dialects)
         click.echo('{}: {} слів у списку.'.format(code, listed))
 
 
