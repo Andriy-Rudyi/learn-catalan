@@ -1192,6 +1192,41 @@ running until the new server is checked.
    Caddy. Until there is a domain the site answers at
    `https://<ip-with-dashes>.sslip.io`, a free name that points at the IP.
 
+### An old laptop (VirtualBox)
+
+While Oracle has no room, the site can run on an old laptop at home that
+stays on (tried for: Windows 7 64-bit, Pentium N3710, 4 GB of memory). The
+database stays on Neon; the laptop only runs the site, in a virtual machine,
+and a Cloudflare Tunnel brings the visitors to it, so no router port is
+opened and the laptop's own files stay untouched.
+
+1. In the BIOS, switch on Intel Virtualization Technology (VT-x) if it is off.
+2. On Windows: VirtualBox 6.1 (the last version for Windows 7). A new
+   machine named `langsite`: Linux, Ubuntu (64-bit), 2048 MB of memory, 2 processors, a
+   25 GB disk on the drive with the most room, network NAT. Install
+   Ubuntu Server 24.04 (64-bit) from its ISO, with OpenSSH.
+3. In the virtual machine:
+
+       curl -fsSL https://raw.githubusercontent.com/Andriy-Rudyi/learn-catalan/dev/deploy/laptop/setup.sh -o setup.sh
+       sudo bash setup.sh
+
+   `deploy/laptop/setup.sh` asks once for the settings (Render's
+   Environment: `DATABASE_URL`, `SECRET_KEY`...; without `BASE_DOMAIN` while
+   trying it, or every other address is sent to `catalan.langwave.app`),
+   installs the site as on the Oracle server (`/srv/app`, systemd
+   `langsite`, `deploy/oracle/deploy.sh` with host `-`: no Caddy) and prints
+   a temporary address `https://….trycloudflare.com` (`langsite-url` prints
+   it again; it changes at every restart). `sudo bash setup.sh <token>`
+   uses a tunnel made in Cloudflare (Zero Trust → Networks → Tunnels, public
+   hostname → `http://localhost:8000`) for a lasting address on a domain
+   whose DNS is on Cloudflare.
+4. `langsite-update.timer` looks at `dev` every 5 minutes and deploys a new
+   commit (`deploy/laptop/update.sh`); nothing has to reach the laptop.
+5. So that it comes back by itself: in Windows, power settings never to
+   sleep (and nothing on closing the lid), and a shortcut in the Startup
+   folder (`shell:startup`) to
+   `"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" startvm langsite --type headless`.
+
 ### Free: Render + Neon
 
 Both have free plans with no time limit. The site sleeps after 15 minutes

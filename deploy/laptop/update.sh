@@ -1,0 +1,19 @@
+#!/bin/bash
+# Put the newest commit of the branch dev in place, when there is one.
+# Run every 5 minutes by langsite-update.timer (see setup.sh); with
+# --force it deploys even when nothing changed.
+set -euo pipefail
+site=/srv/app/site
+env_file=/etc/langsite/env
+mark=/srv/app/deployed
+
+sudo -u app git -C "$site" fetch -q origin dev
+latest=$(sudo -u app git -C "$site" rev-parse origin/dev)
+if [ "${1:-}" != --force ] && [ -f "$mark" ] && [ "$(cat "$mark")" = "$latest" ]; then
+  exit 0
+fi
+# The deploy script of the commit itself, so that changes to it apply at once.
+sudo -u app git -C "$site" checkout -q --force "$latest"
+# "-": no web server in front (the tunnel goes straight to the site).
+bash "$site/deploy/oracle/deploy.sh" "$latest" - < "$env_file"
+echo "$latest" > "$mark"

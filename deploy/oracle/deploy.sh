@@ -6,7 +6,8 @@
 # Run by .github/workflows/deploy-oracle.yml over SSH; the settings come
 # from the repository secret ORACLE_APP_ENV. <host> is the server's public
 # IP or domain: an IP is served as <ip with dashes>.sslip.io, a free name
-# that points at it, so Caddy can get an HTTPS certificate.
+# that points at it, so Caddy can get an HTTPS certificate; "-" for no web
+# server in front (the laptop, deploy/laptop/update.sh).
 set -euo pipefail
 commit="$1"
 host="$2"
@@ -74,26 +75,32 @@ RestartSec=3
 WantedBy=multi-user.target
 UNIT
 
-if [[ "$host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  domain="${host//./-}.sslip.io"
+systemctl daemon-reload
+systemctl enable --now langsite
+systemctl restart langsite
+
+# Host "-": no web server in front (the laptop, deploy/laptop/: a
+# Cloudflare Tunnel goes straight to port 8000).
+if [ "$host" = - ]; then
+  domain=127.0.0.1:8000
 else
-  domain="$host"
-fi
-cat > /etc/caddy/Caddyfile <<CADDY
+  if [[ "$host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    domain="${host//./-}.sslip.io"
+  else
+    domain="$host"
+  fi
+  cat > /etc/caddy/Caddyfile <<CADDY
 $domain {
 	encode gzip
 	reverse_proxy 127.0.0.1:8000
 }
 CADDY
-
-systemctl daemon-reload
-systemctl enable --now langsite
-systemctl restart langsite
-systemctl reload caddy || systemctl restart caddy
+  systemctl reload caddy || systemctl restart caddy
+fi
 
 for attempt in $(seq 1 30); do
   if curl -fsS -o /dev/null http://127.0.0.1:8000/; then
-    echo "Deployed $commit: https://$domain/"
+    echo "Deployed $commit: $domain"
     exit 0
   fi
   sleep 2
