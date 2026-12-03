@@ -14,6 +14,9 @@ host="$2"
 site=/srv/app/site
 venv=/srv/app/venv
 env_file=/etc/langsite/env
+# Commands run as the user "app" from here: from the caller's home (sudo
+# keeps the folder) uv would try to read its uv.toml and be refused.
+cd /srv/app
 
 # The settings, only readable by root (systemd reads them for the app).
 umask 077

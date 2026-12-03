@@ -6,6 +6,7 @@ set -euo pipefail
 site=/srv/app/site
 env_file=/etc/langsite/env
 mark=/srv/app/deployed
+cd /srv/app  # not the caller's home, which the user "app" cannot read
 
 sudo -u app git -C "$site" fetch -q origin dev
 latest=$(sudo -u app git -C "$site" rev-parse origin/dev)
