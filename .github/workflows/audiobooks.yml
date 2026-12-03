@@ -153,9 +153,13 @@ jobs:
   # the recordings already published stay. Needs AZURE_SPEECH_KEY and
   # AZURE_SPEECH_REGION; without them it does nothing. The free tier's
   # monthly characters run out after a few works: the job then stops, keeps
-  # what it made, and the monthly run goes on from there.
+  # what it made, and the monthly run goes on from there. Pushes skip it.
   azure:
     needs: release
+    # Only the monthly schedule or a manual run spend Azure characters: a
+    # push (any change to the texts or scripts) must not start another
+    # batch, or a month gets several (each up to --budget).
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
