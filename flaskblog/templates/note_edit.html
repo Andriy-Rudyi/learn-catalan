@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{#- Writing or editing one of "My notes". -#}
+{% block content %}
+{% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
+<div class="my-notes">
+  <p class="small"><a href="{{ list_url }}">← {{ _('Усі конспекти') }}</a></p>
+  <form method="POST" action="{{ action }}">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      <label class="form-label small text-muted" for="note-title">{{ _('Заголовок') }}</label>
+      <input class="form-control form-control-lg" id="note-title" name="title" value="{{ draft.title }}"
+             maxlength="{{ title_length }}" required{% if not note %} autofocus{% endif %}>
+    </div>
+    <div class="mb-3">
+      <label class="form-label small text-muted" for="note-body">{{ _('Текст') }}</label>
+      <textarea class="form-control" id="note-body" name="body" rows="16" maxlength="{{ body_length }}"
+                {% if lang_site is defined %}lang="{{ lang_site.code }}"{% endif %}>{{ draft.body }}</textarea>
+    </div>
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <button class="btn btn-info" type="submit">{{ _('Зберегти') }}</button>
+      {% if note %}<span class="small text-muted align-self-center">{{ _('Змінено') }}: {{ note.date_updated.strftime('%d.%m.%Y %H:%M') }}</span>{% endif %}
+    </div>
+  </form>
+  {% if delete_url %}
+  <form class="mt-4" method="POST" action="{{ delete_url }}"
+        onsubmit="return confirm({{ _('Вилучити цей конспект?') | tojson }});">
+    {{ form.hidden_tag() }}
+    <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock content %}

@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{#- "My notes": the user's own notes about Catalan, or (inside a section)
+    about the section's language (flaskblog/notes/routes.py). -#}
+{% block content %}
+{% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
+<div class="my-notes">
+  <div class="page-head">
+    <div>
+      <h1 class="mb-1">{{ _('Мої конспекти') }}</h1>
+      <p class="text-muted mb-0">{{ _('Ваші нотатки: правила, списки слів, усе, що хочете запам’ятати. Їх бачите лише ви.') }}</p>
+    </div>
+    <a class="btn btn-info" href="{{ new_url }}">{{ _('Новий конспект') }}</a>
+  </div>
+
+  {% if items or query %}
+  <form class="d-flex gap-2 mb-3" method="GET" action="{{ list_url }}" role="search">
+    <input class="form-control" type="search" name="q" value="{{ query }}" maxlength="100"
+           placeholder="{{ _('Пошук у конспектах') }}" aria-label="{{ _('Пошук у конспектах') }}">
+    <button class="btn btn-outline-info" type="submit">{{ _('Знайти') }}</button>
+  </form>
+  {% endif %}
+
+  {% if items %}
+    <div class="list-group">
+      {% for note in items %}
+        <a class="list-group-item list-group-item-action" href="{{ note_url(note) }}">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <strong>{{ note.title }}</strong>
+            <span class="small text-muted text-nowrap">{{ note.date_updated.strftime('%d.%m.%Y') }}</span>
+          </div>
+          {% if note.body %}<div class="small text-muted">{{ note.body | truncate(160) }}</div>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% elif query %}
+    <p class="text-muted">{{ _('Нічого не знайдено.') }}</p>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon" aria-hidden="true">📝</div>
+      <p>{{ _('Конспектів поки немає.') }}</p>
+      <a class="btn btn-outline-info" href="{{ new_url }}">{{ _('Написати перший') }}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock content %}

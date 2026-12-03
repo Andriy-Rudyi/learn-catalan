@@ -29,6 +29,7 @@ class User(db.Model, UserMixin):
     posts = db.relationship('Post', backref='author', lazy=True, cascade="all, delete-orphan")
     comments = db.relationship('Comment', backref='author', lazy=True, cascade="all, delete-orphan")
     saved_words = db.relationship('UserWord', backref='owner', lazy=True, cascade="all, delete-orphan")
+    notes = db.relationship('UserNote', backref='owner', lazy=True, cascade="all, delete-orphan")
 
     def get_reset_token(self):
         s = Serializer(current_app.config['SECRET_KEY'])
@@ -574,6 +575,26 @@ class UserWord(db.Model):
 
     def __repr__(self):
         return f"UserWord('{self.display_term}', '{self.status}')"
+
+
+class UserNote(db.Model):
+    """A note in someone's own notebook ("My notes"): Catalan, or the
+    language of a section (``lang``: "en", "es"...). Plain text."""
+
+    TITLE_LENGTH = 120
+    BODY_LENGTH = 20000
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False,
+                        index=True)
+    lang = db.Column(db.String(5), nullable=True, index=True)
+    title = db.Column(db.String(TITLE_LENGTH), nullable=False)
+    body = db.Column(db.Text, nullable=False, default='')
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f"UserNote('{self.title}', '{self.lang}')"
 
 
 class WordView(ModelView):

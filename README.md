@@ -832,6 +832,14 @@ proper names are left out of the list. On the server only arrays of about
 `lang` (and `part_of_speech`) set; the Catalan pages only show the rows
 without it.
 
+**My notes.** Every user has a private notebook (`flaskblog/notes/`,
+table `user_note`): `/my-notes` for Catalan and `/<section>/my-notes` for
+each language, in the user menu under "My dictionary". A note is a title
+and plain text (up to 20,000 characters, 500 notes a user), searchable;
+nobody else sees it. Next: uploading a photo of handwritten notes or a word
+list, read by Gemini (or Tesseract for print), with the words found offered
+for "My dictionary".
+
 **Word forms.** `flask langsites forms <code> <extract>` writes
 `langsites/data/<code>/forms.tsv` (`flaskblog/langsites/kaikki.py`): every
 inflected form of the section's words, sorted, with its dictionary forms
