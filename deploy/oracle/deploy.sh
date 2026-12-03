@@ -53,10 +53,15 @@ run_flask vocabulary apertium-import
 run_flask vocabulary pivot-import
 run_flask grammar seed
 
-# Two workers where there is memory for them (Ampere: 6 GB and more), one
-# on the small AMD server (1 GB).
-memory_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
-if [ "$memory_kb" -ge 3000000 ]; then workers=2; else workers=1; fi
+# One worker per processor (a Python process uses one at a time), as many
+# as the memory holds: about 350 MB each, 600 MB left for the rest (the
+# small AMD server, 1 GB: 1; the laptop's virtual machine, 2 GB and 3
+# processors: 3; Ampere, 12 GB and 2 processors: 2).
+memory_mb=$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 ))
+by_memory=$(( (memory_mb - 600) / 350 ))
+workers=$(nproc)
+[ "$by_memory" -lt "$workers" ] && workers=$by_memory
+[ "$workers" -lt 1 ] && workers=1
 
 cat > /etc/systemd/system/langsite.service <<UNIT
 [Unit]
