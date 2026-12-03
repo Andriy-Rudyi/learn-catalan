@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{#- A note made from a photo of notes (flaskblog/notes/scan.py). -#}
+{% block content %}
+{% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
+<div class="my-notes">
+  <p class="small"><a href="{{ list_url }}">← {{ _('Усі конспекти') }}</a></p>
+  <h1>{{ _('Конспект з фото') }}</h1>
+  <p class="text-muted">{{ _('Сфотографуйте свої нотатки або список слів, написані від руки чи надруковані, будь-якою з мов сайту. Сайт прочитає текст, а знайдені слова можна буде одразу додати до «Мого словника».') }}</p>
+  {% if available %}
+  <form class="content-section" method="POST" action="{{ action }}" enctype="multipart/form-data"
+        onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent={{ _('Читаю фото…') | tojson }};">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      <label class="form-label" for="note-photo">{{ _('Фото') }}</label>
+      <input class="form-control" type="file" id="note-photo" name="photo" accept="image/*" capture="environment" required>
+      <div class="form-text">{{ _('До {count} фото на добу. Читання триває до хвилини.', count=limit) }}</div>
+    </div>
+    <button class="btn btn-info" type="submit">{{ _('Прочитати фото') }}</button>
+  </form>
+  <p class="small text-muted">{{ _('Фото читає Gemini (Google). На безкоштовному рівні Google може використовувати надіслане для вдосконалення своїх сервісів, тому не надсилайте документів і особистих даних. Саме фото сайт не зберігає.') }}</p>
+  {% else %}
+  <div class="alert alert-secondary">{{ _('Розпізнавання фото ще не налаштоване.') }}</div>
+  {% endif %}
+</div>
+{% endblock content %}

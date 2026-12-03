@@ -843,9 +843,23 @@ without it.
 table `user_note`): `/my-notes` for Catalan and `/<section>/my-notes` for
 each language, in the user menu under "My dictionary". A note is a title
 and plain text (up to 20,000 characters, 500 notes a user), searchable;
-nobody else sees it. Next: uploading a photo of handwritten notes or a word
-list, read by Gemini (or Tesseract for print), with the words found offered
-for "My dictionary".
+nobody else sees it.
+
+A note can be made from a photo (`.../my-notes/photo`, the "From a photo"
+button; on a phone it opens the camera): handwritten or printed notes or a
+word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
+the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
+sends it to the Gemini API (`GEMINI_API_KEY`, model `GEMINI_MODEL`, default
+`gemini-flash-latest`) asking for the text exactly as written and the
+vocabulary items in it (word, language, translation), and keeps neither the
+photo nor anything else from Google but that answer. The text becomes the
+note; the words are listed under it, each marked as known to the site's
+dictionary of its language or new, and the ticked ones go into "My
+dictionary" of their language (Catalan or a section's). Words no dictionary
+of the site has are counted in `word_suggestion` (admin panel, the commonest
+first): the candidates for enriching the dictionaries once an editor has
+checked them. At most `PHOTOS_PER_DAY` (20) photos a user a day; the page
+warns that on Google's free tier what is sent may be used by Google.
 
 **Word forms.** `flask langsites forms <code> <extract>` writes
 `langsites/data/<code>/forms.tsv` (`flaskblog/langsites/kaikki.py`): every

@@ -1,0 +1,95 @@
+"""The vocabulary found in a photo of notes: which words the site's
+dictionaries know, adding them to "My dictionary", and keeping the others
+as suggestions for the dictionaries (WordSuggestion)."""
+
+from datetime import datetime
+
+from flaskblog import db, sites
+from flaskblog.langsites import dictionary
+from flaskblog.models import UserWord, Word, WordSuggestion
+from flaskblog.notes.scan import LANGS
+
+
+def _section_codes():
+    return {site.code for site in sites.SECTIONS if site.code != 'ca'}
+
+
+def known(word, lang):
+    """What the site's dictionary of *lang* has for *word*: a Catalan Word,
+    a section's entry (dict), or None."""
+    if lang == 'ca':
+        return Word.query.filter(db.func.lower(Word.term) == word.lower()).first()
+    if lang in _section_codes() and dictionary.available(lang):
+        entries, _form = dictionary.find(lang, word) if ' ' not in word else (dictionary.lookup(lang, word), word)
+        return entries[0] if entries else None
+    return None
+
+
+def describe(words):
+    """The words with 'known' (True/False/None: a language without a
+    dictionary) and 'url' of their dictionary page."""
+    from flask import url_for
+    slugs = {site.code: site.slug for site in sites.SECTIONS}
+    out = []
+    for item in words:
+        lang = item.get('lang')
+        found = known(item['word'], lang) if lang in LANGS else None
+        url = None
+        if isinstance(found, Word):
+            url = url_for('vocabulary.word', slug=found.slug)
+        elif isinstance(found, dict) and lang in slugs:
+            url = url_for('langsites.word', slug=slugs[lang], word=found['k'])
+        out.append(dict(item, known=(found is not None) if lang in LANGS else None, url=url))
+    return out
+
+
+def suggest(words):
+    """Count the words no dictionary of the site has, as suggestions."""
+    now = datetime.utcnow()
+    for item in words:
+        lang = item.get('lang')
+        if lang not in LANGS or known(item['word'], lang) is not None:
+            continue
+        term = item['word'][:100]
+        row = WordSuggestion.query.filter_by(lang=lang, term=term).first()
+        if row is None:
+            db.session.add(WordSuggestion(lang=lang, term=term, translation=item.get('translation') or None,
+                                          first_seen=now, last_seen=now))
+        else:
+            row.count += 1
+            row.last_seen = now
+            if not row.translation and item.get('translation'):
+                row.translation = item['translation']
+
+
+def save(user_id, items):
+    """Add words to the user's "My dictionary" (each in its language's).
+    Returns how many were added."""
+    added = 0
+    for item in items:
+        lang = item.get('lang')
+        if lang not in LANGS:
+            continue
+        found = known(item['word'], lang)
+        translation = (item.get('translation') or '')[:255] or None
+        if lang == 'ca':
+            if isinstance(found, Word):
+                if UserWord.query.filter_by(user_id=user_id, word_id=found.id).first():
+                    continue
+                db.session.add(UserWord(user_id=user_id, word_id=found.id))
+            else:
+                if UserWord.query.filter(UserWord.user_id == user_id, UserWord.lang.is_(None),
+                                         db.func.lower(UserWord.term) == item['word'].lower()).first():
+                    continue
+                db.session.add(UserWord(user_id=user_id, term=item['word'][:100],
+                                        translation=translation or '—'))
+        else:
+            term = found['w'].replace('́', '') if isinstance(found, dict) else item['word']
+            pos = found['pos'] if isinstance(found, dict) else None
+            if UserWord.query.filter(UserWord.user_id == user_id, UserWord.lang == lang,
+                                     db.func.lower(UserWord.term) == term.lower()).first():
+                continue
+            db.session.add(UserWord(user_id=user_id, lang=lang, term=term[:100], part_of_speech=pos,
+                                    translation=translation))
+        added += 1
+    return added

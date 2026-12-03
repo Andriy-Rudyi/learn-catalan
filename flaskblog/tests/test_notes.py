@@ -65,3 +65,95 @@ class NotesTests(AppTestCase):
         body = self.client.get('/my-notes').get_data(as_text=True)
         self.assertNotIn('<script>alert(1)', body)
         self.assertIn('&lt;b&gt;x&lt;/b&gt;', body)
+
+
+def _photo_bytes():
+    import io
+    from PIL import Image
+    out = io.BytesIO()
+    Image.new('RGB', (3000, 2000), 'white').save(out, 'JPEG')
+    return out.getvalue()
+
+
+class PhotoNotesTests(AppTestCase):
+    """A note read from a photo by Gemini (the request is replaced here)."""
+
+    ANSWER = {
+        'title': 'Vocabulari',
+        'text': 'gos - собака\nhouse - дім\nzzqx - щось',
+        'words': [
+            {'word': 'house', 'lang': 'en', 'translation': 'дім', 'translation_lang': 'uk'},
+            {'word': 'zzqxw', 'lang': 'en', 'translation': 'щось', 'translation_lang': 'uk'},
+            {'word': 'house', 'lang': 'en', 'translation': 'дім'},  # twice: kept once
+            {'word': 'Hund', 'lang': 'xx'},
+        ],
+    }
+
+    def setUp(self):
+        super().setUp()
+        self.user = self.create_user()
+        self.login_as(self.user)
+
+    def _upload(self, url='/english/my-notes/photo', answer=None):
+        from io import BytesIO
+        from unittest import mock
+        from flaskblog.notes import scan
+        with mock.patch.object(scan, '_ask', return_value=answer or self.ANSWER) as asked:
+            response = self.client.post(url, data={'photo': (BytesIO(_photo_bytes()), 'notes.jpg')},
+                                        content_type='multipart/form-data')
+        return response, asked
+
+    def test_photo_makes_a_note(self):
+        response, asked = self._upload()
+        note = UserNote.query.one()
+        self.assertTrue(response.headers['Location'].endswith('/english/my-notes/{}'.format(note.id)))
+        self.assertEqual(('en', 'photo', 'Vocabulari'), (note.lang, note.source, note.title))
+        self.assertIn('house - дім', note.body)
+        self.assertEqual(['house', 'zzqxw', 'Hund'], [item['word'] for item in note.words()])
+        # The photo was made smaller before it was sent.
+        from PIL import Image
+        import io
+        sent = Image.open(io.BytesIO(asked.call_args[0][0]))
+        self.assertLessEqual(max(sent.size), 1800)
+        page = self.client.get('/english/my-notes/{}'.format(note.id)).get_data(as_text=True)
+        self.assertIn('Слова з фото', page)
+        self.assertIn('у словнику сайту', page)  # house
+        self.assertIn('нове слово', page)  # zzqxw
+
+    def test_unknown_words_become_suggestions(self):
+        from flaskblog.models import WordSuggestion
+        self._upload()
+        self._upload()
+        rows = WordSuggestion.query.all()
+        self.assertEqual([('en', 'zzqxw', 2)], [(row.lang, row.term, row.count) for row in rows])
+
+    def test_save_words_to_my_dictionary(self):
+        from flaskblog.models import UserWord
+        self._upload()
+        note = UserNote.query.one()
+        self.client.post('/english/my-notes/{}/words'.format(note.id), data={'word': ['0', '1', '2']})
+        saved = {(item.lang, item.term, item.part_of_speech) for item in
+                 UserWord.query.filter_by(user_id=self.user.id)}
+        self.assertEqual({('en', 'house', 'noun'), ('en', 'zzqxw', None)}, saved)
+        # Twice adds nothing more.
+        self.client.post('/english/my-notes/{}/words'.format(note.id), data={'word': ['0', '1']})
+        self.assertEqual(2, UserWord.query.filter_by(user_id=self.user.id).count())
+        self.assertIn('house', self.client.get('/english/my-dictionary').get_data(as_text=True))
+
+    def test_not_an_image(self):
+        from io import BytesIO
+        response = self.client.post('/my-notes/photo', data={'photo': (BytesIO(b'not an image'), 'x.jpg')},
+                                    content_type='multipart/form-data')
+        self.assertIn('не схоже на фото', response.get_data(as_text=True))
+        self.assertEqual(0, UserNote.query.count())
+
+    def test_daily_limit(self):
+        self.app.config['PHOTOS_PER_DAY'] = 1
+        self._upload()
+        response, asked = self._upload()
+        self.assertFalse(asked.called)
+        self.assertEqual(1, UserNote.query.count())
+
+    def test_without_key(self):
+        self.app.config['GEMINI_API_KEY'] = None
+        self.assertIn('ще не налаштоване', self.client.get('/my-notes/photo').get_data(as_text=True))

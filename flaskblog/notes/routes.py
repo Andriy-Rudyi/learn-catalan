@@ -2,16 +2,22 @@
 
 ``/my-notes`` holds the notes about Catalan; inside a language section,
 ``/<section>/my-notes`` those about its language (``UserNote.lang``).
+A note can also be made from a photo (``.../my-notes/photo``): its text is
+read by Gemini (notes/scan.py), and the vocabulary found in it can be added
+to "My dictionary" in one go (notes/words.py).
 """
 
-from datetime import datetime
+import json
+from datetime import datetime, timedelta
 
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import (Blueprint, abort, current_app, flash, redirect, render_template, request,
+                   url_for)
 from flask_login import current_user, login_required
 
 from flaskblog import db, sites
 from flaskblog.i18n import gettext as _
 from flaskblog.models import UserNote
+from flaskblog.notes import scan, words as note_words
 from flaskblog.vocabulary.forms import ActionForm
 
 notes = Blueprint('notes', __name__)
@@ -72,6 +78,7 @@ def _list(slug=None):
     items = query.order_by(UserNote.date_updated.desc()).all()
     return render_template('my_notes.html', title=_('Мої конспекти'), items=items, query=query_text,
                            new_url=_url('new_note', slug), list_url=_url('my_notes', slug),
+                           photo_url=_url('photo_note', slug),
                            note_url=lambda note: _url('edit_note', slug, note_id=note.id),
                            **context)
 
@@ -105,6 +112,8 @@ def _edit(slug=None, note_id=None):
                            draft=draft, form=form, list_url=_url('my_notes', slug),
                            action=_url('edit_note', slug, note_id=note.id) if note else _url('new_note', slug),
                            delete_url=_url('delete_note', slug, note_id=note.id) if note else None,
+                           found_words=note_words.describe(note.words()) if note else [],
+                           words_url=_url('save_words', slug, note_id=note.id) if note else None,
                            title_length=UserNote.TITLE_LENGTH, body_length=UserNote.BODY_LENGTH,
                            **context)
 
@@ -118,6 +127,61 @@ def _delete(slug=None, note_id=None):
     db.session.commit()
     flash(_('Конспект вилучено.'), 'success')
     return redirect(_url('my_notes', slug))
+
+
+def _photos_today(user_id):
+    since = datetime.utcnow() - timedelta(days=1)
+    return UserNote.query.filter(UserNote.user_id == user_id, UserNote.source == 'photo',
+                                 UserNote.date_created >= since).count()
+
+
+def _photo(slug=None):
+    lang, context = _place(slug)
+    form = ActionForm()
+    limit = current_app.config.get('PHOTOS_PER_DAY', 20)
+    if request.method == 'POST':
+        if not form.validate_on_submit():
+            abort(400)
+        upload = request.files.get('photo')
+        data = upload.read() if upload else b''
+        if not data:
+            flash(_('Виберіть фото.'), 'warning')
+        elif _photos_today(current_user.id) >= limit:
+            flash(_('На сьогодні досить фото: не більше {count} на добу.', count=limit), 'warning')
+        elif UserNote.query.filter_by(user_id=current_user.id).count() >= NOTES_PER_USER:
+            flash(_('Забагато конспектів: вилучіть старі.'), 'warning')
+        else:
+            try:
+                found = scan.read(data)
+            except scan.ScanError as error:
+                flash(str(error), 'warning')
+            else:
+                title = found['title'] or _('Фото {date}', date=datetime.utcnow().strftime('%d.%m.%Y'))
+                note = UserNote(user_id=current_user.id, lang=lang, title=title[:UserNote.TITLE_LENGTH],
+                                body=found['text'][:UserNote.BODY_LENGTH] or '', source='photo',
+                                words_json=json.dumps(found['words'], ensure_ascii=False)
+                                if found['words'] else None)
+                db.session.add(note)
+                note_words.suggest(found['words'])
+                db.session.commit()
+                flash(_('Фото прочитано: перевірте текст і збережіть.'), 'success')
+                return redirect(_url('edit_note', slug, note_id=note.id))
+    return render_template('note_photo.html', title=_('Конспект з фото'), form=form,
+                           available=scan.available(), list_url=_url('my_notes', slug),
+                           action=_url('photo_note', slug), limit=limit, **context)
+
+
+def _save_words(slug=None, note_id=None):
+    lang, _context = _place(slug)
+    note = _own(note_id, lang)
+    if not ActionForm().validate_on_submit():
+        abort(400)
+    chosen = set(request.form.getlist('word'))
+    items = [item for index, item in enumerate(note.words()) if str(index) in chosen]
+    added = note_words.save(current_user.id, items)
+    db.session.commit()
+    flash(_('Додано до «Мого словника»: {count}.', count=added), 'success')
+    return redirect(_url('edit_note', slug, note_id=note.id))
 
 
 # -- Catalan ----------------------------------------------------------------------------------
@@ -146,6 +210,18 @@ def delete_note(note_id):
     return _delete(note_id=note_id)
 
 
+@notes.route('/my-notes/photo', methods=['GET', 'POST'])
+@login_required
+def photo_note():
+    return _photo()
+
+
+@notes.route('/my-notes/<int:note_id>/words', methods=['POST'])
+@login_required
+def save_words(note_id):
+    return _save_words(note_id=note_id)
+
+
 # -- a language section -----------------------------------------------------------------------
 
 @notes.route(_SECTION + '/my-notes')
@@ -170,3 +246,15 @@ def section_edit_note(slug, note_id):
 @login_required
 def section_delete_note(slug, note_id):
     return _delete(slug, note_id)
+
+
+@notes.route(_SECTION + '/my-notes/photo', methods=['GET', 'POST'])
+@login_required
+def section_photo_note(slug):
+    return _photo(slug)
+
+
+@notes.route(_SECTION + '/my-notes/<int:note_id>/words', methods=['POST'])
+@login_required
+def section_save_words(slug, note_id):
+    return _save_words(slug, note_id)

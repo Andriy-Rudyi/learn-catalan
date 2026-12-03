@@ -592,9 +592,52 @@ class UserNote(db.Model):
     body = db.Column(db.Text, nullable=False, default='')
     date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    # "photo" for a note read from a photo (flaskblog/notes/scan.py), and the
+    # vocabulary found in it: JSON [{"word", "lang", "translation", ...}].
+    source = db.Column(db.String(10), nullable=True)
+    words_json = db.Column(db.Text, nullable=True)
+
+    def words(self):
+        if not self.words_json:
+            return []
+        try:
+            found = json.loads(self.words_json)
+        except ValueError:
+            return []
+        return found if isinstance(found, list) else []
 
     def __repr__(self):
         return f"UserNote('{self.title}', '{self.lang}')"
+
+
+class WordSuggestion(db.Model):
+    """A word that people's notes hold and the site's dictionaries do not:
+    the candidates for adding to them, the commonest first (an editor checks
+    them in the admin panel)."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    lang = db.Column(db.String(5), nullable=False)
+    term = db.Column(db.String(100), nullable=False)
+    translation = db.Column(db.String(255), nullable=True)
+    count = db.Column(db.Integer, nullable=False, default=1)
+    first_seen = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    last_seen = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint('lang', 'term', name='uq_word_suggestion'),)
+
+    def __repr__(self):
+        return f"WordSuggestion('{self.lang}', '{self.term}', {self.count})"
+
+
+class WordSuggestionView(ModelView):
+    column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
+    column_filters = ['lang']
+    column_searchable_list = ['term', 'translation']
+    column_default_sort = ('count', True)
+    can_create = False
+
+    def is_accessible(self):
+        return is_admin()
 
 
 class WordView(ModelView):

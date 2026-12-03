@@ -21,6 +21,39 @@
       {% if note %}<span class="small text-muted align-self-center">{{ _('Змінено') }}: {{ note.date_updated.strftime('%d.%m.%Y %H:%M') }}</span>{% endif %}
     </div>
   </form>
+  {% if found_words %}
+  {% set names = {'ca': _('Каталанська'), 'uk': _('Українська'), 'en': _('Англійська'), 'es': _('Іспанська'), 'fr': _('Французька'), 'de': _('Німецька')} %}
+  <section class="content-section mt-4">
+    <h2 class="h5">{{ _('Слова з фото') }}</h2>
+    <p class="small text-muted">{{ _('Позначте слова, які хочете вчити, і вони потраплять до «Мого словника» своєї мови. Слова, яких немає в словнику сайту, ми збираємо, щоб з часом додати.') }}</p>
+    <form method="POST" action="{{ words_url }}">
+      {{ form.hidden_tag() }}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-2">
+          <tbody>
+            {% for item in found_words %}
+            <tr>
+              <td style="width:2rem">
+                <input class="form-check-input" type="checkbox" name="word" value="{{ loop.index0 }}" id="w{{ loop.index0 }}"
+                       {% if item.known is none %}disabled{% else %}checked{% endif %}>
+              </td>
+              <td><label for="w{{ loop.index0 }}" lang="{{ item.lang }}">{% if item.url %}<a href="{{ item.url }}">{{ item.word }}</a>{% else %}{{ item.word }}{% endif %}</label></td>
+              <td class="text-muted"{% if item.translation_lang %} lang="{{ item.translation_lang }}"{% endif %}>{{ item.translation }}</td>
+              <td class="small text-muted text-nowrap">{{ names.get(item.lang, item.lang) }}</td>
+              <td class="small text-nowrap">
+                {% if item.known %}<span class="badge bg-body-secondary text-body-secondary">{{ _('у словнику сайту') }}</span>
+                {% elif item.known is none %}<span class="text-muted">{{ _('мова поки не підтримується') }}</span>
+                {% else %}<span class="badge bg-info-subtle text-info-emphasis">{{ _('нове слово') }}</span>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-outline-info" type="submit">{{ _('Додати позначені до «Мого словника»') }}</button>
+    </form>
+  </section>
+  {% endif %}
   {% if delete_url %}
   <form class="mt-4" method="POST" action="{{ delete_url }}"
         onsubmit="return confirm({{ _('Вилучити цей конспект?') | tojson }});">

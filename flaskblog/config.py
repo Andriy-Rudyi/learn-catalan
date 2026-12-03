@@ -62,6 +62,16 @@ class Config:
     #SQLALCHEMY_DATABASE_URI = DB_URL
 
 
+    # Reading photos of notes into "My notes" (flaskblog/notes/scan.py):
+    # a Gemini API key from Google AI Studio. Without it the photo button
+    # says it is not set up yet.
+    GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
+    GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-flash-latest')
+    # Photos a user may have read in a day.
+    PHOTOS_PER_DAY = int(os.getenv('PHOTOS_PER_DAY', '20'))
+    # The largest upload (a photo from a phone: up to about 10 MB).
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024
+
     # FAQ is shown in the menu; set SHOW_FAQ=False to hide the page.
     SHOW_FAQ = os.getenv('SHOW_FAQ', 'True') == 'True'
 
@@ -154,6 +164,7 @@ class TestConfig(Config):
 
     TESTING = True
     SECRET_KEY = 'test-secret-key'
+    GEMINI_API_KEY = 'test-key'  # the requests themselves are replaced in the tests
     SQLALCHEMY_DATABASE_URI = os.getenv('TEST_DATABASE_URI', 'sqlite:///:memory:')
     WTF_CSRF_ENABLED = False
     MAIL_SUPPRESS_SEND = True
