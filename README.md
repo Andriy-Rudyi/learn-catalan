@@ -1243,10 +1243,23 @@ opened and the laptop's own files stay untouched.
    whose DNS is on Cloudflare.
 4. `langsite-update.timer` looks at `dev` every 5 minutes and deploys a new
    commit (`deploy/laptop/update.sh`); nothing has to reach the laptop.
-5. So that it comes back by itself: in Windows, power settings never to
-   sleep (and nothing on closing the lid), and a shortcut in the Startup
-   folder (`shell:startup`) to
-   `"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" startvm langsite --type headless`.
+5. So that it comes back by itself: `deploy/laptop/windows-setup.bat`, run
+   once as administrator, sets Windows never to sleep on mains power (and
+   nothing on closing the lid) and starts the virtual machine without a
+   window 30 seconds after logging in (a scheduled task, "langsite VM");
+   in `netplwiz`, untick "Users must enter a user name and password" so
+   that Windows logs in by itself after a restart.
+6. To manage it from another computer without going to it: Tailscale (a
+   free private network between your own devices) in the virtual machine,
+   `curl -fsSL https://tailscale.com/install.sh | sh` and
+   `sudo tailscale up --ssh`, and on the other computer; then
+   `ssh andriy@langsite` from anywhere, with no password and no router
+   port opened.
+
+The laptop's battery cannot be limited to 80% by software: these HP
+models have no charge limit in their firmware, so nothing can switch it
+on. Where the battery comes out, the server runs better without it (the
+router goes down with the power anyway).
 
 ### Free: Render + Neon
 
