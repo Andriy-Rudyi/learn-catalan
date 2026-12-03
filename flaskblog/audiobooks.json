@@ -818,6 +818,78 @@
        "seconds": 1019,
        "bytes": 5096280,
        "number": 23
+      },
+      {
+       "file": "ca-martin-eden-azure-24.mp3",
+       "seconds": 1497,
+       "bytes": 7485480,
+       "number": 24
+      },
+      {
+       "file": "ca-martin-eden-azure-25.mp3",
+       "seconds": 1641,
+       "bytes": 8203920,
+       "number": 25
+      },
+      {
+       "file": "ca-martin-eden-azure-26.mp3",
+       "seconds": 1877,
+       "bytes": 9384960,
+       "number": 26
+      },
+      {
+       "file": "ca-martin-eden-azure-27.mp3",
+       "seconds": 2242,
+       "bytes": 11210160,
+       "number": 27
+      },
+      {
+       "file": "ca-martin-eden-azure-28.mp3",
+       "seconds": 1001,
+       "bytes": 5004720,
+       "number": 28
+      },
+      {
+       "file": "ca-martin-eden-azure-29.mp3",
+       "seconds": 1823,
+       "bytes": 9116400,
+       "number": 29
+      },
+      {
+       "file": "ca-martin-eden-azure-30.mp3",
+       "seconds": 1452,
+       "bytes": 7261560,
+       "number": 30
+      },
+      {
+       "file": "ca-martin-eden-azure-31.mp3",
+       "seconds": 1524,
+       "bytes": 7618920,
+       "number": 31
+      },
+      {
+       "file": "ca-martin-eden-azure-32.mp3",
+       "seconds": 959,
+       "bytes": 4795080,
+       "number": 32
+      },
+      {
+       "file": "ca-martin-eden-azure-33.mp3",
+       "seconds": 1071,
+       "bytes": 5355120,
+       "number": 33
+      },
+      {
+       "file": "ca-martin-eden-azure-34.mp3",
+       "seconds": 1057,
+       "bytes": 5286720,
+       "number": 34
+      },
+      {
+       "file": "ca-martin-eden-azure-35.mp3",
+       "seconds": 805,
+       "bytes": 4025280,
+       "number": 35
       }
      ]
     }
@@ -982,6 +1054,78 @@
        "seconds": 817,
        "bytes": 4086720,
        "number": 23
+      },
+      {
+       "file": "en-martin-eden-azure-24.mp3",
+       "seconds": 1181,
+       "bytes": 5903520,
+       "number": 24
+      },
+      {
+       "file": "en-martin-eden-azure-25.mp3",
+       "seconds": 1288,
+       "bytes": 6438720,
+       "number": 25
+      },
+      {
+       "file": "en-martin-eden-azure-26.mp3",
+       "seconds": 1458,
+       "bytes": 7289400,
+       "number": 26
+      },
+      {
+       "file": "en-martin-eden-azure-27.mp3",
+       "seconds": 1775,
+       "bytes": 8874840,
+       "number": 27
+      },
+      {
+       "file": "en-martin-eden-azure-28.mp3",
+       "seconds": 788,
+       "bytes": 3939960,
+       "number": 28
+      },
+      {
+       "file": "en-martin-eden-azure-29.mp3",
+       "seconds": 1438,
+       "bytes": 7192560,
+       "number": 29
+      },
+      {
+       "file": "en-martin-eden-azure-30.mp3",
+       "seconds": 1140,
+       "bytes": 5700720,
+       "number": 30
+      },
+      {
+       "file": "en-martin-eden-azure-31.mp3",
+       "seconds": 1186,
+       "bytes": 5928840,
+       "number": 31
+      },
+      {
+       "file": "en-martin-eden-azure-32.mp3",
+       "seconds": 738,
+       "bytes": 3690720,
+       "number": 32
+      },
+      {
+       "file": "en-martin-eden-azure-33.mp3",
+       "seconds": 841,
+       "bytes": 4205760,
+       "number": 33
+      },
+      {
+       "file": "en-martin-eden-azure-34.mp3",
+       "seconds": 829,
+       "bytes": 4145640,
+       "number": 34
+      },
+      {
+       "file": "en-martin-eden-azure-35.mp3",
+       "seconds": 628,
+       "bytes": 3139680,
+       "number": 35
       }
      ]
     }
