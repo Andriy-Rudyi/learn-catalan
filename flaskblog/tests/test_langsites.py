@@ -37,9 +37,36 @@ class DictionaryFileTests(unittest.TestCase):
         self.assertIn('собака', [entry['k'] for entry in entries])
 
     def test_search_by_beginning(self):
-        entries, how = dictionary.search('uk', 'собак', ['en'])
+        entries, how = dictionary.search('uk', 'собачк', ['en'])
         self.assertEqual('prefix', how)
-        self.assertTrue(all(entry['k'].startswith('собак') for entry in entries))
+        self.assertTrue(all(entry['k'].startswith('собачк') for entry in entries))
+
+    def test_search_inflected_word(self):
+        entries, how = dictionary.search('uk', 'красива', ['en'])
+        self.assertEqual('word', how)
+        self.assertEqual('красивий', entries[0]['k'])
+
+    def test_search_in_ukrainian_in_other_sections(self):
+        """"красива" crashed the server: the index of translations was built
+        in memory for every language. Now it is read from translations.tsv."""
+        expected = {'es': 'guapo', 'en': 'beautiful', 'fr': 'beau', 'de': 'schön'}
+        for code, word in expected.items():
+            langs = [lang for lang in dictionary.LANGS if lang != code]
+            with mock.patch.object(dictionary, '_scan', side_effect=AssertionError('scanned the file')):
+                entries, how = dictionary.search(code, 'красива', langs)
+            self.assertEqual('translation', how, code)
+            self.assertIn(word, [entry['k'] for entry in entries], code)
+
+    def test_translation_files_are_up_to_date(self):
+        """Run ``flask langsites translations`` after changing a dictionary."""
+        for code in ('uk', 'en', 'es', 'fr', 'de'):
+            self.assertTrue(dictionary.translations_ready(code), code)
+
+    def test_search_without_translation_file(self):
+        with mock.patch.object(dictionary, 'translations_ready', return_value=False):
+            entries, how = dictionary.search('uk', 'dog', ['en'])
+        self.assertEqual('translation', how)
+        self.assertIn('собака', [entry['k'] for entry in entries])
 
     def test_nothing(self):
         self.assertEqual(([], None), dictionary.search('uk', 'qqqzzz', ['en']))
@@ -88,7 +115,14 @@ class SectionTests(AppTestCase):
             for part in ('grammar', 'phonetics', 'course'):
                 body = self.client.get('/{}/{}'.format(site.slug, part)).get_data(as_text=True)
                 self.assertNotIn('ще готуються', body, (site.slug, part))
-                self.assertIn('unit-number-big', body, (site.slug, part))
+                # A list of lessons, like the Catalan grammar; each on its own page.
+                self.assertIn('list-group-item', body, (site.slug, part))
+                first = '/{}/{}/1'.format(site.slug, part)
+                self.assertIn('href="{}"'.format(first), body, (site.slug, part))
+                lesson = self.client.get(first).get_data(as_text=True)
+                self.assertIn('unit-number-big', lesson, (site.slug, part))
+                self.assertIn('href="/{}/{}"'.format(site.slug, part), lesson, (site.slug, part))
+                self.assertEqual(404, self.client.get('/{}/{}/99'.format(site.slug, part)).status_code)
             self.assertIn('ще готуються', self.client.get('/{}/translator'.format(site.slug)).get_data(as_text=True))
         self.assertEqual(404, self.client.get('/ukrainian/nothing').status_code)
         self.assertEqual(404, self.client.get('/ukrainian/lessons').status_code)
@@ -98,7 +132,10 @@ class SectionTests(AppTestCase):
         self.assertIn('DELE', self.client.get('/spanish/course').get_data(as_text=True))
         self.assertIn('ne … pas', self.client.get('/french/grammar').get_data(as_text=True))
         self.assertIn('The seven cases', self.client.get('/ukrainian/grammar').get_data(as_text=True))
-        self.assertIn('data-lang="de"', self.client.get('/german/phonetics').get_data(as_text=True))
+        self.assertIn('data-lang="de"', self.client.get('/german/phonetics/1').get_data(as_text=True))
+        lesson = self.client.get('/english/grammar/2').get_data(as_text=True)
+        self.assertIn('href="/english/grammar/1"', lesson)  # the lesson before
+        self.assertIn('href="/english/grammar/3"', lesson)  # and after
 
     def test_text_page(self):
         body = self.client.get('/spanish/text').get_data(as_text=True)

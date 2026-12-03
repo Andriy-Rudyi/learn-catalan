@@ -60,7 +60,7 @@ def _write(code, entries):
             ordered.update((name, value) for name, value in entry.items() if name != 'k' and value)
             handle.write(json.dumps(ordered, ensure_ascii=False, separators=(',', ':')) + '\n')
     dictionary.index.cache_clear()
-    dictionary._reverse.cache_clear()
+    dictionary.write_translations(code)
     return len(rows)
 
 

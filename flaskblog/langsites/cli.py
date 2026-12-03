@@ -22,6 +22,17 @@ def build_command(code, extract):
     click.echo('Записів: {}; слів: {}.'.format(count, dictionary.size(code)))
 
 
+@langsites_cli.command('translations')
+@click.argument('codes', nargs=-1)
+def translations_command(codes):
+    """Rewrite translations.tsv (search in other languages) of the given
+    sections, or of every section with a dictionary."""
+    import os
+    codes = codes or sorted(name for name in os.listdir(dictionary.DATA_DIR) if dictionary.available(name))
+    for code in codes:
+        click.echo('{}: {} рядків.'.format(code, dictionary.write_translations(code)))
+
+
 @langsites_cli.command('import-play')
 @click.argument('xml_path', type=click.Path(exists=True, dir_okay=False))
 @click.argument('code')

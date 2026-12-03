@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{#- One lesson of a language section's grammar, phonetics or course
+    (langsites/data/<code>/content.json), laid out like a Catalan grammar unit. -#}
+{% block content %}
+{% include "partials/langsite_header.html" %}
+<div class="grammar-unit">
+  <p class="small"><a href="{{ url_for('langsites.content_page', slug=lang_site.slug, page=page_key) }}">← {{ _('До списку уроків') }}</a></p>
+
+  <div class="d-flex flex-wrap align-items-baseline gap-2" lang="{{ explained_in }}">
+    <span class="unit-number-big">{{ number }}</span>
+    <h1 class="mb-0">{{ item.title }}</h1>
+    {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
+  </div>
+  <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+
+  <div class="content-section explanation" lang="{{ explained_in }}">
+    {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
+    {% if item.table %}
+    <div class="table-responsive">
+      <table class="table table-sm">
+        {% if item.table.head %}<thead><tr>{% for cell in item.table.head %}<th>{{ cell }}</th>{% endfor %}</tr></thead>{% endif %}
+        <tbody>
+          {% for row in item.table.rows %}
+          <tr>{% for cell in row %}<td{% if loop.first or item.table.lang_columns and loop.index0 in item.table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if item.examples %}
+    <h4 class="grammar-heading">{{ _('Приклади') }}</h4>
+    <table class="table table-sm examples-table">
+      <tbody>
+        {% for original, translation in item.examples %}
+          <tr>
+            <td class="ca-cell">
+              <div class="d-flex align-items-start gap-2">
+                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ lang_site.code }}"
+                        aria-label="{{ _('Прослухати') }}">🔊</button>
+                <span lang="{{ lang_site.code }}">{{ original }}</span>
+              </div>
+            </td>
+            <td class="text-muted" lang="{{ explained_in }}">{{ translation }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">
+    {% if number > 1 %}
+      <a class="btn btn-outline-link" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number - 1) }}">
+        ← {{ number - 1 }}. {{ items[number - 2].title }}
+      </a>
+    {% else %}<span></span>{% endif %}
+    {% if number < items|length %}
+      <a class="btn btn-outline-link text-end" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number + 1) }}">
+        {{ number + 1 }}. {{ items[number].title }} →
+      </a>
+    {% endif %}
+  </nav>
+</div>
+{% endblock %}

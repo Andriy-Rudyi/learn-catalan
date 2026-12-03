@@ -1,5 +1,7 @@
 """Pages of the language sections (see flaskblog/langsites/__init__.py)."""
 
+import re
+
 from flask import Blueprint, abort, jsonify, render_template, request, url_for
 
 from flaskblog import audiobooks, sites
@@ -317,11 +319,40 @@ def conjugator_page(slug):
                            **_common(site))
 
 
-@langsites.route(_PREFIX + '/<any(grammar,phonetics,course):page>')
+_LESSON_PAGES = 'grammar,phonetics,course'
+
+
+def _summary(item):
+    """A lesson's line in the list: its own summary, or the first sentence
+    of its explanation."""
+    if item.get('summary'):
+        return item['summary']
+    text = (item.get('paragraphs') or [''])[0]
+    sentence = re.split(r'(?<=[.!?])\s', text, maxsplit=1)[0]
+    return sentence if len(sentence) <= 160 else sentence[:157].rsplit(' ', 1)[0] + '…'
+
+
+@langsites.route(_PREFIX + '/<any({}):page>'.format(_LESSON_PAGES))
 def content_page(slug, page):
     site = _section(slug)
     content = sections_content.load(site.code)
     name = next(_(label) for key, label, _icon in PAGES if key == page)
+    items = [dict(item, summary=_summary(item)) for item in content.get(page, ())]
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
-                           items=content.get(page, ()), explained_in=content.get('explained_in', 'uk'),
+                           items=items, explained_in=content.get('explained_in', 'uk'),
                            **_common(site))
+
+
+@langsites.route(_PREFIX + '/<any({}):page>/<int:number>'.format(_LESSON_PAGES))
+def lesson(slug, page, number):
+    """One lesson of the grammar, phonetics or course of a section."""
+    site = _section(slug)
+    content = sections_content.load(site.code)
+    items = content.get(page, ())
+    if not 1 <= number <= len(items):
+        abort(404)
+    name = next(_(label) for key, label, _icon in PAGES if key == page)
+    item = items[number - 1]
+    return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
+                           page_key=page, page_name=name, item=item, items=items, number=number,
+                           explained_in=content.get('explained_in', 'uk'), **_common(site))

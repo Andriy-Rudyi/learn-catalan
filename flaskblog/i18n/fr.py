@@ -498,6 +498,7 @@ MESSAGES = {
     'Дійові особи': 'Personnages',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Cliquez sur un mot : traduction, forme et synonymes.',
     'Сцени': 'Scènes',
+    'Кожен урок містить коротке пояснення з прикладами.': 'Chaque leçon est une courte explication avec des exemples.',
     'Голос': 'Voix',
     'Жива людина (LibriVox)': 'Voix humaine (LibriVox)',
     'Синтезатор (Piper)': 'Synthèse vocale (Piper)',

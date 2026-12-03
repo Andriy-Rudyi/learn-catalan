@@ -21,7 +21,7 @@ partner, ``proper`` for proper names.
 Only the keys and their byte offsets are kept in memory, as compact
 strings (the server has little memory); an entry is read from the file when
 a page needs it. The index of translations, for searching in another
-language, is built only when somebody searches that way.
+language, is a sorted file read from disk (``translations.tsv``).
 """
 
 import array
@@ -40,7 +40,6 @@ _APOSTROPHES = str.maketrans({'’': "'", 'ʼ': "'", '`': "'"})
 _SPACES = re.compile(r'\s+')
 _BRACKETS = re.compile(r'\([^)]*\)|\[[^\]]*\]')
 _WORDS = re.compile(r"[^\W\d_]+(?:['\-][^\W\d_]+)*")
-_SEP = '\x1f'
 
 
 def key(text):
@@ -176,44 +175,148 @@ def _translation_words(entry, lang):
     for text in texts:
         text = _BRACKETS.sub(' ', text.replace(_STRESS, '')).lower()
         for part in re.split(r'[,;]', text):
-            part = part.strip()
+            part = _SPACES.sub(' ', part).strip()
             if part:
                 words.add(re.sub(r'^(to|a|an|the) (?=\S)', '', part))
                 words.update(_WORDS.findall(part))
     return words
 
 
-@functools.lru_cache(maxsize=4)  # 10-20 MB each: keep a few, the server has little memory
-def _reverse(code, lang):
-    """{translation word: "position\x1fposition..."} for one language."""
-    idx = index(code)
+TRANSLATIONS_FILE = 'translations.tsv'
+
+
+def translations_path(code):
+    return os.path.join(DATA_DIR, code, TRANSLATIONS_FILE)
+
+
+def write_translations(code):
+    """Write ``langsites/data/<code>/translations.tsv``, the index for
+    searching the dictionary in another language: one line per language
+    and word of a translation, sorted, ``lang<TAB>word<TAB>position,...``
+    (positions of entries in the dictionary file). Its first line,
+    ``#<TAB>size``, is the size of the dictionary file it was made from.
+    Searching reads it from disk (``_positions``), so it costs no memory
+    on the server. Returns the number of lines."""
     found = {}
-    try:
-        with io.open(path(code), encoding='utf-8') as handle:
-            position = 0
-            for line in handle:
-                if not line.strip():
+    with io.open(path(code), encoding='utf-8') as handle:
+        position = 0
+        for line in handle:
+            if not line.strip():
+                continue
+            entry = json.loads(line)
+            for lang in LANGS:
+                if lang == code:
                     continue
-                entry = json.loads(line)
                 for word in _translation_words(entry, lang):
-                    found.setdefault(word, []).append(str(position))
-                position += 1
-    except OSError:
-        return {}
-    assert position == len(idx)
-    return {word: _SEP.join(positions) for word, positions in found.items()}
+                    found.setdefault('{}\t{}'.format(lang, word).encode('utf-8'), []).append(position)
+            position += 1
+    with io.open(translations_path(code), 'wb') as handle:
+        handle.write('#\t{}\n'.format(os.path.getsize(path(code))).encode('utf-8'))
+        for name in sorted(found):
+            handle.write(name + b'\t' + ','.join(map(str, found[name])).encode('utf-8') + b'\n')
+    return len(found)
 
 
-def by_translation(code, lang, query, limit=50):
+def translations_ready(code):
+    """True when translations.tsv was made from the dictionary file as it is."""
+    try:
+        with io.open(translations_path(code), 'rb') as handle:
+            first = handle.readline().decode('utf-8').rstrip('\n').split('\t')
+        return first[0] == '#' and int(first[1]) == os.path.getsize(path(code))
+    except (OSError, ValueError, IndexError):
+        return False
+
+
+def _positions(code, lang, word):
+    """Positions of the entries whose translation into *lang* has *word*:
+    a binary search in translations.tsv, read from disk."""
+    target = '{}\t{}'.format(lang, word).encode('utf-8')
+    file_path = translations_path(code)
+    size = os.path.getsize(file_path)
+    with io.open(file_path, 'rb') as handle:
+        low, high = 0, size
+        while low < high:
+            middle = (low + high) // 2
+            handle.seek(middle)
+            if middle:
+                handle.readline()  # to the start of the next line
+            line = handle.readline()
+            if not line:
+                high = middle
+                continue
+            if line.rsplit(b'\t', 1)[0] < target:
+                low = middle + 1
+            else:
+                high = middle
+        handle.seek(low)
+        if low:
+            handle.readline()
+        for _ in range(2):
+            line = handle.readline().rstrip(b'\n')
+            if not line:
+                break
+            name, _tab, positions = line.rpartition(b'\t')
+            if name == target:
+                return [int(position) for position in positions.split(b',')]
+            if name > target:
+                break
+    return []
+
+
+def _scan(code, lang, word, limit):
+    """The same without translations.tsv (out of date or missing): read the
+    dictionary line by line, parsing only the lines that have the word."""
+    found = []
+    with io.open(path(code), encoding='utf-8') as handle:
+        position = 0
+        for line in handle:
+            if not line.strip():
+                continue
+            if word in line.replace(_STRESS, '').lower():
+                if word in _translation_words(json.loads(line), lang):
+                    found.append(position)
+                    if len(found) >= limit:
+                        break
+            position += 1
+    return found
+
+
+def _lemmas(lang, word):
+    """Dictionary forms an inflected word of *lang* may have."""
+    from flaskblog.langsites import kaikki
+    found = [lemma for lemma in kaikki.lemmas(lang, word) if lemma != word]
+    if lang == 'en':
+        found += [base for base in _english_bases(word) if base != word]
+    return found
+
+
+def by_translation(code, lang, query, limit=50, forms=False):
     """Entries whose translation into *lang* has *query* (a word or a
-    phrase), the ones where it is a whole equivalent first."""
+    phrase), the ones where it is a whole equivalent first. With *forms*,
+    an inflected word is looked up by its dictionary form instead."""
     query = _SPACES.sub(' ', (query or '').replace(_STRESS, '').strip().lower())
     query = re.sub(r'^(to|a|an|the) (?=\S)', '', query)
-    packed = _reverse(code, lang).get(query)
-    if not packed:
+    if not query or '\t' in query or lang == code:
+        return []
+    ready = translations_ready(code)
+
+    def positions_of(word):
+        return _positions(code, lang, word) if ready else _scan(code, lang, word, limit * 2)
+
+    positions = []
+    if not forms:
+        positions = positions_of(query)
+    elif ' ' not in query:
+        # An inflected word ("красива"): its dictionary form ("красивий").
+        for lemma in _lemmas(lang, query):
+            positions = positions_of(lemma)
+            if positions:
+                query = lemma
+                break
+    if not positions:
         return []
     idx = index(code)
-    entries = [idx.read(int(position)) for position in packed.split(_SEP)[:limit * 2]]
+    entries = [idx.read(position) for position in positions[:limit * 2]]
 
     def exact(entry):
         return query not in _phrases(translations(entry, lang))
@@ -222,9 +325,41 @@ def by_translation(code, lang, query, limit=50):
     return entries[:limit]
 
 
+def _bridged(code, lang, query, limit):
+    """Entries for *query*, a word of *lang*, found through *lang*'s own
+    section dictionary: the equivalents it gives in this language, else its
+    English meanings ("красива" in the French section: красивий,
+    "beautiful", beau)."""
+    if lang == code or not available(lang):
+        return []
+    sources, _form = find(lang, query)
+    found, seen = [], set()
+
+    def add(entries):
+        for entry in entries:
+            name = (entry['k'], entry['pos'], entry['w'])
+            if name not in seen:
+                seen.add(name)
+                found.append(entry)
+
+    for source in sources:
+        for word in source.get(code, ()):
+            add(lookup(code, item_word(word)))
+    if not found and code != 'en':
+        english = []
+        for source in sources:
+            for text in translations(source, 'en'):
+                english += [phrase for phrase in sorted(_phrases([text]), key=len) if phrase not in english]
+        for phrase in english[:4]:
+            add(by_translation(code, 'en', phrase, limit))
+    return found[:limit]
+
+
 def search(code, query, langs, limit=50):
-    """Entries for *query*: the word itself, then words that start with it,
-    then words whose translation (in *langs*, in that order) is *query*.
+    """Entries for *query*: the word itself, then words whose translation
+    (in *langs*, in that order) is *query*, then the word an inflected form
+    belongs to, then the same for translations, then translations through
+    another section's dictionary, then words that start with it.
     Returns (entries, how) with how one of 'word', 'prefix',
     'translation' or None."""
     query = (query or '').strip()
@@ -235,6 +370,18 @@ def search(code, query, langs, limit=50):
         return found, 'word'
     for lang in langs:
         found = by_translation(code, lang, query, limit)
+        if found:
+            return found, 'translation'
+    if ' ' not in query:
+        found, _form = find(code, query)  # an inflected form of a word
+        if found:
+            return found, 'word'
+    for lang in langs:
+        found = by_translation(code, lang, query, limit, forms=True)
+        if found:
+            return found, 'translation'
+    for lang in langs:
+        found = _bridged(code, lang, query, limit)
         if found:
             return found, 'translation'
     found = suggestions(code, query, limit)

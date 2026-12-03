@@ -84,10 +84,9 @@
   {% endif %}
 
   {% if items and not result %}
-    <hr>
-    <h2 class="h4">{{ _('Основні дієслова') }}</h2>
+    <h2 class="h4 mt-4">{{ _('Основні дієслова') }}</h2>
     {% for item in items %}
-    <section class="mb-4" lang="{{ explained_in }}">
+    <section class="content-section mb-3" lang="{{ explained_in }}">
       <h3 class="h5">{{ item.title }}</h3>
       {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
       {% if item.table %}

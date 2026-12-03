@@ -1,65 +1,32 @@
 {% extends "layout.html" %}
 {#- A part of a language section with its starter material
-    (langsites/data/<code>/content.json): grammar, phonetics, conjugator,
-    course. Same look as the Catalan grammar units. -#}
+    (langsites/data/<code>/content.json): grammar, phonetics, course.
+    The list of lessons, the same look as the Catalan grammar and
+    pronunciation pages; each lesson has its own page (langsite_lesson.html). -#}
 {% block content %}
 {% include "partials/langsite_header.html" %}
-<div class="grammar-unit">
-  <div class="page-head">
-    <div>
-      <h1 class="mb-1">{{ page_name }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
-      <p class="text-muted mb-0"><span lang="{{ lang_site.code }}">{{ lang_site.native }}</span> · {{ lang_site.name }}</p>
-    </div>
-  </div>
+<div class="grammar">
+  <h1>{{ page_name }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
   {% if items %}
-    <nav class="mb-3">
-      <ol class="mb-0">
-        {% for item in items %}<li><a href="#part-{{ loop.index }}">{{ item.title }}</a></li>{% endfor %}
-      </ol>
-    </nav>
-    {% for item in items %}
-    <section class="mb-4" id="part-{{ loop.index }}" lang="{{ explained_in }}">
-      <div class="d-flex flex-wrap align-items-baseline gap-2">
-        <span class="unit-number-big">{{ loop.index }}</span>
-        <h2 class="h4 mb-0">{{ item.title }}</h2>
-        {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
-      </div>
-      <div class="content-section explanation mt-2">
-        {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
-        {% if item.table %}
-        <div class="table-responsive">
-          <table class="table table-sm">
-            {% if item.table.head %}<thead><tr>{% for cell in item.table.head %}<th>{{ cell }}</th>{% endfor %}</tr></thead>{% endif %}
-            <tbody>
-              {% for row in item.table.rows %}
-              <tr>{% for cell in row %}<td{% if loop.first or item.table.lang_columns and loop.index0 in item.table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
-              {% endfor %}
-            </tbody>
-          </table>
+    <p class="text-muted">
+      <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span>: {{ plural(items|length, ('урок', 'уроки', 'уроків'), ('lesson', 'lessons')) }}.
+      {{ _('Кожен урок містить коротке пояснення з прикладами.') }}
+    </p>
+    <div class="list-group">
+      {% for item in items %}
+      <a class="list-group-item list-group-item-action"
+         href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=loop.index) }}">
+        <div class="d-flex justify-content-between align-items-start">
+          <div lang="{{ explained_in }}">
+            <span class="unit-number">{{ loop.index }}</span>
+            <strong>{{ item.title }}</strong>
+            {% if item.summary %}<div class="small text-muted">{{ item.summary }}</div>{% endif %}
+          </div>
+          {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
         </div>
-        {% endif %}
-      </div>
-      {% if item.examples %}
-        <h3 class="grammar-heading h6">{{ _('Приклади') }}</h3>
-        <table class="table table-sm examples-table">
-          <tbody>
-            {% for original, translation in item.examples %}
-              <tr>
-                <td class="ca-cell">
-                  <div class="d-flex align-items-start gap-2">
-                    <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ lang_site.code }}"
-                            aria-label="{{ _('Прослухати') }}">🔊</button>
-                    <span lang="{{ lang_site.code }}">{{ original }}</span>
-                  </div>
-                </td>
-                <td class="text-muted">{{ translation }}</td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      {% endif %}
-    </section>
-    {% endfor %}
+      </a>
+      {% endfor %}
+    </div>
   {% else %}
     <p class="text-muted">{{ _('Матеріали для цієї частини ще готуються.') }}</p>
   {% endif %}

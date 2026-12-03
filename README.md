@@ -770,8 +770,21 @@ sees it in the menu as hidden; everybody else gets 404:
 
 The dictionary of a section is a sorted JSON-lines file read on demand
 (`flaskblog/langsites/dictionary.py`): only its keys and byte offsets stay in
-memory, and the index for searching by translation is built only when
-somebody searches that way (at most four such indexes are kept).
+memory. Searching by translation (a Ukrainian, English, Catalan... word in
+another section) reads `data/<code>/translations.tsv`, a sorted table of
+every word of the translations with the entries it belongs to, with a
+binary search on disk. (It used to be built in memory on the first search:
+a Ukrainian word searched in the Spanish section took 26 seconds and the
+server ran out of memory.) Its first line holds the size of the dictionary
+file it was made from; while it is out of date the search reads the
+dictionary line by line instead, and a test fails. `flask langsites
+translations [<code>...]` rewrites it; the build writes it too. A search
+also finds an inflected word by its dictionary form (`красива`: красивий,
+through the section's own `forms.tsv` or the one of the language searched
+in), and, when the dictionary has no direct translation, goes through the
+dictionary of the language searched in: its equivalents in this language,
+else its English meanings (`красива` in the French section: beautiful,
+then beau, joli).
 `flask langsites build <code>` writes them from data already in the
 project; each file's sources are in `data/<code>/meta.json` and shown under
 its pages:
@@ -826,7 +839,12 @@ look (same templates' markup and CSS classes, the same word panel,
   C1/C2 exams). The explanations are in Ukrainian, and in English for the
   Ukrainian section, which is for people who do not speak Ukrainian yet.
   Example sentences have a listen button in the language of the section
-  (`static/speak.js` takes `data-lang`).
+  (`static/speak.js` takes `data-lang`). Like the Catalan grammar and
+  pronunciation, the page lists the lessons (number, title, the first
+  sentence or the item's own `summary`, level; `templates/langsite_content.html`)
+  and each lesson has its own page, `/<section>/<part>/<number>`, with the
+  lessons before and after (`templates/langsite_lesson.html`). The
+  Conjugator shows its main verbs as cards.
 - **Conjugator** (`/<section>/conjugator?verb=`), with the look of the
   Catalan one (`flaskblog/langsites/conjugator.py`); the verb can be given
   in any form (`ging`, `hablo`, `написав`), and a form of two verbs shows
