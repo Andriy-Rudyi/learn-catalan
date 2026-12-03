@@ -21,29 +21,28 @@ for line in sys.stdin:
     except ValueError:
         continue
     pos = POS.get(e.get('pos'))
-    word = (e.get('word') or '').replace('́', '').lower().strip()
+    word = (e.get('word') or '').replace('\u0301', '').lower().strip()
     if not pos or not word:
         continue
-    topics, tags = set(), set()
-    senses = e.get('senses') or []
-    real = [s for s in senses if not s.get('form_of') and not s.get('alt_of')]
-    for s in real:
-        topics.update(s.get('topics') or ())
-        for t in s.get('tags') or ():
-            if t[:1].isupper():
-                tags.add(t)
-    # A tag counts for the word only when all its meanings carry it
-    # (a word used everywhere with one regional meaning is not regional).
-    if real:
-        common = None
-        for s in real:
-            own = {t for t in (s.get('tags') or ()) if t[:1].isupper()}
-            common = own if common is None else common & own
-        tags = common or set()
-    if topics or tags:
-        slot = out.setdefault((word, pos), [set(), set()])
+    real = [s for s in e.get('senses') or () if not s.get('form_of') and not s.get('alt_of')]
+    if not real:
+        continue
+    # Topics: those of the first meaning only (English "can": a tin is
+    # cooking, but the word is not about food).
+    topics = set(real[0].get('topics') or ())
+    # Regional labels: those all its meanings share (a word used everywhere
+    # with one regional meaning is not regional).
+    tags = None
+    for sense in real:
+        own = {t for t in (sense.get('tags') or ()) if t[:1].isupper()}
+        tags = own if tags is None else tags & own
+    slot = out.get((word, pos))
+    if slot is None:
+        out[(word, pos)] = [topics, tags]
+    else:
         slot[0] |= topics
-        slot[1] |= tags
+        slot[1] &= tags  # every entry of the word must be regional too
 for (word, pos), (topics, tags) in out.items():
-    sys.stdout.write(json.dumps({'k': word, 'pos': pos, 'topics': sorted(topics), 'tags': sorted(tags)},
-                                ensure_ascii=False) + '\n')
+    if topics or tags:
+        sys.stdout.write(json.dumps({'k': word, 'pos': pos, 'topics': sorted(topics),
+                                     'tags': sorted(tags)}, ensure_ascii=False) + '\n')

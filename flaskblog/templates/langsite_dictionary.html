@@ -152,6 +152,7 @@
   <p class="small text-muted mt-4">
     {% if sources %}{{ _('Джерела') }}: <span lang="en">{{ sources | join('; ') }}</span>.{% endif %}
     {{ _('Рівні приблизні: за тим, наскільки слово поширене') }} (<span lang="en">{{ level_source }}</span>).
+    {% if present.topics or present.dialects %}{{ _('Теми й варіанти мови підібрано автоматично: за каталонськими перекладами слів і позначками Вікісловника.') }}{% endif %}
   </p>
 </div>
 {% endblock %}

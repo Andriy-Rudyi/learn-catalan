@@ -488,6 +488,7 @@ MESSAGES = {
     'Дійові особи': 'Personajes',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Haz clic en cualquier palabra: traducción, forma y sinónimos.',
     'Сцени': 'Escenas',
+    'Теми й варіанти мови підібрано автоматично: за каталонськими перекладами слів і позначками Вікісловника.': 'Los temas y las variantes se asignan automáticamente, según las traducciones al catalán y las marcas de Wikcionario.',
     'Мої конспекти': 'Mis apuntes',
     'Ваші нотатки: правила, списки слів, усе, що хочете запам’ятати. Їх бачите лише ви.': 'Tus notas: reglas, listas de palabras, todo lo que quieras recordar. Solo tú las ves.',
     'Новий конспект': 'Nuevo apunte',

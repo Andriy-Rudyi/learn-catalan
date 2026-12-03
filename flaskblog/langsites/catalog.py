@@ -189,14 +189,14 @@ def write_catalog(code, frequency_file=None, topics=None, dialects=None):
                 name = (word_key, entry['pos'])
                 row = rows[-1] if rows and rows[-1]['key'] == word_key else None
                 if row is None:
-                    row = {'key': word_key, 'first': position, 'count': 0, 'entries': [], 'topics': set(),
-                           'dialects': set(), 'rank': ranks.get(word_key, 0)}
+                    row = {'key': word_key, 'first': position, 'count': 0, 'entries': [],
+                           'rank': ranks.get(word_key, 0)}
                     rows.append(row)
                 if row['first'] + row['count'] == position:
                     row['count'] += 1
-                row['entries'].append({'k': word_key, 'w': entry['w'], 'pos': entry['pos']})
-                row['topics'].update(topics.get(name, ()))
-                row['dialects'].update(dialects.get(name, ()))
+                row['entries'].append({'k': word_key, 'w': entry['w'], 'pos': entry['pos'],
+                                       'topics': set(topics.get(name, ())),
+                                       'dialects': set(dialects.get(name, ()))})
             position += 1
     for row in rows:
         entries = row['entries']
@@ -212,9 +212,16 @@ def write_catalog(code, frequency_file=None, topics=None, dialects=None):
     with io.open(path(code), 'w', encoding='utf-8', newline='\n') as handle:
         handle.write('#\t{}\n'.format(os.path.getsize(dictionary.path(code))))
         for row in rows:
+            parts = main_parts(row['entries'])
+            # Topics and varieties of the word as it is listed: of its main
+            # entries; a variety only when all of them belong to it.
+            main = [entry for entry in row['entries'] if entry['pos'] in parts and
+                    (plain(entry) or not any(plain(other) for other in row['entries']))]
+            row_topics = set().union(*(entry['topics'] for entry in main)) if main else set()
+            row_dialects = set.intersection(*(entry['dialects'] for entry in main)) if main else set()
             handle.write('{}\t{}\t{}\t{}\t{}\t{}\n'.format(
-                row['first'], row['count'], ','.join(main_parts(row['entries'])), row['rank'],
-                ','.join(sorted(row['topics'])), ','.join(sorted(row['dialects']))))
+                row['first'], row['count'], ','.join(parts), row['rank'],
+                ','.join(sorted(row_topics)), ','.join(sorted(row_dialects))))
     load.cache_clear()
     return len(rows)
 
@@ -333,12 +340,13 @@ def section_topics_and_dialects(code, wiktionary_file=None):
     topics, dialects = {}, {}
 
     def catalan_topics_of(entry):
-        found = set()
-        for item in entry.get('ca', ()):
+        """The topic of the entry's first Catalan equivalent, its main
+        meaning (English "can": poder, not the "llauna" of a tin)."""
+        for item in entry.get('ca', ())[:1]:
             topic = catalan.get(dictionary.key(dictionary.item_word(item)))
             if topic:
-                found.add(topic)
-        return found
+                return {topic}
+        return set()
 
     with io.open(dictionary.path(code), encoding='utf-8') as handle:
         for line in handle:
@@ -352,11 +360,11 @@ def section_topics_and_dialects(code, wiktionary_file=None):
             if not found and english is not None:
                 # Through English: the first meaning's words, when the English
                 # dictionary has them with the same part of speech.
-                texts = [item_word for item_word in (dictionary.item_word(item) for item in entry.get('en', ()))]
+                texts = [dictionary.item_word(item) for item in entry.get('en', ())[:1]]
                 senses = entry.get('senses') or ()
-                if senses:
-                    texts.append(senses[0].get('en', ''))
-                for phrase in sorted(dictionary._phrases(texts[:2]), key=len)[:2]:
+                if not texts and senses:
+                    texts.append(re.split(r'[,;(]', senses[0].get('en', ''))[0])
+                for phrase in sorted(dictionary._phrases(texts), key=len)[:1]:
                     for n in english.positions(phrase):
                         other = english.read(n)
                         if other['pos'] == entry['pos'] and not _is_name(other):

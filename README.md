@@ -815,8 +815,8 @@ take one for the English meanings). They are not kept in the project.
 
 **The list of words.** Like the Catalan dictionary, a section's
 dictionary page lists every word, 24 a page, the commonest first, with
-filters for the part of speech and the level (topics and varieties of the
-language come next), a search box (the same search as before, the filters
+filters for the topic, the level, the part of speech and the variety of the
+language (British or American English, Spain or Latin America...), a search box (the same search as before, the filters
 apply to its results too) and a "+" that adds the word to the section's own
 "My dictionary" (`/<section>/my-dictionary`: the user's words of that
 language, apart from the Catalan ones; the menu's "My dictionary" leads
@@ -827,7 +827,14 @@ one line per word with its parts of speech and its rank in FrequencyWords
 gives an approximate level (A1 the 500 commonest words, then A2 to 1,200,
 B1 to 2,500, B2 to 5,000, C1 to 10,000, C2 to 20,000); an inflected form
 counts for its dictionary form. Words that do not start with a letter and
-proper names are left out of the list. On the server only arrays of about
+proper names are left out of the list. Topics (the Catalan dictionary's)
+come from the topic of a word's first Catalan equivalent (German and
+French: through the English dictionary) and from the field Wiktionary gives
+its first meaning (cooking: food; anatomy: body...); the variety from
+Wiktionary's regional labels when all the main meanings carry them
+(`scripts/wiktionary_labels.py` reads the kaikki.org extracts, streamed, not
+kept; `flask langsites catalog --wiktionary <folder>`). Both are approximate
+and the page says so. On the server only arrays of about
 12 bytes a word are kept. The saved words are rows of `user_word` with
 `lang` (and `part_of_speech`) set; the Catalan pages only show the rows
 without it.

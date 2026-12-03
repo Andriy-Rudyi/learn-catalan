@@ -632,6 +632,7 @@ MESSAGES = {
     'Дійові особи': 'Characters',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Click any word: translation, form and synonyms.',
     'Сцени': 'Scenes',
+    'Теми й варіанти мови підібрано автоматично: за каталонськими перекладами слів і позначками Вікісловника.': 'Topics and varieties are chosen automatically, from the Catalan translations of the words and the labels of Wiktionary.',
     'Мої конспекти': 'My notes',
     'Ваші нотатки: правила, списки слів, усе, що хочете запам’ятати. Їх бачите лише ви.': 'Your own notes: rules, word lists, anything you want to remember. Only you can see them.',
     'Новий конспект': 'New note',

@@ -224,6 +224,18 @@ class SectionDictionaryListTests(AppTestCase):
         self.assertNotIn('>соба́ка</a>', found)
         self.assertIn('>соба́ка</a>', self.client.get('/ukrainian/dictionary?q=dog').get_data(as_text=True))
 
+    def test_topics_and_varieties(self):
+        food = self.client.get('/ukrainian/dictionary?topic=food').get_data(as_text=True)
+        self.assertIn('>вода́</a>', food)
+        self.assertIn('value="food" selected', food)
+        british = self.client.get('/english/dictionary?dialect=uk').get_data(as_text=True)
+        self.assertIn('>favourite</a>', british)
+        self.assertNotIn('>favorite</a>', british)
+        self.assertIn('value="latam"', self.client.get('/spanish/dictionary').get_data(as_text=True))
+        # Varieties of another language are ignored.
+        body = self.client.get('/german/dictionary?dialect=latam').get_data(as_text=True)
+        self.assertEqual(24, body.count('class="word-term"'))
+
     def test_bad_filters_are_ignored(self):
         body = self.client.get('/french/dictionary?pos=nothing&level=Z9&page=-3').get_data(as_text=True)
         self.assertEqual(24, body.count('class="word-term"'))
