@@ -1,0 +1,34 @@
+# Put what has been checked on the test copy (the laptop server, branch dev)
+# on the main site: Render deploys the branch prod. Run by hand ("Run
+# workflow"); it moves prod forward to dev and lists what that brings. It
+# only ever moves forward: if prod had commits dev lacks, it stops.
+name: Release to the main site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Move prod forward to dev
+        run: |
+          git fetch origin prod
+          if [ "$(git rev-parse origin/prod)" = "$(git rev-parse origin/dev)" ]; then
+            echo "prod is already at dev: nothing to release."
+            exit 0
+          fi
+          echo "Released to the main site:"
+          git log --oneline origin/prod..origin/dev | tee -a "$GITHUB_STEP_SUMMARY"
+          git push origin origin/dev:refs/heads/prod

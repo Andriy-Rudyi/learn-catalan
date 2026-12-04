@@ -1261,6 +1261,16 @@ running until the new server is checked.
    Caddy. Until there is a domain the site answers at
    `https://<ip-with-dashes>.sslip.io`, a free name that points at the IP.
 
+### Test copy and main site
+
+Two branches: `dev` gets every change and is deployed to the test copy (the
+laptop server, with its own database and a "test version" banner); `prod`
+is what the main site (Render) deploys. Once a change has been checked on
+the test copy, Actions → "Release to the main site" → Run workflow moves
+`prod` forward to `dev` (fast-forward only) and lists what it brings;
+Render deploys it within a few minutes. (`main` and `master` hold only the
+repository's first commits and are not used.)
+
 ### An old laptop (VirtualBox)
 
 While Oracle has no room, the site runs on an old laptop at home that
