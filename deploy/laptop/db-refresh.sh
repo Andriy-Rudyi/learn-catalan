@@ -33,6 +33,13 @@ echo "Reading the main database..."
 /usr/lib/postgresql/18/bin/pg_dump --format=custom --no-owner --no-privileges "$prod" > "$dump"
 echo "Main database: $(du -h "$dump" | cut -f1)"
 
+# No deploy may write into the database while it is being restored (the
+# update timer runs every 5 minutes and seeds the dictionary).
+systemctl stop langsite-update.timer
+while systemctl is-active --quiet langsite-update.service; do
+  echo "Waiting for the running update to finish..."; sleep 10
+done
+trap 'rm -f "$dump"; systemctl start langsite-update.timer' EXIT
 systemctl stop langsite
 sudo -u postgres dropdb --if-exists langsite
 sudo -u postgres createdb -O langsite langsite
