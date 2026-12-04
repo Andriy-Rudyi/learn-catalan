@@ -36,18 +36,14 @@ reached through the virtual machine (VirtualBox gives the laptop the address
 10.0.2.2 inside it), never from the network. It takes only the main
 computer's key.
 
-Its sshd runs as the SYSTEM task "sshd" at start-up (the service of OpenSSH
-8.1 dies on Windows 7). Task Scheduler stops a task after 72 hours unless its
-ExecutionTimeLimit is PT0S: `deploy/laptop/windows-sshd-task.bat` sets that
-(and LogLevel INFO) from a separate task, so it can be run through SSH:
-
-    curl -o windows-sshd-task.bat https://raw.githubusercontent.com/Andriy-Rudyi/learn-catalan/dev/deploy/laptop/windows-sshd-task.bat
-    C:\Windows\System32\OpenSSH\scp.exe -J andriy@langsite windows-sshd-task.bat langops@10.0.2.2:C:/ProgramData/ssh/
-    C:\Windows\System32\OpenSSH\ssh.exe -J andriy@langsite langops@10.0.2.2 C:\ProgramData\ssh\windows-sshd-task.bat
-
-then, half a minute later, `schtasks /query /tn sshd /xml | find "ExecutionTimeLimit"`
-must say PT0S. If the connection does not come back, the site is not
-affected; sshd starts again with Windows.
+Its sshd runs as the Windows service "sshd" (automatic, LocalSystem): the
+service died at first only because the host keys still belonged to the user
+who made them; with them owned by SYSTEM and the administrators it starts.
+If the service ever stops starting again, the fallback is a SYSTEM task at
+start-up, `schtasks /create /f /tn "sshd" /sc onstart /ru SYSTEM /rl HIGHEST
+/tr "\"C:\Program Files\OpenSSH\sshd.exe\""`, and then
+`deploy/laptop/windows-sshd-task.bat`, which lifts the 72-hour limit Task
+Scheduler puts on every task. Neither is needed while the service runs.
 
 On the virtual machine (see README, "An old laptop (VirtualBox)"):
 
@@ -89,11 +85,12 @@ On Windows (through SSH, read-only first):
   Uninstall keys in the registry;
 - disk: `wmic logicaldisk get caption,freespace,size`;
 - battery: `wmic path win32_battery get estimatedchargeremaining,batterystatus`;
-- temperature: `wmic /namespace:\\root\wmi path MSAcpi_ThermalZoneTemperature get CurrentTemperature`
-  (tenths of a kelvin: (value / 10) - 273.15 = degrees C; not every laptop reports it,
-  HWiNFO on the laptop does). Up to 60 C fine, 60-75 C normal, above 80 C for long:
-  propose moving it (it stands on a narrow dusty shelf, next to the router: nothing
-  may lie on it, and air must reach its bottom and side vents);
+- temperature: this laptop's ACPI thermal zone (`MSAcpi_ThermalZoneTemperature`)
+  reports a fixed value (about 27 C): use HWiNFO (installed) or Open Hardware
+  Monitor, started for the check and closed after it (their kernel driver should
+  not stay loaded on an unpatched Windows 7). Up to 60 C fine, 60-75 C normal,
+  above 80 C for long: propose moving it (it stands on a narrow dusty shelf, next
+  to the router: nothing may lie on it, and air must reach its bottom and side vents);
 - local users: `net user` (the unknown "john" was disabled: check it stays so).
 
 Keep: VirtualBox and its services, Malwarebytes, the OpenSSH server, the
