@@ -76,6 +76,11 @@ On Windows (through SSH, read-only first):
   Uninstall keys in the registry;
 - disk: `wmic logicaldisk get caption,freespace,size`;
 - battery: `wmic path win32_battery get estimatedchargeremaining,batterystatus`;
+- temperature: `wmic /namespace:\\root\wmi path MSAcpi_ThermalZoneTemperature get CurrentTemperature`
+  (tenths of a kelvin: (value / 10) - 273.15 = degrees C; not every laptop reports it,
+  HWiNFO on the laptop does). Up to 60 C fine, 60-75 C normal, above 80 C for long:
+  propose moving it (it stands on a narrow dusty shelf, next to the router: nothing
+  may lie on it, and air must reach its bottom and side vents);
 - local users: `net user` (the unknown "john" was disabled: check it stays so).
 
 Keep: VirtualBox and its services, Malwarebytes, the OpenSSH server, the
