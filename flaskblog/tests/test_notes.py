@@ -136,6 +136,12 @@ class PhotoNotesTests(AppTestCase):
         page = self.client.get('/spanish/my-notes/{}'.format(note.id)).get_data(as_text=True)
         self.assertIn('bagpiper', page)
         self.assertIn('gaiter', page)
+        # Saved as "gaitero", with its Ukrainian translation.
+        from flaskblog.models import UserWord
+        self.client.post('/spanish/my-notes/{}/words'.format(note.id), data={'word': ['0']})
+        saved = UserWord.query.filter_by(user_id=self.user.id, lang='es').one()
+        self.assertEqual(('волинщик',), (saved.translation,))
+        self.assertNotIn(',', saved.term)
 
     def test_old_notes_with_endings(self):
         from flaskblog.notes import words

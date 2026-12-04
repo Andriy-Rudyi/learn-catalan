@@ -90,7 +90,7 @@ def save(user_id, items):
                 db.session.add(UserWord(user_id=user_id, term=word[:100],
                                         translation=translation or '—'))
         else:
-            term = found['w'].replace('́', '') if isinstance(found, dict) else item['word']
+            term = found['w'].replace('́', '') if isinstance(found, dict) else word
             pos = found['pos'] if isinstance(found, dict) else None
             if UserWord.query.filter(UserWord.user_id == user_id, UserWord.lang == lang,
                                      db.func.lower(UserWord.term) == term.lower()).first():
