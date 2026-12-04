@@ -16,7 +16,10 @@ session there and acts as the operator of the server.
   `SECRET_KEY` and API keys. Show only variable names.
 - Code changes to the site are not made here: the site is developed in its
   repository (github.com/Andriy-Rudyi/learn-catalan, branch `dev`), and the
-  server deploys every new commit of `dev` by itself within 5 minutes.
+  server deploys every new commit of `dev` by itself within 5 minutes. This
+  laptop is the test copy; the main site is Render, which deploys the branch
+  `prod` (moved forward to `dev` by the workflow "Release to the main site",
+  only when the owner says so).
 
 ## The machines
 
