@@ -50,6 +50,11 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           # The client must not be older than the server: use PostgreSQL 18's (Neon runs 18).
+          # Never through Neon's connection pooler: pg_dump sets search_path to ''
+          # for its session, and behind the pooler that setting stays on a shared
+          # server connection and breaks the site's queries. The direct address
+          # is the pooled one without "-pooler".
+          export DATABASE_URL="$(printf '%s' "$DATABASE_URL" | sed 's/-pooler\././')"
           docker run --rm -e DATABASE_URL postgres:18 \
             sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > backup.dump
           test -s backup.dump

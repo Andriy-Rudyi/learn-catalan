@@ -22,11 +22,35 @@ mail = Mail()
 ckeditor = CKEditor()
 migrate = Migrate()
 
+def _keep_search_path(app):
+    """On PostgreSQL, set search_path to public whenever a connection is
+    taken from the pool. Behind Neon's connection pooler (PgBouncer,
+    transaction mode) a session setting of another client stays on the
+    server connection: pg_dump sets search_path to '' and once left every
+    query of the site failing with 'relation "word" does not exist'."""
+    from sqlalchemy import event
+
+    uri = app.config.get('SQLALCHEMY_DATABASE_URI') or ''
+    if not uri.startswith('postgres'):
+        return
+    with app.app_context():
+        engine = db.engine
+
+    @event.listens_for(engine, 'checkout')
+    def set_search_path(dbapi_connection, _record, _proxy):
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute('SET search_path TO public')
+        finally:
+            cursor.close()
+
+
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
     db.init_app(app)
+    _keep_search_path(app)
     #app._context().push()
     bcrypt.init_app(app)
     login_manager.init_app(app)
