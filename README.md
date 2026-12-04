@@ -853,8 +853,10 @@ sends it to the Gemini API (`GEMINI_API_KEY`, model `GEMINI_MODEL`, default
 `gemini-flash-latest`; when it is busy, over its limit, gone or slow,
 `gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-flash-lite-latest` and
 `gemini-3.1-flash-lite` are tried in turn, within about 100 seconds in all:
-Google retires models for new users, `gemini-2.5-flash` already answers 404) asking for the text exactly as written and the
-vocabulary items in it (word, language, translation), and keeps neither the
+Google retires models for new users, `gemini-2.5-flash` already answers 404) asking for the text exactly as written (a table of words one row a line,
+its cells separated by " | ") and the vocabulary items in it (word,
+language, every translation the notes give; "gaitero, -a" is one word,
+"gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from Google but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's
 dictionary of its language or new, and the ticked ones go into "My

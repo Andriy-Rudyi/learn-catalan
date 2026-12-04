@@ -7,7 +7,7 @@ from datetime import datetime
 from flaskblog import db, sites
 from flaskblog.langsites import dictionary
 from flaskblog.models import UserWord, Word, WordSuggestion
-from flaskblog.notes.scan import LANGS
+from flaskblog.notes.scan import LANGS, split_endings
 
 
 def _section_codes():
@@ -16,7 +16,8 @@ def _section_codes():
 
 def known(word, lang):
     """What the site's dictionary of *lang* has for *word*: a Catalan Word,
-    a section's entry (dict), or None."""
+    a section's entry (dict), or None. "gaitero, -a" is looked up as "gaitero"."""
+    word = split_endings(word)[0]
     if lang == 'ca':
         return Word.query.filter(db.func.lower(Word.term) == word.lower()).first()
     if lang in _section_codes() and dictionary.available(lang):
@@ -39,7 +40,11 @@ def describe(words):
             url = url_for('vocabulary.word', slug=found.slug)
         elif isinstance(found, dict) and lang in slugs:
             url = url_for('langsites.word', slug=slugs[lang], word=found['k'])
-        out.append(dict(item, known=(found is not None) if lang in LANGS else None, url=url))
+        translations = item.get('translations') or (
+            [{'text': item['translation'], 'lang': item.get('translation_lang', '')}]
+            if item.get('translation') else [])
+        out.append(dict(item, translations=translations, url=url,
+                        known=(found is not None) if lang in LANGS else None))
     return out
 
 
@@ -50,7 +55,7 @@ def suggest(words):
         lang = item.get('lang')
         if lang not in LANGS or known(item['word'], lang) is not None:
             continue
-        term = item['word'][:100]
+        term = split_endings(item['word'])[0][:100]
         row = WordSuggestion.query.filter_by(lang=lang, term=term).first()
         if row is None:
             db.session.add(WordSuggestion(lang=lang, term=term, translation=item.get('translation') or None,
@@ -70,7 +75,8 @@ def save(user_id, items):
         lang = item.get('lang')
         if lang not in LANGS:
             continue
-        found = known(item['word'], lang)
+        word = split_endings(item['word'])[0]
+        found = known(word, lang)
         translation = (item.get('translation') or '')[:255] or None
         if lang == 'ca':
             if isinstance(found, Word):
@@ -79,9 +85,9 @@ def save(user_id, items):
                 db.session.add(UserWord(user_id=user_id, word_id=found.id))
             else:
                 if UserWord.query.filter(UserWord.user_id == user_id, UserWord.lang.is_(None),
-                                         db.func.lower(UserWord.term) == item['word'].lower()).first():
+                                         db.func.lower(UserWord.term) == word.lower()).first():
                     continue
-                db.session.add(UserWord(user_id=user_id, term=item['word'][:100],
+                db.session.add(UserWord(user_id=user_id, term=word[:100],
                                         translation=translation or '—'))
         else:
             term = found['w'].replace('́', '') if isinstance(found, dict) else item['word']

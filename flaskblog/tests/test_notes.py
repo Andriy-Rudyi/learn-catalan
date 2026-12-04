@@ -120,6 +120,27 @@ class PhotoNotesTests(AppTestCase):
         self.assertIn('у словнику сайту', page)  # house
         self.assertIn('нове слово', page)  # zzqxw
 
+    def test_table_rows_and_endings(self):
+        """A table of words: every translation is kept; "gaitero, -a" is one word."""
+        answer = {'title': 'G', 'text': 'gaita | волинка | bagpipe | gaita', 'words': [
+            {'word': 'gaitero, -a', 'lang': 'es', 'translations': [
+                {'text': 'bagpiper', 'lang': 'en'}, {'text': 'волинщик', 'lang': 'uk'},
+                {'text': 'gaiter', 'lang': 'ca'}]},
+        ]}
+        self._upload('/spanish/my-notes/photo', answer)
+        note = UserNote.query.one()
+        item = note.words()[0]
+        self.assertEqual(('gaitero', '-a'), (item['word'], item['note']))
+        self.assertEqual(('волинщик', 'uk'), (item['translation'], item['translation_lang']))  # Ukrainian first
+        self.assertEqual(3, len(item['translations']))
+        page = self.client.get('/spanish/my-notes/{}'.format(note.id)).get_data(as_text=True)
+        self.assertIn('bagpiper', page)
+        self.assertIn('gaiter', page)
+
+    def test_old_notes_with_endings(self):
+        from flaskblog.notes import words
+        self.assertIsNotNone(words.known('gaitero, -a', 'es'))
+
     def test_unknown_words_become_suggestions(self):
         from flaskblog.models import WordSuggestion
         self._upload()

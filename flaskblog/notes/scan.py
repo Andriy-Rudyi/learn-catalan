@@ -15,6 +15,7 @@ improve Google's products: the upload page says so.
 import base64
 import io
 import json
+import re
 import urllib.error
 import urllib.request
 
@@ -31,12 +32,20 @@ LANGS = ('ca', 'uk', 'en', 'es', 'fr', 'de')
 PROMPT = """This is a photo of someone's notes, handwritten or printed, possibly in several
 languages (often Catalan, Ukrainian, English, Spanish, French or German).
 
-1. "text": transcribe all the text exactly as written, keeping the line breaks.
-   Do not translate, correct or complete it; write [?] for what cannot be read.
-2. "words": if the notes hold vocabulary (words or short phrases being learnt,
-   often with a translation next to them), list each item: "word" as written,
-   "lang" its ISO 639-1 code, and "translation" with "translation_lang" when the
-   notes give one. Only vocabulary items, not every word of a running text.
+1. "text": transcribe the text exactly as written. Do not translate, correct or
+   complete it; write [?] for what cannot be read. Notes laid out in columns (a
+   table: a word, then its translations or examples side by side) are written
+   one row per line, the cells in their order separated by " | "; a cell that
+   runs over several lines on paper is joined into one, with "; " between its
+   lines. Other notes keep their line breaks.
+2. "words": if the notes hold vocabulary (words or short phrases being learnt),
+   list each item once, in the order of the notes: "word" as written in the
+   first column (or the language being learnt), "lang" its ISO 639-1 code, and
+   "translations": every translation the notes give for it, each with "text"
+   and "lang" (all the other columns of its row). A word written with the
+   endings of its other forms ("gaitero, -a", "alt, -a", "el/la") is ONE item:
+   "word" is its first form ("gaitero"), and "note" holds the rest ("-a").
+   Only vocabulary items, not every word of a running text.
 3. "title": a short title for the notes (at most 8 words), in their language.
 """
 
@@ -52,8 +61,15 @@ SCHEMA = {
                 'properties': {
                     'word': {'type': 'STRING'},
                     'lang': {'type': 'STRING'},
-                    'translation': {'type': 'STRING'},
-                    'translation_lang': {'type': 'STRING'},
+                    'note': {'type': 'STRING'},
+                    'translations': {
+                        'type': 'ARRAY',
+                        'items': {
+                            'type': 'OBJECT',
+                            'properties': {'text': {'type': 'STRING'}, 'lang': {'type': 'STRING'}},
+                            'required': ['text'],
+                        },
+                    },
                 },
                 'required': ['word', 'lang'],
             },
@@ -61,6 +77,11 @@ SCHEMA = {
     },
     'required': ['text', 'words'],
 }
+# The translation kept with a word in "My dictionary": in the first of
+# these languages that the notes give.
+TRANSLATION_ORDER = ('uk', 'en', 'ca', 'es', 'fr', 'de')
+# "gaitero, -a", "alt, -a", "blanc, -a": the endings of the other forms.
+_ENDINGS = re.compile(r'\s*,\s*(-\w{1,4}(\s*,\s*-\w{1,4})*)\s*$')
 
 
 class ScanError(Exception):
@@ -162,9 +183,18 @@ def _clean(text, limit):
     return ' '.join(str(text or '').split())[:limit]
 
 
+def split_endings(word):
+    """("gaitero", "-a") for "gaitero, -a"; (word, '') when there is none."""
+    match = _ENDINGS.search(word)
+    if not match:
+        return word, ''
+    return word[:match.start()].strip(), match.group(1).replace(' ', '')
+
+
 def read(data):
-    """{'title', 'text', 'words': [{'word', 'lang', 'translation',
-    'translation_lang'}]} read from a photo's bytes."""
+    """{'title', 'text', 'words': [{'word', 'lang', 'note', 'translations':
+    [{'text', 'lang'}], 'translation', 'translation_lang'}]} read from a
+    photo's bytes ('translation': the one kept in "My dictionary")."""
     if not available():
         raise ScanError(_('Розпізнавання фото ще не налаштоване.'))
     found = _ask(shrink(data))
@@ -175,15 +205,26 @@ def read(data):
     for item in found.get('words') or ():
         if not isinstance(item, dict):
             continue
-        word = _clean(item.get('word'), 100)
+        word, endings = split_endings(_clean(item.get('word'), 100))
         lang = _clean(item.get('lang'), 5).lower()
         name = (word.lower(), lang)
         if not word or name in seen:
             continue
         seen.add(name)
-        words.append({'word': word, 'lang': lang,
-                      'translation': _clean(item.get('translation'), 255),
-                      'translation_lang': _clean(item.get('translation_lang'), 5).lower()})
+        translations = []
+        for other in item.get('translations') or ():
+            if isinstance(other, dict) and _clean(other.get('text'), 255):
+                translations.append({'text': _clean(other.get('text'), 255),
+                                     'lang': _clean(other.get('lang'), 5).lower()})
+        if not translations and item.get('translation'):  # the earlier form of the answer
+            translations.append({'text': _clean(item['translation'], 255),
+                                 'lang': _clean(item.get('translation_lang'), 5).lower()})
+        kept = sorted(translations, key=lambda other: TRANSLATION_ORDER.index(other['lang'])
+                      if other['lang'] in TRANSLATION_ORDER else len(TRANSLATION_ORDER))
+        note = ' '.join(part for part in (endings, _clean(item.get('note'), 100)) if part)
+        words.append({'word': word, 'lang': lang, 'note': note[:100], 'translations': translations[:8],
+                      'translation': kept[0]['text'] if kept else '',
+                      'translation_lang': kept[0]['lang'] if kept else ''})
         if len(words) >= MAX_WORDS:
             break
     return {'title': _clean(found.get('title'), 120), 'text': text, 'words': words}

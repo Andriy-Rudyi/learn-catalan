@@ -37,8 +37,11 @@
                 <input class="form-check-input" type="checkbox" name="word" value="{{ loop.index0 }}" id="w{{ loop.index0 }}"
                        {% if item.known is none %}disabled{% else %}checked{% endif %}>
               </td>
-              <td><label for="w{{ loop.index0 }}" lang="{{ item.lang }}">{% if item.url %}<a href="{{ item.url }}">{{ item.word }}</a>{% else %}{{ item.word }}{% endif %}</label></td>
-              <td class="text-muted"{% if item.translation_lang %} lang="{{ item.translation_lang }}"{% endif %}>{{ item.translation }}</td>
+              <td><label for="w{{ loop.index0 }}" lang="{{ item.lang }}">{% if item.url %}<a href="{{ item.url }}">{{ item.word }}</a>{% else %}{{ item.word }}{% endif %}</label>
+                {% if item.note %}<span class="small text-muted" lang="{{ item.lang }}">{{ item.note }}</span>{% endif %}</td>
+              <td class="text-muted small">
+                {% for other in item.translations %}<div><span{% if other.lang %} lang="{{ other.lang }}"{% endif %}>{{ other.text }}</span>{% if other.lang %} <span class="text-uppercase opacity-75">{{ other.lang }}</span>{% endif %}</div>{% endfor %}
+              </td>
               <td class="small text-muted text-nowrap">{{ names.get(item.lang, item.lang) }}</td>
               <td class="small text-nowrap">
                 {% if item.known %}<span class="badge bg-body-secondary text-body-secondary">{{ _('у словнику сайту') }}</span>
