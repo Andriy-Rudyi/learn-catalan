@@ -97,6 +97,29 @@ if [ "$host" = - ]; then
   install -m 755 "$site/deploy/laptop/update.sh" /usr/local/bin/langsite-update
   install -m 755 "$site/deploy/laptop/health.sh" /usr/local/bin/langsite-health
   install -m 755 "$site/deploy/laptop/db-refresh.sh" /usr/local/bin/langsite-db-refresh
+  install -m 755 "$site/deploy/laptop/watch.sh" /usr/local/bin/langsite-watch
+  cat > /etc/systemd/system/langsite-watch.service <<'UNIT'
+[Unit]
+Description=Telegram alerts about the site (deploy/laptop/watch.sh)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/langsite-watch
+UNIT
+  cat > /etc/systemd/system/langsite-watch.timer <<'UNIT'
+[Unit]
+Description=Look at the site every 5 minutes, alert on Telegram when something changes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
+UNIT
+  systemctl daemon-reload
+  systemctl enable --now langsite-watch.timer >/dev/null 2>&1
 else
   if [[ "$host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     domain="${host//./-}.sslip.io"

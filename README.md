@@ -1341,6 +1341,15 @@ opened and the laptop's own files stay untouched.
    of a round trip to Neon for every query; deploy.sh then starts one worker
    fewer (the database takes ~350 MB of the 2 GB).
 
+10. Alerts on Telegram: `deploy/laptop/watch.sh` (`langsite-watch`, every 5
+    minutes) checks the site on the laptop, the main site on Render, the
+    disk, the memory and failed services, and sends a message only when
+    something goes wrong or right again. It needs `TELEGRAM_BOT_TOKEN` (a bot
+    made with @BotFather) and `TELEGRAM_CHAT_ID` in `/etc/langsite/env`;
+    `sudo langsite-watch --test` sends a test message. The laptop cannot
+    report its own death: an outside monitor (UptimeRobot, free, with its own
+    Telegram alerts) watches the two public addresses for that.
+
 The laptop's battery cannot be limited to 80% by software: these HP
 models have no charge limit in their firmware, so nothing can switch it
 on. Where the battery comes out, the server runs better without it (the

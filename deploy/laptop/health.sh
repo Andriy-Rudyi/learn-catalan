@@ -14,7 +14,7 @@ echo "processors: $(nproc), load: $(cut -d' ' -f1-3 /proc/loadavg)"
 [ -f /var/run/reboot-required ] && echo "REBOOT REQUIRED (system updates)"
 
 section "Services"
-for unit in langsite langsite-quick-tunnel cloudflared tailscaled langsite-update.timer; do
+for unit in langsite langsite-quick-tunnel cloudflared tailscaled langsite-update.timer langsite-watch.timer postgresql; do
   printf '%-24s %s\n' "$unit" "$(systemctl is-active "$unit" 2>/dev/null)"
 done
 failed=$(systemctl --failed --no-legend --plain 2>/dev/null | awk '{print $1}')
