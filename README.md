@@ -1347,8 +1347,9 @@ opened and the laptop's own files stay untouched.
     something goes wrong or right again. It needs `TELEGRAM_BOT_TOKEN` (a bot
     made with @BotFather) and `TELEGRAM_CHAT_ID` in `/etc/langsite/env`;
     `sudo langsite-watch --test` sends a test message. The laptop cannot
-    report its own death: an outside monitor (UptimeRobot, free, with its own
-    Telegram alerts) watches the two public addresses for that.
+    report its own death: each run also pings `HEARTBEAT_URL` (a check of
+    healthchecks.io, free, whose Telegram integration alerts when the pings
+    stop for more than 15 minutes).
 
 The laptop's battery cannot be limited to 80% by software: these HP
 models have no charge limit in their firmware, so nothing can switch it

@@ -17,6 +17,10 @@ mkdir -p "$STATE"
 value() { grep "^$1=" "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2-; }
 TOKEN=$(value TELEGRAM_BOT_TOKEN)
 CHAT=$(value TELEGRAM_CHAT_ID)
+# A heartbeat for an outside watcher (healthchecks.io, its Telegram alert):
+# when these pings stop, the laptop itself is down and says so to nobody.
+HEARTBEAT=$(value HEARTBEAT_URL)
+[ -n "$HEARTBEAT" ] && curl -fsS -m 10 --retry 3 -o /dev/null "$HEARTBEAT"
 [ -n "$TOKEN" ] && [ -n "$CHAT" ] || exit 0
 
 send() {
