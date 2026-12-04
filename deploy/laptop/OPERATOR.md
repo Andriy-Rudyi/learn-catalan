@@ -36,6 +36,19 @@ reached through the virtual machine (VirtualBox gives the laptop the address
 10.0.2.2 inside it), never from the network. It takes only the main
 computer's key.
 
+Its sshd runs as the SYSTEM task "sshd" at start-up (the service of OpenSSH
+8.1 dies on Windows 7). Task Scheduler stops a task after 72 hours unless its
+ExecutionTimeLimit is PT0S: `deploy/laptop/windows-sshd-task.bat` sets that
+(and LogLevel INFO) from a separate task, so it can be run through SSH:
+
+    curl -o windows-sshd-task.bat https://raw.githubusercontent.com/Andriy-Rudyi/learn-catalan/dev/deploy/laptop/windows-sshd-task.bat
+    C:\Windows\System32\OpenSSH\scp.exe -J andriy@langsite windows-sshd-task.bat langops@10.0.2.2:C:/ProgramData/ssh/
+    C:\Windows\System32\OpenSSH\ssh.exe -J andriy@langsite langops@10.0.2.2 C:\ProgramData\ssh\windows-sshd-task.bat
+
+then, half a minute later, `schtasks /query /tn sshd /xml | find "ExecutionTimeLimit"`
+must say PT0S. If the connection does not come back, the site is not
+affected; sshd starts again with Windows.
+
 On the virtual machine (see README, "An old laptop (VirtualBox)"):
 
 - `langsite` (gunicorn, one worker per processor) serves the site on 127.0.0.1:8000;
