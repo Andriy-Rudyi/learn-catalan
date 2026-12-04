@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+{#- Someone's own API keys for AI providers (flaskblog/ai_keys). -#}
+{% block content %}
+<div class="my-notes ai-keys">
+  {% if back %}<p class="small"><a href="{{ back }}">← {{ _('Назад') }}</a></p>{% endif %}
+  <h1>{{ _('Мої ключі ШІ') }}</h1>
+  <p class="text-muted">{{ _('Безкоштовний ліміт сайту на штучний інтелект спільний для всіх і іноді закінчується. Зі своїм ключем фото ваших конспектів читатиме обраний вами сервіс, без денного ліміту сайту. Ключі пробуються по черзі, а коли жоден не спрацює, фото читає ключ сайту.') }}</p>
+
+  {% if keys %}
+  <div class="content-section">
+    <h2 class="h5">{{ _('Збережені ключі') }}</h2>
+    <ul class="list-unstyled mb-0">
+      {% for key in keys %}
+      <li class="d-flex flex-wrap align-items-center gap-2 py-2{% if not loop.last %} border-bottom{% endif %}">
+        <div class="flex-grow-1">
+          <strong>{{ providers[key.provider].name if key.provider in providers else key.provider }}</strong>
+          <code>…{{ key.key_end }}</code>
+          <span class="text-muted small">{{ key.model }}</span>
+          <div class="small text-muted">
+            {% if key.last_used %}{{ _('Востаннє використано: {date}', date=key.last_used.strftime('%d.%m.%Y %H:%M')) }}{% else %}{{ _('Ще не використовувався') }}{% endif %}
+          </div>
+          {% if key.last_error %}<div class="small text-danger">{{ problem_text(key.last_error, key) }}</div>{% endif %}
+        </div>
+        <form method="POST" action="{{ url_for('ai_keys.delete', key_id=key.id) }}"
+              onsubmit="return confirm({{ _('Вилучити цей ключ?') | tojson }});">
+          {{ form.hidden_tag() }}
+          <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form class="content-section" method="POST" action="{{ url_for('ai_keys.settings') }}" autocomplete="off">
+    {{ form.hidden_tag() }}
+    {% if back %}<input type="hidden" name="next" value="{{ back }}">{% endif %}
+    <h2 class="h5">{{ _('Додати ключ') }}</h2>
+    <div class="mb-3">
+      <label class="form-label" for="ai-provider">{{ _('Сервіс') }}</label>
+      <select class="form-select" id="ai-provider" name="provider">
+        {% for id, info in providers.items() %}
+        <option value="{{ id }}" data-model="{{ info.default_model }}" data-keys="{{ info.keys }}"{% if draft.provider == id %} selected{% endif %}>
+          {{ info.name }}{% if info.free %} – {{ _('є безкоштовний рівень') }}{% endif %}</option>
+        {% endfor %}
+      </select>
+      <div class="form-text"><a id="ai-keys-link" href="{{ providers[draft.provider].keys }}" target="_blank" rel="noopener noreferrer">{{ _('Де взяти ключ') }} ↗</a></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="ai-key">{{ _('Ключ API') }}</label>
+      <input class="form-control" type="password" id="ai-key" name="api_key" required maxlength="300"
+             autocomplete="off" spellcheck="false">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="ai-model">{{ _('Модель (необов’язково)') }}</label>
+      <input class="form-control" type="text" id="ai-model" name="model" maxlength="100" value="{{ draft.model }}"
+             placeholder="{{ providers[draft.provider].default_model }}" spellcheck="false">
+      <div class="form-text">{{ _('Порожньо: модель за замовчуванням. Модель має вміти читати зображення.') }}</div>
+    </div>
+    <button class="btn btn-info" type="submit">{{ _('Перевірити і зберегти') }}</button>
+  </form>
+
+  <div class="small text-muted">
+    <p>{{ _('Ключ зберігається зашифрованим і використовується лише для ваших фото. На сторінці видно тільки його останні символи. Вилучити ключ можна будь-коли.') }}</p>
+    <p>{{ _('Фото надсилаються сервісу, який ви вибрали, на його умовах. Платні запити оплачуєте ви за своїм ключем, тож поставте ліміт витрат у налаштуваннях сервісу.') }}</p>
+  </div>
+</div>
+<script>
+(function () {
+  var select = document.getElementById('ai-provider');
+  if (!select) return;
+  select.addEventListener('change', function () {
+    var option = select.options[select.selectedIndex];
+    document.getElementById('ai-model').placeholder = option.dataset.model;
+    document.getElementById('ai-keys-link').href = option.dataset.keys;
+  });
+})();
+</script>
+{% endblock content %}

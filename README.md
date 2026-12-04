@@ -866,6 +866,24 @@ first): the candidates for enriching the dictionaries once an editor has
 checked them. At most `PHOTOS_PER_DAY` (20) photos a user a day; the page
 warns that on Google's free tier what is sent may be used by Google.
 
+**Own AI keys** (`/account/ai-keys`, `flaskblog/ai_keys/`, table
+`user_ai_key`). The site's free Gemini quota is shared and runs out; when it
+does (or the daily limit is reached) the photo page offers to add a key of
+one's own: Google Gemini, OpenRouter, Groq, Mistral (all with free tiers),
+OpenAI or Anthropic, with the model of one's choice (the default of each
+reads images). A key is tried with a tiny request before it is kept (a
+refused key or an unknown model is not kept; at most 10 tries an hour a
+person, so the site cannot be used to test stolen keys), stored encrypted
+(Fernet, with `AI_KEYS_SECRET`, or a key made from `SECRET_KEY` when unset:
+changing it makes the stored keys unreadable, and their owners are asked to
+add them again), and shown only by its last 4 characters. Photos are then
+read with the person's keys first, in the order added, up to
+`OWN_KEY_PHOTOS_PER_DAY` (200) a day; when they all fail (refused, out of
+credit, busy), the site's key reads it if the person is within its daily
+limit, and the page says what went wrong with their key. Only the listed
+providers at their own addresses can be called: no address comes from the
+user.
+
 **Word forms.** `flask langsites forms <code> <extract>` writes
 `langsites/data/<code>/forms.tsv` (`flaskblog/langsites/kaikki.py`): every
 inflected form of the section's words, sorted, with its dictionary forms

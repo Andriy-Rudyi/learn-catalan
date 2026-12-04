@@ -6,6 +6,16 @@
   <p class="small"><a href="{{ list_url }}">← {{ _('Усі конспекти') }}</a></p>
   <h1>{{ _('Конспект з фото') }}</h1>
   <p class="text-muted">{{ _('Сфотографуйте свої нотатки або список слів, написані від руки чи надруковані, будь-якою з мов сайту. Сайт прочитає текст, а знайдені слова можна буде одразу додати до «Мого словника».') }}</p>
+  {% if offer_key %}
+  <div class="alert alert-info">
+    {% if own_keys %}
+    {{ _('Ваші ключі ШІ зараз не спрацювали. Перевірте їх або додайте ключ іншого сервісу.') }}
+    {% else %}
+    {{ _('Додайте свій ключ ШІ, і фото читатимуться ним, без денного ліміту сайту. Ключ Google Gemini можна отримати безкоштовно за дві хвилини.') }}
+    {% endif %}
+    <div class="mt-2"><a class="btn btn-sm btn-info" href="{{ keys_url }}">{{ _('Мої ключі ШІ') }}</a></div>
+  </div>
+  {% endif %}
   {% if available %}
   <form class="content-section" method="POST" action="{{ action }}" enctype="multipart/form-data"
         onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent={{ _('Читаю фото…') | tojson }};">
@@ -17,6 +27,12 @@
     </div>
     <button class="btn btn-info" type="submit">{{ _('Прочитати фото') }}</button>
   </form>
+  {% if own_keys %}
+  <p class="small">{{ _('Фото читає ваш ключ: {names}.', names=own_names) }}
+    <a href="{{ keys_url }}">{{ _('Мої ключі ШІ') }}</a></p>
+  {% else %}
+  <p class="small"><a href="{{ keys_url }}">{{ _('Свій ключ ШІ: без денного ліміту') }}</a></p>
+  {% endif %}
   <p class="small text-muted">{{ _('Фото читає Gemini (Google). На безкоштовному рівні Google може використовувати надіслане для вдосконалення своїх сервісів, тому не надсилайте документів і особистих даних. Саме фото сайт не зберігає.') }}</p>
   {% else %}
   <div class="alert alert-secondary">{{ _('Розпізнавання фото ще не налаштоване.') }}</div>

@@ -30,6 +30,8 @@ class User(db.Model, UserMixin):
     comments = db.relationship('Comment', backref='author', lazy=True, cascade="all, delete-orphan")
     saved_words = db.relationship('UserWord', backref='owner', lazy=True, cascade="all, delete-orphan")
     notes = db.relationship('UserNote', backref='owner', lazy=True, cascade="all, delete-orphan")
+    ai_keys = db.relationship('UserAIKey', backref='owner', lazy=True, cascade="all, delete-orphan",
+                              order_by='UserAIKey.id')
 
     def get_reset_token(self):
         s = Serializer(current_app.config['SECRET_KEY'])
@@ -608,6 +610,28 @@ class UserNote(db.Model):
 
     def __repr__(self):
         return f"UserNote('{self.title}', '{self.lang}')"
+
+
+class UserAIKey(db.Model):
+    """Someone's own API key for an AI provider (flaskblog/ai_keys): their
+    photos of notes are read with it, before the site's own key. The key is
+    kept encrypted (``providers.seal``); only its last characters are shown."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False,
+                        index=True)
+    provider = db.Column(db.String(20), nullable=False)
+    model = db.Column(db.String(100), nullable=False)
+    sealed_key = db.Column(db.Text, nullable=False)
+    key_end = db.Column(db.String(4), nullable=False)
+    date_added = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    last_used = db.Column(db.DateTime, nullable=True)
+    # Why the last request with it failed ("key", "credit", "model", "busy"), or None.
+    last_error = db.Column(db.String(10), nullable=True)
+    __table_args__ = (db.UniqueConstraint('user_id', 'provider', name='uq_user_ai_key_provider'),)
+
+    def __repr__(self):
+        return f"UserAIKey('{self.provider}', '{self.model}')"
 
 
 class WordSuggestion(db.Model):

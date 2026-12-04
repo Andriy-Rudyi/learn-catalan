@@ -10,6 +10,11 @@ Settings: GEMINI_API_KEY (Google AI Studio), GEMINI_MODEL (default
 "gemini-flash-latest"); when that model is busy, gone or slow,
 FALLBACK_MODELS are tried in turn. On Google's free tier the photos may be used to
 improve Google's products: the upload page says so.
+
+Someone who has added keys of their own (flaskblog/ai_keys) has their photos
+read with those first, in the order they were added; the site's key is the
+fallback. When the site's key is over its quota, the error offers them to
+add one (ScanError.offer_key).
 """
 
 import base64
@@ -18,8 +23,11 @@ import json
 import re
 import urllib.error
 import urllib.request
+from datetime import datetime
 
 from flask import current_app
+
+from flaskblog.ai_keys import providers
 
 from flaskblog.i18n import gettext as _
 
@@ -84,8 +92,22 @@ TRANSLATION_ORDER = ('uk', 'en', 'ca', 'es', 'fr', 'de')
 _ENDINGS = re.compile(r'\s*,\s*(-\w{1,4}(\s*,\s*-\w{1,4})*)\s*$')
 
 
+# What the providers other than Gemini (which is given SCHEMA) are asked to answer.
+JSON_SHAPE = """
+Answer with one JSON object only, no other text:
+{"title": "...", "text": "...", "words": [{"word": "...", "lang": "..", "note": "...",
+ "translations": [{"text": "...", "lang": ".."}]}]}
+"""
+
+
 class ScanError(Exception):
-    """A photo that could not be read; the message is for the user."""
+    """A photo that could not be read; the message is for the user.
+    ``offer_key``: having a key of their own would help (the site's quota
+    has run out, or it is overloaded)."""
+
+    def __init__(self, message, offer_key=False):
+        super().__init__(message)
+        self.offer_key = offer_key
 
 
 def available():
@@ -158,13 +180,13 @@ def _ask_model(model, jpeg, timeout):
         raise _Busy('no text')
 
 
-def _ask(jpeg):
-    """The JSON answer of Gemini for a photo: from the first model that
-    answers (separate, for the tests)."""
+def _ask(jpeg, seconds=TOTAL_SECONDS):
+    """The JSON answer of Gemini for a photo, with the site's key: from the
+    first model that answers (separate, for the tests)."""
     import time
     first = current_app.config.get('GEMINI_MODEL') or DEFAULT_MODEL
     models = [first] + [model for model in FALLBACK_MODELS if model != first]
-    deadline = time.monotonic() + TOTAL_SECONDS
+    deadline = time.monotonic() + seconds
     overloaded = False
     for model in models:
         left = deadline - time.monotonic()
@@ -175,8 +197,55 @@ def _ask(jpeg):
         except _Busy as busy:
             overloaded = overloaded or busy.overloaded
     if overloaded:
-        raise ScanError(_('Сервіс розпізнавання зараз перевантажений. Спробуйте за кілька хвилин.'))
+        raise ScanError(_('Безкоштовний ліміт сайту на розпізнавання фото зараз вичерпано або сервіс перевантажений. '
+                          'Спробуйте пізніше або додайте свій ключ ШІ.'), offer_key=True)
     raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
+
+
+def _ask_own(key, jpeg, seconds):
+    """The JSON answer for a photo with someone's own key (separate, for
+    the tests). Raises providers.ProviderError."""
+    api_key = providers.unseal(key.sealed_key)
+    if api_key is None:
+        raise providers.ProviderError('key', 'cannot be decrypted')
+    gemini = providers.PROVIDERS[key.provider]['kind'] == providers.GEMINI
+    return providers.ask_json(key.provider, api_key, key.model,
+                              PROMPT if gemini else PROMPT + JSON_SHAPE, jpeg,
+                              SCHEMA if gemini else None, seconds)
+
+
+def _answer(jpeg, own_keys, site_allowed):
+    """(the JSON answer, the key that read it or None for the site's,
+    warnings about own keys that failed)."""
+    import time
+    from flaskblog.ai_keys.routes import problem_text
+    deadline = time.monotonic() + TOTAL_SECONDS
+    warnings = []
+    for key in own_keys:
+        left = deadline - time.monotonic()
+        if left < 10:
+            break
+        try:
+            found = _ask_own(key, jpeg, min(MODEL_SECONDS, left))
+        except providers.ProviderError as error:
+            current_app.logger.warning('own key %s (%s): %s %s', key.id, key.provider,
+                                       error.reason, error.detail)
+            key.last_error = error.reason
+            warnings.append(problem_text(error.reason, key))
+            continue
+        key.last_used, key.last_error = datetime.utcnow(), None
+        return found, key, warnings
+    if not site_allowed or not available():
+        raise ScanError(' '.join(warnings) or _('Не вдалося розпізнати фото. Спробуйте пізніше.'),
+                        offer_key=True)
+    left = deadline - time.monotonic()
+    if left < 15:
+        raise ScanError(' '.join(warnings + [_('Спробуйте ще раз.')]), offer_key=True)
+    try:
+        found = _ask(jpeg, left) if own_keys else _ask(jpeg)
+    except ScanError as error:
+        raise ScanError(' '.join(warnings + [str(error)]), offer_key=error.offer_key or bool(warnings))
+    return found, None, warnings + ([_('Фото прочитав ключ сайту.')] if warnings else [])
 
 
 def _clean(text, limit):
@@ -191,13 +260,18 @@ def split_endings(word):
     return word[:match.start()].strip(), match.group(1).replace(' ', '')
 
 
-def read(data):
+def read(data, own_keys=(), site_allowed=True):
     """{'title', 'text', 'words': [{'word', 'lang', 'note', 'translations':
-    [{'text', 'lang'}], 'translation', 'translation_lang'}]} read from a
-    photo's bytes ('translation': the one kept in "My dictionary")."""
-    if not available():
+    [{'text', 'lang'}], 'translation', 'translation_lang'}], 'key': the
+    own key that read it or None, 'warnings': [...]} read from a photo's
+    bytes ('translation': the one kept in "My dictionary"). ``own_keys``:
+    the person's UserAIKey rows, tried first (their last_used and
+    last_error are updated: the caller commits); ``site_allowed``: whether
+    the site's own key may be used."""
+    own_keys = list(own_keys)
+    if not own_keys and not available():
         raise ScanError(_('Розпізнавання фото ще не налаштоване.'))
-    found = _ask(shrink(data))
+    found, key, warnings = _answer(shrink(data), own_keys, site_allowed)
     if not isinstance(found, dict):
         raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
     text = str(found.get('text') or '').replace('\r\n', '\n').strip()
@@ -227,4 +301,5 @@ def read(data):
                       'translation_lang': kept[0]['lang'] if kept else ''})
         if len(words) >= MAX_WORDS:
             break
-    return {'title': _clean(found.get('title'), 120), 'text': text, 'words': words}
+    return {'title': _clean(found.get('title'), 120), 'text': text, 'words': words,
+            'key': key, 'warnings': warnings}

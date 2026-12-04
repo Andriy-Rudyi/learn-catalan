@@ -69,6 +69,11 @@ class Config:
     GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-flash-latest')
     # Photos a user may have read in a day.
     PHOTOS_PER_DAY = int(os.getenv('PHOTOS_PER_DAY', '20'))
+    # With their own AI key (flaskblog/ai_keys) people read more photos a day.
+    OWN_KEY_PHOTOS_PER_DAY = int(os.getenv('OWN_KEY_PHOTOS_PER_DAY', '200'))
+    # Encrypts people's own AI keys; SECRET_KEY when unset. Changing it makes
+    # the stored keys unreadable (their owners add them again).
+    AI_KEYS_SECRET = os.getenv('AI_KEYS_SECRET')
     # The largest upload (a photo from a phone: up to about 10 MB).
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024
 

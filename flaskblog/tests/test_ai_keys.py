@@ -1,0 +1,270 @@
+# flaskblog/tests/test_ai_keys.py
+"""People's own AI keys: kept encrypted, checked before they are kept, and
+used for their photos of notes before the site's key."""
+
+import io
+import json
+import urllib.error
+from unittest import mock
+
+from flaskblog import db
+from flaskblog.ai_keys import providers, routes as key_routes
+from flaskblog.models import UserAIKey, UserNote
+from flaskblog.notes import scan
+from flaskblog.tests.helpers import AppTestCase
+from flaskblog.tests.test_notes import _photo_bytes
+
+ANSWER = {'title': 'Mots', 'text': 'gos - собака', 'words': [{'word': 'gos', 'lang': 'ca'}]}
+
+
+def _http_error(code, message='nope'):
+    return urllib.error.HTTPError('u', code, 'x', {}, io.BytesIO(
+        json.dumps({'error': {'message': message}}).encode('utf-8')))
+
+
+class ProviderTests(AppTestCase):
+
+    def test_seal_and_unseal(self):
+        sealed = providers.seal('sk-secret-1234')
+        self.assertNotIn('secret', sealed)
+        self.assertEqual('sk-secret-1234', providers.unseal(sealed))
+        self.app.config['AI_KEYS_SECRET'] = 'another secret'
+        self.assertIsNone(providers.unseal(sealed))  # the secret changed: unreadable
+
+    def test_clean_key_and_model(self):
+        self.assertEqual('abcdefgh123', providers.clean_key('  abcdefgh\n123 '))
+        self.assertEqual('', providers.clean_key('short'))
+        self.assertEqual('', providers.clean_key('ключ-не-ascii-123'))
+        self.assertEqual('gemini-flash-latest', providers.clean_model('gemini', ''))
+        self.assertEqual('openai/gpt-4o:free', providers.clean_model('openrouter', 'openai/gpt-4o:free'))
+        self.assertEqual('', providers.clean_model('openrouter', 'bad model; rm'))
+
+    def test_json_in_an_answer(self):
+        self.assertEqual({'a': 1}, providers.json_in('```json\n{"a": 1}\n```'))
+        self.assertEqual({'a': 1}, providers.json_in('Here it is: {"a": 1} Hope it helps.'))
+        with self.assertRaises(ValueError):
+            providers.json_in('no json here')
+
+    def test_errors_are_sorted(self):
+        cases = {401: 'key', 403: 'key', 402: 'credit', 429: 'credit', 404: 'model', 400: 'model',
+                 500: 'busy', 529: 'busy'}
+        for code, reason in cases.items():
+            with mock.patch('urllib.request.urlopen', side_effect=_http_error(code)):
+                with self.assertRaises(providers.ProviderError) as caught:
+                    providers.check('openai', 'sk-test-12345678', 'gpt-4.1-mini')
+            self.assertEqual(reason, caught.exception.reason, code)
+        # Gemini says a key is invalid with a 400.
+        with mock.patch('urllib.request.urlopen', side_effect=_http_error(400, 'API key not valid.')):
+            with self.assertRaises(providers.ProviderError) as caught:
+                providers.check('gemini', 'AIza-test-1234', 'gemini-flash-latest')
+        self.assertEqual('key', caught.exception.reason)
+
+    def test_requests_of_each_kind(self):
+        """The image and the key go where each provider expects them."""
+        sent = []
+
+        def post(url, headers, body, timeout):
+            sent.append((url, headers, body))
+            text = json.dumps(ANSWER)
+            if 'anthropic' in url:
+                return {'content': [{'type': 'text', 'text': text}]}
+            if 'googleapis' in url:
+                return {'candidates': [{'content': {'parts': [{'text': text}]}}]}
+            return {'choices': [{'message': {'content': '```json\n' + text + '\n```'}}]}
+        with mock.patch.object(providers, '_post', side_effect=post):
+            for provider in providers.PROVIDERS:
+                found = providers.ask_json(provider, 'key-12345678', providers.PROVIDERS[provider]['default_model'],
+                                           'read', b'jpeg', None, 30)
+                self.assertEqual('Mots', found['title'], provider)
+        by_url = {url: (headers, body) for url, headers, body in sent}
+        headers, body = by_url['https://api.anthropic.com/v1/messages']
+        self.assertEqual('key-12345678', headers['x-api-key'])
+        self.assertEqual('image', body['messages'][0]['content'][0]['type'])
+        headers, body = by_url['https://api.groq.com/openai/v1/chat/completions']
+        self.assertEqual('Bearer key-12345678', headers['Authorization'])
+        self.assertTrue(body['messages'][0]['content'][1]['image_url']['url'].startswith('data:image/jpeg;base64,'))
+        gemini = [item for item in sent if 'googleapis' in item[0]][0]
+        self.assertEqual('key-12345678', gemini[1]['x-goog-api-key'])
+        self.assertIn('inline_data', gemini[2]['contents'][0]['parts'][0])
+
+
+class KeySettingsTests(AppTestCase):
+
+    def setUp(self):
+        super().setUp()
+        key_routes._checks.clear()
+        self.user = self.create_user()
+        self.login_as(self.user)
+
+    def _add(self, provider='gemini', key='AIza-own-key-9876', model='', error=None, **extra):
+        with mock.patch.object(providers, 'check', side_effect=error) as checked:
+            response = self.client.post('/account/ai-keys', data=dict(
+                provider=provider, api_key=key, model=model, **extra))
+        return response, checked
+
+    def test_needs_login(self):
+        self.client.get('/logout')
+        self.assertEqual(302, self.client.get('/account/ai-keys').status_code)
+
+    def test_add_a_key(self):
+        response, checked = self._add()
+        self.assertEqual(302, response.status_code)
+        checked.assert_called_once_with('gemini', 'AIza-own-key-9876', 'gemini-flash-latest')
+        key = UserAIKey.query.one()
+        self.assertEqual(('gemini', 'gemini-flash-latest', '9876'), (key.provider, key.model, key.key_end))
+        self.assertNotIn('own-key', key.sealed_key)  # encrypted
+        page = self.client.get('/account/ai-keys').get_data(as_text=True)
+        self.assertIn('…9876', page)
+        self.assertNotIn('AIza-own-key', page)
+
+    def test_same_provider_replaces_the_key(self):
+        self._add()
+        self._add(key='AIza-new-key-5555', model='gemini-3.5-flash')
+        key = UserAIKey.query.one()
+        self.assertEqual(('5555', 'gemini-3.5-flash'), (key.key_end, key.model))
+
+    def test_a_refused_key_is_not_kept(self):
+        response, _checked = self._add(error=providers.ProviderError('key', 'API key not valid'))
+        self.assertEqual(200, response.status_code)
+        self.assertIn('не прийняв цей ключ', response.get_data(as_text=True))
+        self.assertEqual(0, UserAIKey.query.count())
+        self._add(error=providers.ProviderError('model', 'model not found'))
+        self.assertEqual(0, UserAIKey.query.count())
+
+    def test_a_key_out_of_credit_is_kept(self):
+        self._add(provider='openrouter', key='sk-or-1234567890',
+                  error=providers.ProviderError('credit', 'insufficient credits'))
+        self.assertEqual('openrouter', UserAIKey.query.one().provider)
+
+    def test_bad_input(self):
+        self._add(key='abc')
+        self._add(model='a model; drop')
+        self.assertEqual(0, UserAIKey.query.count())
+        response, _checked = self._add(provider='somewhere-else')
+        self.assertEqual(400, response.status_code)
+
+    def test_checks_are_limited(self):
+        for _ in range(key_routes.CHECKS_PER_HOUR + 2):
+            _response, checked = self._add()
+        self.assertFalse(checked.called)
+
+    def test_back_to_a_page_of_this_site_only(self):
+        response, _checked = self._add(next='/english/my-notes/photo')
+        self.assertTrue(response.headers['Location'].endswith('/english/my-notes/photo'))
+        response, _checked = self._add(next='//evil.example/x')
+        self.assertTrue(response.headers['Location'].endswith('/account/ai-keys'))
+
+    def test_delete_own_key_only(self):
+        self._add()
+        key = UserAIKey.query.one()
+        other = self.create_user('other')
+        db.session.add(UserAIKey(user_id=other.id, provider='groq', model='m', sealed_key='x', key_end='0000'))
+        db.session.commit()
+        foreign = UserAIKey.query.filter_by(user_id=other.id).one()
+        self.assertEqual(403, self.client.post('/account/ai-keys/{}/delete'.format(foreign.id)).status_code)
+        self.client.post('/account/ai-keys/{}/delete'.format(key.id))
+        self.assertEqual([foreign.id], [item.id for item in UserAIKey.query.all()])
+
+    def test_english_page(self):
+        from flaskblog.tests.test_i18n import cyrillic_snippets
+        self.client.get('/?lang=en')
+        self._add()
+        self.client.get('/account/ai-keys')  # the message about the added key
+        body = self.client.get('/account/ai-keys?lang=en').get_data(as_text=True)
+        self.assertIn('My AI keys', body)
+        self.assertEqual([], cyrillic_snippets(body))
+
+
+class OwnKeyPhotoTests(AppTestCase):
+    """A photo is read with the person's own key first, the site's key after."""
+
+    def setUp(self):
+        super().setUp()
+        self.user = self.create_user()
+        self.login_as(self.user)
+
+    def _key(self, provider='openrouter', model='openrouter/auto'):
+        key = UserAIKey(user_id=self.user.id, provider=provider, model=model,
+                        sealed_key=providers.seal('sk-own-12345678'), key_end='5678')
+        db.session.add(key)
+        db.session.commit()
+        return key
+
+    def _upload(self, own=None, site=None, url='/my-notes/photo'):
+        with mock.patch.object(scan, '_ask_own', **(own or {'return_value': ANSWER})) as asked_own, \
+                mock.patch.object(scan, '_ask', **(site or {'return_value': ANSWER})) as asked_site:
+            response = self.client.post(url, data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
+                                        content_type='multipart/form-data')
+        return response, asked_own, asked_site
+
+    def test_own_key_first(self):
+        key = self._key()
+        response, asked_own, asked_site = self._upload()
+        self.assertEqual(302, response.status_code)
+        self.assertTrue(asked_own.called)
+        self.assertFalse(asked_site.called)
+        key = db.session.get(UserAIKey, key.id)
+        self.assertIsNotNone(key.last_used)
+        self.assertIsNone(key.last_error)
+        self.assertEqual('Mots', UserNote.query.one().title)
+
+    def test_site_key_when_own_fails(self):
+        key = self._key()
+        response, _own, asked_site = self._upload(
+            own={'side_effect': providers.ProviderError('credit', 'no money')})
+        self.assertEqual(302, response.status_code)
+        self.assertTrue(asked_site.called)
+        self.assertEqual('credit', db.session.get(UserAIKey, key.id).last_error)
+        page = self.client.get(response.headers['Location']).get_data(as_text=True)
+        self.assertIn('закінчився ліміт або кошти', page)
+        self.assertIn('Фото прочитав ключ сайту', page)
+
+    def test_site_quota_gone_offers_a_key(self):
+        response, _own, _site = self._upload(
+            site={'side_effect': scan.ScanError('вичерпано', offer_key=True)})
+        page = response.get_data(as_text=True)
+        self.assertEqual(200, response.status_code)
+        self.assertIn('Додайте свій ключ ШІ', page)
+        self.assertIn('/account/ai-keys?next=/my-notes/photo', page)
+        self.assertEqual(0, UserNote.query.count())
+
+    def test_daily_limit_offers_a_key_and_own_key_lifts_it(self):
+        self.app.config['PHOTOS_PER_DAY'] = 1
+        self._upload()
+        response, _own, asked_site = self._upload()
+        self.assertFalse(asked_site.called)
+        self.assertIn('Додайте свій ключ ШІ', response.get_data(as_text=True))
+        self._key()
+        response, asked_own, asked_site = self._upload()
+        self.assertEqual(302, response.status_code)
+        self.assertTrue(asked_own.called)
+        self.assertEqual(2, UserNote.query.count())
+
+    def test_over_the_site_limit_own_key_failing_does_not_use_the_site(self):
+        self.app.config['PHOTOS_PER_DAY'] = 1
+        self._upload()
+        self._key()
+        response, _own, asked_site = self._upload(own={'side_effect': providers.ProviderError('key', 'bad')})
+        self.assertFalse(asked_site.called)
+        self.assertIn('не прийняв ваш ключ', response.get_data(as_text=True))
+
+    def test_unreadable_key(self):
+        key = self._key()
+        key.sealed_key = 'not-a-fernet-token'
+        db.session.commit()
+        with mock.patch.object(scan, '_ask', return_value=ANSWER):
+            self.client.post('/my-notes/photo', data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
+                             content_type='multipart/form-data')
+        self.assertEqual('key', db.session.get(UserAIKey, key.id).last_error)
+        self.assertEqual(1, UserNote.query.count())
+
+    def test_photo_page_names_the_key(self):
+        self._key()
+        page = self.client.get('/english/my-notes/photo').get_data(as_text=True)
+        self.assertIn('Фото читає ваш ключ: OpenRouter', page)
+
+    def test_keys_go_with_the_account(self):
+        self._key()
+        db.session.delete(db.session.get(type(self.user), self.user.id))
+        db.session.commit()
+        self.assertEqual(0, UserAIKey.query.count())

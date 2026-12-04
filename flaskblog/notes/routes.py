@@ -138,23 +138,31 @@ def _photos_today(user_id):
 def _photo(slug=None):
     lang, context = _place(slug)
     form = ActionForm()
-    limit = current_app.config.get('PHOTOS_PER_DAY', 20)
+    config = current_app.config
+    own_keys = list(current_user.ai_keys)
+    site_limit = config.get('PHOTOS_PER_DAY', 20)
+    limit = config.get('OWN_KEY_PHOTOS_PER_DAY', 200) if own_keys else site_limit
+    offer_key = False
     if request.method == 'POST':
         if not form.validate_on_submit():
             abort(400)
         upload = request.files.get('photo')
         data = upload.read() if upload else b''
+        today = _photos_today(current_user.id) if data else 0
         if not data:
             flash(_('Виберіть фото.'), 'warning')
-        elif _photos_today(current_user.id) >= limit:
+        elif today >= limit:
             flash(_('На сьогодні досить фото: не більше {count} на добу.', count=limit), 'warning')
+            offer_key = not own_keys
         elif UserNote.query.filter_by(user_id=current_user.id).count() >= NOTES_PER_USER:
             flash(_('Забагато конспектів: вилучіть старі.'), 'warning')
         else:
             try:
-                found = scan.read(data)
+                found = scan.read(data, own_keys=own_keys, site_allowed=today < site_limit)
             except scan.ScanError as error:
+                db.session.commit()  # what happened to the person's own keys
                 flash(str(error), 'warning')
+                offer_key = error.offer_key
             else:
                 title = found['title'] or _('Фото {date}', date=datetime.utcnow().strftime('%d.%m.%Y'))
                 note = UserNote(user_id=current_user.id, lang=lang, title=title[:UserNote.TITLE_LENGTH],
@@ -164,11 +172,17 @@ def _photo(slug=None):
                 db.session.add(note)
                 note_words.suggest(found['words'])
                 db.session.commit()
+                for warning in found['warnings']:
+                    flash(warning, 'warning')
                 flash(_('Фото прочитано: перевірте текст і збережіть.'), 'success')
                 return redirect(_url('edit_note', slug, note_id=note.id))
     return render_template('note_photo.html', title=_('Конспект з фото'), form=form,
-                           available=scan.available(), list_url=_url('my_notes', slug),
-                           action=_url('photo_note', slug), limit=limit, **context)
+                           available=scan.available() or bool(own_keys), own_keys=own_keys,
+                           own_names=', '.join(scan.providers.PROVIDERS.get(key.provider, {}).get('name', key.provider)
+                                               for key in own_keys), offer_key=offer_key,
+                           keys_url=url_for('ai_keys.settings', next=request.path),
+                           list_url=_url('my_notes', slug), action=_url('photo_note', slug),
+                           limit=limit, **context)
 
 
 def _save_words(slug=None, note_id=None):
