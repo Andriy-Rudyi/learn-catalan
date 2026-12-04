@@ -94,6 +94,340 @@
    ]
   },
   {
+   "title": "Personal pronouns and the verb бути",
+   "level": "A1",
+   "summary": "You will learn Ukrainian personal pronouns and how to state identity and location in the present tense.",
+   "paragraphs": [
+    "Ukrainian personal pronouns replace nouns and point to people or objects. The singular forms are я for I, ти for informal you, він for he, вона for she, and воно for it. The plural forms are ми for we, ви for formal or plural you, and вони for they. Unlike English, Ukrainian has a polite you: ви is used to address strangers, elders, or professionals politely.",
+    "The verb бути means to be. In the present tense, Ukrainian almost always omits this verb. Where English requires am, is, or are, Ukrainian simply places the pronoun next to the noun or adjective. For example, to say I am a teacher, you say я вчитель, which literally translates to I teacher.",
+    "Sometimes the single present-tense form є is used, but mostly to express existence or strong emphasis, such as saying there is or it does exist. In regular everyday statements about location, profession, or nationality, you leave the verb out completely."
+   ],
+   "table": {
+    "rows": [
+     [
+      "I",
+      "я",
+      "(omitted) / є"
+     ],
+     [
+      "you (informal)",
+      "ти",
+      "(omitted) / є"
+     ],
+     [
+      "he",
+      "він",
+      "(omitted) / є"
+     ],
+     [
+      "she",
+      "вона",
+      "(omitted) / є"
+     ],
+     [
+      "it",
+      "воно",
+      "(omitted) / є"
+     ],
+     [
+      "we",
+      "ми",
+      "(omitted) / є"
+     ],
+     [
+      "you (formal/plural)",
+      "ви",
+      "(omitted) / є"
+     ],
+     [
+      "they",
+      "вони",
+      "(omitted) / є"
+     ]
+    ],
+    "head": [
+     "English",
+     "Ukrainian",
+     "Present Tense"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "Я студент.",
+     "I am a student."
+    ],
+    [
+     "Ти вдома.",
+     "You are at home."
+    ],
+    [
+     "Він лікар.",
+     "He is a doctor."
+    ],
+    [
+     "Вона тут.",
+     "She is here."
+    ],
+    [
+     "Ми у Києві.",
+     "We are in Kyiv."
+    ],
+    [
+     "Ви учитель?",
+     "Are you a teacher?"
+    ],
+    [
+     "Вони друзі.",
+     "They are friends."
+    ]
+   ]
+  },
+  {
+   "title": "Present tense: the two conjugations",
+   "level": "A1",
+   "summary": "You will learn how to identify and form the present tense of Ukrainian verbs using the first and second conjugations.",
+   "paragraphs": [
+    "In Ukrainian, present tense verbs belong to one of two main conjugations based on their endings. The first conjugation typically applies to verbs with infinitives ending in -ати, -яти or -увати. In the present tense, their endings feature the vowel -е- or -є-, such as -еш, -е, -емо, -ете, and -ють. For example, the verb читати (to read) becomes читаю, читаєш, читає, читаємо, читаєте, and читають.",
+    "The second conjugation mostly includes verbs ending in -ити or -іти in the infinitive. Their present tense endings feature the vowel -и- or -ї-, such as -иш, -ить, -имо, -ите, and -ять or -ать. For example, the verb говорити (to speak) becomes говорю, говориш, говорить, говоримо, говорите, and говорять.",
+    "To conjugate a regular verb, drop the infinitive ending -ти and add the personal ending corresponding to the subject. Some verbs undergo stem consonant changes in the present tense, such as писати becoming пишу or робити becoming роблю in the first person singular. Present tense forms are used both for actions happening right now and for regular habits."
+   ],
+   "table": {
+    "rows": [
+     [
+      "я",
+      "читаю",
+      "говорю",
+      "I read / speak"
+     ],
+     [
+      "ти",
+      "читаєш",
+      "говориш",
+      "you read / speak (singular)"
+     ],
+     [
+      "він, вона, воно",
+      "читає",
+      "говорить",
+      "he, she, it reads / speaks"
+     ],
+     [
+      "ми",
+      "читаємо",
+      "говоримо",
+      "we read / speak"
+     ],
+     [
+      "ви",
+      "читаєте",
+      "говорите",
+      "you read / speak (plural/formal)"
+     ],
+     [
+      "вони",
+      "читають",
+      "говорять",
+      "they read / speak"
+     ]
+    ],
+    "head": [
+     "Subject",
+     "First conjugation (читати)",
+     "Second conjugation (говорити)",
+     "English"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "Я читаю цікаву книжку.",
+     "I am reading an interesting book."
+    ],
+    [
+     "Ти говориш українською мовою?",
+     "Do you speak Ukrainian?"
+    ],
+    [
+     "Він працює в центрі міста.",
+     "He works in the city center."
+    ],
+    [
+     "Ми живемо в Києві.",
+     "We live in Kyiv."
+    ],
+    [
+     "Ви розумієте це правило?",
+     "Do you understand this rule?"
+    ],
+    [
+     "Вони роблять домашнє завдання.",
+     "They are doing homework."
+    ]
+   ]
+  },
+  {
+   "title": "Adjectives: agreement in gender and number",
+   "level": "A1",
+   "summary": "You will learn how Ukrainian adjectives change their endings to agree with nouns in gender and number.",
+   "paragraphs": [
+    "Ukrainian adjectives always match the noun they describe in gender, number, and grammatical case. In the basic nominative case, which is used for subjects and standard dictionary forms, adjectives take different endings depending on whether the noun is masculine, feminine, neuter, or plural.",
+    "Most adjectives belong to the hard stem group. These adjectives end in -ий for masculine singular, -а for feminine singular, -е for neuter singular, and -і for plural. For example, the word новий changes to нова, нове, and нові depending on the noun it modifies.",
+    "Soft stem adjectives end in -ій for masculine, -я for feminine, -є for neuter, and -і for plural. An example is синій, which changes to синя, синє, and сині. Notice that in the plural form, gender distinctions disappear, so all plural adjectives end in -і."
+   ],
+   "table": {
+    "rows": [
+     [
+      "Masculine",
+      "-ий",
+      "-ій",
+      "добрий день",
+      "good day"
+     ],
+     [
+      "Feminine",
+      "-а",
+      "-я",
+      "добра новина",
+      "good news"
+     ],
+     [
+      "Neuter",
+      "-е",
+      "-є",
+      "добре слово",
+      "good word"
+     ],
+     [
+      "Plural",
+      "-і",
+      "-і",
+      "добрі друзі",
+      "good friends"
+     ]
+    ],
+    "head": [
+     "Gender or Number",
+     "Hard Ending",
+     "Soft Ending",
+     "Ukrainian Example",
+     "English Translation"
+    ],
+    "lang_columns": [
+     3
+    ]
+   },
+   "examples": [
+    [
+     "Це новий будинок.",
+     "This is a new house."
+    ],
+    [
+     "Це нова машина.",
+     "This is a new car."
+    ],
+    [
+     "Це нове вікно.",
+     "This is a new window."
+    ],
+    [
+     "Це нові будинки.",
+     "These are new houses."
+    ],
+    [
+     "Сьогодні гарний день.",
+     "Today is a beautiful day."
+    ],
+    [
+     "Вона гарна дівчина.",
+     "She is a beautiful girl."
+    ],
+    [
+     "Це гарне місто.",
+     "This is a beautiful city."
+    ],
+    [
+     "Тут живуть добрі люди.",
+     "Good people live here."
+    ]
+   ]
+  },
+  {
+   "title": "The accusative case",
+   "level": "A1",
+   "summary": "You will learn how to use the accusative case to show the direct object of an action.",
+   "paragraphs": [
+    "The accusative case is used for the direct object of a sentence, which is the person or thing that receives the action. In English, this is like saying I see the cat or I read a book. In Ukrainian, inanimate masculine nouns and all neuter nouns do not change their form in the accusative case compared to the nominative case.",
+    "Feminine nouns change their endings in the accusative case. Nouns ending in -а change it to -у, and nouns ending in -я change it to -ю. Soft signs at the end of feminine nouns usually do not change in the accusative case.",
+    "Animate masculine nouns, which are male persons and animals, use the genitive form instead of the nominative form when they are in the accusative case. For example, брат becomes брата: я бачу брата. Neuter nouns and plural nouns have special rules, but for basic nouns, you only need to watch feminine endings and animate masculine nouns."
+   ],
+   "table": {
+    "rows": [
+     [
+      "Feminine (-a)",
+      "книга",
+      "книгу"
+     ],
+     [
+      "Feminine (-я)",
+      "земля",
+      "землю"
+     ],
+     [
+      "Masculine inanimate",
+      "стіл",
+      "стіл"
+     ],
+     [
+      "Neuter",
+      "вікно",
+      "вікно"
+     ]
+    ],
+    "head": [
+     "Gender",
+     "Nominative",
+     "Accusative"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "Я бачу кімнату.",
+     "I see the room."
+    ],
+    [
+     "Вона читає книгу.",
+     "She reads a book."
+    ],
+    [
+     "Ми п'ємо каву.",
+     "We are drinking coffee."
+    ],
+    [
+     "Я люблю Україну.",
+     "I love Ukraine."
+    ],
+    [
+     "Він знає брата.",
+     "He knows his brother."
+    ],
+    [
+     "Ти бачиш собаку?",
+     "Do you see the dog?"
+    ]
+   ]
+  },
+  {
    "title": "Verb aspect",
    "level": "A2",
    "paragraphs": [
@@ -112,6 +446,166 @@
     [
      "Завтра я напишу.",
      "I will write tomorrow."
+    ]
+   ]
+  },
+  {
+   "title": "The genitive case and negation",
+   "level": "A2",
+   "summary": "You will learn how to use the genitive case to express negation and absence in Ukrainian.",
+   "paragraphs": [
+    "In Ukrainian, negation changes how direct objects behave in a sentence. When an action verb is negated with the particle не, the direct object usually switches from the accusative case to the genitive case. For example, saying you do not see something requires the object to take the genitive ending instead of the accusative ending.",
+    "Another fundamental use of the genitive case with negation is expressing non existence or lack of something. The word немає, which translates to there is no or there are no, is always followed by a noun in the genitive case. You will also hear the shortened form нема in everyday speech.",
+    "To form the genitive singular, masculine and neuter nouns usually end in -а or -я, though masculine inanimate nouns often take -у or -ю. Feminine singular nouns end in -и, -і or -ї. In the plural, genitive nouns take endings like -ів, -їв, -ей, or drop their final vowel entirely."
+   ],
+   "table": {
+    "rows": [
+     [
+      "Masculine",
+      "я їм ананас",
+      "я не їм ананаса",
+      "I do not eat pineapple"
+     ],
+     [
+      "Feminine",
+      "я п'ю каву",
+      "я не п'ю кави",
+      "I do not drink coffee"
+     ],
+     [
+      "Neuter",
+      "я бачу яблуко",
+      "тут немає яблука",
+      "there is no apple here"
+     ],
+     [
+      "Plural",
+      "я маю книги",
+      "у мене немає книг",
+      "I do not have books"
+     ]
+    ],
+    "head": [
+     "Category",
+     "Positive (Accusative)",
+     "Negative (Genitive)",
+     "Translation"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "У мене немає грошей.",
+     "I do not have money."
+    ],
+    [
+     "Він не вживає цукру.",
+     "He doesn't eat sugar."
+    ],
+    [
+     "Сьогодні на небі немає хмар.",
+     "There are no clouds in the sky today."
+    ],
+    [
+     "Вона не знає відповіді.",
+     "She does not know the answer."
+    ],
+    [
+     "У кімнаті немає світла.",
+     "There is no light in the room."
+    ],
+    [
+     "Сестра не купила хліба.",
+     "My sister didn't buy any bread."
+    ]
+   ]
+  },
+  {
+   "title": "The locative case: where things are",
+   "level": "A2",
+   "summary": "Learn how to express where people and objects are located using the Ukrainian locative case with prepositions.",
+   "paragraphs": [
+    "The locative case in Ukrainian answers the question where, written as де. It is unique because it always appears after a preposition. The most common prepositions used with this case are в or у for in or inside, and на for on or at.",
+    "To form the locative singular, masculine and neuter nouns usually take the ending -і or -у, while feminine nouns ending in -а or -я change to -і. For example, місто becomes у місті, and кімната becomes у кімнаті. Words ending in velar consonants often take -у in the masculine form, such as парк turning into у парку.",
+    "When adding the ending -і, certain stem consonants change. The letter г becomes з, к becomes ц, and х becomes с. For example, аптека changes to в аптеці, and берег changes to на березі. Plural nouns in the locative case consistently take the ending -ах or -ях."
+   ],
+   "table": {
+    "rows": [
+     [
+      "Masculine",
+      "парк",
+      "у парку",
+      "in the park"
+     ],
+     [
+      "Masculine",
+      "стіл",
+      "на столі",
+      "on the table"
+     ],
+     [
+      "Feminine",
+      "аптека",
+      "в аптеці",
+      "in the pharmacy"
+     ],
+     [
+      "Feminine",
+      "вулиця",
+      "на вулиці",
+      "on the street"
+     ],
+     [
+      "Neuter",
+      "місто",
+      "у місті",
+      "in the city"
+     ],
+     [
+      "Plural",
+      "парки",
+      "у парках",
+      "in the parks"
+     ]
+    ],
+    "head": [
+     "Gender",
+     "Nominative",
+     "Locative",
+     "Translation"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "Я живу у Києві.",
+     "I live in Kyiv."
+    ],
+    [
+     "Він працює в аптеці.",
+     "He works in a pharmacy."
+    ],
+    [
+     "Книга лежить на столі.",
+     "The book is lying on the table."
+    ],
+    [
+     "Ми відпочиваємо на морі.",
+     "We are vacationing at the sea."
+    ],
+    [
+     "Діти грають у парку.",
+     "The children are playing in the park."
+    ],
+    [
+     "Вона зараз на роботі.",
+     "She is at work right now."
     ]
    ]
   }

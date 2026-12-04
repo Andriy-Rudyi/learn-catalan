@@ -103,7 +103,9 @@ def _post(url, body, headers, timeout=120):
             return json.loads(reply.read().decode('utf-8'))
     except urllib.error.HTTPError as error:
         raise Busy('HTTP {} {}'.format(error.code, error.read()[:200]))
-    except (urllib.error.URLError, OSError, ValueError) as error:
+    except ValueError as error:
+        raise Busy('not JSON ({})'.format(error))
+    except (urllib.error.URLError, OSError) as error:
         raise Busy(str(error))
 
 
@@ -135,7 +137,7 @@ def _github(model, prompt):
     try:
         return json.loads(answer['choices'][0]['message']['content'])
     except (KeyError, IndexError, TypeError, ValueError):
-        raise Busy('no text')
+        raise Busy('no JSON: ' + str(answer)[:150])
 
 
 def ask(prompt):
