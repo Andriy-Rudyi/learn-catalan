@@ -1318,6 +1318,19 @@ opened and the laptop's own files stay untouched.
    OpenSSH server on 127.0.0.1 only, key only, through the virtual machine
    (`ssh -J andriy@langsite langops@10.0.2.2`).
 
+9. Its own database (the laptop is the test copy; Render is the main site):
+   `deploy/laptop/local-db.sh`, run once with sudo, installs PostgreSQL 18
+   (the version Neon runs) in the virtual machine, listening on localhost
+   only, with small memory settings; keeps Neon's address as
+   `PROD_DATABASE_URL` and points `DATABASE_URL` at the local database; sets
+   `TEST_SITE=True` (a banner on every page, `X-Robots-Tag: noindex`) and
+   copies the main database into it. `sudo langsite-db-refresh` copies it
+   again whenever wanted (pg_dump through Neon's direct address, never the
+   pooler; it refuses to write anywhere but a local database). With the
+   database on the machine, a page takes about as long as on Render instead
+   of a round trip to Neon for every query; deploy.sh then starts one worker
+   fewer (the database takes ~350 MB of the 2 GB).
+
 The laptop's battery cannot be limited to 80% by software: these HP
 models have no charge limit in their firmware, so nothing can switch it
 on. Where the battery comes out, the server runs better without it (the

@@ -120,3 +120,18 @@ class RouteTests(AppTestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestSiteTests(AppTestCase):
+    """TEST_SITE=True (the laptop's copy): a banner and no indexing."""
+
+    def test_banner_and_noindex(self):
+        self.app.config['TEST_SITE'] = True
+        response = self.client.get('/grammar')
+        self.assertIn('Тестова версія сайту', response.get_data(as_text=True))
+        self.assertEqual('noindex, nofollow', response.headers.get('X-Robots-Tag'))
+
+    def test_main_site_unchanged(self):
+        response = self.client.get('/grammar')
+        self.assertNotIn('Тестова версія сайту', response.get_data(as_text=True))
+        self.assertIsNone(response.headers.get('X-Robots-Tag'))

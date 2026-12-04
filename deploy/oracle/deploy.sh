@@ -58,6 +58,8 @@ run_flask grammar seed
 # small AMD server, 1 GB: 1; the laptop's virtual machine, 2 GB and 3
 # processors: 3; Ampere, 12 GB and 2 processors: 2).
 memory_mb=$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 ))
+# A local PostgreSQL (the laptop's test database) takes about 350 MB.
+systemctl is-active --quiet postgresql && memory_mb=$(( memory_mb - 350 ))
 by_memory=$(( (memory_mb - 600) / 350 ))
 workers=$(nproc)
 [ "$by_memory" -lt "$workers" ] && workers=$by_memory
@@ -94,6 +96,7 @@ if [ "$host" = - ]; then
   domain=127.0.0.1:8000
   install -m 755 "$site/deploy/laptop/update.sh" /usr/local/bin/langsite-update
   install -m 755 "$site/deploy/laptop/health.sh" /usr/local/bin/langsite-health
+  install -m 755 "$site/deploy/laptop/db-refresh.sh" /usr/local/bin/langsite-db-refresh
 else
   if [[ "$host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     domain="${host//./-}.sslip.io"

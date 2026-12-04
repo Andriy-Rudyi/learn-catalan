@@ -72,6 +72,11 @@ class Config:
     # The largest upload (a photo from a phone: up to about 10 MB).
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024
 
+    # A test copy of the site (the laptop server, with its own database):
+    # TEST_SITE=True shows a banner on every page and asks search engines not
+    # to index it.
+    TEST_SITE = os.getenv('TEST_SITE', 'False') == 'True'
+
     # FAQ is shown in the menu; set SHOW_FAQ=False to hide the page.
     SHOW_FAQ = os.getenv('SHOW_FAQ', 'True') == 'True'
 

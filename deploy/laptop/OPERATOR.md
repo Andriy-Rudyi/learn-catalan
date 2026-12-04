@@ -53,7 +53,10 @@ On the virtual machine (see README, "An old laptop (VirtualBox)"):
 - `langsite-update.timer` deploys new commits of `dev` every 5 minutes
   (`sudo langsite-update --force` deploys now);
 - `/etc/langsite/env`: the site's settings (secret);
-- the database is on Neon, not on this machine.
+- the database: once `deploy/laptop/local-db.sh` has run, a PostgreSQL 18 of
+  its own (test data, a copy of the main one: `sudo langsite-db-refresh`
+  replaces it, after asking the owner); before that, Neon (the main site's).
+  Never point a test or refresh at `PROD_DATABASE_URL` for writing.
 
 On Windows: VirtualBox runs the virtual machine without a window
 (`VBoxHeadless.exe`, started at log-in by the scheduled task "langsite VM";

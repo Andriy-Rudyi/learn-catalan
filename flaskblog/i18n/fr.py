@@ -498,6 +498,7 @@ MESSAGES = {
     'Дійові особи': 'Personnages',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Cliquez sur un mot : traduction, forme et synonymes.',
     'Сцени': 'Scènes',
+    'Тестова версія сайту: тут перевіряють нове. Дані окремі від основного сайту й можуть зникнути.': 'Version de test du site : on y essaie les nouveautés. Ses données sont séparées du site principal et peuvent disparaître.',
     'Сервіс розпізнавання зараз перевантажений. Спробуйте за кілька хвилин.': 'Le service de lecture est surchargé en ce moment. Réessayez dans quelques minutes.',
     'Це не схоже на фото. Підходять JPG, PNG або WEBP.': 'Ce n’est pas une photo. JPG, PNG ou WEBP conviennent.',
     'Забагато фото за короткий час. Спробуйте за хвилину.': 'Trop de photos en peu de temps. Réessayez dans une minute.',

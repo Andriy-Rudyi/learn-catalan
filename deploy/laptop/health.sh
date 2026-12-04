@@ -28,6 +28,14 @@ echo "public (Tailscale Funnel): ${funnel:-off}"
 tunnel=$(journalctl -u langsite-quick-tunnel --no-pager -o cat 2>/dev/null | grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' | tail -1)
 echo "temporary (trycloudflare): ${tunnel:-none}"
 
+section "Database"
+if systemctl is-active --quiet postgresql; then
+  echo "own database: PostgreSQL $(psql --version 2>/dev/null | grep -o '[0-9][0-9.]*' | head -1) on this machine, $(systemctl is-active postgresql)"
+  echo "copied from the main database: $(cat /var/lib/langsite/db-copied 2>/dev/null || echo never)"
+else
+  echo "the main database (Neon), no local one"
+fi
+
 section "Version"
 # Written by langsite-update (/var/lib/langsite: readable without sudo).
 read -r deployed deployed_at 2>/dev/null < /var/lib/langsite/deployed || deployed=unknown

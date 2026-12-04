@@ -260,6 +260,9 @@
 
       <main role="main" class="lc-main">
         <div class="{% block main_class %}{% endblock %}">
+          {% if config.TEST_SITE %}
+          <div class="alert alert-warning py-2 small" role="note">{{ _('Тестова версія сайту: тут перевіряють нове. Дані окремі від основного сайту й можуть зникнути.') }}</div>
+          {% endif %}
           {% with messages = get_flashed_messages(with_categories=true) %}
               {% if messages %}
                   {% for category, message in messages %}

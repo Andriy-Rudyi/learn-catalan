@@ -107,6 +107,9 @@ def _headers(response):
     headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
     headers.setdefault('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)')
     headers.setdefault('Content-Security-Policy', "frame-ancestors 'self'; object-src 'none'; base-uri 'self'")
+    from flask import current_app
+    if current_app.config.get('TEST_SITE'):
+        headers['X-Robots-Tag'] = 'noindex, nofollow'
     forwarded = request.headers.get('X-Forwarded-Proto', request.scheme).split(',')[0].strip()
     if forwarded == 'https':
         headers.setdefault('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
