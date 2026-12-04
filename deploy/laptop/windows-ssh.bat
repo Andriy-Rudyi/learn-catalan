@@ -25,6 +25,9 @@ if not exist "main-pc.pub" (echo Not found: main-pc.pub next to this file & goto
 
 echo The service...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%OSSH%\install-sshd.ps1"
+rem Windows 7 has PowerShell 2.0, on which install-sshd.ps1 stops before it
+rem makes the service: make it here then.
+sc query sshd >nul 2>&1 || sc create sshd binPath= "\"%OSSH%\sshd.exe\"" start= auto DisplayName= "OpenSSH SSH Server"
 if not exist "%DATA%" mkdir "%DATA%"
 "%OSSH%\ssh-keygen.exe" -A
 
