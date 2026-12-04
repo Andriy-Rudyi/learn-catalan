@@ -45,6 +45,9 @@ sudo -u postgres dropdb --if-exists langsite
 sudo -u postgres createdb -O langsite langsite
 # Extensions of Neon's own that this server lacks only print warnings.
 /usr/lib/postgresql/18/bin/pg_restore --no-owner --no-privileges --dbname "$test_db" "$dump" || true
+# A restored database has no planner statistics: without them the dictionary
+# search takes seconds instead of a fraction of one.
+sudo -u postgres vacuumdb --quiet --analyze-only langsite
 tables=$(sudo -u postgres psql -d langsite -tAc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public'")
 systemctl start langsite
 echo "Test database: $tables tables, copied $(date -u '+%Y-%m-%d %H:%M UTC')."
