@@ -1163,7 +1163,7 @@ fails while it is out of date) puts margins in place of the gaps.
 ## Backups
 
 `.github/workflows/backup.yml` dumps the database every night (pg_dump,
-PostgreSQL 17 client) and keeps the dump for 90 days as an artifact of the
+PostgreSQL 18 client, as on Neon) and keeps the dump for 90 days as an artifact of the
 run, encrypted with a passphrase (GPG, AES-256): it holds email addresses and
 password hashes. It needs two repository secrets (Settings → Secrets and
 variables → Actions): `BACKUP_DATABASE_URL` (the same address as Render's
