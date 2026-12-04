@@ -98,7 +98,7 @@ Done on 2026-12-04 (copies of every change in C:\Tools\autostart-backup,
 the operator's helper scripts in C:\Tools\ops): from the start-up list
 Windows Sidebar, the Intel Bluetooth tray and HP Message Service; disabled
 the services of Bluetooth, HPWMISVC, WMPNetworkSvc, Spooler, WSearch,
-CscService, stisvc, LanmanServer (Browser and HomeGroupListener stop with it)
+CscService, stisvc, LanmanServer, Browser, HomeGroupListener
 and the NPF (WinPcap) driver; the task WPD\SqmUpload off; TeamViewer set to
 Manual; the broken Opera and Yandex.Stroka tasks deleted (their leftover
 TaskCache keys belong to SYSTEM and are harmless: leave them). Kept on
