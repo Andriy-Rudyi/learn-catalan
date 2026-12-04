@@ -94,6 +94,18 @@ On Windows (through SSH, read-only first):
   to the router: nothing may lie on it, and air must reach its bottom and side vents);
 - local users: `net user` (the unknown "john" was disabled: check it stays so).
 
+Done on 2026-12-04 (copies of every change in C:\Tools\autostart-backup,
+the operator's helper scripts in C:\Tools\ops): from the start-up list
+Windows Sidebar, the Intel Bluetooth tray and HP Message Service; disabled
+the services of Bluetooth, HPWMISVC, WMPNetworkSvc, Spooler, WSearch,
+CscService, stisvc, LanmanServer (Browser and HomeGroupListener stop with it)
+and the NPF (WinPcap) driver; the task WPD\SqmUpload off; TeamViewer set to
+Manual; the broken Opera and Yandex.Stroka tasks deleted (their leftover
+TaskCache keys belong to SYSTEM and are harmless: leave them). Kept on
+purpose: Wlansvc (the Wi-Fi fallback), Intel DPTF (heat), igfx, JSWPSLWF.
+A restart of Windows confirms the service changes: do it only when someone
+is at home, in case the laptop does not come back by itself.
+
 Keep: VirtualBox and its services, Malwarebytes, the OpenSSH server, the
 "langsite VM" task. Everything else that starts by itself is a candidate to
 disable (not uninstall), with the owner's "так": updaters, game launchers,
