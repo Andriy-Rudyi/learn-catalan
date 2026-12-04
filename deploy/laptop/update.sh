@@ -6,10 +6,14 @@ set -euo pipefail
 site=/srv/app/site
 env_file=/etc/langsite/env
 mark=/srv/app/deployed
+# What langsite-health shows, readable by every user (/srv/app is not).
+state=/var/lib/langsite
 cd /srv/app  # not the caller's home, which the user "app" cannot read
 
 sudo -u app git -C "$site" fetch -q origin dev
 latest=$(sudo -u app git -C "$site" rev-parse origin/dev)
+mkdir -p "$state"
+printf '%s %s\n' "$latest" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$state/checked"
 if [ "${1:-}" != --force ] && [ -f "$mark" ] && [ "$(cat "$mark")" = "$latest" ]; then
   exit 0
 fi
@@ -18,3 +22,5 @@ sudo -u app git -C "$site" checkout -q --force "$latest"
 # "-": no web server in front (the tunnel goes straight to the site).
 bash "$site/deploy/oracle/deploy.sh" "$latest" - < "$env_file"
 echo "$latest" > "$mark"
+printf '%s %s\n' "$latest" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$state/deployed"
+chmod 644 "$state/checked" "$state/deployed"

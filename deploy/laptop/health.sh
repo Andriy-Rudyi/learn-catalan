@@ -3,7 +3,6 @@
 # virtual machine (installed and kept up to date by deploy/oracle/deploy.sh).
 # It only reads; it changes nothing.
 set -uo pipefail
-site=/srv/app/site
 
 section() { printf '\n== %s ==\n' "$1"; }
 
@@ -30,11 +29,11 @@ tunnel=$(journalctl -u langsite-quick-tunnel --no-pager -o cat 2>/dev/null | gre
 echo "temporary (trycloudflare): ${tunnel:-none}"
 
 section "Version"
-deployed=$(cat /srv/app/deployed 2>/dev/null || echo unknown)
-latest=$(git -C "$site" rev-parse origin/dev 2>/dev/null || echo unknown)
-echo "deployed: ${deployed:0:7}  dev: ${latest:0:7}$([ "$deployed" = "$latest" ] && echo '  (up to date)')"
-last=$(systemctl show langsite-update.service -p ExecMainExitTimestamp --value 2>/dev/null)
-echo "last update check: ${last:-never}"
+# Written by langsite-update (/var/lib/langsite: readable without sudo).
+read -r deployed deployed_at 2>/dev/null < /var/lib/langsite/deployed || deployed=unknown
+read -r latest checked_at 2>/dev/null < /var/lib/langsite/checked || latest=unknown
+echo "deployed: ${deployed:0:7} (${deployed_at:-?})  dev: ${latest:0:7}$([ "$deployed" = "$latest" ] && [ "$deployed" != unknown ] && echo '  (up to date)')"
+echo "last update check: ${checked_at:-never}"
 
 section "Problems in the last 24 hours"
 problems=$(journalctl -u langsite -u langsite-update -u langsite-quick-tunnel --since '24 hours ago' -p warning --no-pager -o short 2>/dev/null | grep -v 'pkg_resources' | tail -15)
