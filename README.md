@@ -1169,7 +1169,15 @@ password hashes. It needs two repository secrets (Settings → Secrets and
 variables → Actions): `BACKUP_DATABASE_URL` (the same address as Render's
 `DATABASE_URL`) and `BACKUP_PASSPHRASE` (keep it safe: without it the
 backups cannot be opened). Without them the run only warns. "Run workflow"
-makes a backup at once. To restore:
+makes a backup at once. Each run decrypts the backup again and lists its
+tables, and prints the first 8 characters of the passphrase's SHA-256: to
+check the copy kept by hand, compute the same in PowerShell and compare:
+
+```powershell
+$p = Read-Host "Passphrase"; -join ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($p)) | % { $_.ToString('x2') })[0..7]
+```
+
+To restore:
 
 ```bash
 gpg --decrypt backup.dump.gpg > backup.dump

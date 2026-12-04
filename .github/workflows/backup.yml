@@ -62,6 +62,21 @@ jobs:
               --symmetric --cipher-algo AES256 --output backup.dump.gpg backup.dump
           rm backup.dump
 
+      - name: Check that it opens
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          # Decrypt it again and list its contents: a backup that cannot be
+          # read back is no backup.
+          gpg --batch --quiet --pinentry-mode loopback --passphrase "$PASSPHRASE" \
+              --decrypt backup.dump.gpg > check.dump
+          docker run --rm -v "$PWD:/b" postgres:17 pg_restore --list /b/check.dump > contents.txt
+          echo "Tables in the backup: $(grep -c ' TABLE DATA ' contents.txt)"
+          rm check.dump contents.txt
+          # The first 8 characters of the passphrase's SHA-256: compare them with
+          # those of the copy kept by hand (README, "Database backup"). They
+          # say nothing usable about a long random passphrase.
+          echo "Passphrase fingerprint: $(printf '%s' "$PASSPHRASE" | sha256sum | cut -c1-8)"
+
       - name: Keep it for 90 days
         if: steps.secrets.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
