@@ -40,11 +40,11 @@
       <label class="form-label" for="ai-provider">{{ _('Сервіс') }}</label>
       <select class="form-select" id="ai-provider" name="provider">
         {% for id, info in providers.items() %}
-        <option value="{{ id }}" data-model="{{ info.default_model }}" data-keys="{{ info.keys }}"{% if draft.provider == id %} selected{% endif %}>
+        <option value="{{ id }}" data-model="{{ info.default_model }}" data-keys="{{ info.keys_url }}"{% if draft.provider == id %} selected{% endif %}>
           {{ info.name }}{% if info.free %} – {{ _('є безкоштовний рівень') }}{% endif %}</option>
         {% endfor %}
       </select>
-      <div class="form-text"><a id="ai-keys-link" href="{{ providers[draft.provider].keys }}" target="_blank" rel="noopener noreferrer">{{ _('Де взяти ключ') }} ↗</a></div>
+      <div class="form-text"><a id="ai-keys-link" href="{{ providers[draft.provider].keys_url }}" target="_blank" rel="noopener noreferrer">{{ _('Де взяти ключ') }} ↗</a></div>
     </div>
     <div class="mb-3">
       <label class="form-label" for="ai-key">{{ _('Ключ API') }}</label>

@@ -115,6 +115,9 @@ class KeySettingsTests(AppTestCase):
         self.assertNotIn('own-key', key.sealed_key)  # encrypted
         page = self.client.get('/account/ai-keys').get_data(as_text=True)
         self.assertIn('…9876', page)
+        self.assertIn('href="https://aistudio.google.com/apikey"', page)
+        self.assertIn('data-keys="https://console.groq.com/keys"', page)
+        self.assertNotIn('built-in method', page)
         self.assertNotIn('AIza-own-key', page)
 
     def test_same_provider_replaces_the_key(self):
