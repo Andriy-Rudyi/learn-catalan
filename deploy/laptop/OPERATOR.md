@@ -112,6 +112,12 @@ purpose: Wlansvc (the Wi-Fi fallback), Intel DPTF (heat), igfx, JSWPSLWF.
 A restart of Windows confirms the service changes: do it only when someone
 is at home, in case the laptop does not come back by itself.
 
+The router (Sagemcom, 192.168.1.1): the provider gives no IPv6 (test-ipv6.com:
+0/10, checked 2026-12-04), so nothing at home is reachable from outside over
+IPv6; its IPv6 firewall stays on Medium. If IPv6 ever appears, block WAN ->
+LAN there (not "High": it limits LAN -> WAN to a few ports and breaks
+Tailscale's UDP).
+
 Keep: VirtualBox and its services, Malwarebytes, the OpenSSH server, the
 "langsite VM" task. Everything else that starts by itself is a candidate to
 disable (not uninstall), with the owner's "так": updaters, game launchers,
