@@ -86,8 +86,9 @@ On Windows (through SSH, read-only first):
 - disk: `wmic logicaldisk get caption,freespace,size`;
 - battery: `wmic path win32_battery get estimatedchargeremaining,batterystatus`;
 - temperature: this laptop's ACPI thermal zone (`MSAcpi_ThermalZoneTemperature`)
-  reports a fixed value (about 27 C): use HWiNFO (installed) or Open Hardware
-  Monitor, started for the check and closed after it (their kernel driver should
+  reports a fixed value (about 27 C): use Open Hardware Monitor
+  (C:\Tools\OpenHardwareMonitor) or HWiNFO (portable, on the desktop), started
+  for the check and closed after it, its WinRing0 driver stopped too (their kernel driver should
   not stay loaded on an unpatched Windows 7). Up to 60 C fine, 60-75 C normal,
   above 80 C for long: propose moving it (it stands on a narrow dusty shelf, next
   to the router: nothing may lie on it, and air must reach its bottom and side vents);
