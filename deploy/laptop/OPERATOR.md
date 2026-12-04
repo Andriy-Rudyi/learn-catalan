@@ -109,8 +109,9 @@ and the NPF (WinPcap) driver; the task WPD\SqmUpload off; TeamViewer set to
 Manual; the broken Opera and Yandex.Stroka tasks deleted (their leftover
 TaskCache keys belong to SYSTEM and are harmless: leave them). Kept on
 purpose: Wlansvc (the Wi-Fi fallback), Intel DPTF (heat), igfx, JSWPSLWF.
-A restart of Windows confirms the service changes: do it only when someone
-is at home, in case the laptop does not come back by itself.
+A restart of Windows on 2026-12-04 (`shutdown /r /t 120` through SSH) brought
+everything back by itself: log-in, the VM, the site, PostgreSQL, sshd. Restart
+only when someone is at home all the same, in case it does not come back.
 
 The router (Sagemcom, 192.168.1.1): the provider gives no IPv6 (test-ipv6.com:
 0/10, checked 2026-12-04), so nothing at home is reachable from outside over
