@@ -23,9 +23,15 @@ session there and acts as the operator of the server.
 | What | How to get there |
 | --- | --- |
 | The virtual machine `langsite` (Ubuntu 24.04, 3 processors, 2 GB) | `ssh andriy@langsite` (Tailscale) |
-| The old laptop's Windows 7 (HP, Pentium N3710, 4 GB), which runs it | `ssh -J andriy@langsite langops@10.0.2.2`, once `deploy/laptop/windows-ssh.bat` has been run there |
+| The old laptop's Windows 7 (HP, Pentium N3710, 4 GB), which runs it | `C:\Windows\System32\OpenSSH\ssh.exe -J andriy@langsite langops@10.0.2.2` (a cmd shell as the administrator "langops") |
 
-The Windows SSH server listens only on 127.0.0.1 of the laptop: it is
+On the main computer the plain `ssh` command may be an old one (an OpenSSH
+5.4 from other software comes first in PATH), which knows neither ed25519
+keys nor `-J`: call Windows' own, `C:\Windows\System32\OpenSSH\ssh.exe`,
+until PATH is put right (`C:\Windows\System32\OpenSSH\` above the other).
+
+The Windows SSH server (OpenSSH for Windows 8.1: 10.x does not run on
+Windows 7) listens only on 127.0.0.1 of the laptop: it is
 reached through the virtual machine (VirtualBox gives the laptop the address
 10.0.2.2 inside it), never from the network. It takes only the main
 computer's key.

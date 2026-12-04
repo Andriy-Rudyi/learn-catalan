@@ -10,8 +10,9 @@ rem sends its 10.0.2.2 to this computer's 127.0.0.1). It takes only the key
 rem of the main computer, no passwords, for a user of its own, "langops".
 rem
 rem Before running it (as administrator):
-rem  1. OpenSSH for Windows (github.com/PowerShell/Win32-OpenSSH/releases,
-rem     OpenSSH-Win64.zip) unpacked so that this exists:
+rem  1. OpenSSH for Windows 8.1 (github.com/PowerShell/Win32-OpenSSH/releases,
+rem     v8.1.0.0p1-Beta, OpenSSH-Win64.zip: 10.x does not run on Windows 7)
+rem     unpacked so that this exists:
 rem       C:\Program Files\OpenSSH\sshd.exe
 rem  2. The main computer's public key (C:\Users\<you>\.ssh\id_ed25519.pub)
 rem     saved next to this file as main-pc.pub.
