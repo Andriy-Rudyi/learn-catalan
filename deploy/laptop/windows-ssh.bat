@@ -44,7 +44,14 @@ echo Settings: only 127.0.0.1, only keys...
 
 echo The key of the main computer...
 copy /y "main-pc.pub" "%DATA%\administrators_authorized_keys" >nul
-icacls "%DATA%\administrators_authorized_keys" /inheritance:r /grant *S-1-5-32-544:F /grant *S-1-5-18:F >nul
+rem The keys made from this account carry it as owner and in their ACL: sshd,
+rem running as SYSTEM, then finds them "too open" and stops. Only SYSTEM and
+rem the administrators may have them.
+for %%F in ("%DATA%\ssh_host_*" "%DATA%\administrators_authorized_keys") do (
+  icacls "%%~F" /inheritance:r /grant *S-1-5-32-544:F /grant *S-1-5-18:F >nul
+  icacls "%%~F" /setowner *S-1-5-18 >nul
+  icacls "%%~F" /remove "%USERNAME%" >nul
+)
 
 echo The user "langops" (administrator, key only; its password is random and never used)...
 net user langops >nul 2>&1 || net user langops "Lo-%RANDOM%%RANDOM%-%RANDOM%x" /add /passwordchg:no >nul
@@ -58,6 +65,12 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\SpecialAccou
 sc config sshd start= auto >nul
 net stop sshd >nul 2>&1
 net start sshd
+if errorlevel 1 (
+  echo The service does not start here: sshd runs as a SYSTEM task at start-up instead.
+  sc config sshd start= disabled >nul
+  schtasks /create /f /tn "sshd" /sc onstart /ru SYSTEM /rl HIGHEST /tr "\"%OSSH%\sshd.exe\"" >nul
+  schtasks /run /tn "sshd"
+)
 
 echo.
 echo Done. From the main computer:  ssh -J andriy@langsite langops@10.0.2.2
