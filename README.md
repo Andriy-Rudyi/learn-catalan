@@ -1288,6 +1288,18 @@ opened and the laptop's own files stay untouched.
    `ssh andriy@langsite` from anywhere, with no password and no router
    port opened.
 
+7. A lasting public address without a domain: `sudo tailscale funnel --bg
+   8000` publishes the site at `https://langsite.<tailnet>.ts.net/` (the
+   temporary trycloudflare one keeps working beside it).
+8. Looking after it: `langsite-health` on the virtual machine shows its
+   state on one screen (installed and updated by each deploy). A Claude Code
+   session on the main computer can be its operator: copy
+   `deploy/laptop/OPERATOR.md` into its folder as `CLAUDE.md` (rules: look
+   freely, change nothing without the owner's yes). The laptop's Windows 7
+   is reached the same way after `deploy/laptop/windows-ssh.bat`: an
+   OpenSSH server on 127.0.0.1 only, key only, through the virtual machine
+   (`ssh -J andriy@langsite langops@10.0.2.2`).
+
 The laptop's battery cannot be limited to 80% by software: these HP
 models have no charge limit in their firmware, so nothing can switch it
 on. Where the battery comes out, the server runs better without it (the

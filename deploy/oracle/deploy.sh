@@ -88,9 +88,12 @@ systemctl enable --now langsite
 systemctl restart langsite
 
 # Host "-": no web server in front (the laptop, deploy/laptop/: a
-# Cloudflare Tunnel goes straight to port 8000).
+# Cloudflare Tunnel or Tailscale Funnel goes straight to port 8000). Its
+# helper commands are kept up to date from the repository.
 if [ "$host" = - ]; then
   domain=127.0.0.1:8000
+  install -m 755 "$site/deploy/laptop/update.sh" /usr/local/bin/langsite-update
+  install -m 755 "$site/deploy/laptop/health.sh" /usr/local/bin/langsite-health
 else
   if [[ "$host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     domain="${host//./-}.sslip.io"
