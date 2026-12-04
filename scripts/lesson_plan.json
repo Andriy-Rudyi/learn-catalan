@@ -1,0 +1,153 @@
+{
+ "_about": "Topics for new lessons of the language sections (scripts/draft_lessons.py drafts them; the drafts are checked before they go into flaskblog/langsites/data/<code>/content.json). Topics already there are skipped by title.",
+ "uk": {
+  "grammar": [
+   ["Personal pronouns and the verb бути", "A1"],
+   ["Present tense: the two conjugations", "A1"],
+   ["Plural of nouns", "A1"],
+   ["Adjectives: agreement in gender, number and case", "A1"],
+   ["The accusative case", "A1"],
+   ["The genitive case and negation", "A2"],
+   ["The locative case: where things are", "A2"],
+   ["The dative case", "A2"],
+   ["The instrumental case", "A2"],
+   ["The vocative case", "A2"],
+   ["Past tense", "A2"],
+   ["Future tense: imperfective and perfective", "A2"],
+   ["Verbs of motion: іти and їхати", "B1"],
+   ["Numbers and nouns: 1, 2-4, 5 and more", "B1"],
+   ["Reflexive verbs in -ся", "B1"],
+   ["The imperative", "B1"]
+  ],
+  "phonetics": [
+   ["Soft and hard consonants", "A1"],
+   ["и and і", "A1"],
+   ["Letters я, ю, є, ї", "A1"],
+   ["Sound changes: у / в and і / й", "A2"]
+  ],
+  "course": [
+   ["Writing a formal letter in Ukrainian", "B2"],
+   ["Ukrainian in the news: reading an article", "C1"]
+  ]
+ },
+ "en": {
+  "grammar": [
+   ["Plural of nouns and irregular plurals", "A1"],
+   ["There is / there are", "A1"],
+   ["Possessive adjectives and 's", "A1"],
+   ["Questions with do / does", "A1"],
+   ["Past Simple: regular and irregular verbs", "A2"],
+   ["Past Continuous", "A2"],
+   ["Going to and will", "A2"],
+   ["Comparatives and superlatives", "A2"],
+   ["Countable and uncountable nouns: some, any, much, many", "A2"],
+   ["Present Perfect", "B1"],
+   ["Present Perfect or Past Simple", "B1"],
+   ["Modal verbs: can, must, have to, should", "B1"],
+   ["First and second conditionals", "B1"],
+   ["The passive voice", "B1"],
+   ["Reported speech", "B2"],
+   ["Third conditional and wishes", "B2"]
+  ],
+  "phonetics": [
+   ["The schwa and weak forms", "A2"],
+   ["Word stress", "A2"],
+   ["Endings -ed and -s", "A1"],
+   ["W and V, R and L", "A1"]
+  ],
+  "course": [
+   ["Linking words for essays", "B2"],
+   ["Writing a formal email", "B2"]
+  ]
+ },
+ "es": {
+  "grammar": [
+   ["Plural of nouns and adjectives", "A1"],
+   ["Hay and estar: there is", "A1"],
+   ["Irregular present: tener, ir, hacer", "A1"],
+   ["Stem-changing verbs: e>ie, o>ue, e>i", "A1"],
+   ["Gustar and similar verbs", "A1"],
+   ["Reflexive verbs", "A2"],
+   ["Estar + gerundio", "A2"],
+   ["Ir a + infinitive: the near future", "A2"],
+   ["Pretérito perfecto", "A2"],
+   ["Pretérito indefinido", "A2"],
+   ["Pretérito imperfecto", "B1"],
+   ["Indefinido or imperfecto", "B1"],
+   ["Direct and indirect object pronouns", "B1"],
+   ["Por and para", "B1"],
+   ["The future and the conditional", "B1"],
+   ["Presente de subjuntivo", "B2"]
+  ],
+  "phonetics": [
+   ["Stress and written accents", "A1"],
+   ["B and V, D between vowels", "A2"],
+   ["Seseo and ceceo: Spain and Latin America", "B1"],
+   ["Intonation of questions", "A2"]
+  ],
+  "course": [
+   ["Connectors for writing", "B2"],
+   ["Formal and informal: tú, usted, vosotros, ustedes", "A2"]
+  ]
+ },
+ "fr": {
+  "grammar": [
+   ["Être and avoir in the present", "A1"],
+   ["Plural of nouns and adjectives", "A1"],
+   ["Adjectives: agreement and place", "A1"],
+   ["Questions: est-ce que and inversion", "A1"],
+   ["Irregular verbs: aller, faire, venir, prendre", "A1"],
+   ["Partitive articles: du, de la, des", "A2"],
+   ["Passé composé with avoir", "A2"],
+   ["Passé composé with être", "A2"],
+   ["Imparfait", "A2"],
+   ["Passé composé or imparfait", "B1"],
+   ["Futur proche and futur simple", "A2"],
+   ["Pronouns y and en", "B1"],
+   ["Direct and indirect object pronouns", "B1"],
+   ["Pronominal verbs", "A2"],
+   ["Conditionnel présent", "B1"],
+   ["Subjonctif présent", "B2"]
+  ],
+  "phonetics": [
+   ["Open and closed e: é, è, ê", "A1"],
+   ["The mute e", "A2"],
+   ["Ou, u and eu", "A1"],
+   ["Enchaînement and rhythm", "B1"]
+  ],
+  "course": [
+   ["Connectors for writing", "B2"],
+   ["Tu or vous", "A1"]
+  ]
+ },
+ "de": {
+  "grammar": [
+   ["Personal pronouns and sein / haben", "A1"],
+   ["Present tense of regular verbs", "A1"],
+   ["Plural of nouns", "A1"],
+   ["Negation: nicht and kein", "A1"],
+   ["Modal verbs", "A1"],
+   ["Separable verbs", "A2"],
+   ["Accusative and dative prepositions", "A2"],
+   ["Two-way prepositions", "A2"],
+   ["Perfekt", "A2"],
+   ["Präteritum of sein, haben and the modal verbs", "A2"],
+   ["Adjective endings", "B1"],
+   ["Subordinate clauses: weil, dass, wenn", "B1"],
+   ["Reflexive verbs", "B1"],
+   ["Konjunktiv II: würde, hätte, wäre", "B1"],
+   ["Passive voice", "B2"],
+   ["Relative clauses", "B2"]
+  ],
+  "phonetics": [
+   ["Long and short vowels", "A1"],
+   ["Sch, sp and st", "A1"],
+   ["The German r", "A2"],
+   ["Word stress and compound words", "A2"]
+  ],
+  "course": [
+   ["Connectors for writing", "B2"],
+   ["Du or Sie", "A1"]
+  ]
+ }
+}

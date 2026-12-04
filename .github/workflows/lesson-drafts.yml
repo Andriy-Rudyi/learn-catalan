@@ -1,0 +1,45 @@
+# Drafts of new lessons for the language sections, written by free models
+# (scripts/draft_lessons.py): Gemini (secret GEMINI_API_KEY), then GitHub
+# Models. The drafts are an artifact ("lesson-drafts"), never put on the
+# site from here: they are read and corrected first.
+name: Lesson drafts
+
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: Sections (uk en es fr de)
+        default: uk en es fr de
+      parts:
+        description: Parts (grammar phonetics course)
+        default: grammar phonetics course
+      limit:
+        description: Lessons per section in this run
+        default: '6'
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Draft the lessons
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/draft_lessons.py --codes ${{ inputs.codes }} --parts ${{ inputs.parts }} \
+            --limit ${{ inputs.limit }} --out lesson-drafts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lesson-drafts
+          path: lesson-drafts/
+          retention-days: 30
