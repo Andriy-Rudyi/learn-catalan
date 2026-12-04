@@ -1174,7 +1174,7 @@ tables, and prints the first 8 characters of the passphrase's SHA-256: to
 check the copy kept by hand, compute the same in PowerShell and compare:
 
 ```powershell
-$p = Read-Host "Passphrase"; -join ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($p)) | % { $_.ToString('x2') })[0..7]
+$p = Read-Host "Passphrase"; -join ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($p)) | % { $_.ToString('x2') })[0..3]
 ```
 
 To restore:
