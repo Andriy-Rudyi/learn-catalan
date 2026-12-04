@@ -120,8 +120,11 @@ def search(query_text=None, topic=None, level=None, part_of_speech=None, variety
     if query_text:
         text = query_text.strip().replace('%', '').replace('_', '')
         pattern = '%{}%'.format(text)
-        # A translation in any language.
-        in_translation = Word.translations.any(WordTranslation.translation.ilike(pattern))
+        # A translation in any language: one pass over the translations for
+        # the whole search (a trigram index serves it on PostgreSQL), not a
+        # correlated EXISTS run for every word.
+        in_translation = Word.id.in_(
+            db.select(WordTranslation.word_id).where(WordTranslation.translation.ilike(pattern)))
         rank = case(
             (db.func.lower(Word.term) == text.lower(), 0),
             (Word.term.ilike(text + '%'), 1),
