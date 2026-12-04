@@ -53,6 +53,13 @@ class ProviderTests(AppTestCase):
                 with self.assertRaises(providers.ProviderError) as caught:
                     providers.check('openai', 'sk-test-12345678', 'gpt-4.1-mini')
             self.assertEqual(reason, caught.exception.reason, code)
+        # A page that is not the API's (a firewall in front of it) is not a refused key.
+        page = urllib.error.HTTPError('u', 403, 'x', {}, io.BytesIO(b'<html>error code: 1010</html>'))
+        with mock.patch('urllib.request.urlopen', side_effect=page) as opened:
+            with self.assertRaises(providers.ProviderError) as caught:
+                providers.check('groq', 'gsk-test-12345678', 'm')
+        self.assertEqual('busy', caught.exception.reason)
+        self.assertEqual('LangWave/1.0', opened.call_args.args[0].get_header('User-agent'))
         # Gemini says a key is invalid with a 400.
         with mock.patch('urllib.request.urlopen', side_effect=_http_error(400, 'API key not valid.')):
             with self.assertRaises(providers.ProviderError) as caught:
@@ -271,3 +278,42 @@ class OwnKeyPhotoTests(AppTestCase):
         db.session.delete(db.session.get(type(self.user), self.user.id))
         db.session.commit()
         self.assertEqual(0, UserAIKey.query.count())
+
+
+class ExpiredFormTests(AppTestCase):
+    """A form left open too long (its token expired) says so, instead of a
+    bare "Bad Request", and keeps what can be kept."""
+
+    def setUp(self):
+        super().setUp()
+        self.user = self.create_user()
+        self.login_as(self.user)
+        self.app.config['WTF_CSRF_ENABLED'] = True  # the posts below carry no token, as if it expired
+
+    def tearDown(self):
+        self.app.config['WTF_CSRF_ENABLED'] = False
+        super().tearDown()
+
+    def test_key_form(self):
+        with mock.patch.object(providers, 'check') as checked:
+            response = self.client.post('/account/ai-keys', data={'provider': 'gemini', 'api_key': 'AIza-12345678'})
+        self.assertEqual(200, response.status_code)
+        self.assertIn('форма застаріла', response.get_data(as_text=True))
+        self.assertFalse(checked.called)
+        self.assertEqual(0, UserAIKey.query.count())
+
+    def test_note_text_is_kept(self):
+        response = self.client.post('/my-notes/new', data={'title': 'Verbs', 'body': 'ser i estar'})
+        page = response.get_data(as_text=True)
+        self.assertEqual(200, response.status_code)
+        self.assertIn('текст лишився в полі', page)
+        self.assertIn('ser i estar', page)
+        self.assertEqual(0, UserNote.query.count())
+
+    def test_photo_form(self):
+        with mock.patch.object(scan, '_ask') as asked:
+            response = self.client.post('/my-notes/photo', data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
+                                        content_type='multipart/form-data')
+        self.assertEqual(200, response.status_code)
+        self.assertIn('форма застаріла', response.get_data(as_text=True))
+        self.assertFalse(asked.called)

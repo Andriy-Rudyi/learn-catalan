@@ -88,10 +88,11 @@ def _edit(slug=None, note_id=None):
     note = _own(note_id, lang) if note_id is not None else None
     form = ActionForm()
     if request.method == 'POST':
-        if not form.validate_on_submit():
-            abort(400)
         title, body, errors = _read_form()
-        if note is None and UserNote.query.filter_by(user_id=current_user.id).count() >= NOTES_PER_USER:
+        if not form.validate_on_submit():
+            # Open for too long (the form's token expired): the text stays in the form.
+            errors = [_('Сторінка була відкрита задовго: текст лишився в полі, натисніть «Зберегти» ще раз.')]
+        elif note is None and UserNote.query.filter_by(user_id=current_user.id).count() >= NOTES_PER_USER:
             errors.append(_('Забагато конспектів: вилучіть старі.'))
         if not errors:
             if note is None:
@@ -122,7 +123,8 @@ def _delete(slug=None, note_id=None):
     lang, _context = _place(slug)
     note = _own(note_id, lang)
     if not ActionForm().validate_on_submit():
-        abort(400)
+        flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
+        return redirect(_url('edit_note', slug, note_id=note.id))
     db.session.delete(note)
     db.session.commit()
     flash(_('Конспект вилучено.'), 'success')
@@ -144,12 +146,13 @@ def _photo(slug=None):
     limit = config.get('OWN_KEY_PHOTOS_PER_DAY', 200) if own_keys else site_limit
     offer_key = False
     if request.method == 'POST':
-        if not form.validate_on_submit():
-            abort(400)
+        valid = form.validate_on_submit()
         upload = request.files.get('photo')
-        data = upload.read() if upload else b''
+        data = upload.read() if upload and valid else b''
         today = _photos_today(current_user.id) if data else 0
-        if not data:
+        if not valid:
+            flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
+        elif not data:
             flash(_('Виберіть фото.'), 'warning')
         elif today >= limit:
             flash(_('На сьогодні досить фото: не більше {count} на добу.', count=limit), 'warning')
@@ -189,7 +192,8 @@ def _save_words(slug=None, note_id=None):
     lang, _context = _place(slug)
     note = _own(note_id, lang)
     if not ActionForm().validate_on_submit():
-        abort(400)
+        flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
+        return redirect(_url('edit_note', slug, note_id=note.id))
     chosen = set(request.form.getlist('word'))
     items = [item for index, item in enumerate(note.words()) if str(index) in chosen]
     added = note_words.save(current_user.id, items)

@@ -103,8 +103,11 @@ def clean_model(provider, text):
 def _post(url, headers, body, timeout):
     """The JSON answer of a POST (separate, for the tests). Raises
     ProviderError."""
+    # Not urllib's own "Python-urllib/3.x": some providers behind Cloudflare
+    # (Groq) refuse it with a 403 that looks like a refused key.
     request = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'),
-                                     headers=dict(headers, **{'Content-Type': 'application/json'}))
+                                     headers=dict(headers, **{'Content-Type': 'application/json',
+                                                              'User-Agent': 'LangWave/1.0'}))
     try:
         with urllib.request.urlopen(request, timeout=timeout) as reply:
             return json.loads(reply.read().decode('utf-8'))
@@ -122,7 +125,8 @@ def _failure(code, raw):
         error = answer.get('error', answer) if isinstance(answer, dict) else answer
         detail = error.get('message') if isinstance(error, dict) else str(error)
     except ValueError:
-        detail = raw.decode('utf-8', 'replace')
+        # Not the provider's API answering: a firewall or a proxy page in front of it.
+        return ProviderError('busy', 'HTTP {} (not the API: blocked on the way)'.format(code))
     detail = ' '.join(str(detail or '').split())[:200]
     if code in (401, 403) or 'API_KEY_INVALID' in detail or 'API key not valid' in detail:
         return ProviderError('key', detail)

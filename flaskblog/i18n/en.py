@@ -632,6 +632,8 @@ MESSAGES = {
     'Дійові особи': 'Characters',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Click any word: translation, form and synonyms.',
     'Сцени': 'Scenes',
+    'Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.': 'The page was open for too long and the form has expired. Please try again.',
+    'Сторінка була відкрита задовго: текст лишився в полі, натисніть «Зберегти» ще раз.': 'The page was open for too long: your text is still in the form, press “Save” again.',
     'Мої ключі ШІ': 'My AI keys',
     'Безкоштовний ліміт сайту на штучний інтелект спільний для всіх і іноді закінчується. Зі своїм ключем фото ваших конспектів читатиме обраний вами сервіс, без денного ліміту сайту. Ключі пробуються по черзі, а коли жоден не спрацює, фото читає ключ сайту.': 'The site’s free AI allowance is shared by everyone and sometimes runs out. With a key of your own, the service you choose reads the photos of your notes, without the site’s daily limit. Your keys are tried in turn; when none of them works, the site’s key reads the photo.',
     'Збережені ключі': 'Saved keys',

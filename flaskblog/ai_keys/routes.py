@@ -60,9 +60,10 @@ def settings():
     form = ActionForm()
     back = _next_url()
     draft = {'provider': 'gemini', 'model': ''}
-    if request.method == 'POST':
-        if not form.validate_on_submit():
-            abort(400)
+    if request.method == 'POST' and not form.validate_on_submit():
+        # Open for too long (the form's token expired): a fresh form, the key pasted again.
+        flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
+    elif request.method == 'POST':
         provider = request.form.get('provider') or ''
         if provider not in providers.PROVIDERS:
             abort(400)
@@ -83,8 +84,8 @@ def settings():
             except providers.ProviderError as error:
                 if error.reason == 'key':
                     saved = False
-                    flash(_('{name} не прийняв цей ключ. Перевірте, що скопіювали його повністю.', name=name),
-                          'danger')
+                    flash(_('{name} не прийняв цей ключ. Перевірте, що скопіювали його повністю.', name=name)
+                          + (' ({})'.format(error.detail) if error.detail else ''), 'danger')
                 elif error.reason == 'model':
                     saved = False
                     flash(_('{name}: модель «{model}» не підходить ({detail}).', name=name, model=model,
@@ -122,7 +123,8 @@ def delete(key_id):
     if key.user_id != current_user.id:
         abort(403)
     if not ActionForm().validate_on_submit():
-        abort(400)
+        flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
+        return redirect(url_for('ai_keys.settings'))
     db.session.delete(key)
     db.session.commit()
     flash(_('Ключ вилучено.'), 'success')

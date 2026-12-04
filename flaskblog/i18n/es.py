@@ -488,6 +488,8 @@ MESSAGES = {
     'Дійові особи': 'Personajes',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Haz clic en cualquier palabra: traducción, forma y sinónimos.',
     'Сцени': 'Escenas',
+    'Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.': 'La página estuvo abierta demasiado tiempo y el formulario ha caducado. Inténtalo de nuevo.',
+    'Сторінка була відкрита задовго: текст лишився в полі, натисніть «Зберегти» ще раз.': 'La página estuvo abierta demasiado tiempo: tu texto sigue en el formulario, pulsa «Guardar» de nuevo.',
     'Мої ключі ШІ': 'Mis claves de IA',
     'Безкоштовний ліміт сайту на штучний інтелект спільний для всіх і іноді закінчується. Зі своїм ключем фото ваших конспектів читатиме обраний вами сервіс, без денного ліміту сайту. Ключі пробуються по черзі, а коли жоден не спрацює, фото читає ключ сайту.': 'El límite gratuito de IA del sitio es común para todos y a veces se agota. Con tu propia clave, el servicio que elijas leerá las fotos de tus apuntes, sin el límite diario del sitio. Las claves se prueban por orden; si ninguna funciona, la foto la lee la clave del sitio.',
     'Збережені ключі': 'Claves guardadas',
