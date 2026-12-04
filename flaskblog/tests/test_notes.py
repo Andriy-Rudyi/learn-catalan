@@ -182,20 +182,34 @@ class GeminiFallbackTests(AppTestCase):
         from unittest import mock
         from flaskblog.notes import scan
         busy = urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{"error": "high demand"}'))
+        gone = urllib.error.HTTPError('u', 404, 'gone', {}, io.BytesIO(b'{"error": "no longer available"}'))
         good = self._reply({'title': 't', 'text': 'hola', 'words': []})
-        with mock.patch('urllib.request.urlopen', side_effect=[busy, socket.timeout('slow'), good]) as opened:
+        with mock.patch('urllib.request.urlopen',
+                        side_effect=[busy, gone, socket.timeout('slow'), good]) as opened:
             found = scan._ask(b'jpeg')
         self.assertEqual('hola', found['text'])
         models = [call.args[0].full_url.split('/models/')[1].split(':')[0] for call in opened.call_args_list]
-        self.assertEqual(['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'], models)
+        self.assertEqual(['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash',
+                          'gemini-flash-lite-latest'], models)
 
     def test_all_busy(self):
         import io
         import urllib.error
         from unittest import mock
         from flaskblog.notes import scan
-        errors = [urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{}')) for _ in range(3)]
+        errors = [urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{}')) for _ in range(5)]
         with mock.patch('urllib.request.urlopen', side_effect=errors):
             with self.assertRaises(scan.ScanError) as caught:
                 scan._ask(b'jpeg')
         self.assertIn('перевантажений', str(caught.exception))
+
+    def test_all_refused(self):
+        import io
+        import urllib.error
+        from unittest import mock
+        from flaskblog.notes import scan
+        errors = [urllib.error.HTTPError('u', 400, 'bad', {}, io.BytesIO(b'{}')) for _ in range(5)]
+        with mock.patch('urllib.request.urlopen', side_effect=errors):
+            with self.assertRaises(scan.ScanError) as caught:
+                scan._ask(b'jpeg')
+        self.assertIn('Не вдалося', str(caught.exception))

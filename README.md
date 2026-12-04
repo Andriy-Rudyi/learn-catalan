@@ -850,9 +850,10 @@ button; on a phone it opens the camera): handwritten or printed notes or a
 word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
 the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
 sends it to the Gemini API (`GEMINI_API_KEY`, model `GEMINI_MODEL`, default
-`gemini-flash-latest`; when it is busy, over its limit or slow, the
-lighter `gemini-flash-lite-latest` and then `gemini-2.5-flash` are tried,
-within about 100 seconds in all) asking for the text exactly as written and the
+`gemini-flash-latest`; when it is busy, over its limit, gone or slow,
+`gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-flash-lite-latest` and
+`gemini-3.1-flash-lite` are tried in turn, within about 100 seconds in all:
+Google retires models for new users, `gemini-2.5-flash` already answers 404) asking for the text exactly as written and the
 vocabulary items in it (word, language, translation), and keeps neither the
 photo nor anything else from Google but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's
