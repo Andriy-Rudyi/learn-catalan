@@ -7,6 +7,7 @@ from flask_login import current_user, login_required
 
 from flaskblog import db
 from flaskblog.api.routes import RateLimiter, client_ip
+from flaskblog.features import is_feature_enabled
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.languages import LANGUAGES, SOURCE
 from flaskblog.models import TranslationMemory
@@ -24,7 +25,7 @@ _limiter = RateLimiter()
 
 @translator.before_request
 def switched_on():
-    if not current_app.config.get('TRANSLATOR', True):
+    if not is_feature_enabled('translator'):
         abort(404)
 
 

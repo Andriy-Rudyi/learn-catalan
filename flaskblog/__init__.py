@@ -80,6 +80,9 @@ def create_app(config_class=Config):
     #     # Create database tables if they do not exist
     #     db.create_all()
 
+    from flaskblog import features
+    features.init_feature_flags(app)
+
     from flaskblog.users.routes import users
     from flaskblog.posts.routes import posts
     from flaskblog.main.routes import main

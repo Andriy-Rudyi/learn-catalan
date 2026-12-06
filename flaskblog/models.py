@@ -634,6 +634,41 @@ class UserAIKey(db.Model):
         return f"UserAIKey('{self.provider}', '{self.model}')"
 
 
+class FeatureFlag(db.Model):
+    """Feature flags to enable/disable functionality without deploy.
+    Managed from the staging admin dashboard (IS_STAGING=true).
+    """
+    __tablename__ = 'feature_flag'
+
+    id = db.Column(db.Integer, primary_key=True)
+    key = db.Column(db.String(50), unique=True, nullable=False, index=True)
+    description = db.Column(db.Text, nullable=True)
+    # Default value from config/env var; used when no override in DB.
+    default_value = db.Column(db.Boolean, nullable=False, default=True)
+    # Current overridden value (None = use default).
+    value = db.Column(db.Boolean, nullable=True)
+    # Which environment this flag applies to: 'staging', 'production', 'both'.
+    environment = db.Column(db.String(20), nullable=False, default='both')
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow,
+                             onupdate=datetime.utcnow)
+    updated_by_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='SET NULL'),
+                              nullable=True)
+    updated_by = db.relationship('User', foreign_keys=[updated_by_id])
+
+    def __repr__(self):
+        return f"FeatureFlag('{self.key}', value={self.value}, default={self.default_value})"
+
+    @property
+    def effective_value(self):
+        """The value to use: override if set, else default."""
+        return self.value if self.value is not None else self.default_value
+
+    @property
+    def is_overridden(self):
+        return self.value is not None
+
+
 class WordSuggestion(db.Model):
     """A word that people's notes hold and the site's dictionaries do not:
     the candidates for adding to them, the commonest first (an editor checks

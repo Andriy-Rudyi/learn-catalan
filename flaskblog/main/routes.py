@@ -46,9 +46,11 @@ def lessons():
     return render_template('lessons.html', title=_('Уроки'), posts=posts)
 
 
+from flaskblog.features import is_feature_enabled
+
 @main.route("/faq")
 def faq():
-    if not current_app.config.get('SHOW_FAQ'):
+    if not is_feature_enabled('faq'):
         abort(404)
     sections = faq_content.sections()
     return render_template(

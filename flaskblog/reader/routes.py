@@ -8,6 +8,7 @@ from flask_login import current_user
 
 from flaskblog import db
 from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
+from flaskblog.features import is_feature_enabled
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.models import UserWord, Word
 from flaskblog.reader import morphology, works
@@ -23,7 +24,7 @@ TERMS_SECONDS = 300   # how long the list of dictionary words is reused
 
 @reader.before_request
 def switched_on():
-    if not current_app.config.get('READER', True):
+    if not is_feature_enabled('reader'):
         abort(404)
 
 
@@ -36,7 +37,7 @@ def warm_up():
     forms of every verb, the thesaurus, the list of dictionary words): a few
     seconds, much longer on a small server. They are built in the background
     as soon as the process serves its first page, whichever page it is."""
-    if _warming.is_set() or current_app.testing or not current_app.config.get('READER', True):
+    if _warming.is_set() or current_app.testing or not is_feature_enabled('reader'):
         return
     _warming.set()
     app = current_app._get_current_object()
@@ -146,7 +147,7 @@ def panel_strings():
 # -- reading: whole works, every word clickable ------------------------------------------
 
 def _reading_on():
-    if not current_app.config.get('READING', True):
+    if not is_feature_enabled('reading'):
         abort(404)
 
 

@@ -17,7 +17,7 @@ def init_admin(app):
     # Imported inside the function to avoid circular imports
     from flaskblog import db
     from flaskblog.models import (Announcement, AnnouncementView, Comment,
-                                  CommentView, GrammarUnit, GrammarUnitView,
+                                  CommentView, FeatureFlag, GrammarUnit, GrammarUnitView,
                                   Post, PostView, Translator, TranslatorView,
                                   Update, UpdateView, User,
                                   UserView, UserWord, UserWordView, Word,
@@ -42,5 +42,11 @@ def init_admin(app):
     admin.add_view(WordSuggestionView(WordSuggestion, db.session))
     # Its own endpoint: 'translator' is the /translator page.
     admin.add_view(TranslatorView(Translator, db.session, endpoint='translator_admin', url='translator'))
+
+    # Feature flags dashboard - only on staging (laptop server)
+    if app.config.get('IS_STAGING'):
+        from flaskblog.admin.views import FeatureFlagView
+        admin.add_view(FeatureFlagView(FeatureFlag, db.session, name='Feature Flags', endpoint='feature_flags'))
+
     admin.init_app(app)
     return admin

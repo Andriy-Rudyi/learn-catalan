@@ -4,6 +4,7 @@ and trainers for the opinion article and the monologue (course/content.py)."""
 from flask import Blueprint, abort, current_app, render_template, url_for
 
 from flaskblog.course import content, phrases
+from flaskblog.features import is_feature_enabled
 from flaskblog.i18n import content_language, gettext as _
 from flaskblog.models import GrammarUnit
 
@@ -12,7 +13,7 @@ course = Blueprint('course', __name__)
 
 @course.before_request
 def switched_on():
-    if not current_app.config.get('COURSE_C1', True):
+    if not is_feature_enabled('course_c1'):
         abort(404)
 
 
