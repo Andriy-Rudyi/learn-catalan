@@ -501,6 +501,15 @@
   .admin-card {
     overflow-x: auto;
   }
+  .admin-table {
+    min-width: 960px;
+  }
+  /* Ensure Actions column (last) never squishes — holds toggles/buttons */
+  .admin-table th:last-child,
+  .admin-table td:last-child {
+    min-width: 100px;
+    white-space: nowrap;
+  }
   @media (max-width: 991.98px) {
     .admin-table {
       min-width: 720px;
