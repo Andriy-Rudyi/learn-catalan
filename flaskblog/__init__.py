@@ -4,6 +4,7 @@ from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
 from flask_mail import Mail
 from flask_ckeditor import CKEditor
+from flask_wtf.csrf import CSRFProtect
 from flaskblog.config import Config
 from flask_migrate import Migrate
 
@@ -21,6 +22,7 @@ login_manager.login_message = 'Увійдіть, щоб відкрити цю с
 mail = Mail()
 ckeditor = CKEditor()
 migrate = Migrate()
+csrf = CSRFProtect()
 
 def _keep_search_path(app):
     """On PostgreSQL, set search_path to public whenever a connection is
@@ -57,6 +59,7 @@ def create_app(config_class=Config):
     mail.init_app(app)
     ckeditor.init_app(app)
     migrate.init_app(app, db)
+    csrf.init_app(app)
 
     from flaskblog import security
     security.init_app(app)
