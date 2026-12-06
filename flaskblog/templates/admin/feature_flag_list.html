@@ -2,343 +2,629 @@
 
 {% block head %}
 {{ super() }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  .feature-flag-row {
-    transition: background-color 0.2s;
+  :root {
+    --bg: #f8fafc;
+    --bg-card: #ffffff;
+    --fg: #1e293b;
+    --fg-muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --info: #0891b2;
+    --info-bg: #cffafe;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --transition: 180ms ease;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
   }
-  .feature-flag-row:hover {
-    background-color: #f8f9fa;
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --border: #334155;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --success: #22c55e;
+      --success-bg: #14532d;
+      --danger: #ef4444;
+      --danger-bg: #7f1d1d;
+      --warning: #f59e0b;
+      --warning-bg: #78350f;
+      --info: #06b6d4;
+      --info-bg: #164e63;
+      color-scheme: dark;
+    }
   }
-  .toggle-switch {
-    position: relative;
-    display: inline-block;
-    width: 56px;
-    height: 28px;
+
+  :root[data-theme="dark"] {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --fg: #f1f5f9;
+    --fg-muted: #94a3b8;
+    --border: #334155;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --success: #22c55e;
+    --success-bg: #14532d;
+    --danger: #ef4444;
+    --danger-bg: #7f1d1d;
+    --warning: #f59e0b;
+    --warning-bg: #78350f;
+    --info: #06b6d4;
+    --info-bg: #164e63;
+    color-scheme: dark;
   }
-  .toggle-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
+
+  * { box-sizing: border-box; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--fg); line-height: 1.5; }
+
+  .ff-dashboard { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+  .ff-header {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;
+    margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
   }
-  .toggle-slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    transition: .3s;
-    border-radius: 28px;
+  .ff-header-main { flex: 1; min-width: 280px; }
+  .ff-title { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .ff-subtitle { color: var(--fg-muted); font-size: 0.95rem; margin-top: 4px; }
+  .ff-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .ff-badge {
+    font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.05em;
   }
-  .toggle-slider:before {
-    position: absolute;
-    content: "";
-    height: 20px;
-    width: 20px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
-    transition: .3s;
-    border-radius: 50%;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  .ff-badge--staging { background: var(--info-bg); color: var(--info); }
+  .ff-badge--prod { background: var(--warning-bg); color: var(--warning); }
+  .ff-badge--shared { background: var(--success-bg); color: var(--success); }
+
+  .ff-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ff-search { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+  .ff-search input {
+    width: 100%; padding: 10px 14px 10px 40px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg-card); color: var(--fg);
+    font-family: inherit; font-size: 0.875rem; transition: border-color var(--transition), box-shadow var(--transition);
   }
-  input:checked + .toggle-slider {
-    background-color: #28a745;
+  .ff-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+  .ff-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--fg-muted); }
+
+  .ff-bulk { display: flex; gap: 8px; }
+  .ff-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg-card); color: var(--fg); font-family: inherit; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; transition: all var(--transition); white-space: nowrap;
   }
-  input:checked + .toggle-slider:before {
-    transform: translateX(28px);
+  .ff-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
+  .ff-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ff-btn--primary { background: var(--accent); border-color: var(--accent); color: white; }
+  .ff-btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: white; }
+  .ff-btn--danger { color: var(--danger); border-color: var(--danger); }
+  .ff-btn--danger:hover { background: var(--danger-bg); color: var(--danger); }
+  .ff-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .ff-table-wrap { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+  .ff-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .ff-table thead { background: var(--bg); border-bottom: 1px solid var(--border); }
+  .ff-table th {
+    padding: 14px 16px; text-align: left; font-weight: 600; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--fg-muted); white-space: nowrap;
   }
-  .toggle-switch.disabled .toggle-slider {
-    opacity: 0.5;
-    cursor: not-allowed;
+  .ff-table th.center, .ff-table td.center { text-align: center; }
+  .ff-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .ff-table tbody tr { transition: background var(--transition); }
+  .ff-table tbody tr:hover { background: rgba(37,99,235,0.03); }
+  .ff-table tbody tr:last-child td { border-bottom: none; }
+
+  .ff-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; font-weight: 600; color: var(--fg); }
+  .ff-desc { color: var(--fg-muted); font-size: 0.825rem; max-width: 320px; }
+
+  .ff-env-select { appearance: none; padding: 6px 32px 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center;
+    background-size: 16px; font-family: inherit; font-size: 0.75rem; font-weight: 500; color: var(--fg);
+    cursor: pointer; transition: border-color var(--transition); min-width: 110px;
   }
-  .badge-env {
-    font-size: 0.75rem;
-    padding: 0.25rem 0.5rem;
+  .ff-env-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+  .ff-env-select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .ff-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 500; padding: 4px 10px; border-radius: 999px; }
+  .ff-status--on { background: var(--success-bg); color: var(--success); }
+  .ff-status--off { background: var(--danger-bg); color: var(--danger); }
+  .ff-status--default { background: var(--bg); color: var(--fg-muted); border: 1px solid var(--border); }
+
+  .ff-override { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; }
+  .ff-override--on { background: var(--info-bg); color: var(--info); }
+  .ff-override--off { background: var(--warning-bg); color: var(--warning); }
+  .ff-override--none { color: var(--fg-muted); }
+
+  .ff-updated { font-size: 0.75rem; color: var(--fg-muted); white-space: nowrap; }
+
+  /* Toggle switch */
+  .ff-toggle { position: relative; display: inline-flex; align-items: center; }
+  .ff-toggle input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+  .ff-toggle-track {
+    width: 48px; height: 26px; border-radius: 13px; background: var(--border);
+    transition: background var(--transition); position: relative; cursor: pointer; flex-shrink: 0;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
   }
-  .flag-description {
-    max-width: 300px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .ff-toggle input:checked + .ff-toggle-track { background: var(--accent); }
+  .ff-toggle-track::before {
+    content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+    background: white; transition: transform var(--transition); box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
-  .action-btn {
-    padding: 0.15rem 0.5rem;
-    font-size: 0.75rem;
+  .ff-toggle input:checked + .ff-toggle-track::before { transform: translateX(22px); }
+  .ff-toggle input:focus-visible + .ff-toggle-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ff-toggle:has(input:disabled) .ff-toggle-track { opacity: 0.4; cursor: not-allowed; }
+  .ff-toggle:has(input:disabled) .ff-toggle-track::before { box-shadow: none; }
+
+  .ff-actions { display: flex; gap: 6px; justify-content: center; }
+  .ff-icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card);
+    color: var(--fg-muted); cursor: pointer; transition: all var(--transition);
   }
-  .loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255,255,255,0.8);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
+  .ff-icon-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
+  .ff-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .ff-icon-btn svg { width: 16px; height: 16px; }
+
+  /* Toast */
+  .ff-toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .ff-toast {
+    pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-hover); min-width: 280px; max-width: 420px; animation: ff-slide-in 200ms ease;
   }
-  .loading-overlay.active {
-    display: flex;
+  @keyframes ff-slide-in { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+  .ff-toast--success { border-left: 4px solid var(--success); }
+  .ff-toast--error { border-left: 4px solid var(--danger); }
+  .ff-toast--info { border-left: 4px solid var(--info); }
+  .ff-toast--warning { border-left: 4px solid var(--warning); }
+  .ff-toast-message { flex: 1; font-size: 0.85rem; }
+  .ff-toast-close { background: none; border: none; color: var(--fg-muted); cursor: pointer; padding: 4px; display: flex; }
+  .ff-toast-close:hover { color: var(--fg); }
+  .ff-toast-close svg { width: 18px; height: 18px; }
+
+  /* Loading state */
+  .ff-toggle.is-loading .ff-toggle-track { opacity: 0.6; }
+  .ff-toggle.is-loading .ff-toggle-track::before { animation: ff-pulse 1s infinite; }
+  @keyframes ff-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  .ff-icon-btn.is-loading svg { animation: ff-spin 1s linear infinite; }
+  @keyframes ff-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* Empty state */
+  .ff-empty { padding: 60px 20px; text-align: center; color: var(--fg-muted); }
+  .ff-empty svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.5; }
+  .ff-empty h3 { margin: 0 0 8px; font-family: var(--font-display); color: var(--fg); }
+  .ff-empty p { margin: 0; font-size: 0.9rem; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .ff-table-wrap { overflow-x: auto; }
+    .ff-table { min-width: 720px; }
+    .ff-dashboard { padding: 16px; }
+    .ff-header { flex-direction: column; align-items: stretch; }
+    .ff-toolbar { justify-content: space-between; }
+    .ff-search { max-width: none; }
+  }
+
+  @media (max-width: 520px) {
+    .ff-bulk { width: 100%; }
+    .ff-btn { flex: 1; justify-content: center; }
+    .ff-actions { gap: 4px; }
+    .ff-icon-btn { width: 28px; height: 28px; }
   }
 </style>
+{% endblock %}
+
+{% block body %}
+<div class="ff-dashboard">
+  <header class="ff-header">
+    <div class="ff-header-main">
+      <h1 class="ff-title">Feature Flags</h1>
+      <p class="ff-subtitle">Control features across staging and production. Changes apply instantly.</p>
+      <div class="ff-badges">
+        <span class="ff-badge ff-badge--staging">Staging Only</span>
+        <span class="ff-badge ff-badge--shared">Shared DB</span>
+        {% if config.PROD_DATABASE_URL and config.DATABASE_URL != config.PROD_DATABASE_URL %}
+        <span class="ff-badge ff-badge--prod">Separate Prod DB</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="ff-toolbar">
+      <div class="ff-search" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input type="search" id="ff-search" placeholder="Search flags..." aria-label="Search feature flags">
+      </div>
+      <div class="ff-bulk">
+        <button class="ff-btn" id="ff-enable-all" disabled aria-label="Enable all visible">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Enable All
+        </button>
+        <button class="ff-btn" id="ff-disable-all" disabled aria-label="Disable all visible">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Disable All
+        </button>
+        <button class="ff-btn ff-btn--danger" id="ff-reset-all" disabled aria-label="Reset all visible">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          Reset All
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ff-table-wrap" id="ff-table-wrap">
+    <table class="ff-table" role="grid" aria-label="Feature flags">
+      <thead>
+        <tr>
+          <th scope="col">Key</th>
+          <th scope="col">Description</th>
+          <th scope="col" class="center">Default</th>
+          <th scope="col" class="center">Override</th>
+          <th scope="col" class="center">Effective</th>
+          <th scope="col" class="center">Environment</th>
+          <th scope="col" class="center">Updated By</th>
+          <th scope="col" class="center">Updated At</th>
+          <th scope="col" class="center"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody id="ff-tbody">
+        {% for flag in data %}
+        <tr data-flag-id="{{ flag.id }}" data-flag-key="{{ flag.key }}" data-flag-env="{{ flag.environment }}">
+          <td><code class="ff-key">{{ flag.key }}</code></td>
+          <td class="ff-desc" title="{{ flag.description }}">{{ flag.description }}</td>
+          <td class="center">
+            <span class="ff-status {% if flag.default_value %}ff-status--on{% else %}ff-status--off{% endif %}">
+              {% if flag.default_value %}On{% else %}Off{% endif %}
+            </span>
+          </td>
+          <td class="center">
+            {% if flag.value is not none %}
+              <span class="ff-override {% if flag.value %}ff-override--on{% else %}ff-override--off{% endif %}">
+                {% if flag.value %}Forced On{% else %}Forced Off{% endif %}
+              </span>
+            {% else %}
+              <span class="ff-override ff-override--none">Default</span>
+            {% endif %}
+          </td>
+          <td class="center">
+            <span class="ff-status {% if flag.effective_value %}ff-status--on{% else %}ff-status--off{% endif %}">
+              {% if flag.effective_value %}Active{% else %}Inactive{% endif %}
+            </span>
+          </td>
+          <td class="center">
+            <select class="ff-env-select" data-flag-id="{{ flag.id }}" aria-label="Environment for {{ flag.key }}">
+              <option value="both" {% if flag.environment == 'both' %}selected{% endif %}>Both</option>
+              <option value="staging" {% if flag.environment == 'staging' %}selected{% endif %}>Staging Only</option>
+              <option value="production" {% if flag.environment == 'production' %}selected{% endif %}>Production Only</option>
+            </select>
+          </td>
+          <td class="center">
+            {% if flag.updated_by %}
+              <span class="ff-updated">{{ flag.updated_by.username }}</span>
+            {% else %}
+              <span class="ff-updated">—</span>
+            {% endif %}
+          </td>
+          <td class="center">
+            {% if flag.date_updated %}
+              <span class="ff-updated">{{ flag.date_updated.strftime('%Y-%m-%d %H:%M') }}</span>
+            {% else %}
+              <span class="ff-updated">—</span>
+            {% endif %}
+          </td>
+          <td class="center">
+            <div class="ff-actions">
+              <label class="ff-toggle" title="Toggle {{ flag.key }}">
+                <input type="checkbox"
+                       data-flag-id="{{ flag.id }}"
+                       data-flag-key="{{ flag.key }}"
+                       {% if flag.effective_value %}checked{% endif %}
+                       aria-label="Toggle {{ flag.key }}: {% if flag.effective_value %}disable{% else %}enable{% endif %}">
+                <span class="ff-toggle-track" aria-hidden="true"></span>
+              </label>
+              <button class="ff-icon-btn reset-btn" data-flag-id="{{ flag.id }}" title="Reset to default"
+                      {% if flag.value is none %}disabled{% endif %} aria-label="Reset {{ flag.key }} to default">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9">
+            <div class="ff-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M9 12h6"></path>
+                <path d="M12 9v6"></path>
+              </svg>
+              <h3>No feature flags found</h3>
+              <p>Flags are auto-created on first run. Try refreshing.</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ff-toast-container" id="ff-toasts" aria-live="polite" aria-atomic="true"></div>
+</div>
+
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Initialize toggle switches
-    document.querySelectorAll('.toggle-switch input').forEach(function(checkbox) {
-      checkbox.addEventListener('change', function() {
-        toggleFlag(this);
-      });
-    });
+(function() {
+  'use strict';
 
-    // Initialize reset buttons
-    document.querySelectorAll('.reset-btn').forEach(function(btn) {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        resetFlag(this);
-      });
-    });
-  });
+  // --- State ---
+  const csrfToken = getCsrfToken();
+  const tbody = document.getElementById('ff-tbody');
+  const searchInput = document.getElementById('ff-search');
+  const toasts = document.getElementById('ff-toasts');
+  const enableAllBtn = document.getElementById('ff-enable-all');
+  const disableAllBtn = document.getElementById('ff-disable-all');
+  const resetAllBtn = document.getElementById('ff-reset-all');
 
-  function toggleFlag(checkbox) {
-    const row = checkbox.closest('tr');
-    const flagId = row.dataset.flagId;
-    const newValue = checkbox.checked;
-
-    // Show loading state
-    const slider = checkbox.nextElementSibling;
-    slider.style.opacity = '0.5';
-    checkbox.disabled = true;
-
-    fetch(`/admin/feature_flags/toggle/${flagId}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRFToken': getCsrfToken()
-      },
-      credentials: 'same-origin'
-    })
-    .then(response => response.json())
-    .then(data => {
-      if (data.success) {
-        // Update UI
-        updateRowUI(row, data);
-        showToast(data.message, 'success');
-      } else {
-        // Revert on error
-        checkbox.checked = !newValue;
-        showToast('Error: ' + data.error, 'danger');
-      }
-    })
-    .catch(error => {
-      checkbox.checked = !newValue;
-      showToast('Error: ' + error.message, 'danger');
-    })
-    .finally(() => {
-      slider.style.opacity = '1';
-      checkbox.disabled = false;
-    });
-  }
-
-  function resetFlag(btn) {
-    const row = btn.closest('tr');
-    const flagId = row.dataset.flagId;
-    const checkbox = row.querySelector('.toggle-switch input');
-
-    // Show loading state
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
-
-    fetch(`/admin/feature_flags/reset/${flagId}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRFToken': getCsrfToken()
-      },
-      credentials: 'same-origin'
-    })
-    .then(response => response.json())
-    .then(data => {
-      if (data.success) {
-        updateRowUI(row, data);
-        showToast(data.message, 'info');
-      } else {
-        showToast('Error: ' + data.error, 'danger');
-      }
-    })
-    .catch(error => {
-      showToast('Error: ' + error.message, 'danger');
-    })
-    .finally(() => {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-undo"></i>';
-    });
-  }
-
-  function updateRowUI(row, data) {
-    const checkbox = row.querySelector('.toggle-switch input');
-    checkbox.checked = data.effective;
-
-    // Update effective value badge
-    const effectiveCell = row.querySelector('.effective-value');
-    if (effectiveCell) {
-      effectiveCell.innerHTML = data.effective
-        ? '<span class="badge badge-success">Enabled</span>'
-        : '<span class="badge badge-danger">Disabled</span>';
-    }
-
-    // Update override value badge
-    const overrideCell = row.querySelector('.override-value');
-    if (overrideCell && data.override !== null) {
-      overrideCell.innerHTML = data.override
-        ? '<span class="badge badge-info">Enabled</span>'
-        : '<span class="badge badge-warning">Disabled</span>';
-    } else if (overrideCell) {
-      overrideCell.innerHTML = '<span class="text-muted">(default)</span>';
-    }
-  }
-
-  function showToast(message, type) {
-    // Simple toast implementation
-    const toast = document.createElement('div');
-    toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
-    toast.style.cssText = 'top: 20px; right: 20px; z-index: 10000; min-width: 300px;';
-    toast.innerHTML = `
-      ${message}
-      <button type="button" class="close" data-dismiss="alert">&times;</button>
-    `;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 5000);
-  }
-
+  // --- Helpers ---
   function getCsrfToken() {
-    // Try to get CSRF token from meta tag or form
     const meta = document.querySelector('meta[name="csrf-token"]');
     if (meta) return meta.getAttribute('content');
     const input = document.querySelector('input[name="csrf_token"]');
     if (input) return input.value;
     return '';
   }
+
+  function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `ff-toast ff-toast--${type}`;
+    toast.innerHTML = `
+      <span class="ff-toast-message">${escapeHtml(message)}</span>
+      <button class="ff-toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    `;
+    toast.querySelector('.ff-toast-close').addEventListener('click', () => toast.remove());
+    toasts.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  function setLoading(el, loading) {
+    el.classList.toggle('is-loading', loading);
+    if (el.tagName === 'BUTTON') el.disabled = loading;
+    if (el.tagName === 'INPUT') el.disabled = loading;
+  }
+
+  async function fetchJson(url, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken,
+        ...(options.headers || {})
+      },
+      credentials: 'same-origin'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  function updateRowUI(row, data) {
+    const checkbox = row.querySelector('.ff-toggle input');
+    checkbox.checked = data.effective;
+
+    // Effective status
+    const effCell = row.querySelector('td:nth-child(5) .ff-status');
+    if (effCell) {
+      effCell.className = `ff-status ${data.effective ? 'ff-status--on' : 'ff-status--off'}`;
+      effCell.textContent = data.effective ? 'Active' : 'Inactive';
+    }
+
+    // Override badge
+    const ovrCell = row.querySelector('td:nth-child(4) .ff-override');
+    if (ovrCell && data.override !== null) {
+      ovrCell.className = `ff-override ${data.override ? 'ff-override--on' : 'ff-override--off'}`;
+      ovrCell.textContent = data.override ? 'Forced On' : 'Forced Off';
+    } else if (ovrCell) {
+      ovrCell.className = 'ff-override ff-override--none';
+      ovrCell.textContent = 'Default';
+    }
+
+    // Reset button state
+    const resetBtn = row.querySelector('.reset-btn');
+    if (resetBtn) {
+      resetBtn.disabled = data.override === null;
+    }
+
+    // Updated by / at
+    if (data.updated_by) {
+      const byCell = row.querySelector('td:nth-child(7) .ff-updated');
+      if (byCell) byCell.textContent = data.updated_by;
+    }
+    if (data.date_updated) {
+      const atCell = row.querySelector('td:nth-child(8) .ff-updated');
+      if (atCell) atCell.textContent = data.date_updated;
+    }
+
+    updateBulkButtons();
+  }
+
+  function getVisibleRows() {
+    return Array.from(tbody.querySelectorAll('tr[data-flag-id]')).filter(r => !r.hidden);
+  }
+
+  function updateBulkButtons() {
+    const rows = getVisibleRows();
+    const hasOverrides = rows.some(r => {
+      const ovr = r.querySelector('td:nth-child(4) .ff-override');
+      return ovr && !ovr.classList.contains('ff-override--none');
+    });
+    const anyEnabled = rows.some(r => r.querySelector('.ff-toggle input').checked);
+    const anyDisabled = rows.some(r => !r.querySelector('.ff-toggle input').checked);
+
+    enableAllBtn.disabled = !anyDisabled;
+    disableAllBtn.disabled = !anyEnabled;
+    resetAllBtn.disabled = !hasOverrides;
+  }
+
+  // --- Actions ---
+  async function toggleFlag(checkbox) {
+    const row = checkbox.closest('tr');
+    const flagId = row.dataset.flagId;
+    const toggleWrap = checkbox.closest('.ff-toggle');
+    const newValue = checkbox.checked;
+
+    setLoading(toggleWrap, true);
+
+    try {
+      const data = await fetchJson(`/admin/feature_flags/toggle/${flagId}`, { method: 'POST' });
+      updateRowUI(row, data);
+      showToast(data.message, 'success');
+    } catch (err) {
+      checkbox.checked = !newValue;
+      showToast('Error: ' + err.message, 'error');
+    } finally {
+      setLoading(toggleWrap, false);
+    }
+  }
+
+  async function resetFlag(btn) {
+    const row = btn.closest('tr');
+    const flagId = row.dataset.flagId;
+
+    setLoading(btn, true);
+
+    try {
+      const data = await fetchJson(`/admin/feature_flags/reset/${flagId}`, { method: 'POST' });
+      updateRowUI(row, data);
+      showToast(data.message, 'info');
+    } catch (err) {
+      showToast('Error: ' + err.message, 'error');
+    } finally {
+      setLoading(btn, false);
+    }
+  }
+
+  async function changeEnvironment(select) {
+    const flagId = select.dataset.flagId;
+    const newEnv = select.value;
+    const row = select.closest('tr');
+    const flagKey = row.dataset.flagKey;
+
+    setLoading(select, true);
+
+    try {
+      // Need to get current flag value to preserve it
+      const flagEl = row.querySelector('.ff-toggle input');
+      const currentEffective = flagEl.checked;
+      const currentOverride = row.querySelector('td:nth-child(4) .ff-override');
+      let overrideValue = null;
+      if (currentOverride && !currentOverride.classList.contains('ff-override--none')) {
+        overrideValue = currentOverride.classList.contains('ff-override--on');
+      }
+
+      await fetchJson(`/admin/feature_flags/set_env/${flagId}`, {
+        method: 'POST',
+        body: JSON.stringify({ environment: newEnv, value: overrideValue })
+      });
+
+      row.dataset.flagEnv = newEnv;
+      showToast(`${flagKey}: environment → ${newEnv}`, 'success');
+    } catch (err) {
+      // Revert select
+      select.value = row.dataset.flagEnv;
+      showToast('Error: ' + err.message, 'error');
+    } finally {
+      setLoading(select, false);
+    }
+  }
+
+  async function bulkAction(action) {
+    const rows = getVisibleRows();
+    const flagIds = rows.map(r => r.dataset.flagId).join(',');
+
+    const btnMap = { enable: enableAllBtn, disable: disableAllBtn, reset: resetAllBtn };
+    const btn = btnMap[action];
+    setLoading(btn, true);
+
+    try {
+      const data = await fetchJson(`/admin/feature_flags/bulk/${action}`, {
+        method: 'POST',
+        body: JSON.stringify({ ids: flagIds })
+      });
+      // Refresh all rows
+      for (const row of rows) {
+        const flagId = row.dataset.flagId;
+        const res = await fetchJson(`/admin/feature_flags/get/${flagId}`);
+        updateRowUI(row, res);
+      }
+      showToast(data.message, 'success');
+    } catch (err) {
+      showToast('Error: ' + err.message, 'error');
+    } finally {
+      setLoading(btn, false);
+    }
+  }
+
+  // --- Event delegation ---
+  tbody.addEventListener('change', e => {
+    if (e.target.matches('.ff-toggle input')) toggleFlag(e.target);
+    if (e.target.matches('.ff-env-select')) changeEnvironment(e.target);
+  });
+
+  tbody.addEventListener('click', e => {
+    const resetBtn = e.target.closest('.reset-btn');
+    if (resetBtn) resetFlag(resetBtn);
+  });
+
+  enableAllBtn.addEventListener('click', () => bulkAction('enable'));
+  disableAllBtn.addEventListener('click', () => bulkAction('disable'));
+  resetAllBtn.addEventListener('click', () => bulkAction('reset'));
+
+  // Search filter
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase().trim();
+    const rows = tbody.querySelectorAll('tr[data-flag-id]');
+    rows.forEach(row => {
+      const key = row.dataset.flagKey.toLowerCase();
+      const desc = row.querySelector('.ff-desc').textContent.toLowerCase();
+      row.hidden = q && !key.includes(q) && !desc.includes(q);
+    });
+    updateBulkButtons();
+  });
+
+  // Keyboard support for toggles
+  tbody.addEventListener('keydown', e => {
+    if (e.target.matches('.ff-toggle input') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  // Initial bulk button state
+  updateBulkButtons();
+})();
 </script>
-{% endblock %}
-
-{% block body %}
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-12">
-      <h1 class="page-header">
-        Feature Flags
-        <small class="text-muted">Manage feature toggles for staging and production</small>
-      </h1>
-
-      <div class="alert alert-info">
-        <strong>Staging Dashboard:</strong> This feature flags panel is only visible on the staging server (laptop).
-        Changes apply to <strong>both staging and production</strong> since they share the same database.
-        <br>
-        <strong>Environment column:</strong> "Both" = applies everywhere, "Staging" = staging only, "Production" = production only.
-      </div>
-
-      <div class="table-responsive">
-        <table class="table table-striped table-hover">
-          <thead class="thead-light">
-            <tr>
-              <th>Key</th>
-              <th>Description</th>
-              <th class="text-center">Default</th>
-              <th class="text-center">Override</th>
-              <th class="text-center">Effective</th>
-              <th class="text-center">Environment</th>
-              <th class="text-center">Updated By</th>
-              <th class="text-center">Updated At</th>
-              <th class="text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for flag in data %}
-            <tr class="feature-flag-row" data-flag-id="{{ flag.id }}">
-              <td>
-                <code>{{ flag.key }}</code>
-              </td>
-              <td class="flag-description" title="{{ flag.description }}">{{ flag.description }}</td>
-              <td class="text-center">
-                {% if flag.default_value %}
-                <span class="badge badge-light">True</span>
-                {% else %}
-                <span class="badge badge-light">False</span>
-                {% endif %}
-              </td>
-              <td class="text-center override-value">
-                {% if flag.value is not none %}
-                  {% if flag.value %}
-                  <span class="badge badge-info">Enabled</span>
-                  {% else %}
-                  <span class="badge badge-warning">Disabled</span>
-                  {% endif %}
-                {% else %}
-                <span class="text-muted">(default)</span>
-                {% endif %}
-              </td>
-              <td class="text-center effective-value">
-                {% if flag.effective_value %}
-                <span class="badge badge-success">Enabled</span>
-                {% else %}
-                <span class="badge badge-danger">Disabled</span>
-                {% endif %}
-              </td>
-              <td class="text-center">
-                <span class="badge badge-env badge-{{ flag.environment|lower }}">
-                  {{ flag.environment|capitalize }}
-                </span>
-              </td>
-              <td class="text-center">
-                {% if flag.updated_by %}
-                {{ flag.updated_by.username }}
-                {% else %}
-                <span class="text-muted">—</span>
-                {% endif %}
-              </td>
-              <td class="text-center">
-                {% if flag.date_updated %}
-                {{ flag.date_updated.strftime('%Y-%m-%d %H:%M') }}
-                {% else %}
-                <span class="text-muted">—</span>
-                {% endif %}
-              </td>
-              <td class="text-center">
-                <div class="btn-group" role="group">
-                  <label class="toggle-switch {% if flag.value is not none %}{% else %}disabled{% endif %}">
-                    <input type="checkbox"
-                           {% if flag.effective_value %}checked{% endif %}
-                           {% if flag.value is not none %}{% else %}disabled{% endif %}>
-                    <span class="toggle-slider"></span>
-                  </label>
-                  <button type="button" class="btn btn-outline-secondary action-btn reset-btn"
-                          title="Reset to default"
-                          {% if flag.value is none %}disabled{% endif %}>
-                    <i class="fas fa-undo"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="alert alert-light mt-3">
-        <h6>How it works:</h6>
-        <ul class="mb-0">
-          <li><strong>Default</strong> — value from config/env var (TRANSLATOR, READER, etc.)</li>
-          <li><strong>Override</strong> — explicit True/False set here (stored in DB)</li>
-          <li><strong>Effective</strong> — what actually applies (Override if set, else Default)</li>
-          <li>Toggle switch = flip between enabled/disabled (creates an override)</li>
-          <li>Reset button = remove override, go back to default</li>
-          <li>Changes are instant, no deploy needed</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
 {% endblock %}

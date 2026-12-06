@@ -162,3 +162,89 @@ class FeatureFlagView(ModelView):
             }
         except Exception as ex:
             return {'success': False, 'error': str(ex)}, 500
+
+    @expose('/set_env/<int:id>', methods=['POST'])
+    def set_env(self, id):
+        """AJAX endpoint to change a flag's environment."""
+        flag = db.session.get(FeatureFlag, id)
+        if flag is None:
+            return {'success': False, 'error': 'Flag not found'}, 404
+
+        data = request.get_json() or {}
+        new_env = data.get('environment')
+        override_value = data.get('value')
+
+        if new_env not in ('both', 'staging', 'production'):
+            return {'success': False, 'error': 'Invalid environment'}, 400
+
+        try:
+            # If there's an override, preserve it with new environment
+            if override_value is not None:
+                set_flag(flag.key, override_value, new_env)
+            else:
+                # Just change environment, keep value as-is (None = default)
+                flag.environment = new_env
+                flag.date_updated = db.func.now()
+                db.session.commit()
+                invalidate_cache()
+
+            flag = db.session.get(FeatureFlag, id)
+            return {
+                'success': True,
+                'key': flag.key,
+                'environment': flag.environment,
+                'message': f"{flag.key} environment updated"
+            }
+        except Exception as ex:
+            return {'success': False, 'error': str(ex)}, 500
+
+    @expose('/get/<int:id>', methods=['GET'])
+    def get_flag(self, id):
+        """Get a single flag's current state."""
+        flag = db.session.get(FeatureFlag, id)
+        if flag is None:
+            return {'success': False, 'error': 'Flag not found'}, 404
+
+        return {
+            'success': True,
+            'key': flag.key,
+            'effective': flag.effective_value,
+            'override': flag.value,
+            'environment': flag.environment,
+            'updated_by': flag.updated_by.username if flag.updated_by else None,
+            'date_updated': flag.date_updated.strftime('%Y-%m-%d %H:%M') if flag.date_updated else None
+        }
+
+    @expose('/bulk/<action>', methods=['POST'])
+    def bulk_action(self, action):
+        """Bulk enable/disable/reset for visible flags."""
+        if action not in ('enable', 'disable', 'reset'):
+            return {'success': False, 'error': 'Invalid action'}, 400
+
+        data = request.get_json() or {}
+        ids_str = data.get('ids', '')
+        if not ids_str:
+            return {'success': False, 'error': 'No flags specified'}, 400
+
+        try:
+            ids = [int(x) for x in ids_str.split(',') if x.strip()]
+            count = 0
+            for id in ids:
+                flag = db.session.get(FeatureFlag, id)
+                if not flag:
+                    continue
+                if action == 'enable':
+                    set_flag(flag.key, True, flag.environment)
+                elif action == 'disable':
+                    set_flag(flag.key, False, flag.environment)
+                elif action == 'reset':
+                    set_flag(flag.key, None, flag.environment)
+                count += 1
+
+            return {
+                'success': True,
+                'message': f'{count} flag(s) {action}d',
+                'count': count
+            }
+        except Exception as ex:
+            return {'success': False, 'error': str(ex)}, 500
