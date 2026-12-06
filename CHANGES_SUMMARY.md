@@ -177,23 +177,54 @@ if app.config.get('IS_STAGING'):
 
 ---
 
+## UI Improvements (2026-12-06, commit 980ca25)
+
+**Problem:** Buttons disabled when no override existed; terrible UI; no per-flag environment control; no bulk actions.
+
+**Solution:** Complete template rewrite + 3 new backend endpoints.
+
+### Template (`flaskblog/templates/admin/feature_flag_list.html`)
+- **Always-enabled toggles** — first click creates override
+- **Reset button** only active when override exists
+- **Inline environment selector** per row (Both / Staging / Production)
+- **Search/filter** — real-time by key/description
+- **Bulk actions** — Enable All / Disable All / Reset All (filtered results)
+- **Toast notifications** — success/error/info, auto-dismiss, dismissible
+- **Keyboard accessible** — Space/Enter on toggles, proper ARIA labels
+- **Modern responsive design** — CSS variables, dark mode, mobile-friendly
+- **Loading states** — visual feedback on all async actions
+- **No external JS deps** — only Google Fonts CSS
+
+### Backend (`flaskblog/admin/views.py`)
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/set_env/<id>` | POST | Change flag environment (preserves override) |
+| `/get/<id>` | GET | Fetch single flag state (for bulk refresh) |
+| `/bulk/<enable\|disable\|reset>` | POST | Bulk operations on comma-separated IDs |
+
+All endpoints: admin auth, CSRF protected, JSON responses, cache invalidation.
+
+---
+
 ## Files Changed Summary
 
 ```
-Modified (13):
-  flaskblog/__init__.py           +3
-  flaskblog/admin/routes.py       +8
-  flaskblog/api/routes.py         +4
-  flaskblog/config.py             +8
-  flaskblog/course/routes.py      +3
-  flaskblog/main/routes.py        +4
-  flaskblog/models.py             +35
-  flaskblog/phonetics/routes.py   +3
-  flaskblog/reader/routes.py      +7
-  flaskblog/seo.py                +3
-  flaskblog/translator/routes.py  +3
-  flaskblog/vocabulary/routes.py  +5
-  flaskblog/vocabulary/service.py +8
+Modified (15):
+  flaskblog/__init__.py                    +3
+  flaskblog/admin/routes.py                +8
+  flaskblog/admin/views.py                 +135  (3 new AJAX endpoints)
+  flaskblog/api/routes.py                  +4
+  flaskblog/config.py                      +8
+  flaskblog/course/routes.py               +3
+  flaskblog/main/routes.py                 +4
+  flaskblog/models.py                      +35
+  flaskblog/phonetics/routes.py            +3
+  flaskblog/reader/routes.py               +7
+  flaskblog/seo.py                         +3
+  flaskblog/templates/admin/feature_flag_list.html  +666/-294  (UI rewrite)
+  flaskblog/translator/routes.py           +3
+  flaskblog/vocabulary/routes.py           +5
+  flaskblog/vocabulary/service.py          +8
 
 New (5):
   ADMIN_DASHBOARD_PLAN.md
@@ -202,7 +233,10 @@ New (5):
   flaskblog/templates/admin/feature_flag_list.html
   migrations/versions/65650e026dab_add_feature_flag_table.py
 
-Total: 18 files, ~200 lines added
+New (1, docs):
+  UI_IMPROVEMENTS_SUMMARY.md
+
+Total: 21 files, ~1000 lines added
 ```
 
 ---
