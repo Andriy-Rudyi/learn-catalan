@@ -55,6 +55,7 @@ class FeatureFlagView(ModelView):
 
     # Custom template for list view with toggle switches
     list_template = 'admin/feature_flag_list.html'
+    base_template = 'admin/base.html'
 
     def is_accessible(self):
         return is_admin()
