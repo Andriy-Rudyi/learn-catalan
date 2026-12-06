@@ -1,0 +1,25 @@
+{% extends 'admin/master.html' %}
+
+{% from 'admin/model/list.html' import list_actions, list_search, list_filters, list_pager, list_table %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="admin-header__main">
+    <h1 class="admin-header__title">{{ admin_view.name }}</h1>
+    <p class="admin-header__subtitle">{{ admin_view.category or 'Main' }}</p>
+  </div>
+  <div class="admin-header__actions">
+    {{ list_search() }}
+    {{ list_actions() }}
+  </div>
+</div>
+
+<div class="admin-card">
+  {{ list_table() }}
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+  <div>{{ list_filters() }}</div>
+  <div>{{ list_pager() }}</div>
+</div>
+{% endblock %}
