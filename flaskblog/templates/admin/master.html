@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+
+{% block main_class %}lc-main--admin{% endblock %}
+
+{% block head %}
+{{ super() }}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+{% endblock %}
+
+{% block content %}
+<div class="lc-main--admin">
+  {% block messages %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ _('Закрити') }}"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  {% endblock %}
+
+  {% block admin_content %}{% endblock %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+{% block admin_scripts %}{% endblock %}
+{% endblock %}
+
+{% block tail %}{% endblock %}
+{% block menu %}{% endblock %}

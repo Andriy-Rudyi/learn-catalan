@@ -53,6 +53,8 @@ class User(db.Model, UserMixin):
         return f"{self.id}. {self.username}"
     
 class UserView(ModelView):
+    base_template = 'admin/master.html'
+
     def is_accessible(self):
         return is_admin()
     
@@ -84,6 +86,7 @@ class Post(db.Model):
 
 
 class PostView(ModelView):
+    base_template = 'admin/master.html'
     form_columns = ['title', 'content', 'user_id', 'video_links']
     column_list = ['title', 'author']
 
@@ -99,6 +102,7 @@ class Comment(db.Model):
     post_id = db.Column(db.Integer, db.ForeignKey('post.id', ondelete="CASCADE"), nullable=False)
 
 class CommentView(ModelView):
+    base_template = 'admin/master.html'
     form_columns = ['text', 'date_posted', 'user_id', 'post_id']
     column_list = ['id', 'text', 'date_posted', 'user_id', 'post_id']
 
@@ -113,6 +117,7 @@ class Update(db.Model):
     content = db.Column(db.Text, nullable=False)
 
 class UpdateView(ModelView):
+    base_template = 'admin/master.html'
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -128,6 +133,7 @@ class Announcement(db.Model):
     content = db.Column(db.Text, nullable=False)
 
 class AnnouncementView(ModelView):
+    base_template = 'admin/master.html'
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -689,6 +695,7 @@ class WordSuggestion(db.Model):
 
 
 class WordSuggestionView(ModelView):
+    base_template = 'admin/master.html'
     column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
     column_filters = ['lang']
     column_searchable_list = ['term', 'translation']
@@ -700,6 +707,7 @@ class WordSuggestionView(ModelView):
 
 
 class WordView(ModelView):
+    base_template = 'admin/master.html'
     form_columns = [
         'term', 'part_of_speech', 'gender', 'pronunciation',
         'topic', 'level', 'example_ca', 'variety', 'variety_source',
@@ -721,6 +729,7 @@ class WordTranslationView(ModelView):
     """Translations of dictionary words, one row per language: add French,
     Polish... here (or in bulk with a CSV file)."""
 
+    base_template = 'admin/master.html'
     column_list = ['word', 'lang', 'translation', 'example', 'reviewed']
     column_filters = ['lang', 'reviewed']
     column_editable_list = ['reviewed']
@@ -761,6 +770,7 @@ class TranslatorView(ModelView):
     """Who may translate and review which language on /translate
     ('*' for every language)."""
 
+    base_template = 'admin/master.html'
     column_list = ['user', 'lang']
     form_columns = ['user', 'lang']
     form_ajax_refs = {'user': {'fields': ['username'], 'page_size': 20}}
@@ -771,6 +781,7 @@ class TranslatorView(ModelView):
 
 
 class UserWordView(ModelView):
+    base_template = 'admin/master.html'
     column_list = ['id', 'user_id', 'word_id', 'term', 'translation', 'status']
     column_filters = ['status']
 
@@ -883,6 +894,7 @@ class GrammarUnit(db.Model):
 
 
 class GrammarUnitView(ModelView):
+    base_template = 'admin/master.html'
     form_columns = [
         'number', 'title', 'section', 'level', 'summary', 'explanation',
         'examples', 'exercises', 'translations',
