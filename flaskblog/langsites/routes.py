@@ -95,7 +95,7 @@ def _ready(site, page):
     if page == 'dictionary':
         return dictionary.available(site.code)
     if page == 'reading':
-        return bool(reading.works(site.code))
+        return bool(reading.shown_works(site.code))
     if page == 'text':
         return dictionary.available(site.code)
     return bool(sections_content.load(site.code).get(page))
@@ -451,13 +451,13 @@ def _panel_config(site, mode=None):
 def library(slug):
     site = _section(slug)
     return render_template('langsite_library.html', title=_('Читання'), page_key='reading',
-                           works=reading.works(site.code), **_common(site))
+                           works=reading.shown_works(site.code), **_common(site))
 
 
 @langsites.route(_PREFIX + '/reading/<work_slug>')
 def work_page(slug, work_slug):
     site = _section(slug)
-    work = reading.work(site.code, work_slug)
+    work = reading.shown_work(site.code, work_slug)
     if work is None:
         abort(404)
     return render_template('langsite_work.html', title=work.get('short_title') or work['title'],
@@ -468,7 +468,7 @@ def work_page(slug, work_slug):
 @langsites.route(_PREFIX + '/reading/<work_slug>/listen')
 def listen(slug, work_slug):
     site = _section(slug)
-    work = reading.work(site.code, work_slug)
+    work = reading.shown_work(site.code, work_slug)
     if work is None or not audiobooks.available(site.code, work_slug):
         abort(404)
     labels = []
@@ -501,7 +501,7 @@ def listen_text(slug, work_slug, number):
 @langsites.route(_PREFIX + '/reading/<work_slug>/<int:number>')
 def read(slug, work_slug, number):
     site = _section(slug)
-    work = reading.work(site.code, work_slug)
+    work = reading.shown_work(site.code, work_slug)
     if work is None:
         abort(404)
     text = reading.part(work, number)

@@ -13,7 +13,7 @@
     {% for work in works %}
       <a class="content-section reading-card" href="{{ url_for('langsites.work_page', slug=lang_site.slug, work_slug=work.slug) }}">
         <span class="reading-card-author">{{ work.author }}</span>
-        <span class="reading-card-title" lang="{{ lang_site.code }}">{{ work.title }}</span>
+        <span class="reading-card-title" lang="{{ lang_site.code }}">{{ work.title }}</span>{% if not work_published(work) %} <span class="beta-badge">{{ _('для відвідувачів з {date}', date=work.available_from) }}</span>{% endif %}
         <span class="reading-card-meta">
           {% if work.level %}{{ _('Рівень {level}', level=work.level) }} ·{% endif %}
           {{ _('Слів: {count}', count='{:,}'.format(work.words).replace(',', ' ')) }} ·

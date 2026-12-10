@@ -587,8 +587,24 @@ here: the text is the author's).
 - `/reading/<work>` is the contents page; `/reading/<work>/<act>/<scene>` a
   scene of a play and `/reading/<work>/<chapter>` a chapter of a novel, with
   links to the previous and next one. All are in the sitemap.
-- `READING=False` removes the section and its menu item (so does
-  `READER=False`).
+- *Primeres històries* (A1–A2): six short stories written for this site
+  (a morning, the market, a lost cat; then, in the past tenses, lost in a
+  city, a burnt birthday cake, a rainy weekend). The same six stories,
+  written afresh in each language rather than translated word for word,
+  are in the English, French and German sections (*First Stories*,
+  *Premières histoires*, *Erste Geschichten*).
+- A chapter may have a `"title"` (a story of a collection): the contents
+  and the page show it instead of "Capítol I" / "Chapter 1".
+- `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
+  only from that day; before it only the editor sees it, marked in the
+  library. *Winnie-the-Pooh* (A. A. Milne, 1926; Project Gutenberg #67098)
+  waits for it: public domain in the United States since 2022, in most of
+  Europe from 1 January 2027 (Milne died in 1956). The English section has
+  the original, all ten chapters; the French and German sections a retelling
+  in easy language (A2) of chapters 1 and 2, written for this site (not a
+  translation: the published translations are still protected).
+- `READING=False` removes the section and its menu item; it does not
+  depend on `READER` (the main site has reading without the /text page).
 - The dictionary covers the play: its words that were missing (1,313:
   everyday words, function words such as "el", "de", "meu", and the play's
   literary vocabulary) were added with Ukrainian, English and French

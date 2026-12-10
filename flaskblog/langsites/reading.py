@@ -69,6 +69,7 @@ def works(code):
         found.append({'slug': work['slug'], 'title': info.get('title', work['title']),
                       'author': work.get('author'), 'year': work.get('year'),
                       'level': work.get('level'), 'source': info.get('source'),
+                      'available_from': work.get('available_from'),
                       'kind': kind, 'files': files})
     return [_describe(item) for item in sorted(found, key=lambda work: work['title'])]
 
@@ -90,7 +91,8 @@ def _describe(work_info):
     for number, path in enumerate(work_info['files'], 1):
         words, setting = _count(path, work_info['kind'])
         label = part_title(work_info, number)
-        item = {'number': number, 'words': words, 'setting': setting}
+        item = {'number': number, 'words': words, 'setting': setting,
+                'title': _read(path).get('title', '') if work_info['kind'] == 'novel' else ''}
         if work_info['kind'] == 'novel':
             item['chapter'] = label
         else:
@@ -104,6 +106,18 @@ def _describe(work_info):
 
 def work(code, slug):
     return next((item for item in works(code) if item['slug'] == slug), None)
+
+
+def shown_works(code):
+    """The works a visitor may see ("available_from", reader/works.py)."""
+    from flaskblog.reader.works import visible
+    return [item for item in works(code) if visible(item)]
+
+
+def shown_work(code, slug):
+    from flaskblog.reader.works import visible
+    found = work(code, slug)
+    return found if found and visible(found) else None
 
 
 def part(work_info, number):

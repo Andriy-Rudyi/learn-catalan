@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% set part = parts[number - 1] %}
 {% macro part_label(item) -%}
-{%- if work.kind == 'novel' %}{{ _('Розділ') }} {{ item.chapter }}{% else %}{{ _('Дія') }} {{ item.act }}, {{ _('сцена') }} {{ item.scene }}{% endif -%}
+{%- if work.kind == 'novel' %}{% if item.title %}{{ item.title }}{% else %}{{ _('Розділ') }} {{ item.chapter }}{% endif %}{% else %}{{ _('Дія') }} {{ item.act }}, {{ _('сцена') }} {{ item.scene }}{% endif -%}
 {%- endmacro %}
 {% block content %}
 {% include "partials/langsite_header.html" %}

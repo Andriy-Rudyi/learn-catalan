@@ -213,7 +213,7 @@ def _sitemap_paths():
     if features.enabled('reading'):
         from flaskblog.reader import works
         yield url_for('reader.library'), []
-        for work in works.all_works():
+        for work in filter(works.published, works.all_works()):
             yield url_for('reader.work', slug=work['slug']), []
             for scene in work['scenes']:
                 yield url_for('reader.scene', slug=work['slug'], act=scene.act,

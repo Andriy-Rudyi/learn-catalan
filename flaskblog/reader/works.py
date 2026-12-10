@@ -12,6 +12,11 @@ A novel ("kind": "novel") has one file per chapter, c{NN}.json:
 
     {"chapter": 1, "paragraphs": ["L'un va obrir la porta...", "..."]}
 
+with an optional "title" (a collection of stories: each chapter a story).
+
+work.json may hold "available_from": "2027-01-01": before that day the work
+is shown only to the site's editor (a text whose copyright runs out then).
+
 The text the translation was made from may sit beside it in
 original/{lang}/c{NN}.json, paragraph for paragraph (the same list
 length), for translating the work into other languages later; the site
@@ -34,7 +39,7 @@ ORDINALS = ['', 'primer', 'segon', 'tercer', 'quart', 'cinquè']
 WORD = re.compile(r"[^\W\d_]+(?:['’·-][^\W\d_]+)*")
 
 Scene = namedtuple('Scene', 'act scene setting blocks words')
-Chapter = namedtuple('Chapter', 'number paragraphs words')
+Chapter = namedtuple('Chapter', 'number paragraphs words title')
 
 
 def _words(scene):
@@ -61,7 +66,8 @@ def load(slug):
             with io.open(path, encoding='utf-8') as handle:
                 data = json.load(handle)
             chapters.append(Chapter(data['chapter'], data['paragraphs'],
-                                    sum(len(WORD.findall(p)) for p in data['paragraphs'])))
+                                    sum(len(WORD.findall(p)) for p in data['paragraphs']),
+                                    data.get('title', '')))
         chapters.sort(key=lambda c: c.number)
     else:
         for path in glob.glob(os.path.join(folder, 'a*s*.json')):
@@ -82,6 +88,31 @@ def all_works():
     names = sorted(os.path.basename(path) for path in glob.glob(os.path.join(WORKS_DIR, '*'))
                    if os.path.isdir(path))
     return [work for work in map(load, names) if work and work['parts']]
+
+
+def published(work):
+    """Whether its "available_from" day (if any) has come."""
+    from datetime import date
+    start = work.get('available_from')
+    return not start or start <= date.today().isoformat()
+
+
+def visible(work):
+    """Whether the visitor may see it: published, or the site's editor."""
+    if published(work):
+        return True
+    from flaskblog.permissions import is_admin
+    return is_admin()
+
+
+def shown(slug):
+    """load(slug) when the visitor may see it, else None."""
+    work = load(slug)
+    return work if work and visible(work) else None
+
+
+def shown_works():
+    return [work for work in all_works() if visible(work)]
 
 
 def find_scene(work, act, scene):
@@ -117,8 +148,9 @@ def roman(number):
 
 
 def chapter_label(chapter):
-    """"Capítol XLVI" (Catalan, like the text itself)."""
-    return 'Capítol %s' % roman(chapter.number)
+    """"Capítol XLVI" (Catalan, like the text itself), or the chapter's own
+    title (a story of a collection)."""
+    return chapter.title or 'Capítol %s' % roman(chapter.number)
 
 
 def act_title(act):

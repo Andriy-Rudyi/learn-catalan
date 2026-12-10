@@ -632,6 +632,7 @@ MESSAGES = {
     'Дійові особи': 'Characters',
     'Натисніть будь-яке слово: переклад, форма і синоніми.': 'Click any word: translation, form and synonyms.',
     'Сцени': 'Scenes',
+    'для відвідувачів з {date}': 'for visitors from {date}',
     'Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.': 'The page was open for too long and the form has expired. Please try again.',
     'Сторінка була відкрита задовго: текст лишився в полі, натисніть «Зберегти» ще раз.': 'The page was open for too long: your text is still in the form, press “Save” again.',
     'Мої ключі ШІ': 'My AI keys',

@@ -30,7 +30,7 @@
         <ol class="reading-toc reading-toc-chapters">
           {% for part in work.parts %}
             <li>
-              <a href="{{ url_for('langsites.read', slug=lang_site.slug, work_slug=work.slug, number=part.number) }}">{{ _('Розділ') }} {{ part.chapter }}</a>
+              <a href="{{ url_for('langsites.read', slug=lang_site.slug, work_slug=work.slug, number=part.number) }}"{% if part.title %} lang="{{ lang_site.code }}"{% endif %}>{% if part.title %}{{ part.title }}{% else %}{{ _('Розділ') }} {{ part.chapter }}{% endif %}</a>
               <span class="reading-toc-words">{{ _('Слів: {count}', count=part.words) }}</span>
             </li>
           {% endfor %}

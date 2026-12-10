@@ -21,6 +21,12 @@ MAX_TEXT = 20000      # characters the page accepts
 TERMS_SECONDS = 300   # how long the list of dictionary words is reused
 
 
+@reader.app_template_global('work_published')
+def work_published(work):
+    """For the editor's view of the libraries: not yet shown to visitors."""
+    return works.published(work)
+
+
 # The word panel's answers serve the /text page, the reading section and the translator.
 _PANEL_ENDPOINTS = ('reader.word',)
 
@@ -168,13 +174,13 @@ def _reading_on():
 @reader.route('/reading')
 def library():
     _reading_on()
-    return render_template('reading_index.html', title=_('Читання'), works=works.all_works())
+    return render_template('reading_index.html', title=_('Читання'), works=works.shown_works())
 
 
 @reader.route('/reading/<slug>')
 def work(slug):
     _reading_on()
-    found = works.load(slug)
+    found = works.shown(slug)
     if not found or not found['parts']:
         abort(404)
     from flaskblog import audiobooks
@@ -198,7 +204,7 @@ def listen(slug):
     from flaskblog import audiobooks
 
     _reading_on()
-    found = works.load(slug)
+    found = works.shown(slug)
     if not found or not audiobooks.available('ca', slug):
         abort(404)
     if found.get('chapters'):
@@ -228,7 +234,7 @@ def listen_text(slug, number):
 @reader.route('/reading/<slug>/<int:act>/<int:scene>')
 def scene(slug, act, scene):
     _reading_on()
-    found = works.load(slug)
+    found = works.shown(slug)
     place = works.find_scene(found, act, scene) if found else None
     if not place:
         abort(404)
@@ -246,7 +252,7 @@ def scene(slug, act, scene):
 @reader.route('/reading/<slug>/<int:number>')
 def chapter(slug, number):
     _reading_on()
-    found = works.load(slug)
+    found = works.shown(slug)
     place = works.find_chapter(found, number) if found else None
     if not place:
         abort(404)
