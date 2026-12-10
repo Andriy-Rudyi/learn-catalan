@@ -324,18 +324,126 @@
      "seconds": 1396,
      "bytes": 6980441
     }
+   ],
+   "primeres-histories": [
+    {
+     "file": "ca-primeres-histories-01.mp3",
+     "seconds": 81,
+     "bytes": 403200
+    },
+    {
+     "file": "ca-primeres-histories-02.mp3",
+     "seconds": 87,
+     "bytes": 435984
+    },
+    {
+     "file": "ca-primeres-histories-03.mp3",
+     "seconds": 93,
+     "bytes": 464979
+    },
+    {
+     "file": "ca-primeres-histories-04.mp3",
+     "seconds": 89,
+     "bytes": 443690
+    },
+    {
+     "file": "ca-primeres-histories-05.mp3",
+     "seconds": 98,
+     "bytes": 490057
+    },
+    {
+     "file": "ca-primeres-histories-06.mp3",
+     "seconds": 95,
+     "bytes": 474775
+    }
    ]
   },
   "de": {
+   "erste-geschichten": [
+    {
+     "file": "de-erste-geschichten-01.mp3",
+     "seconds": 85,
+     "bytes": 425796
+    },
+    {
+     "file": "de-erste-geschichten-02.mp3",
+     "seconds": 88,
+     "bytes": 438857
+    },
+    {
+     "file": "de-erste-geschichten-03.mp3",
+     "seconds": 93,
+     "bytes": 463020
+    },
+    {
+     "file": "de-erste-geschichten-04.mp3",
+     "seconds": 91,
+     "bytes": 454269
+    },
+    {
+     "file": "de-erste-geschichten-05.mp3",
+     "seconds": 99,
+     "bytes": 495804
+    },
+    {
+     "file": "de-erste-geschichten-06.mp3",
+     "seconds": 92,
+     "bytes": 460147
+    }
+   ],
    "martin-eden": [
     {
      "file": "de-martin-eden-01.mp3",
      "seconds": 1348,
      "bytes": 6742465
     }
+   ],
+   "pu-der-baer": [
+    {
+     "file": "de-pu-der-baer-01.mp3",
+     "seconds": 177,
+     "bytes": 884506
+    },
+    {
+     "file": "de-pu-der-baer-02.mp3",
+     "seconds": 154,
+     "bytes": 772702
+    }
    ]
   },
   "en": {
+   "first-stories": [
+    {
+     "file": "en-first-stories-01.mp3",
+     "seconds": 89,
+     "bytes": 445649
+    },
+    {
+     "file": "en-first-stories-02.mp3",
+     "seconds": 91,
+     "bytes": 457535
+    },
+    {
+     "file": "en-first-stories-03.mp3",
+     "seconds": 95,
+     "bytes": 476082
+    },
+    {
+     "file": "en-first-stories-04.mp3",
+     "seconds": 89,
+     "bytes": 447347
+    },
+    {
+     "file": "en-first-stories-05.mp3",
+     "seconds": 94,
+     "bytes": 469159
+    },
+    {
+     "file": "en-first-stories-06.mp3",
+     "seconds": 90,
+     "bytes": 452702
+    }
+   ],
    "martin-eden": [
     {
      "file": "en-martin-eden-01.mp3",
@@ -644,6 +752,58 @@
      "seconds": 1370,
      "bytes": 6852300
     }
+   ],
+   "winnie-the-pooh": [
+    {
+     "file": "en-winnie-the-pooh-01.mp3",
+     "seconds": 782,
+     "bytes": 3911314
+    },
+    {
+     "file": "en-winnie-the-pooh-02.mp3",
+     "seconds": 559,
+     "bytes": 2793665
+    },
+    {
+     "file": "en-winnie-the-pooh-03.mp3",
+     "seconds": 448,
+     "bytes": 2238824
+    },
+    {
+     "file": "en-winnie-the-pooh-04.mp3",
+     "seconds": 521,
+     "bytes": 2605975
+    },
+    {
+     "file": "en-winnie-the-pooh-05.mp3",
+     "seconds": 917,
+     "bytes": 4582922
+    },
+    {
+     "file": "en-winnie-the-pooh-06.mp3",
+     "seconds": 1032,
+     "bytes": 5158008
+    },
+    {
+     "file": "en-winnie-the-pooh-07.mp3",
+     "seconds": 1099,
+     "bytes": 5497730
+    },
+    {
+     "file": "en-winnie-the-pooh-08.mp3",
+     "seconds": 1142,
+     "bytes": 5709584
+    },
+    {
+     "file": "en-winnie-the-pooh-09.mp3",
+     "seconds": 906,
+     "bytes": 4531461
+    },
+    {
+     "file": "en-winnie-the-pooh-10.mp3",
+     "seconds": 705,
+     "bytes": 3523788
+    }
    ]
   },
   "es": {
@@ -661,6 +821,50 @@
      "file": "fr-martin-eden-01.mp3",
      "seconds": 1445,
      "bytes": 7224947
+    }
+   ],
+   "premieres-histoires": [
+    {
+     "file": "fr-premieres-histoires-01.mp3",
+     "seconds": 90,
+     "bytes": 450351
+    },
+    {
+     "file": "fr-premieres-histoires-02.mp3",
+     "seconds": 94,
+     "bytes": 467853
+    },
+    {
+     "file": "fr-premieres-histoires-03.mp3",
+     "seconds": 98,
+     "bytes": 489404
+    },
+    {
+     "file": "fr-premieres-histoires-04.mp3",
+     "seconds": 95,
+     "bytes": 476996
+    },
+    {
+     "file": "fr-premieres-histoires-05.mp3",
+     "seconds": 99,
+     "bytes": 494237
+    },
+    {
+     "file": "fr-premieres-histoires-06.mp3",
+     "seconds": 98,
+     "bytes": 489143
+    }
+   ],
+   "winnie-l-ourson": [
+    {
+     "file": "fr-winnie-l-ourson-01.mp3",
+     "seconds": 194,
+     "bytes": 972539
+    },
+    {
+     "file": "fr-winnie-l-ourson-02.mp3",
+     "seconds": 168,
+     "bytes": 840228
     }
    ]
   },
