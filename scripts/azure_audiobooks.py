@@ -153,18 +153,28 @@ def done(out, name):
 def queue(settings, langs=None):
     """[(lang, slug, number, title, pieces)] in the order to read them:
     every part of the languages in "order", then the languages in
-    "alternate" one part each in turn (ca 1, en 1, ca 2, en 2, ...)."""
+    "alternate" one part each in turn (ca 1, en 1, ca 2, en 2, ...); in each
+    language the shortest works first, so that new short stories do not
+    wait behind a whole novel."""
     from flaskblog import audiobook_text
 
     def wanted(lang):
         return not langs or lang in langs
 
+    def short_first(lang):
+        """The parts of a language, the shortest works first (a story
+        collection before a novel), each work's parts in order."""
+        parts = [(lang,) + part for part in audiobook_text.parts(lang)]
+        size = {}
+        for item in parts:
+            size[item[1]] = size.get(item[1], 0) + sum(len(piece) for piece in item[4])
+        return sorted(parts, key=lambda item: size[item[1]])  # stable: parts stay in order
+
     found = []
     for lang in settings['order']:
         if wanted(lang):
-            found.extend((lang,) + part for part in audiobook_text.parts(lang))
-    lists = [[(lang,) + part for part in audiobook_text.parts(lang)]
-             for lang in settings.get('alternate', []) if wanted(lang)]
+            found.extend(short_first(lang))
+    lists = [short_first(lang) for lang in settings.get('alternate', []) if wanted(lang)]
     for position in range(max((len(items) for items in lists), default=0)):
         for items in lists:
             if position < len(items):

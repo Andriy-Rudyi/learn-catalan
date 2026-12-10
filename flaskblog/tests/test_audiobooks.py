@@ -218,8 +218,8 @@ class VoicesTests(AppTestCase):
 
     def test_editions(self):
         found = audiobooks.editions('uk', 'martin-eden')
-        self.assertEqual(['default', 'azure'], [item['id'] for item in found])
-        self.assertEqual(BASE + 'uk-martin-eden-azure-01.mp3', found[1]['parts'][1]['url'])
+        self.assertEqual(['azure', 'default'], [item['id'] for item in found])  # Azure first, for now
+        self.assertEqual(BASE + 'uk-martin-eden-azure-01.mp3', found[0]['parts'][1]['url'])
         self.assertEqual(['default'], [item['id'] for item in audiobooks.editions('ca', 'othello')])
 
     def test_picker_on_the_page(self):
@@ -227,8 +227,9 @@ class VoicesTests(AppTestCase):
         self.assertIn('id="ab-voice"', body)
         self.assertIn('Azure · Polina', body)
         voices = self.config(body)['voices']
-        self.assertEqual('azure', voices[1]['id'])
-        self.assertEqual('/audio/uk-martin-eden-azure-01.mp3', voices[1]['parts'][0]['proxy'])
+        self.assertEqual('azure', voices[0]['id'])
+        self.assertEqual('/audio/uk-martin-eden-azure-01.mp3', voices[0]['parts'][0]['proxy'])
+        self.assertLess(body.index('value="azure"'), body.index('value="default"'))
         # One voice only: no picker.
         self.assertNotIn('id="ab-voice"', self.client.get('/reading/othello/listen').get_data(as_text=True))
 
@@ -261,7 +262,11 @@ class VoicesTests(AppTestCase):
         from flaskblog import db
         db.session.commit()
         self.assertEqual('default', audiobooks.favourite_voice('uk'))
-        self.assertEqual('default', audiobooks.preferred_voice('uk', 'martin-eden'))
+        # For now Azure stays first whatever is listened to (ALWAYS_FIRST)...
+        self.assertEqual('azure', audiobooks.preferred_voice('uk', 'martin-eden'))
+        # ...and without it the listens decide.
+        with mock.patch.object(audiobooks, 'ALWAYS_FIRST', None):
+            self.assertEqual('default', audiobooks.preferred_voice('uk', 'martin-eden'))
         self.assertIsNone(audiobooks.favourite_voice('ca'))
 
     def test_relay_knows_the_other_voices(self):
@@ -327,8 +332,12 @@ class AzureScriptTests(unittest.TestCase):
         self.assertEqual(('uk', 'martin-eden', 1), order[0])
         start = [item[0] for item in order].index('ca')
         self.assertEqual({'uk', 'es', 'fr', 'de'}, {item[0] for item in order[:start]})
-        self.assertEqual(('ca', 'martin-eden', 1), order[start])
         self.assertEqual(['ca', 'en', 'ca', 'en'], [item[0] for item in order[start:start + 4]])
+        # The short story collections before the novels.
+        self.assertEqual(('ca', 'primeres-histories', 1), order[start])
+        self.assertEqual(('en', 'first-stories', 1), order[start + 1])
+        catalan = [item[1] for item in order if item[0] == 'ca']
+        self.assertLess(catalan.index('primeres-histories'), catalan.index('martin-eden'))
         # Nothing that is not yet shown on the site (Winnie-the-Pooh until 2027).
         from flaskblog.reader.works import published
         if not published({'available_from': '2027-01-01'}):

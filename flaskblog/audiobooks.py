@@ -43,6 +43,10 @@ PIECE = 1024 * 1024  # bytes of audio passed on per request
 # a work has it (a better voice than Piper), else the work's own.
 MIN_LISTENS = 20
 PREFERRED_UNTIL_THEN = 'azure'
+# For now (the owner's choice) Azure comes first in the voice picker and is
+# what everyone hears first wherever a work has it, whatever is listened to
+# most; listens are still counted. None lets the listens decide again.
+ALWAYS_FIRST = 'azure'
 
 audio_files = Blueprint('audiobooks', __name__)
 
@@ -66,8 +70,9 @@ def parts(lang, slug):
 
 def editions(lang, slug):
     """The voices of a work: [{id, label, credit, parts: {number: part}}],
-    its own audio ("default": Piper or LibriVox) first, then the other
-    voices (scripts/azure_audiobooks.py), which may not have every part."""
+    its own audio ("default": Piper or LibriVox), then the other voices
+    (scripts/azure_audiobooks.py), which may not have every part; ALWAYS_FIRST
+    leads."""
     from flaskblog.i18n import gettext as _
 
     data = manifest()
@@ -85,6 +90,7 @@ def editions(lang, slug):
         if numbered:
             found.append({'id': voice_id, 'label': edition.get('label', voice_id),
                           'credit': edition.get('credit', ''), 'parts': numbered})
+    found.sort(key=lambda edition: edition['id'] != ALWAYS_FIRST)  # stable: the rest keep their order
     return found
 
 
@@ -107,6 +113,8 @@ def preferred_voice(lang, slug):
     """The voice a new listener hears first: the language's favourite when
     the work has it, else Azure where there is one, else the work's own."""
     ids = [edition['id'] for edition in editions(lang, slug)]
+    if ALWAYS_FIRST in ids:
+        return ALWAYS_FIRST
     for wanted in (favourite_voice(lang), PREFERRED_UNTIL_THEN):
         if wanted and wanted in ids:
             return wanted

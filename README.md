@@ -1171,7 +1171,12 @@ new listener hears first is decided by the listeners: a part heard for a
 minute counts as a listen of its voice (`POST /audio/listened`, table
 `voice_listen`, counts only, once a session per part), and after
 `MIN_LISTENS` (20) listens in a language its most listened voice becomes the
-default there; until then it is Azure where a work has it. The names shown
+default there; until then it is Azure where a work has it. For now
+`ALWAYS_FIRST = 'azure'` (flaskblog/audiobooks.py) overrides this: Azure
+comes first in the picker and plays first wherever a work has it (a
+listener's own choice in the picker is still kept); set it to None to let
+the listens decide. Within each language the shortest works are read first
+by Azure (a story collection before a novel). The names shown
 come from `scripts/azure_voices.json` ("Azure-Polina"). The
 workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
 `AZURE_SPEECH_REGION` (none: it does nothing), shortest works first; the
