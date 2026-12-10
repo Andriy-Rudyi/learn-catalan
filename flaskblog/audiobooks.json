@@ -1097,9 +1097,195 @@
       }
      ]
     }
+   },
+   "othello": {
+    "azure": {
+     "label": "Azure-Joana",
+     "credit": "Microsoft Azure neural voice \"ca-ES-JoanaNeural\"",
+     "parts": [
+      {
+       "file": "ca-othello-azure-01.mp3",
+       "seconds": 810,
+       "bytes": 4050120,
+       "number": 1
+      },
+      {
+       "file": "ca-othello-azure-02.mp3",
+       "seconds": 471,
+       "bytes": 2353920,
+       "number": 2
+      },
+      {
+       "file": "ca-othello-azure-03.mp3",
+       "seconds": 1696,
+       "bytes": 8478720,
+       "number": 3
+      },
+      {
+       "file": "ca-othello-azure-04.mp3",
+       "seconds": 1423,
+       "bytes": 7114080,
+       "number": 4
+      },
+      {
+       "file": "ca-othello-azure-05.mp3",
+       "seconds": 61,
+       "bytes": 306840,
+       "number": 5
+      },
+      {
+       "file": "ca-othello-azure-06.mp3",
+       "seconds": 1701,
+       "bytes": 8505000,
+       "number": 6
+      },
+      {
+       "file": "ca-othello-azure-07.mp3",
+       "seconds": 293,
+       "bytes": 1463640,
+       "number": 7
+      },
+      {
+       "file": "ca-othello-azure-08.mp3",
+       "seconds": 52,
+       "bytes": 261240,
+       "number": 8
+      },
+      {
+       "file": "ca-othello-azure-09.mp3",
+       "seconds": 2262,
+       "bytes": 11312280,
+       "number": 9
+      },
+      {
+       "file": "ca-othello-azure-10.mp3",
+       "seconds": 1013,
+       "bytes": 5065800,
+       "number": 10
+      },
+      {
+       "file": "ca-othello-azure-11.mp3",
+       "seconds": 1524,
+       "bytes": 7621560,
+       "number": 11
+      },
+      {
+       "file": "ca-othello-azure-12.mp3",
+       "seconds": 1224,
+       "bytes": 6120720,
+       "number": 12
+      },
+      {
+       "file": "ca-othello-azure-13.mp3",
+       "seconds": 531,
+       "bytes": 2656680,
+       "number": 13
+      },
+      {
+       "file": "ca-othello-azure-14.mp3",
+       "seconds": 822,
+       "bytes": 4108440,
+       "number": 14
+      },
+      {
+       "file": "ca-othello-azure-15.mp3",
+       "seconds": 2009,
+       "bytes": 10047720,
+       "number": 15
+      }
+     ]
+    }
+   },
+   "primeres-histories": {
+    "azure": {
+     "label": "Azure-Joana",
+     "credit": "Microsoft Azure neural voice \"ca-ES-JoanaNeural\"",
+     "parts": [
+      {
+       "file": "ca-primeres-histories-azure-01.mp3",
+       "seconds": 120,
+       "bytes": 601440,
+       "number": 1
+      },
+      {
+       "file": "ca-primeres-histories-azure-02.mp3",
+       "seconds": 128,
+       "bytes": 641880,
+       "number": 2
+      },
+      {
+       "file": "ca-primeres-histories-azure-03.mp3",
+       "seconds": 139,
+       "bytes": 693000,
+       "number": 3
+      },
+      {
+       "file": "ca-primeres-histories-azure-04.mp3",
+       "seconds": 133,
+       "bytes": 664680,
+       "number": 4
+      },
+      {
+       "file": "ca-primeres-histories-azure-05.mp3",
+       "seconds": 142,
+       "bytes": 710160,
+       "number": 5
+      },
+      {
+       "file": "ca-primeres-histories-azure-06.mp3",
+       "seconds": 128,
+       "bytes": 638760,
+       "number": 6
+      }
+     ]
+    }
    }
   },
   "de": {
+   "erste-geschichten": {
+    "azure": {
+     "label": "Azure-Katja",
+     "credit": "Microsoft Azure neural voice \"de-DE-KatjaNeural\"",
+     "parts": [
+      {
+       "file": "de-erste-geschichten-azure-01.mp3",
+       "seconds": 113,
+       "bytes": 563640,
+       "number": 1
+      },
+      {
+       "file": "de-erste-geschichten-azure-02.mp3",
+       "seconds": 117,
+       "bytes": 583680,
+       "number": 2
+      },
+      {
+       "file": "de-erste-geschichten-azure-03.mp3",
+       "seconds": 121,
+       "bytes": 606840,
+       "number": 3
+      },
+      {
+       "file": "de-erste-geschichten-azure-04.mp3",
+       "seconds": 123,
+       "bytes": 615840,
+       "number": 4
+      },
+      {
+       "file": "de-erste-geschichten-azure-05.mp3",
+       "seconds": 133,
+       "bytes": 667440,
+       "number": 5
+      },
+      {
+       "file": "de-erste-geschichten-azure-06.mp3",
+       "seconds": 120,
+       "bytes": 600000,
+       "number": 6
+      }
+     ]
+    }
+   },
    "martin-eden": {
     "azure": {
      "label": "Azure-Katja",
@@ -1113,9 +1299,73 @@
       }
      ]
     }
+   },
+   "pu-der-baer": {
+    "azure": {
+     "label": "Azure-Katja",
+     "credit": "Microsoft Azure neural voice \"de-DE-KatjaNeural\"",
+     "parts": [
+      {
+       "file": "de-pu-der-baer-azure-01.mp3",
+       "seconds": 234,
+       "bytes": 1171680,
+       "number": 1
+      },
+      {
+       "file": "de-pu-der-baer-azure-02.mp3",
+       "seconds": 204,
+       "bytes": 1022280,
+       "number": 2
+      }
+     ]
+    }
    }
   },
   "en": {
+   "first-stories": {
+    "azure": {
+     "label": "Azure-Jenny",
+     "credit": "Microsoft Azure neural voice \"en-US-JennyNeural\"",
+     "parts": [
+      {
+       "file": "en-first-stories-azure-01.mp3",
+       "seconds": 101,
+       "bytes": 505920,
+       "number": 1
+      },
+      {
+       "file": "en-first-stories-azure-02.mp3",
+       "seconds": 106,
+       "bytes": 532200,
+       "number": 2
+      },
+      {
+       "file": "en-first-stories-azure-03.mp3",
+       "seconds": 113,
+       "bytes": 563880,
+       "number": 3
+      },
+      {
+       "file": "en-first-stories-azure-04.mp3",
+       "seconds": 107,
+       "bytes": 532920,
+       "number": 4
+      },
+      {
+       "file": "en-first-stories-azure-05.mp3",
+       "seconds": 110,
+       "bytes": 550200,
+       "number": 5
+      },
+      {
+       "file": "en-first-stories-azure-06.mp3",
+       "seconds": 102,
+       "bytes": 509640,
+       "number": 6
+      }
+     ]
+    }
+   },
    "martin-eden": {
     "azure": {
      "label": "Azure-Jenny",
@@ -1333,6 +1583,130 @@
       }
      ]
     }
+   },
+   "othello": {
+    "azure": {
+     "label": "Azure-Jenny",
+     "credit": "Microsoft Azure neural voice \"en-US-JennyNeural\"",
+     "parts": [
+      {
+       "file": "en-othello-azure-01.mp3",
+       "seconds": 654,
+       "bytes": 3270960,
+       "number": 1
+      },
+      {
+       "file": "en-othello-azure-02.mp3",
+       "seconds": 380,
+       "bytes": 1901160,
+       "number": 2
+      },
+      {
+       "file": "en-othello-azure-03.mp3",
+       "seconds": 1332,
+       "bytes": 6662040,
+       "number": 3
+      },
+      {
+       "file": "en-othello-azure-04.mp3",
+       "seconds": 1124,
+       "bytes": 5619720,
+       "number": 4
+      },
+      {
+       "file": "en-othello-azure-05.mp3",
+       "seconds": 49,
+       "bytes": 245400,
+       "number": 5
+      },
+      {
+       "file": "en-othello-azure-06.mp3",
+       "seconds": 1338,
+       "bytes": 6690600,
+       "number": 6
+      },
+      {
+       "file": "en-othello-azure-07.mp3",
+       "seconds": 234,
+       "bytes": 1171320,
+       "number": 7
+      },
+      {
+       "file": "en-othello-azure-08.mp3",
+       "seconds": 39,
+       "bytes": 193680,
+       "number": 8
+      }
+     ]
+    }
+   },
+   "winnie-the-pooh": {
+    "azure": {
+     "label": "Azure-Jenny",
+     "credit": "Microsoft Azure neural voice \"en-US-JennyNeural\"",
+     "parts": [
+      {
+       "file": "en-winnie-the-pooh-azure-01.mp3",
+       "seconds": 859,
+       "bytes": 4293240,
+       "number": 1
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-02.mp3",
+       "seconds": 598,
+       "bytes": 2992680,
+       "number": 2
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-03.mp3",
+       "seconds": 476,
+       "bytes": 2380920,
+       "number": 3
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-04.mp3",
+       "seconds": 555,
+       "bytes": 2774400,
+       "number": 4
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-05.mp3",
+       "seconds": 971,
+       "bytes": 4854480,
+       "number": 5
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-06.mp3",
+       "seconds": 1148,
+       "bytes": 5740440,
+       "number": 6
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-07.mp3",
+       "seconds": 1199,
+       "bytes": 5997480,
+       "number": 7
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-08.mp3",
+       "seconds": 1263,
+       "bytes": 6314640,
+       "number": 8
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-09.mp3",
+       "seconds": 943,
+       "bytes": 4717200,
+       "number": 9
+      },
+      {
+       "file": "en-winnie-the-pooh-azure-10.mp3",
+       "seconds": 777,
+       "bytes": 3887400,
+       "number": 10
+      }
+     ]
+    }
    }
   },
   "es": {
@@ -1362,6 +1736,70 @@
        "seconds": 1576,
        "bytes": 7881720,
        "number": 1
+      }
+     ]
+    }
+   },
+   "premieres-histoires": {
+    "azure": {
+     "label": "Azure-Denise",
+     "credit": "Microsoft Azure neural voice \"fr-FR-DeniseNeural\"",
+     "parts": [
+      {
+       "file": "fr-premieres-histoires-azure-01.mp3",
+       "seconds": 103,
+       "bytes": 516360,
+       "number": 1
+      },
+      {
+       "file": "fr-premieres-histoires-azure-02.mp3",
+       "seconds": 109,
+       "bytes": 544920,
+       "number": 2
+      },
+      {
+       "file": "fr-premieres-histoires-azure-03.mp3",
+       "seconds": 116,
+       "bytes": 581640,
+       "number": 3
+      },
+      {
+       "file": "fr-premieres-histoires-azure-04.mp3",
+       "seconds": 112,
+       "bytes": 559920,
+       "number": 4
+      },
+      {
+       "file": "fr-premieres-histoires-azure-05.mp3",
+       "seconds": 118,
+       "bytes": 587880,
+       "number": 5
+      },
+      {
+       "file": "fr-premieres-histoires-azure-06.mp3",
+       "seconds": 110,
+       "bytes": 551880,
+       "number": 6
+      }
+     ]
+    }
+   },
+   "winnie-l-ourson": {
+    "azure": {
+     "label": "Azure-Denise",
+     "credit": "Microsoft Azure neural voice \"fr-FR-DeniseNeural\"",
+     "parts": [
+      {
+       "file": "fr-winnie-l-ourson-azure-01.mp3",
+       "seconds": 225,
+       "bytes": 1123320,
+       "number": 1
+      },
+      {
+       "file": "fr-winnie-l-ourson-azure-02.mp3",
+       "seconds": 194,
+       "bytes": 968520,
+       "number": 2
       }
      ]
     }
