@@ -5,7 +5,7 @@ from wtforms.validators import DataRequired, Length, Email, EqualTo, ValidationE
 from flask_login import current_user
 from flaskblog.i18n import gettext as _, lazy_gettext as _l
 from flaskblog.models import User
-from flaskblog.permissions import admin_username, is_admin
+from flaskblog.permissions import is_admin, is_editor_name
 
 
 class RegistrationForm(FlaskForm):
@@ -19,6 +19,9 @@ class RegistrationForm(FlaskForm):
     submit = SubmitField(_l('Зареєструватися'))
 
     def validate_username(self, username):
+        # An editor's name is reserved even while nobody has registered it.
+        if is_editor_name(username.data):
+            raise ValidationError(_('Це ім’я вже зайняте. Оберіть інше.'))
         user = User.query.filter_by(username=username.data).first()
         if user:
             raise ValidationError(_('Це ім’я вже зайняте. Оберіть інше.'))
@@ -51,7 +54,7 @@ class UpdateAccountForm(FlaskForm):
             # and nobody else can take it, even when it is free.
             if is_admin():
                 raise ValidationError(_('Ім’я редактора сайту змінити не можна.'))
-            if username.data.strip().lower() == admin_username().lower():
+            if is_editor_name(username.data):
                 raise ValidationError(_('Це ім’я вже зайняте. Оберіть інше.'))
             user = User.query.filter_by(username=username.data).first()
             if user:

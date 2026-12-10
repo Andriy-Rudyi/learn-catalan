@@ -506,8 +506,8 @@ Who does what:
 - A **translator** of a language (granted in the admin panel, Translator, or
   `flask translations grant <username> <code>`, `*` for every language)
   saves directly, accepts or rejects suggestions and marks drafts such as
-  machine translations as checked. The editor (`ADMIN_USERNAME`) is a
-  translator of every language. Without any translators, every suggestion
+  machine translations as checked. The editors (`ADMIN_USERNAME`) are
+  translators of every language. Without any translators, every suggestion
   goes through the editor.
 - A save is refused if someone else changed the same field after the page
   was opened; the message shows their text.
@@ -1024,7 +1024,7 @@ SECRET_KEY=your-secret-key-here
 DATABASE_PUBLIC_URL=postgresql://user:password@localhost/learn_catalan
 EMAIL_USER=your-smtp-user
 EMAIL_PASS=your-smtp-password
-ADMIN_USERNAME=Andriy        # the account allowed to edit content
+ADMIN_USERNAME=Andriy        # the editors' usernames, comma-separated ("Andriy,Olena"; the first is the owner)
 SHOW_FAQ=True                # set to False to hide the FAQ page
 DESIGN=modern                # set to classic to bring back the earlier look for everyone
 SEO=True                     # set to False to switch off the search engine tags, robots.txt and sitemap.xml
@@ -1043,6 +1043,12 @@ APERTIUM_WORDS=True          # set to False to hide the words added from Apertiu
 TRANSCRIPTION=True           # set to False to show only pronunciations typed in by an editor
 TEST_DATABASE_URI=           # optional, tests default to in-memory SQLite
 ```
+
+**Editors.** `ADMIN_USERNAME` names the accounts that may edit the site
+(lessons, the admin panel, switches), separated by commas; the first is the
+owner. An editor's name is reserved in every letter case, so nobody else can
+register or take it: a new editor registers first, then their name is added
+(on Render: Environment; on the laptop: `/etc/langsite/env`).
 
 **Beta parts.** The translator, the /text page, the C1/C2 course and the
 sections of the other languages are still being tried out: without their

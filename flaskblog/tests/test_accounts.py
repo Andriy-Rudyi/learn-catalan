@@ -3,6 +3,7 @@
 import unittest
 
 from flaskblog.models import User
+from flaskblog import db
 from flaskblog.permissions import admin_username
 from flaskblog.tests.helpers import AppTestCase
 
@@ -42,6 +43,42 @@ class EditorOnlyTests(AppTestCase):
         for name in (admin_username(), admin_username().upper()):
             self.client.post('/account', data={'username': name, 'email': user.email})
             self.assertEqual('someone', User.query.get(user.id).username)
+
+
+class SeveralEditorsTests(AppTestCase):
+    """ADMIN_USERNAME="Owner,Second": both edit; their names are reserved."""
+
+    def setUp(self):
+        super().setUp()
+        from unittest import mock
+        patcher = mock.patch.dict('os.environ', {'ADMIN_USERNAME': 'Owner, Second'})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_both_edit(self):
+        from flaskblog.permissions import admin_username, admin_usernames, is_admin
+        self.assertEqual(['Owner', 'Second'], admin_usernames())
+        self.assertEqual('Owner', admin_username())
+        second = self.create_user('Second')
+        self.login_as(second)
+        self.assertEqual(200, self.client.get('/lesson/new').status_code)
+        self.assertEqual(200, self.client.get('/admin/features/').status_code)
+        self.assertFalse(is_admin(self.create_user('second')))  # another letter case is someone else
+
+    def test_editor_names_are_reserved(self):
+        for name in ('Second', 'SECOND', 'owner'):
+            self.client.post('/register', data={'username': name, 'email': name + '@example.org',
+                                                'password': 'secret', 'confirm_password': 'secret'})
+            self.assertIsNone(User.query.filter(User.username == name).first(), name)
+        user = self.create_user('someone')
+        self.login_as(user)
+        self.client.post('/account', data={'username': 'second', 'email': user.email})
+        self.assertEqual('someone', db.session.get(User, user.id).username)
+
+    def test_an_ordinary_name_still_registers(self):
+        self.client.post('/register', data={'username': 'Third', 'email': 'third@example.org',
+                                            'password': 'secret', 'confirm_password': 'secret'})
+        self.assertIsNotNone(User.query.filter_by(username='Third').first())
 
 
 class AccountPagesTests(AppTestCase):

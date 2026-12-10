@@ -1,8 +1,9 @@
 """Who may edit the site's content.
 
-The site has a single editor, identified by username.  It was spelled out
-in every route that needed it; keeping it in one place means the name can
-be changed with an environment variable instead of a code change.
+The editors are identified by username: ADMIN_USERNAME, a name or several
+separated by commas ("Andriy,Olena"; the first is the site's owner). Their
+names are reserved: nobody else can register or take one, in any letter
+case, so add a new editor's name once they have registered with it.
 """
 
 import os
@@ -12,8 +13,21 @@ from flask_login import current_user
 DEFAULT_ADMIN_USERNAME = 'Andriy'
 
 
+def admin_usernames():
+    """The editors' usernames, the owner first."""
+    names = [name.strip() for name in os.getenv('ADMIN_USERNAME', DEFAULT_ADMIN_USERNAME).split(',')]
+    return [name for name in names if name] or [DEFAULT_ADMIN_USERNAME]
+
+
 def admin_username():
-    return os.getenv('ADMIN_USERNAME', DEFAULT_ADMIN_USERNAME)
+    """The owner: the first editor."""
+    return admin_usernames()[0]
+
+
+def is_editor_name(name):
+    """Whether *name* is, or looks like (letter case), an editor's username."""
+    name = (name or '').strip().lower()
+    return any(name == editor.lower() for editor in admin_usernames())
 
 
 def is_admin(user=None):
@@ -22,5 +36,5 @@ def is_admin(user=None):
     return bool(
         user is not None
         and getattr(user, 'is_authenticated', False)
-        and user.username == admin_username()
+        and user.username in admin_usernames()
     )
