@@ -132,13 +132,9 @@ def client_ip():
     return request.remote_addr or 'unknown'
 
 
-from flaskblog.features import is_feature_enabled
-
 @api.before_request
 def rate_limit():
     if request.method == 'OPTIONS':
-        return None
-    if not is_feature_enabled('api'):
         return None
     limit = current_app.config.get('API_RATE_LIMIT', 120)
     if not limit:

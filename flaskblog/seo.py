@@ -22,7 +22,6 @@ from urllib.parse import urlencode
 from flask import Blueprint, Response, abort, current_app, request, url_for
 from markupsafe import escape
 
-from flaskblog.features import is_feature_enabled
 from flaskblog.i18n import LANGUAGES, get_locale
 
 seo = Blueprint('seo', __name__)
@@ -70,7 +69,7 @@ _sitemap_cache = {}
 
 
 def enabled():
-    return is_feature_enabled('seo')
+    return bool(current_app.config.get('SEO'))
 
 
 def site_url():

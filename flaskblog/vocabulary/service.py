@@ -89,16 +89,14 @@ def unique_slug(term):
     return slug
 
 
-from flaskblog.features import is_feature_enabled
-
 # Config flag -> the Word.source it shows.
-SOURCE_FLAGS = (('dacco', 'dacco'), ('apertium_words', 'apertium'))
+SOURCE_FLAGS = (('DACCO', 'dacco'), ('APERTIUM_WORDS', 'apertium'))
 
 
 def shown(query):
     """*query* without the imported words whose source is switched off
-    (dacco=False, apertium_words=False)."""
-    hidden = [source for flag, source in SOURCE_FLAGS if not is_feature_enabled(flag)]
+    (DACCO=False, APERTIUM_WORDS=False)."""
+    hidden = [source for flag, source in SOURCE_FLAGS if not current_app.config.get(flag, True)]
     if not hidden:
         return query
     return query.filter(or_(Word.source.is_(None), Word.source.notin_(hidden)))

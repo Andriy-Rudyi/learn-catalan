@@ -1,6 +1,5 @@
 from flask import Blueprint, abort, current_app, render_template, request, url_for
 
-from flaskblog.features import is_feature_enabled
 from flaskblog.i18n import content_language, gettext as _
 from flaskblog.phonetics import service, trainer
 
@@ -20,7 +19,7 @@ def index():
 
 @phonetics.route('/phonetics/trainer')
 def trainer_page():
-    if not is_feature_enabled('phonetics_trainer'):
+    if not current_app.config.get('PHONETICS_TRAINER', True):
         abort(404)
     lang = content_language()
     units = trainer.units(lang)

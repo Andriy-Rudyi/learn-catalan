@@ -53,9 +53,6 @@ class User(db.Model, UserMixin):
         return f"{self.id}. {self.username}"
     
 class UserView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
-
     def is_accessible(self):
         return is_admin()
     
@@ -87,8 +84,6 @@ class Post(db.Model):
 
 
 class PostView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     form_columns = ['title', 'content', 'user_id', 'video_links']
     column_list = ['title', 'author']
 
@@ -104,8 +99,6 @@ class Comment(db.Model):
     post_id = db.Column(db.Integer, db.ForeignKey('post.id', ondelete="CASCADE"), nullable=False)
 
 class CommentView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     form_columns = ['text', 'date_posted', 'user_id', 'post_id']
     column_list = ['id', 'text', 'date_posted', 'user_id', 'post_id']
 
@@ -120,8 +113,6 @@ class Update(db.Model):
     content = db.Column(db.Text, nullable=False)
 
 class UpdateView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -137,8 +128,6 @@ class Announcement(db.Model):
     content = db.Column(db.Text, nullable=False)
 
 class AnnouncementView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -645,41 +634,6 @@ class UserAIKey(db.Model):
         return f"UserAIKey('{self.provider}', '{self.model}')"
 
 
-class FeatureFlag(db.Model):
-    """Feature flags to enable/disable functionality without deploy.
-    Managed from the staging admin dashboard (IS_STAGING=true).
-    """
-    __tablename__ = 'feature_flag'
-
-    id = db.Column(db.Integer, primary_key=True)
-    key = db.Column(db.String(50), unique=True, nullable=False, index=True)
-    description = db.Column(db.Text, nullable=True)
-    # Default value from config/env var; used when no override in DB.
-    default_value = db.Column(db.Boolean, nullable=False, default=True)
-    # Current overridden value (None = use default).
-    value = db.Column(db.Boolean, nullable=True)
-    # Which environment this flag applies to: 'staging', 'production', 'both'.
-    environment = db.Column(db.String(20), nullable=False, default='both')
-    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
-    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow,
-                             onupdate=datetime.utcnow)
-    updated_by_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='SET NULL'),
-                              nullable=True)
-    updated_by = db.relationship('User', foreign_keys=[updated_by_id])
-
-    def __repr__(self):
-        return f"FeatureFlag('{self.key}', value={self.value}, default={self.default_value})"
-
-    @property
-    def effective_value(self):
-        """The value to use: override if set, else default."""
-        return self.value if self.value is not None else self.default_value
-
-    @property
-    def is_overridden(self):
-        return self.value is not None
-
-
 class WordSuggestion(db.Model):
     """A word that people's notes hold and the site's dictionaries do not:
     the candidates for adding to them, the commonest first (an editor checks
@@ -700,8 +654,6 @@ class WordSuggestion(db.Model):
 
 
 class WordSuggestionView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
     column_filters = ['lang']
     column_searchable_list = ['term', 'translation']
@@ -713,8 +665,6 @@ class WordSuggestionView(ModelView):
 
 
 class WordView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     form_columns = [
         'term', 'part_of_speech', 'gender', 'pronunciation',
         'topic', 'level', 'example_ca', 'variety', 'variety_source',
@@ -736,8 +686,6 @@ class WordTranslationView(ModelView):
     """Translations of dictionary words, one row per language: add French,
     Polish... here (or in bulk with a CSV file)."""
 
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     column_list = ['word', 'lang', 'translation', 'example', 'reviewed']
     column_filters = ['lang', 'reviewed']
     column_editable_list = ['reviewed']
@@ -778,8 +726,6 @@ class TranslatorView(ModelView):
     """Who may translate and review which language on /translate
     ('*' for every language)."""
 
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     column_list = ['user', 'lang']
     form_columns = ['user', 'lang']
     form_ajax_refs = {'user': {'fields': ['username'], 'page_size': 20}}
@@ -790,8 +736,6 @@ class TranslatorView(ModelView):
 
 
 class UserWordView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     column_list = ['id', 'user_id', 'word_id', 'term', 'translation', 'status']
     column_filters = ['status']
 
@@ -904,8 +848,6 @@ class GrammarUnit(db.Model):
 
 
 class GrammarUnitView(ModelView):
-    base_template = 'admin/master.html'
-    list_template = 'admin/model_list.html'
     form_columns = [
         'number', 'title', 'section', 'level', 'summary', 'explanation',
         'examples', 'exercises', 'translations',

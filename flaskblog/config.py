@@ -7,10 +7,6 @@ import warnings
 # rather than a silent fallback.
 HOSTED_MARKERS = ('RENDER', 'RAILWAY_ENVIRONMENT', 'DYNO', 'FLY_APP_NAME')
 
-# True on the laptop staging server (IS_STAGING=true in env).
-# The admin dashboard with feature flags is only visible when this is True.
-IS_STAGING = os.getenv('IS_STAGING', 'False') == 'True'
-
 # Local development without any settings: the SQLite file in instance/.
 LOCAL_DATABASE_URL = 'sqlite:///learn_catalan.db'
 
@@ -85,10 +81,6 @@ class Config:
     # TEST_SITE=True shows a banner on every page and asks search engines not
     # to index it.
     TEST_SITE = os.getenv('TEST_SITE', 'False') == 'True'
-
-    # True on the laptop staging server (IS_STAGING=true in env).
-    # The admin dashboard with feature flags is only visible when this is True.
-    IS_STAGING = os.getenv('IS_STAGING', 'False') == 'True'
 
     # FAQ is shown in the menu; set SHOW_FAQ=False to hide the page.
     SHOW_FAQ = os.getenv('SHOW_FAQ', 'True') == 'True'
