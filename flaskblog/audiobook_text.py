@@ -37,16 +37,21 @@ def _tidy(text):
 
 
 def _sources(lang):
-    """[(slug, folder, title)] of the works of a language."""
+    """[(slug, folder, title)] of the works of a language. A work shown only
+    from a later day ("available_from") is left out: its recording would be
+    published (a GitHub release) before the text."""
+    from flaskblog.reader.works import published
     if lang == 'ca':
         found = []
         for folder in sorted(glob.glob(os.path.join(ROOT, 'reader', 'data', 'works', '*'))):
             with io.open(os.path.join(folder, 'work.json'), encoding='utf-8') as handle:
-                found.append((os.path.basename(folder), folder, json.load(handle).get('title')))
+                work = json.load(handle)
+            if published(work):
+                found.append((os.path.basename(folder), folder, work.get('title')))
         return found
     from flaskblog.langsites import reading
     return [(work['slug'], os.path.dirname(work['files'][0]), work.get('title'))
-            for work in reading.works(lang)]
+            for work in reading.works(lang) if published(work)]
 
 
 def _files(folder):

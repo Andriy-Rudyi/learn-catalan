@@ -327,5 +327,9 @@ class AzureScriptTests(unittest.TestCase):
         self.assertEqual(('uk', 'martin-eden', 1), order[0])
         start = [item[0] for item in order].index('ca')
         self.assertEqual({'uk', 'es', 'fr', 'de'}, {item[0] for item in order[:start]})
-        self.assertEqual([('ca', 'martin-eden', 1), ('en', 'martin-eden', 1), ('ca', 'martin-eden', 2),
-                          ('en', 'martin-eden', 2)], order[start:start + 4])
+        self.assertEqual(('ca', 'martin-eden', 1), order[start])
+        self.assertEqual(['ca', 'en', 'ca', 'en'], [item[0] for item in order[start:start + 4]])
+        # Nothing that is not yet shown on the site (Winnie-the-Pooh until 2027).
+        from flaskblog.reader.works import published
+        if not published({'available_from': '2027-01-01'}):
+            self.assertFalse({'winnie-the-pooh', 'winnie-l-ourson', 'pu-der-baer'} & {item[1] for item in order})
