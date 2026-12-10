@@ -39,8 +39,12 @@ def _tidy(text):
 def _sources(lang):
     """[(slug, folder, title)] of the works of a language. A work shown only
     from a later day ("available_from") is left out: its recording would be
-    published (a GitHub release) before the text."""
-    from flaskblog.reader.works import published
+    published (a GitHub release) before the text; unless its work.json says
+    "record_now": true (the owner's choice, for Winnie-the-Pooh)."""
+    from flaskblog.reader.works import published as shown
+
+    def published(work):
+        return shown(work) or bool(work.get('record_now'))
     if lang == 'ca':
         found = []
         for folder in sorted(glob.glob(os.path.join(ROOT, 'reader', 'data', 'works', '*'))):

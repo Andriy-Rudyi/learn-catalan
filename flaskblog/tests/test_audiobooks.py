@@ -338,7 +338,14 @@ class AzureScriptTests(unittest.TestCase):
         self.assertEqual(('en', 'first-stories', 1), order[start + 1])
         catalan = [item[1] for item in order if item[0] == 'ca']
         self.assertLess(catalan.index('primeres-histories'), catalan.index('martin-eden'))
-        # Nothing that is not yet shown on the site (Winnie-the-Pooh until 2027).
-        from flaskblog.reader.works import published
-        if not published({'available_from': '2027-01-01'}):
-            self.assertFalse({'winnie-the-pooh', 'winnie-l-ourson', 'pu-der-baer'} & {item[1] for item in order})
+        # Winnie-the-Pooh is recorded before its text is shown ("record_now").
+        self.assertTrue({'winnie-the-pooh', 'winnie-l-ourson', 'pu-der-baer'} <= {item[1] for item in order})
+
+    def test_works_not_yet_shown_are_not_recorded(self):
+        from flaskblog import audiobook_text
+        from flaskblog.langsites import reading
+        work = dict(reading.work('en', 'first-stories'), available_from='2999-01-01')
+        with mock.patch.object(reading, 'works', return_value=[work]):
+            self.assertEqual([], audiobook_text._sources('en'))
+            work['record_now'] = True
+            self.assertEqual(['first-stories'], [slug for slug, _folder, _title in audiobook_text._sources('en')])

@@ -602,7 +602,10 @@ here: the text is the author's).
   Europe from 1 January 2027 (Milne died in 1956). The English section has
   the original, all ten chapters; the French and German sections a retelling
   in easy language (A2) of chapters 1 and 2, written for this site (not a
-  translation: the published translations are still protected).
+  translation: the published translations are still protected). Their
+  `"record_now": true` lets the audiobook workflow record them already (the
+  owner's choice); other works waiting for their day are not recorded,
+  since the recordings go to a public release.
 - `READING=False` removes the section and its menu item; it does not
   depend on `READER` (the main site has reading without the /text page).
 - The dictionary covers the play: its words that were missing (1,313:
