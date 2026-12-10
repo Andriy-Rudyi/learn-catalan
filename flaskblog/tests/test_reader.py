@@ -182,8 +182,13 @@ class TextPageTests(AppTestCase):
     def test_switched_off(self):
         self.app.config['READER'] = False
         self.assertEqual(404, self.client.get('/text').status_code)
-        self.assertEqual(404, self.client.get('/text/word?w=casa').status_code)
         self.assertNotIn('href="/text"', self.client.get('/').data.decode())
+        # The word panel still serves the reading section and the translator...
+        self.assertEqual(200, self.client.get('/text/word?w=casa').status_code)
+        # ...and goes with the last of them.
+        self.app.config['READING'] = False
+        self.app.config['TRANSLATOR'] = False
+        self.assertEqual(404, self.client.get('/text/word?w=casa').status_code)
 
 
 if __name__ == '__main__':

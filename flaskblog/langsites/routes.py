@@ -53,7 +53,7 @@ def inject_sections():
     the language's own name, so that none of them comes first."""
     def visible():
         editor = is_admin()
-        return [site for site in sites.SECTIONS if site.enabled or editor]
+        return [site for site in sites.SECTIONS if sites.shown(site) or editor]
 
     def learning(current=None):
         editor = is_admin()
@@ -61,11 +61,12 @@ def inject_sections():
         items = []
         every = [sites.BY_SLUG[site.slug] for site in sites.SITES]
         for site in sorted(every, key=lambda site: site.native.casefold()):
-            if not (site.enabled or editor):
+            if not (sites.shown(site) or editor):
                 continue
             url = (url_for('main.home') if site.slug == sites.DEFAULT.slug
                    else url_for('langsites.home', slug=site.slug))
-            items.append({'site': site, 'url': url, 'active': site.slug == current})
+            items.append({'site': site, 'url': url, 'active': site.slug == current,
+                          'hidden': not sites.shown(site)})
         return items
     return {'language_sections': visible, 'learning_languages': learning}
 
@@ -73,7 +74,7 @@ def inject_sections():
 def _section(slug):
     """The site of *slug*; a hidden one only for the editor."""
     site = sites.BY_SLUG[slug]
-    if not site.enabled and not is_admin():
+    if not sites.shown(site) and not is_admin():
         abort(404)
     return site
 
@@ -116,7 +117,7 @@ def _common(site):
 
     pages = [{'key': key, 'name': _(name), 'icon': icon, 'ready': _ready(site, key), 'url': url(key)}
              for key, name, icon in PAGES]
-    sections = {s.code: s.slug for s in sites.SECTIONS if s.enabled or is_admin()}
+    sections = {s.code: s.slug for s in sites.SECTIONS if sites.shown(s) or is_admin()}
 
     def word_url(lang, word):
         """Where a translation leads: its word in the Catalan dictionary or
@@ -128,7 +129,7 @@ def _common(site):
             return url_for('langsites.dictionary_page', slug=sections[lang], q=word)
         return None
 
-    return {'lang_site': site, 'hidden': not site.enabled, 'section_pages': pages,
+    return {'lang_site': site, 'hidden': not sites.shown(site), 'section_pages': pages,
             'word_url': word_url, 'item_word': dictionary.item_word,
             'sources': dictionary.meta(site.code).get('sources', ()),
             'gender_text': lambda value: _(_GENDERS[value]) if value in _GENDERS else '',

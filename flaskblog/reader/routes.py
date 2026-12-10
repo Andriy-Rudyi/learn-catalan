@@ -21,9 +21,23 @@ MAX_TEXT = 20000      # characters the page accepts
 TERMS_SECONDS = 300   # how long the list of dictionary words is reused
 
 
+# The word panel's answers serve the /text page, the reading section and the translator.
+_PANEL_ENDPOINTS = ('reader.word',)
+
+
 @reader.before_request
 def switched_on():
-    if not features.enabled('reader'):
+    """/text with READER, the reading section with READING (on its own: the
+    main site has reading without the /text page), the word panel with any
+    page that shows it."""
+    if request.endpoint == 'reader.index':
+        on = features.enabled('reader')
+    elif request.endpoint in _PANEL_ENDPOINTS:
+        on = (features.enabled('reader') or features.enabled('reading')
+              or features.enabled('translator'))
+    else:
+        on = features.enabled('reading')
+    if not on:
         abort(404)
 
 
@@ -36,7 +50,8 @@ def warm_up():
     forms of every verb, the thesaurus, the list of dictionary words): a few
     seconds, much longer on a small server. They are built in the background
     as soon as the process serves its first page, whichever page it is."""
-    if _warming.is_set() or current_app.testing or not features.enabled('reader'):
+    if (_warming.is_set() or current_app.testing
+            or not (features.enabled('reader') or features.enabled('reading'))):
         return
     _warming.set()
     app = current_app._get_current_object()

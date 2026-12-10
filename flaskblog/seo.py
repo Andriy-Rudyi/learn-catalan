@@ -210,16 +210,16 @@ def _sitemap_paths():
         yield url_for('translator.index'), []
     if features.enabled('reader'):
         yield url_for('reader.index'), []
-        if features.enabled('reading'):
-            from flaskblog.reader import works
-            yield url_for('reader.library'), []
-            for work in works.all_works():
-                yield url_for('reader.work', slug=work['slug']), []
-                for scene in work['scenes']:
-                    yield url_for('reader.scene', slug=work['slug'], act=scene.act,
-                                  scene=scene.scene), []
-                for chapter in work['chapters']:
-                    yield url_for('reader.chapter', slug=work['slug'], number=chapter.number), []
+    if features.enabled('reading'):
+        from flaskblog.reader import works
+        yield url_for('reader.library'), []
+        for work in works.all_works():
+            yield url_for('reader.work', slug=work['slug']), []
+            for scene in work['scenes']:
+                yield url_for('reader.scene', slug=work['slug'], act=scene.act,
+                              scene=scene.scene), []
+            for chapter in work['chapters']:
+                yield url_for('reader.chapter', slug=work['slug'], number=chapter.number), []
 
 
 def _build_sitemap():

@@ -1013,21 +1013,30 @@ SITE_URL=https://example.com # public address for canonical links and the sitema
 BASE_DOMAIN=langwave.app     # one domain for all language sites, see Language sites (optional)
 API_RATE_LIMIT=120           # open API requests a minute per client address; 0 = no limit
 SENSES=True                  # set to False to show one translation line per language instead of meanings
-READER=True                  # set to False to take away the /text page
-READING=True                 # set to False to take away the /reading section
-TRANSLATOR=True              # set to False to take away the /translator page
+READER=True                  # set to False to take away the /text page (default: on only on the test site)
+READING=True                 # set to False to take away the /reading section (it does not need READER)
+TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
-COURSE_C1=True               # set to False to take away the /c1 course pages
+COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
+LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
 APERTIUM_WORDS=True          # set to False to hide the words added from Apertium
 TRANSCRIPTION=True           # set to False to show only pronunciations typed in by an editor
 TEST_DATABASE_URI=           # optional, tests default to in-memory SQLite
 ```
 
+**Beta parts.** The translator, the /text page, the C1/C2 course and the
+sections of the other languages are still being tried out: without their
+variable they are on only where `TEST_SITE=True` (the test site), so the
+main site shows the Catalan site alone, with its reading section, in every
+interface language. Setting the variable, or a switch below, opens them
+there too.
+
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`)
+`PHONETICS_TRAINER`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a
 part asks `features.enabled(key)` (`feature(key)` in templates), so a part

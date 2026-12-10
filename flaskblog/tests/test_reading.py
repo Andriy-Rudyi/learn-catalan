@@ -124,8 +124,13 @@ class ReadingPagesTests(AppTestCase):
         self.assertEqual(404, self.client.get('/reading/othello/1/1').status_code)
         self.assertNotIn('href="/reading"', self.client.get('/').data.decode())
         self.app.config['READING'] = True
+        # Reading stands without the /text page (the main site has only reading).
         self.app.config['READER'] = False
-        self.assertEqual(404, self.client.get('/reading').status_code)
+        self.assertEqual(200, self.client.get('/reading').status_code)
+        self.assertEqual(200, self.client.get('/reading/othello/1/1').status_code)
+        home = self.client.get('/').data.decode()
+        self.assertIn('href="/reading"', home)
+        self.assertNotIn('href="/text"', home)
 
 
 if __name__ == '__main__':

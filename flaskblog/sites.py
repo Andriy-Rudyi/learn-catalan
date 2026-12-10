@@ -68,8 +68,15 @@ def base_domain(app=None):
     return value or None
 
 
+def shown(site):
+    """Whether visitors may open a site: ``enabled`` here and, for the
+    sections, the "sections" switch (LANGUAGE_SECTIONS, flaskblog/features.py)."""
+    from flaskblog import features
+    return site.enabled and (site is DEFAULT or features.enabled('sections'))
+
+
 def enabled_sites():
-    return [site for site in SITES if site.enabled]
+    return [site for site in SITES if shown(site)]
 
 
 def _host():
@@ -168,7 +175,7 @@ def dispatch():
         site = BY_SLUG.get(host[:-len(base) - 1])
         if site is None:
             return redirect(root_url() + '/')
-        if not site.enabled:
+        if not shown(site):
             abort(404)
         g.site = site
         g.site_host = True

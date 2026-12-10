@@ -106,7 +106,7 @@
                 <li><a class="dropdown-item{% if item.active %} active{% endif %}" href="{{ item.url }}"
                        {% if item.active %}aria-current="true"{% endif %}>
                   <span lang="{{ item.site.code }}">{{ item.site.native }}</span>
-                  <span class="lang-pick-name">{{ item.site.name }}</span>{% if not item.site.enabled %} <span class="beta-badge">{{ _('приховано') }}</span>{% endif %}
+                  <span class="lang-pick-name">{{ item.site.name }}</span>{% if item.hidden %} <span class="beta-badge">{{ _('приховано') }}</span>{% endif %}
                 </a></li>
               {% endfor %}
             </ul>
@@ -223,10 +223,10 @@
             {% if feature('reader') %}
             <li><a class="lc-menu-link{% if endpoint == 'reader.index' %} active{% endif %}"
                    href="{{ url_for('reader.index') }}">{{ icon('text') }}<span>{{ _('Текст') }}</span><span class="beta-badge">Beta</span></a></li>
+            {% endif %}
             {% if feature('reading') %}
             <li><a class="lc-menu-link{% if endpoint in ('reader.library', 'reader.work', 'reader.scene', 'reader.chapter') %} active{% endif %}"
-                   href="{{ url_for('reader.library') }}">{{ icon('book') }}<span>{{ _('Читання') }}</span><span class="beta-badge">Beta</span></a></li>
-            {% endif %}
+                   href="{{ url_for('reader.library') }}">{{ icon('book') }}<span>{{ _('Читання') }}</span></a></li>
             {% endif %}
             {% if feature('translator') %}
             <li><a class="lc-menu-link{% if endpoint and endpoint.startswith('translator.') %} active{% endif %}"

@@ -7,6 +7,12 @@ import warnings
 # rather than a silent fallback.
 HOSTED_MARKERS = ('RENDER', 'RAILWAY_ENVIRONMENT', 'DYNO', 'FLY_APP_NAME')
 
+# Parts still being tried out (the translator, the /text page, the C1/C2
+# course, the sections of the other languages): on by default only on the
+# test site (TEST_SITE=True). The main site shows them once their variable
+# says True, or the editor switches them on at /admin/features/.
+BETA_DEFAULT = 'True' if os.getenv('TEST_SITE', 'False') == 'True' else 'False'
+
 # Local development without any settings: the SQLite file in instance/.
 LOCAL_DATABASE_URL = 'sqlite:///learn_catalan.db'
 
@@ -114,11 +120,12 @@ class Config:
 
     # /text: paste a Catalan text, click a word for its form, translation and
     # synonyms in that form. READER=False takes the page and its menu item away.
-    READER = os.getenv('READER', 'True') == 'True'
+    READER = os.getenv('READER', BETA_DEFAULT) == 'True'
 
     # /reading: whole works in Catalan (flaskblog/reader/works.py), every word
     # clickable as on /text. READING=False takes the section and its menu
-    # item away (it also goes when READER=False).
+    # item away; it does not depend on READER (the main site has reading
+    # without the /text page).
     READING = os.getenv('READING', 'True') == 'True'
 
     # Dictionary words show how they sound: IPA and Ukrainian letters, from the
@@ -130,7 +137,7 @@ class Config:
     # /translator: the site's own translator, Catalan <-> Ukrainian, English,
     # French (flaskblog/translator/engine.py). TRANSLATOR=False takes the page
     # and its menu item away; the translation memory stays in the database.
-    TRANSLATOR = os.getenv('TRANSLATOR', 'True') == 'True'
+    TRANSLATOR = os.getenv('TRANSLATOR', BETA_DEFAULT) == 'True'
 
     # /phonetics/trainer: self-checking practice for the pronunciation lessons
     # (flaskblog/phonetics/trainer.py). PHONETICS_TRAINER=False takes the page
@@ -140,7 +147,7 @@ class Config:
     # /c1: the C1/C2 course (flaskblog/course): its programme mapped to the
     # site, frases fetes, opinion article and monologue trainers.
     # COURSE_C1=False takes the pages and the menu item away.
-    COURSE_C1 = os.getenv('COURSE_C1', 'True') == 'True'
+    COURSE_C1 = os.getenv('COURSE_C1', BETA_DEFAULT) == 'True'
 
     # Dictionary pages show the word's entries from the open DACCO dictionary
     # (flaskblog/vocabulary/dacco.py). DACCO=False hides them; the words
@@ -155,6 +162,10 @@ class Config:
     APERTIUM_WORDS = os.getenv('APERTIUM_WORDS', 'True') == 'True'
 
     # Open API (/api/v1): requests a minute per client address; 0 = no limit.
+    # The sections of the other languages (/english, /spanish...; flaskblog/langsites).
+    # LANGUAGE_SECTIONS=False leaves only the Catalan site: the sections answer
+    # 404 and leave the pickers and the sitemap; the editor still sees them.
+    LANGUAGE_SECTIONS = os.getenv('LANGUAGE_SECTIONS', BETA_DEFAULT) == 'True'
     API_RATE_LIMIT = int(os.getenv('API_RATE_LIMIT', '120'))
 
     MAIL_SERVER = 'smtp-mail.outlook.com'
@@ -190,6 +201,7 @@ class TestConfig(Config):
     DACCO = True
     APERTIUM_WORDS = True
     TRANSCRIPTION = True
+    LANGUAGE_SECTIONS = True
     SITE_URL = None
     BASE_DOMAIN = None
     # The suite was written against the Ukrainian pages.

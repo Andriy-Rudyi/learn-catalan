@@ -28,7 +28,7 @@ Feature = namedtuple('Feature', 'key setting label description')
 
 FEATURES = (
     Feature('translator', 'TRANSLATOR', 'Перекладач', 'Сторінка /translator і пункт меню.'),
-    Feature('reader', 'READER', 'Текст', 'Сторінка /text (будь-який текст, кожне слово клікабельне); з нею і «Читання».'),
+    Feature('reader', 'READER', 'Текст', 'Сторінка /text: будь-який текст, кожне слово клікабельне.'),
     Feature('reading', 'READING', 'Читання', 'Книжки й сцени (/reading) і пункт меню.'),
     Feature('course_c1', 'COURSE_C1', 'Курс C1/C2', 'Сторінки курсу (/c1) і пункт меню.'),
     Feature('phonetics_trainer', 'PHONETICS_TRAINER', 'Тренажер вимови', 'Сторінка /phonetics/trainer і посилання на неї.'),
@@ -37,6 +37,7 @@ FEATURES = (
     Feature('transcription', 'TRANSCRIPTION', 'Транскрипція', 'Вимова словами (МФА і кирилиця) на сторінках слів і в панелі слова.'),
     Feature('dacco', 'DACCO', 'Словник DACCO', 'Статті DACCO на сторінках слів і слова з DACCO у словнику.'),
     Feature('apertium_words', 'APERTIUM_WORDS', 'Слова Apertium', 'Слова, взяті з Apertium, у словнику.'),
+    Feature('sections', 'LANGUAGE_SECTIONS', 'Секції інших мов', 'Англійська, іспанська та інші секції (/english...): вимкнено — лише каталанська.'),
     Feature('seo', 'SEO', 'Пошукові системи', 'sitemap.xml, robots.txt і мітки для пошуковиків.'),
 )
 BY_KEY = {feature.key: feature for feature in FEATURES}

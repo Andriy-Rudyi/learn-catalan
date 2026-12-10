@@ -154,3 +154,49 @@ class CsrfOnTests(AppTestCase):
         self.assertEqual(302, response.status_code)
         self.assertEqual(0, FeatureFlag.query.count())
         self.assertIn('форма застаріла', self.client.get('/admin/features/').get_data(as_text=True))
+
+
+class MainSiteDefaultsTests(AppTestCase):
+    """The main site (no TEST_SITE): the parts still in beta are off unless
+    their variable or a switch says otherwise; the test site has them on."""
+
+    def _config(self, **environ):
+        import importlib.util
+        import os
+        from unittest import mock
+        spec = importlib.util.spec_from_file_location('config_copy', os.path.join(
+            os.path.dirname(features.__file__), 'config.py'))
+        module = importlib.util.module_from_spec(spec)
+        names = ('TEST_SITE', 'TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS', 'READING')
+        clean = {key: value for key, value in os.environ.items() if key not in names}
+        with mock.patch.dict(os.environ, dict(clean, **environ), clear=True):
+            spec.loader.exec_module(module)
+        return module.Config
+
+    def test_beta_parts_off_on_the_main_site(self):
+        main = self._config()
+        self.assertEqual((False, False, False, False),
+                         (main.TRANSLATOR, main.READER, main.COURSE_C1, main.LANGUAGE_SECTIONS))
+        self.assertTrue(main.READING)
+        self.assertTrue(main.PHONETICS_TRAINER)
+        test = self._config(TEST_SITE='True')
+        self.assertEqual((True, True, True, True),
+                         (test.TRANSLATOR, test.READER, test.COURSE_C1, test.LANGUAGE_SECTIONS))
+        self.assertTrue(self._config(TRANSLATOR='True').TRANSLATOR)  # a variable still wins
+
+    def test_main_site_pages(self):
+        for name in ('TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS'):
+            self.app.config[name] = False
+        for url in ('/translator', '/text', '/c1', '/english/', '/english/dictionary'):
+            self.assertEqual(404, self.client.get(url).status_code, url)
+        self.assertEqual(200, self.client.get('/reading').status_code)
+        home = self.client.get('/').get_data(as_text=True)
+        for gone in ('href="/translator"', 'href="/text"', 'href="/c1"', '/english/'):
+            self.assertNotIn(gone, home)
+        self.assertIn('href="/reading"', home)
+        # Reading and the pronunciation trainer are no longer marked Beta.
+        self.assertNotIn('Beta', self.client.get('/reading').get_data(as_text=True).split('<main')[-1])
+        self.assertNotIn('Beta', self.client.get('/phonetics').get_data(as_text=True).split('<main')[-1])
+        # The editor still sees a hidden section.
+        self.login_as(self.create_admin())
+        self.assertEqual(200, self.client.get('/english/').status_code)
