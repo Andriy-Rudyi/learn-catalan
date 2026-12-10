@@ -48,7 +48,7 @@
 
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
 
-    {% if config.SEO %}
+    {% if feature('seo') %}
     {% set seo = seo_head(canonical_path=canonical_path, noindex=seo_noindex) %}
     {% set page_title = ((seo_title or title) ~ ' – Learn Catalan') if (seo_title or title) else ('Learn Catalan – ' ~ _('каталонська мова українською')) %}
     {% set description = self.meta_description() | trim %}
@@ -216,23 +216,23 @@
                    href="{{ url_for('main.conjugator') }}">{{ icon('conjugator') }}<span>{{ _('Дієвідміна') }}</span></a></li>
             <li><a class="lc-menu-link{% if section == 'phonetics' %} active{% endif %}"
                    href="{{ url_for('phonetics.index') }}">{{ icon('phonetics') }}<span>{{ _('Фонетика') }}</span></a></li>
-            {% if config.COURSE_C1 %}
+            {% if feature('course_c1') %}
             <li><a class="lc-menu-link{% if endpoint and endpoint.startswith('course.') %} active{% endif %}"
                    href="{{ url_for('course.index') }}">{{ icon('course') }}<span>{{ _('Курс C1/C2') }}</span><span class="beta-badge">Beta</span></a></li>
             {% endif %}
-            {% if config.READER %}
+            {% if feature('reader') %}
             <li><a class="lc-menu-link{% if endpoint == 'reader.index' %} active{% endif %}"
                    href="{{ url_for('reader.index') }}">{{ icon('text') }}<span>{{ _('Текст') }}</span><span class="beta-badge">Beta</span></a></li>
-            {% if config.READING %}
+            {% if feature('reading') %}
             <li><a class="lc-menu-link{% if endpoint in ('reader.library', 'reader.work', 'reader.scene', 'reader.chapter') %} active{% endif %}"
                    href="{{ url_for('reader.library') }}">{{ icon('book') }}<span>{{ _('Читання') }}</span><span class="beta-badge">Beta</span></a></li>
             {% endif %}
             {% endif %}
-            {% if config.TRANSLATOR %}
+            {% if feature('translator') %}
             <li><a class="lc-menu-link{% if endpoint and endpoint.startswith('translator.') %} active{% endif %}"
                    href="{{ url_for('translator.index') }}">{{ icon('translator') }}<span>{{ _('Перекладач') }}</span><span class="beta-badge">Beta</span></a></li>
             {% endif %}
-            {% if config.SHOW_FAQ %}
+            {% if feature('faq') %}
             <li><a class="lc-menu-link{% if endpoint == 'main.faq' %} active{% endif %}"
                    href="{{ url_for('main.faq') }}">{{ icon('faq') }}<span>FAQ</span></a></li>
             {% endif %}
@@ -302,7 +302,7 @@
           }
         })();
       </script>
-      {% set sound_help = (' <a href="' ~ url_for('main.faq', _anchor='sound') ~ '">' ~ _('Докладна інструкція') ~ '</a>') if config.SHOW_FAQ else '' %}
+      {% set sound_help = (' <a href="' ~ url_for('main.faq', _anchor='sound') ~ '">' ~ _('Докладна інструкція') ~ '</a>') if feature('faq') else '' %}
       <script>window.SPEAK_HINT = {{ (speak_hint ~ sound_help) | tojson }};</script>
       {% if not in_section %}
       <script>

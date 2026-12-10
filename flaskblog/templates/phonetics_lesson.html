@@ -71,7 +71,7 @@
     </div>
     <p class="small text-muted">
       {{ _('Озвучення використовує каталонський голос вашого браузера або телефона.') }}
-      {% if config.SHOW_FAQ %}
+      {% if feature('faq') %}
         <a href="{{ url_for('main.faq', _anchor='sound') }}">{{ _('Не чути звуку?') }}</a>
       {% endif %}
     </p>
@@ -109,7 +109,7 @@
     </p>
   {% endif %}
 
-  {% if config.PHONETICS_TRAINER %}
+  {% if feature('phonetics_trainer') %}
     <div class="content-section trainer-cta mt-3">
       <div>
         <strong>{{ _('Перевірте себе') }}</strong>

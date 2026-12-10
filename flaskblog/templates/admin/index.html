@@ -1,5 +1,11 @@
 {% extends 'admin/master.html' %}
-
 {% block body %}
-<h1>Admin Dashboard</h1>
+<h1 class="h3 mt-3">Адмінка</h1>
+<div class="row">
+  {% for item in admin_view.admin.menu() if item.is_accessible() and item.is_visible() and item.get_url() %}
+  <div class="col-sm-6 col-lg-4 mb-3">
+    <a class="card card-body h-100" href="{{ item.get_url() }}">{{ item.name }}</a>
+  </div>
+  {% endfor %}
+</div>
 {% endblock %}

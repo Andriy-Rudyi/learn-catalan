@@ -50,7 +50,7 @@
     <ul class="mb-0">
       <li>{{ _('Письмо: стаття-думка (article d’opinió) приблизно на {words} слів.', words=article_words) }} <a href="{{ url_for('course.article') }}">{{ _('Тренуватися') }} →</a></li>
       <li>{{ _('Усно: монолог приблизно на {minutes} хвилин.', minutes=monologue_minutes) }} <a href="{{ url_for('course.monologue') }}">{{ _('Тренуватися') }} →</a></li>
-      {% if config.PHONETICS_TRAINER %}
+      {% if feature('phonetics_trainer') %}
       <li>{{ _('Вимова: тренажер вимови з транскрипцією та наголосом.') }} <a href="{{ url_for('phonetics.trainer_page') }}">{{ _('Тренуватися') }} →</a></li>
       {% endif %}
     </ul>

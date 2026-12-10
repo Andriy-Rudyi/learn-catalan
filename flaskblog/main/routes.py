@@ -1,8 +1,8 @@
-from flask import (Blueprint, abort, current_app, jsonify, render_template,
+from flask import (Blueprint, abort, jsonify, render_template,
                    request)
 from flask_login import current_user
 
-from flaskblog import db
+from flaskblog import db, features
 from flaskblog.i18n import gettext as _
 from flaskblog.conjugation import get_service
 from flaskblog.conjugation.labels import (
@@ -48,7 +48,7 @@ def lessons():
 
 @main.route("/faq")
 def faq():
-    if not current_app.config.get('SHOW_FAQ'):
+    if not features.enabled('faq'):
         abort(404)
     sections = faq_content.sections()
     return render_template(

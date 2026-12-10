@@ -1,0 +1,59 @@
+/* The admin panel (Flask-Admin, Bootstrap 4) in the site's colours, light
+   or dark like the site (templates/admin/master.html sets data-theme). */
+:root {
+  --admin-bg: #f7f8fa;
+  --admin-surface: #ffffff;
+  --admin-text: #222222;
+  --admin-muted: #7a8a9a;
+  --admin-border: #dae1e8;
+  --admin-brand: #597da3;
+  --admin-brand-strong: #2b587a;
+  --admin-hover: #e1e7ed;
+}
+html[data-theme="dark"] {
+  --admin-bg: #141a20;
+  --admin-surface: #1d242c;
+  --admin-text: #d7dee5;
+  --admin-muted: #8d9aa8;
+  --admin-border: #2f3a46;
+  --admin-brand: #26364a;
+  --admin-brand-strong: #8fb4dc;
+  --admin-hover: #26313d;
+  color-scheme: dark;
+}
+
+body { background: var(--admin-bg); color: var(--admin-text); }
+a { color: var(--admin-brand-strong); }
+.navbar { background: var(--admin-brand) !important; }
+.navbar, .navbar a, .navbar .nav-link, .navbar-brand { color: #ffffff !important; }
+.admin-site-link { opacity: .85; margin-right: 1rem; }
+.dropdown-menu { background: var(--admin-surface); border-color: var(--admin-border); }
+.dropdown-item { color: var(--admin-text); }
+.dropdown-item:hover, .dropdown-item:focus { background: var(--admin-hover); color: var(--admin-text); }
+
+/* Tables: compact, so that a list fits a laptop screen without scrolling sideways. */
+.table { color: var(--admin-text); background: var(--admin-surface); font-size: .9rem; }
+.table td, .table th { padding: .4rem .5rem; border-color: var(--admin-border); vertical-align: middle; }
+.table-striped tbody tr:nth-of-type(odd) { background: rgba(127, 140, 155, .07); }
+.table-hover tbody tr:hover { background: var(--admin-hover); color: var(--admin-text); }
+.table td { max-width: 28rem; overflow-wrap: anywhere; }
+
+.form-control, .custom-select, .select2-container .select2-choice {
+  background-color: var(--admin-surface); color: var(--admin-text); border-color: var(--admin-border);
+}
+.form-control:focus { background-color: var(--admin-surface); color: var(--admin-text); }
+.card, .modal-content, .list-group-item, .page-link, .nav-tabs .nav-link.active {
+  background: var(--admin-surface); color: var(--admin-text); border-color: var(--admin-border);
+}
+.nav-tabs { border-color: var(--admin-border); }
+.text-muted, .help-block, .form-text { color: var(--admin-muted) !important; }
+.btn-primary { background: var(--admin-brand); border-color: var(--admin-brand); }
+
+/* /admin/features/ */
+.feature-table td:first-child { min-width: 12rem; }
+.feature-state { font-weight: 600; white-space: nowrap; }
+.feature-state.on { color: #2a7f62; }
+.feature-state.off { color: #b4433c; }
+html[data-theme="dark"] .feature-state.on { color: #6fd1a8; }
+html[data-theme="dark"] .feature-state.off { color: #f08a82; }
+.feature-actions form { display: inline; }

@@ -42,5 +42,7 @@ def init_admin(app):
     admin.add_view(WordSuggestionView(WordSuggestion, db.session))
     # Its own endpoint: 'translator' is the /translator page.
     admin.add_view(TranslatorView(Translator, db.session, endpoint='translator_admin', url='translator'))
+    from flaskblog.admin.features_view import FeaturesView
+    admin.add_view(FeaturesView(name='Перемикачі', endpoint='features', url='features'))
     admin.init_app(app)
     return admin

@@ -61,6 +61,9 @@ def create_app(config_class=Config):
     from flaskblog import security
     security.init_app(app)
 
+    from flaskblog import features
+    features.init_app(app)
+
     from flaskblog import i18n
     i18n.init_app(app)
     login_manager.localize_callback = i18n.gettext

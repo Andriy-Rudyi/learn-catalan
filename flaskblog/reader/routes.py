@@ -6,7 +6,7 @@ import time
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, url_for
 from flask_login import current_user
 
-from flaskblog import db
+from flaskblog import db, features
 from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.models import UserWord, Word
@@ -23,7 +23,7 @@ TERMS_SECONDS = 300   # how long the list of dictionary words is reused
 
 @reader.before_request
 def switched_on():
-    if not current_app.config.get('READER', True):
+    if not features.enabled('reader'):
         abort(404)
 
 
@@ -36,7 +36,7 @@ def warm_up():
     forms of every verb, the thesaurus, the list of dictionary words): a few
     seconds, much longer on a small server. They are built in the background
     as soon as the process serves its first page, whichever page it is."""
-    if _warming.is_set() or current_app.testing or not current_app.config.get('READER', True):
+    if _warming.is_set() or current_app.testing or not features.enabled('reader'):
         return
     _warming.set()
     app = current_app._get_current_object()
@@ -146,7 +146,7 @@ def panel_strings():
 # -- reading: whole works, every word clickable ------------------------------------------
 
 def _reading_on():
-    if not current_app.config.get('READING', True):
+    if not features.enabled('reading'):
         abort(404)
 
 
@@ -328,7 +328,7 @@ def word():
                        'items': items})
 
     sound = None
-    if result['word'] and current_app.config.get('TRANSCRIPTION'):
+    if result['word'] and features.enabled('transcription'):
         # The word as it stands in the text; an infinitive drops its -r.
         infinitive = any(r['kind'] == 'verb' and r['lemma'].lower() == result['word'].lower()
                          for r in result['readings'])

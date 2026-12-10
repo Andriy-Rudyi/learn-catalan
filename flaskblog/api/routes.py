@@ -5,7 +5,7 @@ from collections import defaultdict, deque
 from flask import Blueprint, Response, current_app, jsonify, request, url_for
 from werkzeug.exceptions import HTTPException
 
-from flaskblog import db
+from flaskblog import db, features
 from flaskblog.conjugation import get_service as get_conjugation_service
 from flaskblog.conjugation.labels import MOOD_ORDER
 from flaskblog.languages import LANGUAGES, SOURCE, is_known
@@ -203,7 +203,7 @@ def word_json(word, languages=None):
         'url': absolute('vocabulary.word', slug=word.slug),
         'api_url': absolute('api.word', slug=word.slug),
     }
-    if current_app.config.get('SENSES'):
+    if features.enabled('senses'):
         # The same translations, meaning by meaning (English decides the meanings).
         data['senses'] = [
             {

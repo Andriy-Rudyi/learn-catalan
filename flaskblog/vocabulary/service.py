@@ -5,11 +5,10 @@ import io
 import os
 import re
 
-from flask import current_app
 from slugify import slugify
 from sqlalchemy import case, or_
 
-from flaskblog import db
+from flaskblog import db, features
 from flaskblog.languages import CODES as LANGUAGE_CODES, is_known
 from flaskblog.models import UserWord, Word, WordTranslation
 from flaskblog.i18n import gettext
@@ -90,13 +89,13 @@ def unique_slug(term):
 
 
 # Config flag -> the Word.source it shows.
-SOURCE_FLAGS = (('DACCO', 'dacco'), ('APERTIUM_WORDS', 'apertium'))
+SOURCE_FLAGS = (('dacco', 'dacco'), ('apertium_words', 'apertium'))
 
 
 def shown(query):
     """*query* without the imported words whose source is switched off
-    (DACCO=False, APERTIUM_WORDS=False)."""
-    hidden = [source for flag, source in SOURCE_FLAGS if not current_app.config.get(flag, True)]
+    (flaskblog/features.py: DACCO, APERTIUM_WORDS)."""
+    hidden = [source for flag, source in SOURCE_FLAGS if not features.enabled(flag)]
     if not hidden:
         return query
     return query.filter(or_(Word.source.is_(None), Word.source.notin_(hidden)))

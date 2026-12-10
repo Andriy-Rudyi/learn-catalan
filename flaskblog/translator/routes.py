@@ -2,10 +2,10 @@
 
 from datetime import datetime
 
-from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
-from flaskblog import db
+from flaskblog import db, features
 from flaskblog.api.routes import RateLimiter, client_ip
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.languages import LANGUAGES, SOURCE
@@ -24,7 +24,7 @@ _limiter = RateLimiter()
 
 @translator.before_request
 def switched_on():
-    if not current_app.config.get('TRANSLATOR', True):
+    if not features.enabled('translator'):
         abort(404)
 
 

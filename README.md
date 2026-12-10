@@ -1024,6 +1024,22 @@ TRANSCRIPTION=True           # set to False to show only pronunciations typed in
 TEST_DATABASE_URI=           # optional, tests default to in-memory SQLite
 ```
 
+**Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
+table `feature_flag`). The editor can switch each part named by the settings
+above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
+`PHONETICS_TRAINER`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`)
+on or off for everyone, or back to its setting. A switch is a row of the
+table; without one the environment variable applies. Every place that shows a
+part asks `features.enabled(key)` (`feature(key)` in templates), so a part
+switched off leaves its pages (404), the menu and the sitemap together. Each
+process reads the switches once every 30 seconds; when the table cannot be
+read the settings apply, so a switch never takes the site down. The test
+site and the main site have their own databases: a switch acts on the site
+whose admin panel set it. The admin pages extend Flask-Admin's own base
+(`templates/admin/master.html`) with the site's colours and its light or dark
+theme (`static/admin.css`); forms keep their own CSRF tokens (no global
+CSRFProtect: the conjugator, the translator and other pages post without one).
+
 The application reads the database URL from `DATABASE_PUBLIC_URL`, falling
 back to `DATABASE_URL` (the name Render, Heroku and Fly use). An old-style
 `postgres://` URL is converted to `postgresql://` automatically

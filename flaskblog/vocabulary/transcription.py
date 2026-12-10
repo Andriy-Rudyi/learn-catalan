@@ -413,9 +413,10 @@ def transcribe(term, part_of_speech=None, manual=None):
 
 def for_word(word):
     """The transcription shown for a dictionary word, or None when it is
-    switched off (TRANSCRIPTION=False) or the term is not Catalan spelling."""
-    from flask import current_app
-    if not current_app.config.get('TRANSCRIPTION'):
+    switched off (flaskblog/features.py: TRANSCRIPTION) or the term is not
+    Catalan spelling."""
+    from flaskblog import features
+    if not features.enabled('transcription'):
         return None
     return transcribe(word.term, word.part_of_speech, word.pronunciation)
 

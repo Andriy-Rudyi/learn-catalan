@@ -1,0 +1,23 @@
+{#- Every admin page (Flask-Admin's own templates extend 'admin/master.html'):
+    Flask-Admin's page with the site's colours and its light or dark theme
+    (static/admin.css). It extends Flask-Admin's own base, never the site's
+    layout.html, whose blocks and variables the admin pages do not have. -#}
+{% extends 'admin/base.html' %}
+{% block head_css %}
+  {{ super() }}
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var theme = stored === 'light' || stored === 'dark'
+        ? stored
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+{% endblock %}
+{% block brand %}
+  <a class="navbar-brand" href="{{ admin_view.admin.url }}">{{ admin_view.admin.name }}</a>
+  <a class="nav-link admin-site-link" href="{{ url_for('main.home') }}">← На сайт</a>
+{% endblock %}

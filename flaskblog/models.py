@@ -634,6 +634,22 @@ class UserAIKey(db.Model):
         return f"UserAIKey('{self.provider}', '{self.model}')"
 
 
+class FeatureFlag(db.Model):
+    """The editor's switch for a part of the site (flaskblog/features.py):
+    on or off whatever its setting in config.py says. No row: the setting
+    applies."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    key = db.Column(db.String(50), unique=True, nullable=False)
+    enabled = db.Column(db.Boolean, nullable=False)
+    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    updated_by_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='SET NULL'), nullable=True)
+    updated_by = db.relationship('User', foreign_keys=[updated_by_id])
+
+    def __repr__(self):
+        return f"FeatureFlag('{self.key}', {self.enabled})"
+
+
 class WordSuggestion(db.Model):
     """A word that people's notes hold and the site's dictionaries do not:
     the candidates for adding to them, the commonest first (an editor checks

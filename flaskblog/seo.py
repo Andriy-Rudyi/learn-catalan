@@ -22,6 +22,7 @@ from urllib.parse import urlencode
 from flask import Blueprint, Response, abort, current_app, request, url_for
 from markupsafe import escape
 
+from flaskblog import features
 from flaskblog.i18n import LANGUAGES, get_locale
 
 seo = Blueprint('seo', __name__)
@@ -69,7 +70,7 @@ _sitemap_cache = {}
 
 
 def enabled():
-    return bool(current_app.config.get('SEO'))
+    return features.enabled('seo')
 
 
 def site_url():
@@ -182,9 +183,9 @@ def _sitemap_paths():
     for (slug,) in GrammarUnit.query.with_entities(GrammarUnit.slug).order_by(GrammarUnit.number):
         yield url_for('grammar.unit', slug=slug), []
     yield url_for('phonetics.index'), []
-    if current_app.config.get('PHONETICS_TRAINER', True):
+    if features.enabled('phonetics_trainer'):
         yield url_for('phonetics.trainer_page'), []
-    if current_app.config.get('COURSE_C1', True):
+    if features.enabled('course_c1'):
         for endpoint in ('course.index', 'course.phrases_page', 'course.article', 'course.monologue'):
             yield url_for(endpoint), []
     for lesson in load_lessons():
@@ -202,14 +203,14 @@ def _sitemap_paths():
     for _slug, term, pos in words:
         if pos == 'verb' and verbs.is_known_verb(term):
             yield conjugator, [('verb', term)]
-    if current_app.config.get('SHOW_FAQ'):
+    if features.enabled('faq'):
         yield url_for('main.faq'), []
     yield url_for('api_docs.developers'), []
-    if current_app.config.get('TRANSLATOR', True):
+    if features.enabled('translator'):
         yield url_for('translator.index'), []
-    if current_app.config.get('READER', True):
+    if features.enabled('reader'):
         yield url_for('reader.index'), []
-        if current_app.config.get('READING', True):
+        if features.enabled('reading'):
             from flaskblog.reader import works
             yield url_for('reader.library'), []
             for work in works.all_works():

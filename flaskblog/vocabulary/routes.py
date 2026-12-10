@@ -1,10 +1,10 @@
 """The shared dictionary and everyone's personal word list."""
 
-from flask import (Blueprint, Response, abort, current_app, flash, jsonify, redirect,
+from flask import (Blueprint, Response, abort, flash, jsonify, redirect,
                    render_template, request, url_for)
 from flask_login import current_user, login_required
 
-from flaskblog import db
+from flaskblog import db, features
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.conjugation import get_service as get_conjugation_service
 from flaskblog.models import UserWord, Word
@@ -108,7 +108,7 @@ def word(slug):
     word = service.shown(Word.query).filter_by(slug=slug).first_or_404()
     conjugable = bool(word.is_verb and get_conjugation_service().is_known_verb(word.term))
     meanings = None
-    if current_app.config.get('SENSES') and len(word.senses) > 1:
+    if features.enabled('senses') and len(word.senses) > 1:
         meanings = senses.meanings(word, get_locale())
     return render_template(
         'word.html',
@@ -118,7 +118,7 @@ def word(slug):
         transcription=transcription.for_word(word),
         draft_meaning=any(entry is not None and not entry.reviewed for entry, _hint in meanings or ()),
         conjugable=conjugable,
-        dacco=dacco.lookup(word.term) if current_app.config.get('DACCO', True) else [],
+        dacco=dacco.lookup(word.term) if features.enabled('dacco') else [],
         saved_word_ids=_saved_word_ids(),
         action_form=ActionForm(),
     )
