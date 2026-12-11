@@ -1,7 +1,7 @@
 """Who may edit the site's content.
 
 The editors are identified by username: ADMIN_USERNAME, a name or several
-separated by commas ("Andriy,Olena"; the first is the site's owner). Their
+separated by commas ("Andriy,Marta"; the first is the site's owner). Their
 names are reserved: nobody else can register or take one, in any letter
 case, so add a new editor's name once they have registered with it.
 """
