@@ -144,7 +144,7 @@ class SectionTests(AppTestCase):
         self.assertNotIn('Курс C1/C2', body)
         self.assertIn('Fit in Deutsch 2', body)
         lesson = self.client.get('/german/course/4').get_data(as_text=True)
-        self.assertIn('Danke für die Einladung!', lesson)
+        self.assertIn('Ich komme zwanzig Minuten später.', lesson)
         self.assertIn('data-lang="de"', lesson)
         self.assertIn('Course and exams', self.client.get('/german/course?lang=en').get_data(as_text=True))
         self.assertIn('Curso y exámenes', self.client.get('/german/course?lang=es').get_data(as_text=True))
