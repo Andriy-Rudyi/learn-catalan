@@ -1528,7 +1528,10 @@ python run.py --port 5001
 
 ## License
 
-The code is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+All rights reserved: the code and the content made for the project may not be
+copied or reused without permission (see [LICENSE](LICENSE)). Material from
+other sources keeps its own licence, listed below; versions published before
+11 December 2026 were under the MIT licence.
 
 ### Data sources and licences
 
