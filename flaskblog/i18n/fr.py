@@ -719,6 +719,7 @@ MESSAGES = {
     'Незабаром буде більше мов.': 'D’autres langues arrivent bientôt.',
     'Тренажер статті-думки каталанською на {words} слів: лічильник слів, структура, сполучні слова й перевірка повторів.': 'Entraîneur d’article d’opinion en catalan, {words} mots : compteur de mots, structure, connecteurs et repérage des répétitions.',
     'Курс C1/C2': 'Cours C1/C2',
+    'Курс та іспити': 'Cours et examens',
     'Стаття-думка': 'Article d’opinion',
     'Напишіть статтю-думку приблизно на {words} слів. Чернетка зберігається лише в цьому браузері; текст нікуди не надсилається.': 'Écrivez un article d’opinion d’environ {words} mots. Le brouillon reste dans ce navigateur ; le texte n’est envoyé nulle part.',
     'Випадкова тема': 'Sujet au hasard',

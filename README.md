@@ -922,12 +922,16 @@ of its language.
 look (same templates' markup and CSS classes, the same word panel,
 `static/reader.js`):
 
-- **Grammar, Phonetics, C1/C2 course** (and the Conjugator's page before a search): starter material from
+- **Grammar, Phonetics, Course and exams** (and the Conjugator's page before a search): starter material from
   `langsites/data/<code>/content.json` (`flaskblog/langsites/content.py`):
   a few short, real units for each language (articles and the verb "to be",
   the alphabet and the hardest sounds, the commonest verbs, the official
   C1/C2 exams). The explanations are in Ukrainian, and in English for the
   Ukrainian section, which is for people who do not speak Ukrainian yet.
+  The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
+  in Deutsch 2): its structure, then one lesson for each part (reading,
+  listening, the short message, the e-mail, the three parts of speaking),
+  with tips, phrases and examples written for this site.
   Example sentences have a listen button in the language of the section
   (`static/speak.js` takes `data-lang`). Like the Catalan grammar and
   pronunciation, the page lists the lessons (number, title, the first
