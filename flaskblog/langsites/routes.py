@@ -34,7 +34,7 @@ PAGES = (
     ('dictionary', 'Словник', 'dictionary'),
     ('conjugator', 'Дієвідміна', 'conjugator'),
     ('phonetics', 'Фонетика', 'phonetics'),
-    ('course', 'Курс C1/C2', 'course'),
+    ('course', 'Курс та іспити', 'course'),
     ('text', 'Текст', 'text'),
     ('reading', 'Читання', 'book'),
     ('translator', 'Перекладач', 'translator'),

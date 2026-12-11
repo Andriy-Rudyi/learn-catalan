@@ -853,6 +853,7 @@ MESSAGES = {
     'Незабаром буде більше мов.': 'More languages are coming soon.',
     'Тренажер статті-думки каталанською на {words} слів: лічильник слів, структура, сполучні слова й перевірка повторів.': 'Catalan opinion article trainer, {words} words: word counter, structure, connectors and a check for repetitions.',
     'Курс C1/C2': 'C1/C2 course',
+    'Курс та іспити': 'Course and exams',
     'Стаття-думка': 'Opinion article',
     'Напишіть статтю-думку приблизно на {words} слів. Чернетка зберігається лише в цьому браузері; текст нікуди не надсилається.': 'Write an opinion article of about {words} words. The draft is kept only in this browser; the text is not sent anywhere.',
     'Випадкова тема': 'Random topic',

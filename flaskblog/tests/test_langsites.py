@@ -137,6 +137,19 @@ class SectionTests(AppTestCase):
         self.assertIn('href="/english/grammar/1"', lesson)  # the lesson before
         self.assertIn('href="/english/grammar/3"', lesson)  # and after
 
+    def test_german_a2_exam_course(self):
+        """The sections' course is "Course and exams"; German prepares for A2."""
+        body = self.client.get('/german/course').get_data(as_text=True)
+        self.assertIn('Курс та іспити', body)
+        self.assertNotIn('Курс C1/C2', body)
+        self.assertIn('Fit in Deutsch 2', body)
+        lesson = self.client.get('/german/course/4').get_data(as_text=True)
+        self.assertIn('Ich komme zwanzig Minuten später.', lesson)
+        self.assertIn('data-lang="de"', lesson)
+        self.assertIn('Course and exams', self.client.get('/german/course?lang=en').get_data(as_text=True))
+        self.assertIn('Curso y exámenes', self.client.get('/german/course?lang=es').get_data(as_text=True))
+        self.assertIn('Cours et examens', self.client.get('/german/course?lang=fr').get_data(as_text=True))
+
     def test_text_page(self):
         body = self.client.get('/spanish/text').get_data(as_text=True)
         self.assertIn('id="reader-source"', body)
