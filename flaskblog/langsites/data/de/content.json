@@ -26,7 +26,32 @@
      "die Bücher",
      "книжки"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Gènere i articles der, die, das",
+    "paragraphs": [
+     "L'alemany té tres gèneres: masculí (der), femení (die) i neutre (das). El gènere sovint no coincideix amb el català: das Mädchen (la noia) és neutre, die Sonne (el sol) és femení i der Mond (la lluna), masculí.",
+     "En plural, l'article és die per a tots els gèneres. Els substantius s'escriuen sempre amb majúscula. Val més aprendre el gènere juntament amb la paraula."
+    ],
+    "examples": [
+     [
+      "der Tisch",
+      "la taula"
+     ],
+     [
+      "die Lampe",
+      "el llum"
+     ],
+     [
+      "das Buch",
+      "el llibre"
+     ],
+     [
+      "die Bücher",
+      "els llibres"
+     ]
+    ]
+   }
   },
   {
    "title": "Відмінки й артикль",
@@ -92,7 +117,66 @@
      "Ich helfe dem Mann.",
      "Я допомагаю чоловікові."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els casos i l'article",
+    "paragraphs": [
+     "El català no té casos, però l'alemany en té quatre: Nominativ (el subjecte: qui?), Akkusativ (el complement directe: qui?, què?), Dativ (el complement indirecte: a qui?) i Genitiv (de qui?). El cas es veu sobretot en l'article."
+    ],
+    "table": {
+     "head": [
+      "Cas",
+      "Masculí",
+      "Femení",
+      "Neutre",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Nominativ",
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Akkusativ",
+       "den",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Dativ",
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      [
+       "Genitiv",
+       "des",
+       "der",
+       "des",
+       "der"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Der Mann liest.",
+      "L'home llegeix."
+     ],
+     [
+      "Ich sehe den Mann.",
+      "Veig l'home."
+     ],
+     [
+      "Ich helfe dem Mann.",
+      "Ajudo l'home."
+     ]
+    ]
+   }
   },
   {
    "title": "Дієслово на другому місці",
@@ -114,7 +198,28 @@
      "Lernst du Deutsch?",
      "Ти вчиш німецьку?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El verb en segona posició",
+    "paragraphs": [
+     "En una oració enunciativa normal, el verb conjugat va en segona posició. Si l'oració no comença pel subjecte, el subjecte passa darrere del verb: en català diem «avui aprenc alemany», però en alemany és Heute lerne ich Deutsch.",
+     "En les preguntes sense partícula interrogativa, el verb va en primera posició."
+    ],
+    "examples": [
+     [
+      "Ich lerne heute Deutsch.",
+      "Aprenc alemany avui."
+     ],
+     [
+      "Heute lerne ich Deutsch.",
+      "Avui aprenc alemany."
+     ],
+     [
+      "Lernst du Deutsch?",
+      "Aprens alemany?"
+     ]
+    ]
+   }
   },
   {
    "title": "Особові займенники та дієслова sein і haben",
@@ -194,7 +299,81 @@
      "Sie sind nett.",
      "Вони милі."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Pronoms personals i els verbs sein i haben",
+    "summary": "Aprendràs a fer servir els pronoms personals i els verbs sein i haben en present per parlar de tu mateix.",
+    "paragraphs": [
+     "Els pronoms personals alemanys indiquen la persona: ich (jo), du (tu), er, sie, es (ell, ella, neutre), wir (nosaltres), ihr (vosaltres), sie (ells, elles), Sie (vostè, vostès). A diferència del català, en alemany el pronom subjecte no es pot ometre: «sóc l'Anna» és Ich bin Anna.",
+     "El verb sein vol dir «ser» o «estar», i haben vol dir «tenir» o «haver». Tots dos són irregulars, i per això les seves formes de present s'han d'aprendre de memòria.",
+     "A l'oració, el verb normalment va en segona posició. Aquests dos verbs també fan d'auxiliars per formar els temps compostos, com «haver» en català."
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "sein",
+      "haben"
+     ],
+     "rows": [
+      [
+       "ich",
+       "bin",
+       "habe"
+      ],
+      [
+       "du",
+       "bist",
+       "hast"
+      ],
+      [
+       "er / sie / es",
+       "ist",
+       "hat"
+      ],
+      [
+       "wir",
+       "sind",
+       "haben"
+      ],
+      [
+       "ihr",
+       "seid",
+       "habt"
+      ],
+      [
+       "sie / Sie",
+       "sind",
+       "haben"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich bin Anna.",
+      "Sóc l'Anna."
+     ],
+     [
+      "Du hast ein Auto.",
+      "Tens cotxe."
+     ],
+     [
+      "Er ist Arzt.",
+      "És metge."
+     ],
+     [
+      "Wir haben Zeit.",
+      "Tenim temps."
+     ],
+     [
+      "Ihr seid Studenten.",
+      "Sou estudiants."
+     ],
+     [
+      "Sie sind nett.",
+      "Són simpàtics."
+     ]
+    ]
+   }
   },
   {
    "title": "Теперішній час правильних дієслів (Präsens)",
@@ -282,7 +461,88 @@
      "Sie spielen Fußball.",
      "Вони грають у футбол."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El present dels verbs regulars (Präsens)",
+    "summary": "Després d'aquesta lliçó sabràs conjugar els verbs regulars alemanys en present (Präsens).",
+    "paragraphs": [
+     "Per formar el present (Präsens) d'un verb regular, es treu la terminació en o n de l'infinitiu i s'hi afegeixen les terminacions personals. El radical porta el significat, i la terminació indica la persona i el nombre, com en català (parl-o, parl-es).",
+     "Les terminacions s'han d'aprendre de memòria: ich porta e, du porta st, i er, sie, es porten t. En plural, wir porta en, ihr porta t, i sie i Sie porten en.",
+     "Alguns verbs regulars amb el radical acabat en t o d, com arbeiten o baden, afegeixen una e davant de st i t perquè es puguin pronunciar bé: du arbeitest, er arbeitet."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Terminació",
+      "Exemple lernen",
+      "Exemple arbeiten"
+     ],
+     "rows": [
+      [
+       "ich",
+       "e",
+       "lerne",
+       "arbeite"
+      ],
+      [
+       "du",
+       "st",
+       "lernst",
+       "arbeitest"
+      ],
+      [
+       "er, sie, es",
+       "t",
+       "lernt",
+       "arbeitet"
+      ],
+      [
+       "wir",
+       "en",
+       "lernen",
+       "arbeiten"
+      ],
+      [
+       "ihr",
+       "t",
+       "lernt",
+       "arbeitet"
+      ],
+      [
+       "sie, Sie",
+       "en",
+       "lernen",
+       "arbeiten"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich lerne Deutsch.",
+      "Aprenc alemany."
+     ],
+     [
+      "Du wohnst in Berlin.",
+      "Vius a Berlín."
+     ],
+     [
+      "Er arbeitet heute.",
+      "Avui treballa."
+     ],
+     [
+      "Wir kommen aus der Ukraine.",
+      "Som d'Ucraïna."
+     ],
+     [
+      "Ihr fragt den Lehrer.",
+      "Pregunteu al professor."
+     ],
+     [
+      "Sie spielen Fußball.",
+      "Juguen a futbol."
+     ]
+    ]
+   }
   },
   {
    "title": "Множина іменників",
@@ -364,7 +624,84 @@
      "Unsere Lehrer sind nett.",
      "Наші вчителі приємні."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El plural dels substantius",
+    "summary": "Aprendràs a formar el plural dels substantius alemanys i a fer-lo servir bé.",
+    "paragraphs": [
+     "En alemany, el plural es forma de diverses maneres, i no n'hi ha prou d'afegir una -s com en català: per això cal aprendre el plural juntament amb cada paraula nova. En plural, tots els substantius porten l'article die, sigui quin sigui el gènere en singular. Alguns substantius no canvien, d'altres prenen una terminació o canvien la vocal de l'arrel.",
+     "Les terminacions més freqüents són -e i -(e)n, que sovint prenen els substantius masculins i femenins: der Tisch passa a die Tische, i die Frau, a die Frauen. Alguns neutres i masculins prenen umlaut i la terminació -er, com das Buch, die Bücher. Les paraules d'origen estranger solen prendre -s.",
+     "Els masculins i neutres acabats en -er, -el, -en sovint no prenen cap terminació en plural i només canvia l'article: der Lehrer, die Lehrer. El millor és aprendre cada paraula amb l'article i el plural: der Tisch, die Tische."
+    ],
+    "table": {
+     "head": [
+      "Tipus de plural",
+      "Exemple en singular",
+      "Exemple en plural"
+     ],
+     "rows": [
+      [
+       "Sense terminació",
+       "der Lehrer",
+       "die Lehrer"
+      ],
+      [
+       "Terminació -e",
+       "der Tisch",
+       "die Tische"
+      ],
+      [
+       "Terminació -(e)n",
+       "die Frau",
+       "die Frauen"
+      ],
+      [
+       "Umlaut i terminació -er",
+       "das Buch",
+       "die Bücher"
+      ],
+      [
+       "Terminació -s",
+       "das Auto",
+       "die Autos"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe einen Tisch.",
+      "Tinc una taula."
+     ],
+     [
+      "Wir kaufen zwei Tische.",
+      "Comprem dues taules."
+     ],
+     [
+      "Das ist ein Buch.",
+      "Això és un llibre."
+     ],
+     [
+      "Hier sind viele Bücher.",
+      "Aquí hi ha molts llibres."
+     ],
+     [
+      "Wo ist die Frau?",
+      "On és la dona?"
+     ],
+     [
+      "Dort stehen drei Frauen.",
+      "Allà hi ha tres dones."
+     ],
+     [
+      "Er ist ein guter Lehrer.",
+      "És un bon professor."
+     ],
+     [
+      "Unsere Lehrer sind nett.",
+      "Els nostres professors són simpàtics."
+     ]
+    ]
+   }
   },
   {
    "title": "Заперечення nicht та kein",
@@ -432,7 +769,71 @@
      "Sie trinkt keinen Kaffee.",
      "Вона не п'є каву."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "La negació: nicht i kein",
+    "summary": "Després d'aquesta lliçó sabràs fer servir bé les paraules negatives nicht i kein.",
+    "paragraphs": [
+     "En alemany hi ha dues paraules principals per negar: kein i nicht. L'elecció depèn de què vols negar a la frase. En català n'hi ha prou amb «no», però en alemany cal triar.",
+     "Kein nega els substantius amb article indefinit o sense article: és com dir «cap» o «no... un». Es declina segons el gènere, el nombre i el cas, igual que l'article indefinit ein.",
+     "Nicht nega els verbs, els adjectius, els pronoms, els noms propis i els substantius amb article definit. No canvia mai de forma."
+    ],
+    "table": {
+     "head": [
+      "Cas",
+      "Alemany",
+      "Català"
+     ],
+     "rows": [
+      [
+       "Substantiu amb ein",
+       "kein Auto",
+       "cap cotxe"
+      ],
+      [
+       "Substantiu sense article",
+       "keine Zeit",
+       "no hi ha temps"
+      ],
+      [
+       "Verb",
+       "nicht arbeiten",
+       "no treballar"
+      ],
+      [
+       "Adjectiu",
+       "nicht groß",
+       "no gran"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe kein Auto.",
+      "No tinc cotxe."
+     ],
+     [
+      "Das ist kein Problem.",
+      "No és cap problema."
+     ],
+     [
+      "Ich spreche nicht gut Deutsch.",
+      "No parlo bé l'alemany."
+     ],
+     [
+      "Das Buch ist nicht teuer.",
+      "El llibre no és car."
+     ],
+     [
+      "Er kommt heute nicht.",
+      "Avui no ve."
+     ],
+     [
+      "Sie trinkt keinen Kaffee.",
+      "No pren cafè."
+     ]
+    ]
+   }
   },
   {
    "title": "Дієслова з відокремлюваними префіксами",
@@ -504,7 +905,75 @@
      "Ruf mich heute Abend an!",
      "Подзвони мені сьогодні ввечері!"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Verbs amb prefix separable",
+    "summary": "Aprendràs a reconèixer i fer servir els verbs amb prefix separable en diferents tipus de frases.",
+    "paragraphs": [
+     "En alemany, molts verbs tenen un prefix que, en els temps simples, se separa de l'arrel i va al final de la frase. Per exemple, el verb aufstehen es divideix en dues parts: Ich stehe um sechs Uhr auf (em llevo a les sis).",
+     "Els prefixos separables més freqüents són auf-, an-, ein-, aus-, ab-, mit-, nach-, zu-, zurück- i weg-. Tots porten l'accent quan es pronuncien, i això ajuda a reconèixer-los d'oïda.",
+     "Si a la frase hi ha un verb modal o una altra construcció amb infinitiu, el prefix no se separa: va enganxat a l'arrel, a l'infinitiu, al final de la frase. Per exemple: Wir müssen früh aufräumen (hem d'endreçar aviat)."
+    ],
+    "table": {
+     "head": [
+      "Prefix",
+      "Exemple en alemany",
+      "Traducció al català"
+     ],
+     "rows": [
+      [
+       "auf-",
+       "aufstehen",
+       "llevar-se"
+      ],
+      [
+       "an-",
+       "anrufen",
+       "trucar"
+      ],
+      [
+       "ein-",
+       "einkaufen",
+       "comprar, fer la compra"
+      ],
+      [
+       "aus-",
+       "ausgehen",
+       "sortir"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich stehe jeden Tag um sieben Uhr auf.",
+      "Em llevo cada dia a les set."
+     ],
+     [
+      "Mach bitte das Licht an!",
+      "Encén el llum, si us plau!"
+     ],
+     [
+      "Wann kommt dein Zug an?",
+      "Quan arriba el teu tren?"
+     ],
+     [
+      "Er kauft im Supermarkt ein.",
+      "Fa la compra al supermercat."
+     ],
+     [
+      "Wir machen das Fenster auf.",
+      "Obrim la finestra."
+     ],
+     [
+      "Sie räumt am Sonntag ihr Zimmer auf.",
+      "Diumenge endreça la seva habitació."
+     ],
+     [
+      "Ruf mich heute Abend an!",
+      "Truca'm aquest vespre!"
+     ]
+    ]
+   }
   },
   {
    "title": "Прийменники зі знахідним і давальним відмінками",
@@ -565,7 +1034,64 @@
      "Nach der Arbeit gehe ich nach Hause.",
      "Після роботи я йду додому."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Preposicions amb acusatiu i amb datiu",
+    "summary": "Aprendràs a fer servir les preposicions alemanyes que demanen acusatiu o datiu.",
+    "paragraphs": [
+     "Algunes preposicions alemanyes sempre demanen o l'acusatiu o el datiu. Les d'acusatiu (Akkusativ) són durch, für, gegen, ohne i um: després d'elles, l'article masculí der passa a den.",
+     "Les preposicions de datiu (Dativ) són aus, außer, bei, mit, nach, seit, von i zu: després d'elles, der passa a dem (masculí i neutre) i die passa a der (femení). Sovint indiquen lloc o procedència.",
+     "No hi ha excepcions, però cal aprendre bé les dues llistes. A la llengua parlada, la preposició i l'article definit sovint es contrauen, com «al» o «del» en català: zu dem fa zum, von dem fa vom i zu der fa zur."
+    ],
+    "table": {
+     "head": [
+      "Cas",
+      "Preposicions",
+      "Exemple en alemany",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "Akkusativ",
+       "für, ohne, durch",
+       "Das Buch ist für den Lehrer.",
+       "El llibre és per al professor."
+      ],
+      [
+       "Dativ",
+       "mit, nach, bei",
+       "Ich fahre mit dem Bus.",
+       "Vaig amb autobús."
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich gehe ohne meinen Freund ins Kino.",
+      "Vaig al cine sense el meu amic."
+     ],
+     [
+      "Das Geschenk ist für dich.",
+      "El regal és per a tu."
+     ],
+     [
+      "Wir fahren durch die schöne Stadt.",
+      "Passem per la bonica ciutat."
+     ],
+     [
+      "Er kommt gerade aus dem Büro.",
+      "Ara mateix ve de l'oficina."
+     ],
+     [
+      "Ich fahre mit dem Bus zur Arbeit.",
+      "Vaig a la feina amb autobús."
+     ],
+     [
+      "Nach der Arbeit gehe ich nach Hause.",
+      "Després de la feina me'n vaig a casa."
+     ]
+    ]
+   }
   }
  ],
  "phonetics": [
@@ -593,7 +1119,32 @@
      "Straße",
      "вулиця"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Umlauts i ß",
+    "paragraphs": [
+     "La ä sona com la e oberta catalana ([ɛ]); la ö, com una e amb els llavis arrodonits ([ø] o [œ]); la ü, com una i amb els llavis posats per dir u ([y]). Aquests dos últims sons no existeixen en català central, però sí en francès (peu, lune).",
+     "La ß (eszett) és una [s] sorda després d'una vocal llarga o d'un diftong: Straße, groß. Després d'una vocal breu s'escriu ss: Kuss."
+    ],
+    "examples": [
+     [
+      "schön",
+      "bonic"
+     ],
+     [
+      "müde",
+      "cansat"
+     ],
+     [
+      "Mädchen",
+      "noia"
+     ],
+     [
+      "Straße",
+      "carrer"
+     ]
+    ]
+   }
   },
   {
    "title": "Ch, w, z і ei / ie",
@@ -624,7 +1175,37 @@
      "mein – Liebe",
      "мій – любов"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Ch, w, z i ei / ie",
+    "paragraphs": [
+     "La ch després de a, o, u, au sona com una [x] gutural, semblant a la j castellana (Buch, ach); després de les altres vocals i de consonant és una [ç] suau, com una i xiuxiuejada (ich, Milch).",
+     "La w es llegeix [v], com la v del valencià o del balear (Wasser); la v, gairebé sempre com [f] (Vater); i la z, com [ts], igual que la tz catalana de «dotze» (Zeit).",
+     "Ei sona [aɪ], com «ai» (mein), i ie és una [iː] llarga (Liebe)."
+    ],
+    "examples": [
+     [
+      "Buch",
+      "llibre"
+     ],
+     [
+      "ich",
+      "jo"
+     ],
+     [
+      "Wasser",
+      "aigua"
+     ],
+     [
+      "Zeit",
+      "temps"
+     ],
+     [
+      "mein – Liebe",
+      "meu – amor"
+     ]
+    ]
+   }
   },
   {
    "title": "Оглушення в кінці слова",
@@ -641,7 +1222,23 @@
      "der Tag – die Tage",
      "день – дні"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "L'ensordiment final",
+    "paragraphs": [
+     "Les sonores b, d, g a final de paraula o de síl·laba es pronuncien sordes, igual que en català (verd, tard): Hund [hʊnt], Tag [taːk], gelb [gɛlp]. Quan les segueix una vocal tornen a ser sonores: Hunde [ˈhʊndə], Tage."
+    ],
+    "examples": [
+     [
+      "der Hund – die Hunde",
+      "gos – gossos"
+     ],
+     [
+      "der Tag – die Tage",
+      "dia – dies"
+     ]
+    ]
+   }
   }
  ],
  "conjugator": [
@@ -689,6 +1286,48 @@
       "waren"
      ]
     ]
+   },
+   "ca": {
+    "title": "sein – ser, estar",
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum"
+     ],
+     "rows": [
+      [
+       "ich",
+       "bin",
+       "war"
+      ],
+      [
+       "du",
+       "bist",
+       "warst"
+      ],
+      [
+       "er / sie / es",
+       "ist",
+       "war"
+      ],
+      [
+       "wir",
+       "sind",
+       "waren"
+      ],
+      [
+       "ihr",
+       "seid",
+       "wart"
+      ],
+      [
+       "sie / Sie",
+       "sind",
+       "waren"
+      ]
+     ]
+    }
    }
   },
   {
@@ -735,6 +1374,48 @@
       "hatten"
      ]
     ]
+   },
+   "ca": {
+    "title": "haben – tenir, haver",
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum"
+     ],
+     "rows": [
+      [
+       "ich",
+       "habe",
+       "hatte"
+      ],
+      [
+       "du",
+       "hast",
+       "hattest"
+      ],
+      [
+       "er / sie / es",
+       "hat",
+       "hatte"
+      ],
+      [
+       "wir",
+       "haben",
+       "hatten"
+      ],
+      [
+       "ihr",
+       "habt",
+       "hattet"
+      ],
+      [
+       "sie / Sie",
+       "haben",
+       "hatten"
+      ]
+     ]
+    }
    }
   },
   {
@@ -789,6 +1470,55 @@
       "haben gemacht"
      ]
     ]
+   },
+   "ca": {
+    "title": "machen – fer (verb regular)",
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mache",
+       "machte",
+       "habe gemacht"
+      ],
+      [
+       "du",
+       "machst",
+       "machtest",
+       "hast gemacht"
+      ],
+      [
+       "er / sie / es",
+       "macht",
+       "machte",
+       "hat gemacht"
+      ],
+      [
+       "wir",
+       "machen",
+       "machten",
+       "haben gemacht"
+      ],
+      [
+       "ihr",
+       "macht",
+       "machtet",
+       "habt gemacht"
+      ],
+      [
+       "sie / Sie",
+       "machen",
+       "machten",
+       "haben gemacht"
+      ]
+     ]
+    }
    }
   },
   {
@@ -846,6 +1576,58 @@
       "sind gegangen"
      ]
     ]
+   },
+   "ca": {
+    "title": "gehen – anar (verb irregular)",
+    "paragraphs": [
+     "Els verbs de moviment formen el Perfekt amb sein, no amb haben: ich bin gegangen (he anat)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "gehe",
+       "ging",
+       "bin gegangen"
+      ],
+      [
+       "du",
+       "gehst",
+       "gingst",
+       "bist gegangen"
+      ],
+      [
+       "er / sie / es",
+       "geht",
+       "ging",
+       "ist gegangen"
+      ],
+      [
+       "wir",
+       "gehen",
+       "gingen",
+       "sind gegangen"
+      ],
+      [
+       "ihr",
+       "geht",
+       "gingt",
+       "seid gegangen"
+      ],
+      [
+       "sie / Sie",
+       "gehen",
+       "gingen",
+       "sind gegangen"
+      ]
+     ]
+    }
    }
   }
  ],
@@ -920,7 +1702,78 @@
      "Leider habe ich nicht bestanden.",
      "На жаль, я не склав."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "L'examen Goethe-Zertifikat A2 Fit in Deutsch 2: com està organitzat",
+    "summary": "Sabràs de quines parts consta l'examen A2, quant dura cadascuna i quants punts cal treure.",
+    "paragraphs": [
+     "Goethe-Zertifikat A2 Fit in Deutsch 2 és un examen del Goethe-Institut per a joves de 12 a 16 anys que han acabat el nivell A2. Per als adults hi ha un examen a part, el Goethe-Zertifikat A2; té una estructura semblant, però abans d'inscriure't comprova'n el format actual al web goethe.de.",
+     "L'examen té una part escrita (90 minuts) i una part oral (uns 15 minuts). La part escrita consta de comprensió lectora, comprensió auditiva i expressió escrita, 30 minuts cadascuna. La part oral es fa en parella amb un altre candidat.",
+     "Cadascuna de les quatre habilitats val fins a 25 punts, 100 en total. L'examen s'aprova amb un mínim de 60 punts: a la part escrita calen almenys 45 de 75, i a l'oral almenys 15 de 25. A partir de 90 punts la nota és sehr gut, de 80 gut, de 70 befriedigend i de 60 ausreichend.",
+     "No es permeten diccionaris ni telèfons. Si acabes abans, queda't a l'aula i rellegeix les respostes i els textos: així és més fàcil trobar errors petits en les terminacions i l'ordre de les paraules.",
+     "A les lliçons següents del curs analitzarem cada part de l'examen: què s'hi ha de fer, com actuar i quines expressions et seran útils. El Goethe-Institut publica al seu web un model d'examen oficial gratuït (Modellsatz)."
+    ],
+    "table": {
+     "head": [
+      "Part",
+      "Tasques",
+      "Temps",
+      "Punts"
+     ],
+     "rows": [
+      [
+       "Lesen",
+       "4 parts, 20 preguntes",
+       "30 minuts",
+       "25"
+      ],
+      [
+       "Hören",
+       "4 parts, 20 preguntes",
+       "30 minuts",
+       "25"
+      ],
+      [
+       "Schreiben",
+       "2 textos",
+       "30 minuts",
+       "25"
+      ],
+      [
+       "Sprechen",
+       "3 parts, en parella",
+       "uns 15 minuts",
+       "25"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich mache im Juni die Prüfung A2.",
+      "Faig l'examen A2 al juny."
+     ],
+     [
+      "Die schriftliche Prüfung dauert neunzig Minuten.",
+      "L'examen escrit dura noranta minuts."
+     ],
+     [
+      "Die mündliche Prüfung macht man zu zweit.",
+      "L'examen oral es fa en parella."
+     ],
+     [
+      "Wörterbücher sind nicht erlaubt.",
+      "Els diccionaris no estan permesos."
+     ],
+     [
+      "Ich habe die Prüfung bestanden!",
+      "He aprovat l'examen!"
+     ],
+     [
+      "Leider habe ich nicht bestanden.",
+      "Malauradament no he aprovat."
+     ]
+    ]
+   }
   },
   {
    "title": "Читання на іспиті A2 (Lesen)",
@@ -1005,7 +1858,87 @@
      "Ich habe noch keine Zeit gehabt, dir zu schreiben.",
      "У мене ще не було часу тобі написати."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "La comprensió lectora a l'examen A2 (Lesen)",
+    "summary": "Els quatre tipus de text de la part Lesen i una manera de llegir per acabar a temps en 30 minuts.",
+    "paragraphs": [
+     "La part Lesen té quatre tasques de cinc preguntes. La primera: es llegeix un article de revista i es tria la resposta correcta entre tres (a, b o c); les preguntes segueixen l'ordre del text. La segona: en una taula o un programa (un horari, un plànol de plantes, el programa d'una festa) cal trobar una dada concreta; aquí no hi ha cap ordre, i l'opció c sovint vol dir «una altra planta» o «una altra hora».",
+     "La tercera tasca: un correu personal a un amic amb cinc preguntes de tres opcions, també en l'ordre del text. La quarta: sis anuncis breus i la descripció de persones que busquen alguna cosa. Per a cada persona cal trobar un anunci; un anunci ja s'ha fet servir a l'exemple, i per a una persona no n'hi ha cap d'adequat: llavors es marca X.",
+     "No tradueixis el text paraula per paraula. Primer llegeix la pregunta, després busca al text el lloc on se'n parla i llegeix només aquell tros amb atenció. Les preguntes sovint diuen el mateix amb altres paraules: al text Fahrrad, a l'opció Rad; al text nicht teuer, a l'opció günstig.",
+     "Compte amb els paranys: al text pot sortir una paraula de l'opció equivocada, però negada o referida a una altra persona. Fixa't en nicht, kein, nur, erst, schon, noch, en els dies de la setmana i les hores. I en les plantes: com en català, la planta baixa (Erdgeschoss) no es compta, de manera que im zweiten Stock és el nostre segon pis.",
+     "A la quarta tasca, subratlla a cada descripció la condició principal (preu, dia, edat, lloc) i comprova els anuncis a partir d'ella. Comença per les persones més fàcils i deixa la més difícil per al final."
+    ],
+    "table": {
+     "head": [
+      "Al text",
+      "A la pregunta",
+      "Significat"
+     ],
+     "rows": [
+      [
+       "kostenlos",
+       "gratis / man muss nichts bezahlen",
+       "gratuït"
+      ],
+      [
+       "am Wochenende",
+       "am Samstag oder Sonntag",
+       "el cap de setmana"
+      ],
+      [
+       "geschlossen",
+       "nicht geöffnet",
+       "tancat"
+      ],
+      [
+       "im Erdgeschoss",
+       "unten, im EG",
+       "a la planta baixa"
+      ],
+      [
+       "ab 18 Jahren",
+       "nur für Erwachsene",
+       "només per a adults"
+      ],
+      [
+       "nicht weit vom Bahnhof",
+       "in der Nähe vom Bahnhof",
+       "a prop de l'estació"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Das Museum ist montags geschlossen.",
+      "El museu tanca els dilluns."
+     ],
+     [
+      "Der Eintritt ist für Kinder frei.",
+      "L'entrada és gratuïta per als nens."
+     ],
+     [
+      "Die Kurse beginnen erst im Oktober.",
+      "Els cursos no comencen fins a l'octubre."
+     ],
+     [
+      "Die Bibliothek ist im zweiten Stock.",
+      "La biblioteca és al segon pis."
+     ],
+     [
+      "Wir suchen eine Wohnung mit Balkon.",
+      "Busquem un pis amb balcó."
+     ],
+     [
+      "Das Angebot gilt nur bis Freitag.",
+      "L'oferta només és vàlida fins divendres."
+     ],
+     [
+      "Ich habe noch keine Zeit gehabt, dir zu schreiben.",
+      "Encara no he tingut temps d'escriure't."
+     ]
+    ]
+   }
   },
   {
    "title": "Аудіювання на іспиті A2 (Hören)",
@@ -1078,7 +2011,76 @@
      "Die Apotheke hat bis neunzehn Uhr geöffnet.",
      "Аптека працює до дев'ятнадцятої години."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "La comprensió auditiva a l'examen A2 (Hören)",
+    "summary": "Què se sent a les quatre parts de Hören, quantes vegades i com preparar-se per a cada enregistrament.",
+    "paragraphs": [
+     "La part Hören té quatre tasques de cinc preguntes. La primera: cinc enregistraments breus (avisos, el temps, missatges al contestador), cadascun se sent dues vegades; per a cadascun hi ha una pregunta amb tres opcions.",
+     "La segona: una conversa més llarga entre coneguts, que se sent només una vegada. S'hi donen uns quants dibuixos i, per a cada pregunta, cal triar el dibuix adequat. Les preguntes segueixen l'ordre de la conversa. La tercera: cinc diàlegs breus en situacions quotidianes, cadascun se sent una vegada, i les opcions de resposta són dibuixos; sovint l'enregistrament esmenta les tres coses, així que escolta quina respon la pregunta.",
+     "La quarta: una entrevista més llarga, per exemple de la ràdio, se sent dues vegades; hi ha cinc afirmacions a les quals es respon Ja o Nein.",
+     "Abans de cada enregistrament hi ha uns segons per llegir la tasca. Aprofita'ls: subratlla les paraules clau (qui, quan, on, quant) i pensa quines paraules pots sentir. A la primera escolta marca la resposta, a la segona comprova-la.",
+     "El parany més habitual: algú primer diu una cosa i després canvia d'opinió. Escolta les paraules que canvien el sentit: aber, doch, lieber, nein, leider, nicht mehr. Si se t'escapa una resposta, no t'hi encallis: marca l'opció més probable i continua escoltant."
+    ],
+    "table": {
+     "head": [
+      "Expressió",
+      "Què vol dir a l'enregistrament"
+     ],
+     "rows": [
+      [
+       "Doch lieber am Dienstag.",
+       "la persona canvia de decisió: la resposta bona és la segona"
+      ],
+      [
+       "Nicht um acht, sondern um halb neun.",
+       "l'hora correcta va darrere de sondern"
+      ],
+      [
+       "Das ist leider ausverkauft.",
+       "ja no en queda"
+      ],
+      [
+       "Der Zug hat zehn Minuten Verspätung.",
+       "el tren arriba deu minuts tard"
+      ],
+      [
+       "Bitte rufen Sie zurück.",
+       "et demanen que tornis la trucada"
+      ],
+      [
+       "Ich nehme doch das andere.",
+       "la persona tria l'altra opció"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Morgen wird es sonnig, aber am Nachmittag regnet es.",
+      "Demà farà sol, però a la tarda plourà."
+     ],
+     [
+      "Wir treffen uns nicht vor dem Kino, sondern im Café.",
+      "No quedem davant del cine, sinó al cafè."
+     ],
+     [
+      "Ich wollte das rote Hemd, aber ich nehme lieber das blaue.",
+      "Volia la camisa vermella, però m'estimo més la blava."
+     ],
+     [
+      "Achtung, der Zug nach Köln fährt heute von Gleis vier.",
+      "Atenció, el tren cap a Colònia surt avui de la via quatre."
+     ],
+     [
+      "Hallo, hier ist Anna. Ruf mich bitte heute Abend an.",
+      "Hola, sóc l'Anna. Truca'm aquest vespre, si us plau."
+     ],
+     [
+      "Die Apotheke hat bis neunzehn Uhr geöffnet.",
+      "La farmàcia és oberta fins a les set del vespre."
+     ]
+    ]
+   }
   },
   {
    "title": "Письмо 1: коротке повідомлення другові",
@@ -1158,7 +2160,83 @@
      "Bis gleich! Max",
      "До зустрічі! Макс"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Expressió escrita 1: un missatge breu a un amic",
+    "summary": "Com escriure un missatge de 20 a 30 paraules amb la forma du i respondre els tres punts de la tasca.",
+    "paragraphs": [
+     "La primera tasca de la part Schreiben: un missatge breu (SMS, xat) a una persona de la teva edat, un amic o un company de classe. Ha de tenir de 20 a 30 paraules i s'escriu amb du. La tasca té tres punts, per exemple: donar una notícia, explicar el motiu, proposar alguna cosa. Cal desenvolupar cada punt almenys amb una frase; si no, perds punts.",
+     "En un missatge, la salutació i la signatura no són obligatòries, però un Hallo Tom! breu al principi i un Bis bald! amb el teu nom al final fan que el text sembli natural. Les frases són curtes, però lligades entre si: t'ajudaran und, aber, denn, deshalb, dann.",
+     "Com treballar: llegeix la tasca i numera els tres punts; escriu per a cadascun una frase senzilla; uneix-les amb connectors; compta les paraules. Calcula de 10 a 15 minuts per a aquesta tasca.",
+     "Revisa: el verb en segona posició, després de weil i dass el verb al final, cada frase comença amb majúscula i els substantius també. No copiïs les frases de la tasca literalment: digues-les amb les teves paraules.",
+     "Exemple de tasca (propi): has quedat amb el teu amic Jonas a les sis davant del cine, però arribaràs tard. Escriu-li que faràs tard, explica per què i proposa trobar-vos en un altre lloc. A sota, als exemples, tens una resposta possible."
+    ],
+    "table": {
+     "head": [
+      "Punt de la tasca",
+      "Expressió en alemany",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "avisar",
+       "Ich komme zwanzig Minuten später.",
+       "Arribaré vint minuts més tard."
+      ],
+      [
+       "explicar",
+       "Meine S-Bahn steht seit zehn Minuten.",
+       "El meu tren de rodalies fa deu minuts que està aturat."
+      ],
+      [
+       "proposar",
+       "Treffen wir uns lieber direkt im Café?",
+       "I si quedem directament al cafè?"
+      ],
+      [
+       "demanar",
+       "Kannst du schon die Karten kaufen?",
+       "Pots anar comprant les entrades?"
+      ],
+      [
+       "disculpar-se",
+       "Sorry, das tut mir leid!",
+       "Perdona, ho sento!"
+      ],
+      [
+       "acomiadar-se",
+       "Bis gleich! Max",
+       "Fins ara! Max"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Hallo Jonas, ich schaffe es leider nicht um sechs.",
+      "Hola, Jonas, malauradament no arribaré a les sis."
+     ],
+     [
+      "Meine S-Bahn steht, es gibt ein Problem mit dem Zug.",
+      "El meu tren de rodalies està aturat, hi ha un problema amb el tren."
+     ],
+     [
+      "Ich bin erst um Viertel nach sechs da.",
+      "No hi seré fins a un quart de set."
+     ],
+     [
+      "Wollen wir uns im Café neben dem Kino treffen? Dort ist es warm.",
+      "I si quedem al cafè que hi ha al costat del cine? Allà s'hi està calent."
+     ],
+     [
+      "Kannst du mir bitte dein Ladekabel bis Freitag leihen?",
+      "Em pots deixar el carregador fins divendres, si us plau?"
+     ],
+     [
+      "Bis gleich! Max",
+      "Fins ara! Max"
+     ]
+    ]
+   }
   },
   {
    "title": "Письмо 2: лист у формі Sie",
@@ -1238,7 +2316,83 @@
      "Viele Grüße, Olga Petrenko",
      "З найкращими побажаннями, Ольга Петренко"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Expressió escrita 2: un correu de vostè (Sie)",
+    "summary": "Un correu semiformal de 30 a 40 paraules: salutació, els tres punts de la tasca i un comiat cortès.",
+    "paragraphs": [
+     "La segona tasca de la part Schreiben: un correu (E-Mail) a una persona més gran que coneixes, per exemple un professor, un veí o el responsable d'un curs. Ha de tenir de 30 a 40 paraules i s'escriu de vostè (Sie). També hi ha tres punts, i cal desenvolupar-los tots. Calcula de 15 a 20 minuts per a aquesta tasca.",
+     "Salutació: Liebe Frau Klein, / Lieber Herr Braun, si coneixes bé la persona; Sehr geehrte Frau Klein, / Sehr geehrter Herr Braun, més formal. Després de la coma, la línia següent comença amb minúscula. Comiat: Viele Grüße o Mit freundlichen Grüßen, i a sota el nom i el cognom.",
+     "Recorda la forma Sie: Sie i Ihnen s'escriuen amb majúscula, i el verb va en la forma del plural (Können Sie…?, Haben Sie…?). Al final queda bé donar les gràcies: Vielen Dank im Voraus.",
+     "Les frases del correu són més llargues que les d'un missatge: t'ajudaran weil, dass, wenn, ob. No oblidis que després d'aquests connectors el verb va al final: …, weil ich krank bin.",
+     "Exemple de tasca (propi): dijous no podràs anar a la classe d'alemany. Escriu a la senyora Klein: disculpa't, explica el motiu i pregunta pels deures. A sota, als exemples, tens frases per a aquest correu."
+    ],
+    "table": {
+     "head": [
+      "Part del correu",
+      "Expressió en alemany",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "salutació",
+       "Liebe Frau Klein,",
+       "Benvolguda senyora Klein,"
+      ],
+      [
+       "salutació formal",
+       "Sehr geehrter Herr Braun,",
+       "Distingit senyor Braun,"
+      ],
+      [
+       "disculpa",
+       "Es tut mir leid, aber ich kann am Donnerstag nicht kommen.",
+       "Ho sento, però dijous no podré venir."
+      ],
+      [
+       "pregunta",
+       "Können Sie mir bitte sagen, welche Hausaufgaben wir haben?",
+       "Em podria dir, si us plau, quins deures tenim?"
+      ],
+      [
+       "agraïment",
+       "Vielen Dank im Voraus.",
+       "Moltes gràcies per endavant."
+      ],
+      [
+       "comiat",
+       "Mit freundlichen Grüßen",
+       "Atentament"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Liebe Frau Klein, leider kann ich am Donnerstag nicht zum Kurs kommen.",
+      "Benvolguda senyora Klein, malauradament dijous no podré venir al curs."
+     ],
+     [
+      "Ich habe einen Termin beim Arzt.",
+      "Tinc hora al metge."
+     ],
+     [
+      "Können Sie mir bitte die Hausaufgaben schicken?",
+      "Em podria enviar els deures, si us plau?"
+     ],
+     [
+      "Ich möchte fragen, ob der Kurs im Mai weitergeht.",
+      "Voldria preguntar si el curs continua al maig."
+     ],
+     [
+      "Ich freue mich auf Ihre Antwort.",
+      "Espero la seva resposta."
+     ],
+     [
+      "Viele Grüße, Olga Petrenko",
+      "Salutacions cordials, Olga Petrenko"
+     ]
+    ]
+   }
   },
   {
    "title": "Говоріння 1: запитання за картками",
@@ -1319,7 +2473,83 @@
      "Nein, aber ich möchte gern einen Hund haben.",
      "Ні, але я дуже хотів би мати собаку."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Expressió oral 1: preguntes a partir de targetes",
+    "summary": "Com fer una pregunta a partir d'una sola paraula d'una targeta i respondre breument les preguntes del company.",
+    "paragraphs": [
+     "La primera part de l'examen oral: les presentacions. Sobre la taula hi ha targetes amb una sola paraula, per exemple Wohnort, Geburtstag, Sport, Sprachen. El candidat agafa unes quantes targetes i, per a cadascuna, fa una pregunta al company, que respon. Després es canvien els papers.",
+     "D'una sola paraula es pot fer una pregunta de dues maneres: amb partícula interrogativa (Wo wohnst du?) o sense, i llavors el verb va primer (Treibst du Sport?). Totes dues són correctes. Fes les preguntes amb du si el company té la teva edat.",
+     "Respon amb una frase completa i afegeix-hi un detall: no només Ja, sinó Ja, ich spiele zweimal pro Woche Tennis. En aquesta part es puntuen tant les preguntes com les respostes.",
+     "Si no has entès la pregunta, demana que te la repeteixin: Wie bitte? Kannst du das noch einmal sagen? És normal i no baixa la nota.",
+     "Practica a casa: escriu vint paraules en paperets sobre la casa, la família, els estudis, la feina, el temps lliure i el menjar, i per a cadascuna fes una pregunta en veu alta."
+    ],
+    "table": {
+     "head": [
+      "Targeta",
+      "Pregunta",
+      "Resposta possible"
+     ],
+     "rows": [
+      [
+       "Wohnort",
+       "Wo wohnst du?",
+       "Ich wohne in Lwiw, im Zentrum."
+      ],
+      [
+       "Geburtstag",
+       "Wann hast du Geburtstag?",
+       "Im März, am zwölften."
+      ],
+      [
+       "Sprachen",
+       "Welche Sprachen sprichst du?",
+       "Ukrainisch, Englisch und ein bisschen Deutsch."
+      ],
+      [
+       "Sport",
+       "Treibst du Sport?",
+       "Ja, ich gehe oft schwimmen."
+      ],
+      [
+       "Familie",
+       "Hast du Geschwister?",
+       "Ja, ich habe eine Schwester."
+      ],
+      [
+       "Essen",
+       "Was isst du gern?",
+       "Ich esse gern Pizza und Salat."
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Wie lange lernst du schon Deutsch?",
+      "Quant de temps fa que aprens alemany?"
+     ],
+     [
+      "Ich lerne seit einem Jahr Deutsch.",
+      "Fa un any que aprenc alemany."
+     ],
+     [
+      "Was machst du in deiner Freizeit?",
+      "Què fas en el teu temps lliure?"
+     ],
+     [
+      "Wie bitte? Kannst du das noch einmal sagen?",
+      "Com dius? Ho pots tornar a dir?"
+     ],
+     [
+      "Hast du ein Haustier?",
+      "Tens cap animal de companyia?"
+     ],
+     [
+      "Nein, aber ich möchte gern einen Hund haben.",
+      "No, però m'agradaria molt tenir un gos."
+     ]
+    ]
+   }
   },
   {
    "title": "Говоріння 2: розповідь про себе",
@@ -1399,7 +2629,83 @@
      "Deshalb lerne ich jeden Tag ein bisschen Deutsch.",
      "Тому я щодня трохи вчу німецьку."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Expressió oral 2: parlar de tu",
+    "summary": "Com explicar de manera lligada coses de la teva vida a partir d'una targeta amb una pregunta i quatre pistes.",
+    "paragraphs": [
+     "La segona part de l'examen oral: un monòleg breu. Cada candidat rep una targeta amb un tema en forma de pregunta (per exemple, Was machst du am Abend?) i quatre pistes al voltant. Tens uns segons per pensar; després parles, i l'examinador et fa una o dues preguntes.",
+     "Digues almenys una o dues frases per a cada pista. L'explicació ha de sonar com un tot, no com quatre respostes separades: lliga les idees amb zuerst, dann, danach, am Wochenende, manchmal, meistens, aber, deshalb.",
+     "Parla de tu de manera concreta: on, quan, amb qui, per què. Una frase com Ich gehe gern ins Kino, weil ich Filme mag demostra que saps construir oracions compostes.",
+     "No aprenguis textos llargs de memòria: l'examinador se n'adona i et farà una pregunta incòmoda. Val més aprendre els connectors i tres o quatre expressions per als temes habituals: l'habitatge, els estudis o la feina, el temps lliure, les compres, les festes, les vacances, els plans.",
+     "Practica amb un temporitzador: un minut per targeta. Enregistra't amb el telèfon i escolta on t'atures."
+    ],
+    "table": {
+     "head": [
+      "Pista",
+      "Expressió en alemany",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "quan?",
+       "Meistens am Wochenende.",
+       "Normalment el cap de setmana."
+      ],
+      [
+       "amb qui?",
+       "Mit meiner Freundin oder allein.",
+       "Amb la meva amiga o sol."
+      ],
+      [
+       "on?",
+       "Bei mir zu Hause oder im Park.",
+       "A casa meva o al parc."
+      ],
+      [
+       "per què?",
+       "Weil es mir Spaß macht.",
+       "Perquè m'agrada."
+      ],
+      [
+       "cada quant?",
+       "Zweimal pro Woche.",
+       "Dues vegades per setmana."
+      ],
+      [
+       "plans",
+       "Nächstes Jahr möchte ich…",
+       "L'any que ve vull…"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Am Abend koche ich zuerst und dann lese ich ein bisschen.",
+      "Al vespre primer cuino i després llegeixo una mica."
+     ],
+     [
+      "Am Wochenende treffe ich meistens meine Freunde.",
+      "El cap de setmana normalment quedo amb els amics."
+     ],
+     [
+      "Ich kaufe meine Kleidung lieber im Internet, weil es billiger ist.",
+      "M'estimo més comprar la roba per internet, perquè és més barat."
+     ],
+     [
+      "Meine Wohnung ist klein, aber sie hat einen schönen Balkon.",
+      "El meu pis és petit, però té un balcó bonic."
+     ],
+     [
+      "Im Sommer möchte ich ans Meer fahren.",
+      "A l'estiu vull anar a la platja."
+     ],
+     [
+      "Deshalb lerne ich jeden Tag ein bisschen Deutsch.",
+      "Per això cada dia estudio una mica d'alemany."
+     ]
+    ]
+   }
   },
   {
    "title": "Говоріння 3: домовитися про спільну справу",
@@ -1479,7 +2785,83 @@
      "Ich bringe die Eier mit und du kaufst das Mehl.",
      "Я принесу яйця, а ти купиш борошно."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Expressió oral 3: posar-se d'acord per fer una cosa junts",
+    "summary": "Com proposar, acceptar i refusar per trobar amb el company un moment per fer una cosa junts.",
+    "paragraphs": [
+     "La tercera part de l'examen oral: un diàleg. Tots dos candidats tenen el full d'agenda d'un dia amb ocupacions diferents, i junts han de trobar una estona lliure per fer una cosa plegats, per exemple anar al cine o ajudar un amic a fer la mudança. El company no veu el teu full.",
+     "La conversa va per torns: un proposa una hora, l'altre respon, explica per què i en proposa una altra. No acceptis de seguida: en aquesta part es puntua com proposes, com refuses donant un motiu i com reacciones al que diu el company.",
+     "Quan trobeu una hora comuna, poseu-vos d'acord en els detalls: on quedeu, què cal portar, qui fa què. Acaba la conversa amb un resum: Gut, dann treffen wir uns um vier am Bahnhof.",
+     "Has de saber dir les hores: um halb drei (a dos quarts de tres, és a dir, les 14.30), um Viertel nach vier (un quart de cinc, les 16.15), um Viertel vor sechs (tres quarts de sis, les 17.45). Com els quarts catalans, halb drei es compta cap a l'hora següent: és «mitja hora cap a les tres». Per a les parts del dia hi ha am Vormittag, am Mittag, am Nachmittag, am Abend.",
+     "A la taula tens expressions per proposar, acceptar i refusar. Practica amb un amic: cadascú fa la seva agenda del dia i busqueu una hora en comú."
+    ],
+    "table": {
+     "head": [
+      "Objectiu",
+      "Expressió en alemany",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "proposar",
+       "Wie wäre es um zehn Uhr?",
+       "Què et sembla a les deu?"
+      ],
+      [
+       "proposar",
+       "Können wir uns am Nachmittag treffen?",
+       "Podem quedar a la tarda?"
+      ],
+      [
+       "acceptar",
+       "Ja, das passt mir gut.",
+       "Sí, em va bé."
+      ],
+      [
+       "refusar",
+       "Um zehn kann ich leider nicht, da habe ich einen Termin.",
+       "A les deu no puc, tinc una cita."
+      ],
+      [
+       "proposar una altra cosa",
+       "Und um zwölf? Hast du da Zeit?",
+       "I a les dotze? Tens temps?"
+      ],
+      [
+       "resumir",
+       "Gut, dann machen wir das so.",
+       "D'acord, doncs ho fem així."
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Wir wollen am Samstag zusammen einen Kuchen backen. Wann hast du Zeit?",
+      "Dissabte volem fer un pastís junts. Quan tens temps?"
+     ],
+     [
+      "Am Vormittag gehe ich einkaufen.",
+      "Al matí vaig a comprar."
+     ],
+     [
+      "Um halb drei habe ich leider Sport.",
+      "A dos quarts de tres, malauradament, tinc esport."
+     ],
+     [
+      "Wie wäre es um fünf? Da bin ich frei.",
+      "Què et sembla a les cinc? Llavors estic lliure."
+     ],
+     [
+      "Super, das passt mir auch.",
+      "Perfecte, a mi també em va bé."
+     ],
+     [
+      "Ich bringe die Eier mit und du kaufst das Mehl.",
+      "Jo porto els ous i tu compres la farina."
+     ]
+    ]
+   }
   },
   {
    "title": "Іспити рівнів C1 і C2",
@@ -1488,7 +2870,15 @@
     "Goethe-Institut проводить іспити Goethe-Zertifikat C1 і Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. Вони перевіряють читання, аудіювання, письмо й усне мовлення.",
     "TestDaF і DSH – іспити для вступу до німецьких університетів; telc Deutsch C1 Hochschule теж приймають багато університетів.",
     "Тренажери письма й усного мовлення рівнів C1 і C2, як у каталанському розділі, з'являться тут пізніше; поки що курс готує до іспиту A2."
-   ]
+   ],
+   "ca": {
+    "title": "Exàmens dels nivells C1 i C2",
+    "paragraphs": [
+     "El Goethe-Institut organitza els exàmens Goethe-Zertifikat C1 i Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. Avaluen la comprensió lectora, la comprensió auditiva, l'expressió escrita i l'expressió oral.",
+     "TestDaF i DSH són exàmens per entrar a les universitats alemanyes; moltes universitats també accepten el telc Deutsch C1 Hochschule.",
+     "Els entrenadors d'expressió escrita i oral dels nivells C1 i C2, com els de la secció de català, arribaran més endavant; de moment el curs prepara per a l'examen A2."
+    ]
+   }
   }
  ]
 }

@@ -51,7 +51,57 @@
      "Je bois de l'eau.",
      "Я п'ю воду."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els articles",
+    "paragraphs": [
+     "El francès té dos gèneres, masculí i femení, i davant del substantiu gairebé sempre hi ha un article, com en català.",
+     "Articles definits: le (masc.), la (fem.), l' (davant de vocal o h muda), les (plural). Indefinits: un, une, des.",
+     "L'article partitiu du, de la, de l' s'usa amb el que no es compta: du pain, de l'eau. El català no en té: diem «menjo pa», però en francès cal dir je mange du pain."
+    ],
+    "table": {
+     "head": [
+      "",
+      "Masculí",
+      "Femení",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Definit",
+       "le / l'",
+       "la / l'",
+       "les"
+      ],
+      [
+       "Indefinit",
+       "un",
+       "une",
+       "des"
+      ],
+      [
+       "Partitiu",
+       "du / de l'",
+       "de la / de l'",
+       "des"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "le livre, la table, l'ami",
+      "el llibre, la taula, l'amic"
+     ],
+     [
+      "un café et des croissants",
+      "un cafè i uns croissants"
+     ],
+     [
+      "Je bois de l'eau.",
+      "Bec aigua."
+     ]
+    ]
+   }
   },
   {
    "title": "Заперечення ne … pas",
@@ -72,7 +122,27 @@
      "Ce n'est pas grave.",
      "Нічого страшного."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "La negació ne … pas",
+    "paragraphs": [
+     "La negació té dues parts al voltant del verb: ne davant i pas darrere. Davant de vocal, ne es redueix a n'. A la llengua parlada, ne sovint es deixa caure. És semblant al «no... pas» del català: no ho sé pas."
+    ],
+    "examples": [
+     [
+      "Je ne parle pas allemand.",
+      "No parlo alemany."
+     ],
+     [
+      "Il n'aime pas le café.",
+      "No li agrada el cafè."
+     ],
+     [
+      "Ce n'est pas grave.",
+      "No és greu."
+     ]
+    ]
+   }
   },
   {
    "title": "Дієслова 1-ї групи на -er",
@@ -114,6 +184,44 @@
       "parlent"
      ]
     ]
+   },
+   "ca": {
+    "title": "Verbs del primer grup en -er",
+    "paragraphs": [
+     "El grup més gran de verbs francesos acaba en -er i es conjuga igual, com els verbs catalans en -ar. Les terminacions -e, -es, -ent sonen igual: no es pronuncien."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler"
+     ],
+     "rows": [
+      [
+       "je",
+       "parle"
+      ],
+      [
+       "tu",
+       "parles"
+      ],
+      [
+       "il / elle / on",
+       "parle"
+      ],
+      [
+       "nous",
+       "parlons"
+      ],
+      [
+       "vous",
+       "parlez"
+      ],
+      [
+       "ils / elles",
+       "parlent"
+      ]
+     ]
+    }
    }
   },
   {
@@ -201,7 +309,89 @@
      "Vous avez raison.",
      "Ви маєте рацію."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els verbs être i avoir en present",
+    "summary": "Aprendràs a fer servir être i avoir, els verbs francesos més importants, per descriure coses i expressar estats.",
+    "paragraphs": [
+     "Els verbs être i avoir són els més importants del francès, perquè s'usen sols i també per formar els temps compostos. Són irregulars, i per això cal aprendre de memòria les seves formes de present.",
+     "Être vol dir «ser» o «estar»: el francès no distingeix aquests dos verbs, i amb être es descriuen persones o coses, la nacionalitat, la professió i l'estat. L'edat s'expressa amb avoir, com en català: j'ai vingt ans (tinc vint anys). Avoir vol dir «tenir» i indica possessió.",
+     "En francès, el pronom subjecte no es pot ometre com en català: cal dir je suis, no només suis. Fixa't també en l'enllaç dels sons entre el pronom i les formes verbals que comencen per vocal: vous_êtes, ils_ont."
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "Être",
+      "Avoir"
+     ],
+     "rows": [
+      [
+       "Je",
+       "suis",
+       "ai"
+      ],
+      [
+       "Tu",
+       "es",
+       "as"
+      ],
+      [
+       "Il / Elle",
+       "est",
+       "a"
+      ],
+      [
+       "Nous",
+       "sommes",
+       "avons"
+      ],
+      [
+       "Vous",
+       "êtes",
+       "avez"
+      ],
+      [
+       "Ils / Elles",
+       "sont",
+       "ont"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je suis étudiant.",
+      "Sóc estudiant."
+     ],
+     [
+      "Tu es fatigué.",
+      "Estàs cansat."
+     ],
+     [
+      "Il est médecin.",
+      "És metge."
+     ],
+     [
+      "Nous sommes contents.",
+      "Estem contents."
+     ],
+     [
+      "J'ai une voiture.",
+      "Tinc cotxe."
+     ],
+     [
+      "Tu as un chat.",
+      "Tens un gat."
+     ],
+     [
+      "Elle a vingt ans.",
+      "Té vint anys."
+     ],
+     [
+      "Vous avez raison.",
+      "Té raó."
+     ]
+    ]
+   }
   },
   {
    "title": "Множина іменників та прикметників",
@@ -270,7 +460,71 @@
      "Ce sont des travaux difficiles.",
      "Це складні роботи."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El plural dels substantius i dels adjectius",
+    "summary": "Aprendràs a formar el plural dels substantius i adjectius francesos i a fer-los concordar.",
+    "paragraphs": [
+     "En francès, el plural dels substantius i dels adjectius normalment es forma afegint una s al singular, com en català. Però aquesta s gairebé mai no es pronuncia, de manera que d'oïda el plural sovint sona igual que el singular: la diferència la marca l'article o el pronom (le livre, les livres).",
+     "Els substantius i adjectius acabats en s, x o z en singular no canvien en plural. Les paraules en -al fan normalment -aux (un journal, des journaux), i les acabades en -eau i -eu afegeixen x (un chapeau, des chapeaux). Les excepcions s'han d'aprendre: un bal, des bals.",
+     "Els adjectius en plural també concorden amb el substantiu: prenen una s, i si l'adjectiu es refereix a diversos substantius de gènere diferent, preval el masculí plural, com en català."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Regla"
+     ],
+     "rows": [
+      [
+       "un livre",
+       "des livres",
+       "s'afegeix -s"
+      ],
+      [
+       "un prix",
+       "des prix",
+       "-s, -x, -z no canvien"
+      ],
+      [
+       "un journal",
+       "des journaux",
+       "-al passa a -aux"
+      ],
+      [
+       "un chapeau",
+       "des chapeaux",
+       "-eau, -eu afegeixen -x"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est un livre intéressant.",
+      "És un llibre interessant."
+     ],
+     [
+      "Ce sont des livres intéressants.",
+      "Són uns llibres interessants."
+     ],
+     [
+      "La fille est grande.",
+      "La noia és alta."
+     ],
+     [
+      "Les filles sont grandes.",
+      "Les noies són altes."
+     ],
+     [
+      "C'est un travail difficile.",
+      "És una feina difícil."
+     ],
+     [
+      "Ce sont des travaux difficiles.",
+      "Són unes feines difícils."
+     ]
+    ]
+   }
   },
   {
    "title": "Прикметники: узгодження та місце в реченні",
@@ -339,7 +593,71 @@
      "C'est un livre intéressant.",
      "Це цікава книга."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els adjectius: concordança i lloc a la frase",
+    "summary": "Aprendràs a fer concordar els adjectius francesos en gènere i nombre i a col·locar-los bé a la frase.",
+    "paragraphs": [
+     "En francès, els adjectius concorden en gènere i nombre amb el substantiu, com en català. La regla general: per formar el femení s'afegeix una e al masculí, i per al plural, una s. Si l'adjectiu masculí ja acaba en e, el femení no canvia.",
+     "La majoria d'adjectius francesos van darrere del substantiu, per exemple els de color, forma o nacionalitat. Però un grup petit d'adjectius molt freqüents va sempre davant: els que indiquen mida, edat, bellesa i quantitat (grand, petit, jeune, vieux, beau, bon).",
+     "Alguns adjectius tenen una forma masculina especial davant de substantius que comencen per vocal o h muda: beau passa a bel, nouveau a nouvel i vieux a vieil, perquè la pronúncia sigui més fluida."
+    ],
+    "table": {
+     "head": [
+      "Masculí",
+      "Femení",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "petit",
+       "petite",
+       "petit / petita"
+      ],
+      [
+       "grand",
+       "grande",
+       "gran"
+      ],
+      [
+       "content",
+       "contente",
+       "content / contenta"
+      ],
+      [
+       "français",
+       "française",
+       "francès / francesa"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est une grande maison.",
+      "És una casa gran."
+     ],
+     [
+      "Il a une petite voiture.",
+      "Té un cotxe petit."
+     ],
+     [
+      "C'est un homme intelligent.",
+      "És un home intel·ligent."
+     ],
+     [
+      "C'est une belle fleur.",
+      "És una flor bonica."
+     ],
+     [
+      "J'aime le vin rouge.",
+      "M'agrada el vi negre."
+     ],
+     [
+      "C'est un livre intéressant.",
+      "És un llibre interessant."
+     ]
+    ]
+   }
   },
   {
    "title": "Питання: est-ce que та інверсія",
@@ -375,7 +693,42 @@
      "Habitez-vous à Paris?",
      "Живете ви в Парижі?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les preguntes: est-ce que i la inversió",
+    "summary": "Aprendràs a fer preguntes en francès amb est-ce que i amb la inversió.",
+    "paragraphs": [
+     "En francès hi ha diverses maneres de fer una pregunta. La més senzilla a la llengua parlada és mantenir l'ordre normal de la frase i fer entonació interrogativa, com en català. Però per ser més clar, sovint es posa la fórmula est-ce que al principi d'una frase afirmativa.",
+     "Est-ce que no es tradueix: només indica que el que ve és una pregunta. Si la paraula següent comença per vocal o h muda, s'elideix i queda est-ce qu'.",
+     "L'altra manera és la inversió: el pronom subjecte va darrere del verb, unit amb un guionet. És més formal i s'usa sobretot per escrit o en situacions oficials."
+    ],
+    "examples": [
+     [
+      "Est-ce que tu parles français?",
+      "Parles francès?"
+     ],
+     [
+      "Parles-tu français?",
+      "Parles francès?"
+     ],
+     [
+      "Est-ce qu'il aime le chocolat?",
+      "Li agrada la xocolata?"
+     ],
+     [
+      "Aime-t-il le chocolat?",
+      "Li agrada la xocolata?"
+     ],
+     [
+      "Est-ce que vous habitez à Paris?",
+      "Viviu a París?"
+     ],
+     [
+      "Habitez-vous à Paris?",
+      "Viviu a París?"
+     ]
+    ]
+   }
   },
   {
    "title": "Неправильні дієслова: aller, faire, venir, prendre",
@@ -470,7 +823,95 @@
      "Vous faites du sport?",
      "Ви займаєтеся спортом?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Verbs irregulars: aller, faire, venir, prendre",
+    "summary": "Després d'aquesta lliçó sabràs fer servir en present quatre verbs francesos molt importants.",
+    "paragraphs": [
+     "En francès hi ha verbs del tercer grup que segueixen les seves pròpies regles i no tenen les terminacions habituals. Cal aprendre'n les formes de memòria, perquè s'usen cada dia.",
+     "Aller vol dir «anar» i té un radical diferent per a cada persona, com «anar» en català (vaig, vas, anem). Faire vol dir «fer», venir vol dir «venir», i prendre vol dir «agafar» (i també «prendre» menjar o beure: prendre un café).",
+     "Fixa't en el canvi de radical de venir i prendre en plural. Són la base de molts verbs derivats, com comprendre o devenir."
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "aller",
+      "faire",
+      "venir",
+      "prendre"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "tu",
+       "vas",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "il / elle",
+       "va",
+       "fait",
+       "vient",
+       "prend"
+      ],
+      [
+       "nous",
+       "allons",
+       "faisons",
+       "venons",
+       "prenons"
+      ],
+      [
+       "vous",
+       "allez",
+       "faites",
+       "venez",
+       "prenez"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "font",
+       "viennent",
+       "prennent"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je vais à l'école.",
+      "Vaig a l'escola."
+     ],
+     [
+      "Qu'est-ce que tu fais?",
+      "Què fas?"
+     ],
+     [
+      "Nous venons de Paris.",
+      "Venim de París."
+     ],
+     [
+      "Il prend un café.",
+      "Pren un cafè."
+     ],
+     [
+      "Elles vont au théâtre.",
+      "Van al teatre."
+     ],
+     [
+      "Vous faites du sport?",
+      "Feu esport?"
+     ]
+    ]
+   }
   },
   {
    "title": "Passé composé з допоміжним дієсловом avoir",
@@ -550,7 +991,81 @@
      "Elles ont préparé le dîner.",
      "Вони приготували вечерю."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El passé composé amb l'auxiliar avoir",
+    "summary": "Aprendràs a explicar fets del passat amb el passé composé i el verb avoir.",
+    "paragraphs": [
+     "El passé composé s'usa per a accions acabades en el passat. És el temps passat més habitual a la llengua parlada, i fa la feina del nostre perfet (he comprat) i també del passat perifràstic (vaig comprar).",
+     "Es forma amb l'auxiliar avoir en present i el participi (participe passé) del verb principal, com el perfet català amb «haver». La majoria de verbs francesos fan servir avoir.",
+     "Als verbs del primer grup en -er, el participi acaba en -é (parler, parlé). Als del segon grup en -ir acaba en -i (finir, fini), i al tercer grup sovint és irregular i cal aprendre'l de memòria."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Verb avoir",
+      "Participe passé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "parlé, fini, pris"
+      ],
+      [
+       "tu",
+       "as",
+       "parlé, fini, pris"
+      ],
+      [
+       "il, elle",
+       "a",
+       "parlé, fini, pris"
+      ],
+      [
+       "nous",
+       "avons",
+       "parlé, fini, pris"
+      ],
+      [
+       "vous",
+       "avez",
+       "parlé, fini, pris"
+      ],
+      [
+       "ils, elles",
+       "ont",
+       "parlé, fini, pris"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "J'ai acheté une nouvelle voiture.",
+      "M'he comprat un cotxe nou."
+     ],
+     [
+      "Tu as fini tes devoirs?",
+      "Has acabat els deures?"
+     ],
+     [
+      "Il a visité Paris l'année dernière.",
+      "Va visitar París l'any passat."
+     ],
+     [
+      "Nous avons mangé dans un bon restaurant.",
+      "Hem dinat en un bon restaurant."
+     ],
+     [
+      "Vous avez trouvé vos clés?",
+      "Heu trobat les claus?"
+     ],
+     [
+      "Elles ont préparé le dîner.",
+      "Han preparat el sopar."
+     ]
+    ]
+   }
   }
  ],
  "phonetics": [
@@ -578,7 +1093,32 @@
      "pain",
      "хліб"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les vocals nasals",
+    "paragraphs": [
+     "El francès té vocals nasals: l'aire surt per la boca i pel nas alhora, i la [n] o la [m] que hi ha darrere de la vocal no es pronuncia. El català no té aquests sons.",
+     "an / en: [ɑ̃] (enfant), on: [ɔ̃] (bon), in / ain / ein: [ɛ̃] (vin, pain)."
+    ],
+    "examples": [
+     [
+      "enfant",
+      "infant"
+     ],
+     [
+      "bon",
+      "bo"
+     ],
+     [
+      "vin",
+      "vi"
+     ],
+     [
+      "pain",
+      "pa"
+     ]
+    ]
+   }
   },
   {
    "title": "Німі кінцеві літери і зв'язування (liaison)",
@@ -600,7 +1140,28 @@
      "petit ami",
      "хлопець (друг)"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les lletres finals mudes i l'enllaç (liaison)",
+    "paragraphs": [
+     "Les consonants finals normalment no es pronuncien: petit [pəti], vous [vu], ils parlent [il paʁl]. La e final àtona també és muda.",
+     "Si la paraula següent comença per vocal, la consonant muda sovint es pronuncia i s'uneix a la vocal: vous avez [vuzave], les amis [lezami]. Passa una cosa semblant en català amb la s sonora de «els amics»."
+    ],
+    "examples": [
+     [
+      "vous avez",
+      "vosaltres teniu"
+     ],
+     [
+      "les enfants",
+      "els nens"
+     ],
+     [
+      "petit ami",
+      "xicot"
+     ]
+    ]
+   }
   },
   {
    "title": "Звук [y] і літера r",
@@ -618,7 +1179,24 @@
      "rue – roue",
      "вулиця – колесо"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El so [y] i la lletra r",
+    "paragraphs": [
+     "La lletra u sona [y]: llavis arrodonits com per dir u, i la llengua com per dir i: tu, rue. Aquest so no existeix en català central. El grup ou sona [u], com la u catalana: tout, rue ≠ roue.",
+     "La r francesa es pronuncia amb la part posterior de la llengua, prop del vel del paladar: [ʁ]. No és la vibrant catalana de «carro» ni la r simple de «cara»."
+    ],
+    "examples": [
+     [
+      "tu – tout",
+      "tu – tot"
+     ],
+     [
+      "rue – roue",
+      "carrer – roda"
+     ]
+    ]
+   }
   }
  ],
  "conjugator": [
@@ -666,6 +1244,48 @@
       "ils ont été"
      ]
     ]
+   },
+   "ca": {
+    "title": "être – ser, estar",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "suis",
+       "j'ai été"
+      ],
+      [
+       "tu",
+       "es",
+       "tu as été"
+      ],
+      [
+       "il / elle",
+       "est",
+       "il a été"
+      ],
+      [
+       "nous",
+       "sommes",
+       "nous avons été"
+      ],
+      [
+       "vous",
+       "êtes",
+       "vous avez été"
+      ],
+      [
+       "ils / elles",
+       "sont",
+       "ils ont été"
+      ]
+     ]
+    }
    }
   },
   {
@@ -712,6 +1332,48 @@
       "ils ont eu"
      ]
     ]
+   },
+   "ca": {
+    "title": "avoir – tenir, haver",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "j'ai eu"
+      ],
+      [
+       "tu",
+       "as",
+       "tu as eu"
+      ],
+      [
+       "il / elle",
+       "a",
+       "il a eu"
+      ],
+      [
+       "nous",
+       "avons",
+       "nous avons eu"
+      ],
+      [
+       "vous",
+       "avez",
+       "vous avez eu"
+      ],
+      [
+       "ils / elles",
+       "ont",
+       "ils ont eu"
+      ]
+     ]
+    }
    }
   },
   {
@@ -761,6 +1423,51 @@
       "ils sont allés / elles sont allées"
      ]
     ]
+   },
+   "ca": {
+    "title": "aller – anar",
+    "paragraphs": [
+     "En passé composé, aller es conjuga amb être, i el participi concorda amb el subjecte: elle est allée."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "je suis allé(e)"
+      ],
+      [
+       "tu",
+       "vas",
+       "tu es allé(e)"
+      ],
+      [
+       "il / elle",
+       "va",
+       "il est allé / elle est allée"
+      ],
+      [
+       "nous",
+       "allons",
+       "nous sommes allé(e)s"
+      ],
+      [
+       "vous",
+       "allez",
+       "vous êtes allé(e)(s)"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "ils sont allés / elles sont allées"
+      ]
+     ]
+    }
    }
   }
  ],
@@ -771,7 +1478,15 @@
     "Офіційні дипломи DALF C1 і DALF C2 (Diplôme approfondi de langue française) видає Міністерство освіти Франції; іспити організовує France Éducation international. Дипломи безстрокові.",
     "TCF і TEF – тести, які часто вимагають для навчання, імміграції чи громадянства; їхні результати дійсні обмежений час.",
     "Курс C1/C2 для французької ще готується: тут з'являться тренажери письма й усного мовлення, як у каталанському розділі."
-   ]
+   ],
+   "ca": {
+    "title": "Exàmens dels nivells C1 i C2",
+    "paragraphs": [
+     "Els diplomes oficials DALF C1 i DALF C2 (Diplôme approfondi de langue française) els expedeix el Ministeri d'Educació francès; els exàmens els organitza France Éducation international. Els diplomes no caduquen.",
+     "El TCF i el TEF són proves que sovint es demanen per estudiar, immigrar o obtenir la nacionalitat; els seus resultats són vàlids durant un temps limitat.",
+     "Els entrenadors d'expressió escrita i oral per al francès, com els de la secció de català, arribaran més endavant."
+    ]
+   }
   }
  ]
 }
