@@ -936,7 +936,9 @@ look (same templates' markup and CSS classes, the same word panel,
   A lesson may carry its explanations in another language too, in a block
   named by its code (`"ca": {...}`, the same fields; the language columns
   of a table and the examples stay as they are): the German and French
-  sections have Catalan blocks, shown when the site is in Catalan.
+  sections have Catalan blocks, shown when the site is in Catalan. A new
+  lesson there needs its `ca` block too: until every lesson of a section has
+  one, the section is shown in Ukrainian under Catalan, and the tests fail.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),

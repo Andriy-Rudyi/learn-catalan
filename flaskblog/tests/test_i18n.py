@@ -271,12 +271,29 @@ class CatalanPagesTests(AppTestCase):
     def test_pages_have_no_ukrainian(self):
         unit = GrammarUnit.query.filter_by(number=17).first()
         lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
-        for url in ('/', '/grammar', '/grammar/' + unit.slug, '/phonetics',
-                    '/phonetics/' + lesson['slug'], '/dictionary', '/dictionary/anar',
-                    '/conjugator?verb=anar', '/faq', '/developers', '/text', '/login', '/register'):
+        word = Word.query.filter_by(term='anar').first()
+        for url in ('/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/grammar/unit/70',
+                    '/phonetics', '/phonetics/' + lesson['slug'], '/phonetics/trainer',
+                    '/dictionary', '/dictionary?q=house', '/dictionary?topic=food&level=A1',
+                    '/dictionary/' + word.slug, '/dictionary/eixir', '/dictionary?variety=regional',
+                    '/conjugator?verb=anar', '/conjugator?verb=rentar-se', '/conjugator?verb=xyzzy',
+                    '/faq', '/developers', '/text', '/login', '/register', '/reset_password', '/no-such-page',
+                    '/c1', '/c1/frases-fetes', '/c1/article', '/c1/monologue', '/reading', '/translator'):
             body = self.client.get(url).data.decode()
+            # The translator's language list names Ukrainian in Ukrainian, like the language menu.
+            body = body.replace('<option value="uk">Українська</option>', '')
             self.assertEqual([], cyrillic_snippets(body), url)
             self.assertIn('<html lang="ca"', body, url)
+
+    def test_pages_for_a_logged_in_user(self):
+        user = self.create_user()
+        self.login_as(user)
+        word = Word.query.filter_by(term='casa').first()
+        db.session.add(UserWord(user_id=user.id, word_id=word.id))
+        db.session.commit()
+        for url in ('/my-dictionary', '/my-dictionary?status=known', '/account', '/my-notes', '/my-notes/new'):
+            body = self.client.get(url).data.decode()
+            self.assertEqual([], cyrillic_snippets(body), url)
 
     def test_interface_is_catalan_and_courses_english(self):
         home = self.client.get('/').data.decode()

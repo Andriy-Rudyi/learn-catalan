@@ -162,6 +162,9 @@ class SectionTests(AppTestCase):
             body = self.client.get(url + '?lang=ca').get_data(as_text=True)
             self.assertIn(text, body, url)
             self.assertEqual([], cyrillic_snippets(body), url)
+        # Words of the language being learnt keep their lang in the Catalan tables.
+        self.assertIn('<td lang="de">den</td>', self.client.get('/german/grammar/2?lang=ca').get_data(as_text=True))
+        self.assertIn('<td lang="de">bin</td>', self.client.get('/german/conjugator?lang=ca').get_data(as_text=True))
         # German stays German: the lesson numbers and the examples are those of the Ukrainian version.
         uk = self.client.get('/german/course/4?lang=uk').get_data(as_text=True)
         self.assertIn('Письмо 1', uk)

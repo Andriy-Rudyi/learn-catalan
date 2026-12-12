@@ -262,7 +262,7 @@ MESSAGES = {
     'Скинути пароль': 'Restableix la contrasenya',
     'Змінити пароль': 'Canvia la contrasenya',
     'Це ім’я вже зайняте. Оберіть інше.': "Aquest nom d'usuari ja està agafat. Tria'n un altre.",
-    'Цей email уже зареєстровано. Оберіть інший.': 'Aquest correu ja està registrat. Fes servir un altre.',
+    'Цей email уже зареєстровано. Оберіть інший.': 'Aquest correu ja està registrat. Fes-ne servir un altre.',
     'Акаунта з таким email немає. Спершу зареєструйтеся.': "No hi ha cap compte amb aquest correu. Registra't primer.",
     'Акаунт створено! Тепер можна увійти.': "S'ha creat el teu compte! Ja pots iniciar la sessió.",
     'Не вдалося увійти. Перевірте email і пароль.': "No s'ha pogut iniciar la sessió. Comprova el correu i la contrasenya.",

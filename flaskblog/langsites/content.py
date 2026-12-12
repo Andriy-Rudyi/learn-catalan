@@ -55,5 +55,13 @@ def load(code, lang=None):
     translated = dict(content, explained_in=lang)
     for part in _PARTS:
         if part in content:
-            translated[part] = [dict(item, **item[lang]) for item in content[part]]
+            translated[part] = [_translated(item, item[lang]) for item in content[part]]
     return translated
+
+
+def _translated(item, block):
+    """*item* with the fields of *block*; a table keeps its lang_columns."""
+    out = dict(item, **block)
+    if 'table' in block and 'table' in item:
+        out['table'] = dict(item['table'], **block['table'])
+    return out
