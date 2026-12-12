@@ -1,5 +1,5 @@
 {
- "_about": "Topics for new lessons of the language sections (scripts/draft_lessons.py drafts them; the drafts are checked before they go into flaskblog/langsites/data/<code>/content.json). Topics already there are skipped by title.",
+ "_about": "Topics for new lessons of the language sections (scripts/draft_lessons.py drafts them; the drafts are checked before they go into flaskblog/langsites/data/<code>/content.json). Topics already there are skipped by title; German and French list only topics that have no lesson yet, since their lessons are drafted in Catalan and Spanish.",
  "uk": {
   "grammar": [
    ["Personal pronouns and the verb бути", "A1"],
@@ -92,62 +92,39 @@
  },
  "fr": {
   "grammar": [
-   ["Être and avoir in the present", "A1"],
-   ["Plural of nouns and adjectives", "A1"],
-   ["Adjectives: agreement and place", "A1"],
-   ["Questions: est-ce que and inversion", "A1"],
-   ["Irregular verbs: aller, faire, venir, prendre", "A1"],
-   ["Partitive articles: du, de la, des", "A2"],
-   ["Passé composé with avoir", "A2"],
-   ["Passé composé with être", "A2"],
-   ["Imparfait", "A2"],
-   ["Passé composé or imparfait", "B1"],
-   ["Futur proche and futur simple", "A2"],
-   ["Pronouns y and en", "B1"],
-   ["Direct and indirect object pronouns", "B1"],
-   ["Pronominal verbs", "A2"],
-   ["Conditionnel présent", "B1"],
-   ["Subjonctif présent", "B2"]
+   ["Demonstratives: ce, cet, cette, ces", "A1"],
+   ["Negation: ne ... jamais, rien, personne, plus", "A2"],
+   ["Plus-que-parfait", "B1"],
+   ["Gérondif: en faisant", "B1"],
+   ["Reported speech", "B2"],
+   ["The passive voice", "B2"]
   ],
   "phonetics": [
-   ["Open and closed e: é, è, ê", "A1"],
-   ["The mute e", "A2"],
-   ["Ou, u and eu", "A1"],
-   ["Enchaînement and rhythm", "B1"]
+   ["Intonation of questions", "A2"],
+   ["The mute e", "A2"]
   ],
   "course": [
-   ["Connectors for writing", "B2"],
-   ["Tu or vous", "A1"]
+   ["Writing a formal email", "B1"],
+   ["Giving your opinion: je pense que, à mon avis", "B1"]
   ]
  },
  "de": {
   "grammar": [
-   ["Personal pronouns and sein / haben", "A1"],
-   ["Present tense of regular verbs", "A1"],
-   ["Plural of nouns", "A1"],
-   ["Negation: nicht and kein", "A1"],
-   ["Modal verbs", "A1"],
-   ["Separable verbs", "A2"],
-   ["Accusative and dative prepositions", "A2"],
-   ["Two-way prepositions", "A2"],
-   ["Perfekt", "A2"],
-   ["Präteritum of sein, haben and the modal verbs", "A2"],
-   ["Adjective endings", "B1"],
-   ["Subordinate clauses: weil, dass, wenn", "B1"],
-   ["Reflexive verbs", "B1"],
-   ["Konjunktiv II: würde, hätte, wäre", "B1"],
-   ["Passive voice", "B2"],
-   ["Relative clauses", "B2"]
+   ["Futur I and talking about the future", "A2"],
+   ["Verbs with prepositions: warten auf, denken an, da- and wo-", "B1"],
+   ["Infinitive with zu, um ... zu", "B1"],
+   ["Plusquamperfekt", "B1"],
+   ["The genitive case", "B1"],
+   ["N-declension: der Junge, den Jungen", "B2"],
+   ["Indirect speech: Konjunktiv I", "B2"]
   ],
   "phonetics": [
-   ["Long and short vowels", "A1"],
-   ["Sch, sp and st", "A1"],
-   ["The German r", "A2"],
-   ["Word stress and compound words", "A2"]
+   ["Glottal stop and linking", "B1"],
+   ["Sentence intonation", "A2"]
   ],
   "course": [
-   ["Connectors for writing", "B2"],
-   ["Du or Sie", "A1"]
+   ["Writing a complaint or a request (Sie)", "B1"],
+   ["Giving your opinion: ich finde, meiner Meinung nach", "B1"]
   ]
  }
 }
