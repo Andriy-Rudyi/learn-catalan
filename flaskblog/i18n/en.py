@@ -1028,4 +1028,5 @@ MESSAGES = {
     'Схоже речення в пам’яті:': 'A similar sentence in memory:',
     'Увійдіть, щоб запропонувати переклад.': 'Log in to suggest a translation.',
     'Цього слова немає в словнику': 'This word is not in the dictionary',
+    'Цього уроку ще немає вашою мовою.': 'This lesson is not available in your language yet.',
 }

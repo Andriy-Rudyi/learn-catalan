@@ -17,7 +17,7 @@
       <a class="list-group-item list-group-item-action"
          href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=loop.index) }}">
         <div class="d-flex justify-content-between align-items-start">
-          <div lang="{{ explained_in }}">
+          <div lang="{{ item.explained_in or explained_in }}">
             <span class="unit-number">{{ loop.index }}</span>
             <strong>{{ item.title }}</strong>
             {% if item.summary %}<div class="small text-muted">{{ item.summary }}</div>{% endif %}

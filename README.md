@@ -934,11 +934,15 @@ look (same templates' markup and CSS classes, the same word panel,
   C1/C2 exams). The explanations are in Ukrainian, and in English for the
   Ukrainian section, which is for people who do not speak Ukrainian yet.
   A lesson may carry its explanations in another language too, in a block
-  named by its code (`"ca": {...}`, the same fields; the language columns
-  of a table and the examples stay as they are): the German and French
-  sections have Catalan blocks, shown when the site is in Catalan. A new
-  lesson there needs its `ca` block too: until every lesson of a section has
-  one, the section is shown in Ukrainian under Catalan, and the tests fail.
+  named by its code (`"ca": {...}`, `"es": {...}`, the same fields; the
+  language columns of a table and the examples stay as they are). German
+  and French lessons are written in Catalan and Spanish first, then in the
+  other languages: every one has `ca` and `es` blocks (the tests check it),
+  and a new one may have nothing else yet (only `level` at its top). Each
+  lesson is shown in the visitor's language if it has it, else in Spanish,
+  else Catalan, else its top-level text, with a short note when that is not
+  the visitor's language (so English and French visitors read Spanish).
+  New lessons go in their place by level; lesson numbers are positions.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),

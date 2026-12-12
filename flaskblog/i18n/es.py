@@ -891,4 +891,5 @@ MESSAGES = {
     'уроків': 'lecciones',
     'слово': 'palabra',
     'слів': 'palabras',
+    'Цього уроку ще немає вашою мовою.': 'Esta lección todavía no está disponible en tu idioma.',
 }
