@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{#- The pronunciation trainer of a language section (langsites/trainer.py). -#}
+{% block meta_description %}{{ _('Тренажер вимови: транскрипція з клавіатурою IPA, наголос і звуки, з перевіркою відповідей.') }}{% endblock %}
+{% block content %}
+{% include "partials/langsite_header.html" %}
+<div class="grammar phonetics trainer">
+  <p class="small"><a href="{{ url_for('langsites.content_page', slug=lang_site.slug, page='phonetics') }}">← {{ page_name }}</a></p>
+  <h1>{{ _('Тренажер вимови') }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
+  <p class="text-muted">
+    {{ _('Вправи до кожного уроку фонетики з перевіркою відповідей: як звучить літера, де наголос, як записати слово транскрипцією і навпаки. Один раунд – {count} завдань.', count=per_round) }}
+    {{ _('Ваш найкращий результат зберігається в цьому браузері.') }}
+  </p>
+
+  {% include "partials/phonetics_trainer_body.html" %}
+</div>
+{% endblock content %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='phonetics-trainer.js') }}"></script>
+{% endblock %}

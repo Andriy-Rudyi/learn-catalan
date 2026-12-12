@@ -30,6 +30,7 @@ def trainer_page():
         units=units,
         lesson_urls={unit['slug']: url_for('phonetics.lesson', slug=unit['slug']) for unit in units},
         per_round=trainer.QUESTIONS_PER_ROUND,
+        setup=trainer.setup(),
     )
 
 

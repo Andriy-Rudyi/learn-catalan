@@ -690,6 +690,21 @@ in the browser (`flaskblog/static/phonetics-trainer.js`) and the best score
 of each unit stays in that browser; nothing is stored on the server.
 `PHONETICS_TRAINER=False` removes the page and its links.
 
+The keyboard has every symbol of the answers, plain letters too, in rows of
+vowels, consonants and stress marks; the tests check that every answer can
+be typed with it. Stress is checked by syllable (which vowel the mark
+stands before), so where a syllable is cut does not matter, and a missing
+or extra secondary stress ˌ gets its own message.
+
+A language section has the same trainer at `/<section>/phonetics/trainer`
+when `flaskblog/langsites/data/<code>/trainer.json` exists (now English):
+its `setup` holds the keyboard, the shortcuts, the voice (`en-US`), the
+vowels that make a syllable and the notations counted as the same ([eɪ] =
+[e], [ɝ] = [ɚ]: the stress marks tell those apart), and its `units` the
+tasks of each phonetics lesson with a `slug`, with the transcriptions and
+the meanings in every interface language (`flaskblog/langsites/trainer.py`).
+The page and its links follow `PHONETICS_TRAINER` too.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -947,6 +962,12 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
+  English phonetics is General American, in Ukrainian with `ca` blocks:
+  the vowels with the Merriam-Webster symbols beside the IPA (checked
+  against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
+  sounds, the r vowels, the consonants, word stress, suffixes and compounds.
+  The transcriptions are phonemic, as American dictionaries write them:
+  [e] and [o] (not [eɪ], [oʊ]), no length marks, [t] for the flap.
   Example sentences have a listen button in the language of the section
   (`static/speak.js` takes `data-lang`). Like the Catalan grammar and
   pronunciation, the page lists the lessons (number, title, the first

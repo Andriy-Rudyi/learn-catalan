@@ -1,0 +1,2621 @@
+{
+ "setup": {
+  "keys": [
+   [
+    "i",
+    "ɪ",
+    "e",
+    "ɛ",
+    "æ",
+    "ɑ",
+    "ɔ",
+    "o",
+    "ʊ",
+    "u",
+    "ʌ",
+    "ə",
+    "ɝ",
+    "ɚ",
+    "a"
+   ],
+   [
+    "p",
+    "b",
+    "t",
+    "d",
+    "k",
+    "ɡ",
+    "f",
+    "v",
+    "θ",
+    "ð",
+    "s",
+    "z",
+    "ʃ",
+    "ʒ",
+    "h",
+    "tʃ",
+    "dʒ",
+    "m",
+    "n",
+    "ŋ",
+    "l",
+    "r",
+    "j",
+    "w"
+   ],
+   [
+    "ˈ",
+    "ˌ"
+   ]
+  ],
+  "shortcuts": {
+   "@": "ə",
+   "E": "ɛ",
+   "I": "ɪ",
+   "U": "ʊ",
+   "V": "ʌ",
+   "A": "ɑ",
+   "O": "ɔ",
+   "{": "æ",
+   "3": "ɝ",
+   "R": "ɚ",
+   "T": "θ",
+   "D": "ð",
+   "S": "ʃ",
+   "Z": "ʒ",
+   "N": "ŋ",
+   "C": "tʃ",
+   "J": "dʒ",
+   "'": "ˈ",
+   "’": "ˈ",
+   ",": "ˌ"
+  },
+  "voice": "en-US",
+  "nuclei": "aɪ|aʊ|ɔɪ|[aæɑɔʌəɚɝɛeɪiʊuo]",
+  "same": [
+   [
+    "eɪ",
+    "e"
+   ],
+   [
+    "oʊ",
+    "o"
+   ],
+   [
+    "ɹ",
+    "r"
+   ],
+   [
+    "ɫ",
+    "l"
+   ],
+   [
+    "ɜ˞",
+    "ɚ"
+   ],
+   [
+    "ɜr",
+    "ɚ"
+   ],
+   [
+    "ɝ",
+    "ɚ"
+   ],
+   [
+    "ər",
+    "ɚ"
+   ]
+  ]
+ },
+ "units": {
+  "alphabet": [
+   {
+    "type": "transcribe",
+    "word": "day",
+    "answer": "de",
+    "uk": "день",
+    "ca": "dia",
+    "es": "día",
+    "fr": "jour"
+   },
+   {
+    "type": "transcribe",
+    "word": "see",
+    "answer": "si",
+    "uk": "бачити",
+    "ca": "veure",
+    "es": "ver",
+    "fr": "voir"
+   },
+   {
+    "type": "transcribe",
+    "word": "my",
+    "answer": "maɪ",
+    "uk": "мій",
+    "ca": "meu",
+    "es": "mi",
+    "fr": "mon"
+   },
+   {
+    "type": "transcribe",
+    "word": "go",
+    "answer": "ɡo",
+    "uk": "іти",
+    "ca": "anar",
+    "es": "ir",
+    "fr": "aller"
+   },
+   {
+    "type": "transcribe",
+    "word": "you",
+    "answer": "ju",
+    "uk": "ти, ви",
+    "ca": "tu, vosaltres",
+    "es": "tú, vosotros",
+    "fr": "tu, vous"
+   },
+   {
+    "type": "transcribe",
+    "word": "name",
+    "answer": "nem",
+    "uk": "ім'я",
+    "ca": "nom",
+    "es": "nombre",
+    "fr": "nom"
+   },
+   {
+    "type": "transcribe",
+    "word": "time",
+    "answer": "taɪm",
+    "uk": "час",
+    "ca": "temps",
+    "es": "tiempo",
+    "fr": "temps"
+   },
+   {
+    "type": "transcribe",
+    "word": "home",
+    "answer": "hom",
+    "uk": "дім",
+    "ca": "casa, llar",
+    "es": "casa, hogar",
+    "fr": "maison"
+   },
+   {
+    "type": "transcribe",
+    "word": "use",
+    "answer": "juz",
+    "uk": "використовувати",
+    "ca": "fer servir",
+    "es": "usar",
+    "fr": "utiliser"
+   },
+   {
+    "type": "sound",
+    "word": "name",
+    "mark": "a",
+    "options": [
+     "e",
+     "æ",
+     "ɑ"
+    ],
+    "answer": "e",
+    "ipa": "nem"
+   },
+   {
+    "type": "sound",
+    "word": "home",
+    "mark": "o",
+    "options": [
+     "o",
+     "ɔ",
+     "ɑ"
+    ],
+    "answer": "o",
+    "ipa": "hom"
+   },
+   {
+    "type": "sound",
+    "word": "time",
+    "mark": "i",
+    "options": [
+     "aɪ",
+     "ɪ",
+     "i"
+    ],
+    "answer": "aɪ",
+    "ipa": "taɪm"
+   },
+   {
+    "type": "sound",
+    "word": "these",
+    "mark": "e",
+    "options": [
+     "i",
+     "ɛ",
+     "e"
+    ],
+    "answer": "i",
+    "ipa": "ðiz"
+   },
+   {
+    "type": "sound",
+    "word": "cute",
+    "mark": "u",
+    "options": [
+     "ju",
+     "u",
+     "ʌ"
+    ],
+    "answer": "ju",
+    "ipa": "kjut"
+   }
+  ],
+  "th": [
+   {
+    "type": "transcribe",
+    "word": "three",
+    "answer": "θri",
+    "uk": "три",
+    "ca": "tres",
+    "es": "tres",
+    "fr": "trois"
+   },
+   {
+    "type": "transcribe",
+    "word": "think",
+    "answer": "θɪŋk",
+    "uk": "думати",
+    "ca": "pensar",
+    "es": "pensar",
+    "fr": "penser"
+   },
+   {
+    "type": "transcribe",
+    "word": "this",
+    "answer": "ðɪs",
+    "uk": "цей, це",
+    "ca": "aquest, això",
+    "es": "este, esto",
+    "fr": "ce, cela"
+   },
+   {
+    "type": "transcribe",
+    "word": "mother",
+    "answer": "ˈmʌðɚ",
+    "uk": "мати",
+    "ca": "mare",
+    "es": "madre",
+    "fr": "mère"
+   },
+   {
+    "type": "transcribe",
+    "word": "both",
+    "answer": "boθ",
+    "uk": "обидва",
+    "ca": "tots dos",
+    "es": "ambos",
+    "fr": "les deux"
+   },
+   {
+    "type": "transcribe",
+    "word": "weather",
+    "answer": "ˈwɛðɚ",
+    "uk": "погода",
+    "ca": "el temps (que fa)",
+    "es": "el tiempo (que hace)",
+    "fr": "le temps (qu’il fait)"
+   },
+   {
+    "type": "transcribe",
+    "word": "thank",
+    "answer": "θæŋk",
+    "uk": "дякувати",
+    "ca": "donar les gràcies",
+    "es": "agradecer",
+    "fr": "remercier"
+   },
+   {
+    "type": "transcribe",
+    "word": "month",
+    "answer": "mʌnθ",
+    "uk": "місяць",
+    "ca": "mes",
+    "es": "mes",
+    "fr": "mois"
+   },
+   {
+    "type": "transcribe",
+    "word": "father",
+    "answer": "ˈfɑðɚ",
+    "uk": "батько",
+    "ca": "pare",
+    "es": "padre",
+    "fr": "père"
+   },
+   {
+    "type": "transcribe",
+    "word": "they",
+    "answer": "ðe",
+    "uk": "вони",
+    "ca": "ells, elles",
+    "es": "ellos, ellas",
+    "fr": "ils, elles"
+   },
+   {
+    "type": "sound",
+    "word": "the",
+    "mark": "th",
+    "options": [
+     "θ",
+     "ð",
+     "d"
+    ],
+    "answer": "ð",
+    "ipa": "ðə"
+   },
+   {
+    "type": "sound",
+    "word": "think",
+    "mark": "th",
+    "options": [
+     "θ",
+     "ð",
+     "s"
+    ],
+    "answer": "θ",
+    "ipa": "θɪŋk"
+   },
+   {
+    "type": "sound",
+    "word": "mother",
+    "mark": "th",
+    "options": [
+     "θ",
+     "ð",
+     "d"
+    ],
+    "answer": "ð",
+    "ipa": "ˈmʌðɚ"
+   },
+   {
+    "type": "sound",
+    "word": "breath",
+    "mark": "th",
+    "options": [
+     "θ",
+     "ð",
+     "f"
+    ],
+    "answer": "θ",
+    "ipa": "brɛθ"
+   },
+   {
+    "type": "sound",
+    "word": "breathe",
+    "mark": "th",
+    "options": [
+     "θ",
+     "ð",
+     "z"
+    ],
+    "answer": "ð",
+    "ipa": "brið"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "think",
+     "sink"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "three",
+     "tree"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "they",
+     "day"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "thank",
+     "tank"
+    ]
+   }
+  ],
+  "vowels": [
+   {
+    "type": "transcribe",
+    "word": "sit",
+    "answer": "sɪt",
+    "uk": "сидіти",
+    "ca": "seure",
+    "es": "sentarse",
+    "fr": "s’asseoir"
+   },
+   {
+    "type": "transcribe",
+    "word": "bed",
+    "answer": "bɛd",
+    "uk": "ліжко",
+    "ca": "llit",
+    "es": "cama",
+    "fr": "lit"
+   },
+   {
+    "type": "transcribe",
+    "word": "cat",
+    "answer": "kæt",
+    "uk": "кіт",
+    "ca": "gat",
+    "es": "gato",
+    "fr": "chat"
+   },
+   {
+    "type": "transcribe",
+    "word": "hot",
+    "answer": "hɑt",
+    "uk": "гарячий",
+    "ca": "calent",
+    "es": "caliente",
+    "fr": "chaud"
+   },
+   {
+    "type": "transcribe",
+    "word": "food",
+    "answer": "fud",
+    "uk": "їжа",
+    "ca": "menjar",
+    "es": "comida",
+    "fr": "nourriture"
+   },
+   {
+    "type": "transcribe",
+    "word": "book",
+    "answer": "bʊk",
+    "uk": "книжка",
+    "ca": "llibre",
+    "es": "libro",
+    "fr": "livre"
+   },
+   {
+    "type": "transcribe",
+    "word": "cup",
+    "answer": "kʌp",
+    "uk": "чашка",
+    "ca": "tassa",
+    "es": "taza",
+    "fr": "tasse"
+   },
+   {
+    "type": "transcribe",
+    "word": "bird",
+    "answer": "bɝd",
+    "uk": "птах",
+    "ca": "ocell",
+    "es": "pájaro",
+    "fr": "oiseau"
+   },
+   {
+    "type": "transcribe",
+    "word": "boy",
+    "answer": "bɔɪ",
+    "uk": "хлопчик",
+    "ca": "noi",
+    "es": "chico",
+    "fr": "garçon"
+   },
+   {
+    "type": "transcribe",
+    "word": "now",
+    "answer": "naʊ",
+    "uk": "зараз",
+    "ca": "ara",
+    "es": "ahora",
+    "fr": "maintenant"
+   },
+   {
+    "type": "transcribe",
+    "word": "five",
+    "answer": "faɪv",
+    "uk": "п'ять",
+    "ca": "cinc",
+    "es": "cinco",
+    "fr": "cinq"
+   },
+   {
+    "type": "sound",
+    "word": "cake",
+    "mark": "a",
+    "options": [
+     "e",
+     "æ",
+     "ɑ"
+    ],
+    "answer": "e",
+    "ipa": "kek"
+   },
+   {
+    "type": "sound",
+    "word": "father",
+    "mark": "a",
+    "options": [
+     "æ",
+     "ɑ",
+     "e"
+    ],
+    "answer": "ɑ",
+    "ipa": "ˈfɑðɚ"
+   },
+   {
+    "type": "sound",
+    "word": "love",
+    "mark": "o",
+    "options": [
+     "o",
+     "ɑ",
+     "ʌ"
+    ],
+    "answer": "ʌ",
+    "ipa": "lʌv"
+   },
+   {
+    "type": "sound",
+    "word": "sofa",
+    "mark": "a",
+    "options": [
+     "ə",
+     "æ",
+     "ɑ"
+    ],
+    "answer": "ə",
+    "ipa": "ˈsofə"
+   },
+   {
+    "type": "sound",
+    "word": "key",
+    "mark": "ey",
+    "options": [
+     "e",
+     "i",
+     "aɪ"
+    ],
+    "answer": "i",
+    "ipa": "ki"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "sit",
+     "seat"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "cat",
+     "cut"
+    ]
+   }
+  ],
+  "tense-lax": [
+   {
+    "type": "transcribe",
+    "word": "ship",
+    "answer": "ʃɪp",
+    "uk": "корабель",
+    "ca": "vaixell",
+    "es": "barco",
+    "fr": "navire"
+   },
+   {
+    "type": "transcribe",
+    "word": "sheep",
+    "answer": "ʃip",
+    "uk": "вівця",
+    "ca": "ovella",
+    "es": "oveja",
+    "fr": "mouton"
+   },
+   {
+    "type": "transcribe",
+    "word": "live",
+    "answer": "lɪv",
+    "uk": "жити",
+    "ca": "viure",
+    "es": "vivir",
+    "fr": "vivre"
+   },
+   {
+    "type": "transcribe",
+    "word": "leave",
+    "answer": "liv",
+    "uk": "іти геть, залишати",
+    "ca": "marxar, deixar",
+    "es": "irse, dejar",
+    "fr": "partir, laisser"
+   },
+   {
+    "type": "transcribe",
+    "word": "full",
+    "answer": "fʊl",
+    "uk": "повний",
+    "ca": "ple",
+    "es": "lleno",
+    "fr": "plein"
+   },
+   {
+    "type": "transcribe",
+    "word": "fool",
+    "answer": "ful",
+    "uk": "дурень",
+    "ca": "ximple",
+    "es": "tonto",
+    "fr": "idiot"
+   },
+   {
+    "type": "transcribe",
+    "word": "pull",
+    "answer": "pʊl",
+    "uk": "тягнути",
+    "ca": "estirar",
+    "es": "tirar de",
+    "fr": "tirer"
+   },
+   {
+    "type": "transcribe",
+    "word": "pool",
+    "answer": "pul",
+    "uk": "басейн",
+    "ca": "piscina",
+    "es": "piscina",
+    "fr": "piscine"
+   },
+   {
+    "type": "transcribe",
+    "word": "seat",
+    "answer": "sit",
+    "uk": "місце (сидіння)",
+    "ca": "seient",
+    "es": "asiento",
+    "fr": "siège"
+   },
+   {
+    "type": "transcribe",
+    "word": "good",
+    "answer": "ɡʊd",
+    "uk": "добрий",
+    "ca": "bo",
+    "es": "bueno",
+    "fr": "bon"
+   },
+   {
+    "type": "sound",
+    "word": "build",
+    "mark": "ui",
+    "options": [
+     "ɪ",
+     "i",
+     "aɪ"
+    ],
+    "answer": "ɪ",
+    "ipa": "bɪld"
+   },
+   {
+    "type": "sound",
+    "word": "people",
+    "mark": "eo",
+    "options": [
+     "i",
+     "ɪ",
+     "ɛ"
+    ],
+    "answer": "i",
+    "ipa": "ˈpipəl"
+   },
+   {
+    "type": "sound",
+    "word": "could",
+    "mark": "ou",
+    "options": [
+     "ʊ",
+     "u",
+     "aʊ"
+    ],
+    "answer": "ʊ",
+    "ipa": "kʊd"
+   },
+   {
+    "type": "sound",
+    "word": "blue",
+    "mark": "ue",
+    "options": [
+     "u",
+     "ʊ",
+     "ju"
+    ],
+    "answer": "u",
+    "ipa": "blu"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "ship",
+     "sheep"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "live",
+     "leave"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "full",
+     "fool"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "pull",
+     "pool"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "sit",
+     "seat"
+    ]
+   }
+  ],
+  "a-sounds": [
+   {
+    "type": "transcribe",
+    "word": "hat",
+    "answer": "hæt",
+    "uk": "капелюх",
+    "ca": "barret",
+    "es": "sombrero",
+    "fr": "chapeau"
+   },
+   {
+    "type": "transcribe",
+    "word": "hut",
+    "answer": "hʌt",
+    "uk": "хатина",
+    "ca": "cabana",
+    "es": "cabaña",
+    "fr": "cabane"
+   },
+   {
+    "type": "transcribe",
+    "word": "cap",
+    "answer": "kæp",
+    "uk": "кепка",
+    "ca": "gorra",
+    "es": "gorra",
+    "fr": "casquette"
+   },
+   {
+    "type": "transcribe",
+    "word": "bag",
+    "answer": "bæɡ",
+    "uk": "сумка",
+    "ca": "bossa",
+    "es": "bolsa",
+    "fr": "sac"
+   },
+   {
+    "type": "transcribe",
+    "word": "bug",
+    "answer": "bʌɡ",
+    "uk": "жук, комаха",
+    "ca": "bitxo",
+    "es": "bicho",
+    "fr": "insecte"
+   },
+   {
+    "type": "transcribe",
+    "word": "about",
+    "answer": "əˈbaʊt",
+    "uk": "про",
+    "ca": "sobre",
+    "es": "sobre",
+    "fr": "à propos de"
+   },
+   {
+    "type": "transcribe",
+    "word": "banana",
+    "answer": "bəˈnænə",
+    "uk": "банан",
+    "ca": "plàtan",
+    "es": "plátano",
+    "fr": "banane"
+   },
+   {
+    "type": "transcribe",
+    "word": "money",
+    "answer": "ˈmʌni",
+    "uk": "гроші",
+    "ca": "diners",
+    "es": "dinero",
+    "fr": "argent"
+   },
+   {
+    "type": "transcribe",
+    "word": "lemon",
+    "answer": "ˈlɛmən",
+    "uk": "лимон",
+    "ca": "llimona",
+    "es": "limón",
+    "fr": "citron"
+   },
+   {
+    "type": "transcribe",
+    "word": "sofa",
+    "answer": "ˈsofə",
+    "uk": "диван",
+    "ca": "sofà",
+    "es": "sofá",
+    "fr": "canapé"
+   },
+   {
+    "type": "transcribe",
+    "word": "stop",
+    "answer": "stɑp",
+    "uk": "зупинятися",
+    "ca": "parar",
+    "es": "parar",
+    "fr": "arrêter"
+   },
+   {
+    "type": "sound",
+    "word": "son",
+    "mark": "o",
+    "options": [
+     "ɑ",
+     "ʌ",
+     "o"
+    ],
+    "answer": "ʌ",
+    "ipa": "sʌn"
+   },
+   {
+    "type": "sound",
+    "word": "stop",
+    "mark": "o",
+    "options": [
+     "ɑ",
+     "ʌ",
+     "o"
+    ],
+    "answer": "ɑ",
+    "ipa": "stɑp"
+   },
+   {
+    "type": "sound",
+    "word": "black",
+    "mark": "a",
+    "options": [
+     "æ",
+     "ɑ",
+     "ʌ"
+    ],
+    "answer": "æ",
+    "ipa": "blæk"
+   },
+   {
+    "type": "sound",
+    "word": "about",
+    "mark": "a",
+    "options": [
+     "ə",
+     "æ",
+     "ʌ"
+    ],
+    "answer": "ə",
+    "ipa": "əˈbaʊt"
+   },
+   {
+    "type": "sound",
+    "word": "car",
+    "mark": "a",
+    "options": [
+     "æ",
+     "ɑ",
+     "ʌ"
+    ],
+    "answer": "ɑ",
+    "ipa": "kɑr"
+   },
+   {
+    "type": "sound",
+    "word": "lemon",
+    "mark": "o",
+    "options": [
+     "ə",
+     "ɑ",
+     "o"
+    ],
+    "answer": "ə",
+    "ipa": "ˈlɛmən"
+   },
+   {
+    "type": "sound",
+    "word": "my",
+    "mark": "y",
+    "options": [
+     "aɪ",
+     "æ",
+     "i"
+    ],
+    "answer": "aɪ",
+    "ipa": "maɪ"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "hat",
+     "hot",
+     "hut"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "cap",
+     "cop",
+     "cup"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "bag",
+     "bug"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "cat",
+     "cut"
+    ]
+   }
+  ],
+  "e-o": [
+   {
+    "type": "transcribe",
+    "word": "late",
+    "answer": "let",
+    "uk": "пізній",
+    "ca": "tard",
+    "es": "tarde",
+    "fr": "tard"
+   },
+   {
+    "type": "transcribe",
+    "word": "let",
+    "answer": "lɛt",
+    "uk": "дозволяти",
+    "ca": "deixar",
+    "es": "dejar",
+    "fr": "laisser"
+   },
+   {
+    "type": "transcribe",
+    "word": "wait",
+    "answer": "wet",
+    "uk": "чекати",
+    "ca": "esperar",
+    "es": "esperar",
+    "fr": "attendre"
+   },
+   {
+    "type": "transcribe",
+    "word": "wet",
+    "answer": "wɛt",
+    "uk": "мокрий",
+    "ca": "mullat",
+    "es": "mojado",
+    "fr": "mouillé"
+   },
+   {
+    "type": "transcribe",
+    "word": "boat",
+    "answer": "bot",
+    "uk": "човен",
+    "ca": "barca",
+    "es": "barco",
+    "fr": "bateau"
+   },
+   {
+    "type": "transcribe",
+    "word": "coat",
+    "answer": "kot",
+    "uk": "пальто",
+    "ca": "abric",
+    "es": "abrigo",
+    "fr": "manteau"
+   },
+   {
+    "type": "transcribe",
+    "word": "caught",
+    "answer": "kɔt",
+    "uk": "спіймав",
+    "ca": "va agafar",
+    "es": "atrapó",
+    "fr": "a attrapé"
+   },
+   {
+    "type": "transcribe",
+    "word": "law",
+    "answer": "lɔ",
+    "uk": "закон",
+    "ca": "llei",
+    "es": "ley",
+    "fr": "loi"
+   },
+   {
+    "type": "transcribe",
+    "word": "low",
+    "answer": "lo",
+    "uk": "низький",
+    "ca": "baix",
+    "es": "bajo",
+    "fr": "bas"
+   },
+   {
+    "type": "transcribe",
+    "word": "talk",
+    "answer": "tɔk",
+    "uk": "говорити",
+    "ca": "parlar",
+    "es": "hablar",
+    "fr": "parler"
+   },
+   {
+    "type": "transcribe",
+    "word": "north",
+    "answer": "nɔrθ",
+    "uk": "північ",
+    "ca": "nord",
+    "es": "norte",
+    "fr": "nord"
+   },
+   {
+    "type": "sound",
+    "word": "rain",
+    "mark": "ai",
+    "options": [
+     "e",
+     "ɛ",
+     "aɪ"
+    ],
+    "answer": "e",
+    "ipa": "ren"
+   },
+   {
+    "type": "sound",
+    "word": "said",
+    "mark": "ai",
+    "options": [
+     "e",
+     "ɛ",
+     "aɪ"
+    ],
+    "answer": "ɛ",
+    "ipa": "sɛd"
+   },
+   {
+    "type": "sound",
+    "word": "know",
+    "mark": "ow",
+    "options": [
+     "o",
+     "aʊ",
+     "ɔ"
+    ],
+    "answer": "o",
+    "ipa": "no"
+   },
+   {
+    "type": "sound",
+    "word": "now",
+    "mark": "ow",
+    "options": [
+     "o",
+     "aʊ",
+     "ɔ"
+    ],
+    "answer": "aʊ",
+    "ipa": "naʊ"
+   },
+   {
+    "type": "sound",
+    "word": "talk",
+    "mark": "a",
+    "options": [
+     "ɔ",
+     "æ",
+     "o"
+    ],
+    "answer": "ɔ",
+    "ipa": "tɔk"
+   },
+   {
+    "type": "sound",
+    "word": "stop",
+    "mark": "o",
+    "options": [
+     "ɑ",
+     "o",
+     "ɔ"
+    ],
+    "answer": "ɑ",
+    "ipa": "stɑp"
+   },
+   {
+    "type": "sound",
+    "word": "more",
+    "mark": "o",
+    "options": [
+     "o",
+     "ɔ",
+     "ɑ"
+    ],
+    "answer": "ɔ",
+    "ipa": "mɔr"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "late",
+     "let"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "wait",
+     "wet"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "coat",
+     "caught"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "boat",
+     "bought"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "low",
+     "law"
+    ]
+   }
+  ],
+  "r-vowels": [
+   {
+    "type": "transcribe",
+    "word": "word",
+    "answer": "wɝd",
+    "uk": "слово",
+    "ca": "paraula",
+    "es": "palabra",
+    "fr": "mot"
+   },
+   {
+    "type": "transcribe",
+    "word": "turn",
+    "answer": "tɝn",
+    "uk": "повертати",
+    "ca": "girar",
+    "es": "girar",
+    "fr": "tourner"
+   },
+   {
+    "type": "transcribe",
+    "word": "learn",
+    "answer": "lɝn",
+    "uk": "вчити",
+    "ca": "aprendre",
+    "es": "aprender",
+    "fr": "apprendre"
+   },
+   {
+    "type": "transcribe",
+    "word": "better",
+    "answer": "ˈbɛtɚ",
+    "uk": "кращий",
+    "ca": "millor",
+    "es": "mejor",
+    "fr": "meilleur"
+   },
+   {
+    "type": "transcribe",
+    "word": "doctor",
+    "answer": "ˈdɑktɚ",
+    "uk": "лікар",
+    "ca": "metge",
+    "es": "médico",
+    "fr": "médecin"
+   },
+   {
+    "type": "transcribe",
+    "word": "further",
+    "answer": "ˈfɝðɚ",
+    "uk": "далі",
+    "ca": "més lluny",
+    "es": "más lejos",
+    "fr": "plus loin"
+   },
+   {
+    "type": "transcribe",
+    "word": "car",
+    "answer": "kɑr",
+    "uk": "машина",
+    "ca": "cotxe",
+    "es": "coche",
+    "fr": "voiture"
+   },
+   {
+    "type": "transcribe",
+    "word": "door",
+    "answer": "dɔr",
+    "uk": "двері",
+    "ca": "porta",
+    "es": "puerta",
+    "fr": "porte"
+   },
+   {
+    "type": "transcribe",
+    "word": "here",
+    "answer": "hɪr",
+    "uk": "тут",
+    "ca": "aquí",
+    "es": "aquí",
+    "fr": "ici"
+   },
+   {
+    "type": "transcribe",
+    "word": "there",
+    "answer": "ðɛr",
+    "uk": "там",
+    "ca": "allà",
+    "es": "allí",
+    "fr": "là"
+   },
+   {
+    "type": "transcribe",
+    "word": "teacher",
+    "answer": "ˈtitʃɚ",
+    "uk": "вчитель",
+    "ca": "mestre",
+    "es": "profesor",
+    "fr": "professeur"
+   },
+   {
+    "type": "transcribe",
+    "word": "sugar",
+    "answer": "ˈʃʊɡɚ",
+    "uk": "цукор",
+    "ca": "sucre",
+    "es": "azúcar",
+    "fr": "sucre"
+   },
+   {
+    "type": "transcribe",
+    "word": "burger",
+    "answer": "ˈbɝɡɚ",
+    "uk": "бургер",
+    "ca": "hamburguesa",
+    "es": "hamburguesa",
+    "fr": "hamburger"
+   },
+   {
+    "type": "sound",
+    "word": "her",
+    "mark": "er",
+    "options": [
+     "ɝ",
+     "ɚ",
+     "ɛr"
+    ],
+    "answer": "ɝ",
+    "ipa": "hɝ"
+   },
+   {
+    "type": "sound",
+    "word": "teacher",
+    "mark": "er",
+    "options": [
+     "ɝ",
+     "ɚ",
+     "ɛr"
+    ],
+    "answer": "ɚ",
+    "ipa": "ˈtitʃɚ"
+   },
+   {
+    "type": "sound",
+    "word": "further",
+    "mark": "ur",
+    "options": [
+     "ɝ",
+     "ɚ",
+     "ʊr"
+    ],
+    "answer": "ɝ",
+    "ipa": "ˈfɝðɚ"
+   },
+   {
+    "type": "sound",
+    "word": "further",
+    "mark": "er",
+    "options": [
+     "ɝ",
+     "ɚ",
+     "ɛr"
+    ],
+    "answer": "ɚ",
+    "ipa": "ˈfɝðɚ"
+   },
+   {
+    "type": "sound",
+    "word": "car",
+    "mark": "ar",
+    "options": [
+     "ɑr",
+     "ɚ",
+     "ɔr"
+    ],
+    "answer": "ɑr",
+    "ipa": "kɑr"
+   },
+   {
+    "type": "sound",
+    "word": "word",
+    "mark": "or",
+    "options": [
+     "ɔr",
+     "ɝ",
+     "ɚ"
+    ],
+    "answer": "ɝ",
+    "ipa": "wɝd"
+   },
+   {
+    "type": "sound",
+    "word": "more",
+    "mark": "or",
+    "options": [
+     "ɔr",
+     "ɝ",
+     "ɑr"
+    ],
+    "answer": "ɔr",
+    "ipa": "mɔr"
+   },
+   {
+    "type": "sound",
+    "word": "fair",
+    "mark": "air",
+    "options": [
+     "ɛr",
+     "ɪr",
+     "ɝ"
+    ],
+    "answer": "ɛr",
+    "ipa": "fɛr"
+   },
+   {
+    "type": "sound",
+    "word": "near",
+    "mark": "ear",
+    "options": [
+     "ɪr",
+     "ɛr",
+     "ɝ"
+    ],
+    "answer": "ɪr",
+    "ipa": "nɪr"
+   },
+   {
+    "type": "sound",
+    "word": "learn",
+    "mark": "ear",
+    "options": [
+     "ɝ",
+     "ɪr",
+     "ɛr"
+    ],
+    "answer": "ɝ",
+    "ipa": "lɝn"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "her",
+     "hair"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "word",
+     "ward"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "fur",
+     "far"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "heard",
+     "hard"
+    ]
+   }
+  ],
+  "consonants": [
+   {
+    "type": "transcribe",
+    "word": "water",
+    "answer": "ˈwɔtɚ",
+    "uk": "вода",
+    "ca": "aigua",
+    "es": "agua",
+    "fr": "eau"
+   },
+   {
+    "type": "transcribe",
+    "word": "city",
+    "answer": "ˈsɪti",
+    "uk": "місто",
+    "ca": "ciutat",
+    "es": "ciudad",
+    "fr": "ville"
+   },
+   {
+    "type": "transcribe",
+    "word": "milk",
+    "answer": "mɪlk",
+    "uk": "молоко",
+    "ca": "llet",
+    "es": "leche",
+    "fr": "lait"
+   },
+   {
+    "type": "transcribe",
+    "word": "very",
+    "answer": "ˈvɛri",
+    "uk": "дуже",
+    "ca": "molt",
+    "es": "muy",
+    "fr": "très"
+   },
+   {
+    "type": "transcribe",
+    "word": "sing",
+    "answer": "sɪŋ",
+    "uk": "співати",
+    "ca": "cantar",
+    "es": "cantar",
+    "fr": "chanter"
+   },
+   {
+    "type": "transcribe",
+    "word": "judge",
+    "answer": "dʒʌdʒ",
+    "uk": "суддя",
+    "ca": "jutge",
+    "es": "juez",
+    "fr": "juge"
+   },
+   {
+    "type": "transcribe",
+    "word": "vision",
+    "answer": "ˈvɪʒən",
+    "uk": "зір",
+    "ca": "visió",
+    "es": "visión",
+    "fr": "vision"
+   },
+   {
+    "type": "transcribe",
+    "word": "yes",
+    "answer": "jɛs",
+    "uk": "так",
+    "ca": "sí",
+    "es": "sí",
+    "fr": "oui"
+   },
+   {
+    "type": "transcribe",
+    "word": "button",
+    "answer": "ˈbʌtən",
+    "uk": "ґудзик",
+    "ca": "botó",
+    "es": "botón",
+    "fr": "bouton"
+   },
+   {
+    "type": "transcribe",
+    "word": "long",
+    "answer": "lɔŋ",
+    "uk": "довгий",
+    "ca": "llarg",
+    "es": "largo",
+    "fr": "long"
+   },
+   {
+    "type": "transcribe",
+    "word": "dog",
+    "answer": "dɔɡ",
+    "uk": "собака",
+    "ca": "gos",
+    "es": "perro",
+    "fr": "chien"
+   },
+   {
+    "type": "transcribe",
+    "word": "nature",
+    "answer": "ˈnetʃɚ",
+    "uk": "природа",
+    "ca": "natura",
+    "es": "naturaleza",
+    "fr": "nature"
+   },
+   {
+    "type": "sound",
+    "word": "water",
+    "mark": "t",
+    "options": [
+     "t",
+     "ɾ",
+     "d"
+    ],
+    "answer": "ɾ",
+    "ipa": "ˈwɔɾɚ"
+   },
+   {
+    "type": "sound",
+    "word": "time",
+    "mark": "t",
+    "options": [
+     "t",
+     "tʰ"
+    ],
+    "answer": "tʰ",
+    "ipa": "tʰaɪm"
+   },
+   {
+    "type": "sound",
+    "word": "stop",
+    "mark": "t",
+    "options": [
+     "t",
+     "tʰ"
+    ],
+    "answer": "t",
+    "ipa": "stɑp"
+   },
+   {
+    "type": "sound",
+    "word": "feel",
+    "mark": "l",
+    "options": [
+     "l",
+     "ɫ"
+    ],
+    "answer": "ɫ",
+    "ipa": "fiɫ"
+   },
+   {
+    "type": "sound",
+    "word": "button",
+    "mark": "tt",
+    "options": [
+     "t",
+     "ɾ",
+     "ʔ"
+    ],
+    "answer": "ʔ",
+    "ipa": "ˈbʌʔn̩"
+   },
+   {
+    "type": "sound",
+    "word": "sing",
+    "mark": "ng",
+    "options": [
+     "ŋ",
+     "ŋɡ",
+     "n"
+    ],
+    "answer": "ŋ",
+    "ipa": "sɪŋ"
+   },
+   {
+    "type": "sound",
+    "word": "finger",
+    "mark": "ng",
+    "options": [
+     "ŋ",
+     "ŋɡ",
+     "n"
+    ],
+    "answer": "ŋɡ",
+    "ipa": "ˈfɪŋɡɚ"
+   },
+   {
+    "type": "sound",
+    "word": "edge",
+    "mark": "dg",
+    "options": [
+     "dʒ",
+     "ʒ",
+     "ɡ"
+    ],
+    "answer": "dʒ",
+    "ipa": "ɛdʒ"
+   },
+   {
+    "type": "sound",
+    "word": "yes",
+    "mark": "y",
+    "options": [
+     "j",
+     "dʒ",
+     "ʒ"
+    ],
+    "answer": "j",
+    "ipa": "jɛs"
+   },
+   {
+    "type": "sound",
+    "word": "pleasure",
+    "mark": "s",
+    "options": [
+     "ʃ",
+     "ʒ",
+     "z"
+    ],
+    "answer": "ʒ",
+    "ipa": "ˈplɛʒɚ"
+   },
+   {
+    "type": "listen",
+    "options": [
+     "very",
+     "berry"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "van",
+     "ban"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "west",
+     "vest"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "bad",
+     "bat"
+    ]
+   },
+   {
+    "type": "listen",
+    "options": [
+     "dog",
+     "dock"
+    ]
+   }
+  ],
+  "stress": [
+   {
+    "type": "transcribe",
+    "word": "photograph",
+    "answer": "ˈfotəˌɡræf",
+    "uk": "знімок",
+    "ca": "fotografia (imatge)",
+    "es": "foto",
+    "fr": "photo"
+   },
+   {
+    "type": "transcribe",
+    "word": "photography",
+    "answer": "fəˈtɑɡrəfi",
+    "uk": "фотографія (мистецтво)",
+    "ca": "la fotografia (art)",
+    "es": "la fotografía (arte)",
+    "fr": "la photographie (art)"
+   },
+   {
+    "type": "transcribe",
+    "word": "understand",
+    "answer": "ˌʌndɚˈstænd",
+    "uk": "розуміти",
+    "ca": "entendre",
+    "es": "entender",
+    "fr": "comprendre"
+   },
+   {
+    "type": "transcribe",
+    "word": "university",
+    "answer": "ˌjunəˈvɝsəti",
+    "uk": "університет",
+    "ca": "universitat",
+    "es": "universidad",
+    "fr": "université"
+   },
+   {
+    "type": "transcribe",
+    "word": "computer",
+    "answer": "kəmˈpjutɚ",
+    "uk": "комп'ютер",
+    "ca": "ordinador",
+    "es": "ordenador",
+    "fr": "ordinateur"
+   },
+   {
+    "type": "transcribe",
+    "word": "tomorrow",
+    "answer": "təˈmɑro",
+    "uk": "завтра",
+    "ca": "demà",
+    "es": "mañana",
+    "fr": "demain"
+   },
+   {
+    "type": "transcribe",
+    "word": "important",
+    "answer": "ɪmˈpɔrtənt",
+    "uk": "важливий",
+    "ca": "important",
+    "es": "importante",
+    "fr": "important"
+   },
+   {
+    "type": "transcribe",
+    "word": "family",
+    "answer": "ˈfæməli",
+    "uk": "сім'я",
+    "ca": "família",
+    "es": "familia",
+    "fr": "famille"
+   },
+   {
+    "type": "stress",
+    "word": "banana",
+    "syllables": [
+     "ba",
+     "na",
+     "na"
+    ],
+    "answer": 1,
+    "ipa": "bəˈnænə"
+   },
+   {
+    "type": "stress",
+    "word": "photograph",
+    "syllables": [
+     "pho",
+     "to",
+     "graph"
+    ],
+    "answer": 0,
+    "ipa": "ˈfotəˌɡræf"
+   },
+   {
+    "type": "stress",
+    "word": "photography",
+    "syllables": [
+     "pho",
+     "tog",
+     "ra",
+     "phy"
+    ],
+    "answer": 1,
+    "ipa": "fəˈtɑɡrəfi"
+   },
+   {
+    "type": "stress",
+    "word": "photographic",
+    "syllables": [
+     "pho",
+     "to",
+     "graph",
+     "ic"
+    ],
+    "answer": 2,
+    "ipa": "ˌfotəˈɡræfɪk"
+   },
+   {
+    "type": "stress",
+    "word": "computer",
+    "syllables": [
+     "com",
+     "pu",
+     "ter"
+    ],
+    "answer": 1,
+    "ipa": "kəmˈpjutɚ"
+   },
+   {
+    "type": "stress",
+    "word": "family",
+    "syllables": [
+     "fam",
+     "i",
+     "ly"
+    ],
+    "answer": 0,
+    "ipa": "ˈfæməli"
+   },
+   {
+    "type": "stress",
+    "word": "tomorrow",
+    "syllables": [
+     "to",
+     "mor",
+     "row"
+    ],
+    "answer": 1,
+    "ipa": "təˈmɑro"
+   },
+   {
+    "type": "stress",
+    "word": "develop",
+    "syllables": [
+     "de",
+     "vel",
+     "op"
+    ],
+    "answer": 1,
+    "ipa": "dɪˈvɛləp"
+   },
+   {
+    "type": "sound",
+    "word": "photography",
+    "mark": "o",
+    "options": [
+     "o",
+     "ə",
+     "ɑ"
+    ],
+    "answer": "ə",
+    "ipa": "fəˈtɑɡrəfi"
+   },
+   {
+    "type": "sound",
+    "word": "photograph",
+    "mark": "o",
+    "options": [
+     "o",
+     "ə",
+     "ɑ"
+    ],
+    "answer": "o",
+    "ipa": "ˈfotəˌɡræf"
+   },
+   {
+    "type": "sound",
+    "word": "photograph",
+    "mark": "a",
+    "options": [
+     "æ",
+     "ə",
+     "ɑ"
+    ],
+    "answer": "æ",
+    "ipa": "ˈfotəˌɡræf"
+   }
+  ],
+  "noun-verb": [
+   {
+    "type": "transcribe",
+    "word": "record",
+    "answer": "ˈrɛkɚd",
+    "uk": "запис (іменник)",
+    "ca": "enregistrament (nom)",
+    "es": "grabación (sustantivo)",
+    "fr": "enregistrement (nom)",
+    "en": "a record (noun)"
+   },
+   {
+    "type": "transcribe",
+    "word": "record",
+    "answer": "rɪˈkɔrd",
+    "uk": "записувати (дієслово)",
+    "ca": "enregistrar (verb)",
+    "es": "grabar (verbo)",
+    "fr": "enregistrer (verbe)",
+    "en": "to record (verb)"
+   },
+   {
+    "type": "transcribe",
+    "word": "present",
+    "answer": "ˈprɛzənt",
+    "uk": "подарунок (іменник)",
+    "ca": "regal (nom)",
+    "es": "regalo (sustantivo)",
+    "fr": "cadeau (nom)",
+    "en": "a present (noun)"
+   },
+   {
+    "type": "transcribe",
+    "word": "present",
+    "answer": "prɪˈzɛnt",
+    "uk": "представляти (дієслово)",
+    "ca": "presentar (verb)",
+    "es": "presentar (verbo)",
+    "fr": "présenter (verbe)",
+    "en": "to present (verb)"
+   },
+   {
+    "type": "transcribe",
+    "word": "object",
+    "answer": "ˈɑbdʒɪkt",
+    "uk": "предмет (іменник)",
+    "ca": "objecte (nom)",
+    "es": "objeto (sustantivo)",
+    "fr": "objet (nom)",
+    "en": "an object (noun)"
+   },
+   {
+    "type": "transcribe",
+    "word": "object",
+    "answer": "əbˈdʒɛkt",
+    "uk": "заперечувати (дієслово)",
+    "ca": "objectar (verb)",
+    "es": "objetar (verbo)",
+    "fr": "objecter (verbe)",
+    "en": "to object (verb)"
+   },
+   {
+    "type": "transcribe",
+    "word": "import",
+    "answer": "ˈɪmˌpɔrt",
+    "uk": "імпорт (іменник)",
+    "ca": "importació (nom)",
+    "es": "importación (sustantivo)",
+    "fr": "importation (nom)",
+    "en": "an import (noun)"
+   },
+   {
+    "type": "transcribe",
+    "word": "import",
+    "answer": "ɪmˈpɔrt",
+    "uk": "імпортувати (дієслово)",
+    "ca": "importar (verb)",
+    "es": "importar (verbo)",
+    "fr": "importer (verbe)",
+    "en": "to import (verb)"
+   },
+   {
+    "type": "transcribe",
+    "word": "police",
+    "answer": "pəˈlis",
+    "uk": "поліція",
+    "ca": "policia",
+    "es": "policía",
+    "fr": "police"
+   },
+   {
+    "type": "transcribe",
+    "word": "travel",
+    "answer": "ˈtrævəl",
+    "uk": "подорожувати",
+    "ca": "viatjar",
+    "es": "viajar",
+    "fr": "voyager"
+   },
+   {
+    "type": "transcribe",
+    "word": "control",
+    "answer": "kənˈtrol",
+    "uk": "контроль; контролювати",
+    "ca": "control; controlar",
+    "es": "control; controlar",
+    "fr": "contrôle ; contrôler"
+   },
+   {
+    "type": "transcribe",
+    "word": "machine",
+    "answer": "məˈʃin",
+    "uk": "машина, механізм",
+    "ca": "màquina",
+    "es": "máquina",
+    "fr": "machine"
+   },
+   {
+    "type": "stress",
+    "word": "police",
+    "syllables": [
+     "po",
+     "lice"
+    ],
+    "answer": 1,
+    "ipa": "pəˈlis"
+   },
+   {
+    "type": "stress",
+    "word": "travel",
+    "syllables": [
+     "trav",
+     "el"
+    ],
+    "answer": 0,
+    "ipa": "ˈtrævəl"
+   },
+   {
+    "type": "stress",
+    "word": "hotel",
+    "syllables": [
+     "ho",
+     "tel"
+    ],
+    "answer": 1,
+    "ipa": "hoˈtɛl"
+   },
+   {
+    "type": "stress",
+    "word": "machine",
+    "syllables": [
+     "ma",
+     "chine"
+    ],
+    "answer": 1,
+    "ipa": "məˈʃin"
+   },
+   {
+    "type": "stress",
+    "word": "study",
+    "syllables": [
+     "stud",
+     "y"
+    ],
+    "answer": 0,
+    "ipa": "ˈstʌdi"
+   },
+   {
+    "type": "stress",
+    "word": "begin",
+    "syllables": [
+     "be",
+     "gin"
+    ],
+    "answer": 1,
+    "ipa": "bɪˈɡɪn"
+   },
+   {
+    "type": "stress",
+    "word": "happy",
+    "syllables": [
+     "hap",
+     "py"
+    ],
+    "answer": 0,
+    "ipa": "ˈhæpi"
+   },
+   {
+    "type": "stress",
+    "word": "decide",
+    "syllables": [
+     "de",
+     "cide"
+    ],
+    "answer": 1,
+    "ipa": "dɪˈsaɪd"
+   },
+   {
+    "type": "stress",
+    "word": "window",
+    "syllables": [
+     "win",
+     "dow"
+    ],
+    "answer": 0,
+    "ipa": "ˈwɪndo"
+   },
+   {
+    "type": "stress",
+    "word": "answer",
+    "syllables": [
+     "an",
+     "swer"
+    ],
+    "answer": 0,
+    "ipa": "ˈænsɚ"
+   },
+   {
+    "type": "stress",
+    "word": "mistake",
+    "syllables": [
+     "mis",
+     "take"
+    ],
+    "answer": 1,
+    "ipa": "məˈstek"
+   },
+   {
+    "type": "stress",
+    "word": "idea",
+    "syllables": [
+     "i",
+     "de",
+     "a"
+    ],
+    "answer": 1,
+    "ipa": "aɪˈdiə"
+   }
+  ],
+  "suffixes": [
+   {
+    "type": "transcribe",
+    "word": "possible",
+    "answer": "ˈpɑsəbəl",
+    "uk": "можливий",
+    "ca": "possible",
+    "es": "posible",
+    "fr": "possible"
+   },
+   {
+    "type": "transcribe",
+    "word": "possibility",
+    "answer": "ˌpɑsəˈbɪləti",
+    "uk": "можливість",
+    "ca": "possibilitat",
+    "es": "posibilidad",
+    "fr": "possibilité"
+   },
+   {
+    "type": "transcribe",
+    "word": "economic",
+    "answer": "ˌɛkəˈnɑmɪk",
+    "uk": "економічний",
+    "ca": "econòmic",
+    "es": "económico",
+    "fr": "économique"
+   },
+   {
+    "type": "transcribe",
+    "word": "education",
+    "answer": "ˌɛdʒəˈkeʃən",
+    "uk": "освіта",
+    "ca": "educació",
+    "es": "educación",
+    "fr": "éducation"
+   },
+   {
+    "type": "transcribe",
+    "word": "musician",
+    "answer": "mjuˈzɪʃən",
+    "uk": "музикант",
+    "ca": "músic",
+    "es": "músico",
+    "fr": "musicien"
+   },
+   {
+    "type": "transcribe",
+    "word": "engineer",
+    "answer": "ˌɛndʒəˈnɪr",
+    "uk": "інженер",
+    "ca": "enginyer",
+    "es": "ingeniero",
+    "fr": "ingénieur"
+   },
+   {
+    "type": "transcribe",
+    "word": "employee",
+    "answer": "ɪmˌplɔɪˈi",
+    "uk": "працівник",
+    "ca": "empleat",
+    "es": "empleado",
+    "fr": "employé"
+   },
+   {
+    "type": "transcribe",
+    "word": "Japanese",
+    "answer": "ˌdʒæpəˈniz",
+    "uk": "японський",
+    "ca": "japonès",
+    "es": "japonés",
+    "fr": "japonais"
+   },
+   {
+    "type": "transcribe",
+    "word": "happiness",
+    "answer": "ˈhæpinəs",
+    "uk": "щастя",
+    "ca": "felicitat",
+    "es": "felicidad",
+    "fr": "bonheur"
+   },
+   {
+    "type": "transcribe",
+    "word": "communicate",
+    "answer": "kəˈmjunəˌket",
+    "uk": "спілкуватися",
+    "ca": "comunicar",
+    "es": "comunicar",
+    "fr": "communiquer"
+   },
+   {
+    "type": "transcribe",
+    "word": "electricity",
+    "answer": "ɪˌlɛkˈtrɪsəti",
+    "uk": "електрика",
+    "ca": "electricitat",
+    "es": "electricidad",
+    "fr": "électricité"
+   },
+   {
+    "type": "stress",
+    "word": "possibility",
+    "syllables": [
+     "pos",
+     "si",
+     "bil",
+     "i",
+     "ty"
+    ],
+    "answer": 2,
+    "ipa": "ˌpɑsəˈbɪləti"
+   },
+   {
+    "type": "stress",
+    "word": "economic",
+    "syllables": [
+     "e",
+     "co",
+     "nom",
+     "ic"
+    ],
+    "answer": 2,
+    "ipa": "ˌɛkəˈnɑmɪk"
+   },
+   {
+    "type": "stress",
+    "word": "education",
+    "syllables": [
+     "ed",
+     "u",
+     "ca",
+     "tion"
+    ],
+    "answer": 2,
+    "ipa": "ˌɛdʒəˈkeʃən"
+   },
+   {
+    "type": "stress",
+    "word": "musician",
+    "syllables": [
+     "mu",
+     "si",
+     "cian"
+    ],
+    "answer": 1,
+    "ipa": "mjuˈzɪʃən"
+   },
+   {
+    "type": "stress",
+    "word": "engineer",
+    "syllables": [
+     "en",
+     "gi",
+     "neer"
+    ],
+    "answer": 2,
+    "ipa": "ˌɛndʒəˈnɪr"
+   },
+   {
+    "type": "stress",
+    "word": "Japanese",
+    "syllables": [
+     "Ja",
+     "pa",
+     "nese"
+    ],
+    "answer": 2,
+    "ipa": "ˌdʒæpəˈniz"
+   },
+   {
+    "type": "stress",
+    "word": "employee",
+    "syllables": [
+     "em",
+     "ploy",
+     "ee"
+    ],
+    "answer": 2,
+    "ipa": "ɪmˌplɔɪˈi"
+   },
+   {
+    "type": "stress",
+    "word": "photographer",
+    "syllables": [
+     "pho",
+     "tog",
+     "ra",
+     "pher"
+    ],
+    "answer": 1,
+    "ipa": "fəˈtɑɡrəfɚ"
+   },
+   {
+    "type": "stress",
+    "word": "history",
+    "syllables": [
+     "his",
+     "to",
+     "ry"
+    ],
+    "answer": 0,
+    "ipa": "ˈhɪstəri"
+   },
+   {
+    "type": "stress",
+    "word": "historic",
+    "syllables": [
+     "his",
+     "tor",
+     "ic"
+    ],
+    "answer": 1,
+    "ipa": "hɪˈstɔrɪk"
+   },
+   {
+    "type": "stress",
+    "word": "communicate",
+    "syllables": [
+     "com",
+     "mu",
+     "ni",
+     "cate"
+    ],
+    "answer": 1,
+    "ipa": "kəˈmjunəˌket"
+   },
+   {
+    "type": "stress",
+    "word": "electricity",
+    "syllables": [
+     "e",
+     "lec",
+     "tric",
+     "i",
+     "ty"
+    ],
+    "answer": 2,
+    "ipa": "ɪˌlɛkˈtrɪsəti"
+   }
+  ],
+  "compounds": [
+   {
+    "type": "transcribe",
+    "word": "blackboard",
+    "answer": "ˈblækˌbɔrd",
+    "uk": "шкільна дошка",
+    "ca": "pissarra",
+    "es": "pizarra",
+    "fr": "tableau noir"
+   },
+   {
+    "type": "transcribe",
+    "word": "greenhouse",
+    "answer": "ˈɡrinˌhaʊs",
+    "uk": "теплиця",
+    "ca": "hivernacle",
+    "es": "invernadero",
+    "fr": "serre"
+   },
+   {
+    "type": "transcribe",
+    "word": "bedroom",
+    "answer": "ˈbɛdˌrum",
+    "uk": "спальня",
+    "ca": "dormitori",
+    "es": "dormitorio",
+    "fr": "chambre"
+   },
+   {
+    "type": "transcribe",
+    "word": "airport",
+    "answer": "ˈɛrˌpɔrt",
+    "uk": "аеропорт",
+    "ca": "aeroport",
+    "es": "aeropuerto",
+    "fr": "aéroport"
+   },
+   {
+    "type": "transcribe",
+    "word": "football",
+    "answer": "ˈfʊtˌbɔl",
+    "uk": "футбол",
+    "ca": "futbol",
+    "es": "fútbol",
+    "fr": "football"
+   },
+   {
+    "type": "transcribe",
+    "word": "toothbrush",
+    "answer": "ˈtuθˌbrʌʃ",
+    "uk": "зубна щітка",
+    "ca": "raspall de dents",
+    "es": "cepillo de dientes",
+    "fr": "brosse à dents"
+   },
+   {
+    "type": "transcribe",
+    "word": "classroom",
+    "answer": "ˈklæsˌrum",
+    "uk": "клас (кімната)",
+    "ca": "aula",
+    "es": "aula",
+    "fr": "salle de classe"
+   },
+   {
+    "type": "transcribe",
+    "word": "conversation",
+    "answer": "ˌkɑnvɚˈseʃən",
+    "uk": "розмова",
+    "ca": "conversa",
+    "es": "conversación",
+    "fr": "conversation"
+   },
+   {
+    "type": "transcribe",
+    "word": "independent",
+    "answer": "ˌɪndəˈpɛndənt",
+    "uk": "незалежний",
+    "ca": "independent",
+    "es": "independiente",
+    "fr": "indépendant"
+   },
+   {
+    "type": "transcribe",
+    "word": "recommend",
+    "answer": "ˌrɛkəˈmɛnd",
+    "uk": "рекомендувати",
+    "ca": "recomanar",
+    "es": "recomendar",
+    "fr": "recommander"
+   },
+   {
+    "type": "transcribe",
+    "word": "overcome",
+    "answer": "ˌovɚˈkʌm",
+    "uk": "подолати",
+    "ca": "superar",
+    "es": "superar",
+    "fr": "surmonter"
+   },
+   {
+    "type": "stress",
+    "word": "blackboard",
+    "syllables": [
+     "black",
+     "board"
+    ],
+    "answer": 0,
+    "ipa": "ˈblækˌbɔrd"
+   },
+   {
+    "type": "stress",
+    "word": "understand",
+    "syllables": [
+     "un",
+     "der",
+     "stand"
+    ],
+    "answer": 2,
+    "ipa": "ˌʌndɚˈstænd"
+   },
+   {
+    "type": "stress",
+    "word": "conversation",
+    "syllables": [
+     "con",
+     "ver",
+     "sa",
+     "tion"
+    ],
+    "answer": 2,
+    "ipa": "ˌkɑnvɚˈseʃən"
+   },
+   {
+    "type": "stress",
+    "word": "independent",
+    "syllables": [
+     "in",
+     "de",
+     "pen",
+     "dent"
+    ],
+    "answer": 2,
+    "ipa": "ˌɪndəˈpɛndənt"
+   },
+   {
+    "type": "stress",
+    "word": "recommend",
+    "syllables": [
+     "rec",
+     "om",
+     "mend"
+    ],
+    "answer": 2,
+    "ipa": "ˌrɛkəˈmɛnd"
+   },
+   {
+    "type": "stress",
+    "word": "airport",
+    "syllables": [
+     "air",
+     "port"
+    ],
+    "answer": 0,
+    "ipa": "ˈɛrˌpɔrt"
+   },
+   {
+    "type": "stress",
+    "word": "overcome",
+    "syllables": [
+     "o",
+     "ver",
+     "come"
+    ],
+    "answer": 2,
+    "ipa": "ˌovɚˈkʌm"
+   },
+   {
+    "type": "stress",
+    "word": "university",
+    "syllables": [
+     "u",
+     "ni",
+     "ver",
+     "si",
+     "ty"
+    ],
+    "answer": 2,
+    "ipa": "ˌjunəˈvɝsəti"
+   }
+  ]
+ }
+}

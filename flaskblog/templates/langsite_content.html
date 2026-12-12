@@ -12,6 +12,15 @@
       <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span>: {{ plural(items|length, ('урок', 'уроки', 'уроків'), ('lesson', 'lessons')) }}.
       {{ _('Кожен урок містить коротке пояснення з прикладами.') }}
     </p>
+    {% if trainer_url %}
+      <div class="content-section trainer-cta mb-3">
+        <div>
+          <strong>{{ _('Тренажер вимови') }}</strong>
+          <div class="small text-muted">{{ _('Транскрипція з клавіатурою IPA, наголос і звуки – з перевіркою відповідей.') }}</div>
+        </div>
+        <a class="btn btn-info" href="{{ trainer_url }}">{{ _('Тренуватися') }}</a>
+      </div>
+    {% endif %}
     <div class="list-group">
       {% for item in items %}
       <a class="list-group-item list-group-item-action"
