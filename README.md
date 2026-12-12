@@ -712,12 +712,15 @@ The editor can also change a unit in the admin panel.
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
-Python); English, Spanish and French text live in `flaskblog/i18n/en.py`,
-`flaskblog/i18n/es.py` and `flaskblog/i18n/fr.py`, keyed by the Ukrainian
-original. A string missing from a catalogue falls back to English. The
-language comes from `?lang=en|uk|es|fr`
+Python); English, Spanish, French and Catalan text live in `flaskblog/i18n/en.py`,
+`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py` and `flaskblog/i18n/ca.py`, keyed
+by the Ukrainian original. A string missing from a catalogue falls back to
+English. The language comes from `?lang=en|uk|es|fr|ca`
 (stored in a cookie), then the cookie, then the browser's `Accept-Language`,
 and otherwise `DEFAULT_LANGUAGE` (environment variable, `en` by default).
+Catalan is never picked from the browser: on a site that teaches Catalan, a
+visitor in Catalonia keeps their own language and its course unless they
+choose Català in the menu.
 
 English is the main language of the site: whatever has no version in the
 language asked for (a course, an FAQ answer, a dictionary translation) is
@@ -731,8 +734,10 @@ Course content has separate English versions:
 | Phonetics | `flaskblog/phonetics/data/lessons.json` | `flaskblog/phonetics/data/lessons_en.json` |
 | Dictionary | `flaskblog/vocabulary/data/translations/uk.csv` | `flaskblog/vocabulary/data/translations/en.csv` (one file per language, see [Many languages](#many-languages)) |
 
-French and Spanish have no course versions yet. The French dictionary file
-`data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
+French, Spanish and Catalan have no versions of the Catalan course yet (it is
+shown in English); the German and French sections are explained in Catalan
+when the site is in Catalan (see [Sections of the other languages](#sections-of-the-other-languages)).
+The French dictionary file `data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
 Spanish translations come from Apertium (see [Spanish (Apertium)](#spanish-apertium)),
 and where a word has no Spanish example or note the English one is shown.
 
@@ -928,6 +933,10 @@ look (same templates' markup and CSS classes, the same word panel,
   the alphabet and the hardest sounds, the commonest verbs, the official
   C1/C2 exams). The explanations are in Ukrainian, and in English for the
   Ukrainian section, which is for people who do not speak Ukrainian yet.
+  A lesson may carry its explanations in another language too, in a block
+  named by its code (`"ca": {...}`, the same fields; the language columns
+  of a table and the examples stay as they are): the German and French
+  sections have Catalan blocks, shown when the site is in Catalan.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),

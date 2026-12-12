@@ -150,6 +150,39 @@ class SectionTests(AppTestCase):
         self.assertIn('Curso y exámenes', self.client.get('/german/course?lang=es').get_data(as_text=True))
         self.assertIn('Cours et examens', self.client.get('/german/course?lang=fr').get_data(as_text=True))
 
+    def test_catalan_explanations(self):
+        """With the site in Catalan, the German and French lessons are
+        explained in Catalan, in the same order as in Ukrainian."""
+        from flaskblog.tests.test_i18n import cyrillic_snippets
+        cases = (('/german/grammar/1', 'Gènere i articles'), ('/german/phonetics/1', 'Umlauts'),
+                 ('/german/course/4', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
+                 ('/french/grammar/9', 'passé composé'), ('/french/phonetics/1', 'vocals nasals'),
+                 ('/french/course', 'Exàmens dels nivells C1 i C2'), ('/german/grammar', 'El plural'))
+        for url, text in cases:
+            body = self.client.get(url + '?lang=ca').get_data(as_text=True)
+            self.assertIn(text, body, url)
+            self.assertEqual([], cyrillic_snippets(body), url)
+        # German stays German: the lesson numbers and the examples are those of the Ukrainian version.
+        uk = self.client.get('/german/course/4?lang=uk').get_data(as_text=True)
+        self.assertIn('Письмо 1', uk)
+        self.assertIn('Ich komme zwanzig Minuten später.', uk)
+        # Other languages keep the section's own explanations.
+        self.assertIn('Рід і артиклі', self.client.get('/german/grammar/1?lang=en').get_data(as_text=True))
+
+    def test_catalan_blocks_keep_the_language_being_learnt(self):
+        from flaskblog.langsites import content
+        for code in ('de', 'fr'):
+            data = content.load(code)
+            for part in ('grammar', 'phonetics', 'conjugator', 'course'):
+                for item in data[part]:
+                    block = item['ca']
+                    self.assertEqual([pair[0] for pair in item.get('examples', ())],
+                                     [pair[0] for pair in block.get('examples', ())], item['title'])
+                    if 'table' in item:
+                        columns = item['table'].get('lang_columns') or ()
+                        for row, new in zip(item['table']['rows'], block['table']['rows']):
+                            self.assertEqual([row[n] for n in columns], [new[n] for n in columns], item['title'])
+
     def test_text_page(self):
         body = self.client.get('/spanish/text').get_data(as_text=True)
         self.assertIn('id="reader-source"', body)

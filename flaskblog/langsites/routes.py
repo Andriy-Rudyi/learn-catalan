@@ -98,7 +98,7 @@ def _ready(site, page):
         return bool(reading.shown_works(site.code))
     if page == 'text':
         return dictionary.available(site.code)
-    return bool(sections_content.load(site.code).get(page))
+    return bool(sections_content.load(site.code, get_locale()).get(page))
 
 
 def _common(site):
@@ -517,7 +517,7 @@ def read(slug, work_slug, number):
 @langsites.route(_PREFIX + '/text')
 def text_page(slug):
     site = _section(slug)
-    content = sections_content.load(site.code)
+    content = sections_content.load(site.code, get_locale())
     return render_template('langsite_text.html', title=_('Робота з текстом'), page_key='text',
                            example=content.get('text_example', ''),
                            panel_config=dict(_panel_config(site), example=content.get('text_example', '')),
@@ -548,7 +548,7 @@ def conjugator_page(slug):
                 moods.append((mood, []))
             moods[-1][1].append(dict(table, title=tense))
     entries = dictionary.lookup(site.code, result['k']) if result else []
-    content = sections_content.load(site.code)
+    content = sections_content.load(site.code, get_locale())
     return render_template('langsite_conjugator.html', title=_('Дієвідміна'), page_key='conjugator',
                            query=query, result=result, moods=moods, languages=_languages(site),
                            entries=[entry for entry in entries if entry['pos'] == 'verb'][:1],
@@ -573,7 +573,7 @@ def _summary(item):
 @langsites.route(_PREFIX + '/<any({}):page>'.format(_LESSON_PAGES))
 def content_page(slug, page):
     site = _section(slug)
-    content = sections_content.load(site.code)
+    content = sections_content.load(site.code, get_locale())
     name = next(_(label) for key, label, _icon in PAGES if key == page)
     items = [dict(item, summary=_summary(item)) for item in content.get(page, ())]
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
@@ -585,7 +585,7 @@ def content_page(slug, page):
 def lesson(slug, page, number):
     """One lesson of the grammar, phonetics or course of a section."""
     site = _section(slug)
-    content = sections_content.load(site.code)
+    content = sections_content.load(site.code, get_locale())
     items = content.get(page, ())
     if not 1 <= number <= len(items):
         abort(404)
