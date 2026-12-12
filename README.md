@@ -959,9 +959,11 @@ look (same templates' markup and CSS classes, the same word panel,
   `scripts/draft_lessons.py` over the topics of `scripts/lesson_plan.json`
   that a section lacks, with Gemini (secret `GEMINI_API_KEY`; lighter Gemini
   models when it is busy, then GitHub Models) and leaves the lessons as an
-  artifact, checked (no dashes, whole tables, enough examples). Nothing goes
-  on the site by itself: the drafts are read and corrected, then added to
-  `content.json`.
+  artifact, checked (no dashes, whole tables, enough examples). German and
+  French lessons are drafted in Catalan, then translated into Spanish with
+  their examples and table words kept (a change there is reported), and
+  come as `ca` and `es` blocks. Nothing goes on the site by itself: the
+  drafts are read and corrected, then added to `content.json`.
 - **Conjugator** (`/<section>/conjugator?verb=`), with the look of the
   Catalan one (`flaskblog/langsites/conjugator.py`); the verb can be given
   in any form (`ging`, `hablo`, `написав`), and a form of two verbs shows

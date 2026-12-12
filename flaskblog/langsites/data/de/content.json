@@ -3571,6 +3571,642 @@
      ]
     ]
    }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Les terminacions de l'adjectiu",
+    "summary": "Aprendràs quina terminació pren l'adjectiu davant d'un nom.",
+    "paragraphs": [
+     "Després d'un verb, l'adjectiu alemany no canvia mai: Der Mann ist alt, Die Frau ist alt. En canvi, davant d'un nom pren una terminació que depèn de l'article, del gènere, del nombre i del cas.",
+     "Després de l'article definit (der, die, das) i de paraules com dieser o jeder, només hi ha dues terminacions: -e al nominatiu singular dels tres gèneres i a l'acusatiu femení i neutre, i -en a tota la resta: der alte Mann, den alten Mann, mit dem alten Mann.",
+     "Després d'ein, kein i els possessius, l'adjectiu mostra el gènere on l'article no el mostra: ein alter Mann, ein altes Haus. Sense article, l'adjectiu pren les terminacions de l'article mateix: kalter Kaffee (der), frische Milch (die), kaltes Wasser (das). Aprèn aquestes formes amb expressions senceres, no amb taules soles."
+    ],
+    "table": {
+     "head": [
+      "Cas",
+      "Masculí",
+      "Femení",
+      "Neutre",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Nominativ",
+       "der alte Mann",
+       "die alte Frau",
+       "das alte Haus",
+       "die alten Leute"
+      ],
+      [
+       "Akkusativ",
+       "den alten Mann",
+       "die alte Frau",
+       "das alte Haus",
+       "die alten Leute"
+      ],
+      [
+       "Dativ",
+       "dem alten Mann",
+       "der alten Frau",
+       "dem alten Haus",
+       "den alten Leuten"
+      ],
+      [
+       "amb ein",
+       "ein alter Mann",
+       "eine alte Frau",
+       "ein altes Haus",
+       "alte Leute"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Der neue Kollege ist sehr nett.",
+      "El company nou és molt simpàtic."
+     ],
+     [
+      "Ich habe einen kleinen Garten.",
+      "Tinc un jardí petit."
+     ],
+     [
+      "Wir wohnen in einem alten Haus.",
+      "Vivim en una casa vella."
+     ],
+     [
+      "Sie trägt ein rotes Kleid.",
+      "Porta un vestit vermell."
+     ],
+     [
+      "Ich trinke gern kalte Milch.",
+      "M'agrada beure llet freda."
+     ],
+     [
+      "Das ist ein guter Wein.",
+      "És un bon vi."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las terminaciones del adjetivo",
+    "summary": "Aprenderás qué terminación toma el adjetivo delante de un sustantivo.",
+    "paragraphs": [
+     "Después de un verbo, el adjetivo alemán no cambia nunca: Der Mann ist alt, Die Frau ist alt. En cambio, delante de un sustantivo toma una terminación que depende del artículo, del género, del número y del caso.",
+     "Después del artículo definido (der, die, das) y de palabras como dieser o jeder, solo hay dos terminaciones: -e en el nominativo singular de los tres géneros y en el acusativo femenino y neutro, y -en en todo lo demás: der alte Mann, den alten Mann, mit dem alten Mann.",
+     "Después de ein, kein y los posesivos, el adjetivo muestra el género donde el artículo no lo muestra: ein alter Mann, ein altes Haus. Sin artículo, el adjetivo toma las terminaciones del propio artículo: kalter Kaffee (der), frische Milch (die), kaltes Wasser (das). Aprende estas formas con expresiones enteras, no solo con tablas."
+    ],
+    "table": {
+     "head": [
+      "Caso",
+      "Masculino",
+      "Femenino",
+      "Neutro",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Nominativ",
+       "der alte Mann",
+       "die alte Frau",
+       "das alte Haus",
+       "die alten Leute"
+      ],
+      [
+       "Akkusativ",
+       "den alten Mann",
+       "die alte Frau",
+       "das alte Haus",
+       "die alten Leute"
+      ],
+      [
+       "Dativ",
+       "dem alten Mann",
+       "der alten Frau",
+       "dem alten Haus",
+       "den alten Leuten"
+      ],
+      [
+       "con ein",
+       "ein alter Mann",
+       "eine alte Frau",
+       "ein altes Haus",
+       "alte Leute"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Der neue Kollege ist sehr nett.",
+      "El compañero nuevo es muy simpático."
+     ],
+     [
+      "Ich habe einen kleinen Garten.",
+      "Tengo un jardín pequeño."
+     ],
+     [
+      "Wir wohnen in einem alten Haus.",
+      "Vivimos en una casa vieja."
+     ],
+     [
+      "Sie trägt ein rotes Kleid.",
+      "Lleva un vestido rojo."
+     ],
+     [
+      "Ich trinke gern kalte Milch.",
+      "Me gusta beber leche fría."
+     ],
+     [
+      "Das ist ein guter Wein.",
+      "Es un buen vino."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "El condicional: Konjunktiv II",
+    "summary": "Aprendràs a expressar desitjos, peticions amables i situacions imaginades.",
+    "paragraphs": [
+     "El Konjunktiv II correspon sobretot al condicional català (aniria, faria) i a l'imperfet de subjuntiu (si tingués). Amb la majoria de verbs es fa amb würde i l'infinitiu al final: Ich würde gern reisen (m'agradaria viatjar).",
+     "Els verbs sein, haben i els modals tenen formes pròpies, que es fan servir molt: wäre, hätte, könnte, müsste, dürfte, sollte. Es formen a partir del Präteritum i sovint hi afegeixen umlaut: war fa wäre, hatte fa hätte, konnte fa könnte.",
+     "S'utilitza per demanar amb cortesia (Könnten Sie ...?, Ich hätte gern ...), per donar consells (Du solltest ...) i per a condicions irreals amb wenn, amb el verb al final de la subordinada: Wenn ich reich wäre, würde ich ein Haus kaufen. A diferència del català, el Konjunktiv II va a les dues parts de la frase."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "sein",
+      "haben",
+      "werden",
+      "können"
+     ],
+     "rows": [
+      [
+       "ich",
+       "wäre",
+       "hätte",
+       "würde",
+       "könnte"
+      ],
+      [
+       "du",
+       "wärst",
+       "hättest",
+       "würdest",
+       "könntest"
+      ],
+      [
+       "er / sie / es",
+       "wäre",
+       "hätte",
+       "würde",
+       "könnte"
+      ],
+      [
+       "wir",
+       "wären",
+       "hätten",
+       "würden",
+       "könnten"
+      ],
+      [
+       "ihr",
+       "wärt",
+       "hättet",
+       "würdet",
+       "könntet"
+      ],
+      [
+       "sie / Sie",
+       "wären",
+       "hätten",
+       "würden",
+       "könnten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Wenn ich mehr Zeit hätte, würde ich Gitarre lernen.",
+      "Si tingués més temps, aprendria a tocar la guitarra."
+     ],
+     [
+      "Könnten Sie mir bitte helfen?",
+      "Em podria ajudar, si us plau?"
+     ],
+     [
+      "Ich hätte gern ein Glas Wasser.",
+      "Voldria un got d'aigua."
+     ],
+     [
+      "An deiner Stelle würde ich den Arzt anrufen.",
+      "Jo, en el teu lloc, trucaria al metge."
+     ],
+     [
+      "Es wäre schön, wenn du mitkommen könntest.",
+      "Estaria bé que poguessis venir."
+     ],
+     [
+      "Du solltest mehr schlafen.",
+      "Hauries de dormir més."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El condicional: Konjunktiv II",
+    "summary": "Aprenderás a expresar deseos, peticiones amables y situaciones imaginadas.",
+    "paragraphs": [
+     "El Konjunktiv II corresponde sobre todo al condicional español (iría, haría) y al imperfecto de subjuntivo (si tuviera). Con la mayoría de verbos se forma con würde y el infinitivo al final: Ich würde gern reisen (me gustaría viajar).",
+     "Los verbos sein, haben y los modales tienen formas propias, que se usan mucho: wäre, hätte, könnte, müsste, dürfte, sollte. Se forman a partir del Präteritum y a menudo añaden diéresis: war da wäre, hatte da hätte, konnte da könnte.",
+     "Se usa para pedir con cortesía (Könnten Sie ...?, Ich hätte gern ...), para dar consejos (Du solltest ...) y para condiciones irreales con wenn, con el verbo al final de la subordinada: Wenn ich reich wäre, würde ich ein Haus kaufen. A diferencia del español, el Konjunktiv II va en las dos partes de la frase."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "sein",
+      "haben",
+      "werden",
+      "können"
+     ],
+     "rows": [
+      [
+       "ich",
+       "wäre",
+       "hätte",
+       "würde",
+       "könnte"
+      ],
+      [
+       "du",
+       "wärst",
+       "hättest",
+       "würdest",
+       "könntest"
+      ],
+      [
+       "er / sie / es",
+       "wäre",
+       "hätte",
+       "würde",
+       "könnte"
+      ],
+      [
+       "wir",
+       "wären",
+       "hätten",
+       "würden",
+       "könnten"
+      ],
+      [
+       "ihr",
+       "wärt",
+       "hättet",
+       "würdet",
+       "könntet"
+      ],
+      [
+       "sie / Sie",
+       "wären",
+       "hätten",
+       "würden",
+       "könnten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Wenn ich mehr Zeit hätte, würde ich Gitarre lernen.",
+      "Si tuviera más tiempo, aprendería a tocar la guitarra."
+     ],
+     [
+      "Könnten Sie mir bitte helfen?",
+      "¿Podría ayudarme, por favor?"
+     ],
+     [
+      "Ich hätte gern ein Glas Wasser.",
+      "Querría un vaso de agua."
+     ],
+     [
+      "An deiner Stelle würde ich den Arzt anrufen.",
+      "Yo, en tu lugar, llamaría al médico."
+     ],
+     [
+      "Es wäre schön, wenn du mitkommen könntest.",
+      "Estaría bien que pudieras venir."
+     ],
+     [
+      "Du solltest mehr schlafen.",
+      "Deberías dormir más."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Les frases de relatiu: der, die, das",
+    "summary": "Aprendràs a dir «que», «a qui» i «amb qui» dins d'una frase.",
+    "paragraphs": [
+     "On el català diu «que», l'alemany fa servir un pronom relatiu que s'assembla a l'article definit: der Mann, der hier wohnt; die Frau, die hier wohnt; das Kind, das hier wohnt. Com a les altres subordinades, hi ha una coma davant i el verb conjugat va al final.",
+     "El gènere i el nombre els dona el nom a què es refereix, però el cas depèn de la funció dins de la frase de relatiu: Der Film, den ich sehe (acusatiu, perquè és el complement de sehen). Al datiu plural la forma és denen: die Leute, denen ich helfe.",
+     "Si el verb porta preposició, la preposició va davant del relatiu, com en català: der Freund, mit dem ich spiele (l'amic amb qui jugo). Per a llocs també es pot fer servir wo: die Stadt, wo ich wohne."
+    ],
+    "table": {
+     "head": [
+      "Cas",
+      "Masculí",
+      "Femení",
+      "Neutre",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Nominativ",
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Akkusativ",
+       "den",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Dativ",
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Das ist der Mann, der neben uns wohnt.",
+      "Aquest és l'home que viu al nostre costat."
+     ],
+     [
+      "Der Film, den wir gestern gesehen haben, war toll.",
+      "La pel·lícula que vam veure ahir era genial."
+     ],
+     [
+      "Die Frau, der ich geholfen habe, war sehr dankbar.",
+      "La dona a qui vaig ajudar estava molt agraïda."
+     ],
+     [
+      "Das Buch, das auf dem Tisch liegt, gehört mir.",
+      "El llibre que és damunt la taula és meu."
+     ],
+     [
+      "Die Kollegen, mit denen ich arbeite, sind nett.",
+      "Els companys amb qui treballo són simpàtics."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las oraciones de relativo: der, die, das",
+    "summary": "Aprenderás a decir «que», «al que» y «con quien» dentro de una frase.",
+    "paragraphs": [
+     "Donde el español dice «que», el alemán usa un pronombre relativo que se parece al artículo definido: der Mann, der hier wohnt; die Frau, die hier wohnt; das Kind, das hier wohnt. Como en las demás subordinadas, hay una coma delante y el verbo conjugado va al final.",
+     "El género y el número los da el sustantivo al que se refiere, pero el caso depende de la función dentro de la oración de relativo: Der Film, den ich sehe (acusativo, porque es el complemento de sehen). En el dativo plural la forma es denen: die Leute, denen ich helfe.",
+     "Si el verbo lleva preposición, la preposición va delante del relativo, como en español: der Freund, mit dem ich spiele (el amigo con el que juego). Para lugares también se puede usar wo: die Stadt, wo ich wohne."
+    ],
+    "table": {
+     "head": [
+      "Caso",
+      "Masculino",
+      "Femenino",
+      "Neutro",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Nominativ",
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Akkusativ",
+       "den",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Dativ",
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Das ist der Mann, der neben uns wohnt.",
+      "Este es el hombre que vive a nuestro lado."
+     ],
+     [
+      "Der Film, den wir gestern gesehen haben, war toll.",
+      "La película que vimos ayer era genial."
+     ],
+     [
+      "Die Frau, der ich geholfen habe, war sehr dankbar.",
+      "La mujer a la que ayudé estaba muy agradecida."
+     ],
+     [
+      "Das Buch, das auf dem Tisch liegt, gehört mir.",
+      "El libro que está sobre la mesa es mío."
+     ],
+     [
+      "Die Kollegen, mit denen ich arbeite, sind nett.",
+      "Los compañeros con los que trabajo son simpáticos."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "La veu passiva",
+    "summary": "Aprendràs a dir què es fa quan no importa qui ho fa.",
+    "paragraphs": [
+     "La passiva alemanya es fa amb el verb werden i el participi al final: Das Auto wird repariert (el cotxe es repara, s'està reparant). Es fa servir molt més que la passiva amb «ser» del català, sobretot en textos, notícies i instruccions. Sovint correspon a la passiva pronominal catalana: Hier wird Deutsch gesprochen (aquí es parla alemany).",
+     "En Präteritum es fa amb wurde: Das Haus wurde 1900 gebaut. En Perfekt l'auxiliar és sein i el participi de werden perd el ge-: Das Auto ist repariert worden. Amb un modal, werden va en infinitiu al final: Das muss gemacht werden.",
+     "Si cal dir qui fa l'acció, es fa servir von amb datiu: Das Bild wurde von Picasso gemalt. Una alternativa senzilla a la llengua parlada és la frase activa amb man: Man spricht hier Deutsch."
+    ],
+    "table": {
+     "head": [
+      "Temps",
+      "Activa",
+      "Passiva"
+     ],
+     "rows": [
+      [
+       "Präsens",
+       "Man repariert das Auto.",
+       "Das Auto wird repariert."
+      ],
+      [
+       "Präteritum",
+       "Man reparierte das Auto.",
+       "Das Auto wurde repariert."
+      ],
+      [
+       "Perfekt",
+       "Man hat das Auto repariert.",
+       "Das Auto ist repariert worden."
+      ],
+      [
+       "amb modal",
+       "Man muss das Auto reparieren.",
+       "Das Auto muss repariert werden."
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Das Museum wird um zehn Uhr geöffnet.",
+      "El museu obre a les deu."
+     ],
+     [
+      "Hier wird Deutsch gesprochen.",
+      "Aquí es parla alemany."
+     ],
+     [
+      "Das Haus wurde 1900 gebaut.",
+      "La casa es va construir el 1900."
+     ],
+     [
+      "Der Brief ist schon geschickt worden.",
+      "La carta ja s'ha enviat."
+     ],
+     [
+      "Die Rechnung muss bis Freitag bezahlt werden.",
+      "La factura s'ha de pagar com a tard divendres."
+     ],
+     [
+      "Das Fenster wurde von einem Kind kaputt gemacht.",
+      "La finestra la va trencar un nen."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La voz pasiva",
+    "summary": "Aprenderás a decir qué se hace cuando no importa quién lo hace.",
+    "paragraphs": [
+     "La pasiva alemana se forma con el verbo werden y el participio al final: Das Auto wird repariert (el coche se repara, lo están reparando). Se usa mucho más que la pasiva con «ser» del español, sobre todo en textos, noticias e instrucciones. A menudo corresponde a la pasiva refleja española: Hier wird Deutsch gesprochen (aquí se habla alemán).",
+     "En Präteritum se forma con wurde: Das Haus wurde 1900 gebaut. En Perfekt el auxiliar es sein y el participio de werden pierde el ge-: Das Auto ist repariert worden. Con un modal, werden va en infinitivo al final: Das muss gemacht werden.",
+     "Si hay que decir quién hace la acción, se usa von con dativo: Das Bild wurde von Picasso gemalt. Una alternativa sencilla en la lengua hablada es la frase activa con man: Man spricht hier Deutsch."
+    ],
+    "table": {
+     "head": [
+      "Tiempo",
+      "Activa",
+      "Pasiva"
+     ],
+     "rows": [
+      [
+       "Präsens",
+       "Man repariert das Auto.",
+       "Das Auto wird repariert."
+      ],
+      [
+       "Präteritum",
+       "Man reparierte das Auto.",
+       "Das Auto wurde repariert."
+      ],
+      [
+       "Perfekt",
+       "Man hat das Auto repariert.",
+       "Das Auto ist repariert worden."
+      ],
+      [
+       "con modal",
+       "Man muss das Auto reparieren.",
+       "Das Auto muss repariert werden."
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Das Museum wird um zehn Uhr geöffnet.",
+      "El museo abre a las diez."
+     ],
+     [
+      "Hier wird Deutsch gesprochen.",
+      "Aquí se habla alemán."
+     ],
+     [
+      "Das Haus wurde 1900 gebaut.",
+      "La casa se construyó en 1900."
+     ],
+     [
+      "Der Brief ist schon geschickt worden.",
+      "La carta ya se ha enviado."
+     ],
+     [
+      "Die Rechnung muss bis Freitag bezahlt werden.",
+      "La factura tiene que pagarse como muy tarde el viernes."
+     ],
+     [
+      "Das Fenster wurde von einem Kind kaputt gemacht.",
+      "La ventana la rompió un niño."
+     ]
+    ]
+   }
   }
  ],
  "phonetics": [
@@ -3948,6 +4584,79 @@
      [
       "Morgen fahren wir nach Bremen.",
       "Mañana vamos a Bremen."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "La h, la terminació -ig i ng",
+    "summary": "Aprendràs quan la h sona, com es diu -ig a final de paraula i el so ng.",
+    "paragraphs": [
+     "A principi de paraula o de síl·laba, la h alemanya sona: és una aspiració suau, com un alè, la que fem en bufar sobre un vidre: Haus, Hallo, wohin. En català la h no sona mai, per això cal practicar-la. Després de vocal, en canvi, la h és muda i només indica que la vocal és llarga: fahren, Sohn, sehen.",
+     "La terminació -ig a final de paraula es pronuncia [ɪç], amb el mateix so que ich: billig, König, zwanzig. Si s'hi afegeix una terminació, torna a sonar la g: billige, Könige.",
+     "La combinació ng és un sol so, [ŋ], com la n final de «sang» en català: singen, lang, Finger. No s'hi ha de sentir cap g: Finger no sona «fin-guer». En nk, aquest mateix so va seguit d'una k: danke, trinken."
+    ],
+    "examples": [
+     [
+      "das Haus, hallo, wohin",
+      "la casa, hola, cap a on"
+     ],
+     [
+      "fahren, der Sohn, sehen",
+      "anar, el fill, veure"
+     ],
+     [
+      "billig, der König, zwanzig",
+      "barat, el rei, vint"
+     ],
+     [
+      "singen, der Finger, lang",
+      "cantar, el dit, llarg"
+     ],
+     [
+      "danke, trinken",
+      "gràcies, beure"
+     ],
+     [
+      "Hast du heute Hunger?",
+      "Tens gana, avui?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "La h, la terminación -ig y ng",
+    "summary": "Aprenderás cuándo suena la h, cómo se dice -ig a final de palabra y el sonido ng.",
+    "paragraphs": [
+     "Al principio de palabra o de sílaba, la h alemana suena: es una aspiración suave, como un aliento, la que hacemos al echar vaho en un cristal: Haus, Hallo, wohin. Es mucho más suave que la j española. Después de vocal, en cambio, la h es muda y solo indica que la vocal es larga: fahren, Sohn, sehen.",
+     "La terminación -ig a final de palabra se pronuncia [ɪç], con el mismo sonido que ich: billig, König, zwanzig. Si se añade una terminación, vuelve a sonar la g: billige, Könige.",
+     "La combinación ng es un solo sonido, [ŋ], como la n de «tengo» pero sin la g: singen, lang, Finger. No se debe oír ninguna g: Finger no suena «fin-guer». En nk, ese mismo sonido va seguido de una k: danke, trinken."
+    ],
+    "examples": [
+     [
+      "das Haus, hallo, wohin",
+      "la casa, hola, adónde"
+     ],
+     [
+      "fahren, der Sohn, sehen",
+      "ir, el hijo, ver"
+     ],
+     [
+      "billig, der König, zwanzig",
+      "barato, el rey, veinte"
+     ],
+     [
+      "singen, der Finger, lang",
+      "cantar, el dedo, largo"
+     ],
+     [
+      "danke, trinken",
+      "gracias, beber"
+     ],
+     [
+      "Hast du heute Hunger?",
+      "¿Tienes hambre hoy?"
      ]
     ]
    }
@@ -4987,6 +5696,238 @@
        "werden",
        "wurden",
        "sind geworden"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "nehmen – agafar, prendre",
+    "paragraphs": [
+     "Amb du i er la e passa a i i la h desapareix: du nimmst, er nimmt. Al restaurant es diu Ich nehme ... per demanar un plat."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "nehme",
+       "nahm",
+       "habe genommen"
+      ],
+      [
+       "du",
+       "nimmst",
+       "nahmst",
+       "hast genommen"
+      ],
+      [
+       "er / sie / es",
+       "nimmt",
+       "nahm",
+       "hat genommen"
+      ],
+      [
+       "wir",
+       "nehmen",
+       "nahmen",
+       "haben genommen"
+      ],
+      [
+       "ihr",
+       "nehmt",
+       "nahmt",
+       "habt genommen"
+      ],
+      [
+       "sie / Sie",
+       "nehmen",
+       "nahmen",
+       "haben genommen"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "nehmen – tomar, coger",
+    "paragraphs": [
+     "Con du y er la e pasa a i y la h desaparece: du nimmst, er nimmt. En el restaurante se dice Ich nehme ... para pedir un plato."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "nehme",
+       "nahm",
+       "habe genommen"
+      ],
+      [
+       "du",
+       "nimmst",
+       "nahmst",
+       "hast genommen"
+      ],
+      [
+       "er / sie / es",
+       "nimmt",
+       "nahm",
+       "hat genommen"
+      ],
+      [
+       "wir",
+       "nehmen",
+       "nahmen",
+       "haben genommen"
+      ],
+      [
+       "ihr",
+       "nehmt",
+       "nahmt",
+       "habt genommen"
+      ],
+      [
+       "sie / Sie",
+       "nehmen",
+       "nahmen",
+       "haben genommen"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "wissen – saber",
+    "paragraphs": [
+     "Wissen és saber una dada (Ich weiß, wo er wohnt). Per a saber fer alguna cosa es fa servir können, i per a conèixer una persona o un lloc, kennen."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "weiß",
+       "wusste",
+       "habe gewusst"
+      ],
+      [
+       "du",
+       "weißt",
+       "wusstest",
+       "hast gewusst"
+      ],
+      [
+       "er / sie / es",
+       "weiß",
+       "wusste",
+       "hat gewusst"
+      ],
+      [
+       "wir",
+       "wissen",
+       "wussten",
+       "haben gewusst"
+      ],
+      [
+       "ihr",
+       "wisst",
+       "wusstet",
+       "habt gewusst"
+      ],
+      [
+       "sie / Sie",
+       "wissen",
+       "wussten",
+       "haben gewusst"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "wissen – saber",
+    "paragraphs": [
+     "Wissen es saber un dato (Ich weiß, wo er wohnt). Para saber hacer algo se usa können, y para conocer a una persona o un lugar, kennen."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "weiß",
+       "wusste",
+       "habe gewusst"
+      ],
+      [
+       "du",
+       "weißt",
+       "wusstest",
+       "hast gewusst"
+      ],
+      [
+       "er / sie / es",
+       "weiß",
+       "wusste",
+       "hat gewusst"
+      ],
+      [
+       "wir",
+       "wissen",
+       "wussten",
+       "haben gewusst"
+      ],
+      [
+       "ihr",
+       "wisst",
+       "wusstet",
+       "habt gewusst"
+      ],
+      [
+       "sie / Sie",
+       "wissen",
+       "wussten",
+       "haben gewusst"
       ]
      ],
      "lang_columns": [
@@ -6977,6 +7918,157 @@
      [
       "Ich bringe die Eier mit und du kaufst das Mehl.",
       "Yo llevo los huevos y tú compras la harina."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Connectors per escriure: deshalb, trotzdem, obwohl",
+    "summary": "Aprendràs a lligar les idees d'un text i on va el verb després de cada connector.",
+    "paragraphs": [
+     "Un bon text d'examen no és una llista de frases curtes, sinó idees lligades. Els connectors més útils són zuerst, dann i danach per ordenar, außerdem per afegir, deshalb per a la conseqüència, trotzdem per al contrast i zum Schluss per acabar.",
+     "Compte amb l'ordre de les paraules. Connectors com deshalb, trotzdem o außerdem ocupen la primera posició, i el verb ve just després: Deshalb bin ich nicht gekommen. Und, aber, oder, denn i sondern no compten, i l'ordre no canvia: Aber ich bin müde. Obwohl introdueix una subordinada, amb el verb al final: obwohl es regnet.",
+     "Fes servir sondern després d'una negació per corregir (nicht Tee, sondern Kaffee) i einerseits ... andererseits per comparar avantatges i inconvenients, una cosa que es demana sovint a les tasques d'escriptura i d'expressió oral del nivell B1."
+    ],
+    "table": {
+     "head": [
+      "Connector",
+      "Significat",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "zuerst, dann, danach",
+       "primer, després",
+       "Zuerst frühstücke ich, dann gehe ich zur Arbeit."
+      ],
+      [
+       "außerdem",
+       "a més",
+       "Die Wohnung ist hell. Außerdem ist sie billig."
+      ],
+      [
+       "deshalb",
+       "per això",
+       "Ich war krank. Deshalb bin ich nicht gekommen."
+      ],
+      [
+       "trotzdem",
+       "tot i així",
+       "Es regnet. Trotzdem gehen wir spazieren."
+      ],
+      [
+       "obwohl",
+       "encara que",
+       "Ich gehe spazieren, obwohl es regnet."
+      ],
+      [
+       "zum Schluss",
+       "per acabar",
+       "Zum Schluss möchte ich mich bedanken."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe viel gelernt. Deshalb habe ich die Prüfung bestanden.",
+      "Vaig estudiar molt. Per això vaig aprovar l'examen."
+     ],
+     [
+      "Das Hotel war teuer. Trotzdem waren wir zufrieden.",
+      "L'hotel era car. Tot i així, vam quedar contents."
+     ],
+     [
+      "Obwohl ich müde war, habe ich gekocht.",
+      "Tot i que estava cansat, vaig cuinar."
+     ],
+     [
+      "Ich arbeite nicht, sondern ich studiere.",
+      "No treballo, sinó que estudio."
+     ],
+     [
+      "Einerseits ist die Stadt schön, andererseits ist sie sehr laut.",
+      "D'una banda, la ciutat és bonica; de l'altra, és molt sorollosa."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Conectores para escribir: deshalb, trotzdem, obwohl",
+    "summary": "Aprenderás a enlazar las ideas de un texto y dónde va el verbo después de cada conector.",
+    "paragraphs": [
+     "Un buen texto de examen no es una lista de frases cortas, sino ideas enlazadas. Los conectores más útiles son zuerst, dann y danach para ordenar, außerdem para añadir, deshalb para la consecuencia, trotzdem para el contraste y zum Schluss para terminar.",
+     "Cuidado con el orden de las palabras. Conectores como deshalb, trotzdem o außerdem ocupan la primera posición, y el verbo va justo después: Deshalb bin ich nicht gekommen. Und, aber, oder, denn y sondern no cuentan, y el orden no cambia: Aber ich bin müde. Obwohl introduce una subordinada, con el verbo al final: obwohl es regnet.",
+     "Usa sondern después de una negación para corregir (nicht Tee, sondern Kaffee) y einerseits ... andererseits para comparar ventajas e inconvenientes, algo que se pide a menudo en las tareas de escritura y de expresión oral del nivel B1."
+    ],
+    "table": {
+     "head": [
+      "Conector",
+      "Significado",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "zuerst, dann, danach",
+       "primero, después",
+       "Zuerst frühstücke ich, dann gehe ich zur Arbeit."
+      ],
+      [
+       "außerdem",
+       "además",
+       "Die Wohnung ist hell. Außerdem ist sie billig."
+      ],
+      [
+       "deshalb",
+       "por eso",
+       "Ich war krank. Deshalb bin ich nicht gekommen."
+      ],
+      [
+       "trotzdem",
+       "aun así",
+       "Es regnet. Trotzdem gehen wir spazieren."
+      ],
+      [
+       "obwohl",
+       "aunque",
+       "Ich gehe spazieren, obwohl es regnet."
+      ],
+      [
+       "zum Schluss",
+       "para terminar",
+       "Zum Schluss möchte ich mich bedanken."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe viel gelernt. Deshalb habe ich die Prüfung bestanden.",
+      "Estudié mucho. Por eso aprobé el examen."
+     ],
+     [
+      "Das Hotel war teuer. Trotzdem waren wir zufrieden.",
+      "El hotel era caro. Aun así, quedamos contentos."
+     ],
+     [
+      "Obwohl ich müde war, habe ich gekocht.",
+      "Aunque estaba cansado, cociné."
+     ],
+     [
+      "Ich arbeite nicht, sondern ich studiere.",
+      "No trabajo, sino que estudio."
+     ],
+     [
+      "Einerseits ist die Stadt schön, andererseits ist sie sehr laut.",
+      "Por un lado, la ciudad es bonita; por otro, es muy ruidosa."
      ]
     ]
    }

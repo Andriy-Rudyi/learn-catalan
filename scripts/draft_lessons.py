@@ -8,6 +8,11 @@ format of content.json, checks it, and writes it to <out>/<code>.json:
     {"grammar": [lesson, ...], "phonetics": [...], "course": [...],
      "problems": ["...", ...]}
 
+German and French lessons are written in Catalan and Spanish first (see
+CLAUDE.md): for them a lesson is drafted in Catalan, then translated into
+Spanish with the examples and the words of the language left as they are,
+and comes as {"level": ..., "ca": {...}, "es": {...}}, the form of content.json.
+
 Nothing goes on the site from here: the drafts are read and corrected first,
 then moved into flaskblog/langsites/data/<code>/content.json by hand. Run by
 .github/workflows/lesson-drafts.yml (manually), or locally:
@@ -34,7 +39,10 @@ GEMINI_MODELS = ('gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.5-flash-li
 GITHUB = 'https://models.github.ai/inference/chat/completions'
 GITHUB_MODELS = ('openai/gpt-4.1', 'openai/gpt-4.1-mini')
 
-LANG_NAMES = {'uk': 'Ukrainian', 'en': 'English', 'es': 'Spanish', 'fr': 'French', 'de': 'German'}
+LANG_NAMES = {'uk': 'Ukrainian', 'en': 'English', 'es': 'Spanish', 'fr': 'French', 'de': 'German',
+              'ca': 'Catalan'}
+# Sections whose lessons are written in these languages rather than in their explained_in.
+FIRST_LANGUAGES = {'de': ('ca', 'es'), 'fr': ('ca', 'es')}
 LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')
 PARTS = ('grammar', 'phonetics', 'course')
 
@@ -72,7 +80,20 @@ PART_RULES = {
 EXPLAINED_RULES = {
     'uk': 'Ukrainian guillemets « » for quotes; modern Ukrainian spelling.',
     'en': 'plain English.',
+    'ca': 'Catalan guillemets « » for quotes; standard Catalan of the IEC.',
+    'es': 'Spanish guillemets « » for quotes; standard Spanish of Spain.',
 }
+
+TRANSLATE = """Translate this {language} lesson, written for {source_name} speakers, into
+{target_name}, for {target_name} speakers. Keep the same JSON keys. Leave every
+{language} word, sentence and table cell exactly as it is: translate only the
+explanations, the titles, the table head, the table cells that are not in {language}
+(lang_columns lists the {language} ones) and the second item of each example.
+Where the lesson compares {language} with {source_name}, compare it with {target_name}
+instead. Style rules: no long dash or en dash; straight apostrophes; {explained_rules}
+
+{lesson}
+"""
 
 SCHEMA = {
     'type': 'OBJECT',
@@ -190,6 +211,52 @@ def clean(lesson, level):
     return out, problems
 
 
+def _same_language_parts(first, second):
+    """Problems where *second*, a translation of *first*, changed the words of
+    the language being learnt (examples and lang_columns cells)."""
+    problems = []
+    if [pair[0] for pair in first.get('examples', ())] != [pair[0] for pair in second.get('examples', ())]:
+        problems.append('the examples differ between the translations')
+    columns = (first.get('table') or {}).get('lang_columns') or ()
+    rows = [(first.get('table') or {}).get('rows') or (), (second.get('table') or {}).get('rows') or ()]
+    if len(rows[0]) != len(rows[1]) or any(
+            [row[n] for n in columns] != [other[n] for n in columns] for row, other in zip(*rows)):
+        problems.append('the table words differ between the translations')
+    return problems
+
+
+def draft(code, part, topic, level, explained):
+    """(item, model, problems) for one topic, in *explained* (a language or
+    a tuple of them: the first written, the others translated from it)."""
+    languages = explained if isinstance(explained, tuple) else (explained,)
+    explained_name = LANG_NAMES[languages[0]]
+    prompt = PROMPT.format(
+        language=LANG_NAMES[code], explained_name=explained_name, topic=topic,
+        part=part, level=level,
+        part_rules=PART_RULES[part].format(explained_name=explained_name, level=level),
+        explained_rules=EXPLAINED_RULES.get(languages[0], ''))
+    lesson, model = ask(prompt)
+    item, problems = clean(lesson, level)
+    if len(languages) == 1:
+        return item, model, problems
+    columns = (item.get('table') or {}).get('lang_columns')
+    blocks = {languages[0]: item}
+    for other in languages[1:]:
+        source = {key: value for key, value in item.items() if key != 'level'}
+        translated, _model = ask(TRANSLATE.format(
+            language=LANG_NAMES[code], source_name=explained_name, target_name=LANG_NAMES[other],
+            explained_rules=EXPLAINED_RULES.get(other, ''),
+            lesson=json.dumps(source, ensure_ascii=False, indent=1)))
+        block, more = clean(translated, level)
+        if columns and 'table' in block:
+            block['table']['lang_columns'] = columns
+        problems += ['{}: {}'.format(other, problem) for problem in more + _same_language_parts(item, block)]
+        blocks[other] = block
+    for block in blocks.values():
+        block.pop('level', None)
+    return dict({'level': level}, **blocks), model, problems
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--codes', nargs='+', default=list(LANG_NAMES))
@@ -206,8 +273,7 @@ def main():
     for code in args.codes:
         with open(os.path.join(DATA, code, 'content.json'), encoding='utf-8') as handle:
             content = json.load(handle)
-        explained = content.get('explained_in', 'uk')
-        explained_name = LANG_NAMES.get(explained, 'Ukrainian')
+        explained = FIRST_LANGUAGES.get(code, content.get('explained_in', 'uk'))
         drafts = {'problems': []}
         made = 0
         for part in args.parts:
@@ -219,24 +285,19 @@ def main():
                     break
                 if topic.lower() in have:
                     continue
-                prompt = PROMPT.format(
-                    language=LANG_NAMES[code], explained_name=explained_name, topic=topic,
-                    part=part, level=level,
-                    part_rules=PART_RULES[part].format(explained_name=explained_name, level=level),
-                    explained_rules=EXPLAINED_RULES.get(explained, ''))
                 try:
-                    lesson, model = ask(prompt)
+                    item, model, problems = draft(code, part, topic, level, explained)
                 except Busy as error:
                     drafts['problems'].append('{} / {}: not written ({})'.format(part, topic, error))
                     print(code, part, topic, 'FAILED', file=sys.stderr)
                     continue
-                item, problems = clean(lesson, level)
                 item['_topic'], item['_model'] = topic, model
                 drafts[part].append(item)
                 drafts['problems'] += ['{} / {}: {}'.format(part, topic, p) for p in problems]
                 made += 1
                 total += 1
-                print(code, part, level, topic, '->', item['title'], '({})'.format(model))
+                title = item.get('title') or item[explained[0]]['title']
+                print(code, part, level, topic, '->', title, '({})'.format(model))
                 time.sleep(args.pause)
         with open(os.path.join(args.out, code + '.json'), 'w', encoding='utf-8') as handle:
             json.dump(drafts, handle, ensure_ascii=False, indent=1)
