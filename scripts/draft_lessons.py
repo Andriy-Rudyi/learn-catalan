@@ -296,7 +296,7 @@ def main():
                 drafts['problems'] += ['{} / {}: {}'.format(part, topic, p) for p in problems]
                 made += 1
                 total += 1
-                title = item.get('title') or item[explained[0]]['title']
+                title = item['title'] if 'title' in item else item[explained[0]]['title']
                 print(code, part, level, topic, '->', title, '({})'.format(model))
                 time.sleep(args.pause)
         with open(os.path.join(args.out, code + '.json'), 'w', encoding='utf-8') as handle:
