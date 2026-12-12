@@ -12,6 +12,7 @@
     {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
   </div>
   <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
 
   <div class="content-section explanation" lang="{{ explained_in }}">
     {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}

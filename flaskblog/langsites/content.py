@@ -15,12 +15,18 @@
 Ukrainian for the sections learnt from Ukrainian, English for the
 Ukrainian section (learnt by people who do not speak it yet).
 
-An item may also carry its explanations in another language, in a block
-named by its code (``"ca": {"title": ..., "paragraphs": ..., "examples":
-...}``), so that the translation stays with its lesson however the lessons
-are reordered. When the site's language has such a block in every lesson
-of a section, ``load(code, lang)`` shows them instead, with ``explained_in``
-set to that language; until then the section stays in its own language.
+A lesson may also carry its explanations in other languages, in blocks
+named by their codes (``"ca": {"title": ..., "paragraphs": ..., "examples":
+...}``), so that a translation stays with its lesson however the lessons are
+reordered. The German and French lessons are written in Catalan and Spanish
+first (``ca`` and ``es`` blocks, maybe nothing at the top level yet) and
+translated into the other languages later.
+
+``load(code, lang)`` picks a language for each lesson: its block in *lang*,
+else its top-level text, else Spanish, else Catalan. The lesson then says
+which (``explained_in``) and whether that is not the visitor's language
+(``fallback``), so the page can say so; no note in the section's own
+language, whose lessons are explained in another by design.
 """
 
 import functools
@@ -43,25 +49,37 @@ def _read(code):
         return {}
 
 
+# Where a lesson with neither the visitor's language nor top-level text is
+# read from.
+FALLBACK = ('es', 'ca')
+
+
 @functools.lru_cache(maxsize=32)
 def load(code, lang=None):
-    """The content of section *code*, explained in *lang* where every
-    lesson has a block in it."""
+    """The content of section *code*, each lesson explained in *lang* where
+    it can be (see the module's docstring)."""
     content = _read(code)
-    items = [item for part in _PARTS for item in content.get(part, ())]
-    if not lang or lang == content.get('explained_in') or not items \
-            or not all(isinstance(item.get(lang), dict) for item in items):
+    base = content.get('explained_in', 'uk')
+    if not content:
         return content
-    translated = dict(content, explained_in=lang)
+    shown = dict(content)
     for part in _PARTS:
         if part in content:
-            translated[part] = [_translated(item, item[lang]) for item in content[part]]
-    return translated
+            shown[part] = [_shown(item, lang or base, base, lang == code) for item in content[part]]
+    return shown
 
 
-def _translated(item, block):
-    """*item* with the fields of *block*; a table keeps its lang_columns."""
-    out = dict(item, **block)
-    if 'table' in block and 'table' in item:
-        out['table'] = dict(item['table'], **block['table'])
-    return out
+def _shown(item, lang, base, learnt):
+    """*item* in the first language it has: *lang*, its own, Spanish, Catalan.
+    *learnt*: the visitor reads the section's own language (the Ukrainian
+    section in Ukrainian), whose lessons are meant to be explained in another."""
+    for code in (lang, base) + FALLBACK:
+        block = item if code == base and item.get('title') else item.get(code)
+        if isinstance(block, dict) and block.get('title'):
+            out = dict(item, **block) if block is not item else dict(item)
+            if 'table' in block and 'table' in item and block is not item:
+                out['table'] = dict(item['table'], **block['table'])
+            out['explained_in'] = code
+            out['fallback'] = code != lang and not learnt
+            return out
+    return dict(item, explained_in=base, fallback=not learnt)

@@ -51,6 +51,31 @@
       "els llibres"
      ]
     ]
+   },
+   "es": {
+    "title": "Género y artículos der, die, das",
+    "paragraphs": [
+     "El alemán tiene tres géneros: masculino (der), femenino (die) y neutro (das). El género a menudo no coincide con el español: das Mädchen (la chica) es neutro, die Sonne (el sol) es femenino y der Mond (la luna), masculino.",
+     "En plural, el artículo es die para todos los géneros. Los sustantivos se escriben siempre con mayúscula. Conviene aprender el género junto con la palabra."
+    ],
+    "examples": [
+     [
+      "der Tisch",
+      "la mesa"
+     ],
+     [
+      "die Lampe",
+      "la lámpara"
+     ],
+     [
+      "das Buch",
+      "el libro"
+     ],
+     [
+      "die Bücher",
+      "los libros"
+     ]
+    ]
    }
   },
   {
@@ -176,6 +201,65 @@
       "Ajudo l'home."
      ]
     ]
+   },
+   "es": {
+    "title": "Los casos y el artículo",
+    "paragraphs": [
+     "El español no tiene casos, pero el alemán tiene cuatro: Nominativ (el sujeto: ¿quién?), Akkusativ (el complemento directo: ¿a quién?, ¿qué?), Dativ (el complemento indirecto: ¿a quién?) y Genitiv (¿de quién?). El caso se ve sobre todo en el artículo."
+    ],
+    "table": {
+     "head": [
+      "Caso",
+      "Masculino",
+      "Femenino",
+      "Neutro",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Nominativ",
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Akkusativ",
+       "den",
+       "die",
+       "das",
+       "die"
+      ],
+      [
+       "Dativ",
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      [
+       "Genitiv",
+       "des",
+       "der",
+       "des",
+       "der"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Der Mann liest.",
+      "El hombre lee."
+     ],
+     [
+      "Ich sehe den Mann.",
+      "Veo al hombre."
+     ],
+     [
+      "Ich helfe dem Mann.",
+      "Ayudo al hombre."
+     ]
+    ]
    }
   },
   {
@@ -217,6 +301,27 @@
      [
       "Lernst du Deutsch?",
       "Aprens alemany?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El verbo en segunda posición",
+    "paragraphs": [
+     "En una oración enunciativa normal, el verbo conjugado va en segunda posición. Si la oración no empieza por el sujeto, el sujeto pasa detrás del verbo: en español decimos «hoy aprendo alemán», pero en alemán es Heute lerne ich Deutsch.",
+     "En las preguntas sin partícula interrogativa, el verbo va en primera posición."
+    ],
+    "examples": [
+     [
+      "Ich lerne heute Deutsch.",
+      "Aprendo alemán hoy."
+     ],
+     [
+      "Heute lerne ich Deutsch.",
+      "Hoy aprendo alemán."
+     ],
+     [
+      "Lernst du Deutsch?",
+      "¿Aprendes alemán?"
      ]
     ]
    }
@@ -371,6 +476,80 @@
      [
       "Sie sind nett.",
       "Són simpàtics."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Pronombres personales y los verbos sein y haben",
+    "summary": "Aprenderás a usar los pronombres personales y los verbos sein y haben en presente para hablar de ti.",
+    "paragraphs": [
+     "Los pronombres personales alemanes indican la persona: ich (yo), du (tú), er, sie, es (él, ella, neutro), wir (nosotros), ihr (vosotros), sie (ellos, ellas), Sie (usted, ustedes). A diferencia del español, en alemán el pronombre sujeto no se puede omitir: «soy Anna» es Ich bin Anna.",
+     "El verbo sein significa «ser» o «estar», y haben significa «tener» o «haber». Los dos son irregulares, así que sus formas de presente hay que aprenderlas de memoria.",
+     "En la oración, el verbo suele ir en segunda posición. Estos dos verbos también sirven de auxiliares para formar los tiempos compuestos, como «haber» en español."
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "sein",
+      "haben"
+     ],
+     "rows": [
+      [
+       "ich",
+       "bin",
+       "habe"
+      ],
+      [
+       "du",
+       "bist",
+       "hast"
+      ],
+      [
+       "er / sie / es",
+       "ist",
+       "hat"
+      ],
+      [
+       "wir",
+       "sind",
+       "haben"
+      ],
+      [
+       "ihr",
+       "seid",
+       "habt"
+      ],
+      [
+       "sie / Sie",
+       "sind",
+       "haben"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich bin Anna.",
+      "Soy Anna."
+     ],
+     [
+      "Du hast ein Auto.",
+      "Tienes coche."
+     ],
+     [
+      "Er ist Arzt.",
+      "Es médico."
+     ],
+     [
+      "Wir haben Zeit.",
+      "Tenemos tiempo."
+     ],
+     [
+      "Ihr seid Studenten.",
+      "Sois estudiantes."
+     ],
+     [
+      "Sie sind nett.",
+      "Son simpáticos."
      ]
     ]
    }
@@ -542,6 +721,87 @@
       "Juguen a futbol."
      ]
     ]
+   },
+   "es": {
+    "title": "El presente de los verbos regulares (Präsens)",
+    "summary": "Después de esta lección sabrás conjugar los verbos regulares alemanes en presente (Präsens).",
+    "paragraphs": [
+     "Para formar el presente (Präsens) de un verbo regular, se quita la terminación en o n del infinitivo y se añaden las terminaciones personales. La raíz lleva el significado, y la terminación indica la persona y el número, como en español (habl-o, habl-as).",
+     "Las terminaciones hay que aprenderlas de memoria: ich lleva e, du lleva st, y er, sie, es llevan t. En plural, wir lleva en, ihr lleva t, y sie y Sie llevan en.",
+     "Algunos verbos regulares cuya raíz termina en t o d, como arbeiten o baden, añaden una e delante de st y t para poder pronunciarlos bien: du arbeitest, er arbeitet."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Terminación",
+      "Ejemplo lernen",
+      "Ejemplo arbeiten"
+     ],
+     "rows": [
+      [
+       "ich",
+       "e",
+       "lerne",
+       "arbeite"
+      ],
+      [
+       "du",
+       "st",
+       "lernst",
+       "arbeitest"
+      ],
+      [
+       "er, sie, es",
+       "t",
+       "lernt",
+       "arbeitet"
+      ],
+      [
+       "wir",
+       "en",
+       "lernen",
+       "arbeiten"
+      ],
+      [
+       "ihr",
+       "t",
+       "lernt",
+       "arbeitet"
+      ],
+      [
+       "sie, Sie",
+       "en",
+       "lernen",
+       "arbeiten"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich lerne Deutsch.",
+      "Aprendo alemán."
+     ],
+     [
+      "Du wohnst in Berlin.",
+      "Vives en Berlín."
+     ],
+     [
+      "Er arbeitet heute.",
+      "Hoy trabaja."
+     ],
+     [
+      "Wir kommen aus der Ukraine.",
+      "Somos de Ucrania."
+     ],
+     [
+      "Ihr fragt den Lehrer.",
+      "Preguntáis al profesor."
+     ],
+     [
+      "Sie spielen Fußball.",
+      "Juegan al fútbol."
+     ]
+    ]
    }
   },
   {
@@ -701,6 +961,83 @@
       "Els nostres professors són simpàtics."
      ]
     ]
+   },
+   "es": {
+    "title": "El plural de los sustantivos",
+    "summary": "Aprenderás a formar el plural de los sustantivos alemanes y a usarlo bien.",
+    "paragraphs": [
+     "En alemán el plural se forma de varias maneras, y no basta con añadir una -s como en español: por eso hay que aprender el plural junto con cada palabra nueva. En plural, todos los sustantivos llevan el artículo die, sea cual sea su género en singular. Algunos sustantivos no cambian, otros toman una terminación o cambian la vocal de la raíz.",
+     "Las terminaciones más frecuentes son -e y -(e)n, que suelen tomar los sustantivos masculinos y femeninos: der Tisch pasa a die Tische, y die Frau, a die Frauen. Algunos neutros y masculinos toman umlaut y la terminación -er, como das Buch, die Bücher. Las palabras de origen extranjero suelen tomar -s.",
+     "Los masculinos y neutros terminados en -er, -el, -en a menudo no toman ninguna terminación en plural y solo cambia el artículo: der Lehrer, die Lehrer. Lo mejor es aprender cada palabra con el artículo y el plural: der Tisch, die Tische."
+    ],
+    "table": {
+     "head": [
+      "Tipo de plural",
+      "Ejemplo en singular",
+      "Ejemplo en plural"
+     ],
+     "rows": [
+      [
+       "Sin terminación",
+       "der Lehrer",
+       "die Lehrer"
+      ],
+      [
+       "Terminación -e",
+       "der Tisch",
+       "die Tische"
+      ],
+      [
+       "Terminación -(e)n",
+       "die Frau",
+       "die Frauen"
+      ],
+      [
+       "Umlaut y terminación -er",
+       "das Buch",
+       "die Bücher"
+      ],
+      [
+       "Terminación -s",
+       "das Auto",
+       "die Autos"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe einen Tisch.",
+      "Tengo una mesa."
+     ],
+     [
+      "Wir kaufen zwei Tische.",
+      "Compramos dos mesas."
+     ],
+     [
+      "Das ist ein Buch.",
+      "Esto es un libro."
+     ],
+     [
+      "Hier sind viele Bücher.",
+      "Aquí hay muchos libros."
+     ],
+     [
+      "Wo ist die Frau?",
+      "¿Dónde está la mujer?"
+     ],
+     [
+      "Dort stehen drei Frauen.",
+      "Allí hay tres mujeres."
+     ],
+     [
+      "Er ist ein guter Lehrer.",
+      "Es un buen profesor."
+     ],
+     [
+      "Unsere Lehrer sind nett.",
+      "Nuestros profesores son simpáticos."
+     ]
+    ]
    }
   },
   {
@@ -831,6 +1168,70 @@
      [
       "Sie trinkt keinen Kaffee.",
       "No pren cafè."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La negación: nicht y kein",
+    "summary": "Después de esta lección sabrás usar bien las palabras negativas nicht y kein.",
+    "paragraphs": [
+     "En alemán hay dos palabras principales para negar: kein y nicht. La elección depende de lo que quieras negar en la frase. En español basta con «no», pero en alemán hay que elegir.",
+     "Kein niega los sustantivos con artículo indefinido o sin artículo: es como decir «ningún» o «no... un». Se declina según el género, el número y el caso, igual que el artículo indefinido ein.",
+     "Nicht niega los verbos, los adjetivos, los pronombres, los nombres propios y los sustantivos con artículo definido. Nunca cambia de forma."
+    ],
+    "table": {
+     "head": [
+      "Caso",
+      "Alemán",
+      "Español"
+     ],
+     "rows": [
+      [
+       "Sustantivo con ein",
+       "kein Auto",
+       "ningún coche"
+      ],
+      [
+       "Sustantivo sin artículo",
+       "keine Zeit",
+       "no hay tiempo"
+      ],
+      [
+       "Verbo",
+       "nicht arbeiten",
+       "no trabajar"
+      ],
+      [
+       "Adjetivo",
+       "nicht groß",
+       "no grande"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe kein Auto.",
+      "No tengo coche."
+     ],
+     [
+      "Das ist kein Problem.",
+      "No es ningún problema."
+     ],
+     [
+      "Ich spreche nicht gut Deutsch.",
+      "No hablo bien alemán."
+     ],
+     [
+      "Das Buch ist nicht teuer.",
+      "El libro no es caro."
+     ],
+     [
+      "Er kommt heute nicht.",
+      "Hoy no viene."
+     ],
+     [
+      "Sie trinkt keinen Kaffee.",
+      "No toma café."
      ]
     ]
    }
@@ -973,6 +1374,74 @@
       "Truca'm aquest vespre!"
      ]
     ]
+   },
+   "es": {
+    "title": "Verbos con prefijo separable",
+    "summary": "Aprenderás a reconocer y usar los verbos con prefijo separable en distintos tipos de frases.",
+    "paragraphs": [
+     "En alemán, muchos verbos tienen un prefijo que, en los tiempos simples, se separa de la raíz y va al final de la frase. Por ejemplo, el verbo aufstehen se divide en dos partes: Ich stehe um sechs Uhr auf (me levanto a las seis).",
+     "Los prefijos separables más frecuentes son auf-, an-, ein-, aus-, ab-, mit-, nach-, zu-, zurück- y weg-. Todos llevan el acento al pronunciarse, y eso ayuda a reconocerlos de oído.",
+     "Si en la frase hay un verbo modal u otra construcción con infinitivo, el prefijo no se separa: va unido a la raíz, en infinitivo, al final de la frase. Por ejemplo: Wir müssen früh aufräumen (tenemos que ordenar pronto)."
+    ],
+    "table": {
+     "head": [
+      "Prefijo",
+      "Ejemplo en alemán",
+      "Traducción al español"
+     ],
+     "rows": [
+      [
+       "auf-",
+       "aufstehen",
+       "levantarse"
+      ],
+      [
+       "an-",
+       "anrufen",
+       "llamar por teléfono"
+      ],
+      [
+       "ein-",
+       "einkaufen",
+       "hacer la compra"
+      ],
+      [
+       "aus-",
+       "ausgehen",
+       "salir"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich stehe jeden Tag um sieben Uhr auf.",
+      "Me levanto todos los días a las siete."
+     ],
+     [
+      "Mach bitte das Licht an!",
+      "¡Enciende la luz, por favor!"
+     ],
+     [
+      "Wann kommt dein Zug an?",
+      "¿Cuándo llega tu tren?"
+     ],
+     [
+      "Er kauft im Supermarkt ein.",
+      "Hace la compra en el supermercado."
+     ],
+     [
+      "Wir machen das Fenster auf.",
+      "Abrimos la ventana."
+     ],
+     [
+      "Sie räumt am Sonntag ihr Zimmer auf.",
+      "El domingo ordena su habitación."
+     ],
+     [
+      "Ruf mich heute Abend an!",
+      "¡Llámame esta noche!"
+     ]
+    ]
    }
   },
   {
@@ -1091,6 +1560,63 @@
       "Després de la feina me'n vaig a casa."
      ]
     ]
+   },
+   "es": {
+    "title": "Preposiciones con acusativo y con dativo",
+    "summary": "Aprenderás a usar las preposiciones alemanas que piden acusativo o dativo.",
+    "paragraphs": [
+     "Algunas preposiciones alemanas siempre piden o el acusativo o el dativo. Las de acusativo (Akkusativ) son durch, für, gegen, ohne y um: detrás de ellas, el artículo masculino der pasa a den.",
+     "Las preposiciones de dativo (Dativ) son aus, außer, bei, mit, nach, seit, von y zu: detrás de ellas, der pasa a dem (masculino y neutro) y die pasa a der (femenino). A menudo indican lugar o procedencia.",
+     "No hay excepciones, pero hay que aprender bien las dos listas. En la lengua hablada, la preposición y el artículo definido a menudo se contraen, como «al» o «del» en español: zu dem da zum, von dem da vom y zu der da zur."
+    ],
+    "table": {
+     "head": [
+      "Caso",
+      "Preposiciones",
+      "Ejemplo en alemán",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "Akkusativ",
+       "für, ohne, durch",
+       "Das Buch ist für den Lehrer.",
+       "El libro es para el profesor."
+      ],
+      [
+       "Dativ",
+       "mit, nach, bei",
+       "Ich fahre mit dem Bus.",
+       "Voy en autobús."
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich gehe ohne meinen Freund ins Kino.",
+      "Voy al cine sin mi amigo."
+     ],
+     [
+      "Das Geschenk ist für dich.",
+      "El regalo es para ti."
+     ],
+     [
+      "Wir fahren durch die schöne Stadt.",
+      "Pasamos por la bonita ciudad."
+     ],
+     [
+      "Er kommt gerade aus dem Büro.",
+      "Acaba de llegar de la oficina."
+     ],
+     [
+      "Ich fahre mit dem Bus zur Arbeit.",
+      "Voy al trabajo en autobús."
+     ],
+     [
+      "Nach der Arbeit gehe ich nach Hause.",
+      "Después del trabajo me voy a casa."
+     ]
+    ]
    }
   }
  ],
@@ -1142,6 +1668,31 @@
      [
       "Straße",
       "carrer"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Umlauts y ß",
+    "paragraphs": [
+     "La ä suena como una e abierta ([ɛ]), parecida a la e de «perro»; la ö, como una e con los labios redondeados ([ø] o [œ]); la ü, como una i con los labios puestos para decir u ([y]). Estos dos últimos sonidos no existen en español, pero sí en francés (peu, lune).",
+     "La ß (eszett) es una [s] sorda después de una vocal larga o de un diptongo: Straße, groß. Después de una vocal breve se escribe ss: Kuss."
+    ],
+    "examples": [
+     [
+      "schön",
+      "bonito"
+     ],
+     [
+      "müde",
+      "cansado"
+     ],
+     [
+      "Mädchen",
+      "chica"
+     ],
+     [
+      "Straße",
+      "calle"
      ]
     ]
    }
@@ -1205,6 +1756,36 @@
       "meu – amor"
      ]
     ]
+   },
+   "es": {
+    "title": "Ch, w, z y ei / ie",
+    "paragraphs": [
+     "La ch después de a, o, u, au suena como una [x] gutural, como la jota española (Buch, ach); después de las demás vocales y de consonante es una [ç] suave, como una i susurrada (ich, Milch).",
+     "La w se lee [v], un sonido que el español no tiene: se pronuncia apoyando los dientes de arriba en el labio de abajo, como una f con voz (Wasser); la v casi siempre suena [f] (Vater); y la z suena [ts], como en «pizza» (Zeit).",
+     "Ei suena [aɪ], como «ai» (mein), y ie es una [iː] larga (Liebe)."
+    ],
+    "examples": [
+     [
+      "Buch",
+      "libro"
+     ],
+     [
+      "ich",
+      "yo"
+     ],
+     [
+      "Wasser",
+      "agua"
+     ],
+     [
+      "Zeit",
+      "tiempo"
+     ],
+     [
+      "mein – Liebe",
+      "mío – amor"
+     ]
+    ]
    }
   },
   {
@@ -1236,6 +1817,22 @@
      [
       "der Tag – die Tage",
       "dia – dies"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El ensordecimiento final",
+    "paragraphs": [
+     "Las sonoras b, d, g a final de palabra o de sílaba se pronuncian sordas: Hund [hʊnt], Tag [taːk], gelb [gɛlp]. Cuando las sigue una vocal vuelven a ser sonoras: Hunde [ˈhʊndə], Tage."
+    ],
+    "examples": [
+     [
+      "der Hund – die Hunde",
+      "perro – perros"
+     ],
+     [
+      "der Tag – die Tage",
+      "día – días"
      ]
     ]
    }
@@ -1328,6 +1925,48 @@
       ]
      ]
     }
+   },
+   "es": {
+    "title": "sein – ser, estar",
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum"
+     ],
+     "rows": [
+      [
+       "ich",
+       "bin",
+       "war"
+      ],
+      [
+       "du",
+       "bist",
+       "warst"
+      ],
+      [
+       "er / sie / es",
+       "ist",
+       "war"
+      ],
+      [
+       "wir",
+       "sind",
+       "waren"
+      ],
+      [
+       "ihr",
+       "seid",
+       "wart"
+      ],
+      [
+       "sie / Sie",
+       "sind",
+       "waren"
+      ]
+     ]
+    }
    }
   },
   {
@@ -1377,6 +2016,48 @@
    },
    "ca": {
     "title": "haben – tenir, haver",
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum"
+     ],
+     "rows": [
+      [
+       "ich",
+       "habe",
+       "hatte"
+      ],
+      [
+       "du",
+       "hast",
+       "hattest"
+      ],
+      [
+       "er / sie / es",
+       "hat",
+       "hatte"
+      ],
+      [
+       "wir",
+       "haben",
+       "hatten"
+      ],
+      [
+       "ihr",
+       "habt",
+       "hattet"
+      ],
+      [
+       "sie / Sie",
+       "haben",
+       "hatten"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "haben – tener, haber",
     "table": {
      "head": [
       "Persona",
@@ -1519,6 +2200,55 @@
       ]
      ]
     }
+   },
+   "es": {
+    "title": "machen – hacer (verbo regular)",
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mache",
+       "machte",
+       "habe gemacht"
+      ],
+      [
+       "du",
+       "machst",
+       "machtest",
+       "hast gemacht"
+      ],
+      [
+       "er / sie / es",
+       "macht",
+       "machte",
+       "hat gemacht"
+      ],
+      [
+       "wir",
+       "machen",
+       "machten",
+       "haben gemacht"
+      ],
+      [
+       "ihr",
+       "macht",
+       "machtet",
+       "habt gemacht"
+      ],
+      [
+       "sie / Sie",
+       "machen",
+       "machten",
+       "haben gemacht"
+      ]
+     ]
+    }
    }
   },
   {
@@ -1581,6 +2311,58 @@
     "title": "gehen – anar (verb irregular)",
     "paragraphs": [
      "Els verbs de moviment formen el Perfekt amb sein, no amb haben: ich bin gegangen (he anat)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "gehe",
+       "ging",
+       "bin gegangen"
+      ],
+      [
+       "du",
+       "gehst",
+       "gingst",
+       "bist gegangen"
+      ],
+      [
+       "er / sie / es",
+       "geht",
+       "ging",
+       "ist gegangen"
+      ],
+      [
+       "wir",
+       "gehen",
+       "gingen",
+       "sind gegangen"
+      ],
+      [
+       "ihr",
+       "geht",
+       "gingt",
+       "seid gegangen"
+      ],
+      [
+       "sie / Sie",
+       "gehen",
+       "gingen",
+       "sind gegangen"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "gehen – ir (verbo irregular)",
+    "paragraphs": [
+     "Los verbos de movimiento forman el Perfekt con sein, no con haben: ich bin gegangen (he ido)."
     ],
     "table": {
      "head": [
@@ -1773,6 +2555,77 @@
       "Malauradament no he aprovat."
      ]
     ]
+   },
+   "es": {
+    "title": "El examen Goethe-Zertifikat A2 Fit in Deutsch 2: cómo está organizado",
+    "summary": "Sabrás de qué partes consta el examen A2, cuánto dura cada una y cuántos puntos hay que sacar.",
+    "paragraphs": [
+     "Goethe-Zertifikat A2 Fit in Deutsch 2 es un examen del Goethe-Institut para jóvenes de 12 a 16 años que han terminado el nivel A2. Para adultos hay un examen aparte, el Goethe-Zertifikat A2; su estructura es parecida, pero antes de inscribirte comprueba el formato actual en la web goethe.de.",
+     "El examen tiene una parte escrita (90 minutos) y una parte oral (unos 15 minutos). La parte escrita consta de comprensión lectora, comprensión auditiva y expresión escrita, 30 minutos cada una. La parte oral se hace en pareja con otro candidato.",
+     "Cada una de las cuatro destrezas vale hasta 25 puntos, 100 en total. Se aprueba con un mínimo de 60 puntos: en la parte escrita hacen falta al menos 45 de 75, y en la oral al menos 15 de 25. A partir de 90 puntos la nota es sehr gut, de 80 gut, de 70 befriedigend y de 60 ausreichend.",
+     "No se permiten diccionarios ni teléfonos. Si terminas antes, quédate en el aula y relee las respuestas y los textos: así es más fácil encontrar pequeños errores en las terminaciones y el orden de las palabras.",
+     "En las siguientes lecciones del curso veremos cada parte del examen: qué hay que hacer, cómo actuar y qué expresiones te serán útiles. El Goethe-Institut publica en su web un modelo de examen oficial gratuito (Modellsatz)."
+    ],
+    "table": {
+     "head": [
+      "Parte",
+      "Tareas",
+      "Tiempo",
+      "Puntos"
+     ],
+     "rows": [
+      [
+       "Lesen",
+       "4 partes, 20 preguntas",
+       "30 minutos",
+       "25"
+      ],
+      [
+       "Hören",
+       "4 partes, 20 preguntas",
+       "30 minutos",
+       "25"
+      ],
+      [
+       "Schreiben",
+       "2 textos",
+       "30 minutos",
+       "25"
+      ],
+      [
+       "Sprechen",
+       "3 partes, en pareja",
+       "unos 15 minutos",
+       "25"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Ich mache im Juni die Prüfung A2.",
+      "Hago el examen A2 en junio."
+     ],
+     [
+      "Die schriftliche Prüfung dauert neunzig Minuten.",
+      "El examen escrito dura noventa minutos."
+     ],
+     [
+      "Die mündliche Prüfung macht man zu zweit.",
+      "El examen oral se hace en pareja."
+     ],
+     [
+      "Wörterbücher sind nicht erlaubt.",
+      "Los diccionarios no están permitidos."
+     ],
+     [
+      "Ich habe die Prüfung bestanden!",
+      "¡He aprobado el examen!"
+     ],
+     [
+      "Leider habe ich nicht bestanden.",
+      "Por desgracia, no he aprobado."
+     ]
+    ]
    }
   },
   {
@@ -1938,6 +2791,86 @@
       "Encara no he tingut temps d'escriure't."
      ]
     ]
+   },
+   "es": {
+    "title": "La comprensión lectora en el examen A2 (Lesen)",
+    "summary": "Los cuatro tipos de texto de la parte Lesen y una forma de leer para terminar a tiempo en 30 minutos.",
+    "paragraphs": [
+     "La parte Lesen tiene cuatro tareas de cinco preguntas. La primera: se lee un artículo de revista y se elige la respuesta correcta entre tres (a, b o c); las preguntas siguen el orden del texto. La segunda: en una tabla o un programa (un horario, un directorio de plantas, el programa de una fiesta) hay que encontrar un dato concreto; aquí no hay orden, y la opción c a menudo significa «otra planta» u «otra hora».",
+     "La tercera tarea: un correo personal a un amigo con cinco preguntas de tres opciones, también en el orden del texto. La cuarta: seis anuncios breves y la descripción de personas que buscan algo. Para cada persona hay que encontrar un anuncio; uno ya se ha usado en el ejemplo, y para una persona no hay ninguno adecuado: entonces se marca X.",
+     "No traduzcas el texto palabra por palabra. Primero lee la pregunta, después busca en el texto el lugar donde se habla de ello y lee solo ese fragmento con atención. Las preguntas suelen decir lo mismo con otras palabras: en el texto Fahrrad, en la opción Rad; en el texto nicht teuer, en la opción günstig.",
+     "Cuidado con las trampas: en el texto puede aparecer una palabra de la opción equivocada, pero negada o referida a otra persona. Fíjate en nicht, kein, nur, erst, schon, noch, en los días de la semana y las horas. Y en las plantas: como en España, la planta baja (Erdgeschoss) no se cuenta, así que im zweiten Stock es el segundo piso; en buena parte de Latinoamérica, donde la planta baja es el «primer piso», sería el tercero.",
+     "En la cuarta tarea, subraya en cada descripción la condición principal (precio, día, edad, lugar) y comprueba los anuncios a partir de ella. Empieza por las personas más fáciles y deja la más difícil para el final."
+    ],
+    "table": {
+     "head": [
+      "En el texto",
+      "En la pregunta",
+      "Significado"
+     ],
+     "rows": [
+      [
+       "kostenlos",
+       "gratis / man muss nichts bezahlen",
+       "gratuito"
+      ],
+      [
+       "am Wochenende",
+       "am Samstag oder Sonntag",
+       "el fin de semana"
+      ],
+      [
+       "geschlossen",
+       "nicht geöffnet",
+       "cerrado"
+      ],
+      [
+       "im Erdgeschoss",
+       "unten, im EG",
+       "en la planta baja"
+      ],
+      [
+       "ab 18 Jahren",
+       "nur für Erwachsene",
+       "solo para adultos"
+      ],
+      [
+       "nicht weit vom Bahnhof",
+       "in der Nähe vom Bahnhof",
+       "cerca de la estación"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Das Museum ist montags geschlossen.",
+      "El museo cierra los lunes."
+     ],
+     [
+      "Der Eintritt ist für Kinder frei.",
+      "La entrada es gratuita para los niños."
+     ],
+     [
+      "Die Kurse beginnen erst im Oktober.",
+      "Los cursos no empiezan hasta octubre."
+     ],
+     [
+      "Die Bibliothek ist im zweiten Stock.",
+      "La biblioteca está en el segundo piso."
+     ],
+     [
+      "Wir suchen eine Wohnung mit Balkon.",
+      "Buscamos un piso con balcón."
+     ],
+     [
+      "Das Angebot gilt nur bis Freitag.",
+      "La oferta solo es válida hasta el viernes."
+     ],
+     [
+      "Ich habe noch keine Zeit gehabt, dir zu schreiben.",
+      "Todavía no he tenido tiempo de escribirte."
+     ]
+    ]
    }
   },
   {
@@ -2078,6 +3011,75 @@
      [
       "Die Apotheke hat bis neunzehn Uhr geöffnet.",
       "La farmàcia és oberta fins a les set del vespre."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La comprensión auditiva en el examen A2 (Hören)",
+    "summary": "Qué se oye en las cuatro partes de Hören, cuántas veces y cómo prepararse para cada grabación.",
+    "paragraphs": [
+     "La parte Hören tiene cuatro tareas de cinco preguntas. La primera: cinco grabaciones breves (avisos, el tiempo, mensajes en el contestador), cada una se oye dos veces; para cada una hay una pregunta con tres opciones.",
+     "La segunda: una conversación más larga entre conocidos, que se oye una sola vez. Se dan varios dibujos y, para cada pregunta, hay que elegir el dibujo adecuado. Las preguntas siguen el orden de la conversación. La tercera: cinco diálogos breves en situaciones cotidianas, cada uno se oye una vez, y las opciones de respuesta son dibujos; a menudo la grabación menciona las tres cosas, así que escucha cuál responde a la pregunta.",
+     "La cuarta: una entrevista más larga, por ejemplo de la radio, se oye dos veces; hay cinco afirmaciones a las que se responde Ja o Nein.",
+     "Antes de cada grabación hay unos segundos para leer la tarea. Aprovéchalos: subraya las palabras clave (quién, cuándo, dónde, cuánto) y piensa qué palabras puedes oír. En la primera escucha marca la respuesta, en la segunda compruébala.",
+     "La trampa más habitual: alguien primero dice una cosa y después cambia de idea. Escucha las palabras que cambian el sentido: aber, doch, lieber, nein, leider, nicht mehr. Si se te escapa una respuesta, no te atasques: marca la opción más probable y sigue escuchando."
+    ],
+    "table": {
+     "head": [
+      "Expresión",
+      "Qué significa en la grabación"
+     ],
+     "rows": [
+      [
+       "Doch lieber am Dienstag.",
+       "la persona cambia de decisión: la respuesta buena es la segunda"
+      ],
+      [
+       "Nicht um acht, sondern um halb neun.",
+       "la hora correcta va detrás de sondern"
+      ],
+      [
+       "Das ist leider ausverkauft.",
+       "ya no queda"
+      ],
+      [
+       "Der Zug hat zehn Minuten Verspätung.",
+       "el tren llega diez minutos tarde"
+      ],
+      [
+       "Bitte rufen Sie zurück.",
+       "te piden que devuelvas la llamada"
+      ],
+      [
+       "Ich nehme doch das andere.",
+       "la persona elige la otra opción"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Morgen wird es sonnig, aber am Nachmittag regnet es.",
+      "Mañana hará sol, pero por la tarde lloverá."
+     ],
+     [
+      "Wir treffen uns nicht vor dem Kino, sondern im Café.",
+      "No quedamos delante del cine, sino en la cafetería."
+     ],
+     [
+      "Ich wollte das rote Hemd, aber ich nehme lieber das blaue.",
+      "Quería la camisa roja, pero prefiero la azul."
+     ],
+     [
+      "Achtung, der Zug nach Köln fährt heute von Gleis vier.",
+      "Atención, el tren a Colonia sale hoy de la vía cuatro."
+     ],
+     [
+      "Hallo, hier ist Anna. Ruf mich bitte heute Abend an.",
+      "Hola, soy Anna. Llámame esta noche, por favor."
+     ],
+     [
+      "Die Apotheke hat bis neunzehn Uhr geöffnet.",
+      "La farmacia está abierta hasta las siete de la tarde."
      ]
     ]
    }
@@ -2236,6 +3238,82 @@
       "Fins ara! Max"
      ]
     ]
+   },
+   "es": {
+    "title": "Expresión escrita 1: un mensaje breve a un amigo",
+    "summary": "Cómo escribir un mensaje de 20 a 30 palabras con la forma du y responder a los tres puntos de la tarea.",
+    "paragraphs": [
+     "La primera tarea de la parte Schreiben: un mensaje breve (SMS, chat) a una persona de tu edad, un amigo o un compañero de clase. Debe tener de 20 a 30 palabras y se escribe con du. La tarea tiene tres puntos, por ejemplo: dar una noticia, explicar el motivo, proponer algo. Hay que desarrollar cada punto al menos con una frase; si no, pierdes puntos.",
+     "En un mensaje, el saludo y la firma no son obligatorios, pero un breve Hallo Tom! al principio y un Bis bald! con tu nombre al final hacen que el texto suene natural. Las frases son cortas, pero enlazadas entre sí: te ayudarán und, aber, denn, deshalb, dann.",
+     "Cómo trabajar: lee la tarea y numera los tres puntos; escribe para cada uno una frase sencilla; únelas con conectores; cuenta las palabras. Calcula de 10 a 15 minutos para esta tarea.",
+     "Revisa: el verbo en segunda posición, después de weil y dass el verbo al final, cada frase empieza con mayúscula y los sustantivos también. No copies las frases de la tarea literalmente: dilas con tus palabras.",
+     "Ejemplo de tarea (propio): has quedado con tu amigo Jonas a las seis delante del cine, pero vas a llegar tarde. Escríbele que llegarás tarde, explica por qué y propón veros en otro sitio. Abajo, en los ejemplos, tienes una respuesta posible."
+    ],
+    "table": {
+     "head": [
+      "Punto de la tarea",
+      "Expresión en alemán",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "avisar",
+       "Ich komme zwanzig Minuten später.",
+       "Llegaré veinte minutos más tarde."
+      ],
+      [
+       "explicar",
+       "Meine S-Bahn steht seit zehn Minuten.",
+       "Mi tren de cercanías lleva diez minutos parado."
+      ],
+      [
+       "proponer",
+       "Treffen wir uns lieber direkt im Café?",
+       "¿Y si quedamos directamente en la cafetería?"
+      ],
+      [
+       "pedir",
+       "Kannst du schon die Karten kaufen?",
+       "¿Puedes ir comprando las entradas?"
+      ],
+      [
+       "disculparse",
+       "Sorry, das tut mir leid!",
+       "¡Perdona, lo siento!"
+      ],
+      [
+       "despedirse",
+       "Bis gleich! Max",
+       "¡Hasta ahora! Max"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Hallo Jonas, ich schaffe es leider nicht um sechs.",
+      "Hola, Jonas, por desgracia no llego a las seis."
+     ],
+     [
+      "Meine S-Bahn steht, es gibt ein Problem mit dem Zug.",
+      "Mi tren de cercanías está parado, hay un problema con el tren."
+     ],
+     [
+      "Ich bin erst um Viertel nach sechs da.",
+      "No estaré allí hasta las seis y cuarto."
+     ],
+     [
+      "Wollen wir uns im Café neben dem Kino treffen? Dort ist es warm.",
+      "¿Y si quedamos en la cafetería de al lado del cine? Allí se está calentito."
+     ],
+     [
+      "Kannst du mir bitte dein Ladekabel bis Freitag leihen?",
+      "¿Me puedes dejar tu cargador hasta el viernes, por favor?"
+     ],
+     [
+      "Bis gleich! Max",
+      "¡Hasta ahora! Max"
+     ]
+    ]
    }
   },
   {
@@ -2390,6 +3468,82 @@
      [
       "Viele Grüße, Olga Petrenko",
       "Salutacions cordials, Olga Petrenko"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Expresión escrita 2: un correo de usted (Sie)",
+    "summary": "Un correo semiformal de 30 a 40 palabras: saludo, los tres puntos de la tarea y una despedida cortés.",
+    "paragraphs": [
+     "La segunda tarea de la parte Schreiben: un correo (E-Mail) a una persona mayor que conoces, por ejemplo un profesor, un vecino o el responsable de un curso. Debe tener de 30 a 40 palabras y se escribe de usted (Sie). También hay tres puntos, y hay que desarrollarlos todos. Calcula de 15 a 20 minutos para esta tarea.",
+     "Saludo: Liebe Frau Klein, / Lieber Herr Braun, si conoces bien a la persona; Sehr geehrte Frau Klein, / Sehr geehrter Herr Braun, más formal. Después de la coma, la línea siguiente empieza con minúscula. Despedida: Viele Grüße o Mit freundlichen Grüßen, y debajo el nombre y el apellido.",
+     "Recuerda la forma Sie: Sie e Ihnen se escriben con mayúscula, y el verbo va en la forma del plural (Können Sie…?, Haben Sie…?). Al final queda bien dar las gracias: Vielen Dank im Voraus.",
+     "Las frases del correo son más largas que las de un mensaje: te ayudarán weil, dass, wenn, ob. No olvides que después de estos conectores el verbo va al final: …, weil ich krank bin.",
+     "Ejemplo de tarea (propio): el jueves no podrás ir a la clase de alemán. Escribe a la señora Klein: discúlpate, explica el motivo y pregunta por los deberes. Abajo, en los ejemplos, tienes frases para ese correo."
+    ],
+    "table": {
+     "head": [
+      "Parte del correo",
+      "Expresión en alemán",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "saludo",
+       "Liebe Frau Klein,",
+       "Querida señora Klein:"
+      ],
+      [
+       "saludo formal",
+       "Sehr geehrter Herr Braun,",
+       "Estimado señor Braun:"
+      ],
+      [
+       "disculpa",
+       "Es tut mir leid, aber ich kann am Donnerstag nicht kommen.",
+       "Lo siento, pero el jueves no podré ir."
+      ],
+      [
+       "pregunta",
+       "Können Sie mir bitte sagen, welche Hausaufgaben wir haben?",
+       "¿Podría decirme, por favor, qué deberes tenemos?"
+      ],
+      [
+       "agradecimiento",
+       "Vielen Dank im Voraus.",
+       "Muchas gracias de antemano."
+      ],
+      [
+       "despedida",
+       "Mit freundlichen Grüßen",
+       "Atentamente"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Liebe Frau Klein, leider kann ich am Donnerstag nicht zum Kurs kommen.",
+      "Querida señora Klein: por desgracia, el jueves no podré ir al curso."
+     ],
+     [
+      "Ich habe einen Termin beim Arzt.",
+      "Tengo cita con el médico."
+     ],
+     [
+      "Können Sie mir bitte die Hausaufgaben schicken?",
+      "¿Podría enviarme los deberes, por favor?"
+     ],
+     [
+      "Ich möchte fragen, ob der Kurs im Mai weitergeht.",
+      "Quería preguntar si el curso continúa en mayo."
+     ],
+     [
+      "Ich freue mich auf Ihre Antwort.",
+      "Quedo a la espera de su respuesta."
+     ],
+     [
+      "Viele Grüße, Olga Petrenko",
+      "Un cordial saludo, Olga Petrenko"
      ]
     ]
    }
@@ -2549,6 +3703,82 @@
       "No, però m'agradaria molt tenir un gos."
      ]
     ]
+   },
+   "es": {
+    "title": "Expresión oral 1: preguntas a partir de tarjetas",
+    "summary": "Cómo hacer una pregunta a partir de una sola palabra de una tarjeta y responder brevemente a las preguntas del compañero.",
+    "paragraphs": [
+     "La primera parte del examen oral: las presentaciones. Sobre la mesa hay tarjetas con una sola palabra, por ejemplo Wohnort, Geburtstag, Sport, Sprachen. El candidato coge varias tarjetas y, para cada una, hace una pregunta al compañero, que responde. Después se cambian los papeles.",
+     "De una sola palabra se puede hacer una pregunta de dos maneras: con partícula interrogativa (Wo wohnst du?) o sin ella, y entonces el verbo va primero (Treibst du Sport?). Las dos son correctas. Haz las preguntas con du si el compañero tiene tu edad.",
+     "Responde con una frase completa y añade un detalle: no solo Ja, sino Ja, ich spiele zweimal pro Woche Tennis. En esta parte se puntúan tanto las preguntas como las respuestas.",
+     "Si no has entendido la pregunta, pide que te la repitan: Wie bitte? Kannst du das noch einmal sagen? Es normal y no baja la nota.",
+     "Practica en casa: escribe veinte palabras en papelitos sobre la casa, la familia, los estudios, el trabajo, el tiempo libre y la comida, y para cada una haz una pregunta en voz alta."
+    ],
+    "table": {
+     "head": [
+      "Tarjeta",
+      "Pregunta",
+      "Respuesta posible"
+     ],
+     "rows": [
+      [
+       "Wohnort",
+       "Wo wohnst du?",
+       "Ich wohne in Lwiw, im Zentrum."
+      ],
+      [
+       "Geburtstag",
+       "Wann hast du Geburtstag?",
+       "Im März, am zwölften."
+      ],
+      [
+       "Sprachen",
+       "Welche Sprachen sprichst du?",
+       "Ukrainisch, Englisch und ein bisschen Deutsch."
+      ],
+      [
+       "Sport",
+       "Treibst du Sport?",
+       "Ja, ich gehe oft schwimmen."
+      ],
+      [
+       "Familie",
+       "Hast du Geschwister?",
+       "Ja, ich habe eine Schwester."
+      ],
+      [
+       "Essen",
+       "Was isst du gern?",
+       "Ich esse gern Pizza und Salat."
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Wie lange lernst du schon Deutsch?",
+      "¿Cuánto tiempo hace que aprendes alemán?"
+     ],
+     [
+      "Ich lerne seit einem Jahr Deutsch.",
+      "Hace un año que aprendo alemán."
+     ],
+     [
+      "Was machst du in deiner Freizeit?",
+      "¿Qué haces en tu tiempo libre?"
+     ],
+     [
+      "Wie bitte? Kannst du das noch einmal sagen?",
+      "¿Cómo dices? ¿Puedes repetirlo?"
+     ],
+     [
+      "Hast du ein Haustier?",
+      "¿Tienes mascota?"
+     ],
+     [
+      "Nein, aber ich möchte gern einen Hund haben.",
+      "No, pero me gustaría mucho tener un perro."
+     ]
+    ]
    }
   },
   {
@@ -2703,6 +3933,82 @@
      [
       "Deshalb lerne ich jeden Tag ein bisschen Deutsch.",
       "Per això cada dia estudio una mica d'alemany."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Expresión oral 2: hablar de ti",
+    "summary": "Cómo contar de forma hilada cosas de tu vida a partir de una tarjeta con una pregunta y cuatro pistas.",
+    "paragraphs": [
+     "La segunda parte del examen oral: un monólogo breve. Cada candidato recibe una tarjeta con un tema en forma de pregunta (por ejemplo, Was machst du am Abend?) y cuatro pistas alrededor. Tienes unos segundos para pensar; después hablas, y el examinador te hace una o dos preguntas.",
+     "Di al menos una o dos frases para cada pista. Lo que cuentes debe sonar como un todo, no como cuatro respuestas sueltas: enlaza las ideas con zuerst, dann, danach, am Wochenende, manchmal, meistens, aber, deshalb.",
+     "Habla de ti de forma concreta: dónde, cuándo, con quién, por qué. Una frase como Ich gehe gern ins Kino, weil ich Filme mag demuestra que sabes construir oraciones compuestas.",
+     "No aprendas textos largos de memoria: el examinador se da cuenta y te hará una pregunta incómoda. Es mejor aprender los conectores y tres o cuatro expresiones para los temas habituales: la vivienda, los estudios o el trabajo, el tiempo libre, las compras, las fiestas, las vacaciones, los planes.",
+     "Practica con un temporizador: un minuto por tarjeta. Grábate con el móvil y escucha dónde te paras."
+    ],
+    "table": {
+     "head": [
+      "Pista",
+      "Expresión en alemán",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "¿cuándo?",
+       "Meistens am Wochenende.",
+       "Normalmente el fin de semana."
+      ],
+      [
+       "¿con quién?",
+       "Mit meiner Freundin oder allein.",
+       "Con mi amiga o solo."
+      ],
+      [
+       "¿dónde?",
+       "Bei mir zu Hause oder im Park.",
+       "En mi casa o en el parque."
+      ],
+      [
+       "¿por qué?",
+       "Weil es mir Spaß macht.",
+       "Porque me gusta."
+      ],
+      [
+       "¿con qué frecuencia?",
+       "Zweimal pro Woche.",
+       "Dos veces por semana."
+      ],
+      [
+       "planes",
+       "Nächstes Jahr möchte ich…",
+       "El año que viene quiero…"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Am Abend koche ich zuerst und dann lese ich ein bisschen.",
+      "Por la noche primero cocino y después leo un poco."
+     ],
+     [
+      "Am Wochenende treffe ich meistens meine Freunde.",
+      "El fin de semana normalmente quedo con mis amigos."
+     ],
+     [
+      "Ich kaufe meine Kleidung lieber im Internet, weil es billiger ist.",
+      "Prefiero comprar la ropa por internet, porque es más barato."
+     ],
+     [
+      "Meine Wohnung ist klein, aber sie hat einen schönen Balkon.",
+      "Mi piso es pequeño, pero tiene un balcón bonito."
+     ],
+     [
+      "Im Sommer möchte ich ans Meer fahren.",
+      "En verano quiero ir a la playa."
+     ],
+     [
+      "Deshalb lerne ich jeden Tag ein bisschen Deutsch.",
+      "Por eso estudio un poco de alemán cada día."
      ]
     ]
    }
@@ -2861,6 +4167,82 @@
       "Jo porto els ous i tu compres la farina."
      ]
     ]
+   },
+   "es": {
+    "title": "Expresión oral 3: ponerse de acuerdo para hacer algo juntos",
+    "summary": "Cómo proponer, aceptar y rechazar para encontrar con el compañero un momento para hacer algo juntos.",
+    "paragraphs": [
+     "La tercera parte del examen oral: un diálogo. Los dos candidatos tienen la hoja de agenda de un día con ocupaciones distintas, y juntos deben encontrar un rato libre para hacer algo juntos, por ejemplo ir al cine o ayudar a un amigo con la mudanza. El compañero no ve tu hoja.",
+     "La conversación va por turnos: uno propone una hora, el otro responde, explica por qué y propone otra. No aceptes enseguida: en esta parte se puntúa cómo propones, cómo rechazas dando un motivo y cómo reaccionas a lo que dice el compañero.",
+     "Cuando encontréis una hora común, poneos de acuerdo en los detalles: dónde quedáis, qué hay que llevar, quién hace qué. Termina la conversación con un resumen: Gut, dann treffen wir uns um vier am Bahnhof.",
+     "Hay que saber decir las horas, y aquí hay una trampa para hispanohablantes: halb drei no son las tres y media, sino las dos y media (media hora antes de las tres, 14.30). Además: um Viertel nach vier (las cuatro y cuarto, 16.15), um Viertel vor sechs (las seis menos cuarto, 17.45). Para las partes del día hay am Vormittag, am Mittag, am Nachmittag, am Abend.",
+     "En la tabla tienes expresiones para proponer, aceptar y rechazar. Practica con un amigo: cada uno hace su agenda del día y buscáis una hora en común."
+    ],
+    "table": {
+     "head": [
+      "Objetivo",
+      "Expresión en alemán",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "proponer",
+       "Wie wäre es um zehn Uhr?",
+       "¿Qué te parece a las diez?"
+      ],
+      [
+       "proponer",
+       "Können wir uns am Nachmittag treffen?",
+       "¿Podemos quedar por la tarde?"
+      ],
+      [
+       "aceptar",
+       "Ja, das passt mir gut.",
+       "Sí, me viene bien."
+      ],
+      [
+       "rechazar",
+       "Um zehn kann ich leider nicht, da habe ich einen Termin.",
+       "A las diez no puedo, tengo una cita."
+      ],
+      [
+       "proponer otra cosa",
+       "Und um zwölf? Hast du da Zeit?",
+       "¿Y a las doce? ¿Tienes tiempo?"
+      ],
+      [
+       "resumir",
+       "Gut, dann machen wir das so.",
+       "Vale, pues lo hacemos así."
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Wir wollen am Samstag zusammen einen Kuchen backen. Wann hast du Zeit?",
+      "El sábado queremos hacer un pastel juntos. ¿Cuándo tienes tiempo?"
+     ],
+     [
+      "Am Vormittag gehe ich einkaufen.",
+      "Por la mañana voy a hacer la compra."
+     ],
+     [
+      "Um halb drei habe ich leider Sport.",
+      "A las dos y media, por desgracia, tengo deporte."
+     ],
+     [
+      "Wie wäre es um fünf? Da bin ich frei.",
+      "¿Qué te parece a las cinco? A esa hora estoy libre."
+     ],
+     [
+      "Super, das passt mir auch.",
+      "Genial, a mí también me viene bien."
+     ],
+     [
+      "Ich bringe die Eier mit und du kaufst das Mehl.",
+      "Yo llevo los huevos y tú compras la harina."
+     ]
+    ]
    }
   },
   {
@@ -2877,6 +4259,14 @@
      "El Goethe-Institut organitza els exàmens Goethe-Zertifikat C1 i Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. Avaluen la comprensió lectora, la comprensió auditiva, l'expressió escrita i l'expressió oral.",
      "TestDaF i DSH són exàmens per entrar a les universitats alemanyes; moltes universitats també accepten el telc Deutsch C1 Hochschule.",
      "Els entrenadors d'expressió escrita i oral dels nivells C1 i C2, com els de la secció de català, arribaran més endavant; de moment el curs prepara per a l'examen A2."
+    ]
+   },
+   "es": {
+    "title": "Exámenes de los niveles C1 y C2",
+    "paragraphs": [
+     "El Goethe-Institut organiza los exámenes Goethe-Zertifikat C1 y Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. Evalúan la comprensión lectora, la comprensión auditiva, la expresión escrita y la expresión oral.",
+     "TestDaF y DSH son exámenes para entrar en las universidades alemanas; muchas universidades también aceptan el telc Deutsch C1 Hochschule.",
+     "Los entrenadores de expresión escrita y oral de los niveles C1 y C2, como los de la sección de catalán, llegarán más adelante; de momento el curso prepara para el examen A2."
     ]
    }
   }

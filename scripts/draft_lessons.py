@@ -211,7 +211,8 @@ def main():
         drafts = {'problems': []}
         made = 0
         for part in args.parts:
-            have = {item['title'].lower() for item in content.get(part, ())}
+            have = {block.get('title', '').lower() for item in content.get(part, ())
+                    for block in [item] + [value for value in item.values() if isinstance(value, dict)]}
             drafts[part] = []
             for topic, level in plan.get(code, {}).get(part, ()):
                 if made >= args.limit:

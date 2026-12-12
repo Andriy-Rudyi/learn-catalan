@@ -593,4 +593,4 @@ def lesson(slug, page, number):
     item = items[number - 1]
     return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
                            page_key=page, page_name=name, item=item, items=items, number=number,
-                           explained_in=content.get('explained_in', 'uk'), **_common(site))
+                           explained_in=item['explained_in'], **_common(site))

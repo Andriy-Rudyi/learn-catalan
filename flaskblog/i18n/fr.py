@@ -894,4 +894,5 @@ MESSAGES = {
     'Схоже речення в пам’яті:': 'Une phrase proche en mémoire :',
     'Увійдіть, щоб запропонувати переклад.': 'Connectez-vous pour proposer une traduction.',
     'Цього слова немає в словнику': 'Ce mot n’est pas dans le dictionnaire',
+    'Цього уроку ще немає вашою мовою.': "Cette leçon n'est pas encore disponible dans votre langue.",
 }

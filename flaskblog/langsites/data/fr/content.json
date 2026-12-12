@@ -101,6 +101,56 @@
       "Bec aigua."
      ]
     ]
+   },
+   "es": {
+    "title": "Los artículos",
+    "paragraphs": [
+     "El francés tiene dos géneros, masculino y femenino, y delante del sustantivo casi siempre hay un artículo, como en español.",
+     "Artículos definidos: le (masc.), la (fem.), l' (delante de vocal o h muda), les (plural). Indefinidos: un, une, des.",
+     "El artículo partitivo du, de la, de l' se usa con lo que no se cuenta: du pain, de l'eau. El español no lo tiene: decimos «como pan», pero en francés hay que decir je mange du pain."
+    ],
+    "table": {
+     "head": [
+      "",
+      "Masculino",
+      "Femenino",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Definido",
+       "le / l'",
+       "la / l'",
+       "les"
+      ],
+      [
+       "Indefinido",
+       "un",
+       "une",
+       "des"
+      ],
+      [
+       "Partitivo",
+       "du / de l'",
+       "de la / de l'",
+       "des"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "le livre, la table, l'ami",
+      "el libro, la mesa, el amigo"
+     ],
+     [
+      "un café et des croissants",
+      "un café y unos cruasanes"
+     ],
+     [
+      "Je bois de l'eau.",
+      "Bebo agua."
+     ]
+    ]
    }
   },
   {
@@ -140,6 +190,26 @@
      [
       "Ce n'est pas grave.",
       "No és greu."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La negación ne … pas",
+    "paragraphs": [
+     "La negación tiene dos partes alrededor del verbo: ne delante y pas detrás. Delante de vocal, ne se reduce a n'. En la lengua hablada, ne a menudo desaparece. El español solo usa «no» delante del verbo, así que no olvides el pas."
+    ],
+    "examples": [
+     [
+      "Je ne parle pas allemand.",
+      "No hablo alemán."
+     ],
+     [
+      "Il n'aime pas le café.",
+      "No le gusta el café."
+     ],
+     [
+      "Ce n'est pas grave.",
+      "No es grave."
      ]
     ]
    }
@@ -189,6 +259,44 @@
     "title": "Verbs del primer grup en -er",
     "paragraphs": [
      "El grup més gran de verbs francesos acaba en -er i es conjuga igual, com els verbs catalans en -ar. Les terminacions -e, -es, -ent sonen igual: no es pronuncien."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler"
+     ],
+     "rows": [
+      [
+       "je",
+       "parle"
+      ],
+      [
+       "tu",
+       "parles"
+      ],
+      [
+       "il / elle / on",
+       "parle"
+      ],
+      [
+       "nous",
+       "parlons"
+      ],
+      [
+       "vous",
+       "parlez"
+      ],
+      [
+       "ils / elles",
+       "parlent"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "Verbos del primer grupo en -er",
+    "paragraphs": [
+     "El grupo más grande de verbos franceses termina en -er y se conjuga igual, como los verbos españoles en -ar. Las terminaciones -e, -es, -ent suenan igual: no se pronuncian."
     ],
     "table": {
      "head": [
@@ -391,6 +499,88 @@
       "Té raó."
      ]
     ]
+   },
+   "es": {
+    "title": "Los verbos être y avoir en presente",
+    "summary": "Aprenderás a usar être y avoir, los verbos franceses más importantes, para describir cosas y expresar estados.",
+    "paragraphs": [
+     "Los verbos être y avoir son los más importantes del francés, porque se usan solos y también para formar los tiempos compuestos. Son irregulares, así que hay que aprender de memoria sus formas de presente.",
+     "Être significa «ser» o «estar»: el francés no distingue estos dos verbos, y con être se describen personas o cosas, la nacionalidad, la profesión y el estado. La edad se expresa con avoir, como en español: j'ai vingt ans (tengo veinte años). Avoir significa «tener» e indica posesión.",
+     "En francés el pronombre sujeto no se puede omitir como en español: hay que decir je suis, no solo suis. Fíjate también en el enlace de los sonidos entre el pronombre y las formas verbales que empiezan por vocal: vous_êtes, ils_ont."
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "Être",
+      "Avoir"
+     ],
+     "rows": [
+      [
+       "Je",
+       "suis",
+       "ai"
+      ],
+      [
+       "Tu",
+       "es",
+       "as"
+      ],
+      [
+       "Il / Elle",
+       "est",
+       "a"
+      ],
+      [
+       "Nous",
+       "sommes",
+       "avons"
+      ],
+      [
+       "Vous",
+       "êtes",
+       "avez"
+      ],
+      [
+       "Ils / Elles",
+       "sont",
+       "ont"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je suis étudiant.",
+      "Soy estudiante."
+     ],
+     [
+      "Tu es fatigué.",
+      "Estás cansado."
+     ],
+     [
+      "Il est médecin.",
+      "Es médico."
+     ],
+     [
+      "Nous sommes contents.",
+      "Estamos contentos."
+     ],
+     [
+      "J'ai une voiture.",
+      "Tengo coche."
+     ],
+     [
+      "Tu as un chat.",
+      "Tienes un gato."
+     ],
+     [
+      "Elle a vingt ans.",
+      "Tiene veinte años."
+     ],
+     [
+      "Vous avez raison.",
+      "Tiene razón."
+     ]
+    ]
    }
   },
   {
@@ -522,6 +712,70 @@
      [
       "Ce sont des travaux difficiles.",
       "Són unes feines difícils."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El plural de los sustantivos y los adjetivos",
+    "summary": "Aprenderás a formar el plural de los sustantivos y adjetivos franceses y a hacerlos concordar.",
+    "paragraphs": [
+     "En francés, el plural de los sustantivos y los adjetivos normalmente se forma añadiendo una s al singular, como en español. Pero esa s casi nunca se pronuncia, así que de oído el plural a menudo suena igual que el singular: la diferencia la marca el artículo o el pronombre (le livre, les livres).",
+     "Los sustantivos y adjetivos terminados en s, x o z en singular no cambian en plural. Las palabras en -al suelen hacer -aux (un journal, des journaux), y las terminadas en -eau y -eu añaden x (un chapeau, des chapeaux). Las excepciones hay que aprenderlas: un bal, des bals.",
+     "Los adjetivos en plural también concuerdan con el sustantivo: toman una s, y si el adjetivo se refiere a varios sustantivos de distinto género, prevalece el masculino plural, como en español."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Regla"
+     ],
+     "rows": [
+      [
+       "un livre",
+       "des livres",
+       "se añade -s"
+      ],
+      [
+       "un prix",
+       "des prix",
+       "-s, -x, -z no cambian"
+      ],
+      [
+       "un journal",
+       "des journaux",
+       "-al pasa a -aux"
+      ],
+      [
+       "un chapeau",
+       "des chapeaux",
+       "-eau, -eu añaden -x"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est un livre intéressant.",
+      "Es un libro interesante."
+     ],
+     [
+      "Ce sont des livres intéressants.",
+      "Son unos libros interesantes."
+     ],
+     [
+      "La fille est grande.",
+      "La chica es alta."
+     ],
+     [
+      "Les filles sont grandes.",
+      "Las chicas son altas."
+     ],
+     [
+      "C'est un travail difficile.",
+      "Es un trabajo difícil."
+     ],
+     [
+      "Ce sont des travaux difficiles.",
+      "Son unos trabajos difíciles."
      ]
     ]
    }
@@ -657,6 +911,70 @@
       "És un llibre interessant."
      ]
     ]
+   },
+   "es": {
+    "title": "Los adjetivos: concordancia y lugar en la frase",
+    "summary": "Aprenderás a hacer concordar los adjetivos franceses en género y número y a colocarlos bien en la frase.",
+    "paragraphs": [
+     "En francés, los adjetivos concuerdan en género y número con el sustantivo, como en español. La regla general: para formar el femenino se añade una e al masculino, y para el plural, una s. Si el adjetivo masculino ya termina en e, el femenino no cambia.",
+     "La mayoría de los adjetivos franceses van detrás del sustantivo, por ejemplo los de color, forma o nacionalidad. Pero un pequeño grupo de adjetivos muy frecuentes va siempre delante: los que indican tamaño, edad, belleza y cantidad (grand, petit, jeune, vieux, beau, bon).",
+     "Algunos adjetivos tienen una forma masculina especial delante de sustantivos que empiezan por vocal o h muda: beau pasa a bel, nouveau a nouvel y vieux a vieil, para que la pronunciación sea más fluida."
+    ],
+    "table": {
+     "head": [
+      "Masculino",
+      "Femenino",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "petit",
+       "petite",
+       "pequeño / pequeña"
+      ],
+      [
+       "grand",
+       "grande",
+       "grande"
+      ],
+      [
+       "content",
+       "contente",
+       "contento / contenta"
+      ],
+      [
+       "français",
+       "française",
+       "francés / francesa"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est une grande maison.",
+      "Es una casa grande."
+     ],
+     [
+      "Il a une petite voiture.",
+      "Tiene un coche pequeño."
+     ],
+     [
+      "C'est un homme intelligent.",
+      "Es un hombre inteligente."
+     ],
+     [
+      "C'est une belle fleur.",
+      "Es una flor bonita."
+     ],
+     [
+      "J'aime le vin rouge.",
+      "Me gusta el vino tinto."
+     ],
+     [
+      "C'est un livre intéressant.",
+      "Es un libro interesante."
+     ]
+    ]
    }
   },
   {
@@ -726,6 +1044,41 @@
      [
       "Habitez-vous à Paris?",
       "Viviu a París?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las preguntas: est-ce que y la inversión",
+    "summary": "Aprenderás a hacer preguntas en francés con est-ce que y con la inversión.",
+    "paragraphs": [
+     "En francés hay varias maneras de hacer una pregunta. La más sencilla en la lengua hablada es mantener el orden normal de la frase y poner entonación interrogativa, como en español. Pero para ser más claro, a menudo se pone la fórmula est-ce que al principio de una frase afirmativa.",
+     "Est-ce que no se traduce: solo indica que lo que viene es una pregunta. Si la palabra siguiente empieza por vocal o h muda, se elide y queda est-ce qu'. Fíjate también en que el francés no usa el signo de apertura ¿.",
+     "La otra manera es la inversión: el pronombre sujeto va detrás del verbo, unido con un guion. Es más formal y se usa sobre todo por escrito o en situaciones oficiales."
+    ],
+    "examples": [
+     [
+      "Est-ce que tu parles français?",
+      "¿Hablas francés?"
+     ],
+     [
+      "Parles-tu français?",
+      "¿Hablas francés?"
+     ],
+     [
+      "Est-ce qu'il aime le chocolat?",
+      "¿Le gusta el chocolate?"
+     ],
+     [
+      "Aime-t-il le chocolat?",
+      "¿Le gusta el chocolate?"
+     ],
+     [
+      "Est-ce que vous habitez à Paris?",
+      "¿Vivís en París?"
+     ],
+     [
+      "Habitez-vous à Paris?",
+      "¿Vivís en París?"
      ]
     ]
    }
@@ -911,6 +1264,94 @@
       "Feu esport?"
      ]
     ]
+   },
+   "es": {
+    "title": "Verbos irregulares: aller, faire, venir, prendre",
+    "summary": "Después de esta lección sabrás usar en presente cuatro verbos franceses muy importantes.",
+    "paragraphs": [
+     "En francés hay verbos del tercer grupo que siguen sus propias reglas y no tienen las terminaciones habituales. Hay que aprender sus formas de memoria, porque se usan a diario.",
+     "Aller significa «ir» y tiene una raíz distinta según la persona, como «ir» en español (voy, vamos, iba). Faire significa «hacer», venir significa «venir», y prendre significa «coger» o «tomar» (también comida o bebida: prendre un café).",
+     "Fíjate en el cambio de raíz de venir y prendre en plural. Son la base de muchos verbos derivados, como comprendre o devenir."
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "aller",
+      "faire",
+      "venir",
+      "prendre"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "tu",
+       "vas",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "il / elle",
+       "va",
+       "fait",
+       "vient",
+       "prend"
+      ],
+      [
+       "nous",
+       "allons",
+       "faisons",
+       "venons",
+       "prenons"
+      ],
+      [
+       "vous",
+       "allez",
+       "faites",
+       "venez",
+       "prenez"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "font",
+       "viennent",
+       "prennent"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je vais à l'école.",
+      "Voy a la escuela."
+     ],
+     [
+      "Qu'est-ce que tu fais?",
+      "¿Qué haces?"
+     ],
+     [
+      "Nous venons de Paris.",
+      "Venimos de París."
+     ],
+     [
+      "Il prend un café.",
+      "Toma un café."
+     ],
+     [
+      "Elles vont au théâtre.",
+      "Van al teatro."
+     ],
+     [
+      "Vous faites du sport?",
+      "¿Hacéis deporte?"
+     ]
+    ]
    }
   },
   {
@@ -1065,6 +1506,80 @@
       "Han preparat el sopar."
      ]
     ]
+   },
+   "es": {
+    "title": "El passé composé con el auxiliar avoir",
+    "summary": "Aprenderás a contar hechos del pasado con el passé composé y el verbo avoir.",
+    "paragraphs": [
+     "El passé composé se usa para acciones terminadas en el pasado. Es el tiempo pasado más habitual en la lengua hablada, y cubre tanto nuestro pretérito perfecto (he comprado) como el indefinido (compré): en francés hablado no se dice je achetai, sino j'ai acheté.",
+     "Se forma con el auxiliar avoir en presente y el participio (participe passé) del verbo principal, como el pretérito perfecto español con «haber». La mayoría de los verbos franceses usan avoir.",
+     "En los verbos del primer grupo en -er, el participio termina en -é (parler, parlé). En los del segundo grupo en -ir termina en -i (finir, fini), y en el tercer grupo a menudo es irregular y hay que aprenderlo de memoria."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Verbo avoir",
+      "Participe passé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "parlé, fini, pris"
+      ],
+      [
+       "tu",
+       "as",
+       "parlé, fini, pris"
+      ],
+      [
+       "il, elle",
+       "a",
+       "parlé, fini, pris"
+      ],
+      [
+       "nous",
+       "avons",
+       "parlé, fini, pris"
+      ],
+      [
+       "vous",
+       "avez",
+       "parlé, fini, pris"
+      ],
+      [
+       "ils, elles",
+       "ont",
+       "parlé, fini, pris"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "J'ai acheté une nouvelle voiture.",
+      "Me he comprado un coche nuevo."
+     ],
+     [
+      "Tu as fini tes devoirs?",
+      "¿Has terminado los deberes?"
+     ],
+     [
+      "Il a visité Paris l'année dernière.",
+      "Visitó París el año pasado."
+     ],
+     [
+      "Nous avons mangé dans un bon restaurant.",
+      "Hemos comido en un buen restaurante."
+     ],
+     [
+      "Vous avez trouvé vos clés?",
+      "¿Habéis encontrado las llaves?"
+     ],
+     [
+      "Elles ont préparé le dîner.",
+      "Han preparado la cena."
+     ]
+    ]
    }
   }
  ],
@@ -1118,6 +1633,31 @@
       "pa"
      ]
     ]
+   },
+   "es": {
+    "title": "Las vocales nasales",
+    "paragraphs": [
+     "El francés tiene vocales nasales: el aire sale por la boca y por la nariz a la vez, y la [n] o la [m] que hay detrás de la vocal no se pronuncia. El español no tiene estos sonidos.",
+     "an / en: [ɑ̃] (enfant), on: [ɔ̃] (bon), in / ain / ein: [ɛ̃] (vin, pain)."
+    ],
+    "examples": [
+     [
+      "enfant",
+      "niño"
+     ],
+     [
+      "bon",
+      "bueno"
+     ],
+     [
+      "vin",
+      "vino"
+     ],
+     [
+      "pain",
+      "pan"
+     ]
+    ]
    }
   },
   {
@@ -1161,6 +1701,27 @@
       "xicot"
      ]
     ]
+   },
+   "es": {
+    "title": "Las letras finales mudas y el enlace (liaison)",
+    "paragraphs": [
+     "Las consonantes finales normalmente no se pronuncian: petit [pəti], vous [vu], ils parlent [il paʁl]. La e final átona también es muda.",
+     "Si la palabra siguiente empieza por vocal, la consonante muda a menudo se pronuncia y se une a esa vocal: vous avez [vuzave], les amis [lezami]. Esa s suena como una [z] sonora, un sonido que el español no tiene."
+    ],
+    "examples": [
+     [
+      "vous avez",
+      "vosotros tenéis"
+     ],
+     [
+      "les enfants",
+      "los niños"
+     ],
+     [
+      "petit ami",
+      "novio"
+     ]
+    ]
    }
   },
   {
@@ -1194,6 +1755,23 @@
      [
       "rue – roue",
       "carrer – roda"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El sonido [y] y la letra r",
+    "paragraphs": [
+     "La letra u suena [y]: labios redondeados como para decir u, y la lengua como para decir i: tu, rue. Este sonido no existe en español. El grupo ou suena [u], como la u española: tout, rue ≠ roue.",
+     "La r francesa se pronuncia con la parte de atrás de la lengua, cerca del velo del paladar: [ʁ]. No es la vibrante española de «perro» ni la r simple de «cara»."
+    ],
+    "examples": [
+     [
+      "tu – tout",
+      "tú – todo"
+     ],
+     [
+      "rue – roue",
+      "calle – rueda"
      ]
     ]
    }
@@ -1286,6 +1864,48 @@
       ]
      ]
     }
+   },
+   "es": {
+    "title": "être – ser, estar",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "suis",
+       "j'ai été"
+      ],
+      [
+       "tu",
+       "es",
+       "tu as été"
+      ],
+      [
+       "il / elle",
+       "est",
+       "il a été"
+      ],
+      [
+       "nous",
+       "sommes",
+       "nous avons été"
+      ],
+      [
+       "vous",
+       "êtes",
+       "vous avez été"
+      ],
+      [
+       "ils / elles",
+       "sont",
+       "ils ont été"
+      ]
+     ]
+    }
    }
   },
   {
@@ -1335,6 +1955,48 @@
    },
    "ca": {
     "title": "avoir – tenir, haver",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "j'ai eu"
+      ],
+      [
+       "tu",
+       "as",
+       "tu as eu"
+      ],
+      [
+       "il / elle",
+       "a",
+       "il a eu"
+      ],
+      [
+       "nous",
+       "avons",
+       "nous avons eu"
+      ],
+      [
+       "vous",
+       "avez",
+       "vous avez eu"
+      ],
+      [
+       "ils / elles",
+       "ont",
+       "ils ont eu"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "avoir – tener, haber",
     "table": {
      "head": [
       "Persona",
@@ -1468,6 +2130,51 @@
       ]
      ]
     }
+   },
+   "es": {
+    "title": "aller – ir",
+    "paragraphs": [
+     "En passé composé, aller se conjuga con être, y el participio concuerda con el sujeto: elle est allée."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "je suis allé(e)"
+      ],
+      [
+       "tu",
+       "vas",
+       "tu es allé(e)"
+      ],
+      [
+       "il / elle",
+       "va",
+       "il est allé / elle est allée"
+      ],
+      [
+       "nous",
+       "allons",
+       "nous sommes allé(e)s"
+      ],
+      [
+       "vous",
+       "allez",
+       "vous êtes allé(e)(s)"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "ils sont allés / elles sont allées"
+      ]
+     ]
+    }
    }
   }
  ],
@@ -1485,6 +2192,14 @@
      "Els diplomes oficials DALF C1 i DALF C2 (Diplôme approfondi de langue française) els expedeix el Ministeri d'Educació francès; els exàmens els organitza France Éducation international. Els diplomes no caduquen.",
      "El TCF i el TEF són proves que sovint es demanen per estudiar, immigrar o obtenir la nacionalitat; els seus resultats són vàlids durant un temps limitat.",
      "Els entrenadors d'expressió escrita i oral per al francès, com els de la secció de català, arribaran més endavant."
+    ]
+   },
+   "es": {
+    "title": "Exámenes de los niveles C1 y C2",
+    "paragraphs": [
+     "Los diplomas oficiales DALF C1 y DALF C2 (Diplôme approfondi de langue française) los expide el Ministerio de Educación francés; los exámenes los organiza France Éducation international. Los diplomas no caducan.",
+     "El TCF y el TEF son pruebas que a menudo se piden para estudiar, inmigrar u obtener la nacionalidad; sus resultados son válidos durante un tiempo limitado.",
+     "Los entrenadores de expresión escrita y oral para el francés, como los de la sección de catalán, llegarán más adelante."
     ]
    }
   }
