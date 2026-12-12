@@ -51,6 +51,9 @@ speak Ukrainian: answer them in Ukrainian, plainly, without jargon.
 - A part of the site that can be switched off is asked through
   `features.enabled(key)` (`feature(key)` in templates) everywhere it
   appears: its pages, the menu and the sitemap.
+- German and French lessons (langsites/data/{de,fr}/content.json) are
+  written in Catalan and Spanish first (`ca` and `es` blocks, the same
+  examples and table words in both); other languages follow later.
 - Texts for /reading: public domain or written for the site. A work whose
   copyright runs out later gets `"available_from"` in its work.json (see
   Winnie-the-Pooh); published translations of protected books are not used.

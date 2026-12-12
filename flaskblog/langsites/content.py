@@ -23,10 +23,11 @@ first (``ca`` and ``es`` blocks, maybe nothing at the top level yet) and
 translated into the other languages later.
 
 ``load(code, lang)`` picks a language for each lesson: its block in *lang*,
-else its top-level text, else Spanish, else Catalan. The lesson then says
-which (``explained_in``) and whether that is not the visitor's language
-(``fallback``), so the page can say so; no note in the section's own
-language, whose lessons are explained in another by design.
+else Spanish, else Catalan, else its top-level text (so that English and
+French visitors get a language closer to theirs than Ukrainian). The lesson
+then says which (``explained_in``) and whether that is not the visitor's
+language (``fallback``), so the page can say so; no note in the section's
+own language, whose lessons are explained in another by design.
 """
 
 import functools
@@ -49,8 +50,8 @@ def _read(code):
         return {}
 
 
-# Where a lesson with neither the visitor's language nor top-level text is
-# read from.
+# Where a lesson without the visitor's language is read from, before its
+# top-level text.
 FALLBACK = ('es', 'ca')
 
 
@@ -70,10 +71,10 @@ def load(code, lang=None):
 
 
 def _shown(item, lang, base, learnt):
-    """*item* in the first language it has: *lang*, its own, Spanish, Catalan.
+    """*item* in the first language it has: *lang*, Spanish, Catalan, its own.
     *learnt*: the visitor reads the section's own language (the Ukrainian
     section in Ukrainian), whose lessons are meant to be explained in another."""
-    for code in (lang, base) + FALLBACK:
+    for code in (lang,) + FALLBACK + (base,):
         block = item if code == base and item.get('title') else item.get(code)
         if isinstance(block, dict) and block.get('title'):
             out = dict(item, **block) if block is not item else dict(item)

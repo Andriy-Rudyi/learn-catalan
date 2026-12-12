@@ -1237,6 +1237,730 @@
    }
   },
   {
+   "level": "A1",
+   "ca": {
+    "title": "Els possessius: mein, dein, sein, ihr",
+    "summary": "Aprendràs a dir de qui és una cosa: el meu, el teu, el seu, el nostre.",
+    "paragraphs": [
+     "Els possessius alemanys es fan servir sense article davant: mein Buch vol dir «el meu llibre». Prenen les mateixes terminacions que l'article indefinit ein: mein (masculí i neutre), meine (femení i plural).",
+     "Compte amb la tercera persona: sein es refereix a un posseïdor masculí o neutre (er, es) i ihr a una posseïdora femenina (sie). Paul und sein Hund, però Anna und ihr Hund. En català diem «el seu gos» en tots dos casos.",
+     "Ihr amb majúscula és el possessiu de cortesia, que correspon a Sie: Ist das Ihr Platz? En acusatiu masculí s'afegeix -en, com a einen: Ich suche meinen Schlüssel. La forma euer perd la e quan s'hi afegeix una terminació: eure Kinder."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Masculí",
+      "Femení i plural",
+      "Neutre"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mein",
+       "meine",
+       "mein"
+      ],
+      [
+       "du",
+       "dein",
+       "deine",
+       "dein"
+      ],
+      [
+       "er / es",
+       "sein",
+       "seine",
+       "sein"
+      ],
+      [
+       "sie",
+       "ihr",
+       "ihre",
+       "ihr"
+      ],
+      [
+       "wir",
+       "unser",
+       "unsere",
+       "unser"
+      ],
+      [
+       "ihr",
+       "euer",
+       "eure",
+       "euer"
+      ],
+      [
+       "sie / Sie",
+       "ihr / Ihr",
+       "ihre / Ihre",
+       "ihr / Ihr"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Das ist mein Bruder und das ist meine Schwester.",
+      "Aquest és el meu germà i aquesta és la meva germana."
+     ],
+     [
+      "Wo ist dein Handy?",
+      "On és el teu mòbil?"
+     ],
+     [
+      "Anna besucht ihre Eltern.",
+      "L'Anna visita els seus pares."
+     ],
+     [
+      "Paul sucht seinen Schlüssel.",
+      "En Paul busca la seva clau."
+     ],
+     [
+      "Unsere Wohnung ist klein, aber hell.",
+      "El nostre pis és petit, però lluminós."
+     ],
+     [
+      "Herr Weber, ist das Ihr Koffer?",
+      "Senyor Weber, és seva aquesta maleta?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los posesivos: mein, dein, sein, ihr",
+    "summary": "Aprenderás a decir de quién es algo: mi, tu, su, nuestro.",
+    "paragraphs": [
+     "Los posesivos alemanes van sin artículo delante, como en español: mein Buch significa «mi libro». Toman las mismas terminaciones que el artículo indefinido ein: mein (masculino y neutro), meine (femenino y plural).",
+     "Cuidado con la tercera persona: sein se refiere a un poseedor masculino o neutro (er, es) e ihr a una poseedora femenina (sie). Paul und sein Hund, pero Anna und ihr Hund. En español decimos «su perro» en los dos casos.",
+     "Ihr con mayúscula es el posesivo de cortesía, que corresponde a Sie: Ist das Ihr Platz? En acusativo masculino se añade -en, como en einen: Ich suche meinen Schlüssel. La forma euer pierde la e cuando lleva terminación: eure Kinder."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Masculino",
+      "Femenino y plural",
+      "Neutro"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mein",
+       "meine",
+       "mein"
+      ],
+      [
+       "du",
+       "dein",
+       "deine",
+       "dein"
+      ],
+      [
+       "er / es",
+       "sein",
+       "seine",
+       "sein"
+      ],
+      [
+       "sie",
+       "ihr",
+       "ihre",
+       "ihr"
+      ],
+      [
+       "wir",
+       "unser",
+       "unsere",
+       "unser"
+      ],
+      [
+       "ihr",
+       "euer",
+       "eure",
+       "euer"
+      ],
+      [
+       "sie / Sie",
+       "ihr / Ihr",
+       "ihre / Ihre",
+       "ihr / Ihr"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Das ist mein Bruder und das ist meine Schwester.",
+      "Este es mi hermano y esta es mi hermana."
+     ],
+     [
+      "Wo ist dein Handy?",
+      "¿Dónde está tu móvil?"
+     ],
+     [
+      "Anna besucht ihre Eltern.",
+      "Anna visita a sus padres."
+     ],
+     [
+      "Paul sucht seinen Schlüssel.",
+      "Paul busca su llave."
+     ],
+     [
+      "Unsere Wohnung ist klein, aber hell.",
+      "Nuestro piso es pequeño, pero luminoso."
+     ],
+     [
+      "Herr Weber, ist das Ihr Koffer?",
+      "Señor Weber, ¿es suya esta maleta?"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "L'imperatiu: Komm! Kommt! Kommen Sie!",
+    "summary": "Aprendràs a demanar i a donar instruccions a una persona, a un grup i de vostè.",
+    "paragraphs": [
+     "L'imperatiu alemany té tres formes. Per a du es treu la terminació -st del present i el pronom: du kommst fa Komm!. Per a ihr es fa servir la forma del present sense el pronom: ihr kommt fa Kommt!. Per a Sie s'inverteix l'ordre i el pronom es queda: Kommen Sie!.",
+     "Els verbs que canvien la e en i al present conserven aquest canvi a l'imperatiu de du: du gibst fa Gib!, du nimmst fa Nimm!. En canvi, els que canvien la a en ä la perden: du fährst fa Fahr!. El verb sein és irregular: Sei! Seid! Seien Sie!",
+     "Amb els verbs separables el prefix va al final: Steh auf!, Mach die Tür zu!. La paraula bitte fa la petició més amable i pot anar just després del verb o al final. Davant d'una persona que tractes de vostè, fes servir sempre la forma amb Sie."
+    ],
+    "table": {
+     "head": [
+      "Infinitiu",
+      "du",
+      "ihr",
+      "Sie"
+     ],
+     "rows": [
+      [
+       "kommen",
+       "Komm!",
+       "Kommt!",
+       "Kommen Sie!"
+      ],
+      [
+       "machen",
+       "Mach!",
+       "Macht!",
+       "Machen Sie!"
+      ],
+      [
+       "geben",
+       "Gib!",
+       "Gebt!",
+       "Geben Sie!"
+      ],
+      [
+       "fahren",
+       "Fahr!",
+       "Fahrt!",
+       "Fahren Sie!"
+      ],
+      [
+       "aufstehen",
+       "Steh auf!",
+       "Steht auf!",
+       "Stehen Sie auf!"
+      ],
+      [
+       "sein",
+       "Sei!",
+       "Seid!",
+       "Seien Sie!"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Komm bitte her!",
+      "Vine aquí, si us plau!"
+     ],
+     [
+      "Mach bitte das Fenster zu.",
+      "Tanca la finestra, si us plau."
+     ],
+     [
+      "Seid leise, das Baby schläft!",
+      "Feu silenci, que el nadó dorm!"
+     ],
+     [
+      "Nehmen Sie bitte Platz.",
+      "Segui, si us plau."
+     ],
+     [
+      "Gib mir bitte das Salz.",
+      "Passa'm la sal, si us plau."
+     ],
+     [
+      "Fahr nicht so schnell!",
+      "No condueixis tan de pressa!"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El imperativo: Komm! Kommt! Kommen Sie!",
+    "summary": "Aprenderás a pedir algo y a dar instrucciones a una persona, a un grupo y de usted.",
+    "paragraphs": [
+     "El imperativo alemán tiene tres formas. Para du se quita la terminación -st del presente y el pronombre: du kommst da Komm!. Para ihr se usa la forma del presente sin el pronombre: ihr kommt da Kommt!. Para Sie se invierte el orden y el pronombre se queda: Kommen Sie!.",
+     "Los verbos que cambian la e en i en presente conservan ese cambio en el imperativo de du: du gibst da Gib!, du nimmst da Nimm!. En cambio, los que cambian la a en ä lo pierden: du fährst da Fahr!. El verbo sein es irregular: Sei! Seid! Seien Sie!",
+     "Con los verbos separables el prefijo va al final: Steh auf!, Mach die Tür zu!. La palabra bitte hace la petición más amable y puede ir justo después del verbo o al final. Con una persona a la que tratas de usted, usa siempre la forma con Sie."
+    ],
+    "table": {
+     "head": [
+      "Infinitivo",
+      "du",
+      "ihr",
+      "Sie"
+     ],
+     "rows": [
+      [
+       "kommen",
+       "Komm!",
+       "Kommt!",
+       "Kommen Sie!"
+      ],
+      [
+       "machen",
+       "Mach!",
+       "Macht!",
+       "Machen Sie!"
+      ],
+      [
+       "geben",
+       "Gib!",
+       "Gebt!",
+       "Geben Sie!"
+      ],
+      [
+       "fahren",
+       "Fahr!",
+       "Fahrt!",
+       "Fahren Sie!"
+      ],
+      [
+       "aufstehen",
+       "Steh auf!",
+       "Steht auf!",
+       "Stehen Sie auf!"
+      ],
+      [
+       "sein",
+       "Sei!",
+       "Seid!",
+       "Seien Sie!"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Komm bitte her!",
+      "¡Ven aquí, por favor!"
+     ],
+     [
+      "Mach bitte das Fenster zu.",
+      "Cierra la ventana, por favor."
+     ],
+     [
+      "Seid leise, das Baby schläft!",
+      "¡Haced silencio, que el bebé duerme!"
+     ],
+     [
+      "Nehmen Sie bitte Platz.",
+      "Siéntese, por favor."
+     ],
+     [
+      "Gib mir bitte das Salz.",
+      "Pásame la sal, por favor."
+     ],
+     [
+      "Fahr nicht so schnell!",
+      "¡No conduzcas tan rápido!"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Els verbs modals: können, müssen, wollen, dürfen",
+    "summary": "Aprendràs a dir què pots, què has de fer, què vols i què és permès.",
+    "paragraphs": [
+     "Els verbs modals expressen capacitat (können), obligació (müssen), voluntat (wollen), permís (dürfen) i un desig amable (möchten). El modal conjugat va en segona posició i l'altre verb, en infinitiu, se'n va al final de la frase: Ich kann heute nicht kommen.",
+     "Al singular els modals són irregulars: la vocal sovint canvia (können fa ich kann) i la primera i la tercera persona no porten terminació: ich kann, er kann. Al plural tornen a ser regulars. El modal sollen indica que algú altre ho demana o ho aconsella: Ich soll mehr schlafen.",
+     "Compte amb la negació. Nicht müssen vol dir «no cal»: Du musst nicht kommen. Per dir «no es pot» o «està prohibit» es fa servir nicht dürfen: Du darfst hier nicht parken. Möchten és la manera educada de demanar alguna cosa a la botiga o al restaurant."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "können",
+      "müssen",
+      "wollen",
+      "dürfen",
+      "möchten"
+     ],
+     "rows": [
+      [
+       "ich",
+       "kann",
+       "muss",
+       "will",
+       "darf",
+       "möchte"
+      ],
+      [
+       "du",
+       "kannst",
+       "musst",
+       "willst",
+       "darfst",
+       "möchtest"
+      ],
+      [
+       "er / sie / es",
+       "kann",
+       "muss",
+       "will",
+       "darf",
+       "möchte"
+      ],
+      [
+       "wir",
+       "können",
+       "müssen",
+       "wollen",
+       "dürfen",
+       "möchten"
+      ],
+      [
+       "ihr",
+       "könnt",
+       "müsst",
+       "wollt",
+       "dürft",
+       "möchtet"
+      ],
+      [
+       "sie / Sie",
+       "können",
+       "müssen",
+       "wollen",
+       "dürfen",
+       "möchten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "examples": [
+     [
+      "Ich kann gut schwimmen.",
+      "Sé nedar bé."
+     ],
+     [
+      "Du musst heute nicht arbeiten.",
+      "Avui no cal que treballis."
+     ],
+     [
+      "Hier darf man nicht rauchen.",
+      "Aquí no es pot fumar."
+     ],
+     [
+      "Wir wollen im Sommer nach Spanien fahren.",
+      "A l'estiu volem anar a Espanya."
+     ],
+     [
+      "Ich möchte einen Tee, bitte.",
+      "Voldria un te, si us plau."
+     ],
+     [
+      "Der Arzt sagt, ich soll viel Wasser trinken.",
+      "El metge diu que he de beure molta aigua."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los verbos modales: können, müssen, wollen, dürfen",
+    "summary": "Aprenderás a decir qué puedes, qué tienes que hacer, qué quieres y qué está permitido.",
+    "paragraphs": [
+     "Los verbos modales expresan capacidad (können), obligación (müssen), voluntad (wollen), permiso (dürfen) y un deseo amable (möchten). El modal conjugado va en segunda posición y el otro verbo, en infinitivo, se va al final de la frase: Ich kann heute nicht kommen.",
+     "En singular los modales son irregulares: la vocal a menudo cambia (können da ich kann) y la primera y la tercera persona no llevan terminación: ich kann, er kann. En plural vuelven a ser regulares. El modal sollen indica que otra persona lo pide o lo aconseja: Ich soll mehr schlafen.",
+     "Cuidado con la negación. Nicht müssen significa «no hace falta»: Du musst nicht kommen. Para decir «no se puede» o «está prohibido» se usa nicht dürfen: Du darfst hier nicht parken. Möchten es la forma educada de pedir algo en una tienda o en un restaurante."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "können",
+      "müssen",
+      "wollen",
+      "dürfen",
+      "möchten"
+     ],
+     "rows": [
+      [
+       "ich",
+       "kann",
+       "muss",
+       "will",
+       "darf",
+       "möchte"
+      ],
+      [
+       "du",
+       "kannst",
+       "musst",
+       "willst",
+       "darfst",
+       "möchtest"
+      ],
+      [
+       "er / sie / es",
+       "kann",
+       "muss",
+       "will",
+       "darf",
+       "möchte"
+      ],
+      [
+       "wir",
+       "können",
+       "müssen",
+       "wollen",
+       "dürfen",
+       "möchten"
+      ],
+      [
+       "ihr",
+       "könnt",
+       "müsst",
+       "wollt",
+       "dürft",
+       "möchtet"
+      ],
+      [
+       "sie / Sie",
+       "können",
+       "müssen",
+       "wollen",
+       "dürfen",
+       "möchten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "examples": [
+     [
+      "Ich kann gut schwimmen.",
+      "Sé nadar bien."
+     ],
+     [
+      "Du musst heute nicht arbeiten.",
+      "Hoy no hace falta que trabajes."
+     ],
+     [
+      "Hier darf man nicht rauchen.",
+      "Aquí no se puede fumar."
+     ],
+     [
+      "Wir wollen im Sommer nach Spanien fahren.",
+      "En verano queremos ir a España."
+     ],
+     [
+      "Ich möchte einen Tee, bitte.",
+      "Quería un té, por favor."
+     ],
+     [
+      "Der Arzt sagt, ich soll viel Wasser trinken.",
+      "El médico dice que tengo que beber mucha agua."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "L'hora, els dies i les dates: um, am, im",
+    "summary": "Aprendràs a dir l'hora i a situar les coses en el temps.",
+    "paragraphs": [
+     "Per preguntar l'hora es diu Wie spät ist es? o Wie viel Uhr ist es?, i es respon Es ist drei Uhr. Compte amb halb: halb acht vol dir «mitja hora abans de les vuit», és a dir, les 7.30. És la mateixa lògica que els quarts catalans: dos quarts de vuit. També es diu Viertel nach neun (9.15) i Viertel vor zehn (9.45).",
+     "Cada expressió de temps té la seva preposició: um per a l'hora (um acht Uhr), am per als dies, les dates i les parts del dia (am Montag, am Morgen), però in der Nacht, i im per als mesos i les estacions (im Mai, im Sommer). Els anys van sense preposició: Ich bin 1995 geboren.",
+     "Les dates es diuen amb ordinals: der erste Mai, am dritten Oktober. Per escrit l'ordinal porta un punt: am 3. Oktober. Els dies de la setmana són masculins: der Montag, der Dienstag, der Mittwoch, der Donnerstag, der Freitag, der Samstag, der Sonntag."
+    ],
+    "table": {
+     "head": [
+      "Preposició",
+      "Ús",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "um",
+       "l'hora del rellotge",
+       "um acht Uhr, um halb neun"
+      ],
+      [
+       "am",
+       "dies, dates i parts del dia",
+       "am Montag, am 3. Mai, am Abend"
+      ],
+      [
+       "in der",
+       "la nit",
+       "in der Nacht"
+      ],
+      [
+       "im",
+       "mesos i estacions",
+       "im Juli, im Winter"
+      ],
+      [
+       "von ... bis",
+       "de ... a",
+       "von neun bis fünf"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Es ist halb acht.",
+      "Són dos quarts de vuit (les 7.30)."
+     ],
+     [
+      "Der Kurs beginnt um Viertel nach neun.",
+      "El curs comença a un quart de deu (les 9.15)."
+     ],
+     [
+      "Am Wochenende schlafe ich lange.",
+      "El cap de setmana dormo fins tard."
+     ],
+     [
+      "Mein Geburtstag ist am zwölften März.",
+      "El meu aniversari és el dotze de març."
+     ],
+     [
+      "Im Winter fahren wir in die Berge.",
+      "A l'hivern anem a la muntanya."
+     ],
+     [
+      "Ich arbeite von neun bis fünf.",
+      "Treballo de nou a cinc."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La hora, los días y las fechas: um, am, im",
+    "summary": "Aprenderás a decir la hora y a situar las cosas en el tiempo.",
+    "paragraphs": [
+     "Para preguntar la hora se dice Wie spät ist es? o Wie viel Uhr ist es?, y se responde Es ist drei Uhr. Cuidado con halb: halb acht significa «media hora antes de las ocho», es decir, las siete y media, y no las ocho y media. También se dice Viertel nach neun (las nueve y cuarto) y Viertel vor zehn (las diez menos cuarto).",
+     "Cada expresión de tiempo tiene su preposición: um para la hora (um acht Uhr), am para los días, las fechas y las partes del día (am Montag, am Morgen), pero in der Nacht, e im para los meses y las estaciones (im Mai, im Sommer). Los años van sin preposición: Ich bin 1995 geboren.",
+     "Las fechas se dicen con ordinales: der erste Mai, am dritten Oktober. Por escrito el ordinal lleva un punto: am 3. Oktober. Los días de la semana son masculinos: der Montag, der Dienstag, der Mittwoch, der Donnerstag, der Freitag, der Samstag, der Sonntag."
+    ],
+    "table": {
+     "head": [
+      "Preposición",
+      "Uso",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "um",
+       "la hora del reloj",
+       "um acht Uhr, um halb neun"
+      ],
+      [
+       "am",
+       "días, fechas y partes del día",
+       "am Montag, am 3. Mai, am Abend"
+      ],
+      [
+       "in der",
+       "la noche",
+       "in der Nacht"
+      ],
+      [
+       "im",
+       "meses y estaciones",
+       "im Juli, im Winter"
+      ],
+      [
+       "von ... bis",
+       "de ... a",
+       "von neun bis fünf"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Es ist halb acht.",
+      "Son las siete y media."
+     ],
+     [
+      "Der Kurs beginnt um Viertel nach neun.",
+      "El curso empieza a las nueve y cuarto."
+     ],
+     [
+      "Am Wochenende schlafe ich lange.",
+      "El fin de semana duermo hasta tarde."
+     ],
+     [
+      "Mein Geburtstag ist am zwölften März.",
+      "Mi cumpleaños es el doce de marzo."
+     ],
+     [
+      "Im Winter fahren wir in die Berge.",
+      "En invierno vamos a la montaña."
+     ],
+     [
+      "Ich arbeite von neun bis fünf.",
+      "Trabajo de nueve a cinco."
+     ]
+    ]
+   }
+  },
+  {
    "title": "Дієслова з відокремлюваними префіксами",
    "level": "A2",
    "summary": "Ви навчитеся правильно вживати та розпізнавати дієслова з відокремлюваними префіксами в різних реченнях.",
@@ -1618,6 +2342,1235 @@
      ]
     ]
    }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Preposicions de lloc amb dos casos: wo? i wohin?",
+    "summary": "Aprendràs quan les preposicions de lloc demanen datiu i quan acusatiu.",
+    "paragraphs": [
+     "Nou preposicions de lloc poden anar amb dos casos: in, an, auf, über, unter, vor, hinter, neben i zwischen. El cas depèn de la pregunta. Si la frase diu on és una cosa (Wo?), es fa servir el datiu. Si diu cap a on va (Wohin?), es fa servir l'acusatiu.",
+     "Sovint el verb ja ho indica. Els verbs de posició van amb datiu: liegen (estar estirat), stehen (estar dret), sitzen (estar assegut), hängen (estar penjat). Els verbs de moviment que hi corresponen van amb acusatiu: legen (posar estirat), stellen (posar dret), setzen (asseure), hängen (penjar).",
+     "Algunes combinacions es contrauen: in dem fa im, in das fa ins, an dem fa am i an das fa ans. Així, Ich bin im Büro (soc a l'oficina), però Ich gehe ins Büro (vaig a l'oficina). En català fem servir «a» en tots dos casos, per això cal fixar-se en el verb."
+    ],
+    "table": {
+     "head": [
+      "Pregunta",
+      "Cas",
+      "Exemple",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "Wo?",
+       "Dativ",
+       "Das Buch liegt auf dem Tisch.",
+       "El llibre és damunt la taula."
+      ],
+      [
+       "Wohin?",
+       "Akkusativ",
+       "Ich lege das Buch auf den Tisch.",
+       "Poso el llibre damunt la taula."
+      ],
+      [
+       "Wo?",
+       "Dativ",
+       "Wir sind im Kino.",
+       "Som al cine."
+      ],
+      [
+       "Wohin?",
+       "Akkusativ",
+       "Wir gehen ins Kino.",
+       "Anem al cine."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Die Katze schläft unter dem Bett.",
+      "El gat dorm sota el llit."
+     ],
+     [
+      "Die Katze läuft unter das Bett.",
+      "El gat corre a amagar-se sota el llit."
+     ],
+     [
+      "Das Bild hängt an der Wand.",
+      "El quadre és penjat a la paret."
+     ],
+     [
+      "Ich hänge das Bild an die Wand.",
+      "Penjo el quadre a la paret."
+     ],
+     [
+      "Stell die Milch bitte in den Kühlschrank.",
+      "Posa la llet a la nevera, si us plau."
+     ],
+     [
+      "Das Auto steht zwischen den Bäumen.",
+      "El cotxe és entre els arbres."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Preposiciones de lugar con dos casos: wo? y wohin?",
+    "summary": "Aprenderás cuándo las preposiciones de lugar piden dativo y cuándo acusativo.",
+    "paragraphs": [
+     "Nueve preposiciones de lugar pueden ir con dos casos: in, an, auf, über, unter, vor, hinter, neben y zwischen. El caso depende de la pregunta. Si la frase dice dónde está algo (Wo?), se usa el dativo. Si dice hacia dónde va (Wohin?), se usa el acusativo.",
+     "A menudo el verbo ya lo indica. Los verbos de posición van con dativo: liegen (estar tumbado), stehen (estar de pie), sitzen (estar sentado), hängen (estar colgado). Los verbos de movimiento que les corresponden van con acusativo: legen (poner tumbado), stellen (poner de pie), setzen (sentar), hängen (colgar).",
+     "Algunas combinaciones se contraen: in dem da im, in das da ins, an dem da am y an das da ans. Así, Ich bin im Büro (estoy en la oficina), pero Ich gehe ins Büro (voy a la oficina). En español la diferencia está en «en» y «a»; en alemán, en el caso."
+    ],
+    "table": {
+     "head": [
+      "Pregunta",
+      "Caso",
+      "Ejemplo",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "Wo?",
+       "Dativ",
+       "Das Buch liegt auf dem Tisch.",
+       "El libro está sobre la mesa."
+      ],
+      [
+       "Wohin?",
+       "Akkusativ",
+       "Ich lege das Buch auf den Tisch.",
+       "Pongo el libro sobre la mesa."
+      ],
+      [
+       "Wo?",
+       "Dativ",
+       "Wir sind im Kino.",
+       "Estamos en el cine."
+      ],
+      [
+       "Wohin?",
+       "Akkusativ",
+       "Wir gehen ins Kino.",
+       "Vamos al cine."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Die Katze schläft unter dem Bett.",
+      "El gato duerme debajo de la cama."
+     ],
+     [
+      "Die Katze läuft unter das Bett.",
+      "El gato corre a meterse debajo de la cama."
+     ],
+     [
+      "Das Bild hängt an der Wand.",
+      "El cuadro está colgado en la pared."
+     ],
+     [
+      "Ich hänge das Bild an die Wand.",
+      "Cuelgo el cuadro en la pared."
+     ],
+     [
+      "Stell die Milch bitte in den Kühlschrank.",
+      "Pon la leche en la nevera, por favor."
+     ],
+     [
+      "Das Auto steht zwischen den Bäumen.",
+      "El coche está entre los árboles."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "El passat parlat: el Perfekt",
+    "summary": "Aprendràs a explicar què has fet amb haben o sein i el participi.",
+    "paragraphs": [
+     "Quan parlem del passat, en alemany parlat es fa servir sobretot el Perfekt: un verb auxiliar conjugat (haben o sein) en segona posició i el participi al final de la frase. Ich habe Pizza gegessen pot correspondre a «he menjat pizza» o a «vaig menjar pizza».",
+     "La majoria de verbs fan el Perfekt amb haben. Amb sein el fan els verbs de moviment d'un lloc a un altre (gehen, fahren, kommen, fliegen) i de canvi d'estat (aufstehen, einschlafen, sterben), i també sein, bleiben i werden: Ich bin zu Hause geblieben.",
+     "El participi dels verbs regulars es forma amb ge- i -t (machen fa gemacht), i el de molts irregulars, amb ge- i -en, sovint amb canvi de vocal (schreiben fa geschrieben). Els separables posen ge- entre el prefix i l'arrel (eingekauft). Els verbs amb prefix inseparable (be-, ver-, er-, ent-, ge-, zer-) i els acabats en -ieren no porten ge-: besucht, verstanden, telefoniert."
+    ],
+    "table": {
+     "head": [
+      "Infinitiu",
+      "Participi",
+      "Auxiliar",
+      "Tipus"
+     ],
+     "rows": [
+      [
+       "machen",
+       "gemacht",
+       "haben",
+       "regular"
+      ],
+      [
+       "schreiben",
+       "geschrieben",
+       "haben",
+       "irregular"
+      ],
+      [
+       "einkaufen",
+       "eingekauft",
+       "haben",
+       "prefix separable"
+      ],
+      [
+       "besuchen",
+       "besucht",
+       "haben",
+       "prefix inseparable, sense ge-"
+      ],
+      [
+       "studieren",
+       "studiert",
+       "haben",
+       "acabat en -ieren, sense ge-"
+      ],
+      [
+       "fahren",
+       "gefahren",
+       "sein",
+       "moviment"
+      ],
+      [
+       "einschlafen",
+       "eingeschlafen",
+       "sein",
+       "canvi d'estat"
+      ],
+      [
+       "bleiben",
+       "geblieben",
+       "sein",
+       "excepció"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe gestern einen Film gesehen.",
+      "Ahir vaig veure una pel·lícula."
+     ],
+     [
+      "Wir sind am Samstag nach Berlin gefahren.",
+      "Dissabte vam anar a Berlín."
+     ],
+     [
+      "Hast du schon eingekauft?",
+      "Ja has anat a comprar?"
+     ],
+     [
+      "Sie hat in Wien Medizin studiert.",
+      "Va estudiar medicina a Viena."
+     ],
+     [
+      "Das Kind ist sofort eingeschlafen.",
+      "El nen s'ha adormit de seguida."
+     ],
+     [
+      "Ich habe das nicht verstanden.",
+      "No ho he entès."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El pasado hablado: el Perfekt",
+    "summary": "Aprenderás a contar lo que has hecho con haben o sein y el participio.",
+    "paragraphs": [
+     "Al hablar del pasado, en alemán hablado se usa sobre todo el Perfekt: un verbo auxiliar conjugado (haben o sein) en segunda posición y el participio al final de la frase. Ich habe Pizza gegessen puede corresponder a «he comido pizza» o a «comí pizza».",
+     "La mayoría de verbos forman el Perfekt con haben. Lo forman con sein los verbos de movimiento de un lugar a otro (gehen, fahren, kommen, fliegen) y de cambio de estado (aufstehen, einschlafen, sterben), y también sein, bleiben y werden: Ich bin zu Hause geblieben.",
+     "El participio de los verbos regulares se forma con ge- y -t (machen da gemacht), y el de muchos irregulares, con ge- y -en, a menudo con cambio de vocal (schreiben da geschrieben). Los separables ponen ge- entre el prefijo y la raíz (eingekauft). Los verbos con prefijo inseparable (be-, ver-, er-, ent-, ge-, zer-) y los terminados en -ieren no llevan ge-: besucht, verstanden, telefoniert."
+    ],
+    "table": {
+     "head": [
+      "Infinitivo",
+      "Participio",
+      "Auxiliar",
+      "Tipo"
+     ],
+     "rows": [
+      [
+       "machen",
+       "gemacht",
+       "haben",
+       "regular"
+      ],
+      [
+       "schreiben",
+       "geschrieben",
+       "haben",
+       "irregular"
+      ],
+      [
+       "einkaufen",
+       "eingekauft",
+       "haben",
+       "prefijo separable"
+      ],
+      [
+       "besuchen",
+       "besucht",
+       "haben",
+       "prefijo inseparable, sin ge-"
+      ],
+      [
+       "studieren",
+       "studiert",
+       "haben",
+       "terminado en -ieren, sin ge-"
+      ],
+      [
+       "fahren",
+       "gefahren",
+       "sein",
+       "movimiento"
+      ],
+      [
+       "einschlafen",
+       "eingeschlafen",
+       "sein",
+       "cambio de estado"
+      ],
+      [
+       "bleiben",
+       "geblieben",
+       "sein",
+       "excepción"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich habe gestern einen Film gesehen.",
+      "Ayer vi una película."
+     ],
+     [
+      "Wir sind am Samstag nach Berlin gefahren.",
+      "El sábado fuimos a Berlín."
+     ],
+     [
+      "Hast du schon eingekauft?",
+      "¿Ya has hecho la compra?"
+     ],
+     [
+      "Sie hat in Wien Medizin studiert.",
+      "Estudió medicina en Viena."
+     ],
+     [
+      "Das Kind ist sofort eingeschlafen.",
+      "El niño se ha dormido enseguida."
+     ],
+     [
+      "Ich habe das nicht verstanden.",
+      "No lo he entendido."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "El Präteritum de sein, haben i els modals",
+    "summary": "Aprendràs les formes de passat que fins i tot en la llengua parlada es diuen sense Perfekt.",
+    "paragraphs": [
+     "Amb la majoria de verbs, en la llengua parlada el passat es diu amb el Perfekt. Però sein, haben i els verbs modals es fan servir gairebé sempre en Präteritum, una sola paraula: Ich war in Rom sona més natural que Ich bin in Rom gewesen.",
+     "Les formes són senzilles. sein fa war, haben fa hatte, i els modals afegeixen -te a l'arrel i perden l'umlaut: können fa konnte, müssen fa musste, dürfen fa durfte. També wollte i sollte. La primera i la tercera persona del singular són iguals i no porten terminació: ich war, er war.",
+     "Pel significat, el Präteritum alemany correspon tant a l'imperfet com al passat perifràstic català: Ich hatte Hunger pot ser «tenia gana» o «vaig tenir gana». El context ho aclareix. Amb els modals, l'infinitiu continua anant al final: Ich konnte nicht kommen."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "sein",
+      "haben",
+      "können",
+      "müssen",
+      "wollen"
+     ],
+     "rows": [
+      [
+       "ich",
+       "war",
+       "hatte",
+       "konnte",
+       "musste",
+       "wollte"
+      ],
+      [
+       "du",
+       "warst",
+       "hattest",
+       "konntest",
+       "musstest",
+       "wolltest"
+      ],
+      [
+       "er / sie / es",
+       "war",
+       "hatte",
+       "konnte",
+       "musste",
+       "wollte"
+      ],
+      [
+       "wir",
+       "waren",
+       "hatten",
+       "konnten",
+       "mussten",
+       "wollten"
+      ],
+      [
+       "ihr",
+       "wart",
+       "hattet",
+       "konntet",
+       "musstet",
+       "wolltet"
+      ],
+      [
+       "sie / Sie",
+       "waren",
+       "hatten",
+       "konnten",
+       "mussten",
+       "wollten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "examples": [
+     [
+      "Gestern war ich krank.",
+      "Ahir estava malalt."
+     ],
+     [
+      "Wir hatten keine Zeit.",
+      "No teníem temps."
+     ],
+     [
+      "Als Kind konnte ich nicht schwimmen.",
+      "De petit no sabia nedar."
+     ],
+     [
+      "Er musste lange auf den Bus warten.",
+      "Va haver d'esperar molta estona l'autobús."
+     ],
+     [
+      "Wart ihr schon einmal in Barcelona?",
+      "Ja havíeu estat mai a Barcelona?"
+     ],
+     [
+      "Sie wollte Ärztin werden.",
+      "Volia ser metgessa."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El Präteritum de sein, haben y los modales",
+    "summary": "Aprenderás las formas de pasado que incluso en la lengua hablada se dicen sin Perfekt.",
+    "paragraphs": [
+     "Con la mayoría de verbos, en la lengua hablada el pasado se dice con el Perfekt. Pero sein, haben y los verbos modales se usan casi siempre en Präteritum, una sola palabra: Ich war in Rom suena más natural que Ich bin in Rom gewesen.",
+     "Las formas son sencillas. sein da war, haben da hatte, y los modales añaden -te a la raíz y pierden la diéresis: können da konnte, müssen da musste, dürfen da durfte. También wollte y sollte. La primera y la tercera persona del singular son iguales y no llevan terminación: ich war, er war.",
+     "Por el significado, el Präteritum alemán corresponde tanto al imperfecto como al indefinido español: Ich hatte Hunger puede ser «tenía hambre» o «tuve hambre». El contexto lo aclara. Con los modales, el infinitivo sigue yendo al final: Ich konnte nicht kommen."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "sein",
+      "haben",
+      "können",
+      "müssen",
+      "wollen"
+     ],
+     "rows": [
+      [
+       "ich",
+       "war",
+       "hatte",
+       "konnte",
+       "musste",
+       "wollte"
+      ],
+      [
+       "du",
+       "warst",
+       "hattest",
+       "konntest",
+       "musstest",
+       "wolltest"
+      ],
+      [
+       "er / sie / es",
+       "war",
+       "hatte",
+       "konnte",
+       "musste",
+       "wollte"
+      ],
+      [
+       "wir",
+       "waren",
+       "hatten",
+       "konnten",
+       "mussten",
+       "wollten"
+      ],
+      [
+       "ihr",
+       "wart",
+       "hattet",
+       "konntet",
+       "musstet",
+       "wolltet"
+      ],
+      [
+       "sie / Sie",
+       "waren",
+       "hatten",
+       "konnten",
+       "mussten",
+       "wollten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "examples": [
+     [
+      "Gestern war ich krank.",
+      "Ayer estaba enfermo."
+     ],
+     [
+      "Wir hatten keine Zeit.",
+      "No teníamos tiempo."
+     ],
+     [
+      "Als Kind konnte ich nicht schwimmen.",
+      "De niño no sabía nadar."
+     ],
+     [
+      "Er musste lange auf den Bus warten.",
+      "Tuvo que esperar mucho rato el autobús."
+     ],
+     [
+      "Wart ihr schon einmal in Barcelona?",
+      "¿Habíais estado alguna vez en Barcelona?"
+     ],
+     [
+      "Sie wollte Ärztin werden.",
+      "Quería ser médica."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Els pronoms en datiu i els verbs amb datiu",
+    "summary": "Aprendràs mir, dir, ihm i els verbs com helfen, gefallen i gehören.",
+    "paragraphs": [
+     "El datiu sol indicar la persona que rep alguna cosa o a qui afecta l'acció, com el complement indirecte català: Ich gebe dir das Buch (et dono el llibre). Els pronoms en datiu són mir, dir, ihm, ihr, ihm, uns, euch, ihnen i, de vostè, Ihnen.",
+     "Alguns verbs molt freqüents van amb datiu encara que en català no ho semblin: helfen (ajudar), danken (donar les gràcies), gehören (ser de), gratulieren (felicitar), antworten (respondre). Gefallen funciona com «agradar»: la cosa que agrada és el subjecte i la persona va en datiu, Der Film gefällt mir. El mateix passa amb schmecken (agradar un menjar) i passen (anar bé).",
+     "Quan hi ha dos complements, el datiu va abans que l'acusatiu si l'acusatiu és un nom: Ich gebe dir das Buch. Si l'acusatiu és un pronom, va primer: Ich gebe es dir. L'expressió Wie geht es dir? (com estàs?) també fa servir el datiu."
+    ],
+    "table": {
+     "head": [
+      "Nominatiu",
+      "Acusatiu",
+      "Datiu"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mich",
+       "mir"
+      ],
+      [
+       "du",
+       "dich",
+       "dir"
+      ],
+      [
+       "er",
+       "ihn",
+       "ihm"
+      ],
+      [
+       "sie",
+       "sie",
+       "ihr"
+      ],
+      [
+       "es",
+       "es",
+       "ihm"
+      ],
+      [
+       "wir",
+       "uns",
+       "uns"
+      ],
+      [
+       "ihr",
+       "euch",
+       "euch"
+      ],
+      [
+       "sie / Sie",
+       "sie / Sie",
+       "ihnen / Ihnen"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Kannst du mir helfen?",
+      "Em pots ajudar?"
+     ],
+     [
+      "Die Stadt gefällt uns sehr.",
+      "La ciutat ens agrada molt."
+     ],
+     [
+      "Gehört das Fahrrad dir?",
+      "És teva, aquesta bicicleta?"
+     ],
+     [
+      "Ich schenke meiner Mutter Blumen.",
+      "Regalo flors a la meva mare."
+     ],
+     [
+      "Wie geht es Ihnen?",
+      "Com està?"
+     ],
+     [
+      "Die Suppe schmeckt ihm nicht.",
+      "No li agrada la sopa."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los pronombres en dativo y los verbos con dativo",
+    "summary": "Aprenderás mir, dir, ihm y los verbos como helfen, gefallen y gehören.",
+    "paragraphs": [
+     "El dativo suele indicar la persona que recibe algo o a quien afecta la acción, como el complemento indirecto en español: Ich gebe dir das Buch (te doy el libro). Los pronombres en dativo son mir, dir, ihm, ihr, ihm, uns, euch, ihnen y, de usted, Ihnen.",
+     "Algunos verbos muy frecuentes van con dativo aunque en español no lo parezca: helfen (ayudar), danken (dar las gracias), gehören (ser de), gratulieren (felicitar), antworten (responder). Gefallen funciona como «gustar»: lo que gusta es el sujeto y la persona va en dativo, Der Film gefällt mir. Lo mismo pasa con schmecken (gustar una comida) y passen (venir bien).",
+     "Cuando hay dos complementos, el dativo va antes que el acusativo si el acusativo es un sustantivo: Ich gebe dir das Buch. Si el acusativo es un pronombre, va primero: Ich gebe es dir. La expresión Wie geht es dir? (¿cómo estás?) también usa el dativo."
+    ],
+    "table": {
+     "head": [
+      "Nominativo",
+      "Acusativo",
+      "Dativo"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mich",
+       "mir"
+      ],
+      [
+       "du",
+       "dich",
+       "dir"
+      ],
+      [
+       "er",
+       "ihn",
+       "ihm"
+      ],
+      [
+       "sie",
+       "sie",
+       "ihr"
+      ],
+      [
+       "es",
+       "es",
+       "ihm"
+      ],
+      [
+       "wir",
+       "uns",
+       "uns"
+      ],
+      [
+       "ihr",
+       "euch",
+       "euch"
+      ],
+      [
+       "sie / Sie",
+       "sie / Sie",
+       "ihnen / Ihnen"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Kannst du mir helfen?",
+      "¿Me puedes ayudar?"
+     ],
+     [
+      "Die Stadt gefällt uns sehr.",
+      "La ciudad nos gusta mucho."
+     ],
+     [
+      "Gehört das Fahrrad dir?",
+      "¿Es tuya esta bici?"
+     ],
+     [
+      "Ich schenke meiner Mutter Blumen.",
+      "Le regalo flores a mi madre."
+     ],
+     [
+      "Wie geht es Ihnen?",
+      "¿Cómo está usted?"
+     ],
+     [
+      "Die Suppe schmeckt ihm nicht.",
+      "No le gusta la sopa."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Comparar: größer als, so groß wie, am größten",
+    "summary": "Aprendràs a comparar persones i coses i a dir quina és la millor.",
+    "paragraphs": [
+     "El comparatiu es fa afegint -er a l'adjectiu, sense cap paraula com «més»: klein fa kleiner (més petit). El segon terme de la comparació va després d'als: Anna ist kleiner als Paul. Per dir que dues coses són iguals es fa servir so ... wie: Anna ist so groß wie Paul.",
+     "El superlatiu es fa amb am i -sten: am kleinsten. Si l'adjectiu acaba en -d, -t, -s, -ß o -z, s'hi afegeix una e: am ältesten, am kürzesten. Molts adjectius curts amb a, o o u prenen umlaut: alt, älter; groß, größer; jung, jünger.",
+     "Alguns són irregulars, com en català bo, millor: gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten. Gern serveix per dir què prefereixes: Ich spiele lieber Tennis. Davant d'un nom, el comparatiu i el superlatiu prenen les terminacions habituals: der schnellere Zug, das beste Restaurant."
+    ],
+    "table": {
+     "head": [
+      "Adjectiu",
+      "Comparatiu",
+      "Superlatiu"
+     ],
+     "rows": [
+      [
+       "schnell",
+       "schneller",
+       "am schnellsten"
+      ],
+      [
+       "klein",
+       "kleiner",
+       "am kleinsten"
+      ],
+      [
+       "alt",
+       "älter",
+       "am ältesten"
+      ],
+      [
+       "groß",
+       "größer",
+       "am größten"
+      ],
+      [
+       "hoch",
+       "höher",
+       "am höchsten"
+      ],
+      [
+       "gut",
+       "besser",
+       "am besten"
+      ],
+      [
+       "viel",
+       "mehr",
+       "am meisten"
+      ],
+      [
+       "gern",
+       "lieber",
+       "am liebsten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Berlin ist größer als München.",
+      "Berlín és més gran que Munic."
+     ],
+     [
+      "Mein Bruder ist so alt wie dein Bruder.",
+      "El meu germà té la mateixa edat que el teu."
+     ],
+     [
+      "Ich trinke lieber Tee als Kaffee.",
+      "M'estimo més el te que el cafè."
+     ],
+     [
+      "Heute ist es wärmer als gestern.",
+      "Avui fa més calor que ahir."
+     ],
+     [
+      "Im Juni sind die Tage am längsten.",
+      "Al juny és quan els dies són més llargs."
+     ],
+     [
+      "Das ist der beste Kuchen der Stadt.",
+      "És el millor pastís de la ciutat."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Comparar: größer als, so groß wie, am größten",
+    "summary": "Aprenderás a comparar personas y cosas y a decir cuál es la mejor.",
+    "paragraphs": [
+     "El comparativo se forma añadiendo -er al adjetivo, sin ninguna palabra como «más»: klein da kleiner (más pequeño). El segundo término de la comparación va después de als: Anna ist kleiner als Paul. Para decir que dos cosas son iguales se usa so ... wie: Anna ist so groß wie Paul.",
+     "El superlativo se forma con am y -sten: am kleinsten. Si el adjetivo termina en -d, -t, -s, -ß o -z, se añade una e: am ältesten, am kürzesten. Muchos adjetivos cortos con a, o o u toman diéresis: alt, älter; groß, größer; jung, jünger.",
+     "Algunos son irregulares, como en español bueno, mejor: gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten. Gern sirve para decir qué prefieres: Ich spiele lieber Tennis. Delante de un sustantivo, el comparativo y el superlativo toman las terminaciones habituales: der schnellere Zug, das beste Restaurant."
+    ],
+    "table": {
+     "head": [
+      "Adjetivo",
+      "Comparativo",
+      "Superlativo"
+     ],
+     "rows": [
+      [
+       "schnell",
+       "schneller",
+       "am schnellsten"
+      ],
+      [
+       "klein",
+       "kleiner",
+       "am kleinsten"
+      ],
+      [
+       "alt",
+       "älter",
+       "am ältesten"
+      ],
+      [
+       "groß",
+       "größer",
+       "am größten"
+      ],
+      [
+       "hoch",
+       "höher",
+       "am höchsten"
+      ],
+      [
+       "gut",
+       "besser",
+       "am besten"
+      ],
+      [
+       "viel",
+       "mehr",
+       "am meisten"
+      ],
+      [
+       "gern",
+       "lieber",
+       "am liebsten"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Berlin ist größer als München.",
+      "Berlín es más grande que Múnich."
+     ],
+     [
+      "Mein Bruder ist so alt wie dein Bruder.",
+      "Mi hermano tiene la misma edad que el tuyo."
+     ],
+     [
+      "Ich trinke lieber Tee als Kaffee.",
+      "Prefiero el té al café."
+     ],
+     [
+      "Heute ist es wärmer als gestern.",
+      "Hoy hace más calor que ayer."
+     ],
+     [
+      "Im Juni sind die Tage am längsten.",
+      "En junio es cuando los días son más largos."
+     ],
+     [
+      "Das ist der beste Kuchen der Stadt.",
+      "Es el mejor pastel de la ciudad."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Frases subordinades: weil, dass, wenn, ob",
+    "summary": "Aprendràs a unir dues frases i on va el verb a la subordinada.",
+    "paragraphs": [
+     "Després de weil (perquè), dass (que), wenn (si, quan) i ob (si, en preguntes indirectes) comença una frase subordinada, i a la subordinada el verb conjugat va al final de tot: Ich komme nicht, weil ich arbeiten muss. Davant de la conjunció sempre hi ha una coma.",
+     "Denn també vol dir «perquè», però no canvia l'ordre: el verb queda en segona posició, com en una frase normal. Ich komme nicht, denn ich muss arbeiten. Al principi pot ser més fàcil fer servir denn, però weil és molt més freqüent a la llengua parlada.",
+     "Si la subordinada va primer, la frase principal comença pel verb: Wenn ich Zeit habe, komme ich. Els verbs separables es tornen a ajuntar al final de la subordinada: Der Zug fährt um acht ab, però ..., weil der Zug um acht abfährt."
+    ],
+    "table": {
+     "head": [
+      "Conjunció",
+      "Ús",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "weil",
+       "causa, verb al final",
+       "Ich bleibe zu Hause, weil ich krank bin."
+      ],
+      [
+       "denn",
+       "causa, verb en segona posició",
+       "Ich bleibe zu Hause, denn ich bin krank."
+      ],
+      [
+       "dass",
+       "que",
+       "Ich glaube, dass er recht hat."
+      ],
+      [
+       "wenn",
+       "si, quan",
+       "Wenn es regnet, nehme ich den Bus."
+      ],
+      [
+       "ob",
+       "si (pregunta indirecta)",
+       "Weißt du, ob sie heute kommt?"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.",
+      "Aprenc alemany perquè m'agradaria treballar a Berlín."
+     ],
+     [
+      "Er kommt heute nicht, denn er hat Fieber.",
+      "Avui no ve, perquè té febre."
+     ],
+     [
+      "Ich hoffe, dass du bald gesund wirst.",
+      "Espero que et posis bo aviat."
+     ],
+     [
+      "Wenn ich Zeit habe, rufe ich dich an.",
+      "Si tinc temps, et trucaré."
+     ],
+     [
+      "Sie fragt, ob der Zug pünktlich ankommt.",
+      "Pregunta si el tren arribarà puntual."
+     ],
+     [
+      "Ich weiß, dass der Laden am Sonntag geschlossen ist.",
+      "Sé que diumenge la botiga és tancada."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Oraciones subordinadas: weil, dass, wenn, ob",
+    "summary": "Aprenderás a unir dos frases y dónde va el verbo en la subordinada.",
+    "paragraphs": [
+     "Después de weil (porque), dass (que), wenn (si, cuando) y ob (si, en preguntas indirectas) empieza una oración subordinada, y en la subordinada el verbo conjugado va al final del todo: Ich komme nicht, weil ich arbeiten muss. Delante de la conjunción siempre hay una coma.",
+     "Denn también significa «porque», pero no cambia el orden: el verbo queda en segunda posición, como en una frase normal. Ich komme nicht, denn ich muss arbeiten. Al principio puede ser más fácil usar denn, pero weil es mucho más frecuente en la lengua hablada.",
+     "Si la subordinada va primero, la oración principal empieza por el verbo: Wenn ich Zeit habe, komme ich. Los verbos separables se vuelven a juntar al final de la subordinada: Der Zug fährt um acht ab, pero ..., weil der Zug um acht abfährt."
+    ],
+    "table": {
+     "head": [
+      "Conjunción",
+      "Uso",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "weil",
+       "causa, verbo al final",
+       "Ich bleibe zu Hause, weil ich krank bin."
+      ],
+      [
+       "denn",
+       "causa, verbo en segunda posición",
+       "Ich bleibe zu Hause, denn ich bin krank."
+      ],
+      [
+       "dass",
+       "que",
+       "Ich glaube, dass er recht hat."
+      ],
+      [
+       "wenn",
+       "si, cuando",
+       "Wenn es regnet, nehme ich den Bus."
+      ],
+      [
+       "ob",
+       "si (pregunta indirecta)",
+       "Weißt du, ob sie heute kommt?"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.",
+      "Aprendo alemán porque me gustaría trabajar en Berlín."
+     ],
+     [
+      "Er kommt heute nicht, denn er hat Fieber.",
+      "Hoy no viene, porque tiene fiebre."
+     ],
+     [
+      "Ich hoffe, dass du bald gesund wirst.",
+      "Espero que te pongas bien pronto."
+     ],
+     [
+      "Wenn ich Zeit habe, rufe ich dich an.",
+      "Si tengo tiempo, te llamo."
+     ],
+     [
+      "Sie fragt, ob der Zug pünktlich ankommt.",
+      "Pregunta si el tren llegará puntual."
+     ],
+     [
+      "Ich weiß, dass der Laden am Sonntag geschlossen ist.",
+      "Sé que el domingo la tienda está cerrada."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Els verbs reflexius: sich freuen, sich treffen",
+    "summary": "Aprendràs els pronoms reflexius i els verbs reflexius més habituals.",
+    "paragraphs": [
+     "Com en català, molts verbs alemanys porten un pronom reflexiu: sich waschen (rentar-se), sich anziehen (vestir-se). Els pronoms són els mateixos que els personals (mich, dich, uns, euch), excepte a la tercera persona i amb Sie, on sempre és sich.",
+     "Si el verb ja té un altre complement en acusatiu, el reflexiu passa a datiu i a la primera i la segona persona del singular canvia: ich wasche mich, però ich wasche mir die Hände. És el que passa amb les parts del cos: Ich putze mir die Zähne.",
+     "Molts reflexius van amb una preposició fixa que cal aprendre amb el verb: sich freuen auf (tenir ganes d'una cosa futura), sich freuen über (alegrar-se d'una cosa), sich interessieren für, sich erinnern an. El pronom va just després del verb conjugat, o després del subjecte si aquest és un pronom: Morgen treffen wir uns."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Sense complement",
+      "Amb complement"
+     ],
+     "rows": [
+      [
+       "ich",
+       "ich wasche mich",
+       "ich wasche mir die Hände"
+      ],
+      [
+       "du",
+       "du wäschst dich",
+       "du wäschst dir die Hände"
+      ],
+      [
+       "er / sie / es",
+       "er wäscht sich",
+       "er wäscht sich die Hände"
+      ],
+      [
+       "wir",
+       "wir waschen uns",
+       "wir waschen uns die Hände"
+      ],
+      [
+       "ihr",
+       "ihr wascht euch",
+       "ihr wascht euch die Hände"
+      ],
+      [
+       "sie / Sie",
+       "sie waschen sich",
+       "sie waschen sich die Hände"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich freue mich auf das Wochenende.",
+      "Tinc ganes que arribi el cap de setmana."
+     ],
+     [
+      "Wir treffen uns um sieben vor dem Kino.",
+      "Quedem a les set davant del cine."
+     ],
+     [
+      "Beeil dich, der Bus kommt!",
+      "Afanya't, que ve l'autobús!"
+     ],
+     [
+      "Erinnerst du dich an unseren Lehrer?",
+      "Te'n recordes, del nostre professor?"
+     ],
+     [
+      "Er interessiert sich für Geschichte.",
+      "S'interessa per la història."
+     ],
+     [
+      "Ich putze mir die Zähne.",
+      "Em rento les dents."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los verbos reflexivos: sich freuen, sich treffen",
+    "summary": "Aprenderás los pronombres reflexivos y los verbos reflexivos más habituales.",
+    "paragraphs": [
+     "Como en español, muchos verbos alemanes llevan un pronombre reflexivo: sich waschen (lavarse), sich anziehen (vestirse). Los pronombres son los mismos que los personales (mich, dich, uns, euch), excepto en la tercera persona y con Sie, donde siempre es sich.",
+     "Si el verbo ya tiene otro complemento en acusativo, el reflexivo pasa a dativo y en la primera y la segunda persona del singular cambia: ich wasche mich, pero ich wasche mir die Hände. Es lo que pasa con las partes del cuerpo: Ich putze mir die Zähne.",
+     "Muchos reflexivos van con una preposición fija que hay que aprender con el verbo: sich freuen auf (tener ganas de algo futuro), sich freuen über (alegrarse de algo), sich interessieren für, sich erinnern an. El pronombre va justo después del verbo conjugado, o después del sujeto si este es un pronombre: Morgen treffen wir uns."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Sin complemento",
+      "Con complemento"
+     ],
+     "rows": [
+      [
+       "ich",
+       "ich wasche mich",
+       "ich wasche mir die Hände"
+      ],
+      [
+       "du",
+       "du wäschst dich",
+       "du wäschst dir die Hände"
+      ],
+      [
+       "er / sie / es",
+       "er wäscht sich",
+       "er wäscht sich die Hände"
+      ],
+      [
+       "wir",
+       "wir waschen uns",
+       "wir waschen uns die Hände"
+      ],
+      [
+       "ihr",
+       "ihr wascht euch",
+       "ihr wascht euch die Hände"
+      ],
+      [
+       "sie / Sie",
+       "sie waschen sich",
+       "sie waschen sich die Hände"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Ich freue mich auf das Wochenende.",
+      "Tengo ganas de que llegue el fin de semana."
+     ],
+     [
+      "Wir treffen uns um sieben vor dem Kino.",
+      "Quedamos a las siete delante del cine."
+     ],
+     [
+      "Beeil dich, der Bus kommt!",
+      "¡Date prisa, que viene el autobús!"
+     ],
+     [
+      "Erinnerst du dich an unseren Lehrer?",
+      "¿Te acuerdas de nuestro profesor?"
+     ],
+     [
+      "Er interessiert sich für Geschichte.",
+      "Le interesa la historia."
+     ],
+     [
+      "Ich putze mir die Zähne.",
+      "Me lavo los dientes."
+     ]
+    ]
+   }
   }
  ],
  "phonetics": [
@@ -1789,6 +3742,217 @@
    }
   },
   {
+   "level": "A1",
+   "ca": {
+    "title": "Vocals llargues i vocals breus",
+    "summary": "Aprendràs a distingir les vocals llargues de les breus, que en alemany canvien el significat.",
+    "paragraphs": [
+     "En alemany cada vocal pot ser llarga o breu, i la diferència canvia el significat: Miete (lloguer) i Mitte (mig), Staat (estat) i Stadt (ciutat). En català no tenim aquesta distinció, per això cal practicar a allargar clarament les vocals llargues.",
+     "L'ortografia ajuda. La vocal sol ser llarga si va seguida d'una sola consonant (Tag), si està doblada (Meer, Boot), si porta una h muda al darrere (Sohn, fahren) i en la combinació ie (Liebe). Sol ser breu davant de consonant doble o de dues consonants o més (Bett, kommen, Wind).",
+     "Les vocals breus no només són més curtes, sinó també més obertes: la i de Mitte s'acosta a una e tancada, i la u de Mutter, a una o tancada. La e final sense accent, com a Miete o Sonne, és molt feble, semblant a la vocal neutra catalana de «pare»."
+    ],
+    "examples": [
+     [
+      "die Miete, die Mitte",
+      "el lloguer, el mig"
+     ],
+     [
+      "der Ofen, offen",
+      "el forn, obert"
+     ],
+     [
+      "der Staat, die Stadt",
+      "l'estat, la ciutat"
+     ],
+     [
+      "der Sohn, die Sonne",
+      "el fill, el sol"
+     ],
+     [
+      "Wir fahren ans Meer.",
+      "Anem al mar."
+     ],
+     [
+      "Die Miete ist zu hoch.",
+      "El lloguer és massa alt."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Vocales largas y vocales breves",
+    "summary": "Aprenderás a distinguir las vocales largas de las breves, que en alemán cambian el significado.",
+    "paragraphs": [
+     "En alemán cada vocal puede ser larga o breve, y la diferencia cambia el significado: Miete (alquiler) y Mitte (centro), Staat (estado) y Stadt (ciudad). En español no existe esta distinción, por eso hay que practicar alargando claramente las vocales largas.",
+     "La ortografía ayuda. La vocal suele ser larga si la sigue una sola consonante (Tag), si está doblada (Meer, Boot), si lleva una h muda detrás (Sohn, fahren) y en la combinación ie (Liebe). Suele ser breve delante de consonante doble o de dos consonantes o más (Bett, kommen, Wind).",
+     "Las vocales breves no solo son más cortas, sino también más abiertas: la i de Mitte se acerca a una e cerrada, y la u de Mutter, a una o cerrada. La e final átona, como en Miete o Sonne, es muy débil, parecida a una e relajada y corta."
+    ],
+    "examples": [
+     [
+      "die Miete, die Mitte",
+      "el alquiler, el centro"
+     ],
+     [
+      "der Ofen, offen",
+      "el horno, abierto"
+     ],
+     [
+      "der Staat, die Stadt",
+      "el estado, la ciudad"
+     ],
+     [
+      "der Sohn, die Sonne",
+      "el hijo, el sol"
+     ],
+     [
+      "Wir fahren ans Meer.",
+      "Vamos al mar."
+     ],
+     [
+      "Die Miete ist zu hoch.",
+      "El alquiler es demasiado alto."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Sch, sp, st i la s sonora",
+    "summary": "Aprendràs a pronunciar sch i quan sp i st sonen amb [ʃ].",
+    "paragraphs": [
+     "La combinació sch sona [ʃ], com la x de «xocolata»: Schule, Fisch. La combinació tsch sona [tʃ], com la tx de «cotxe»: Deutsch, tschüss.",
+     "Al principi d'una paraula o d'una arrel, sp i st es pronuncien [ʃp] i [ʃt]: Sport, spielen, Straße, Stadt. També dins de paraules compostes o amb prefix, quan comença l'arrel: verstehen (de stehen), der Bahnsteig. En canvi, al mig o al final d'una arrel sonen com en català: Fenster, ist, Wespe.",
+     "La s davant de vocal al principi de paraula o de síl·laba és sonora [z], com a «casa»: Sonne, sagen, lesen. A final de paraula és sorda: Haus, das. La ß sempre és sorda: Straße, groß."
+    ],
+    "examples": [
+     [
+      "die Schule, der Fisch",
+      "l'escola, el peix"
+     ],
+     [
+      "spielen, der Sport",
+      "jugar, l'esport"
+     ],
+     [
+      "die Straße, verstehen",
+      "el carrer, entendre"
+     ],
+     [
+      "das Fenster, die Wurst",
+      "la finestra, la salsitxa"
+     ],
+     [
+      "Deutsch, tschüss",
+      "alemany, adéu"
+     ],
+     [
+      "Die Studentin spricht sehr schnell.",
+      "L'estudiant parla molt de pressa."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Sch, sp, st y la s sonora",
+    "summary": "Aprenderás a pronunciar sch y cuándo sp y st suenan con [ʃ].",
+    "paragraphs": [
+     "La combinación sch suena [ʃ], como sh en inglés (show): Schule, Fisch. Se pronuncia con los labios algo redondeados. La combinación tsch suena [tʃ], como la ch española: Deutsch, tschüss.",
+     "Al principio de una palabra o de una raíz, sp y st se pronuncian [ʃp] y [ʃt]: Sport, spielen, Straße, Stadt. También dentro de palabras compuestas o con prefijo, cuando empieza la raíz: verstehen (de stehen), der Bahnsteig. En cambio, en medio o al final de una raíz suenan como en español: Fenster, ist, Wespe.",
+     "La s delante de vocal al principio de palabra o de sílaba es sonora [z], como un zumbido de abeja: Sonne, sagen, lesen. El español no tiene este sonido, hay que hacer vibrar la garganta. Al final de palabra es sorda: Haus, das. La ß siempre es sorda: Straße, groß."
+    ],
+    "examples": [
+     [
+      "die Schule, der Fisch",
+      "la escuela, el pez"
+     ],
+     [
+      "spielen, der Sport",
+      "jugar, el deporte"
+     ],
+     [
+      "die Straße, verstehen",
+      "la calle, entender"
+     ],
+     [
+      "das Fenster, die Wurst",
+      "la ventana, la salchicha"
+     ],
+     [
+      "Deutsch, tschüss",
+      "alemán, adiós"
+     ],
+     [
+      "Die Studentin spricht sehr schnell.",
+      "La estudiante habla muy rápido."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "La r alemanya",
+    "summary": "Aprendràs les dues pronúncies de la r: al fons de la boca i convertida en vocal.",
+    "paragraphs": [
+     "A principi de paraula o de síl·laba i després de consonant, la r alemanya habitual es pronuncia al fons de la boca, prop de la gola, com un gargarisme suau: rot, Reise, Bruder. No es fa vibrar la punta de la llengua. Al sud d'Alemanya, a Àustria i a Suïssa també se sent una r vibrant, i tothom l'entén.",
+     "Al final d'una síl·laba després de vocal, i sobretot en la terminació -er, la r gairebé desapareix i es converteix en una vocal curta semblant a una a feble: Vater [ˈfaːtɐ], besser, Mutter. A hier, mir o Uhr sona com una a molt breu després de la vocal llarga.",
+     "Per això cal evitar fer vibrar la r final: Lehrer no sona «lerer», sinó més aviat «lera». Escolta i repeteix parells com Brot i Vater, on hi ha les dues r."
+    ],
+    "examples": [
+     [
+      "rot, das Rad, die Reise",
+      "vermell, la roda, el viatge"
+     ],
+     [
+      "der Bruder, die Frau",
+      "el germà, la dona"
+     ],
+     [
+      "der Vater, die Mutter, besser",
+      "el pare, la mare, millor"
+     ],
+     [
+      "hier, mir, die Uhr",
+      "aquí, a mi, el rellotge"
+     ],
+     [
+      "Morgen fahren wir nach Bremen.",
+      "Demà anem a Bremen."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La r alemana",
+    "summary": "Aprenderás las dos pronunciaciones de la r: al fondo de la boca y convertida en vocal.",
+    "paragraphs": [
+     "Al principio de palabra o de sílaba y después de consonante, la r alemana habitual se pronuncia al fondo de la boca, cerca de la garganta, como unas gárgaras suaves: rot, Reise, Bruder. Se parece a una j española muy suave y con voz. No se hace vibrar la punta de la lengua. En el sur de Alemania, en Austria y en Suiza también se oye una r vibrante, y todo el mundo la entiende.",
+     "Al final de una sílaba después de vocal, y sobre todo en la terminación -er, la r casi desaparece y se convierte en una vocal corta parecida a una a débil: Vater [ˈfaːtɐ], besser, Mutter. En hier, mir o Uhr suena como una a muy breve después de la vocal larga.",
+     "Por eso hay que evitar hacer vibrar la r final: Lehrer no suena «lerer», sino más bien «lera». Escucha y repite pares como Brot y Vater, donde están las dos r."
+    ],
+    "examples": [
+     [
+      "rot, das Rad, die Reise",
+      "rojo, la rueda, el viaje"
+     ],
+     [
+      "der Bruder, die Frau",
+      "el hermano, la mujer"
+     ],
+     [
+      "der Vater, die Mutter, besser",
+      "el padre, la madre, mejor"
+     ],
+     [
+      "hier, mir, die Uhr",
+      "aquí, a mí, el reloj"
+     ],
+     [
+      "Morgen fahren wir nach Bremen.",
+      "Mañana vamos a Bremen."
+     ]
+    ]
+   }
+  },
+  {
    "title": "Оглушення в кінці слова",
    "level": "A2",
    "paragraphs": [
@@ -1833,6 +3997,79 @@
      [
       "der Tag – die Tage",
       "día – días"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "L'accent de la paraula",
+    "summary": "Aprendràs quina síl·laba porta l'accent en les paraules alemanyes.",
+    "paragraphs": [
+     "En les paraules d'origen alemany l'accent sol caure a la primera síl·laba de l'arrel: ARbeit, MUTter, KAUfen, LEHrer. Les síl·labes sense accent es pronuncien més febles i més curtes, sobretot la e final.",
+     "Els prefixos separables porten l'accent: AUFstehen, EINkaufen, ANrufen. Els inseparables (be-, ge-, ver-, er-, ent-, zer-) no el porten mai, i l'accent passa a l'arrel: beSUchen, verSTEhen, GeSCHENK. Així, de l'accent es pot deduir si el prefix se separa. A les paraules compostes l'accent principal va a la primera part: BAHNhof, HAUStür.",
+     "Moltes paraules d'origen estranger porten l'accent al final, com sovint en català: StuDENT, UniversiTÄT, ResTAUrant. Els verbs en -ieren s'accentuen a la i: stuDIEren, telefoNIEren, i les paraules en -ei, a aquesta terminació: BäckeREI, PoliZEI."
+    ],
+    "examples": [
+     [
+      "aufstehen, verstehen",
+      "AUF-ste-hen, ver-STE-hen: llevar-se, entendre"
+     ],
+     [
+      "einkaufen, verkaufen",
+      "EIN-kau-fen, ver-KAU-fen: comprar, vendre"
+     ],
+     [
+      "der Bahnhof, der Kühlschrank",
+      "BAHN-hof, KÜHL-schrank: l'estació, la nevera"
+     ],
+     [
+      "der Student, die Universität",
+      "Stu-DENT, U-ni-ver-si-TÄT: l'estudiant, la universitat"
+     ],
+     [
+      "telefonieren, die Bäckerei",
+      "te-le-fo-NIE-ren, Bä-cke-REI: trucar per telèfon, la fleca"
+     ],
+     [
+      "das Geschenk, besuchen",
+      "Ge-SCHENK, be-SU-chen: el regal, visitar"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El acento de la palabra",
+    "summary": "Aprenderás qué sílaba lleva el acento en las palabras alemanas.",
+    "paragraphs": [
+     "En las palabras de origen alemán el acento suele caer en la primera sílaba de la raíz: ARbeit, MUTter, KAUfen, LEHrer. Las sílabas átonas se pronuncian más débiles y más cortas, sobre todo la e final.",
+     "Los prefijos separables llevan el acento: AUFstehen, EINkaufen, ANrufen. Los inseparables (be-, ge-, ver-, er-, ent-, zer-) no lo llevan nunca, y el acento pasa a la raíz: beSUchen, verSTEhen, GeSCHENK. Así, por el acento se puede saber si el prefijo se separa. En las palabras compuestas el acento principal va en la primera parte: BAHNhof, HAUStür.",
+     "Muchas palabras de origen extranjero llevan el acento al final, como a menudo en español: StuDENT, UniversiTÄT, ResTAUrant. Los verbos en -ieren se acentúan en la i: stuDIEren, telefoNIEren, y las palabras en -ei, en esa terminación: BäckeREI, PoliZEI."
+    ],
+    "examples": [
+     [
+      "aufstehen, verstehen",
+      "AUF-ste-hen, ver-STE-hen: levantarse, entender"
+     ],
+     [
+      "einkaufen, verkaufen",
+      "EIN-kau-fen, ver-KAU-fen: comprar, vender"
+     ],
+     [
+      "der Bahnhof, der Kühlschrank",
+      "BAHN-hof, KÜHL-schrank: la estación, la nevera"
+     ],
+     [
+      "der Student, die Universität",
+      "Stu-DENT, U-ni-ver-si-TÄT: el estudiante, la universidad"
+     ],
+     [
+      "telefonieren, die Bäckerei",
+      "te-le-fo-NIE-ren, Bä-cke-REI: llamar por teléfono, la panadería"
+     ],
+     [
+      "das Geschenk, besuchen",
+      "Ge-SCHENK, be-SU-chen: el regalo, visitar"
      ]
     ]
    }
@@ -2411,9 +4648,508 @@
      ]
     }
    }
+  },
+  {
+   "ca": {
+    "title": "können – poder, saber fer",
+    "paragraphs": [
+     "En passat es fa servir gairebé sempre el Präteritum: Ich konnte nicht kommen. La forma gekonnt només apareix sense un altre verb: Ich habe das nicht gekonnt."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "kann",
+       "konnte",
+       "habe gekonnt"
+      ],
+      [
+       "du",
+       "kannst",
+       "konntest",
+       "hast gekonnt"
+      ],
+      [
+       "er / sie / es",
+       "kann",
+       "konnte",
+       "hat gekonnt"
+      ],
+      [
+       "wir",
+       "können",
+       "konnten",
+       "haben gekonnt"
+      ],
+      [
+       "ihr",
+       "könnt",
+       "konntet",
+       "habt gekonnt"
+      ],
+      [
+       "sie / Sie",
+       "können",
+       "konnten",
+       "haben gekonnt"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "können – poder, saber hacer",
+    "paragraphs": [
+     "En pasado se usa casi siempre el Präteritum: Ich konnte nicht kommen. La forma gekonnt solo aparece sin otro verbo: Ich habe das nicht gekonnt."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "kann",
+       "konnte",
+       "habe gekonnt"
+      ],
+      [
+       "du",
+       "kannst",
+       "konntest",
+       "hast gekonnt"
+      ],
+      [
+       "er / sie / es",
+       "kann",
+       "konnte",
+       "hat gekonnt"
+      ],
+      [
+       "wir",
+       "können",
+       "konnten",
+       "haben gekonnt"
+      ],
+      [
+       "ihr",
+       "könnt",
+       "konntet",
+       "habt gekonnt"
+      ],
+      [
+       "sie / Sie",
+       "können",
+       "konnten",
+       "haben gekonnt"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "fahren – anar (amb vehicle), conduir",
+    "paragraphs": [
+     "Amb du i er la a passa a ä: du fährst, er fährt. El Perfekt es fa amb sein quan vol dir desplaçar-se, i amb haben quan té complement directe: Ich habe das Auto gefahren."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "fahre",
+       "fuhr",
+       "bin gefahren"
+      ],
+      [
+       "du",
+       "fährst",
+       "fuhrst",
+       "bist gefahren"
+      ],
+      [
+       "er / sie / es",
+       "fährt",
+       "fuhr",
+       "ist gefahren"
+      ],
+      [
+       "wir",
+       "fahren",
+       "fuhren",
+       "sind gefahren"
+      ],
+      [
+       "ihr",
+       "fahrt",
+       "fuhrt",
+       "seid gefahren"
+      ],
+      [
+       "sie / Sie",
+       "fahren",
+       "fuhren",
+       "sind gefahren"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "fahren – ir (en vehículo), conducir",
+    "paragraphs": [
+     "Con du y er la a pasa a ä: du fährst, er fährt. El Perfekt se forma con sein cuando significa desplazarse, y con haben cuando tiene complemento directo: Ich habe das Auto gefahren."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "fahre",
+       "fuhr",
+       "bin gefahren"
+      ],
+      [
+       "du",
+       "fährst",
+       "fuhrst",
+       "bist gefahren"
+      ],
+      [
+       "er / sie / es",
+       "fährt",
+       "fuhr",
+       "ist gefahren"
+      ],
+      [
+       "wir",
+       "fahren",
+       "fuhren",
+       "sind gefahren"
+      ],
+      [
+       "ihr",
+       "fahrt",
+       "fuhrt",
+       "seid gefahren"
+      ],
+      [
+       "sie / Sie",
+       "fahren",
+       "fuhren",
+       "sind gefahren"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "werden – fer-se, tornar-se",
+    "paragraphs": [
+     "Werden indica un canvi: Es wird dunkel (es fa fosc), Sie wird Ärztin (es farà metgessa). També serveix per fer el futur: Ich werde morgen arbeiten."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "werde",
+       "wurde",
+       "bin geworden"
+      ],
+      [
+       "du",
+       "wirst",
+       "wurdest",
+       "bist geworden"
+      ],
+      [
+       "er / sie / es",
+       "wird",
+       "wurde",
+       "ist geworden"
+      ],
+      [
+       "wir",
+       "werden",
+       "wurden",
+       "sind geworden"
+      ],
+      [
+       "ihr",
+       "werdet",
+       "wurdet",
+       "seid geworden"
+      ],
+      [
+       "sie / Sie",
+       "werden",
+       "wurden",
+       "sind geworden"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "werden – hacerse, volverse",
+    "paragraphs": [
+     "Werden indica un cambio: Es wird dunkel (se hace de noche), Sie wird Ärztin (va a ser médica). También sirve para formar el futuro: Ich werde morgen arbeiten."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Präsens",
+      "Präteritum",
+      "Perfekt"
+     ],
+     "rows": [
+      [
+       "ich",
+       "werde",
+       "wurde",
+       "bin geworden"
+      ],
+      [
+       "du",
+       "wirst",
+       "wurdest",
+       "bist geworden"
+      ],
+      [
+       "er / sie / es",
+       "wird",
+       "wurde",
+       "ist geworden"
+      ],
+      [
+       "wir",
+       "werden",
+       "wurden",
+       "sind geworden"
+      ],
+      [
+       "ihr",
+       "werdet",
+       "wurdet",
+       "seid geworden"
+      ],
+      [
+       "sie / Sie",
+       "werden",
+       "wurden",
+       "sind geworden"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
   }
  ],
  "course": [
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Tu o vostè: du i Sie",
+    "summary": "Aprendràs quan es tracta la gent de du i quan de Sie, i com es passa de l'un a l'altre.",
+    "paragraphs": [
+     "En alemany hi ha dues maneres de dirigir-se a algú. Du és el tracte de confiança: amb la família, els amics, els nens, entre estudiants i sovint entre companys de feina. Ihr és el seu plural. Sie, amb majúscula, és el tracte de cortesia per a una o més persones, i el verb va en tercera persona del plural: Wie heißen Sie?",
+     "A Alemanya, Àustria i Suïssa el Sie es fa servir molt més que el vostè a Catalunya: amb adults desconeguts, a les botigues, amb el metge, a l'administració i a la feina amb els superiors. Si dubtes, fes servir Sie. Amb Sie també es fan servir el cognom i Herr o Frau: Frau Weber, Herr Schmidt.",
+     "El pas de Sie a du el proposa normalment la persona de més edat o de més rang: Wollen wir uns duzen? o simplement Ich bin Klaus. A internet, als esports i entre gent jove, el du és habitual des del principi. A l'examen escrit, el correu formal comença amb Sehr geehrte Frau ... o Sehr geehrter Herr ..., i l'informal, amb Liebe ... o Lieber ..."
+    ],
+    "table": {
+     "head": [
+      "Situació",
+      "du",
+      "Sie"
+     ],
+     "rows": [
+      [
+       "Preguntar el nom",
+       "Wie heißt du?",
+       "Wie heißen Sie?"
+      ],
+      [
+       "Preguntar com està",
+       "Wie geht es dir?",
+       "Wie geht es Ihnen?"
+      ],
+      [
+       "Saludar",
+       "Hallo!",
+       "Guten Tag!"
+      ],
+      [
+       "Acomiadar-se",
+       "Tschüss!",
+       "Auf Wiedersehen!"
+      ],
+      [
+       "Començar un correu",
+       "Liebe Anna,",
+       "Sehr geehrte Frau Weber,"
+      ],
+      [
+       "Demanar ajuda",
+       "Kannst du mir helfen?",
+       "Können Sie mir helfen?"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Entschuldigung, können Sie mir sagen, wo der Bahnhof ist?",
+      "Perdoni, em podria dir on és l'estació?"
+     ],
+     [
+      "Hallo Tom, hast du heute Abend Zeit?",
+      "Hola, Tom, tens temps aquest vespre?"
+     ],
+     [
+      "Herr Schmidt, möchten Sie einen Kaffee?",
+      "Senyor Schmidt, vol un cafè?"
+     ],
+     [
+      "Wollen wir uns duzen? Ich bin Klaus.",
+      "Ens tutegem? Soc en Klaus."
+     ],
+     [
+      "Kinder, seid ihr fertig?",
+      "Nens, ja esteu a punt?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Tú o usted: du y Sie",
+    "summary": "Aprenderás cuándo se trata a la gente de du y cuándo de Sie, y cómo se pasa de uno a otro.",
+    "paragraphs": [
+     "En alemán hay dos formas de dirigirse a alguien. Du es el trato de confianza: con la familia, los amigos, los niños, entre estudiantes y a menudo entre compañeros de trabajo. Ihr es su plural. Sie, con mayúscula, es el trato de cortesía para una o más personas, y el verbo va en tercera persona del plural: Wie heißen Sie?",
+     "En Alemania, Austria y Suiza el Sie se usa mucho más que el usted en España: con adultos desconocidos, en las tiendas, con el médico, en la administración y en el trabajo con los superiores. Si dudas, usa Sie. Con Sie también se usan el apellido y Herr o Frau: Frau Weber, Herr Schmidt.",
+     "El paso de Sie a du lo propone normalmente la persona de más edad o de más rango: Wollen wir uns duzen? o simplemente Ich bin Klaus. En internet, en los deportes y entre gente joven, el du es habitual desde el principio. En el examen escrito, el correo formal empieza con Sehr geehrte Frau ... o Sehr geehrter Herr ..., y el informal, con Liebe ... o Lieber ..."
+    ],
+    "table": {
+     "head": [
+      "Situación",
+      "du",
+      "Sie"
+     ],
+     "rows": [
+      [
+       "Preguntar el nombre",
+       "Wie heißt du?",
+       "Wie heißen Sie?"
+      ],
+      [
+       "Preguntar cómo está",
+       "Wie geht es dir?",
+       "Wie geht es Ihnen?"
+      ],
+      [
+       "Saludar",
+       "Hallo!",
+       "Guten Tag!"
+      ],
+      [
+       "Despedirse",
+       "Tschüss!",
+       "Auf Wiedersehen!"
+      ],
+      [
+       "Empezar un correo",
+       "Liebe Anna,",
+       "Sehr geehrte Frau Weber,"
+      ],
+      [
+       "Pedir ayuda",
+       "Kannst du mir helfen?",
+       "Können Sie mir helfen?"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Entschuldigung, können Sie mir sagen, wo der Bahnhof ist?",
+      "Perdone, ¿podría decirme dónde está la estación?"
+     ],
+     [
+      "Hallo Tom, hast du heute Abend Zeit?",
+      "Hola, Tom, ¿tienes tiempo esta tarde?"
+     ],
+     [
+      "Herr Schmidt, möchten Sie einen Kaffee?",
+      "Señor Schmidt, ¿quiere un café?"
+     ],
+     [
+      "Wollen wir uns duzen? Ich bin Klaus.",
+      "¿Nos tuteamos? Soy Klaus."
+     ],
+     [
+      "Kinder, seid ihr fertig?",
+      "Niños, ¿ya estáis listos?"
+     ]
+    ]
+   }
+  },
   {
    "title": "Іспит Goethe-Zertifikat A2 Fit in Deutsch 2: як він побудований",
    "level": "A2",

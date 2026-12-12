@@ -77,6 +77,12 @@ class DictionaryFileTests(unittest.TestCase):
         self.assertEqual(0, dictionary.size('xx'))
 
 
+def content_of(code):
+    """The raw content.json of section *code*, every language block in it."""
+    from flaskblog.langsites import content
+    return content._read(code)
+
+
 def _hidden(slug):
     """Switch a section off for the length of a test."""
     site = sites.BY_SLUG[slug]._replace(enabled=False)
@@ -143,7 +149,7 @@ class SectionTests(AppTestCase):
         self.assertIn('Курс та іспити', body)
         self.assertNotIn('Курс C1/C2', body)
         self.assertIn('Fit in Deutsch 2', body)
-        lesson = self.client.get('/german/course/4').get_data(as_text=True)
+        lesson = self.client.get('/german/course/5').get_data(as_text=True)
         self.assertIn('Ich komme zwanzig Minuten später.', lesson)
         self.assertIn('data-lang="de"', lesson)
         self.assertIn('Course and exams', self.client.get('/german/course?lang=en').get_data(as_text=True))
@@ -155,8 +161,8 @@ class SectionTests(AppTestCase):
         explained in Catalan, in the same order as in Ukrainian."""
         from flaskblog.tests.test_i18n import cyrillic_snippets
         cases = (('/german/grammar/1', 'Gènere i articles'), ('/german/phonetics/1', 'Umlauts'),
-                 ('/german/course/4', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
-                 ('/french/grammar/9', 'passé composé'), ('/french/phonetics/1', 'vocals nasals'),
+                 ('/german/course/5', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
+                 ('/french/grammar/13', 'passé composé'), ('/french/phonetics/1', 'vocals nasals'),
                  ('/french/course', 'Exàmens dels nivells C1 i C2'), ('/german/grammar', 'El plural'))
         for url, text in cases:
             body = self.client.get(url + '?lang=ca').get_data(as_text=True)
@@ -166,25 +172,75 @@ class SectionTests(AppTestCase):
         self.assertIn('<td lang="de">den</td>', self.client.get('/german/grammar/2?lang=ca').get_data(as_text=True))
         self.assertIn('<td lang="de">bin</td>', self.client.get('/german/conjugator?lang=ca').get_data(as_text=True))
         # German stays German: the lesson numbers and the examples are those of the Ukrainian version.
-        uk = self.client.get('/german/course/4?lang=uk').get_data(as_text=True)
+        uk = self.client.get('/german/course/5?lang=uk').get_data(as_text=True)
         self.assertIn('Письмо 1', uk)
         self.assertIn('Ich komme zwanzig Minuten später.', uk)
-        # Other languages keep the section's own explanations.
-        self.assertIn('Рід і артиклі', self.client.get('/german/grammar/1?lang=en').get_data(as_text=True))
+        # Ukrainian keeps the section's own explanations.
+        self.assertIn('Рід і артиклі', self.client.get('/german/grammar/1?lang=uk').get_data(as_text=True))
 
-    def test_catalan_blocks_keep_the_language_being_learnt(self):
-        from flaskblog.langsites import content
+    def test_spanish_explanations(self):
+        """With the site in Spanish, the German and French lessons are
+        explained in Spanish, with no note."""
+        from flaskblog.tests.test_i18n import cyrillic_snippets
+        cases = (('/german/grammar/1', 'Género y artículos'), ('/german/phonetics/1', 'Umlauts y ß'),
+                 ('/german/conjugator', 'ser, estar'), ('/french/phonetics/1', 'Las vocales nasales'),
+                 ('/german/grammar/8', 'Los posesivos'), ('/french/course/1', 'Tú o usted'))
+        for url, text in cases:
+            body = self.client.get(url + '?lang=es').get_data(as_text=True)
+            self.assertIn(text, body, url)
+            self.assertNotIn('todavía no está disponible', body, url)
+            self.assertEqual([], cyrillic_snippets(body), url)
+        self.assertIn('<td lang="de">meine</td>', self.client.get('/german/grammar/8?lang=es').get_data(as_text=True))
+
+    def test_lessons_written_in_catalan_and_spanish_first(self):
+        """A lesson with only Catalan and Spanish explanations is shown in the
+        visitor's language if it can be, else in Spanish with a note; English
+        and French visitors read Spanish rather than Ukrainian."""
+        from flaskblog.tests.test_i18n import cyrillic_snippets
+        uk = self.client.get('/german/grammar/8?lang=uk')
+        self.assertEqual(200, uk.status_code)
+        body = uk.get_data(as_text=True)
+        self.assertIn('Los posesivos', body)
+        self.assertIn('Цього уроку ще немає вашою мовою.', body)
+        self.assertIn('lang="es"', body)
+        self.assertIn('Ihr Koffer', body)
+        ca = self.client.get('/german/grammar/8?lang=ca').get_data(as_text=True)
+        self.assertIn('Els possessius', ca)
+        self.assertNotIn('encara no està disponible', ca)
+        listing = self.client.get('/german/grammar?lang=uk').get_data(as_text=True)
+        self.assertIn('Рід і артиклі', listing)
+        self.assertIn('Los posesivos', listing)
+        self.assertIn('href="/german/grammar/20"', listing)
+        for lang, note in (('en', 'This lesson is not available in your language yet.'),
+                           ('fr', 'pas encore disponible dans votre langue.'), ('ca', None)):
+            for code, slug in (('de', 'german'), ('fr', 'french')):
+                for part in ('grammar', 'phonetics', 'course'):
+                    count = len(content_of(code)[part])
+                    for number in range(1, count + 1):
+                        url = '/{}/{}/{}?lang={}'.format(slug, part, number, lang)
+                        body = self.client.get(url).get_data(as_text=True)
+                        if note and lang != code:  # French lessons read in French need no note
+                            self.assertIn(note, body, url)
+                        self.assertEqual([], cyrillic_snippets(body), url)
+                body = self.client.get('/{}/conjugator?lang={}'.format(slug, lang)).get_data(as_text=True)
+                self.assertEqual([], cyrillic_snippets(body), (slug, lang))
+
+    def test_catalan_and_spanish_blocks_keep_the_language_being_learnt(self):
+        """Every German and French lesson has Catalan and Spanish explanations,
+        with the same examples and the same words of the language in its tables."""
         for code in ('de', 'fr'):
-            data = content.load(code)
             for part in ('grammar', 'phonetics', 'conjugator', 'course'):
-                for item in data[part]:
-                    block = item['ca']
-                    self.assertEqual([pair[0] for pair in item.get('examples', ())],
-                                     [pair[0] for pair in block.get('examples', ())], item['title'])
-                    if 'table' in item:
-                        columns = item['table'].get('lang_columns') or ()
-                        for row, new in zip(item['table']['rows'], block['table']['rows']):
-                            self.assertEqual([row[n] for n in columns], [new[n] for n in columns], item['title'])
+                for item in content_of(code)[part]:
+                    blocks = [block for block in (item, item.get('ca'), item.get('es')) if block and block.get('title')]
+                    self.assertTrue(item.get('ca') and item.get('es'), item)
+                    name = blocks[0]['title']
+                    self.assertEqual(1, len({tuple(pair[0] for pair in block.get('examples', ())) for block in blocks}), name)
+                    tables = [block['table'] for block in blocks if 'table' in block]
+                    self.assertEqual(len(tables), len(blocks) if tables else 0, name)
+                    if tables:
+                        columns = item.get('table', tables[-1]).get('lang_columns') or ()
+                        words = {tuple(tuple(row[n] for n in columns) for row in table['rows']) for table in tables}
+                        self.assertEqual(1, len(words), name)
 
     def test_text_page(self):
         body = self.client.get('/spanish/text').get_data(as_text=True)
