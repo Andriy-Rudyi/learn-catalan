@@ -202,8 +202,11 @@ class SectionTests(AppTestCase):
         body = uk.get_data(as_text=True)
         self.assertIn('Los posesivos', body)
         self.assertIn('Цього уроку ще немає вашою мовою.', body)
-        self.assertIn('lang="es"', body)
+        self.assertIn('<div class="content-section explanation" lang="es">', body)
         self.assertIn('Ihr Koffer', body)
+        # The lessons before and after are named in their own languages.
+        self.assertRegex(body, r'lang="uk" href="/german/grammar/7"')
+        self.assertRegex(body, r'lang="es" href="/german/grammar/9"')
         ca = self.client.get('/german/grammar/8?lang=ca').get_data(as_text=True)
         self.assertIn('Els possessius', ca)
         self.assertNotIn('encara no està disponible', ca)

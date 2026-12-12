@@ -52,12 +52,12 @@
 
   <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">
     {% if number > 1 %}
-      <a class="btn btn-outline-link" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number - 1) }}">
+      <a class="btn btn-outline-link" lang="{{ items[number - 2].explained_in or explained_in }}" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number - 1) }}">
         ← {{ number - 1 }}. {{ items[number - 2].title }}
       </a>
     {% else %}<span></span>{% endif %}
     {% if number < items|length %}
-      <a class="btn btn-outline-link text-end" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number + 1) }}">
+      <a class="btn btn-outline-link text-end" lang="{{ items[number].explained_in or explained_in }}" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number + 1) }}">
         {{ number + 1 }}. {{ items[number].title }} →
       </a>
     {% endif %}
