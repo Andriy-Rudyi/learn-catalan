@@ -495,66 +495,180 @@
  ],
  "phonetics": [
   {
+   "slug": "alphabet",
    "title": "Англійська абетка",
    "level": "A1",
    "paragraphs": [
-    "В англійській абетці 26 літер. Назви літер часто не збігаються з їхнім звучанням у словах, тому слова варто вчити разом із вимовою."
+    "В англійській абетці 26 літер. Назви літер часто не збігаються з їхнім звучанням у словах, тому слова варто вчити разом із вимовою.",
+    "Вимову подаємо в загальноамериканському варіанті (General American, GA): так говорить більшість американців і так її записують американські словники. Транскрипція – знаками IPA, а поруч – позначки словника Merriam-Webster. Він пише вимову не знаками IPA, а звичайними літерами з діакритичними знаками: \\ā\\ = [e], \\ē\\ = [i], \\ī\\ = [aɪ], \\ō\\ = [o], \\ü\\ = [u].",
+    "Голосні [e] і [o] в американській англійській трохи «ковзають» до [ɪ] і [ʊ], тому в багатьох підручниках їх пишуть [eɪ] і [oʊ]. Тут ми пишемо коротко, [e] і [o], як американські словники; у тренажері правильні обидва записи.",
+    "Остання літера в США – zee [zi]; британське zed [zɛd] американці не вживають. Літера R називається [ɑr], і r у ній вимовляється, як і скрізь в американській вимові."
    ],
    "table": {
     "head": [
      "Літера",
-     "Назва"
+     "IPA",
+     "Merriam-Webster"
     ],
     "rows": [
      [
       "A a",
-      "[eɪ]"
+      "[e]",
+      "\\ˈā\\"
+     ],
+     [
+      "B b",
+      "[bi]",
+      "\\ˈbē\\"
+     ],
+     [
+      "C c",
+      "[si]",
+      "\\ˈsē\\"
+     ],
+     [
+      "D d",
+      "[di]",
+      "\\ˈdē\\"
      ],
      [
       "E e",
-      "[iː]"
+      "[i]",
+      "\\ˈē\\"
      ],
      [
-      "I i",
-      "[aɪ]"
+      "F f",
+      "[ɛf]",
+      "\\ˈef\\"
      ],
      [
-      "O o",
-      "[əʊ]"
-     ],
-     [
-      "U u",
-      "[juː]"
+      "G g",
+      "[dʒi]",
+      "\\ˈjē\\"
      ],
      [
       "H h",
-      "[eɪtʃ]"
+      "[etʃ]",
+      "\\ˈāch\\"
+     ],
+     [
+      "I i",
+      "[aɪ]",
+      "\\ˈī\\"
      ],
      [
       "J j",
-      "[dʒeɪ]"
+      "[dʒe]",
+      "\\ˈjā\\"
+     ],
+     [
+      "K k",
+      "[ke]",
+      "\\ˈkā\\"
+     ],
+     [
+      "L l",
+      "[ɛl]",
+      "\\ˈel\\"
+     ],
+     [
+      "M m",
+      "[ɛm]",
+      "\\ˈem\\"
+     ],
+     [
+      "N n",
+      "[ɛn]",
+      "\\ˈen\\"
+     ],
+     [
+      "O o",
+      "[o]",
+      "\\ˈō\\"
+     ],
+     [
+      "P p",
+      "[pi]",
+      "\\ˈpē\\"
+     ],
+     [
+      "Q q",
+      "[kju]",
+      "\\ˈkyü\\"
      ],
      [
       "R r",
-      "[ɑː] / [ɑr]"
+      "[ɑr]",
+      "\\ˈär\\"
+     ],
+     [
+      "S s",
+      "[ɛs]",
+      "\\ˈes\\"
+     ],
+     [
+      "T t",
+      "[ti]",
+      "\\ˈtē\\"
+     ],
+     [
+      "U u",
+      "[ju]",
+      "\\ˈyü\\"
+     ],
+     [
+      "V v",
+      "[vi]",
+      "\\ˈvē\\"
      ],
      [
       "W w",
-      "[ˈdʌbəl juː]"
+      "[ˈdʌbəlju]",
+      "\\ˈdə-bəl-(ˌ)yü\\"
+     ],
+     [
+      "X x",
+      "[ɛks]",
+      "\\ˈeks\\"
      ],
      [
       "Y y",
-      "[waɪ]"
+      "[waɪ]",
+      "\\ˈwī\\"
+     ],
+     [
+      "Z z",
+      "[zi]",
+      "\\ˈzē\\"
      ]
     ]
+   },
+   "ca": {
+    "title": "L'alfabet anglès",
+    "paragraphs": [
+     "L'alfabet anglès té 26 lletres. El nom de les lletres sovint no coincideix amb el so que fan dins les paraules; per això convé aprendre cada paraula amb la seva pronúncia.",
+     "Donem la pronúncia del General American (GA), la de la majoria dels nord-americans i la que recullen els diccionaris dels Estats Units. La transcripció és en signes de l'AFI (IPA) i, al costat, hi ha la notació del diccionari Merriam-Webster, que no fa servir l'AFI sinó lletres corrents amb diacrítics: \\ā\\ = [e], \\ē\\ = [i], \\ī\\ = [aɪ], \\ō\\ = [o], \\ü\\ = [u].",
+     "Les vocals [e] i [o] de l'anglès americà «llisquen» una mica cap a [ɪ] i [ʊ]; per això molts manuals les escriuen [eɪ] i [oʊ]. Aquí les escrivim breument, [e] i [o], com els diccionaris americans; a l'entrenador s'accepten totes dues formes.",
+     "Als Estats Units, la darrera lletra és zee [zi]; el britànic zed [zɛd] no s'hi fa servir. La R es diu [ɑr], i aquesta r es pronuncia, com totes les r de l'anglès americà."
+    ],
+    "table": {
+     "head": [
+      "Lletra",
+      "AFI",
+      "Merriam-Webster"
+     ]
+    }
    }
   },
   {
+   "slug": "th",
    "title": "Звуки th: [θ] і [ð]",
    "level": "A1",
    "paragraphs": [
-    "Сполучення th позначає два звуки, яких немає в українській. Кінчик язика стоїть між зубами або торкається верхніх зубів.",
-    "Глухий [θ] – у словах think, three, month; дзвінкий [ð] – у словах this, mother, the. Не замінюйте їх на [с], [з], [т] чи [ф]."
+    "Сполучення th позначає два звуки, яких немає в українській. Кінчик язика стоїть між зубами або торкається верхніх зубів, і повітря проходить крізь щілину.",
+    "Глухий [θ] – у словах think [θɪŋk], three [θri], month [mʌnθ]; дзвінкий [ð] – у словах this [ðɪs], mother [ˈmʌðɚ], the [ðə]. Не замінюйте їх на [с], [з], [т] чи [ф].",
+    "Дзвінкий [ð] – у службових словах (the, this, that, they, there, then) і здебільшого між голосними (mother, other, weather); глухий [θ] – у більшості інших слів (think, thank, both, health).",
+    "Merriam-Webster пише [θ] як \\th\\, а [ð] – як \\t͟h\\ (th з рискою під літерами): think \\ˈthiŋk\\, this \\ˈt͟his\\."
    ],
    "examples": [
     [
@@ -572,29 +686,1463 @@
     [
      "mother",
      "мати"
+    ],
+    [
+     "weather",
+     "погода"
+    ],
+    [
+     "both",
+     "обидва"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els sons de th: [θ] i [ð]",
+    "paragraphs": [
+     "La combinació th representa dos sons. La punta de la llengua es col·loca entre les dents o toca les dents de dalt, i l'aire passa per l'escletxa.",
+     "La [θ] sorda (think [θɪŋk], three [θri], month [mʌnθ]) és la mateixa que la z i la c (davant de e, i) del castellà del centre i del nord d'Espanya (cinco, zapato); en català no existeix. No la canvieu per [s], [t] o [f].",
+     "La [ð] sonora (this [ðɪs], mother [ˈmʌðɚ], the [ðə]) sí que existeix en català: és la d entre vocals de cada [ˈkaðə] o vida, però en anglès la llengua surt més entre les dents. A més, en anglès apareix a començament de paraula (the, this, that, they, there, then), on el català faria una [d]: no digueu [dɪs].",
+     "La [ð] apareix sobretot en aquestes paraules gramaticals i entre vocals (mother, other, weather); la [θ], en la majoria de les altres (think, thank, both, health).",
+     "Merriam-Webster escriu la [θ] \\th\\ i la [ð] \\t͟h\\ (th amb una ratlla a sota): think \\ˈthiŋk\\, this \\ˈt͟his\\."
+    ],
+    "examples": [
+     [
+      "three",
+      "tres"
+     ],
+     [
+      "think",
+      "pensar"
+     ],
+     [
+      "this",
+      "aquest"
+     ],
+     [
+      "mother",
+      "mare"
+     ],
+     [
+      "weather",
+      "el temps (que fa)"
+     ],
+     [
+      "both",
+      "tots dos"
+     ]
+    ]
+   }
   },
   {
-   "title": "Довгі та короткі голосні",
+   "slug": "vowels",
+   "title": "Голосні американської англійської",
+   "level": "A1",
+   "paragraphs": [
+    "Голосних звуків в американській англійській значно більше, ніж голосних літер: близько сімнадцяти разом із дифтонгами й голосними з r. Тому одна літера звучить по-різному (cat, cake, car, about), а той самий звук пишеться різними літерами (see, sea, me, key).",
+    "У таблиці – усі голосні General American з позначками Merriam-Webster і словами-прикладами, які наводить сам словник. Merriam-Webster позначає одним знаком \\ə\\ і [ʌ], і [ə]: під наголосом це [ʌ] (humdrum \\ˈhəm-ˌdrəm\\), без наголосу – [ə] (banana \\bə-ˈna-nə\\). Так само \\ər\\ – це [ɝ] під наголосом і [ɚ] без нього.",
+    "Довготу ([iː], [uː]) американські словники не позначають: різниця між [i] і [ɪ], [u] і [ʊ] – насамперед у якості звука (див. урок «Напружені й ненапружені голосні»).",
+    "Багато американців не розрізняють cot і caught: [ɔ] вимовляють як [ɑ], і caught [kɔt] звучить так само, як cot [kɑt]. Словники все одно пишуть [ɔ], і тут ми теж його розрізняємо."
+   ],
+   "table": {
+    "head": [
+     "IPA",
+     "Merriam-Webster",
+     "Слова",
+     "Як вимовляти"
+    ],
+    "rows": [
+     [
+      "[i]",
+      "\\ē\\",
+      "beat, easy, see",
+      "напружене «і», губи розтягнуті"
+     ],
+     [
+      "[ɪ]",
+      "\\i\\",
+      "tip, sit, active",
+      "коротке розслаблене «і», близьке до українського «и»"
+     ],
+     [
+      "[e] ([eɪ])",
+      "\\ā\\",
+      "day, fade",
+      "закрите «е», що ковзає до «й»: «ей»"
+     ],
+     [
+      "[ɛ]",
+      "\\e\\",
+      "bet, bed",
+      "відкрите «е», як у слові «день»"
+     ],
+     [
+      "[æ]",
+      "\\a\\",
+      "mat, map, cat",
+      "рот широко відкритий, звук між «е» і «а»"
+     ],
+     [
+      "[ɑ]",
+      "\\ä\\",
+      "bother, cot, father",
+      "«а» з глибини рота, рот відкритий найширше"
+     ],
+     [
+      "[ɔ]",
+      "\\ȯ\\",
+      "saw, all, caught",
+      "відкрите «о»; у багатьох американців = [ɑ]"
+     ],
+     [
+      "[o] ([oʊ])",
+      "\\ō\\",
+      "bone, know",
+      "закрите «о», що ковзає до «у»: «оу»"
+     ],
+     [
+      "[ʊ]",
+      "\\u̇\\",
+      "pull, wood, book",
+      "коротке розслаблене «у»"
+     ],
+     [
+      "[u]",
+      "\\ü\\",
+      "rule, youth, food",
+      "напружене «у», губи округлені"
+     ],
+     [
+      "[ʌ]",
+      "\\ˈə\\",
+      "humdrum, cut, love",
+      "коротке «а» в середині рота; лише під наголосом"
+     ],
+     [
+      "[ə]",
+      "\\ə\\",
+      "banana, collide, about",
+      "короткий нейтральний звук (шва); лише без наголосу"
+     ],
+     [
+      "[ɝ]",
+      "\\ˈər\\",
+      "bird, her, further",
+      "голосний з r-забарвленням під наголосом"
+     ],
+     [
+      "[ɚ]",
+      "\\ər\\",
+      "further, better",
+      "голосний з r-забарвленням без наголосу"
+     ],
+     [
+      "[aɪ]",
+      "\\ī\\",
+      "site, side, buy",
+      "«ай»"
+     ],
+     [
+      "[aʊ]",
+      "\\au̇\\",
+      "now, loud, out",
+      "«ау»"
+     ],
+     [
+      "[ɔɪ]",
+      "\\ȯi\\",
+      "coin, destroy",
+      "«ой»"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "see",
+     "бачити"
+    ],
+    [
+     "sit",
+     "сидіти"
+    ],
+    [
+     "day",
+     "день"
+    ],
+    [
+     "bed",
+     "ліжко"
+    ],
+    [
+     "cat",
+     "кіт"
+    ],
+    [
+     "hot",
+     "гарячий"
+    ],
+    [
+     "go",
+     "іти"
+    ],
+    [
+     "book",
+     "книжка"
+    ],
+    [
+     "food",
+     "їжа"
+    ],
+    [
+     "cup",
+     "чашка"
+    ],
+    [
+     "bird",
+     "птах"
+    ],
+    [
+     "better",
+     "кращий"
+    ]
+   ],
+   "ca": {
+    "title": "Les vocals de l'anglès americà",
+    "paragraphs": [
+     "L'anglès americà té molts més sons vocàlics que lletres vocals: uns disset, comptant els diftongs i les vocals amb r. Per això una mateixa lletra sona de maneres diferents (cat, cake, car, about) i un mateix so s'escriu amb lletres diferents (see, sea, me, key).",
+     "A la taula hi ha totes les vocals del General American, amb la notació de Merriam-Webster i les paraules d'exemple que dona el mateix diccionari. Merriam-Webster fa servir un sol signe, \\ə\\, per a [ʌ] i per a [ə]: amb accent és [ʌ] (humdrum \\ˈhəm-ˌdrəm\\) i sense, [ə] (banana \\bə-ˈna-nə\\). Igualment, \\ər\\ és [ɝ] amb accent i [ɚ] sense.",
+     "Els diccionaris americans no marquen la llargada ([iː], [uː]): la diferència entre [i] i [ɪ] o entre [u] i [ʊ] és sobretot de timbre (vegeu la lliçó «Vocals tenses i relaxades»).",
+     "Molts americans no distingeixen cot i caught: pronuncien la [ɔ] com a [ɑ], i caught [kɔt] sona igual que cot [kɑt]. Els diccionaris continuen escrivint [ɔ], i aquí també la distingim."
+    ],
+    "table": {
+     "head": [
+      "AFI",
+      "Merriam-Webster",
+      "Paraules",
+      "Com es pronuncia"
+     ],
+     "rows": [
+      [
+       "[i]",
+       "\\ē\\",
+       "beat, easy, see",
+       "i tensa, com la catalana, amb els llavis estirats"
+      ],
+      [
+       "[ɪ]",
+       "\\i\\",
+       "tip, sit, active",
+       "i curta i relaxada, entre la i i la e tancada"
+      ],
+      [
+       "[e] ([eɪ])",
+       "\\ā\\",
+       "day, fade",
+       "e tancada que llisca cap a i: «ei»"
+      ],
+      [
+       "[ɛ]",
+       "\\e\\",
+       "bet, bed",
+       "e oberta, com la de cafè"
+      ],
+      [
+       "[æ]",
+       "\\a\\",
+       "mat, map, cat",
+       "boca ben oberta, entre la e oberta i la a"
+      ],
+      [
+       "[ɑ]",
+       "\\ä\\",
+       "bother, cot, father",
+       "a del fons de la boca, ben oberta"
+      ],
+      [
+       "[ɔ]",
+       "\\ȯ\\",
+       "saw, all, caught",
+       "o oberta, com la de porta; molts americans la diuen [ɑ]"
+      ],
+      [
+       "[o] ([oʊ])",
+       "\\ō\\",
+       "bone, know",
+       "o tancada que llisca cap a u: «ou»"
+      ],
+      [
+       "[ʊ]",
+       "\\u̇\\",
+       "pull, wood, book",
+       "u curta i relaxada"
+      ],
+      [
+       "[u]",
+       "\\ü\\",
+       "rule, youth, food",
+       "u tensa, amb els llavis arrodonits"
+      ],
+      [
+       "[ʌ]",
+       "\\ˈə\\",
+       "humdrum, cut, love",
+       "a curta del mig de la boca; només en síl·laba tònica"
+      ],
+      [
+       "[ə]",
+       "\\ə\\",
+       "banana, collide, about",
+       "la vocal neutra de casa [ˈkazə]; només en síl·laba àtona"
+      ],
+      [
+       "[ɝ]",
+       "\\ˈər\\",
+       "bird, her, further",
+       "vocal acolorida per la r, en síl·laba tònica"
+      ],
+      [
+       "[ɚ]",
+       "\\ər\\",
+       "further, better",
+       "vocal acolorida per la r, en síl·laba àtona"
+      ],
+      [
+       "[aɪ]",
+       "\\ī\\",
+       "site, side, buy",
+       "«ai», com a mai"
+      ],
+      [
+       "[aʊ]",
+       "\\au̇\\",
+       "now, loud, out",
+       "«au», com a cau"
+      ],
+      [
+       "[ɔɪ]",
+       "\\ȯi\\",
+       "coin, destroy",
+       "«oi», com a noi"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "see",
+      "veure"
+     ],
+     [
+      "sit",
+      "seure"
+     ],
+     [
+      "day",
+      "dia"
+     ],
+     [
+      "bed",
+      "llit"
+     ],
+     [
+      "cat",
+      "gat"
+     ],
+     [
+      "hot",
+      "calent"
+     ],
+     [
+      "go",
+      "anar"
+     ],
+     [
+      "book",
+      "llibre"
+     ],
+     [
+      "food",
+      "menjar"
+     ],
+     [
+      "cup",
+      "tassa"
+     ],
+     [
+      "bird",
+      "ocell"
+     ],
+     [
+      "better",
+      "millor"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "tense-lax",
+   "title": "Напружені й ненапружені голосні",
    "level": "A2",
    "paragraphs": [
-    "Довжина голосного розрізняє слова: ship [ʃɪp] (корабель) і sheep [ʃiːp] (вівця), full [fʊl] (повний) і fool [fuːl] (дурень). Довгий звук позначається двокрапкою [ː]."
+    "Англійські голосні бувають напружені (tense): [i], [e], [u], [o], [ɑ], [ɔ] – і ненапружені (lax): [ɪ], [ɛ], [æ], [ʊ], [ʌ]. Напружені вимовляються з напруженим язиком і губами й трохи довше, ненапружені – розслаблено й коротко.",
+    "Пари ship [ʃɪp] – sheep [ʃip], live [lɪv] – leave [liv], full [fʊl] – fool [ful], pull [pʊl] – pool [pul] відрізняються насамперед якістю звука, а не лише довжиною. Британські словники пишуть [ʃiːp], [fuːl] з двокрапкою; американські – [ʃip], [ful], і ми теж.",
+    "[i] – як українське «і», але з розтягнутими губами; [ɪ] – розслаблений звук, близький до українського «и» (sit [sɪt]). [u] – «у» з округленими й напруженими губами; [ʊ] – коротке розслаблене «у» з ледь округленими губами (book [bʊk]).",
+    "Ненапружені голосні не закінчують наголошений склад: слово може закінчитися на [i] (see) чи [u] (too), але не на [ɪ] чи [ʊ].",
+    "Перед дзвінким приголосним будь-який голосний звучить довше, ніж перед глухим: у bead [bid] голосний довший, ніж у beat [bit]. Довжина тут – підказка, який приголосний іде далі."
    ],
    "examples": [
     [
-     "ship – sheep",
-     "корабель – вівця"
+     "ship, sheep",
+     "корабель, вівця"
     ],
     [
-     "live – leave",
-     "жити – залишати"
+     "live, leave",
+     "жити, залишати"
     ],
     [
-     "full – fool",
-     "повний – дурень"
+     "full, fool",
+     "повний, дурень"
+    ],
+    [
+     "pull, pool",
+     "тягнути, басейн"
+    ],
+    [
+     "sit, seat",
+     "сидіти, місце"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Vocals tenses i relaxades",
+    "paragraphs": [
+     "Les vocals angleses poden ser tenses (tense): [i], [e], [u], [o], [ɑ], [ɔ], o relaxades (lax): [ɪ], [ɛ], [æ], [ʊ], [ʌ]. Les tenses es pronuncien amb la llengua i els llavis en tensió i una mica més llargues; les relaxades, amb la musculatura fluixa i breus.",
+     "Els parells ship [ʃɪp] / sheep [ʃip], live [lɪv] / leave [liv], full [fʊl] / fool [ful], pull [pʊl] / pool [pul] es distingeixen sobretot pel timbre, no només per la llargada. Els diccionaris britànics escriuen [ʃiːp], [fuːl], amb dos punts; els americans, [ʃip], [ful], i nosaltres també.",
+     "La [i] és la i catalana amb els llavis estirats; la [ɪ] és més oberta i relaxada, a mig camí entre la i i la e tancada (sit [sɪt]). La [u] és la u catalana amb els llavis arrodonits i tensos; la [ʊ] és una u curta i fluixa, amb els llavis poc arrodonits (book [bʊk]). Ni el català ni el castellà tenen [ɪ] o [ʊ]: el perill és dir sheep quan es vol dir ship.",
+     "Les vocals relaxades no acaben mai una síl·laba tònica: una paraula pot acabar en [i] (see) o en [u] (too), però no en [ɪ] o [ʊ].",
+     "Davant d'una consonant sonora, qualsevol vocal és més llarga que davant d'una de sorda: la vocal de bead [bid] és més llarga que la de beat [bit]. Aquí la llargada és una pista de quina consonant ve després."
+    ],
+    "examples": [
+     [
+      "ship, sheep",
+      "vaixell, ovella"
+     ],
+     [
+      "live, leave",
+      "viure, marxar"
+     ],
+     [
+      "full, fool",
+      "ple, ximple"
+     ],
+     [
+      "pull, pool",
+      "estirar, piscina"
+     ],
+     [
+      "sit, seat",
+      "seure, seient"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "a-sounds",
+   "title": "Звуки «а»: [æ], [ɑ], [ʌ], [ə] і [a]",
+   "level": "A2",
+   "paragraphs": [
+    "Те, що українцеві чується як «а», в англійській – п'ять різних звуків, і вони розрізняють слова: hat [hæt] (капелюх) – hot [hɑt] (гарячий) – hut [hʌt] (хатина), cap [kæp] – cop [kɑp] – cup [kʌp], bag [bæɡ] – bog [bɑɡ] – bug [bʌɡ].",
+    "[æ] (Merriam-Webster \\a\\: mat, map): рот відкритий широко, як для «а», а язик лежить, як для «е»; губи трохи розтягнуті. Звук довгий і помітний, особливо перед дзвінкими: bad, man. Пишеться переважно літерою a в закритому складі: cat, hand, black.",
+    "[ɑ] (\\ä\\: bother, cot, father): «а» з глибини рота, рот відкритий найширше, губи не округлені. В американській вимові цей звук стоїть там, де британці кажуть [ɒ]: hot, stop, box; а також у father, spa і перед r: car [kɑr].",
+    "[ʌ] (\\ˈə\\: humdrum, cut): коротке «а», рот відкритий менше, язик посередині. Буває лише під наголосом (основним чи другорядним). Пишеться u (cut, bus, sun) і часто o (son, love, come, mother, money).",
+    "[ə] (\\ə\\: banana, about) – шва, найчастіший звук англійської мови: короткий, нейтральний, з розслабленим ротом. Буває тільки в ненаголошених складах і пишеться будь-якою голосною: about, taken, pencil, lemon, circus. [ʌ] і [ə] – майже той самий звук, різниця – у наголосі, тому Merriam-Webster пише обидва як \\ə\\.",
+    "[a] – звичайне «а», як в українській, – у General American буває лише на початку дифтонгів [aɪ] (my, time; \\ī\\) і [aʊ] (now, out; \\au̇\\). Окремо його не пишуть."
+   ],
+   "table": {
+    "head": [
+     "[æ] \\a\\",
+     "[ɑ] \\ä\\",
+     "[ʌ] \\ˈə\\"
+    ],
+    "rows": [
+     [
+      "cat",
+      "cot",
+      "cut"
+     ],
+     [
+      "hat",
+      "hot",
+      "hut"
+     ],
+     [
+      "cap",
+      "cop",
+      "cup"
+     ],
+     [
+      "bag",
+      "bog",
+      "bug"
+     ],
+     [
+      "lack",
+      "lock",
+      "luck"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "hat, hot, hut",
+     "капелюх, гарячий, хатина"
+    ],
+    [
+     "cap, cup",
+     "кепка, чашка"
+    ],
+    [
+     "bag, bug",
+     "сумка, жук"
+    ],
+    [
+     "about",
+     "про, близько"
+    ],
+    [
+     "banana",
+     "банан"
+    ],
+    [
+     "mother",
+     "мати"
+    ]
+   ],
+   "ca": {
+    "title": "Els sons de la «a»: [æ], [ɑ], [ʌ], [ə] i [a]",
+    "paragraphs": [
+     "Allò que a un catalanoparlant li sona com una a, en anglès són cinc sons diferents, i distingeixen paraules: hat [hæt] (barret) / hot [hɑt] (calent) / hut [hʌt] (cabana), cap [kæp] / cop [kɑp] / cup [kʌp], bag [bæɡ] / bog [bɑɡ] / bug [bʌɡ].",
+     "[æ] (Merriam-Webster \\a\\: mat, map): la boca s'obre molt, com per a la a, però la llengua es col·loca com per a una e oberta, amb els llavis una mica estirats. És un so llarg i ben audible, sobretot davant de consonant sonora: bad, man. S'escriu sobretot amb a en síl·laba tancada: cat, hand, black.",
+     "[ɑ] (\\ä\\: bother, cot, father): una a pronunciada al fons de la boca, amb la boca molt oberta i sense arrodonir els llavis; és més posterior que la a catalana. En anglès americà ocupa el lloc de la [ɒ] britànica: hot, stop, box; també apareix a father, spa i davant de r: car [kɑr].",
+     "[ʌ] (\\ˈə\\: humdrum, cut): una a curta, amb la boca menys oberta i la llengua al mig. Només apareix en síl·laba tònica (amb accent principal o secundari). S'escriu u (cut, bus, sun) i sovint o (son, love, come, mother, money).",
+     "[ə] (\\ə\\: banana, about) és la vocal neutra, el so més freqüent de l'anglès, i és la mateixa vocal neutra del català central: casa [ˈkazə], pare [ˈpaɾə]. Com en català, només apareix en síl·labes àtones, i pot escriure's amb qualsevol vocal: about, taken, pencil, lemon, circus. [ʌ] i [ə] són gairebé el mateix so; la diferència és l'accent, i per això Merriam-Webster les escriu totes dues \\ə\\. Qui parla castellà ha de vigilar: el castellà no redueix mai les vocals àtones.",
+     "La [a] corrent, la a catalana o castellana, en General American només apareix com a primer element dels diftongs [aɪ] (my, time; \\ī\\) i [aʊ] (now, out; \\au̇\\). Sola no s'escriu."
+    ],
+    "examples": [
+     [
+      "hat, hot, hut",
+      "barret, calent, cabana"
+     ],
+     [
+      "cap, cup",
+      "gorra, tassa"
+     ],
+     [
+      "bag, bug",
+      "bossa, bitxo"
+     ],
+     [
+      "about",
+      "sobre, cap a"
+     ],
+     [
+      "banana",
+      "plàtan"
+     ],
+     [
+      "mother",
+      "mare"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "e-o",
+   "title": "[e] і [ɛ]; [o], [ɔ] і [ɑ]",
+   "level": "A2",
+   "paragraphs": [
+    "[e] (Merriam-Webster \\ā\\: day, fade) – закрите «е», яке ковзає до «й»: day [de] звучить майже як «дей», тому його часто пишуть [eɪ]. [ɛ] (\\e\\: bet, bed) – відкрите «е» без жодного ковзання, як у слові «день». Пари: late [let] – let [lɛt], wait [wet] – wet [wɛt], pain [pen] – pen [pɛn], sale [sel] – sell [sɛl].",
+    "[o] (\\ō\\: bone, know) – закрите «о», яке ковзає до «у»: go [ɡo] звучить майже як «гоу»; його часто пишуть [oʊ]. Не вимовляйте його як чисте українське «о» – так звучить уже інший голосний.",
+    "[ɔ] (\\ȯ\\: saw, all, caught) – «половинка о»: відкрите «о» з менш округленими губами, без ковзання. [ɑ] (\\ä\\: cot) – уже не «о», а глибоке «а». Трійки: coat [kot] – caught [kɔt] – cot [kɑt], boat [bot] – bought [bɔt] – bot [bɑt]; пара low [lo] – law [lɔ].",
+    "Багато американців (на заході США, у Канаді, особливо молодь) не розрізняють [ɔ] і [ɑ]: для них caught = cot, dawn = Don. Це нормальна американська вимова. Але перед r [ɔ] вимовляють усі: north [nɔrθ], more [mɔr], door [dɔr].",
+    "Підказки з правопису: a-e, ai, ay → [e] (late, rain, day); o-e, oa, ow → [o] (home, boat, know); aw, au, al → [ɔ] (law, caught, talk); o в закритому наголошеному складі → [ɑ] (hot, stop). Є й винятки: said [sɛd], now [naʊ]."
+   ],
+   "table": {
+    "head": [
+     "[o] \\ō\\",
+     "[ɔ] \\ȯ\\",
+     "[ɑ] \\ä\\"
+    ],
+    "rows": [
+     [
+      "coat",
+      "caught",
+      "cot"
+     ],
+     [
+      "boat",
+      "bought",
+      "bot"
+     ],
+     [
+      "note",
+      "naught",
+      "not"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "late, let",
+     "пізно, дозволяти"
+    ],
+    [
+     "wait, wet",
+     "чекати, мокрий"
+    ],
+    [
+     "coat, caught",
+     "пальто, спіймав"
+    ],
+    [
+     "boat, bought",
+     "човен, купив"
+    ],
+    [
+     "low, law",
+     "низький, закон"
+    ],
+    [
+     "go",
+     "іти"
+    ]
+   ],
+   "ca": {
+    "title": "[e] i [ɛ]; [o], [ɔ] i [ɑ]",
+    "paragraphs": [
+     "[e] (Merriam-Webster \\ā\\: day, fade) és una e tancada que llisca cap a i: day [de] sona gairebé com «dei»; per això sovint s'escriu [eɪ]. [ɛ] (\\e\\: bet, bed) és una e oberta sense lliscament, com la de cafè o terra. Parells: late [let] / let [lɛt], wait [wet] / wet [wɛt], pain [pen] / pen [pɛn], sale [sel] / sell [sɛl]. El català central ja distingeix aquestes dues e (té [ˈte] / cel [ˈsɛl]), cosa que ajuda; el castellà només en té una.",
+     "[o] (\\ō\\: bone, know) és una o tancada que llisca cap a u: go [ɡo] sona gairebé com «gou»; sovint s'escriu [oʊ]. No la pronuncieu com una o pura: és la o de dos [ˈdos], però acabada en u.",
+     "[ɔ] (\\ȯ\\: saw, all, caught) és una o oberta, semblant a la de porta [ˈpɔɾtə], però amb els llavis menys arrodonits i sense lliscament. [ɑ] (\\ä\\: cot) ja no és una o, sinó una a del fons de la boca. Trios: coat [kot] / caught [kɔt] / cot [kɑt], boat [bot] / bought [bɔt] / bot [bɑt]; parell: low [lo] / law [lɔ].",
+     "Molts americans (a l'oest dels Estats Units, al Canadà, sobretot els joves) no distingeixen [ɔ] i [ɑ]: per a ells caught = cot, dawn = Don. És una pronúncia americana normal. Però davant de r tothom diu [ɔ]: north [nɔrθ], more [mɔr], door [dɔr].",
+     "Pistes de l'ortografia: a-e, ai, ay → [e] (late, rain, day); o-e, oa, ow → [o] (home, boat, know); aw, au, al → [ɔ] (law, caught, talk); o en síl·laba tònica tancada → [ɑ] (hot, stop). També hi ha excepcions: said [sɛd], now [naʊ]."
+    ],
+    "examples": [
+     [
+      "late, let",
+      "tard, deixar"
+     ],
+     [
+      "wait, wet",
+      "esperar, mullat"
+     ],
+     [
+      "coat, caught",
+      "abric, va agafar"
+     ],
+     [
+      "boat, bought",
+      "barca, va comprar"
+     ],
+     [
+      "low, law",
+      "baix, llei"
+     ],
+     [
+      "go",
+      "anar"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "r-vowels",
+   "title": "Голосні з r: [ɝ], [ɚ], [ɑr], [ɔr], [ɛr], [ɪr], [ʊr]",
+   "level": "A2",
+   "paragraphs": [
+    "General American – «ротична» вимова: r вимовляється завжди, навіть у кінці слова й перед приголосним: car [kɑr], hard [hɑrd], better [ˈbɛtɚ]. (У британській вимові ці r зникають.)",
+    "Американське r – не дрижачий звук, як українське «р». Кінчик язика не торкається піднебіння: його злегка загинають назад або збирають язик горбом, губи трохи округлені. Звук тягнеться рівно, без жодного удару.",
+    "[ɝ] і [ɚ] – не голосний плюс r, а один голосний з r-забарвленням: увесь звук вимовляється з язиком у положенні r. [ɝ] (Merriam-Webster \\ˈər\\) буває під наголосом: bird [bɝd], her [hɝ], word [wɝd], turn [tɝn], learn [lɝn]. [ɚ] (\\ər\\) – без наголосу: better [ˈbɛtɚ], doctor [ˈdɑktɚ], sugar [ˈʃʊɡɚ], teacher [ˈtitʃɚ]. В одному слові бувають обидва: further [ˈfɝðɚ], murder [ˈmɝdɚ], burger [ˈbɝɡɚ].",
+    "Під наголосом er, ir, ur, or (після w) і ear (перед приголосним) дають [ɝ]: her, bird, turn, word, learn. Без наголосу er, or, ar, ur дають [ɚ]: teacher, doctor, dollar, Saturday.",
+    "Після інших голосних r додається до звичайного голосного. Merriam-Webster пише ці поєднання як \\är\\, \\ȯr\\, \\er\\, \\ir\\, \\u̇r\\ (таблиця). Перед r голосні звучать трохи інакше, ніж без нього, і багато американців вимовляють Mary, marry і merry однаково: [ˈmɛri]."
+   ],
+   "table": {
+    "head": [
+     "IPA",
+     "Merriam-Webster",
+     "Слова"
+    ],
+    "rows": [
+     [
+      "[ɝ]",
+      "\\ˈər\\",
+      "bird, her, turn, word"
+     ],
+     [
+      "[ɚ]",
+      "\\ər\\",
+      "better, doctor, sugar"
+     ],
+     [
+      "[ɑr]",
+      "\\är\\",
+      "car, heart, park"
+     ],
+     [
+      "[ɔr]",
+      "\\ȯr\\",
+      "boar, port, door, more"
+     ],
+     [
+      "[ɛr]",
+      "\\er\\",
+      "bare, fair, there"
+     ],
+     [
+      "[ɪr]",
+      "\\ir\\",
+      "near, deer, here"
+     ],
+     [
+      "[ʊr]",
+      "\\u̇r\\",
+      "boor, tour, insure"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "bird",
+     "птах"
+    ],
+    [
+     "word",
+     "слово"
+    ],
+    [
+     "better",
+     "кращий"
+    ],
+    [
+     "doctor",
+     "лікар"
+    ],
+    [
+     "further",
+     "далі"
+    ],
+    [
+     "car",
+     "машина"
+    ],
+    [
+     "door",
+     "двері"
+    ],
+    [
+     "here",
+     "тут"
+    ],
+    [
+     "there",
+     "там"
+    ]
+   ],
+   "ca": {
+    "title": "Vocals amb r: [ɝ], [ɚ], [ɑr], [ɔr], [ɛr], [ɪr], [ʊr]",
+    "paragraphs": [
+     "El General American és una pronúncia «ròtica»: la r es pronuncia sempre, també a final de paraula i davant de consonant: car [kɑr], hard [hɑrd], better [ˈbɛtɚ]. (En la pronúncia britànica aquestes r desapareixen.)",
+     "La r americana no és ni la [ɾ] de cara ni la [r] de carro: la punta de la llengua no toca el paladar, sinó que es corba una mica enrere, o bé la llengua s'aplega cap amunt, amb els llavis lleugerament arrodonits. És un so continu, sense cap cop ni vibració.",
+     "[ɝ] i [ɚ] no són una vocal més una r, sinó una sola vocal acolorida per la r: tot el so es fa amb la llengua en posició de r. [ɝ] (Merriam-Webster \\ˈər\\) va en síl·laba tònica: bird [bɝd], her [hɝ], word [wɝd], turn [tɝn], learn [lɝn]. [ɚ] (\\ər\\) va en síl·laba àtona: better [ˈbɛtɚ], doctor [ˈdɑktɚ], sugar [ˈʃʊɡɚ], teacher [ˈtitʃɚ]. Una paraula pot tenir-ne totes dues: further [ˈfɝðɚ], murder [ˈmɝdɚ], burger [ˈbɝɡɚ].",
+     "En síl·laba tònica, er, ir, ur, or (després de w) i ear (davant de consonant) donen [ɝ]: her, bird, turn, word, learn. En síl·laba àtona, er, or, ar, ur donen [ɚ]: teacher, doctor, dollar, Saturday.",
+     "Després de les altres vocals, la r s'afegeix a una vocal normal. Merriam-Webster escriu aquestes combinacions \\är\\, \\ȯr\\, \\er\\, \\ir\\, \\u̇r\\ (vegeu la taula). Davant de r les vocals sonen una mica diferent, i molts americans pronuncien igual Mary, marry i merry: [ˈmɛri]."
+    ],
+    "table": {
+     "head": [
+      "AFI",
+      "Merriam-Webster",
+      "Paraules"
+     ]
+    },
+    "examples": [
+     [
+      "bird",
+      "ocell"
+     ],
+     [
+      "word",
+      "paraula"
+     ],
+     [
+      "better",
+      "millor"
+     ],
+     [
+      "doctor",
+      "metge"
+     ],
+     [
+      "further",
+      "més lluny"
+     ],
+     [
+      "car",
+      "cotxe"
+     ],
+     [
+      "door",
+      "porta"
+     ],
+     [
+      "here",
+      "aquí"
+     ],
+     [
+      "there",
+      "allà"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "consonants",
+   "title": "Приголосні General American",
+   "level": "B1",
+   "paragraphs": [
+    "Більшість англійських приголосних схожі на українські, але кількох звуків і звичок вимови треба навчитися окремо. Merriam-Webster пише приголосні звичайними літерами, і деякі з них означають не те, що в IPA: \\j\\ – це [dʒ], а \\y\\ – [j] (таблиця).",
+    "Придих. Глухі [p], [t], [k] на початку наголошеного складу вимовляються з легким видихом: pin [pʰɪn], time [tʰaɪm], cat [kʰæt]. Після s придиху немає: spin, stop, skin. Без придиху англійське pin звучить для американця як bin.",
+    "Флеп. Між голосними, коли наступний склад ненаголошений, t і d вимовляються як один швидкий удар язика [ɾ], майже як українське «р» з одним ударом: water [ˈwɔɾɚ], city [ˈsɪɾi], better [ˈbɛɾɚ], ladder [ˈlæɾɚ]. Тому в американців latter і ladder звучать однаково. Словники (і тренажер) пишуть тут [t] і [d]: [ˈwɔtɚ], [ˈsɪti].",
+    "Темне l. У кінці складу l «темне» [ɫ]: задня частина язика піднімається, як для «у»: feel [fiɫ], milk [mɪɫk], people [ˈpipəɫ]. На початку складу l світліше: light, leave.",
+    "Гортанна зупинка. Перед ненаголошеним [n] t часто стає коротким перехопленням голосу [ʔ]: button [ˈbʌʔn̩], mountain [ˈmaʊʔn̩]. Словники пишуть [ˈbʌtən].",
+    "І ще: [h] – легкий видих, а не хрипке «х» (hat, behind); [ŋ] у кінці слова – без [ɡ]: sing [sɪŋ], long [lɔŋ]; дзвінкі в кінці слова не оглушуються: bad [bæd] ≠ bat [bæt], dog [dɔɡ] ≠ dock [dɑk]; [w] – коротке «у» з округленими губами, а [v] – губно-зубний звук, і їх не можна плутати: west [wɛst] ≠ vest [vɛst], wine [waɪn] ≠ vine [vaɪn]."
+   ],
+   "table": {
+    "head": [
+     "IPA",
+     "Merriam-Webster",
+     "Слова"
+    ],
+    "rows": [
+     [
+      "[tʃ]",
+      "\\ch\\",
+      "chin, nature"
+     ],
+     [
+      "[dʒ]",
+      "\\j\\",
+      "job, gem, edge"
+     ],
+     [
+      "[ʃ]",
+      "\\sh\\",
+      "shy, mission"
+     ],
+     [
+      "[ʒ]",
+      "\\zh\\",
+      "vision, beige"
+     ],
+     [
+      "[θ]",
+      "\\th\\",
+      "thin, ether"
+     ],
+     [
+      "[ð]",
+      "\\t͟h\\",
+      "then, either"
+     ],
+     [
+      "[j]",
+      "\\y\\",
+      "yard, young"
+     ],
+     [
+      "[ŋ]",
+      "\\ŋ\\",
+      "sing, ink"
+     ],
+     [
+      "[h]",
+      "\\h\\",
+      "hat, ahead"
+     ],
+     [
+      "[w]",
+      "\\w\\",
+      "we, away"
+     ],
+     [
+      "[r]",
+      "\\r\\",
+      "red, car"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "water",
+     "вода"
+    ],
+    [
+     "city",
+     "місто"
+    ],
+    [
+     "milk",
+     "молоко"
+    ],
+    [
+     "button",
+     "ґудзик"
+    ],
+    [
+     "very, berry",
+     "дуже, ягода"
+    ],
+    [
+     "west, vest",
+     "захід, жилет"
+    ],
+    [
+     "sing",
+     "співати"
+    ],
+    [
+     "judge",
+     "суддя"
+    ]
+   ],
+   "ca": {
+    "title": "Les consonants del General American",
+    "paragraphs": [
+     "La majoria de consonants angleses s'assemblen a les catalanes, però alguns sons i hàbits s'han d'aprendre a part. Merriam-Webster escriu les consonants amb lletres corrents, i algunes no volen dir el mateix que a l'AFI: \\j\\ és [dʒ] i \\y\\ és [j] (vegeu la taula).",
+     "Aspiració. Les sordes [p], [t], [k] a començament de síl·laba tònica es pronuncien amb un petit buf d'aire: pin [pʰɪn], time [tʰaɪm], cat [kʰæt]. Després de s no n'hi ha: spin, stop, skin. Sense aspiració, a una orella americana el pin pronunciat a la catalana li sona com bin.",
+     "La t batuda (flap). Entre vocals, quan la síl·laba següent és àtona, la t i la d es pronuncien com un sol cop de llengua [ɾ], igual que la r de cara: water [ˈwɔɾɚ], city [ˈsɪɾi], better [ˈbɛɾɚ], ladder [ˈlæɾɚ]. Per això els americans pronuncien igual latter i ladder. Els diccionaris (i l'entrenador) hi escriuen [t] i [d]: [ˈwɔtɚ], [ˈsɪti].",
+     "La l fosca. A final de síl·laba la l és velaritzada [ɫ], amb la part de darrere de la llengua aixecada: feel [fiɫ], milk [mɪɫk], people [ˈpipəɫ]. El català central ja fa servir una l fosca (sal, molt), de manera que aquí ajuda; a començament de síl·laba l'anglès la fa més clara: light, leave.",
+     "L'oclusió glotal. Davant d'una [n] àtona, la t sovint es converteix en un tall breu de la veu [ʔ]: button [ˈbʌʔn̩], mountain [ˈmaʊʔn̩]. Els diccionaris escriuen [ˈbʌtən].",
+     "A més: la [h] es pronuncia sempre, com un buf suau, no com la j castellana (hat, behind); la [ŋ] final no porta [ɡ]: sing [sɪŋ], long [lɔŋ]; les sonores finals no s'ensordeixen, com sí que passa en català: bad [bæd] ≠ bat [bæt], dog [dɔɡ] ≠ dock [dɑk]; la [b] i la [v] són sons diferents (berry ≠ very, ban ≠ van), i la [v] es fa amb les dents de dalt sobre el llavi de baix; la [w] és una u breu amb els llavis arrodonits: west [wɛst] ≠ vest [vɛst]."
+    ],
+    "table": {
+     "head": [
+      "AFI",
+      "Merriam-Webster",
+      "Paraules"
+     ]
+    },
+    "examples": [
+     [
+      "water",
+      "aigua"
+     ],
+     [
+      "city",
+      "ciutat"
+     ],
+     [
+      "milk",
+      "llet"
+     ],
+     [
+      "button",
+      "botó"
+     ],
+     [
+      "very, berry",
+      "molt, baia"
+     ],
+     [
+      "west, vest",
+      "oest, armilla"
+     ],
+     [
+      "sing",
+      "cantar"
+     ],
+     [
+      "judge",
+      "jutge"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "stress",
+   "title": "Наголос: сила, висота, довжина, якість",
+   "level": "B1",
+   "paragraphs": [
+    "Наголошений склад в англійській виділяється одразу чотирма способами: він гучніший, вищий за тоном, довший, а його голосний – повний, не редукований. Ненаголошені склади тихі й короткі, а їхні голосні здебільшого зводяться до [ə], [ɪ] або [ɚ]: banana [bəˈnænə], about [əˈbaʊt], doctor [ˈdɑktɚ].",
+    "Розрізняють три рівні: основний наголос (ˈ), другорядний (ˌ) і ненаголошені склади. Другорядний наголос слабший за основний, але голосний у ньому повний, не [ə]: photograph [ˈfotəˌɡræf], understand [ˌʌndɚˈstænd], university [ˌjunəˈvɝsəti].",
+    "Знак наголосу ставиться перед наголошеним складом. Merriam-Webster використовує ті самі знаки ˈ і ˌ і ділить слово на склади дефісами: \\ˈfō-tə-ˌgraf\\, \\ˌyü-nə-ˈvər-sə-tē\\. Межу між складами словники проводять по-різному; у тренажері важить лише те, перед яким голосним стоїть знак.",
+    "Наголос змінює якість голосних: photograph [ˈfotəˌɡræf] – photography [fəˈtɑɡrəfi] – photographic [ˌfotəˈɡræfɪk]. Корінь той самий, але голосні, що втратили наголос, стали [ə], а ті, що його отримали, – повними.",
+    "Тому неправильний наголос заважає зрозуміти англійське слово більше, ніж неточний звук. На письмі наголос не позначається: учіть кожне слово разом із ним."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "IPA",
+     "Merriam-Webster"
+    ],
+    "rows": [
+     [
+      "photograph",
+      "[ˈfotəˌɡræf]",
+      "\\ˈfō-tə-ˌgraf\\"
+     ],
+     [
+      "photography",
+      "[fəˈtɑɡrəfi]",
+      "\\fə-ˈtä-grə-fē\\"
+     ],
+     [
+      "photographic",
+      "[ˌfotəˈɡræfɪk]",
+      "\\ˌfō-tə-ˈgra-fik\\"
+     ],
+     [
+      "banana",
+      "[bəˈnænə]",
+      "\\bə-ˈna-nə\\"
+     ],
+     [
+      "university",
+      "[ˌjunəˈvɝsəti]",
+      "\\ˌyü-nə-ˈvər-sə-tē\\"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "banana",
+     "банан"
+    ],
+    [
+     "photograph",
+     "знімок"
+    ],
+    [
+     "photography",
+     "фотографія (мистецтво)"
+    ],
+    [
+     "about",
+     "про, близько"
+    ],
+    [
+     "understand",
+     "розуміти"
+    ],
+    [
+     "university",
+     "університет"
+    ]
+   ],
+   "ca": {
+    "title": "L'accent: intensitat, to, durada i timbre",
+    "paragraphs": [
+     "En anglès la síl·laba tònica destaca de quatre maneres alhora: és més forta, més aguda, més llarga, i la seva vocal és plena, no reduïda. Les síl·labes àtones són fluixes i curtes, i les seves vocals es redueixen gairebé sempre a [ə], [ɪ] o [ɚ]: banana [bəˈnænə], about [əˈbaʊt], doctor [ˈdɑktɚ].",
+     "Es distingeixen tres nivells: accent principal (ˈ), accent secundari (ˌ) i síl·labes àtones. L'accent secundari és més feble que el principal, però la vocal hi és plena, no [ə]: photograph [ˈfotəˌɡræf], understand [ˌʌndɚˈstænd], university [ˌjunəˈvɝsəti].",
+     "La marca d'accent es posa davant de la síl·laba tònica. Merriam-Webster fa servir els mateixos signes ˈ i ˌ i separa les síl·labes amb guionets: \\ˈfō-tə-ˌgraf\\, \\ˌyü-nə-ˈvər-sə-tē\\. Cada diccionari talla les síl·labes a la seva manera; a l'entrenador només compta davant de quina vocal va la marca.",
+     "L'accent canvia el timbre de les vocals: photograph [ˈfotəˌɡræf] / photography [fəˈtɑɡrəfi] / photographic [ˌfotəˈɡræfɪk]. L'arrel és la mateixa, però les vocals que perden l'accent es tornen [ə] i les que el guanyen es fan plenes. El català central fa el mateix: casa [ˈkazə] / casar [kəˈza], porta [ˈpɔɾtə] / portar [puɾˈta]. El castellà, en canvi, manté les vocals iguals amb accent i sense (casa / casar), i per això els castellanoparlants han d'entrenar especialment la reducció.",
+     "Per això, en anglès, un accent mal posat dificulta més la comprensió que un so poc precís. L'ortografia no marca l'accent: apreneu cada paraula amb el seu."
+    ],
+    "table": {
+     "head": [
+      "Paraula",
+      "AFI",
+      "Merriam-Webster"
+     ]
+    },
+    "examples": [
+     [
+      "banana",
+      "plàtan"
+     ],
+     [
+      "photograph",
+      "fotografia"
+     ],
+     [
+      "photography",
+      "la fotografia (art)"
+     ],
+     [
+      "about",
+      "sobre, cap a"
+     ],
+     [
+      "understand",
+      "entendre"
+     ],
+     [
+      "university",
+      "universitat"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "noun-verb",
+   "title": "Наголос у двоскладових словах: іменник чи дієслово",
+   "level": "B1",
+   "paragraphs": [
+    "Більшість двоскладових іменників і прикметників мають наголос на першому складі: table [ˈtebəl], happy [ˈhæpi], window [ˈwɪndo]. Більшість двоскладових дієслів – на другому: begin [bɪˈɡɪn], decide [dɪˈsaɪd], forget [fɚˈɡɛt].",
+    "Тому чимало слів, однакових на письмі, вимовляються по-різному: як іменник – з наголосом на першому складі, як дієслово – на другому (таблиця). Ненаголошений склад дієслова часто має [ə] або [ɪ], а в іменнику на тому самому місці – другорядний наголос і повний голосний.",
+    "Винятки, які варто запам'ятати. Дієслова з наголосом на першому складі: travel [ˈtrævəl], study [ˈstʌdi], visit [ˈvɪzət], open [ˈopən], answer [ˈænsɚ], happen [ˈhæpən], listen [ˈlɪsən]. Іменники з наголосом на другому: police [pəˈlis], machine [məˈʃin], hotel [hoˈtɛl], idea [aɪˈdiə], mistake [məˈstek].",
+    "А деякі слова мають той самий наголос і як іменник, і як дієслово: control [kənˈtrol], respect [rɪˈspɛkt], report [rɪˈpɔrt], mistake; comment [ˈkɑˌmɛnt], promise [ˈprɑməs], visit."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Іменник",
+     "Дієслово"
+    ],
+    "rows": [
+     [
+      "record",
+      "[ˈrɛkɚd]",
+      "[rɪˈkɔrd]"
+     ],
+     [
+      "present",
+      "[ˈprɛzənt]",
+      "[prɪˈzɛnt]"
+     ],
+     [
+      "object",
+      "[ˈɑbdʒɪkt]",
+      "[əbˈdʒɛkt]"
+     ],
+     [
+      "import",
+      "[ˈɪmˌpɔrt]",
+      "[ɪmˈpɔrt]"
+     ],
+     [
+      "conduct",
+      "[ˈkɑnˌdʌkt]",
+      "[kənˈdʌkt]"
+     ],
+     [
+      "contrast",
+      "[ˈkɑnˌtræst]",
+      "[kənˈtræst]"
+     ],
+     [
+      "increase",
+      "[ˈɪnˌkris]",
+      "[ɪnˈkris]"
+     ],
+     [
+      "permit",
+      "[ˈpɝˌmɪt]",
+      "[pɚˈmɪt]"
+     ],
+     [
+      "project",
+      "[ˈprɑˌdʒɛkt]",
+      "[prəˈdʒɛkt]"
+     ],
+     [
+      "rebel",
+      "[ˈrɛbəl]",
+      "[rɪˈbɛl]"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "a record, to record",
+     "запис, записувати"
+    ],
+    [
+     "a present, to present",
+     "подарунок, представляти"
+    ],
+    [
+     "an object, to object",
+     "предмет, заперечувати"
+    ],
+    [
+     "police",
+     "поліція"
+    ],
+    [
+     "travel",
+     "подорожувати"
+    ],
+    [
+     "control",
+     "контроль; контролювати"
+    ]
+   ],
+   "ca": {
+    "title": "L'accent en paraules de dues síl·labes: nom o verb",
+    "paragraphs": [
+     "La majoria de noms i adjectius de dues síl·labes porten l'accent a la primera: table [ˈtebəl], happy [ˈhæpi], window [ˈwɪndo]. La majoria de verbs de dues síl·labes, a la segona: begin [bɪˈɡɪn], decide [dɪˈsaɪd], forget [fɚˈɡɛt].",
+     "Per això moltes paraules que s'escriuen igual es pronuncien diferent: com a nom, amb l'accent a la primera síl·laba; com a verb, a la segona (vegeu la taula). La síl·laba àtona del verb sovint té [ə] o [ɪ], mentre que el nom hi té un accent secundari i una vocal plena.",
+     "Excepcions que convé recordar. Verbs amb l'accent a la primera: travel [ˈtrævəl], study [ˈstʌdi], visit [ˈvɪzət], open [ˈopən], answer [ˈænsɚ], happen [ˈhæpən], listen [ˈlɪsən]. Noms amb l'accent a la segona: police [pəˈlis], machine [məˈʃin], hotel [hoˈtɛl], idea [aɪˈdiə], mistake [məˈstek].",
+     "I algunes paraules tenen el mateix accent com a nom i com a verb: control [kənˈtrol], respect [rɪˈspɛkt], report [rɪˈpɔrt], mistake; comment [ˈkɑˌmɛnt], promise [ˈprɑməs], visit."
+    ],
+    "table": {
+     "head": [
+      "Paraula",
+      "Nom",
+      "Verb"
+     ]
+    },
+    "examples": [
+     [
+      "a record, to record",
+      "un enregistrament, enregistrar"
+     ],
+     [
+      "a present, to present",
+      "un regal, presentar"
+     ],
+     [
+      "an object, to object",
+      "un objecte, objectar"
+     ],
+     [
+      "police",
+      "policia"
+     ],
+     [
+      "travel",
+      "viatjar"
+     ],
+     [
+      "control",
+      "control; controlar"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "suffixes",
+   "title": "Суфікси і наголос",
+   "level": "B2",
+   "paragraphs": [
+    "Суфікси поводяться з наголосом трьома способами. Нейтральні його не зсувають: -ness, -ment, -ful, -less, -er, -ly, -ing, -ize, найчастіше й -able: happy [ˈhæpi] → happiness [ˈhæpinəs], employ [ɪmˈplɔɪ] → employment [ɪmˈplɔɪmənt], care → careless.",
+    "Суфікси -ity, -ic, -ical, -ion (-tion, -sion), -ian, -ial, -ious переносять наголос на склад безпосередньо перед собою: possible [ˈpɑsəbəl] → possibility [ˌpɑsəˈbɪləti], economy [ɪˈkɑnəmi] → economic [ˌɛkəˈnɑmɪk], educate [ˈɛdʒəˌket] → education [ˌɛdʒəˈkeʃən], music [ˈmjuzɪk] → musician [mjuˈzɪʃən], politics [ˈpɑləˌtɪks] → political [pəˈlɪtɪkəl], electric [ɪˈlɛktrɪk] → electricity [ɪˌlɛkˈtrɪsəti].",
+    "Суфікси -ee, -eer, -ese, -ette, -ique забирають наголос на себе: employee [ɪmˌplɔɪˈi], engineer [ˌɛndʒəˈnɪr], volunteer [ˌvɑlənˈtɪr], Japanese [ˌdʒæpəˈniz], cigarette [ˌsɪɡəˈrɛt], technique [tɛkˈnik].",
+    "Дієслова на -ate з трьох і більше складів мають наголос за два склади до суфікса, а сам -ate отримує другорядний наголос і повне [e]: educate [ˈɛdʒəˌket], communicate [kəˈmjunəˌket], operate [ˈɑpəˌret].",
+    "Коли наголос переходить, змінюються й голосні: у history [ˈhɪstəri] o звучить як [ə], а в historic [hɪˈstɔrɪk] – як наголошене [ɔ]; у photograph [ˈfotəˌɡræf] перше o – [o], а в photographer [fəˈtɑɡrəfɚ] – [ə]."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Похідне слово"
+    ],
+    "rows": [
+     [
+      "possible [ˈpɑsəbəl]",
+      "possibility [ˌpɑsəˈbɪləti]"
+     ],
+     [
+      "economy [ɪˈkɑnəmi]",
+      "economic [ˌɛkəˈnɑmɪk]"
+     ],
+     [
+      "educate [ˈɛdʒəˌket]",
+      "education [ˌɛdʒəˈkeʃən]"
+     ],
+     [
+      "music [ˈmjuzɪk]",
+      "musician [mjuˈzɪʃən]"
+     ],
+     [
+      "history [ˈhɪstəri]",
+      "historic [hɪˈstɔrɪk]"
+     ],
+     [
+      "photograph [ˈfotəˌɡræf]",
+      "photographer [fəˈtɑɡrəfɚ]"
+     ],
+     [
+      "employ [ɪmˈplɔɪ]",
+      "employee [ɪmˌplɔɪˈi]"
+     ],
+     [
+      "Japan [dʒəˈpæn]",
+      "Japanese [ˌdʒæpəˈniz]"
+     ],
+     [
+      "happy [ˈhæpi]",
+      "happiness [ˈhæpinəs]"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "possibility",
+     "можливість"
+    ],
+    [
+     "education",
+     "освіта"
+    ],
+    [
+     "musician",
+     "музикант"
+    ],
+    [
+     "engineer",
+     "інженер"
+    ],
+    [
+     "Japanese",
+     "японський"
+    ],
+    [
+     "happiness",
+     "щастя"
+    ]
+   ],
+   "ca": {
+    "title": "Els sufixos i l'accent",
+    "paragraphs": [
+     "Els sufixos tracten l'accent de tres maneres. Els neutres no el mouen: -ness, -ment, -ful, -less, -er, -ly, -ing, -ize i, gairebé sempre, -able: happy [ˈhæpi] → happiness [ˈhæpinəs], employ [ɪmˈplɔɪ] → employment [ɪmˈplɔɪmənt], care → careless.",
+     "Els sufixos -ity, -ic, -ical, -ion (-tion, -sion), -ian, -ial, -ious porten l'accent a la síl·laba just anterior: possible [ˈpɑsəbəl] → possibility [ˌpɑsəˈbɪləti], economy [ɪˈkɑnəmi] → economic [ˌɛkəˈnɑmɪk], educate [ˈɛdʒəˌket] → education [ˌɛdʒəˈkeʃən], music [ˈmjuzɪk] → musician [mjuˈzɪʃən], politics [ˈpɑləˌtɪks] → political [pəˈlɪtɪkəl], electric [ɪˈlɛktrɪk] → electricity [ɪˌlɛkˈtrɪsəti].",
+     "Els sufixos -ee, -eer, -ese, -ette, -ique s'emporten l'accent: employee [ɪmˌplɔɪˈi], engineer [ˌɛndʒəˈnɪr], volunteer [ˌvɑlənˈtɪr], Japanese [ˌdʒæpəˈniz], cigarette [ˌsɪɡəˈrɛt], technique [tɛkˈnik]. El català fa una cosa semblant amb -és: Japó, japonès.",
+     "Els verbs en -ate de tres síl·labes o més porten l'accent dues síl·labes abans del sufix, i -ate rep un accent secundari amb una [e] plena: educate [ˈɛdʒəˌket], communicate [kəˈmjunəˌket], operate [ˈɑpəˌret].",
+     "Quan l'accent es desplaça, també canvien les vocals: a history [ˈhɪstəri] la o sona [ə], i a historic [hɪˈstɔrɪk] és una [ɔ] tònica; a photograph [ˈfotəˌɡræf] la primera o és [o], i a photographer [fəˈtɑɡrəfɚ], [ə]."
+    ],
+    "table": {
+     "head": [
+      "Paraula",
+      "Derivat"
+     ]
+    },
+    "examples": [
+     [
+      "possibility",
+      "possibilitat"
+     ],
+     [
+      "education",
+      "educació"
+     ],
+     [
+      "musician",
+      "músic"
+     ],
+     [
+      "engineer",
+      "enginyer"
+     ],
+     [
+      "Japanese",
+      "japonès"
+     ],
+     [
+      "happiness",
+      "felicitat"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "compounds",
+   "title": "Складні слова і другорядний наголос",
+   "level": "B2",
+   "paragraphs": [
+    "У складних іменниках основний наголос падає на першу частину, а друга отримує другорядний: blackboard [ˈblækˌbɔrd], greenhouse [ˈɡrinˌhaʊs], bedroom [ˈbɛdˌrum], airport [ˈɛrˌpɔrt], football [ˈfʊtˌbɔl], toothbrush [ˈtuθˌbrʌʃ], hot dog [ˈhɑt ˌdɔɡ].",
+    "У словосполученні прикметника з іменником головний наголос – на іменнику, і він розрізняє значення: a blackboard – шкільна дошка, a black board – будь-яка чорна дошка; a greenhouse – теплиця, a green house – зелений будинок; the White House – Білий дім, a white house – білий будинок.",
+    "Складні дієслова та прикметники здебільшого мають основний наголос на другій частині: understand [ˌʌndɚˈstænd], overlook [ˌovɚˈlʊk], overcome [ˌovɚˈkʌm], second-hand [ˌsɛkəndˈhænd].",
+    "У довгих словах другорядний наголос зазвичай стоїть за два склади перед основним, і голосний у ньому повний: university [ˌjunəˈvɝsəti], conversation [ˌkɑnvɚˈseʃən], independent [ˌɪndəˈpɛndənt], recommend [ˌrɛkəˈmɛnd], Japanese [ˌdʒæpəˈniz].",
+    "Другорядний наголос легко пропустити, але без нього слово звучить неприродно: у [ˈblækˌbɔrd] друга частина не стає [bɚd], а в [ˌjunəˈvɝsəti] перший склад – повне [ju], не [jə]."
+   ],
+   "table": {
+    "head": [
+     "Складне слово",
+     "Словосполучення"
+    ],
+    "rows": [
+     [
+      "blackboard [ˈblækˌbɔrd]",
+      "black board [ˌblæk ˈbɔrd]"
+     ],
+     [
+      "greenhouse [ˈɡrinˌhaʊs]",
+      "green house [ˌɡrin ˈhaʊs]"
+     ],
+     [
+      "White House [ˈwaɪt ˌhaʊs]",
+      "white house [ˌwaɪt ˈhaʊs]"
+     ],
+     [
+      "hot dog [ˈhɑt ˌdɔɡ]",
+      "hot dog [ˌhɑt ˈdɔɡ]"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "blackboard",
+     "шкільна дошка"
+    ],
+    [
+     "greenhouse",
+     "теплиця"
+    ],
+    [
+     "bedroom",
+     "спальня"
+    ],
+    [
+     "airport",
+     "аеропорт"
+    ],
+    [
+     "conversation",
+     "розмова"
+    ],
+    [
+     "university",
+     "університет"
+    ]
+   ],
+   "ca": {
+    "title": "Paraules compostes i accent secundari",
+    "paragraphs": [
+     "En els noms compostos l'accent principal recau en la primera part, i la segona en rep un de secundari: blackboard [ˈblækˌbɔrd], greenhouse [ˈɡrinˌhaʊs], bedroom [ˈbɛdˌrum], airport [ˈɛrˌpɔrt], football [ˈfʊtˌbɔl], toothbrush [ˈtuθˌbrʌʃ], hot dog [ˈhɑt ˌdɔɡ].",
+     "En un sintagma d'adjectiu i nom, l'accent principal va al nom, i això canvia el significat: a blackboard és la pissarra de l'escola, a black board, qualsevol tauló negre; a greenhouse és un hivernacle, a green house, una casa verda; the White House és la Casa Blanca, a white house, una casa blanca qualsevol.",
+     "Els verbs i adjectius compostos solen portar l'accent principal a la segona part: understand [ˌʌndɚˈstænd], overlook [ˌovɚˈlʊk], overcome [ˌovɚˈkʌm], second-hand [ˌsɛkəndˈhænd].",
+     "En les paraules llargues l'accent secundari sol anar dues síl·labes abans del principal, i la seva vocal és plena: university [ˌjunəˈvɝsəti], conversation [ˌkɑnvɚˈseʃən], independent [ˌɪndəˈpɛndənt], recommend [ˌrɛkəˈmɛnd], Japanese [ˌdʒæpəˈniz]. El català també coneix l'accent secundari, per exemple en els adverbis en -ment: ràpidament [ˌrapiðəˈmen], on la primera a no es redueix.",
+     "L'accent secundari és fàcil de passar per alt, però sense ell la paraula sona estranya: a [ˈblækˌbɔrd] la segona part no es torna [bɚd], i a [ˌjunəˈvɝsəti] la primera síl·laba és una [ju] plena, no [jə]."
+    ],
+    "table": {
+     "head": [
+      "Paraula composta",
+      "Sintagma"
+     ]
+    },
+    "examples": [
+     [
+      "blackboard",
+      "pissarra"
+     ],
+     [
+      "greenhouse",
+      "hivernacle"
+     ],
+     [
+      "bedroom",
+      "dormitori"
+     ],
+     [
+      "airport",
+      "aeroport"
+     ],
+     [
+      "conversation",
+      "conversa"
+     ],
+     [
+      "university",
+      "universitat"
+     ]
+    ]
+   }
   }
  ],
  "conjugator": [

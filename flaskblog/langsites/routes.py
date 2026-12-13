@@ -7,8 +7,9 @@ from flask import (Blueprint, Response, abort, flash, jsonify, redirect, render_
 from flask_login import current_user, login_required
 from flask_sqlalchemy.pagination import Pagination
 
-from flaskblog import audiobooks, db, sites
+from flaskblog import audiobooks, db, features, sites
 from flaskblog.i18n import get_locale, gettext as _
+from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
                                  reading)
 from flaskblog.models import UserWord
@@ -570,6 +571,29 @@ def _summary(item):
     return sentence if len(sentence) <= 160 else sentence[:157].rsplit(' ', 1)[0] + '…'
 
 
+def _trainer_url(site, page, slug=None):
+    """The section's pronunciation trainer, from its phonetics pages, when it has one."""
+    if page != 'phonetics' or not features.enabled('phonetics_trainer') or not section_trainer.available(site.code):
+        return None
+    if slug is not None and slug not in section_trainer.data(site.code)['units']:
+        return None
+    return url_for('langsites.trainer_page', slug=site.slug, _anchor=slug)
+
+
+@langsites.route(_PREFIX + '/phonetics/trainer')
+def trainer_page(slug):
+    site = _section(slug)
+    if not features.enabled('phonetics_trainer') or not section_trainer.available(site.code):
+        abort(404)
+    units = section_trainer.units(site.code, get_locale())
+    return render_template('langsite_trainer.html', title=_('Тренажер вимови'), page_key='phonetics',
+                           page_name=_('Фонетика'), units=units,
+                           lesson_urls={unit['slug']: url_for('langsites.lesson', slug=site.slug, page='phonetics',
+                                                              number=unit['number']) for unit in units},
+                           per_round=section_trainer.QUESTIONS_PER_ROUND, setup=section_trainer.setup(site.code),
+                           **_common(site))
+
+
 @langsites.route(_PREFIX + '/<any({}):page>'.format(_LESSON_PAGES))
 def content_page(slug, page):
     site = _section(slug)
@@ -578,7 +602,7 @@ def content_page(slug, page):
     items = [dict(item, summary=_summary(item)) for item in content.get(page, ())]
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
                            items=items, explained_in=content.get('explained_in', 'uk'),
-                           **_common(site))
+                           trainer_url=_trainer_url(site, page), **_common(site))
 
 
 @langsites.route(_PREFIX + '/<any({}):page>/<int:number>'.format(_LESSON_PAGES))
@@ -593,4 +617,5 @@ def lesson(slug, page, number):
     item = items[number - 1]
     return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
                            page_key=page, page_name=name, item=item, items=items, number=number,
-                           explained_in=item['explained_in'], **_common(site))
+                           explained_in=item['explained_in'],
+                           trainer_url=_trainer_url(site, page, item.get('slug', '')), **_common(site))

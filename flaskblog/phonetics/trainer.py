@@ -33,6 +33,28 @@ from flaskblog.vocabulary import transcription
 TRAINER_FILE = os.path.join(service.DATA_DIR, 'trainer.json')
 QUESTIONS_PER_ROUND = 10
 
+# The on-screen keyboard: every symbol of Central Catalan transcriptions,
+# plain letters too, in rows of vowels, consonants and the stress mark
+# (tests check that every answer can be typed with them).
+KEYS = (
+    ('a', 'e', 'ɛ', 'ə', 'i', 'o', 'ɔ', 'u'),
+    ('p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v', 's', 'z', 'ʃ', 'ʒ', 'tʃ', 'dʒ', 'ts', 'dz',
+     'm', 'n', 'ɲ', 'ŋ', 'l', 'ʎ', 'r', 'ɾ', 'j', 'w', 'h', 'x', 'β', 'ð', 'ɣ'),
+    ('ˈ',),
+)
+# Typed on an ordinary keyboard: the help of the page lists them.
+SHORTCUTS = {'@': 'ə', 'E': 'ɛ', 'O': 'ɔ', 'R': 'ɾ', 'L': 'ʎ', 'N': 'ɲ', 'G': 'ŋ',
+             'S': 'ʃ', 'Z': 'ʒ', 'C': 'tʃ', 'J': 'dʒ', "'": 'ˈ', '’': 'ˈ'}
+
+
+def setup():
+    """The language settings of the page (partials/phonetics_trainer_body.html)."""
+    from flaskblog.i18n import gettext as _
+    return {'keys': KEYS, 'shortcuts': SHORTCUTS, 'voice': 'ca', 'nuclei': '[aəeɛiouɔ]', 'same': [],
+            'store': 'learn-catalan:phonetics-trainer:v1',
+            'no_voice': _('На цьому пристрої немає каталанського голосу, тому завдання на слух пропущено.'),
+            'help': _('Наголос ˈ ставиться перед наголошеним складом: [ˈkazə], [kəˈfɛ]. В односкладових словах його можна не писати. Дужки [ ] вводити не треба.')}
+
 _cache = {}
 
 

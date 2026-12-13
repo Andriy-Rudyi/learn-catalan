@@ -688,7 +688,9 @@ a.article-title:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.trainer-main {
+/* Room for a task only while a round runs: before it, the box is as
+   small as its one line and button. */
+.trainer-main.is-running {
   min-height: 16rem;
 }
 
@@ -814,10 +816,18 @@ a.article-title:hover {
 }
 
 .trainer-keys {
+  margin-top: .6rem;
+}
+
+/* One row of keys each for vowels, consonants and stress marks. */
+.trainer-key-row {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
   gap: .3rem;
-  margin-top: .6rem;
+}
+
+.trainer-key-row + .trainer-key-row {
+  margin-top: .45rem;
 }
 
 .trainer-key {

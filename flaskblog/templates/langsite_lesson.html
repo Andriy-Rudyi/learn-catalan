@@ -38,7 +38,7 @@
           <tr>
             <td class="ca-cell">
               <div class="d-flex align-items-start gap-2">
-                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ lang_site.code }}"
+                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ 'en-US' if lang_site.code == 'en' else lang_site.code }}"
                         aria-label="{{ _('Прослухати') }}">🔊</button>
                 <span lang="{{ lang_site.code }}">{{ original }}</span>
               </div>
@@ -48,6 +48,16 @@
         {% endfor %}
       </tbody>
     </table>
+  {% endif %}
+
+  {% if trainer_url %}
+    <div class="content-section trainer-cta mt-3">
+      <div>
+        <strong>{{ _('Перевірте себе') }}</strong>
+        <div class="small text-muted">{{ _('Вправи до цього уроку в тренажері вимови: відповіді перевіряються одразу.') }}</div>
+      </div>
+      <a class="btn btn-info" href="{{ trainer_url }}">{{ _('Тренуватися') }}</a>
+    </div>
   {% endif %}
 
   <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">

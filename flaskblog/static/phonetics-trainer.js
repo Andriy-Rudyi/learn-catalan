@@ -1,10 +1,17 @@
-/* /phonetics/trainer: rounds of self-checking pronunciation tasks
- * (flaskblog/phonetics/trainer.py builds them from the lessons).
+/* /phonetics/trainer and /<section>/phonetics/trainer: rounds of
+ * self-checking pronunciation tasks (flaskblog/phonetics/trainer.py and
+ * flaskblog/langsites/trainer.py build them from the lessons).
+ *
+ * The language comes from the page's config: the on-screen keys (every
+ * symbol of the answers, plain letters too), the keyboard shortcuts, the
+ * voice, the vowels that make a syllable and the spellings of a symbol
+ * that count as the same answer (English e = eɪ). Without them it is the
+ * Catalan trainer.
  *
  * Task types: transcribe (word -> IPA, typed with the on-screen IPA keys),
  * spell (IPA -> word), sound (how is the marked letter pronounced), stress
  * (click the stressed syllable), spelling (how is [ipa] written) and listen
- * (which word did the device say; skipped without a Catalan voice).
+ * (which word did the device say; skipped without a voice of the language).
  * Everything is drawn with textContent. The best score of every unit stays
  * in this browser (localStorage).
  */
@@ -15,12 +22,19 @@
   if (!configNode) { return; }
   var config = JSON.parse(configNode.textContent);
   var S = config.strings;
-  var STORE = 'learn-catalan:phonetics-trainer:v1';
+  var STORE = config.store || 'learn-catalan:phonetics-trainer:v1';
   var main = document.getElementById('trainer-main');
-  var NUCLEI = /[aəeɛiouɔ]/g;
-  var KEYS = ['ə', 'ɛ', 'ɔ', 'ɾ', 'r', 'ʎ', 'ɲ', 'ŋ', 'ʃ', 'ʒ', 'tʃ', 'dʒ', 'dz', 'ɡ', 'j', 'w', 'z', 'ˈ'];
-  var SHORTCUTS = { '@': 'ə', 'E': 'ɛ', 'O': 'ɔ', 'R': 'ɾ', 'L': 'ʎ', 'N': 'ɲ', 'G': 'ŋ',
-                    'S': 'ʃ', 'Z': 'ʒ', 'C': 'tʃ', 'J': 'dʒ', "'": 'ˈ', '’': 'ˈ' };
+  var VOICE = config.voice || 'ca';
+  var WORD_LANG = VOICE.split('-')[0];
+  // A syllable is a vowel or a diphthong (listed first, so that it counts once).
+  var NUCLEI = new RegExp(config.nuclei || '[aəeɛiouɔ]', 'g');
+  // The on-screen keys, in rows: vowels, consonants, stress marks.
+  var KEYS = config.keys;
+  var SHORTCUTS = config.shortcuts || { '@': 'ə', 'E': 'ɛ', 'O': 'ɔ', 'R': 'ɾ', 'L': 'ʎ', 'N': 'ɲ', 'G': 'ŋ',
+                                        'S': 'ʃ', 'Z': 'ʒ', 'C': 'tʃ', 'J': 'dʒ', "'": 'ˈ', '’': 'ˈ' };
+  // [written, counted as]: other notations of the same sounds, applied in order.
+  var SAME = (config.same || []).map(function (pair) { return [new RegExp(pair[0], 'g'), pair[1]]; });
+  var SHORTCUT_KEYS = new RegExp('[' + Object.keys(SHORTCUTS).join('').replace(/[\]\\^-]/g, '\\$&') + ']', 'g');
 
   var units = {};
   config.units.forEach(function (unit) { units[unit.slug] = unit; });
@@ -67,11 +81,11 @@
     });
   }
 
-  // -- Catalan voice (the same choice as speak.js) -------------------------------------------
-  function hasCatalanVoice() {
+  // -- a voice of the language (the same choice as speak.js) ----------------------------------
+  function hasVoice() {
     if (!('speechSynthesis' in window)) { return false; }
     return window.speechSynthesis.getVoices().some(function (voice) {
-      return voice.lang && voice.lang.toLowerCase().replace('_', '-').indexOf('ca') === 0;
+      return voice.lang && voice.lang.toLowerCase().replace('_', '-').indexOf(WORD_LANG) === 0;
     });
   }
   if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
@@ -80,18 +94,21 @@
     var button = el('button', 'btn-speak', '🔊');
     button.type = 'button';
     button.setAttribute('data-say', text);
+    if (VOICE !== 'ca') { button.setAttribute('data-lang', VOICE); }
     button.setAttribute('aria-label', S.play + ': ' + text);
     return button;
   }
 
   // -- checking ----------------------------------------------------------------------------------
   function cleanIpa(text) {
-    return (text || '').normalize('NFC').trim()
+    var clean = (text || '').normalize('NFC').trim()
       .replace(/[\[\]\/.]/g, '')
       .replace(/[͜͡]/g, '')          // tie bars
       .replace(/g/g, 'ɡ').replace(/ʧ/g, 'tʃ').replace(/ʤ/g, 'dʒ').replace(/ʣ/g, 'dz')
-      .replace(/[@EORLNGSZCJ’'`]/g, function (c) { return SHORTCUTS[c] || 'ˈ'; }).replace(/ː/g, '')
+      .replace(/`/g, "'").replace(SHORTCUT_KEYS, function (c) { return SHORTCUTS[c]; }).replace(/ː/g, '')
       .replace(/\s+/g, ' ');
+    SAME.forEach(function (pair) { clean = clean.replace(pair[0], pair[1]); });
+    return clean;
   }
 
   // Monosyllables need no stress mark: drop it there, keep it elsewhere.
@@ -101,17 +118,31 @@
     }).join(' ');
   }
 
+  // Which syllable each stress mark is on ("ˈ0ˌ2"), wherever it was typed
+  // between the vowels: [ˈsʌˌspɛkt] and [ˈsʌsˌpɛkt] are the same answer.
+  function stressPattern(ipa) {
+    var out = '';
+    var count = 0;
+    stressNeeded(ipa).replace(NUCLEI, '#').split('').forEach(function (c) {
+      if (c === '#') { count += 1; } else if (c === 'ˈ' || c === 'ˌ') { out += c + count; }
+    });
+    return out;
+  }
+
   function checkIpa(input, answer) {
     var given = cleanIpa(input);
     var right = cleanIpa(answer);
     var flat = function (s) { return s.replace(/[ˈˌ\s]/g, ''); };
     if (flat(given) !== flat(right)) { return 'no'; }
-    var g = stressNeeded(given).replace(/\s/g, '');
-    var r = stressNeeded(right).replace(/\s/g, '');
+    var g = stressPattern(given);
+    var r = stressPattern(right);
     if (g === r) { return 'ok'; }
     if (r.indexOf('ˈ') >= 0 && g.indexOf('ˈ') < 0) { return 'noStress'; }
+    var primary = function (p) { return p.replace(/ˌ\d+/g, ''); };
+    if (primary(g) === primary(r)) { return r.indexOf('ˌ') >= 0 ? 'noSecondary' : 'extraSecondary'; }
     return 'badStress';
   }
+
 
   function cleanWord(text) {
     return (text || '').normalize('NFC').trim().toLowerCase()
@@ -131,7 +162,7 @@
   }
 
   function start(unitKey) {
-    var voice = hasCatalanVoice();
+    var voice = hasVoice();
     var all = tasksOf(unitKey);
     var usable = all.filter(function (item) { return voice || item.task.type !== 'listen'; });
     round = {
@@ -144,6 +175,7 @@
     document.querySelectorAll('.trainer-unit').forEach(function (button) {
       button.classList.toggle('active', button.getAttribute('data-unit') === unitKey);
     });
+    main.classList.add('is-running');
     show();
     main.scrollIntoView({ block: 'nearest' });
   }
@@ -223,7 +255,7 @@
     input.autocomplete = 'off';
     input.setAttribute('autocapitalize', 'off');
     input.spellcheck = false;
-    if (ipa) { input.setAttribute('lang', 'und-fonipa'); } else { input.setAttribute('lang', 'ca'); }
+    if (ipa) { input.setAttribute('lang', 'und-fonipa'); } else { input.setAttribute('lang', WORD_LANG); }
     var button = el('button', 'btn btn-info', S.check);
     button.type = 'submit';
     var row = el('div', 'trainer-input-row');
@@ -269,13 +301,18 @@
 
   function keyboard(input) {
     var box = el('div', 'trainer-keys');
-    KEYS.forEach(function (symbol) {
-      var key = el('button', 'trainer-key ipa', symbol);
-      key.type = 'button';
-      key.addEventListener('mousedown', function (event) { event.preventDefault(); });
-      key.addEventListener('click', function () { insert(input, symbol); input.focus(); });
-      box.appendChild(key);
+    KEYS.forEach(function (group) {
+      var row = el('div', 'trainer-key-row');
+      group.forEach(function (symbol) {
+        var key = el('button', 'trainer-key ipa', symbol);
+        key.type = 'button';
+        key.addEventListener('mousedown', function (event) { event.preventDefault(); });
+        key.addEventListener('click', function () { insert(input, symbol); input.focus(); });
+        row.appendChild(key);
+      });
+      box.appendChild(row);
     });
+    var last = box.lastChild;
     var erase = el('button', 'trainer-key trainer-key-wide', '⌫');
     erase.type = 'button';
     erase.setAttribute('aria-label', S.erase);
@@ -287,7 +324,7 @@
       input.setSelectionRange(start, start);
       input.focus();
     });
-    box.appendChild(erase);
+    last.appendChild(erase);
     return box;
   }
 
