@@ -31,7 +31,7 @@ FEATURES = (
     Feature('reader', 'READER', 'Текст', 'Сторінка /text: будь-який текст, кожне слово клікабельне.'),
     Feature('reading', 'READING', 'Читання', 'Книжки й сцени (/reading) і пункт меню.'),
     Feature('course_c1', 'COURSE_C1', 'Курс C1/C2', 'Сторінки курсу (/c1) і пункт меню.'),
-    Feature('phonetics_trainer', 'PHONETICS_TRAINER', 'Тренажер вимови', 'Сторінка /phonetics/trainer і посилання на неї.'),
+    Feature('phonetics_trainer', 'PHONETICS_TRAINER', 'Тренажер вимови', 'Сторінки /phonetics/trainer і /<розділ>/phonetics/trainer (англійська) і посилання на них.'),
     Feature('faq', 'SHOW_FAQ', 'FAQ', 'Сторінка /faq, пункт меню і посилання на неї.'),
     Feature('senses', 'SENSES', 'Значення слів', 'Кілька значень слова на його сторінці й в API; вимкнено — один переклад.'),
     Feature('transcription', 'TRANSCRIPTION', 'Транскрипція', 'Вимова словами (МФА і кирилиця) на сторінках слів і в панелі слова.'),

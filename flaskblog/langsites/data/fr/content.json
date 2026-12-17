@@ -51,7 +51,107 @@
      "Je bois de l'eau.",
      "Я п'ю воду."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els articles",
+    "paragraphs": [
+     "El francès té dos gèneres, masculí i femení, i davant del substantiu gairebé sempre hi ha un article, com en català.",
+     "Articles definits: le (masc.), la (fem.), l' (davant de vocal o h muda), les (plural). Indefinits: un, une, des.",
+     "L'article partitiu du, de la, de l' s'usa amb el que no es compta: du pain, de l'eau. El català no en té: diem «menjo pa», però en francès cal dir je mange du pain."
+    ],
+    "table": {
+     "head": [
+      "",
+      "Masculí",
+      "Femení",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Definit",
+       "le / l'",
+       "la / l'",
+       "les"
+      ],
+      [
+       "Indefinit",
+       "un",
+       "une",
+       "des"
+      ],
+      [
+       "Partitiu",
+       "du / de l'",
+       "de la / de l'",
+       "des"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "le livre, la table, l'ami",
+      "el llibre, la taula, l'amic"
+     ],
+     [
+      "un café et des croissants",
+      "un cafè i uns croissants"
+     ],
+     [
+      "Je bois de l'eau.",
+      "Bec aigua."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los artículos",
+    "paragraphs": [
+     "El francés tiene dos géneros, masculino y femenino, y delante del sustantivo casi siempre hay un artículo, como en español.",
+     "Artículos definidos: le (masc.), la (fem.), l' (delante de vocal o h muda), les (plural). Indefinidos: un, une, des.",
+     "El artículo partitivo du, de la, de l' se usa con lo que no se cuenta: du pain, de l'eau. El español no lo tiene: decimos «como pan», pero en francés hay que decir je mange du pain."
+    ],
+    "table": {
+     "head": [
+      "",
+      "Masculino",
+      "Femenino",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Definido",
+       "le / l'",
+       "la / l'",
+       "les"
+      ],
+      [
+       "Indefinido",
+       "un",
+       "une",
+       "des"
+      ],
+      [
+       "Partitivo",
+       "du / de l'",
+       "de la / de l'",
+       "des"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "le livre, la table, l'ami",
+      "el libro, la mesa, el amigo"
+     ],
+     [
+      "un café et des croissants",
+      "un café y unos cruasanes"
+     ],
+     [
+      "Je bois de l'eau.",
+      "Bebo agua."
+     ]
+    ]
+   }
   },
   {
    "title": "Заперечення ne … pas",
@@ -72,7 +172,47 @@
      "Ce n'est pas grave.",
      "Нічого страшного."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "La negació ne … pas",
+    "paragraphs": [
+     "La negació té dues parts al voltant del verb: ne davant i pas darrere. Davant de vocal, ne es redueix a n'. A la llengua parlada, ne sovint es deixa caure. És semblant al «no... pas» del català: no ho sé pas."
+    ],
+    "examples": [
+     [
+      "Je ne parle pas allemand.",
+      "No parlo alemany."
+     ],
+     [
+      "Il n'aime pas le café.",
+      "No li agrada el cafè."
+     ],
+     [
+      "Ce n'est pas grave.",
+      "No és greu."
+     ]
+    ]
+   },
+   "es": {
+    "title": "La negación ne … pas",
+    "paragraphs": [
+     "La negación tiene dos partes alrededor del verbo: ne delante y pas detrás. Delante de vocal, ne se reduce a n'. En la lengua hablada, ne a menudo desaparece. El español solo usa «no» delante del verbo, así que no olvides el pas."
+    ],
+    "examples": [
+     [
+      "Je ne parle pas allemand.",
+      "No hablo alemán."
+     ],
+     [
+      "Il n'aime pas le café.",
+      "No le gusta el café."
+     ],
+     [
+      "Ce n'est pas grave.",
+      "No es grave."
+     ]
+    ]
+   }
   },
   {
    "title": "Дієслова 1-ї групи на -er",
@@ -114,6 +254,82 @@
       "parlent"
      ]
     ]
+   },
+   "ca": {
+    "title": "Verbs del primer grup en -er",
+    "paragraphs": [
+     "El grup més gran de verbs francesos acaba en -er i es conjuga igual, com els verbs catalans en -ar. Les terminacions -e, -es, -ent sonen igual: no es pronuncien."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler"
+     ],
+     "rows": [
+      [
+       "je",
+       "parle"
+      ],
+      [
+       "tu",
+       "parles"
+      ],
+      [
+       "il / elle / on",
+       "parle"
+      ],
+      [
+       "nous",
+       "parlons"
+      ],
+      [
+       "vous",
+       "parlez"
+      ],
+      [
+       "ils / elles",
+       "parlent"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "Verbos del primer grupo en -er",
+    "paragraphs": [
+     "El grupo más grande de verbos franceses termina en -er y se conjuga igual, como los verbos españoles en -ar. Las terminaciones -e, -es, -ent suenan igual: no se pronuncian."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler"
+     ],
+     "rows": [
+      [
+       "je",
+       "parle"
+      ],
+      [
+       "tu",
+       "parles"
+      ],
+      [
+       "il / elle / on",
+       "parle"
+      ],
+      [
+       "nous",
+       "parlons"
+      ],
+      [
+       "vous",
+       "parlez"
+      ],
+      [
+       "ils / elles",
+       "parlent"
+      ]
+     ]
+    }
    }
   },
   {
@@ -201,7 +417,171 @@
      "Vous avez raison.",
      "Ви маєте рацію."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els verbs être i avoir en present",
+    "summary": "Aprendràs a fer servir être i avoir, els verbs francesos més importants, per descriure coses i expressar estats.",
+    "paragraphs": [
+     "Els verbs être i avoir són els més importants del francès, perquè s'usen sols i també per formar els temps compostos. Són irregulars, i per això cal aprendre de memòria les seves formes de present.",
+     "Être vol dir «ser» o «estar»: el francès no distingeix aquests dos verbs, i amb être es descriuen persones o coses, la nacionalitat, la professió i l'estat. L'edat s'expressa amb avoir, com en català: j'ai vingt ans (tinc vint anys). Avoir vol dir «tenir» i indica possessió.",
+     "En francès, el pronom subjecte no es pot ometre com en català: cal dir je suis, no només suis. Fixa't també en l'enllaç dels sons entre el pronom i les formes verbals que comencen per vocal: vous_êtes, ils_ont."
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "Être",
+      "Avoir"
+     ],
+     "rows": [
+      [
+       "Je",
+       "suis",
+       "ai"
+      ],
+      [
+       "Tu",
+       "es",
+       "as"
+      ],
+      [
+       "Il / Elle",
+       "est",
+       "a"
+      ],
+      [
+       "Nous",
+       "sommes",
+       "avons"
+      ],
+      [
+       "Vous",
+       "êtes",
+       "avez"
+      ],
+      [
+       "Ils / Elles",
+       "sont",
+       "ont"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je suis étudiant.",
+      "Sóc estudiant."
+     ],
+     [
+      "Tu es fatigué.",
+      "Estàs cansat."
+     ],
+     [
+      "Il est médecin.",
+      "És metge."
+     ],
+     [
+      "Nous sommes contents.",
+      "Estem contents."
+     ],
+     [
+      "J'ai une voiture.",
+      "Tinc cotxe."
+     ],
+     [
+      "Tu as un chat.",
+      "Tens un gat."
+     ],
+     [
+      "Elle a vingt ans.",
+      "Té vint anys."
+     ],
+     [
+      "Vous avez raison.",
+      "Té raó."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los verbos être y avoir en presente",
+    "summary": "Aprenderás a usar être y avoir, los verbos franceses más importantes, para describir cosas y expresar estados.",
+    "paragraphs": [
+     "Los verbos être y avoir son los más importantes del francés, porque se usan solos y también para formar los tiempos compuestos. Son irregulares, así que hay que aprender de memoria sus formas de presente.",
+     "Être significa «ser» o «estar»: el francés no distingue estos dos verbos, y con être se describen personas o cosas, la nacionalidad, la profesión y el estado. La edad se expresa con avoir, como en español: j'ai vingt ans (tengo veinte años). Avoir significa «tener» e indica posesión.",
+     "En francés el pronombre sujeto no se puede omitir como en español: hay que decir je suis, no solo suis. Fíjate también en el enlace de los sonidos entre el pronombre y las formas verbales que empiezan por vocal: vous_êtes, ils_ont."
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "Être",
+      "Avoir"
+     ],
+     "rows": [
+      [
+       "Je",
+       "suis",
+       "ai"
+      ],
+      [
+       "Tu",
+       "es",
+       "as"
+      ],
+      [
+       "Il / Elle",
+       "est",
+       "a"
+      ],
+      [
+       "Nous",
+       "sommes",
+       "avons"
+      ],
+      [
+       "Vous",
+       "êtes",
+       "avez"
+      ],
+      [
+       "Ils / Elles",
+       "sont",
+       "ont"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je suis étudiant.",
+      "Soy estudiante."
+     ],
+     [
+      "Tu es fatigué.",
+      "Estás cansado."
+     ],
+     [
+      "Il est médecin.",
+      "Es médico."
+     ],
+     [
+      "Nous sommes contents.",
+      "Estamos contentos."
+     ],
+     [
+      "J'ai une voiture.",
+      "Tengo coche."
+     ],
+     [
+      "Tu as un chat.",
+      "Tienes un gato."
+     ],
+     [
+      "Elle a vingt ans.",
+      "Tiene veinte años."
+     ],
+     [
+      "Vous avez raison.",
+      "Tiene razón."
+     ]
+    ]
+   }
   },
   {
    "title": "Множина іменників та прикметників",
@@ -270,7 +650,135 @@
      "Ce sont des travaux difficiles.",
      "Це складні роботи."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El plural dels substantius i dels adjectius",
+    "summary": "Aprendràs a formar el plural dels substantius i adjectius francesos i a fer-los concordar.",
+    "paragraphs": [
+     "En francès, el plural dels substantius i dels adjectius normalment es forma afegint una s al singular, com en català. Però aquesta s gairebé mai no es pronuncia, de manera que d'oïda el plural sovint sona igual que el singular: la diferència la marca l'article o el pronom (le livre, les livres).",
+     "Els substantius i adjectius acabats en s, x o z en singular no canvien en plural. Les paraules en -al fan normalment -aux (un journal, des journaux), i les acabades en -eau i -eu afegeixen x (un chapeau, des chapeaux). Les excepcions s'han d'aprendre: un bal, des bals.",
+     "Els adjectius en plural també concorden amb el substantiu: prenen una s, i si l'adjectiu es refereix a diversos substantius de gènere diferent, preval el masculí plural, com en català."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Regla"
+     ],
+     "rows": [
+      [
+       "un livre",
+       "des livres",
+       "s'afegeix -s"
+      ],
+      [
+       "un prix",
+       "des prix",
+       "-s, -x, -z no canvien"
+      ],
+      [
+       "un journal",
+       "des journaux",
+       "-al passa a -aux"
+      ],
+      [
+       "un chapeau",
+       "des chapeaux",
+       "-eau, -eu afegeixen -x"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est un livre intéressant.",
+      "És un llibre interessant."
+     ],
+     [
+      "Ce sont des livres intéressants.",
+      "Són uns llibres interessants."
+     ],
+     [
+      "La fille est grande.",
+      "La noia és alta."
+     ],
+     [
+      "Les filles sont grandes.",
+      "Les noies són altes."
+     ],
+     [
+      "C'est un travail difficile.",
+      "És una feina difícil."
+     ],
+     [
+      "Ce sont des travaux difficiles.",
+      "Són unes feines difícils."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El plural de los sustantivos y los adjetivos",
+    "summary": "Aprenderás a formar el plural de los sustantivos y adjetivos franceses y a hacerlos concordar.",
+    "paragraphs": [
+     "En francés, el plural de los sustantivos y los adjetivos normalmente se forma añadiendo una s al singular, como en español. Pero esa s casi nunca se pronuncia, así que de oído el plural a menudo suena igual que el singular: la diferencia la marca el artículo o el pronombre (le livre, les livres).",
+     "Los sustantivos y adjetivos terminados en s, x o z en singular no cambian en plural. Las palabras en -al suelen hacer -aux (un journal, des journaux), y las terminadas en -eau y -eu añaden x (un chapeau, des chapeaux). Las excepciones hay que aprenderlas: un bal, des bals.",
+     "Los adjetivos en plural también concuerdan con el sustantivo: toman una s, y si el adjetivo se refiere a varios sustantivos de distinto género, prevalece el masculino plural, como en español."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Regla"
+     ],
+     "rows": [
+      [
+       "un livre",
+       "des livres",
+       "se añade -s"
+      ],
+      [
+       "un prix",
+       "des prix",
+       "-s, -x, -z no cambian"
+      ],
+      [
+       "un journal",
+       "des journaux",
+       "-al pasa a -aux"
+      ],
+      [
+       "un chapeau",
+       "des chapeaux",
+       "-eau, -eu añaden -x"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est un livre intéressant.",
+      "Es un libro interesante."
+     ],
+     [
+      "Ce sont des livres intéressants.",
+      "Son unos libros interesantes."
+     ],
+     [
+      "La fille est grande.",
+      "La chica es alta."
+     ],
+     [
+      "Les filles sont grandes.",
+      "Las chicas son altas."
+     ],
+     [
+      "C'est un travail difficile.",
+      "Es un trabajo difícil."
+     ],
+     [
+      "Ce sont des travaux difficiles.",
+      "Son unos trabajos difíciles."
+     ]
+    ]
+   }
   },
   {
    "title": "Прикметники: узгодження та місце в реченні",
@@ -339,7 +847,135 @@
      "C'est un livre intéressant.",
      "Це цікава книга."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els adjectius: concordança i lloc a la frase",
+    "summary": "Aprendràs a fer concordar els adjectius francesos en gènere i nombre i a col·locar-los bé a la frase.",
+    "paragraphs": [
+     "En francès, els adjectius concorden en gènere i nombre amb el substantiu, com en català. La regla general: per formar el femení s'afegeix una e al masculí, i per al plural, una s. Si l'adjectiu masculí ja acaba en e, el femení no canvia.",
+     "La majoria d'adjectius francesos van darrere del substantiu, per exemple els de color, forma o nacionalitat. Però un grup petit d'adjectius molt freqüents va sempre davant: els que indiquen mida, edat, bellesa i quantitat (grand, petit, jeune, vieux, beau, bon).",
+     "Alguns adjectius tenen una forma masculina especial davant de substantius que comencen per vocal o h muda: beau passa a bel, nouveau a nouvel i vieux a vieil, perquè la pronúncia sigui més fluida."
+    ],
+    "table": {
+     "head": [
+      "Masculí",
+      "Femení",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "petit",
+       "petite",
+       "petit / petita"
+      ],
+      [
+       "grand",
+       "grande",
+       "gran"
+      ],
+      [
+       "content",
+       "contente",
+       "content / contenta"
+      ],
+      [
+       "français",
+       "française",
+       "francès / francesa"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est une grande maison.",
+      "És una casa gran."
+     ],
+     [
+      "Il a une petite voiture.",
+      "Té un cotxe petit."
+     ],
+     [
+      "C'est un homme intelligent.",
+      "És un home intel·ligent."
+     ],
+     [
+      "C'est une belle fleur.",
+      "És una flor bonica."
+     ],
+     [
+      "J'aime le vin rouge.",
+      "M'agrada el vi negre."
+     ],
+     [
+      "C'est un livre intéressant.",
+      "És un llibre interessant."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los adjetivos: concordancia y lugar en la frase",
+    "summary": "Aprenderás a hacer concordar los adjetivos franceses en género y número y a colocarlos bien en la frase.",
+    "paragraphs": [
+     "En francés, los adjetivos concuerdan en género y número con el sustantivo, como en español. La regla general: para formar el femenino se añade una e al masculino, y para el plural, una s. Si el adjetivo masculino ya termina en e, el femenino no cambia.",
+     "La mayoría de los adjetivos franceses van detrás del sustantivo, por ejemplo los de color, forma o nacionalidad. Pero un pequeño grupo de adjetivos muy frecuentes va siempre delante: los que indican tamaño, edad, belleza y cantidad (grand, petit, jeune, vieux, beau, bon).",
+     "Algunos adjetivos tienen una forma masculina especial delante de sustantivos que empiezan por vocal o h muda: beau pasa a bel, nouveau a nouvel y vieux a vieil, para que la pronunciación sea más fluida."
+    ],
+    "table": {
+     "head": [
+      "Masculino",
+      "Femenino",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "petit",
+       "petite",
+       "pequeño / pequeña"
+      ],
+      [
+       "grand",
+       "grande",
+       "grande"
+      ],
+      [
+       "content",
+       "contente",
+       "contento / contenta"
+      ],
+      [
+       "français",
+       "française",
+       "francés / francesa"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "C'est une grande maison.",
+      "Es una casa grande."
+     ],
+     [
+      "Il a une petite voiture.",
+      "Tiene un coche pequeño."
+     ],
+     [
+      "C'est un homme intelligent.",
+      "Es un hombre inteligente."
+     ],
+     [
+      "C'est une belle fleur.",
+      "Es una flor bonita."
+     ],
+     [
+      "J'aime le vin rouge.",
+      "Me gusta el vino tinto."
+     ],
+     [
+      "C'est un livre intéressant.",
+      "Es un libro interesante."
+     ]
+    ]
+   }
   },
   {
    "title": "Питання: est-ce que та інверсія",
@@ -375,7 +1011,77 @@
      "Habitez-vous à Paris?",
      "Живете ви в Парижі?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les preguntes: est-ce que i la inversió",
+    "summary": "Aprendràs a fer preguntes en francès amb est-ce que i amb la inversió.",
+    "paragraphs": [
+     "En francès hi ha diverses maneres de fer una pregunta. La més senzilla a la llengua parlada és mantenir l'ordre normal de la frase i fer entonació interrogativa, com en català. Però per ser més clar, sovint es posa la fórmula est-ce que al principi d'una frase afirmativa.",
+     "Est-ce que no es tradueix: només indica que el que ve és una pregunta. Si la paraula següent comença per vocal o h muda, s'elideix i queda est-ce qu'.",
+     "L'altra manera és la inversió: el pronom subjecte va darrere del verb, unit amb un guionet. És més formal i s'usa sobretot per escrit o en situacions oficials."
+    ],
+    "examples": [
+     [
+      "Est-ce que tu parles français?",
+      "Parles francès?"
+     ],
+     [
+      "Parles-tu français?",
+      "Parles francès?"
+     ],
+     [
+      "Est-ce qu'il aime le chocolat?",
+      "Li agrada la xocolata?"
+     ],
+     [
+      "Aime-t-il le chocolat?",
+      "Li agrada la xocolata?"
+     ],
+     [
+      "Est-ce que vous habitez à Paris?",
+      "Viviu a París?"
+     ],
+     [
+      "Habitez-vous à Paris?",
+      "Viviu a París?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las preguntas: est-ce que y la inversión",
+    "summary": "Aprenderás a hacer preguntas en francés con est-ce que y con la inversión.",
+    "paragraphs": [
+     "En francés hay varias maneras de hacer una pregunta. La más sencilla en la lengua hablada es mantener el orden normal de la frase y poner entonación interrogativa, como en español. Pero para ser más claro, a menudo se pone la fórmula est-ce que al principio de una frase afirmativa.",
+     "Est-ce que no se traduce: solo indica que lo que viene es una pregunta. Si la palabra siguiente empieza por vocal o h muda, se elide y queda est-ce qu'. Fíjate también en que el francés no usa el signo de apertura ¿.",
+     "La otra manera es la inversión: el pronombre sujeto va detrás del verbo, unido con un guion. Es más formal y se usa sobre todo por escrito o en situaciones oficiales."
+    ],
+    "examples": [
+     [
+      "Est-ce que tu parles français?",
+      "¿Hablas francés?"
+     ],
+     [
+      "Parles-tu français?",
+      "¿Hablas francés?"
+     ],
+     [
+      "Est-ce qu'il aime le chocolat?",
+      "¿Le gusta el chocolate?"
+     ],
+     [
+      "Aime-t-il le chocolat?",
+      "¿Le gusta el chocolate?"
+     ],
+     [
+      "Est-ce que vous habitez à Paris?",
+      "¿Vivís en París?"
+     ],
+     [
+      "Habitez-vous à Paris?",
+      "¿Vivís en París?"
+     ]
+    ]
+   }
   },
   {
    "title": "Неправильні дієслова: aller, faire, venir, prendre",
@@ -470,7 +1176,799 @@
      "Vous faites du sport?",
      "Ви займаєтеся спортом?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Verbs irregulars: aller, faire, venir, prendre",
+    "summary": "Després d'aquesta lliçó sabràs fer servir en present quatre verbs francesos molt importants.",
+    "paragraphs": [
+     "En francès hi ha verbs del tercer grup que segueixen les seves pròpies regles i no tenen les terminacions habituals. Cal aprendre'n les formes de memòria, perquè s'usen cada dia.",
+     "Aller vol dir «anar» i té un radical diferent per a cada persona, com «anar» en català (vaig, vas, anem). Faire vol dir «fer», venir vol dir «venir», i prendre vol dir «agafar» (i també «prendre» menjar o beure: prendre un café).",
+     "Fixa't en el canvi de radical de venir i prendre en plural. Són la base de molts verbs derivats, com comprendre o devenir."
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "aller",
+      "faire",
+      "venir",
+      "prendre"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "tu",
+       "vas",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "il / elle",
+       "va",
+       "fait",
+       "vient",
+       "prend"
+      ],
+      [
+       "nous",
+       "allons",
+       "faisons",
+       "venons",
+       "prenons"
+      ],
+      [
+       "vous",
+       "allez",
+       "faites",
+       "venez",
+       "prenez"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "font",
+       "viennent",
+       "prennent"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je vais à l'école.",
+      "Vaig a l'escola."
+     ],
+     [
+      "Qu'est-ce que tu fais?",
+      "Què fas?"
+     ],
+     [
+      "Nous venons de Paris.",
+      "Venim de París."
+     ],
+     [
+      "Il prend un café.",
+      "Pren un cafè."
+     ],
+     [
+      "Elles vont au théâtre.",
+      "Van al teatre."
+     ],
+     [
+      "Vous faites du sport?",
+      "Feu esport?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Verbos irregulares: aller, faire, venir, prendre",
+    "summary": "Después de esta lección sabrás usar en presente cuatro verbos franceses muy importantes.",
+    "paragraphs": [
+     "En francés hay verbos del tercer grupo que siguen sus propias reglas y no tienen las terminaciones habituales. Hay que aprender sus formas de memoria, porque se usan a diario.",
+     "Aller significa «ir» y tiene una raíz distinta según la persona, como «ir» en español (voy, vamos, iba). Faire significa «hacer», venir significa «venir», y prendre significa «coger» o «tomar» (también comida o bebida: prendre un café).",
+     "Fíjate en el cambio de raíz de venir y prendre en plural. Son la base de muchos verbos derivados, como comprendre o devenir."
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "aller",
+      "faire",
+      "venir",
+      "prendre"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "tu",
+       "vas",
+       "fais",
+       "viens",
+       "prends"
+      ],
+      [
+       "il / elle",
+       "va",
+       "fait",
+       "vient",
+       "prend"
+      ],
+      [
+       "nous",
+       "allons",
+       "faisons",
+       "venons",
+       "prenons"
+      ],
+      [
+       "vous",
+       "allez",
+       "faites",
+       "venez",
+       "prenez"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "font",
+       "viennent",
+       "prennent"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Je vais à l'école.",
+      "Voy a la escuela."
+     ],
+     [
+      "Qu'est-ce que tu fais?",
+      "¿Qué haces?"
+     ],
+     [
+      "Nous venons de Paris.",
+      "Venimos de París."
+     ],
+     [
+      "Il prend un café.",
+      "Toma un café."
+     ],
+     [
+      "Elles vont au théâtre.",
+      "Van al teatro."
+     ],
+     [
+      "Vous faites du sport?",
+      "¿Hacéis deporte?"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Els possessius: mon, ma, mes",
+    "summary": "Aprendràs a dir de qui és una cosa: el meu, el teu, el seu, el nostre.",
+    "paragraphs": [
+     "Els possessius francesos van sense article: mon livre vol dir «el meu llibre». Concorden amb la cosa posseïda, no amb el posseïdor: mon per al masculí, ma per al femení i mes per al plural.",
+     "Per això son i sa poden voler dir «d'ell» o «d'ella»: Paul adore sa voiture i Marie cherche son téléphone. És el gènere de voiture (femení) i de téléphone (masculí) el que decideix. Amb nous, vous i ils només hi ha una forma per al singular i una per al plural: notre, nos; votre, vos; leur, leurs.",
+     "Davant d'una paraula femenina que comença per vocal o h muda, ma, ta i sa es converteixen en mon, ton i son, per evitar dues vocals seguides: mon amie, ton école, son histoire. Leur no porta mai -s al singular: leur maison, però leurs enfants."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Masculí",
+      "Femení",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "je",
+       "mon",
+       "ma",
+       "mes"
+      ],
+      [
+       "tu",
+       "ton",
+       "ta",
+       "tes"
+      ],
+      [
+       "il / elle",
+       "son",
+       "sa",
+       "ses"
+      ],
+      [
+       "nous",
+       "notre",
+       "notre",
+       "nos"
+      ],
+      [
+       "vous",
+       "votre",
+       "votre",
+       "vos"
+      ],
+      [
+       "ils / elles",
+       "leur",
+       "leur",
+       "leurs"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Voici mon frère et ma sœur.",
+      "Aquest és el meu germà i aquesta, la meva germana."
+     ],
+     [
+      "Marie cherche son téléphone.",
+      "La Marie busca el seu telèfon."
+     ],
+     [
+      "Paul adore sa voiture.",
+      "En Paul adora el seu cotxe."
+     ],
+     [
+      "C'est mon amie Sophie.",
+      "És la meva amiga Sophie."
+     ],
+     [
+      "Nos voisins sont très gentils.",
+      "Els nostres veïns són molt amables."
+     ],
+     [
+      "Les enfants rangent leurs jouets.",
+      "Els nens endrecen les seves joguines."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los posesivos: mon, ma, mes",
+    "summary": "Aprenderás a decir de quién es algo: mi, tu, su, nuestro.",
+    "paragraphs": [
+     "Los posesivos franceses van sin artículo, como en español: mon livre significa «mi libro». Concuerdan con la cosa poseída, no con el poseedor: mon para el masculino, ma para el femenino y mes para el plural.",
+     "Por eso son y sa pueden significar «de él» o «de ella», como el «su» español: Paul adore sa voiture y Marie cherche son téléphone. Lo que decide es el género de voiture (femenino) y de téléphone (masculino). Con nous, vous e ils solo hay una forma para el singular y una para el plural: notre, nos; votre, vos; leur, leurs.",
+     "Delante de una palabra femenina que empieza por vocal o h muda, ma, ta y sa se convierten en mon, ton y son, para evitar dos vocales seguidas: mon amie, ton école, son histoire. Leur no lleva nunca -s en singular: leur maison, pero leurs enfants."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Masculino",
+      "Femenino",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "je",
+       "mon",
+       "ma",
+       "mes"
+      ],
+      [
+       "tu",
+       "ton",
+       "ta",
+       "tes"
+      ],
+      [
+       "il / elle",
+       "son",
+       "sa",
+       "ses"
+      ],
+      [
+       "nous",
+       "notre",
+       "notre",
+       "nos"
+      ],
+      [
+       "vous",
+       "votre",
+       "votre",
+       "vos"
+      ],
+      [
+       "ils / elles",
+       "leur",
+       "leur",
+       "leurs"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Voici mon frère et ma sœur.",
+      "Este es mi hermano y esta, mi hermana."
+     ],
+     [
+      "Marie cherche son téléphone.",
+      "Marie busca su teléfono."
+     ],
+     [
+      "Paul adore sa voiture.",
+      "Paul adora su coche."
+     ],
+     [
+      "C'est mon amie Sophie.",
+      "Es mi amiga Sophie."
+     ],
+     [
+      "Nos voisins sont très gentils.",
+      "Nuestros vecinos son muy amables."
+     ],
+     [
+      "Les enfants rangent leurs jouets.",
+      "Los niños ordenan sus juguetes."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "L'article partitiu: du pain, de la confiture",
+    "summary": "Aprendràs a parlar d'una quantitat indeterminada de menjar, de beguda o d'altres coses.",
+    "paragraphs": [
+     "Quan parlem d'una quantitat que no es compta o no es concreta, el francès posa un article partitiu on el català no en posa cap: Je mange du pain (menjo pa), Je bois de l'eau (bec aigua). Les formes són du per al masculí, de la per al femení, de l' davant de vocal i des per al plural.",
+     "Després d'una negació, el partitiu es converteix en de o d': Je ne mange pas de viande, Il n'y a pas d'eau. El mateix passa després d'expressions de quantitat: beaucoup de sucre, un peu de lait, un kilo de pommes, une bouteille d'eau.",
+     "Amb els verbs de gust, com aimer, adorer, préférer o détester, es fa servir l'article definit, perquè es parla de la cosa en general: J'aime le café, però Je bois du café. Compara: Je prends le pain vol dir «agafo el pa» (aquell pa concret)."
+    ],
+    "table": {
+     "head": [
+      "Gènere",
+      "Article",
+      "Exemple",
+      "Amb negació"
+     ],
+     "rows": [
+      [
+       "masculí",
+       "du",
+       "du pain",
+       "pas de pain"
+      ],
+      [
+       "femení",
+       "de la",
+       "de la confiture",
+       "pas de confiture"
+      ],
+      [
+       "davant de vocal",
+       "de l'",
+       "de l'eau",
+       "pas d'eau"
+      ],
+      [
+       "plural",
+       "des",
+       "des pommes",
+       "pas de pommes"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Je bois du café le matin.",
+      "Al matí bec cafè."
+     ],
+     [
+      "Tu veux de la soupe?",
+      "Vols sopa?"
+     ],
+     [
+      "Il n'y a pas de lait dans le frigo.",
+      "No hi ha llet a la nevera."
+     ],
+     [
+      "J'achète un kilo de tomates.",
+      "Compro un quilo de tomàquets."
+     ],
+     [
+      "Nous prenons de l'eau minérale.",
+      "Prenem aigua mineral."
+     ],
+     [
+      "Elle aime le chocolat, mais elle ne mange pas de gâteau.",
+      "Li agrada la xocolata, però no menja pastís."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El artículo partitivo: du pain, de la confiture",
+    "summary": "Aprenderás a hablar de una cantidad indeterminada de comida, de bebida o de otras cosas.",
+    "paragraphs": [
+     "Cuando hablamos de una cantidad que no se cuenta o no se concreta, el francés pone un artículo partitivo donde el español no pone ninguno: Je mange du pain (como pan), Je bois de l'eau (bebo agua). Las formas son du para el masculino, de la para el femenino, de l' delante de vocal y des para el plural.",
+     "Después de una negación, el partitivo se convierte en de o d': Je ne mange pas de viande, Il n'y a pas d'eau. Lo mismo ocurre después de expresiones de cantidad: beaucoup de sucre, un peu de lait, un kilo de pommes, une bouteille d'eau.",
+     "Con los verbos de gusto, como aimer, adorer, préférer o détester, se usa el artículo definido, porque se habla de la cosa en general: J'aime le café, pero Je bois du café. Compara: Je prends le pain significa «cojo el pan» (ese pan concreto)."
+    ],
+    "table": {
+     "head": [
+      "Género",
+      "Artículo",
+      "Ejemplo",
+      "Con negación"
+     ],
+     "rows": [
+      [
+       "masculino",
+       "du",
+       "du pain",
+       "pas de pain"
+      ],
+      [
+       "femenino",
+       "de la",
+       "de la confiture",
+       "pas de confiture"
+      ],
+      [
+       "delante de vocal",
+       "de l'",
+       "de l'eau",
+       "pas d'eau"
+      ],
+      [
+       "plural",
+       "des",
+       "des pommes",
+       "pas de pommes"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Je bois du café le matin.",
+      "Por la mañana bebo café."
+     ],
+     [
+      "Tu veux de la soupe?",
+      "¿Quieres sopa?"
+     ],
+     [
+      "Il n'y a pas de lait dans le frigo.",
+      "No hay leche en la nevera."
+     ],
+     [
+      "J'achète un kilo de tomates.",
+      "Compro un kilo de tomates."
+     ],
+     [
+      "Nous prenons de l'eau minérale.",
+      "Tomamos agua mineral."
+     ],
+     [
+      "Elle aime le chocolat, mais elle ne mange pas de gâteau.",
+      "Le gusta el chocolate, pero no come pastel."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "El futur proper i el passat recent: je vais faire, je viens de faire",
+    "summary": "Aprendràs a parlar del que faràs aviat i del que acabes de fer.",
+    "paragraphs": [
+     "El futur proper (futur proche) es forma amb el verb aller en present i un infinitiu: Je vais manger, Nous allons partir. És la manera més habitual de parlar del futur a la llengua parlada.",
+     "Compte, perquè sembla el passat perifràstic català però vol dir el contrari: je vais manger és «menjaré», mentre que «vaig menjar» és passat i en francès es diu j'ai mangé. El passat recent (passé récent) es forma amb venir de i un infinitiu, i correspon a «acabar de»: Je viens de manger (acabo de menjar).",
+     "A la negació, ne ... pas envolta el verb conjugat: Je ne vais pas sortir, Il ne vient pas d'arriver. Els pronoms van davant de l'infinitiu: Je vais le faire, Elle vient de nous appeler."
+    ],
+    "table": {
+     "head": [
+      "Temps",
+      "Estructura",
+      "Exemple",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "futur proche",
+       "aller + infinitif",
+       "Je vais partir.",
+       "Me n'aniré aviat."
+      ],
+      [
+       "passé récent",
+       "venir de + infinitif",
+       "Je viens de manger.",
+       "Acabo de menjar."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Nous allons visiter Paris cet été.",
+      "Aquest estiu visitarem París."
+     ],
+     [
+      "Il va pleuvoir ce soir.",
+      "Aquest vespre plourà."
+     ],
+     [
+      "Je ne vais pas sortir aujourd'hui.",
+      "Avui no sortiré."
+     ],
+     [
+      "Qu'est-ce que tu vas faire demain?",
+      "Què faràs demà?"
+     ],
+     [
+      "Le train vient de partir.",
+      "El tren acaba de marxar."
+     ],
+     [
+      "Elle vient d'arriver à la maison.",
+      "Acaba d'arribar a casa."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El futuro próximo y el pasado reciente: je vais faire, je viens de faire",
+    "summary": "Aprenderás a hablar de lo que vas a hacer pronto y de lo que acabas de hacer.",
+    "paragraphs": [
+     "El futuro próximo (futur proche) se forma con el verbo aller en presente y un infinitivo, como «ir a» en español, pero sin preposición: Je vais manger (voy a comer), Nous allons partir. Es la forma más habitual de hablar del futuro en la lengua hablada.",
+     "El pasado reciente (passé récent) se forma con venir de y un infinitivo, y corresponde a «acabar de»: Je viens de manger (acabo de comer), Le film vient de commencer. No hay que traducirlo por «venir de comer», que en español significa otra cosa.",
+     "En la negación, ne ... pas rodea el verbo conjugado: Je ne vais pas sortir, Il ne vient pas d'arriver. Los pronombres van delante del infinitivo: Je vais le faire (voy a hacerlo), Elle vient de nous appeler."
+    ],
+    "table": {
+     "head": [
+      "Tiempo",
+      "Estructura",
+      "Ejemplo",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "futur proche",
+       "aller + infinitif",
+       "Je vais partir.",
+       "Me voy a ir."
+      ],
+      [
+       "passé récent",
+       "venir de + infinitif",
+       "Je viens de manger.",
+       "Acabo de comer."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Nous allons visiter Paris cet été.",
+      "Este verano vamos a visitar París."
+     ],
+     [
+      "Il va pleuvoir ce soir.",
+      "Esta noche va a llover."
+     ],
+     [
+      "Je ne vais pas sortir aujourd'hui.",
+      "Hoy no voy a salir."
+     ],
+     [
+      "Qu'est-ce que tu vas faire demain?",
+      "¿Qué vas a hacer mañana?"
+     ],
+     [
+      "Le train vient de partir.",
+      "El tren acaba de salir."
+     ],
+     [
+      "Elle vient d'arriver à la maison.",
+      "Acaba de llegar a casa."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Els verbs pronominals: se lever, s'appeler",
+    "summary": "Aprendràs a conjugar els verbs amb pronom, com llevar-se o dir-se.",
+    "paragraphs": [
+     "Els verbs pronominals porten un pronom de la mateixa persona que el subjecte: je me lève (em llevo), tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. A l'infinitiu es diuen amb se: se lever, se laver, se promener.",
+     "En francès el pronom va sempre davant del verb conjugat, també on el català el posa darrere: Je vais me coucher (me'n vaig a dormir). Davant de vocal o h muda, me, te i se es converteixen en m', t' i s': je m'appelle, il s'habille. A la negació, ne va davant del pronom: Je ne me lève pas.",
+     "L'imperatiu afirmatiu és l'única excepció: el pronom va darrere, unit amb un guionet, i te es converteix en toi: Lève-toi!, Dépêchez-vous!. En passé composé, tots els verbs pronominals es conjuguen amb être: je me suis levé."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "se lever",
+      "s'appeler"
+     ],
+     "rows": [
+      [
+       "je",
+       "je me lève",
+       "je m'appelle"
+      ],
+      [
+       "tu",
+       "tu te lèves",
+       "tu t'appelles"
+      ],
+      [
+       "il / elle",
+       "il se lève",
+       "il s'appelle"
+      ],
+      [
+       "nous",
+       "nous nous levons",
+       "nous nous appelons"
+      ],
+      [
+       "vous",
+       "vous vous levez",
+       "vous vous appelez"
+      ],
+      [
+       "ils / elles",
+       "ils se lèvent",
+       "ils s'appellent"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Je me lève à sept heures.",
+      "Em llevo a les set."
+     ],
+     [
+      "Comment tu t'appelles?",
+      "Com et dius?"
+     ],
+     [
+      "Nous nous promenons au bord de la mer.",
+      "Passegem vora el mar."
+     ],
+     [
+      "Ils ne se couchent pas tard.",
+      "No se'n van a dormir tard."
+     ],
+     [
+      "Dépêche-toi, on est en retard!",
+      "Afanya't, que fem tard!"
+     ],
+     [
+      "Vous vous intéressez à l'art?",
+      "Us interessa l'art?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los verbos pronominales: se lever, s'appeler",
+    "summary": "Aprenderás a conjugar los verbos con pronombre, como levantarse o llamarse.",
+    "paragraphs": [
+     "Los verbos pronominales llevan un pronombre de la misma persona que el sujeto: je me lève (me levanto), tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. En infinitivo se dicen con se delante: se lever, se laver, se promener.",
+     "En francés el pronombre va siempre delante del verbo conjugado o del infinitivo, también donde el español lo pone detrás: Je vais me coucher (voy a acostarme). Delante de vocal o h muda, me, te y se se convierten en m', t' y s': je m'appelle, il s'habille. En la negación, ne va delante del pronombre: Je ne me lève pas.",
+     "El imperativo afirmativo es la única excepción: el pronombre va detrás, unido con un guion, y te se convierte en toi: Lève-toi!, Dépêchez-vous!. En passé composé, todos los verbos pronominales se conjugan con être: je me suis levé."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "se lever",
+      "s'appeler"
+     ],
+     "rows": [
+      [
+       "je",
+       "je me lève",
+       "je m'appelle"
+      ],
+      [
+       "tu",
+       "tu te lèves",
+       "tu t'appelles"
+      ],
+      [
+       "il / elle",
+       "il se lève",
+       "il s'appelle"
+      ],
+      [
+       "nous",
+       "nous nous levons",
+       "nous nous appelons"
+      ],
+      [
+       "vous",
+       "vous vous levez",
+       "vous vous appelez"
+      ],
+      [
+       "ils / elles",
+       "ils se lèvent",
+       "ils s'appellent"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Je me lève à sept heures.",
+      "Me levanto a las siete."
+     ],
+     [
+      "Comment tu t'appelles?",
+      "¿Cómo te llamas?"
+     ],
+     [
+      "Nous nous promenons au bord de la mer.",
+      "Paseamos a la orilla del mar."
+     ],
+     [
+      "Ils ne se couchent pas tard.",
+      "No se acuestan tarde."
+     ],
+     [
+      "Dépêche-toi, on est en retard!",
+      "¡Date prisa, que llegamos tarde!"
+     ],
+     [
+      "Vous vous intéressez à l'art?",
+      "¿Os interesa el arte?"
+     ]
+    ]
+   }
   },
   {
    "title": "Passé composé з допоміжним дієсловом avoir",
@@ -550,7 +2048,1801 @@
      "Elles ont préparé le dîner.",
      "Вони приготували вечерю."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El passé composé amb l'auxiliar avoir",
+    "summary": "Aprendràs a explicar fets del passat amb el passé composé i el verb avoir.",
+    "paragraphs": [
+     "El passé composé s'usa per a accions acabades en el passat. És el temps passat més habitual a la llengua parlada, i fa la feina del nostre perfet (he comprat) i també del passat perifràstic (vaig comprar).",
+     "Es forma amb l'auxiliar avoir en present i el participi (participe passé) del verb principal, com el perfet català amb «haver». La majoria de verbs francesos fan servir avoir.",
+     "Als verbs del primer grup en -er, el participi acaba en -é (parler, parlé). Als del segon grup en -ir acaba en -i (finir, fini), i al tercer grup sovint és irregular i cal aprendre'l de memòria."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Verb avoir",
+      "Participe passé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "parlé, fini, pris"
+      ],
+      [
+       "tu",
+       "as",
+       "parlé, fini, pris"
+      ],
+      [
+       "il, elle",
+       "a",
+       "parlé, fini, pris"
+      ],
+      [
+       "nous",
+       "avons",
+       "parlé, fini, pris"
+      ],
+      [
+       "vous",
+       "avez",
+       "parlé, fini, pris"
+      ],
+      [
+       "ils, elles",
+       "ont",
+       "parlé, fini, pris"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "J'ai acheté une nouvelle voiture.",
+      "M'he comprat un cotxe nou."
+     ],
+     [
+      "Tu as fini tes devoirs?",
+      "Has acabat els deures?"
+     ],
+     [
+      "Il a visité Paris l'année dernière.",
+      "Va visitar París l'any passat."
+     ],
+     [
+      "Nous avons mangé dans un bon restaurant.",
+      "Hem dinat en un bon restaurant."
+     ],
+     [
+      "Vous avez trouvé vos clés?",
+      "Heu trobat les claus?"
+     ],
+     [
+      "Elles ont préparé le dîner.",
+      "Han preparat el sopar."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El passé composé con el auxiliar avoir",
+    "summary": "Aprenderás a contar hechos del pasado con el passé composé y el verbo avoir.",
+    "paragraphs": [
+     "El passé composé se usa para acciones terminadas en el pasado. Es el tiempo pasado más habitual en la lengua hablada, y cubre tanto nuestro pretérito perfecto (he comprado) como el indefinido (compré): en francés hablado no se dice je achetai, sino j'ai acheté.",
+     "Se forma con el auxiliar avoir en presente y el participio (participe passé) del verbo principal, como el pretérito perfecto español con «haber». La mayoría de los verbos franceses usan avoir.",
+     "En los verbos del primer grupo en -er, el participio termina en -é (parler, parlé). En los del segundo grupo en -ir termina en -i (finir, fini), y en el tercer grupo a menudo es irregular y hay que aprenderlo de memoria."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Verbo avoir",
+      "Participe passé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "parlé, fini, pris"
+      ],
+      [
+       "tu",
+       "as",
+       "parlé, fini, pris"
+      ],
+      [
+       "il, elle",
+       "a",
+       "parlé, fini, pris"
+      ],
+      [
+       "nous",
+       "avons",
+       "parlé, fini, pris"
+      ],
+      [
+       "vous",
+       "avez",
+       "parlé, fini, pris"
+      ],
+      [
+       "ils, elles",
+       "ont",
+       "parlé, fini, pris"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "J'ai acheté une nouvelle voiture.",
+      "Me he comprado un coche nuevo."
+     ],
+     [
+      "Tu as fini tes devoirs?",
+      "¿Has terminado los deberes?"
+     ],
+     [
+      "Il a visité Paris l'année dernière.",
+      "Visitó París el año pasado."
+     ],
+     [
+      "Nous avons mangé dans un bon restaurant.",
+      "Hemos comido en un buen restaurante."
+     ],
+     [
+      "Vous avez trouvé vos clés?",
+      "¿Habéis encontrado las llaves?"
+     ],
+     [
+      "Elles ont préparé le dîner.",
+      "Han preparado la cena."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "El passé composé amb être",
+    "summary": "Aprendràs quins verbs fan el passat amb être i com concorda el participi.",
+    "paragraphs": [
+     "La majoria de verbs fan el passé composé amb avoir, però un grup de verbs de moviment i de canvi d'estat el fan amb être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, retourner, naître, mourir i devenir, i també els seus derivats (revenir, rentrer). Tots els verbs pronominals també van amb être: je me suis levé.",
+     "Amb être, el participi concorda amb el subjecte com un adjectiu: afegeix -e per al femení i -s per al plural. Il est allé, elle est allée, ils sont allés, elles sont allées. Sovint la diferència no se sent, però s'escriu sempre.",
+     "A la negació, ne ... pas envolta l'auxiliar: Je ne suis pas sorti, Elle ne s'est pas levée. Alguns verbs, com monter, descendre, sortir i rentrer, van amb avoir quan tenen complement directe: J'ai monté les valises (he pujat les maletes)."
+    ],
+    "table": {
+     "head": [
+      "Infinitiu",
+      "Participi",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "aller",
+       "allé",
+       "Elle est allée au marché."
+      ],
+      [
+       "venir",
+       "venu",
+       "Ils sont venus hier."
+      ],
+      [
+       "arriver",
+       "arrivé",
+       "Nous sommes arrivés tard."
+      ],
+      [
+       "partir",
+       "parti",
+       "Le bus est déjà parti."
+      ],
+      [
+       "naître",
+       "né",
+       "Je suis né à Lyon."
+      ],
+      [
+       "rester",
+       "resté",
+       "Elles sont restées à la maison."
+      ],
+      [
+       "tomber",
+       "tombé",
+       "L'enfant est tombé."
+      ],
+      [
+       "se lever",
+       "levé",
+       "Elle s'est levée tôt."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Marie est partie à huit heures.",
+      "La Marie va marxar a les vuit."
+     ],
+     [
+      "Nous sommes restés à la maison.",
+      "Ens vam quedar a casa."
+     ],
+     [
+      "Mes parents sont nés en Bretagne.",
+      "Els meus pares van néixer a la Bretanya."
+     ],
+     [
+      "Elle s'est réveillée très tôt.",
+      "Es va despertar molt d'hora."
+     ],
+     [
+      "Ils ne sont pas encore arrivés.",
+      "Encara no han arribat."
+     ],
+     [
+      "Tu es déjà allée à Paris?",
+      "Ja has estat mai a París?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El passé composé con être",
+    "summary": "Aprenderás qué verbos forman el pasado con être y cómo concuerda el participio.",
+    "paragraphs": [
+     "La mayoría de verbos forman el passé composé con avoir, pero un grupo de verbos de movimiento y de cambio de estado lo forman con être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, retourner, naître, mourir y devenir, y también sus derivados (revenir, rentrer). Todos los verbos pronominales van también con être: je me suis levé.",
+     "Con être, el participio concuerda con el sujeto como un adjetivo: añade -e para el femenino y -s para el plural. Il est allé, elle est allée, ils sont allés, elles sont allées. A menudo la diferencia no se oye, pero se escribe siempre.",
+     "En la negación, ne ... pas rodea el auxiliar: Je ne suis pas sorti, Elle ne s'est pas levée. Algunos verbos, como monter, descendre, sortir y rentrer, van con avoir cuando tienen complemento directo: J'ai monté les valises (he subido las maletas)."
+    ],
+    "table": {
+     "head": [
+      "Infinitivo",
+      "Participio",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "aller",
+       "allé",
+       "Elle est allée au marché."
+      ],
+      [
+       "venir",
+       "venu",
+       "Ils sont venus hier."
+      ],
+      [
+       "arriver",
+       "arrivé",
+       "Nous sommes arrivés tard."
+      ],
+      [
+       "partir",
+       "parti",
+       "Le bus est déjà parti."
+      ],
+      [
+       "naître",
+       "né",
+       "Je suis né à Lyon."
+      ],
+      [
+       "rester",
+       "resté",
+       "Elles sont restées à la maison."
+      ],
+      [
+       "tomber",
+       "tombé",
+       "L'enfant est tombé."
+      ],
+      [
+       "se lever",
+       "levé",
+       "Elle s'est levée tôt."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Marie est partie à huit heures.",
+      "Marie se fue a las ocho."
+     ],
+     [
+      "Nous sommes restés à la maison.",
+      "Nos quedamos en casa."
+     ],
+     [
+      "Mes parents sont nés en Bretagne.",
+      "Mis padres nacieron en Bretaña."
+     ],
+     [
+      "Elle s'est réveillée très tôt.",
+      "Se despertó muy temprano."
+     ],
+     [
+      "Ils ne sont pas encore arrivés.",
+      "Todavía no han llegado."
+     ],
+     [
+      "Tu es déjà allée à Paris?",
+      "¿Ya has estado en París?"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "L'imparfait",
+    "summary": "Aprendràs a descriure el passat i a parlar del que feies habitualment.",
+    "paragraphs": [
+     "L'imparfait es forma a partir de la persona nous del present: es treu -ons i s'afegeixen les terminacions -ais, -ais, -ait, -ions, -iez, -aient. Nous parlons fa je parlais, nous finissons fa je finissais, nous faisons fa je faisais. L'única excepció és être, que fa j'étais.",
+     "S'utilitza gairebé com l'imperfet català: per descriure com eren les coses (Il faisait froid), per a les accions habituals del passat (Le samedi, je jouais au foot) i per a una acció que estava en curs quan en va passar una altra. L'acció que interromp va en passé composé: Je dormais quand tu as appelé.",
+     "Les terminacions -ais, -ait i -aient es pronuncien igual, [ɛ], i les formes de je, tu, il i ils sonen idèntiques: parlais, parlait, parlaient. Per això cal fixar-se en el subjecte."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler",
+      "finir",
+      "être"
+     ],
+     "rows": [
+      [
+       "je",
+       "parlais",
+       "finissais",
+       "étais"
+      ],
+      [
+       "tu",
+       "parlais",
+       "finissais",
+       "étais"
+      ],
+      [
+       "il / elle",
+       "parlait",
+       "finissait",
+       "était"
+      ],
+      [
+       "nous",
+       "parlions",
+       "finissions",
+       "étions"
+      ],
+      [
+       "vous",
+       "parliez",
+       "finissiez",
+       "étiez"
+      ],
+      [
+       "ils / elles",
+       "parlaient",
+       "finissaient",
+       "étaient"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Quand j'étais petit, j'habitais à la campagne.",
+      "Quan era petit, vivia al camp."
+     ],
+     [
+      "Il faisait beau et les enfants jouaient dans le jardin.",
+      "Feia bon temps i els nens jugaven al jardí."
+     ],
+     [
+      "Je lisais quand le téléphone a sonné.",
+      "Llegia quan va sonar el telèfon."
+     ],
+     [
+      "Le dimanche, nous allions chez nos grands-parents.",
+      "Els diumenges anàvem a casa dels avis."
+     ],
+     [
+      "Elle était fatiguée, alors elle est rentrée.",
+      "Estava cansada, així que va tornar a casa."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El imparfait",
+    "summary": "Aprenderás a describir el pasado y a hablar de lo que hacías habitualmente.",
+    "paragraphs": [
+     "El imparfait se forma a partir de la persona nous del presente: se quita -ons y se añaden las terminaciones -ais, -ais, -ait, -ions, -iez, -aient. Nous parlons da je parlais, nous finissons da je finissais, nous faisons da je faisais. La única excepción es être, que da j'étais.",
+     "Se usa casi como el pretérito imperfecto español: para describir cómo eran las cosas (Il faisait froid), para las acciones habituales del pasado (Le samedi, je jouais au foot) y para una acción que estaba en curso cuando ocurrió otra. La acción que interrumpe va en passé composé: Je dormais quand tu as appelé.",
+     "Las terminaciones -ais, -ait y -aient se pronuncian igual, [ɛ], y las formas de je, tu, il e ils suenan idénticas: parlais, parlait, parlaient. Por eso hay que fijarse en el sujeto."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler",
+      "finir",
+      "être"
+     ],
+     "rows": [
+      [
+       "je",
+       "parlais",
+       "finissais",
+       "étais"
+      ],
+      [
+       "tu",
+       "parlais",
+       "finissais",
+       "étais"
+      ],
+      [
+       "il / elle",
+       "parlait",
+       "finissait",
+       "était"
+      ],
+      [
+       "nous",
+       "parlions",
+       "finissions",
+       "étions"
+      ],
+      [
+       "vous",
+       "parliez",
+       "finissiez",
+       "étiez"
+      ],
+      [
+       "ils / elles",
+       "parlaient",
+       "finissaient",
+       "étaient"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "examples": [
+     [
+      "Quand j'étais petit, j'habitais à la campagne.",
+      "Cuando era pequeño, vivía en el campo."
+     ],
+     [
+      "Il faisait beau et les enfants jouaient dans le jardin.",
+      "Hacía buen tiempo y los niños jugaban en el jardín."
+     ],
+     [
+      "Je lisais quand le téléphone a sonné.",
+      "Estaba leyendo cuando sonó el teléfono."
+     ],
+     [
+      "Le dimanche, nous allions chez nos grands-parents.",
+      "Los domingos íbamos a casa de los abuelos."
+     ],
+     [
+      "Elle était fatiguée, alors elle est rentrée.",
+      "Estaba cansada, así que volvió a casa."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Els pronoms de complement: le, la, lui, leur",
+    "summary": "Aprendràs els pronoms de complement directe i indirecte i on es col·loquen.",
+    "paragraphs": [
+     "Els pronoms de complement directe (COD) són me, te, le, la, nous, vous, les. Els de complement indirecte (COI), que substitueixen à + una persona, són me, te, lui, nous, vous, leur. Només la tercera persona és diferent: Je vois Marie fa Je la vois, i Je parle à Marie fa Je lui parle.",
+     "El pronom va davant del verb conjugat: Je le connais. Amb un infinitiu, va davant de l'infinitiu: Je vais le faire. En passé composé, va davant de l'auxiliar, i el participi concorda amb un COD que va davant: Ces chaussures, je les ai achetées. Davant de vocal, le i la es converteixen en l'.",
+     "Quan n'hi ha dos, l'ordre és me, te, nous, vous; després le, la, les; i després lui, leur: Je te le donne, Je le lui donne. A la negació, ne va davant dels pronoms: Je ne le vois pas. Amb l'imperatiu afirmatiu, el pronom va darrere: Donne-le-moi!"
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "COD",
+      "COI"
+     ],
+     "rows": [
+      [
+       "je",
+       "me",
+       "me"
+      ],
+      [
+       "tu",
+       "te",
+       "te"
+      ],
+      [
+       "il",
+       "le",
+       "lui"
+      ],
+      [
+       "elle",
+       "la",
+       "lui"
+      ],
+      [
+       "nous",
+       "nous",
+       "nous"
+      ],
+      [
+       "vous",
+       "vous",
+       "vous"
+      ],
+      [
+       "ils / elles",
+       "les",
+       "leur"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Tu connais Paul? Oui, je le connais bien.",
+      "Coneixes en Paul? Sí, el conec bé."
+     ],
+     [
+      "Je téléphone à ma mère. Je lui téléphone tous les jours.",
+      "Truco a la meva mare. Li truco cada dia."
+     ],
+     [
+      "Ces chaussures? Je les ai achetées hier.",
+      "Aquestes sabates? Les vaig comprar ahir."
+     ],
+     [
+      "Nous allons leur écrire une lettre.",
+      "Els escriurem una carta."
+     ],
+     [
+      "Le livre? Je te le prête volontiers.",
+      "El llibre? Te'l deixo de gust."
+     ],
+     [
+      "Je ne la vois pas.",
+      "No la veig."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los pronombres de complemento: le, la, lui, leur",
+    "summary": "Aprenderás los pronombres de complemento directo e indirecto y dónde se colocan.",
+    "paragraphs": [
+     "Los pronombres de complemento directo (COD) son me, te, le, la, nous, vous, les. Los de complemento indirecto (COI), que sustituyen à + una persona, son me, te, lui, nous, vous, leur. Solo la tercera persona es distinta: Je vois Marie da Je la vois, y Je parle à Marie da Je lui parle. Ojo: el le francés es directo (lo), y lui es indirecto (le).",
+     "El pronombre va delante del verbo conjugado: Je le connais. Con un infinitivo, va delante del infinitivo y no detrás como en español: Je vais le faire (voy a hacerlo). En passé composé, va delante del auxiliar, y el participio concuerda con un COD que va delante: Ces chaussures, je les ai achetées. Delante de vocal, le y la se convierten en l'.",
+     "Cuando hay dos, el orden es me, te, nous, vous; después le, la, les; y después lui, leur: Je te le donne, Je le lui donne (se lo doy). En la negación, ne va delante de los pronombres: Je ne le vois pas. Con el imperativo afirmativo, el pronombre va detrás: Donne-le-moi!"
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "COD",
+      "COI"
+     ],
+     "rows": [
+      [
+       "je",
+       "me",
+       "me"
+      ],
+      [
+       "tu",
+       "te",
+       "te"
+      ],
+      [
+       "il",
+       "le",
+       "lui"
+      ],
+      [
+       "elle",
+       "la",
+       "lui"
+      ],
+      [
+       "nous",
+       "nous",
+       "nous"
+      ],
+      [
+       "vous",
+       "vous",
+       "vous"
+      ],
+      [
+       "ils / elles",
+       "les",
+       "leur"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Tu connais Paul? Oui, je le connais bien.",
+      "¿Conoces a Paul? Sí, lo conozco bien."
+     ],
+     [
+      "Je téléphone à ma mère. Je lui téléphone tous les jours.",
+      "Llamo a mi madre. La llamo todos los días."
+     ],
+     [
+      "Ces chaussures? Je les ai achetées hier.",
+      "¿Estos zapatos? Los compré ayer."
+     ],
+     [
+      "Nous allons leur écrire une lettre.",
+      "Vamos a escribirles una carta."
+     ],
+     [
+      "Le livre? Je te le prête volontiers.",
+      "¿El libro? Te lo presto con gusto."
+     ],
+     [
+      "Je ne la vois pas.",
+      "No la veo."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "Comparar: plus, aussi, moins",
+    "summary": "Aprendràs a comparar persones i coses i a dir quina és la millor.",
+    "paragraphs": [
+     "Amb els adjectius, el comparatiu es fa amb plus (més), aussi (tan) o moins (menys) i que: plus grand que, aussi grand que, moins grand que. L'adjectiu concorda com sempre: Lyon est plus petite que Paris. Després de que, els pronoms són moi, toi, lui, elle: plus grand que moi.",
+     "El superlatiu porta l'article: le plus grand, la plus belle, les moins chers. Si l'adjectiu va darrere del nom, l'article es repeteix: la ville la plus belle. El complement va amb de: le plus grand musée du monde.",
+     "Bon fa meilleur (millor) i bien fa mieux: no es diu plus bon. Ce vin est meilleur, Elle danse mieux. Amb noms es diu plus de, autant de, moins de: J'ai plus de travail. Amb verbs, plus, autant, moins després del verb: Il travaille plus que moi."
+    ],
+    "table": {
+     "head": [
+      "Tipus",
+      "Estructura",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "+",
+       "plus ... que",
+       "Paul est plus grand que Marie."
+      ],
+      [
+       "=",
+       "aussi ... que",
+       "Il est aussi grand que moi."
+      ],
+      [
+       "-",
+       "moins ... que",
+       "Ce film est moins long que l'autre."
+      ],
+      [
+       "superlatiu",
+       "le plus ..., le moins ...",
+       "C'est la ville la plus belle du pays."
+      ],
+      [
+       "bon",
+       "meilleur, le meilleur",
+       "Ce gâteau est meilleur."
+      ],
+      [
+       "bien",
+       "mieux, le mieux",
+       "Elle chante mieux que moi."
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Lyon est plus petite que Paris.",
+      "Lió és més petita que París."
+     ],
+     [
+      "Mon frère est aussi grand que mon père.",
+      "El meu germà és tan alt com el meu pare."
+     ],
+     [
+      "Le train est moins cher que l'avion.",
+      "El tren és més barat que l'avió."
+     ],
+     [
+      "C'est le meilleur restaurant du quartier.",
+      "És el millor restaurant del barri."
+     ],
+     [
+      "Elle parle français mieux que moi.",
+      "Parla francès millor que jo."
+     ],
+     [
+      "J'ai moins de temps que toi.",
+      "Tinc menys temps que tu."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Comparar: plus, aussi, moins",
+    "summary": "Aprenderás a comparar personas y cosas y a decir cuál es la mejor.",
+    "paragraphs": [
+     "Con los adjetivos, el comparativo se forma con plus (más), aussi (tan) o moins (menos) y que: plus grand que, aussi grand que, moins grand que. El adjetivo concuerda como siempre: Lyon est plus petite que Paris. Después de que, los pronombres son moi, toi, lui, elle: plus grand que moi.",
+     "El superlativo lleva artículo: le plus grand, la plus belle, les moins chers. Si el adjetivo va detrás del sustantivo, el artículo se repite: la ville la plus belle. El complemento va con de: le plus grand musée du monde.",
+     "Bon da meilleur (mejor) y bien da mieux: no se dice plus bon. Ce vin est meilleur, Elle danse mieux. Con sustantivos se dice plus de, autant de, moins de: J'ai plus de travail. Con verbos, plus, autant, moins después del verbo: Il travaille plus que moi."
+    ],
+    "table": {
+     "head": [
+      "Tipo",
+      "Estructura",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "+",
+       "plus ... que",
+       "Paul est plus grand que Marie."
+      ],
+      [
+       "=",
+       "aussi ... que",
+       "Il est aussi grand que moi."
+      ],
+      [
+       "-",
+       "moins ... que",
+       "Ce film est moins long que l'autre."
+      ],
+      [
+       "superlativo",
+       "le plus ..., le moins ...",
+       "C'est la ville la plus belle du pays."
+      ],
+      [
+       "bon",
+       "meilleur, le meilleur",
+       "Ce gâteau est meilleur."
+      ],
+      [
+       "bien",
+       "mieux, le mieux",
+       "Elle chante mieux que moi."
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Lyon est plus petite que Paris.",
+      "Lyon es más pequeña que París."
+     ],
+     [
+      "Mon frère est aussi grand que mon père.",
+      "Mi hermano es tan alto como mi padre."
+     ],
+     [
+      "Le train est moins cher que l'avion.",
+      "El tren es más barato que el avión."
+     ],
+     [
+      "C'est le meilleur restaurant du quartier.",
+      "Es el mejor restaurante del barrio."
+     ],
+     [
+      "Elle parle français mieux que moi.",
+      "Habla francés mejor que yo."
+     ],
+     [
+      "J'ai moins de temps que toi.",
+      "Tengo menos tiempo que tú."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "El futur simple",
+    "summary": "Aprendràs a parlar de plans, prediccions i promeses.",
+    "paragraphs": [
+     "El futur simple es forma com en català: l'infinitiu més unes terminacions que s'assemblen al verb avoir: -ai, -as, -a, -ons, -ez, -ont. Parler fa je parlerai, finir fa je finirai. Els verbs en -re perden la e final: prendre fa je prendrai.",
+     "Alguns verbs molt freqüents tenen una arrel irregular, però les terminacions són sempre les mateixes: être fa je serai, avoir fa j'aurai, aller fa j'irai, faire fa je ferai, venir fa je viendrai, pouvoir fa je pourrai, vouloir fa je voudrai, voir fa je verrai.",
+     "A la llengua parlada, per a un futur proper es fa servir sovint aller + infinitiu (je vais partir). Compte amb quand: si parla del futur, en francès va en futur, mentre que en català va en subjuntiu: Quand je serai grand (quan sigui gran)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler",
+      "prendre",
+      "être",
+      "avoir"
+     ],
+     "rows": [
+      [
+       "je",
+       "parlerai",
+       "prendrai",
+       "serai",
+       "aurai"
+      ],
+      [
+       "tu",
+       "parleras",
+       "prendras",
+       "seras",
+       "auras"
+      ],
+      [
+       "il / elle",
+       "parlera",
+       "prendra",
+       "sera",
+       "aura"
+      ],
+      [
+       "nous",
+       "parlerons",
+       "prendrons",
+       "serons",
+       "aurons"
+      ],
+      [
+       "vous",
+       "parlerez",
+       "prendrez",
+       "serez",
+       "aurez"
+      ],
+      [
+       "ils / elles",
+       "parleront",
+       "prendront",
+       "seront",
+       "auront"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Demain, il fera beau.",
+      "Demà farà bon temps."
+     ],
+     [
+      "Je t'appellerai ce soir.",
+      "Et trucaré aquest vespre."
+     ],
+     [
+      "Nous partirons en vacances en juillet.",
+      "Marxarem de vacances al juliol."
+     ],
+     [
+      "Quand tu seras à Paris, tu verras la tour Eiffel.",
+      "Quan siguis a París, veuràs la torre Eiffel."
+     ],
+     [
+      "Ils auront beaucoup de travail.",
+      "Tindran molta feina."
+     ],
+     [
+      "Je ne sais pas si je pourrai venir.",
+      "No sé si podré venir."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El futuro simple",
+    "summary": "Aprenderás a hablar de planes, predicciones y promesas.",
+    "paragraphs": [
+     "El futuro simple se forma como en español: el infinitivo más unas terminaciones que se parecen al verbo avoir: -ai, -as, -a, -ons, -ez, -ont. Parler da je parlerai, finir da je finirai. Los verbos en -re pierden la e final: prendre da je prendrai.",
+     "Algunos verbos muy frecuentes tienen una raíz irregular, pero las terminaciones son siempre las mismas: être da je serai, avoir da j'aurai, aller da j'irai, faire da je ferai, venir da je viendrai, pouvoir da je pourrai, vouloir da je voudrai, voir da je verrai.",
+     "En la lengua hablada, para un futuro cercano se usa a menudo aller + infinitivo (je vais partir). Cuidado con quand: si habla del futuro, en francés va en futuro, mientras que en español va en subjuntivo: Quand je serai grand (cuando sea mayor)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler",
+      "prendre",
+      "être",
+      "avoir"
+     ],
+     "rows": [
+      [
+       "je",
+       "parlerai",
+       "prendrai",
+       "serai",
+       "aurai"
+      ],
+      [
+       "tu",
+       "parleras",
+       "prendras",
+       "seras",
+       "auras"
+      ],
+      [
+       "il / elle",
+       "parlera",
+       "prendra",
+       "sera",
+       "aura"
+      ],
+      [
+       "nous",
+       "parlerons",
+       "prendrons",
+       "serons",
+       "aurons"
+      ],
+      [
+       "vous",
+       "parlerez",
+       "prendrez",
+       "serez",
+       "aurez"
+      ],
+      [
+       "ils / elles",
+       "parleront",
+       "prendront",
+       "seront",
+       "auront"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Demain, il fera beau.",
+      "Mañana hará buen tiempo."
+     ],
+     [
+      "Je t'appellerai ce soir.",
+      "Te llamaré esta noche."
+     ],
+     [
+      "Nous partirons en vacances en juillet.",
+      "Nos iremos de vacaciones en julio."
+     ],
+     [
+      "Quand tu seras à Paris, tu verras la tour Eiffel.",
+      "Cuando estés en París, verás la torre Eiffel."
+     ],
+     [
+      "Ils auront beaucoup de travail.",
+      "Tendrán mucho trabajo."
+     ],
+     [
+      "Je ne sais pas si je pourrai venir.",
+      "No sé si podré venir."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Passé composé o imparfait",
+    "summary": "Aprendràs a triar entre els dos temps del passat quan expliques una història.",
+    "paragraphs": [
+     "La tria s'assembla molt a la del català entre el passat perifràstic (vaig anar) i l'imperfet (anava). El passé composé explica què va passar: accions acabades, puntuals o una darrere l'altra. L'imparfait descriu com eren les coses, què passava habitualment i què estava passant en aquell moment.",
+     "En una narració, l'imparfait fa de decorat i el passé composé fa avançar la història: Il faisait beau, les enfants jouaient, et soudain un chien est arrivé. Quan una acció en curs és interrompuda, la primera va en imparfait i la que interromp, en passé composé.",
+     "Una durada tancada, encara que sigui llarga, va en passé composé: J'ai habité trois ans à Lyon (ja no hi visc). Paraules com soudain, un jour o hier soir solen anar amb passé composé; d'habitude, souvent, chaque jour o autrefois, amb imparfait."
+    ],
+    "table": {
+     "head": [
+      "Ús",
+      "Temps",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "acció acabada",
+       "passé composé",
+       "Hier, j'ai visité le Louvre."
+      ],
+      [
+       "descripció",
+       "imparfait",
+       "Il faisait froid et il y avait du vent."
+      ],
+      [
+       "costum",
+       "imparfait",
+       "Chaque été, nous allions à la mer."
+      ],
+      [
+       "acció en curs i interrupció",
+       "imparfait + passé composé",
+       "Je dormais quand il a appelé."
+      ],
+      [
+       "accions successives",
+       "passé composé",
+       "Il est entré, il a ouvert la fenêtre et il s'est assis."
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Quand j'étais étudiant, je travaillais le week-end.",
+      "Quan era estudiant, treballava els caps de setmana."
+     ],
+     [
+      "Hier soir, nous avons regardé un film.",
+      "Ahir al vespre vam mirar una pel·lícula."
+     ],
+     [
+      "Il pleuvait, alors j'ai pris un taxi.",
+      "Plovia, així que vaig agafar un taxi."
+     ],
+     [
+      "Elle lisait quand le chat a sauté sur la table.",
+      "Llegia quan el gat va saltar damunt la taula."
+     ],
+     [
+      "J'ai habité trois ans à Lyon.",
+      "Vaig viure tres anys a Lió."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Passé composé o imparfait",
+    "summary": "Aprenderás a elegir entre los dos tiempos del pasado al contar una historia.",
+    "paragraphs": [
+     "La elección se parece mucho a la del español entre el pretérito indefinido o perfecto (fui, he ido) y el imperfecto (iba). El passé composé cuenta qué pasó: acciones terminadas, puntuales o una detrás de otra. El imparfait describe cómo eran las cosas, qué pasaba habitualmente y qué estaba pasando en aquel momento.",
+     "En una narración, el imparfait hace de decorado y el passé composé hace avanzar la historia: Il faisait beau, les enfants jouaient, et soudain un chien est arrivé. Cuando una acción en curso se interrumpe, la primera va en imparfait y la que interrumpe, en passé composé.",
+     "Una duración cerrada, aunque sea larga, va en passé composé: J'ai habité trois ans à Lyon (ya no vivo allí). Palabras como soudain, un jour o hier soir suelen ir con passé composé; d'habitude, souvent, chaque jour o autrefois, con imparfait."
+    ],
+    "table": {
+     "head": [
+      "Uso",
+      "Tiempo",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "acción terminada",
+       "passé composé",
+       "Hier, j'ai visité le Louvre."
+      ],
+      [
+       "descripción",
+       "imparfait",
+       "Il faisait froid et il y avait du vent."
+      ],
+      [
+       "costumbre",
+       "imparfait",
+       "Chaque été, nous allions à la mer."
+      ],
+      [
+       "acción en curso e interrupción",
+       "imparfait + passé composé",
+       "Je dormais quand il a appelé."
+      ],
+      [
+       "acciones sucesivas",
+       "passé composé",
+       "Il est entré, il a ouvert la fenêtre et il s'est assis."
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Quand j'étais étudiant, je travaillais le week-end.",
+      "Cuando era estudiante, trabajaba los fines de semana."
+     ],
+     [
+      "Hier soir, nous avons regardé un film.",
+      "Anoche vimos una película."
+     ],
+     [
+      "Il pleuvait, alors j'ai pris un taxi.",
+      "Llovía, así que cogí un taxi."
+     ],
+     [
+      "Elle lisait quand le chat a sauté sur la table.",
+      "Estaba leyendo cuando el gato saltó a la mesa."
+     ],
+     [
+      "J'ai habité trois ans à Lyon.",
+      "Viví tres años en Lyon."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Els pronoms y i en",
+    "summary": "Aprendràs els pronoms que substitueixen un lloc, una cosa o una quantitat.",
+    "paragraphs": [
+     "Aquí els parlants de català tenen sort, perquè y i en funcionen gairebé com hi i en. Y substitueix un lloc (Je vais à Paris fa J'y vais) i un complement amb à que no és una persona (Je pense à mon examen fa J'y pense).",
+     "En substitueix un complement amb de (Il parle de son voyage fa Il en parle), un partitiu (Je veux du café fa J'en veux) i el nom d'una quantitat, que es manté: J'ai deux frères fa J'en ai deux. També es fa servir per al lloc d'on es ve: Je viens de la gare fa J'en viens.",
+     "Com els altres pronoms, van davant del verb conjugat, davant de l'infinitiu si n'hi ha, i darrere a l'imperatiu afirmatiu: Vas-y!, Prends-en!. En passé composé van davant de l'auxiliar: J'y suis allé, J'en ai mangé."
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "Substitueix",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "y",
+       "à + cosa, un lloc",
+       "Tu vas à Paris? Oui, j'y vais."
+      ],
+      [
+       "en",
+       "de + cosa, un partitiu",
+       "Tu veux du café? Oui, j'en veux."
+      ],
+      [
+       "en",
+       "una quantitat",
+       "Tu as des enfants? Oui, j'en ai deux."
+      ],
+      [
+       "en",
+       "de + lloc d'on es ve",
+       "Tu viens de la gare? Oui, j'en viens."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Tu penses à ton examen? Oui, j'y pense tout le temps.",
+      "Penses en l'examen? Sí, hi penso tota l'estona."
+     ],
+     [
+      "On va au cinéma? Non, nous y sommes allés hier.",
+      "Anem al cine? No, hi vam anar ahir."
+     ],
+     [
+      "Tu as du pain? Non, je n'en ai plus.",
+      "Tens pa? No, ja no en tinc."
+     ],
+     [
+      "Combien de frères as-tu? J'en ai trois.",
+      "Quants germans tens? En tinc tres."
+     ],
+     [
+      "Il parle de son voyage? Oui, il en parle beaucoup.",
+      "Parla del seu viatge? Sí, en parla molt."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los pronombres y y en",
+    "summary": "Aprenderás los pronombres que sustituyen un lugar, una cosa o una cantidad.",
+    "paragraphs": [
+     "El español no tiene estos pronombres, así que hay que acostumbrarse a usarlos: en francés no se pueden omitir. Y sustituye un lugar (Je vais à Paris da J'y vais, voy allí) y un complemento con à que no es una persona (Je pense à mon examen da J'y pense, pienso en ello).",
+     "En sustituye un complemento con de (Il parle de son voyage da Il en parle), un partitivo (Je veux du café da J'en veux) y el sustantivo de una cantidad, que se mantiene: J'ai deux frères da J'en ai deux (tengo dos). También se usa para el lugar de donde se viene: Je viens de la gare da J'en viens.",
+     "Como los demás pronombres, van delante del verbo conjugado, delante del infinitivo si lo hay, y detrás en el imperativo afirmativo: Vas-y!, Prends-en!. En passé composé van delante del auxiliar: J'y suis allé, J'en ai mangé."
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "Sustituye",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "y",
+       "à + cosa, un lugar",
+       "Tu vas à Paris? Oui, j'y vais."
+      ],
+      [
+       "en",
+       "de + cosa, un partitivo",
+       "Tu veux du café? Oui, j'en veux."
+      ],
+      [
+       "en",
+       "una cantidad",
+       "Tu as des enfants? Oui, j'en ai deux."
+      ],
+      [
+       "en",
+       "de + lugar de donde se viene",
+       "Tu viens de la gare? Oui, j'en viens."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Tu penses à ton examen? Oui, j'y pense tout le temps.",
+      "¿Piensas en tu examen? Sí, pienso en él todo el rato."
+     ],
+     [
+      "On va au cinéma? Non, nous y sommes allés hier.",
+      "¿Vamos al cine? No, fuimos ayer."
+     ],
+     [
+      "Tu as du pain? Non, je n'en ai plus.",
+      "¿Tienes pan? No, ya no me queda."
+     ],
+     [
+      "Combien de frères as-tu? J'en ai trois.",
+      "¿Cuántos hermanos tienes? Tengo tres."
+     ],
+     [
+      "Il parle de son voyage? Oui, il en parle beaucoup.",
+      "¿Habla de su viaje? Sí, habla mucho de él."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "El condicional present",
+    "summary": "Aprendràs a demanar amb cortesia, a aconsellar i a imaginar.",
+    "paragraphs": [
+     "El condicional es forma amb la mateixa arrel que el futur simple i les terminacions de l'imparfait: -ais, -ais, -ait, -ions, -iez, -aient. Je parlerai fa je parlerais, je serai fa je serais, je pourrai fa je pourrais.",
+     "S'utilitza com en català: per demanar amb cortesia (Je voudrais un café, Pourriez-vous m'aider?), per expressar desitjos (J'aimerais voyager), per aconsellar (Tu devrais dormir) i per imaginar.",
+     "En les condicions irreals, després de si va l'imparfait, no el subjuntiu ni el condicional: Si j'avais le temps, je voyagerais (si tingués temps, viatjaria). Les formes je parlerais (condicional) i je parlerai (futur) es pronuncien de manera molt semblant, i és el context el que les distingeix."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "aimer",
+      "pouvoir",
+      "être",
+      "avoir"
+     ],
+     "rows": [
+      [
+       "je",
+       "aimerais",
+       "pourrais",
+       "serais",
+       "aurais"
+      ],
+      [
+       "tu",
+       "aimerais",
+       "pourrais",
+       "serais",
+       "aurais"
+      ],
+      [
+       "il / elle",
+       "aimerait",
+       "pourrait",
+       "serait",
+       "aurait"
+      ],
+      [
+       "nous",
+       "aimerions",
+       "pourrions",
+       "serions",
+       "aurions"
+      ],
+      [
+       "vous",
+       "aimeriez",
+       "pourriez",
+       "seriez",
+       "auriez"
+      ],
+      [
+       "ils / elles",
+       "aimeraient",
+       "pourraient",
+       "seraient",
+       "auraient"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "J'aimerais visiter le Japon.",
+      "M'agradaria visitar el Japó."
+     ],
+     [
+      "Pourriez-vous fermer la porte, s'il vous plaît?",
+      "Podria tancar la porta, si us plau?"
+     ],
+     [
+      "Si j'avais plus d'argent, j'achèterais une maison.",
+      "Si tingués més diners, em compraria una casa."
+     ],
+     [
+      "Tu devrais te reposer un peu.",
+      "Hauries de descansar una mica."
+     ],
+     [
+      "À ta place, je ne dirais rien.",
+      "Jo, en el teu lloc, no diria res."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El condicional presente",
+    "summary": "Aprenderás a pedir con cortesía, a aconsejar y a imaginar.",
+    "paragraphs": [
+     "El condicional se forma con la misma raíz que el futuro simple y las terminaciones del imparfait: -ais, -ais, -ait, -ions, -iez, -aient. Je parlerai da je parlerais, je serai da je serais, je pourrai da je pourrais.",
+     "Se usa como en español: para pedir con cortesía (Je voudrais un café, Pourriez-vous m'aider?), para expresar deseos (J'aimerais voyager), para aconsejar (Tu devrais dormir) y para imaginar.",
+     "En las condiciones irreales, después de si va el imparfait, no el subjuntivo ni el condicional: Si j'avais le temps, je voyagerais (si tuviera tiempo, viajaría). Las formas je parlerais (condicional) y je parlerai (futuro) se pronuncian de forma muy parecida, y es el contexto el que las distingue."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "aimer",
+      "pouvoir",
+      "être",
+      "avoir"
+     ],
+     "rows": [
+      [
+       "je",
+       "aimerais",
+       "pourrais",
+       "serais",
+       "aurais"
+      ],
+      [
+       "tu",
+       "aimerais",
+       "pourrais",
+       "serais",
+       "aurais"
+      ],
+      [
+       "il / elle",
+       "aimerait",
+       "pourrait",
+       "serait",
+       "aurait"
+      ],
+      [
+       "nous",
+       "aimerions",
+       "pourrions",
+       "serions",
+       "aurions"
+      ],
+      [
+       "vous",
+       "aimeriez",
+       "pourriez",
+       "seriez",
+       "auriez"
+      ],
+      [
+       "ils / elles",
+       "aimeraient",
+       "pourraient",
+       "seraient",
+       "auraient"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "J'aimerais visiter le Japon.",
+      "Me gustaría visitar Japón."
+     ],
+     [
+      "Pourriez-vous fermer la porte, s'il vous plaît?",
+      "¿Podría cerrar la puerta, por favor?"
+     ],
+     [
+      "Si j'avais plus d'argent, j'achèterais une maison.",
+      "Si tuviera más dinero, me compraría una casa."
+     ],
+     [
+      "Tu devrais te reposer un peu.",
+      "Deberías descansar un poco."
+     ],
+     [
+      "À ta place, je ne dirais rien.",
+      "Yo, en tu lugar, no diría nada."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Els relatius: qui, que, où, dont",
+    "summary": "Aprendràs a triar el pronom relatiu segons la seva funció a la frase.",
+    "paragraphs": [
+     "Allà on el català fa servir quasi sempre «que», el francès tria segons la funció. Qui és el subjecte del verb que ve després: la fille qui chante (la noia que canta). Que és el complement directe, i ja hi ha un altre subjecte: le livre que je lis (el llibre que llegeixo).",
+     "Una pista fàcil: després de qui ve directament el verb, i després de que ve un subjecte (je, tu, Marie). Que es converteix en qu' davant de vocal, però qui no canvia mai: l'homme qu'il connaît, l'homme qui arrive.",
+     "Où serveix per a un lloc i també per a un temps, on el català diu «que» o «en què»: le jour où je suis né. Dont substitueix un complement amb de, amb verbs com parler de, avoir besoin de o être content de: le livre dont j'ai besoin (el llibre que necessito)."
+    ],
+    "table": {
+     "head": [
+      "Relatiu",
+      "Funció",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "qui",
+       "subjecte",
+       "La fille qui chante est ma sœur."
+      ],
+      [
+       "que",
+       "complement directe",
+       "Le livre que je lis est intéressant."
+      ],
+      [
+       "où",
+       "lloc o temps",
+       "La ville où j'habite est petite."
+      ],
+      [
+       "dont",
+       "complement amb de",
+       "Le film dont je parle est français."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "C'est le collègue qui m'a aidé.",
+      "És el company que m'ha ajudat."
+     ],
+     [
+      "Le gâteau que tu as fait est délicieux.",
+      "El pastís que has fet és boníssim."
+     ],
+     [
+      "Je me souviens du jour où nous nous sommes rencontrés.",
+      "Recordo el dia que ens vam conèixer."
+     ],
+     [
+      "Voici la maison dont je t'ai parlé.",
+      "Aquesta és la casa de què et vaig parlar."
+     ],
+     [
+      "L'appartement où ils vivent est très grand.",
+      "El pis on viuen és molt gran."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los relativos: qui, que, où, dont",
+    "summary": "Aprenderás a elegir el pronombre relativo según su función en la frase.",
+    "paragraphs": [
+     "Donde el español usa casi siempre «que», el francés elige según la función. Qui es el sujeto del verbo que viene después: la fille qui chante (la chica que canta). Que es el complemento directo, y ya hay otro sujeto: le livre que je lis (el libro que leo).",
+     "Una pista fácil: después de qui viene directamente el verbo, y después de que viene un sujeto (je, tu, Marie). Que se convierte en qu' delante de vocal, pero qui no cambia nunca: l'homme qu'il connaît, l'homme qui arrive.",
+     "Où sirve para un lugar y también para un tiempo, donde el español dice «en que»: le jour où je suis né. Dont sustituye un complemento con de, con verbos como parler de, avoir besoin de o être content de: le livre dont j'ai besoin (el libro que necesito)."
+    ],
+    "table": {
+     "head": [
+      "Relativo",
+      "Función",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "qui",
+       "sujeto",
+       "La fille qui chante est ma sœur."
+      ],
+      [
+       "que",
+       "complemento directo",
+       "Le livre que je lis est intéressant."
+      ],
+      [
+       "où",
+       "lugar o tiempo",
+       "La ville où j'habite est petite."
+      ],
+      [
+       "dont",
+       "complemento con de",
+       "Le film dont je parle est français."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "C'est le collègue qui m'a aidé.",
+      "Es el compañero que me ha ayudado."
+     ],
+     [
+      "Le gâteau que tu as fait est délicieux.",
+      "La tarta que has hecho está buenísima."
+     ],
+     [
+      "Je me souviens du jour où nous nous sommes rencontrés.",
+      "Recuerdo el día en que nos conocimos."
+     ],
+     [
+      "Voici la maison dont je t'ai parlé.",
+      "Esta es la casa de la que te hablé."
+     ],
+     [
+      "L'appartement où ils vivent est très grand.",
+      "El piso donde viven es muy grande."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B2",
+   "ca": {
+    "title": "El subjuntiu present",
+    "summary": "Aprendràs a formar el subjuntiu i quan el demana el francès.",
+    "paragraphs": [
+     "El subjuntiu present es forma a partir de la tercera persona del plural del present: es treu -ent de ils finissent i s'afegeixen -e, -es, -e, -ions, -iez, -ent. Amb els verbs en -er, la majoria de formes sonen com les del present. Són irregulars, entre d'altres, être (que je sois), avoir (que j'aie), faire (que je fasse), aller (que j'aille), pouvoir (que je puisse) i savoir (que je sache).",
+     "S'utilitza en molts casos on també el fa servir el català: després d'il faut que, de verbs de voluntat (vouloir que, préférer que), de sentiments (être content que, avoir peur que) i de conjuncions com pour que, avant que i bien que.",
+     "Però hi ha diferències importants. Després d'espérer va l'indicatiu: J'espère que tu vas bien (espero que estiguis bé). I després de quand amb sentit de futur va el futur, no el subjuntiu: Quand tu viendras (quan vinguis)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler",
+      "finir",
+      "être",
+      "faire"
+     ],
+     "rows": [
+      [
+       "que je",
+       "parle",
+       "finisse",
+       "sois",
+       "fasse"
+      ],
+      [
+       "que tu",
+       "parles",
+       "finisses",
+       "sois",
+       "fasses"
+      ],
+      [
+       "qu'il / qu'elle",
+       "parle",
+       "finisse",
+       "soit",
+       "fasse"
+      ],
+      [
+       "que nous",
+       "parlions",
+       "finissions",
+       "soyons",
+       "fassions"
+      ],
+      [
+       "que vous",
+       "parliez",
+       "finissiez",
+       "soyez",
+       "fassiez"
+      ],
+      [
+       "qu'ils / qu'elles",
+       "parlent",
+       "finissent",
+       "soient",
+       "fassent"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Il faut que tu viennes demain.",
+      "Cal que vinguis demà."
+     ],
+     [
+      "Je veux que vous soyez à l'heure.",
+      "Vull que sigueu puntuals."
+     ],
+     [
+      "Je suis content que tu sois là.",
+      "Estic content que siguis aquí."
+     ],
+     [
+      "Bien qu'il pleuve, nous sortons.",
+      "Encara que plogui, sortim."
+     ],
+     [
+      "J'espère que tu vas bien.",
+      "Espero que estiguis bé."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El subjuntivo presente",
+    "summary": "Aprenderás a formar el subjuntivo y cuándo lo pide el francés.",
+    "paragraphs": [
+     "El subjuntivo presente se forma a partir de la tercera persona del plural del presente: se quita -ent de ils finissent y se añaden -e, -es, -e, -ions, -iez, -ent. Con los verbos en -er, la mayoría de formas suenan como las del presente. Son irregulares, entre otros, être (que je sois), avoir (que j'aie), faire (que je fasse), aller (que j'aille), pouvoir (que je puisse) y savoir (que je sache).",
+     "Se usa en muchos casos donde también lo usa el español: después de il faut que, de verbos de voluntad (vouloir que, préférer que), de sentimientos (être content que, avoir peur que) y de conjunciones como pour que, avant que y bien que.",
+     "Pero hay diferencias importantes. Después de espérer va el indicativo: J'espère que tu vas bien (espero que estés bien). Y después de quand con sentido de futuro va el futuro, no el subjuntivo: Quand tu viendras (cuando vengas)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "parler",
+      "finir",
+      "être",
+      "faire"
+     ],
+     "rows": [
+      [
+       "que je",
+       "parle",
+       "finisse",
+       "sois",
+       "fasse"
+      ],
+      [
+       "que tu",
+       "parles",
+       "finisses",
+       "sois",
+       "fasses"
+      ],
+      [
+       "qu'il / qu'elle",
+       "parle",
+       "finisse",
+       "soit",
+       "fasse"
+      ],
+      [
+       "que nous",
+       "parlions",
+       "finissions",
+       "soyons",
+       "fassions"
+      ],
+      [
+       "que vous",
+       "parliez",
+       "finissiez",
+       "soyez",
+       "fassiez"
+      ],
+      [
+       "qu'ils / qu'elles",
+       "parlent",
+       "finissent",
+       "soient",
+       "fassent"
+      ]
+     ],
+     "lang_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "examples": [
+     [
+      "Il faut que tu viennes demain.",
+      "Hace falta que vengas mañana."
+     ],
+     [
+      "Je veux que vous soyez à l'heure.",
+      "Quiero que seáis puntuales."
+     ],
+     [
+      "Je suis content que tu sois là.",
+      "Me alegro de que estés aquí."
+     ],
+     [
+      "Bien qu'il pleuve, nous sortons.",
+      "Aunque llueva, salimos."
+     ],
+     [
+      "J'espère que tu vas bien.",
+      "Espero que estés bien."
+     ]
+    ]
+   }
   }
  ],
  "phonetics": [
@@ -578,7 +3870,57 @@
      "pain",
      "хліб"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les vocals nasals",
+    "paragraphs": [
+     "El francès té vocals nasals: l'aire surt per la boca i pel nas alhora, i la [n] o la [m] que hi ha darrere de la vocal no es pronuncia. El català no té aquests sons.",
+     "an / en: [ɑ̃] (enfant), on: [ɔ̃] (bon), in / ain / ein: [ɛ̃] (vin, pain)."
+    ],
+    "examples": [
+     [
+      "enfant",
+      "infant"
+     ],
+     [
+      "bon",
+      "bo"
+     ],
+     [
+      "vin",
+      "vi"
+     ],
+     [
+      "pain",
+      "pa"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las vocales nasales",
+    "paragraphs": [
+     "El francés tiene vocales nasales: el aire sale por la boca y por la nariz a la vez, y la [n] o la [m] que hay detrás de la vocal no se pronuncia. El español no tiene estos sonidos.",
+     "an / en: [ɑ̃] (enfant), on: [ɔ̃] (bon), in / ain / ein: [ɛ̃] (vin, pain)."
+    ],
+    "examples": [
+     [
+      "enfant",
+      "niño"
+     ],
+     [
+      "bon",
+      "bueno"
+     ],
+     [
+      "vin",
+      "vino"
+     ],
+     [
+      "pain",
+      "pan"
+     ]
+    ]
+   }
   },
   {
    "title": "Німі кінцеві літери і зв'язування (liaison)",
@@ -600,7 +3942,187 @@
      "petit ami",
      "хлопець (друг)"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les lletres finals mudes i l'enllaç (liaison)",
+    "paragraphs": [
+     "Les consonants finals normalment no es pronuncien: petit [pəti], vous [vu], ils parlent [il paʁl]. La e final àtona també és muda.",
+     "Si la paraula següent comença per vocal, la consonant muda sovint es pronuncia i s'uneix a la vocal: vous avez [vuzave], les amis [lezami]. Passa una cosa semblant en català amb la s sonora de «els amics»."
+    ],
+    "examples": [
+     [
+      "vous avez",
+      "vosaltres teniu"
+     ],
+     [
+      "les enfants",
+      "els nens"
+     ],
+     [
+      "petit ami",
+      "xicot"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las letras finales mudas y el enlace (liaison)",
+    "paragraphs": [
+     "Las consonantes finales normalmente no se pronuncian: petit [pəti], vous [vu], ils parlent [il paʁl]. La e final átona también es muda.",
+     "Si la palabra siguiente empieza por vocal, la consonante muda a menudo se pronuncia y se une a esa vocal: vous avez [vuzave], les amis [lezami]. Esa s suena como una [z] sonora, un sonido que el español no tiene."
+    ],
+    "examples": [
+     [
+      "vous avez",
+      "vosotros tenéis"
+     ],
+     [
+      "les enfants",
+      "los niños"
+     ],
+     [
+      "petit ami",
+      "novio"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Les vocals e, é, è",
+    "summary": "Aprendràs a pronunciar la e francesa segons l'accent i la posició.",
+    "paragraphs": [
+     "La é (accent agut) és una e tancada [e], com la de «més»: café, été. Les terminacions -er i -ez dels verbs també sonen així: parler, vous parlez. La è i la ê són una e oberta [ɛ], com la de «cafè» o «mel»: mère, fête. També és oberta la e davant de dues consonants o d'una consonant final pronunciada: merci, elle, sec.",
+     "La e sense accent al final d'una síl·laba és la e caduca [ə], una vocal feble semblant a la vocal neutra catalana: le, petit, demain. Sovint no es pronuncia gens, sobretot al final de paraula (table, porte) i al mig quan es pot (sam'di, je n'sais pas).",
+     "Els parlants de català tenen avantatge, perquè ja distingeixen la e tancada, la e oberta i la vocal neutra. Només cal no reduir les vocals sense accent: en francès totes les síl·labes es pronuncien amb la mateixa claredat, i café no sona «cafè» sinó amb una e ben tancada al final."
+    ],
+    "examples": [
+     [
+      "le café, l'été, parler",
+      "el cafè, l'estiu, parlar"
+     ],
+     [
+      "la mère, la fête, merci",
+      "la mare, la festa, gràcies"
+     ],
+     [
+      "le, petit, demain",
+      "el, petit, demà"
+     ],
+     [
+      "samedi, la table",
+      "dissabte, la taula"
+     ],
+     [
+      "Elle préfère le thé.",
+      "Prefereix el te."
+     ],
+     [
+      "Mon père est très gentil.",
+      "El meu pare és molt amable."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las vocales e, é, è",
+    "summary": "Aprenderás a pronunciar la e francesa según el acento y la posición.",
+    "paragraphs": [
+     "La é (acento agudo) es una e cerrada [e], parecida a la española pero más tensa, con los labios estirados: café, été. Las terminaciones -er y -ez de los verbos también suenan así: parler, vous parlez. La è y la ê son una e abierta [ɛ], con la boca más abierta, casi hacia la a: mère, fête. También es abierta la e delante de dos consonantes o de una consonante final pronunciada: merci, elle, sec.",
+     "La e sin acento al final de una sílaba es la e caduca [ə], una vocal débil y relajada, con los labios un poco redondeados: le, petit, demain. A menudo no se pronuncia, sobre todo al final de palabra (table, porte) y en medio cuando se puede (sam'di, je n'sais pas).",
+     "El español solo tiene una e, así que conviene practicar los pares: é cerrada en été, è abierta en mère, y la e débil de le. Distinguirlas ayuda a entender la diferencia entre j'ai parlé (pasado) y je parlais (imparfait)."
+    ],
+    "examples": [
+     [
+      "le café, l'été, parler",
+      "el café, el verano, hablar"
+     ],
+     [
+      "la mère, la fête, merci",
+      "la madre, la fiesta, gracias"
+     ],
+     [
+      "le, petit, demain",
+      "el, pequeño, mañana"
+     ],
+     [
+      "samedi, la table",
+      "sábado, la mesa"
+     ],
+     [
+      "Elle préfère le thé.",
+      "Prefiere el té."
+     ],
+     [
+      "Mon père est très gentil.",
+      "Mi padre es muy amable."
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Les vocals eu: [ø] i [œ]",
+    "summary": "Aprendràs a pronunciar eu i œu, dues vocals que el català no té.",
+    "paragraphs": [
+     "Les lletres eu i œu escriuen dues vocals arrodonides que el català no té. Per fer-les, posa la llengua com per dir una e i arrodoneix els llavis com per dir una o.",
+     "La [ø] tancada apareix a final de paraula i davant del so [z]: deux, peu, bleu, heureuse. La [œ] oberta, amb la boca una mica més oberta, apareix davant d'una consonant pronunciada: peur, fleur, sœur, jeune, neuf.",
+     "Practica la sèrie vous, vu, veut: [u] amb els llavis arrodonits i la llengua enrere, [y] amb els llavis arrodonits i la llengua com per a la i, i [ø] amb els llavis arrodonits i la llengua com per a la e. Canviant només la vocal, canvia la paraula."
+    ],
+    "examples": [
+     [
+      "deux, peu, bleu",
+      "dos, poc, blau"
+     ],
+     [
+      "la peur, la fleur, la sœur",
+      "la por, la flor, la germana"
+     ],
+     [
+      "vous, vu, il veut",
+      "vosaltres, vist, ell vol"
+     ],
+     [
+      "jeune, neuf",
+      "jove, nou"
+     ],
+     [
+      "Ma sœur a deux enfants.",
+      "La meva germana té dos fills."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las vocales eu: [ø] y [œ]",
+    "summary": "Aprenderás a pronunciar eu y œu, dos vocales que el español no tiene.",
+    "paragraphs": [
+     "Las letras eu y œu escriben dos vocales redondeadas que el español no tiene. Para hacerlas, pon la lengua como para decir una e y redondea los labios como para decir una o.",
+     "La [ø] cerrada aparece a final de palabra y delante del sonido [z]: deux, peu, bleu, heureuse. La [œ] abierta, con la boca un poco más abierta, aparece delante de una consonante pronunciada: peur, fleur, sœur, jeune, neuf.",
+     "Practica la serie vous, vu, veut: [u] con los labios redondeados y la lengua atrás, [y] con los labios redondeados y la lengua como para la i, y [ø] con los labios redondeados y la lengua como para la e. Cambiando solo la vocal, cambia la palabra."
+    ],
+    "examples": [
+     [
+      "deux, peu, bleu",
+      "dos, poco, azul"
+     ],
+     [
+      "la peur, la fleur, la sœur",
+      "el miedo, la flor, la hermana"
+     ],
+     [
+      "vous, vu, il veut",
+      "vosotros, visto, él quiere"
+     ],
+     [
+      "jeune, neuf",
+      "joven, nueve"
+     ],
+     [
+      "Ma sœur a deux enfants.",
+      "Mi hermana tiene dos hijos."
+     ]
+    ]
+   }
   },
   {
    "title": "Звук [y] і літера r",
@@ -618,7 +4140,106 @@
      "rue – roue",
      "вулиця – колесо"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El so [y] i la lletra r",
+    "paragraphs": [
+     "La lletra u sona [y]: llavis arrodonits com per dir u, i la llengua com per dir i: tu, rue. Aquest so no existeix en català central. El grup ou sona [u], com la u catalana: tout, rue ≠ roue.",
+     "La r francesa es pronuncia amb la part posterior de la llengua, prop del vel del paladar: [ʁ]. No és la vibrant catalana de «carro» ni la r simple de «cara»."
+    ],
+    "examples": [
+     [
+      "tu – tout",
+      "tu – tot"
+     ],
+     [
+      "rue – roue",
+      "carrer – roda"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El sonido [y] y la letra r",
+    "paragraphs": [
+     "La letra u suena [y]: labios redondeados como para decir u, y la lengua como para decir i: tu, rue. Este sonido no existe en español. El grupo ou suena [u], como la u española: tout, rue ≠ roue.",
+     "La r francesa se pronuncia con la parte de atrás de la lengua, cerca del velo del paladar: [ʁ]. No es la vibrante española de «perro» ni la r simple de «cara»."
+    ],
+    "examples": [
+     [
+      "tu – tout",
+      "tú – todo"
+     ],
+     [
+      "rue – roue",
+      "calle – rueda"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "A2",
+   "ca": {
+    "title": "L'accent i l'encadenament",
+    "summary": "Aprendràs on cau l'accent en francès i com s'enllacen les paraules.",
+    "paragraphs": [
+     "En francès l'accent no és de cada paraula, sinó del grup de paraules que diem d'una tirada, i cau sempre a la darrera síl·laba pronunciada del grup: un caFÉ, je voudrais un caFÉ. Les altres síl·labes es pronuncien totes igual de llargues i clares.",
+     "Les paraules d'un mateix grup s'enllacen: una consonant final que es pronuncia passa a la vocal de la paraula següent. És l'encadenament (enchaînement): elle arrive sona «è-la-rive», il habite sona «i-la-bite». Amb l'enllaç (liaison) es pronuncia una consonant que sola seria muda: c'est une amie, les amis.",
+     "Per això el francès parlat sembla una cadena de síl·labes sense pauses. Per entendre'l, no busquis paraules soltes, sinó grups. Per parlar-lo, practica frases senceres amb un sol accent al final, i la veu que puja a les preguntes: Tu viens?"
+    ],
+    "examples": [
+     [
+      "un café",
+      "un ca-FÉ: un cafè"
+     ],
+     [
+      "Je voudrais un café.",
+      "je-vou-drai-zun-ca-FÉ: voldria un cafè"
+     ],
+     [
+      "elle arrive",
+      "è-la-RIVE: ella arriba"
+     ],
+     [
+      "Il habite à Paris.",
+      "i-la-bi-ta-pa-RI: viu a París"
+     ],
+     [
+      "C'est une amie.",
+      "sè-tu-na-MI: és una amiga"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El acento y el encadenamiento",
+    "summary": "Aprenderás dónde cae el acento en francés y cómo se enlazan las palabras.",
+    "paragraphs": [
+     "En francés el acento no es de cada palabra, sino del grupo de palabras que decimos de un tirón, y cae siempre en la última sílaba pronunciada del grupo: un caFÉ, je voudrais un caFÉ. Las demás sílabas se pronuncian todas igual de largas y claras.",
+     "Las palabras de un mismo grupo se enlazan: una consonante final que se pronuncia pasa a la vocal de la palabra siguiente. Es el encadenamiento (enchaînement): elle arrive suena «è-la-rive», il habite suena «i-la-bite». Con el enlace (liaison) se pronuncia una consonante que sola sería muda: c'est une amie, les amis.",
+     "Por eso el francés hablado parece una cadena de sílabas sin pausas. Para entenderlo, no busques palabras sueltas, sino grupos. Para hablarlo, practica frases enteras con un solo acento al final, y la voz que sube en las preguntas: Tu viens?"
+    ],
+    "examples": [
+     [
+      "un café",
+      "un ca-FÉ: un café"
+     ],
+     [
+      "Je voudrais un café.",
+      "je-vou-drai-zun-ca-FÉ: querría un café"
+     ],
+     [
+      "elle arrive",
+      "è-la-RIVE: ella llega"
+     ],
+     [
+      "Il habite à Paris.",
+      "i-la-bi-ta-pa-RI: vive en París"
+     ],
+     [
+      "C'est une amie.",
+      "sè-tu-na-MI: es una amiga"
+     ]
+    ]
+   }
   }
  ],
  "conjugator": [
@@ -666,6 +4287,90 @@
       "ils ont été"
      ]
     ]
+   },
+   "ca": {
+    "title": "être – ser, estar",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "suis",
+       "j'ai été"
+      ],
+      [
+       "tu",
+       "es",
+       "tu as été"
+      ],
+      [
+       "il / elle",
+       "est",
+       "il a été"
+      ],
+      [
+       "nous",
+       "sommes",
+       "nous avons été"
+      ],
+      [
+       "vous",
+       "êtes",
+       "vous avez été"
+      ],
+      [
+       "ils / elles",
+       "sont",
+       "ils ont été"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "être – ser, estar",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "suis",
+       "j'ai été"
+      ],
+      [
+       "tu",
+       "es",
+       "tu as été"
+      ],
+      [
+       "il / elle",
+       "est",
+       "il a été"
+      ],
+      [
+       "nous",
+       "sommes",
+       "nous avons été"
+      ],
+      [
+       "vous",
+       "êtes",
+       "vous avez été"
+      ],
+      [
+       "ils / elles",
+       "sont",
+       "ils ont été"
+      ]
+     ]
+    }
    }
   },
   {
@@ -712,6 +4417,90 @@
       "ils ont eu"
      ]
     ]
+   },
+   "ca": {
+    "title": "avoir – tenir, haver",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "j'ai eu"
+      ],
+      [
+       "tu",
+       "as",
+       "tu as eu"
+      ],
+      [
+       "il / elle",
+       "a",
+       "il a eu"
+      ],
+      [
+       "nous",
+       "avons",
+       "nous avons eu"
+      ],
+      [
+       "vous",
+       "avez",
+       "vous avez eu"
+      ],
+      [
+       "ils / elles",
+       "ont",
+       "ils ont eu"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "avoir – tener, haber",
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "j'",
+       "ai",
+       "j'ai eu"
+      ],
+      [
+       "tu",
+       "as",
+       "tu as eu"
+      ],
+      [
+       "il / elle",
+       "a",
+       "il a eu"
+      ],
+      [
+       "nous",
+       "avons",
+       "nous avons eu"
+      ],
+      [
+       "vous",
+       "avez",
+       "vous avez eu"
+      ],
+      [
+       "ils / elles",
+       "ont",
+       "ils ont eu"
+      ]
+     ]
+    }
    }
   },
   {
@@ -761,17 +4550,1121 @@
       "ils sont allés / elles sont allées"
      ]
     ]
+   },
+   "ca": {
+    "title": "aller – anar",
+    "paragraphs": [
+     "En passé composé, aller es conjuga amb être, i el participi concorda amb el subjecte: elle est allée."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "je suis allé(e)"
+      ],
+      [
+       "tu",
+       "vas",
+       "tu es allé(e)"
+      ],
+      [
+       "il / elle",
+       "va",
+       "il est allé / elle est allée"
+      ],
+      [
+       "nous",
+       "allons",
+       "nous sommes allé(e)s"
+      ],
+      [
+       "vous",
+       "allez",
+       "vous êtes allé(e)(s)"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "ils sont allés / elles sont allées"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "title": "aller – ir",
+    "paragraphs": [
+     "En passé composé, aller se conjuga con être, y el participio concuerda con el sujeto: elle est allée."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "vais",
+       "je suis allé(e)"
+      ],
+      [
+       "tu",
+       "vas",
+       "tu es allé(e)"
+      ],
+      [
+       "il / elle",
+       "va",
+       "il est allé / elle est allée"
+      ],
+      [
+       "nous",
+       "allons",
+       "nous sommes allé(e)s"
+      ],
+      [
+       "vous",
+       "allez",
+       "vous êtes allé(e)(s)"
+      ],
+      [
+       "ils / elles",
+       "vont",
+       "ils sont allés / elles sont allées"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "faire – fer",
+    "paragraphs": [
+     "Vous faites i ils font són irregulars. A faisons i faisais, la primera síl·laba es pronuncia amb una e feble: [fəzɔ̃]. Faire també serveix per parlar del temps: Il fait beau."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "fais",
+       "faisais",
+       "j'ai fait"
+      ],
+      [
+       "tu",
+       "fais",
+       "faisais",
+       "tu as fait"
+      ],
+      [
+       "il / elle",
+       "fait",
+       "faisait",
+       "il a fait"
+      ],
+      [
+       "nous",
+       "faisons",
+       "faisions",
+       "nous avons fait"
+      ],
+      [
+       "vous",
+       "faites",
+       "faisiez",
+       "vous avez fait"
+      ],
+      [
+       "ils / elles",
+       "font",
+       "faisaient",
+       "ils ont fait"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "faire – hacer",
+    "paragraphs": [
+     "Vous faites e ils font son irregulares. En faisons y faisais, la primera sílaba se pronuncia con una e débil: [fəzɔ̃]. Faire también sirve para hablar del tiempo: Il fait beau (hace buen tiempo)."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "fais",
+       "faisais",
+       "j'ai fait"
+      ],
+      [
+       "tu",
+       "fais",
+       "faisais",
+       "tu as fait"
+      ],
+      [
+       "il / elle",
+       "fait",
+       "faisait",
+       "il a fait"
+      ],
+      [
+       "nous",
+       "faisons",
+       "faisions",
+       "nous avons fait"
+      ],
+      [
+       "vous",
+       "faites",
+       "faisiez",
+       "vous avez fait"
+      ],
+      [
+       "ils / elles",
+       "font",
+       "faisaient",
+       "ils ont fait"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "pouvoir – poder",
+    "paragraphs": [
+     "Va seguit d'un infinitiu sense preposició: Je peux venir. Per demanar alguna cosa amb cortesia es fa servir el condicional: Pourriez-vous m'aider?"
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "peux",
+       "pouvais",
+       "j'ai pu"
+      ],
+      [
+       "tu",
+       "peux",
+       "pouvais",
+       "tu as pu"
+      ],
+      [
+       "il / elle",
+       "peut",
+       "pouvait",
+       "il a pu"
+      ],
+      [
+       "nous",
+       "pouvons",
+       "pouvions",
+       "nous avons pu"
+      ],
+      [
+       "vous",
+       "pouvez",
+       "pouviez",
+       "vous avez pu"
+      ],
+      [
+       "ils / elles",
+       "peuvent",
+       "pouvaient",
+       "ils ont pu"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "pouvoir – poder",
+    "paragraphs": [
+     "Va seguido de un infinitivo sin preposición: Je peux venir. Para pedir algo con cortesía se usa el condicional: Pourriez-vous m'aider?"
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "peux",
+       "pouvais",
+       "j'ai pu"
+      ],
+      [
+       "tu",
+       "peux",
+       "pouvais",
+       "tu as pu"
+      ],
+      [
+       "il / elle",
+       "peut",
+       "pouvait",
+       "il a pu"
+      ],
+      [
+       "nous",
+       "pouvons",
+       "pouvions",
+       "nous avons pu"
+      ],
+      [
+       "vous",
+       "pouvez",
+       "pouviez",
+       "vous avez pu"
+      ],
+      [
+       "ils / elles",
+       "peuvent",
+       "pouvaient",
+       "ils ont pu"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "vouloir – voler",
+    "paragraphs": [
+     "A la botiga o al restaurant, en lloc de je veux es diu je voudrais (voldria), que és més educat: Je voudrais un café, s'il vous plaît."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "veux",
+       "voulais",
+       "j'ai voulu"
+      ],
+      [
+       "tu",
+       "veux",
+       "voulais",
+       "tu as voulu"
+      ],
+      [
+       "il / elle",
+       "veut",
+       "voulait",
+       "il a voulu"
+      ],
+      [
+       "nous",
+       "voulons",
+       "voulions",
+       "nous avons voulu"
+      ],
+      [
+       "vous",
+       "voulez",
+       "vouliez",
+       "vous avez voulu"
+      ],
+      [
+       "ils / elles",
+       "veulent",
+       "voulaient",
+       "ils ont voulu"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "vouloir – querer",
+    "paragraphs": [
+     "En la tienda o en el restaurante, en lugar de je veux se dice je voudrais (querría), que es más educado: Je voudrais un café, s'il vous plaît."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "veux",
+       "voulais",
+       "j'ai voulu"
+      ],
+      [
+       "tu",
+       "veux",
+       "voulais",
+       "tu as voulu"
+      ],
+      [
+       "il / elle",
+       "veut",
+       "voulait",
+       "il a voulu"
+      ],
+      [
+       "nous",
+       "voulons",
+       "voulions",
+       "nous avons voulu"
+      ],
+      [
+       "vous",
+       "voulez",
+       "vouliez",
+       "vous avez voulu"
+      ],
+      [
+       "ils / elles",
+       "veulent",
+       "voulaient",
+       "ils ont voulu"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "venir – venir",
+    "paragraphs": [
+     "En passé composé va amb être i el participi concorda amb el subjecte. Venir de + infinitiu vol dir «acabar de»: Je viens de manger."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "viens",
+       "venais",
+       "je suis venu(e)"
+      ],
+      [
+       "tu",
+       "viens",
+       "venais",
+       "tu es venu(e)"
+      ],
+      [
+       "il / elle",
+       "vient",
+       "venait",
+       "il est venu / elle est venue"
+      ],
+      [
+       "nous",
+       "venons",
+       "venions",
+       "nous sommes venu(e)s"
+      ],
+      [
+       "vous",
+       "venez",
+       "veniez",
+       "vous êtes venu(e)(s)"
+      ],
+      [
+       "ils / elles",
+       "viennent",
+       "venaient",
+       "ils sont venus / elles sont venues"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "venir – venir",
+    "paragraphs": [
+     "En passé composé va con être y el participio concuerda con el sujeto. Venir de + infinitivo significa «acabar de»: Je viens de manger."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "viens",
+       "venais",
+       "je suis venu(e)"
+      ],
+      [
+       "tu",
+       "viens",
+       "venais",
+       "tu es venu(e)"
+      ],
+      [
+       "il / elle",
+       "vient",
+       "venait",
+       "il est venu / elle est venue"
+      ],
+      [
+       "nous",
+       "venons",
+       "venions",
+       "nous sommes venu(e)s"
+      ],
+      [
+       "vous",
+       "venez",
+       "veniez",
+       "vous êtes venu(e)(s)"
+      ],
+      [
+       "ils / elles",
+       "viennent",
+       "venaient",
+       "ils sont venus / elles sont venues"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "savoir – saber",
+    "paragraphs": [
+     "Savoir és saber una dada o saber fer alguna cosa: Je sais nager. Per a conèixer una persona o un lloc es fa servir connaître: Je connais Paris."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "sais",
+       "savais",
+       "j'ai su"
+      ],
+      [
+       "tu",
+       "sais",
+       "savais",
+       "tu as su"
+      ],
+      [
+       "il / elle",
+       "sait",
+       "savait",
+       "il a su"
+      ],
+      [
+       "nous",
+       "savons",
+       "savions",
+       "nous avons su"
+      ],
+      [
+       "vous",
+       "savez",
+       "saviez",
+       "vous avez su"
+      ],
+      [
+       "ils / elles",
+       "savent",
+       "savaient",
+       "ils ont su"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "savoir – saber",
+    "paragraphs": [
+     "Savoir es saber un dato o saber hacer algo: Je sais nager. Para conocer a una persona o un lugar se usa connaître: Je connais Paris."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "sais",
+       "savais",
+       "j'ai su"
+      ],
+      [
+       "tu",
+       "sais",
+       "savais",
+       "tu as su"
+      ],
+      [
+       "il / elle",
+       "sait",
+       "savait",
+       "il a su"
+      ],
+      [
+       "nous",
+       "savons",
+       "savions",
+       "nous avons su"
+      ],
+      [
+       "vous",
+       "savez",
+       "saviez",
+       "vous avez su"
+      ],
+      [
+       "ils / elles",
+       "savent",
+       "savaient",
+       "ils ont su"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "ca": {
+    "title": "devoir – haver de, deure",
+    "paragraphs": [
+     "Expressa obligació (Je dois partir, he de marxar) o probabilitat (Il doit être malade, deu estar malalt). Amb un nom vol dir «deure diners»: Je te dois dix euros."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "dois",
+       "devais",
+       "j'ai dû"
+      ],
+      [
+       "tu",
+       "dois",
+       "devais",
+       "tu as dû"
+      ],
+      [
+       "il / elle",
+       "doit",
+       "devait",
+       "il a dû"
+      ],
+      [
+       "nous",
+       "devons",
+       "devions",
+       "nous avons dû"
+      ],
+      [
+       "vous",
+       "devez",
+       "deviez",
+       "vous avez dû"
+      ],
+      [
+       "ils / elles",
+       "doivent",
+       "devaient",
+       "ils ont dû"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "es": {
+    "title": "devoir – deber, tener que",
+    "paragraphs": [
+     "Expresa obligación (Je dois partir, tengo que irme) o probabilidad (Il doit être malade, debe de estar enfermo). Con un sustantivo significa «deber dinero»: Je te dois dix euros."
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Présent",
+      "Imparfait",
+      "Passé composé"
+     ],
+     "rows": [
+      [
+       "je",
+       "dois",
+       "devais",
+       "j'ai dû"
+      ],
+      [
+       "tu",
+       "dois",
+       "devais",
+       "tu as dû"
+      ],
+      [
+       "il / elle",
+       "doit",
+       "devait",
+       "il a dû"
+      ],
+      [
+       "nous",
+       "devons",
+       "devions",
+       "nous avons dû"
+      ],
+      [
+       "vous",
+       "devez",
+       "deviez",
+       "vous avez dû"
+      ],
+      [
+       "ils / elles",
+       "doivent",
+       "devaient",
+       "ils ont dû"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2,
+      3
+     ]
+    }
    }
   }
  ],
  "course": [
+  {
+   "level": "A1",
+   "ca": {
+    "title": "Tu o vostè: tu i vous",
+    "summary": "Aprendràs quan es tracta la gent de tu i quan de vous, i com es passa de l'un a l'altre.",
+    "paragraphs": [
+     "En francès, tu és el tracte de confiança: amb la família, els amics, els nens, entre joves i sovint entre companys de feina. Vous té dos usos: és el plural de tu (vosaltres) i també el tracte de cortesia per a una sola persona (vostè). El verb és el mateix en tots dos casos: Vous êtes prêts? o Vous êtes prêt, monsieur?",
+     "A França el vous es fa servir molt més que el vostè a Catalunya: amb adults desconeguts, a les botigues, amb el metge, a l'administració i a la feina amb els superiors. En entrar en una botiga, es diu sempre Bonjour, madame o Bonjour, monsieur. Si dubtes, fes servir vous.",
+     "El pas de vous a tu el proposa normalment la persona de més edat o de més rang: On peut se tutoyer? Tutoyer vol dir tractar de tu i vouvoyer, tractar de vous. A l'examen escrit, el correu formal comença amb Madame, Monsieur, i l'informal, amb Cher Paul o Chère Léa."
+    ],
+    "table": {
+     "head": [
+      "Situació",
+      "tu",
+      "vous"
+     ],
+     "rows": [
+      [
+       "Preguntar el nom",
+       "Tu t'appelles comment?",
+       "Comment vous appelez-vous?"
+      ],
+      [
+       "Preguntar com està",
+       "Ça va?",
+       "Comment allez-vous?"
+      ],
+      [
+       "Saludar",
+       "Salut!",
+       "Bonjour, madame."
+      ],
+      [
+       "Acomiadar-se",
+       "Salut! À plus!",
+       "Au revoir, monsieur."
+      ],
+      [
+       "Començar un correu",
+       "Salut Léa,",
+       "Madame, Monsieur,"
+      ],
+      [
+       "Demanar ajuda",
+       "Tu peux m'aider?",
+       "Pourriez-vous m'aider?"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Excusez-moi, vous savez où est la gare?",
+      "Perdoni, sap on és l'estació?"
+     ],
+     [
+      "Salut Léa, tu viens ce soir?",
+      "Hola, Léa, véns aquest vespre?"
+     ],
+     [
+      "Bonjour madame, je voudrais une baguette, s'il vous plaît.",
+      "Bon dia, senyora, voldria una barra de pa, si us plau."
+     ],
+     [
+      "On peut se tutoyer?",
+      "Ens podem tutejar?"
+     ],
+     [
+      "Les enfants, vous avez faim?",
+      "Nens, teniu gana?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Tú o usted: tu y vous",
+    "summary": "Aprenderás cuándo se trata a la gente de tu y cuándo de vous, y cómo se pasa de uno a otro.",
+    "paragraphs": [
+     "En francés, tu es el trato de confianza: con la familia, los amigos, los niños, entre jóvenes y a menudo entre compañeros de trabajo. Vous tiene dos usos: es el plural de tu (vosotros) y también el trato de cortesía para una sola persona (usted). El verbo es el mismo en los dos casos: Vous êtes prêts? o Vous êtes prêt, monsieur?",
+     "En Francia el vous se usa mucho más que el usted en España: con adultos desconocidos, en las tiendas, con el médico, en la administración y en el trabajo con los superiores. Al entrar en una tienda, se dice siempre Bonjour, madame o Bonjour, monsieur. Si dudas, usa vous.",
+     "El paso de vous a tu lo propone normalmente la persona de más edad o de más rango: On peut se tutoyer? Tutoyer significa tratar de tu y vouvoyer, tratar de vous. En el examen escrito, el correo formal empieza con Madame, Monsieur, y el informal, con Cher Paul o Chère Léa."
+    ],
+    "table": {
+     "head": [
+      "Situación",
+      "tu",
+      "vous"
+     ],
+     "rows": [
+      [
+       "Preguntar el nombre",
+       "Tu t'appelles comment?",
+       "Comment vous appelez-vous?"
+      ],
+      [
+       "Preguntar cómo está",
+       "Ça va?",
+       "Comment allez-vous?"
+      ],
+      [
+       "Saludar",
+       "Salut!",
+       "Bonjour, madame."
+      ],
+      [
+       "Despedirse",
+       "Salut! À plus!",
+       "Au revoir, monsieur."
+      ],
+      [
+       "Empezar un correo",
+       "Salut Léa,",
+       "Madame, Monsieur,"
+      ],
+      [
+       "Pedir ayuda",
+       "Tu peux m'aider?",
+       "Pourriez-vous m'aider?"
+      ]
+     ],
+     "lang_columns": [
+      1,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "Excusez-moi, vous savez où est la gare?",
+      "Perdone, ¿sabe dónde está la estación?"
+     ],
+     [
+      "Salut Léa, tu viens ce soir?",
+      "Hola, Léa, ¿vienes esta noche?"
+     ],
+     [
+      "Bonjour madame, je voudrais une baguette, s'il vous plaît.",
+      "Buenos días, señora, querría una baguette, por favor."
+     ],
+     [
+      "On peut se tutoyer?",
+      "¿Nos podemos tutear?"
+     ],
+     [
+      "Les enfants, vous avez faim?",
+      "Niños, ¿tenéis hambre?"
+     ]
+    ]
+   }
+  },
+  {
+   "level": "B1",
+   "ca": {
+    "title": "Connectors per escriure: d'abord, donc, pourtant",
+    "summary": "Aprendràs a ordenar i lligar les idees d'un text o d'una exposició oral.",
+    "paragraphs": [
+     "A les proves d'expressió escrita i oral es valora que el text estigui ben organitzat. Per ordenar les idees es fa servir d'abord, ensuite i enfin; per afegir-ne, en plus o de plus; per a la causa, parce que; per a la conseqüència, donc o c'est pourquoi; i per acabar, en conclusion.",
+     "Per al contrast, mais és el més freqüent, però en un text formal queden millor pourtant i cependant, que solen anar al principi de la frase i seguits d'una coma. Per comparar avantatges i inconvenients, fes servir d'un côté ... de l'autre.",
+     "A diferència de l'alemany, en francès els connectors no canvien l'ordre de les paraules: després de donc, pourtant o parce que la frase continua amb el subjecte i el verb. Evita repetir sempre el mateix connector i no en posis un a cada frase."
+    ],
+    "table": {
+     "head": [
+      "Connector",
+      "Significat",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "d'abord, ensuite, enfin",
+       "primer, després, finalment",
+       "D'abord, je présente le problème."
+      ],
+      [
+       "en plus, de plus",
+       "a més",
+       "Le loyer est bas. En plus, le quartier est calme."
+      ],
+      [
+       "donc, c'est pourquoi",
+       "per tant, per això",
+       "Il pleuvait, donc nous sommes restés."
+      ],
+      [
+       "mais, pourtant, cependant",
+       "però, tanmateix",
+       "C'est cher. Pourtant, beaucoup de gens l'achètent."
+      ],
+      [
+       "d'un côté ... de l'autre",
+       "d'una banda ... de l'altra",
+       "D'un côté c'est pratique, de l'autre c'est cher."
+      ],
+      [
+       "en conclusion",
+       "en conclusió",
+       "En conclusion, je pense que c'est une bonne idée."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "D'abord, nous avons visité le musée, ensuite nous avons mangé.",
+      "Primer vam visitar el museu i després vam dinar."
+     ],
+     [
+      "Je n'aime pas la ville parce qu'il y a trop de bruit.",
+      "No m'agrada la ciutat perquè hi ha massa soroll."
+     ],
+     [
+      "Le train était en retard, c'est pourquoi je suis arrivé tard.",
+      "El tren anava amb retard, per això vaig arribar tard."
+     ],
+     [
+      "Le travail est intéressant. Cependant, le salaire est bas.",
+      "La feina és interessant. Tanmateix, el sou és baix."
+     ],
+     [
+      "En conclusion, je recommande ce livre à tout le monde.",
+      "En conclusió, recomano aquest llibre a tothom."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Conectores para escribir: d'abord, donc, pourtant",
+    "summary": "Aprenderás a ordenar y enlazar las ideas de un texto o de una exposición oral.",
+    "paragraphs": [
+     "En las pruebas de expresión escrita y oral se valora que el texto esté bien organizado. Para ordenar las ideas se usa d'abord, ensuite y enfin; para añadir, en plus o de plus; para la causa, parce que; para la consecuencia, donc o c'est pourquoi; y para terminar, en conclusion.",
+     "Para el contraste, mais es el más frecuente, pero en un texto formal quedan mejor pourtant y cependant, que suelen ir al principio de la frase y seguidos de una coma. Para comparar ventajas e inconvenientes, usa d'un côté ... de l'autre.",
+     "En francés los conectores no cambian el orden de las palabras: después de donc, pourtant o parce que la frase sigue con el sujeto y el verbo. Evita repetir siempre el mismo conector y no pongas uno en cada frase."
+    ],
+    "table": {
+     "head": [
+      "Conector",
+      "Significado",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "d'abord, ensuite, enfin",
+       "primero, después, por último",
+       "D'abord, je présente le problème."
+      ],
+      [
+       "en plus, de plus",
+       "además",
+       "Le loyer est bas. En plus, le quartier est calme."
+      ],
+      [
+       "donc, c'est pourquoi",
+       "por lo tanto, por eso",
+       "Il pleuvait, donc nous sommes restés."
+      ],
+      [
+       "mais, pourtant, cependant",
+       "pero, sin embargo",
+       "C'est cher. Pourtant, beaucoup de gens l'achètent."
+      ],
+      [
+       "d'un côté ... de l'autre",
+       "por un lado ... por otro",
+       "D'un côté c'est pratique, de l'autre c'est cher."
+      ],
+      [
+       "en conclusion",
+       "en conclusión",
+       "En conclusion, je pense que c'est une bonne idée."
+      ]
+     ],
+     "lang_columns": [
+      0,
+      2
+     ]
+    },
+    "examples": [
+     [
+      "D'abord, nous avons visité le musée, ensuite nous avons mangé.",
+      "Primero visitamos el museo y después comimos."
+     ],
+     [
+      "Je n'aime pas la ville parce qu'il y a trop de bruit.",
+      "No me gusta la ciudad porque hay demasiado ruido."
+     ],
+     [
+      "Le train était en retard, c'est pourquoi je suis arrivé tard.",
+      "El tren llevaba retraso, por eso llegué tarde."
+     ],
+     [
+      "Le travail est intéressant. Cependant, le salaire est bas.",
+      "El trabajo es interesante. Sin embargo, el sueldo es bajo."
+     ],
+     [
+      "En conclusion, je recommande ce livre à tout le monde.",
+      "En conclusión, recomiendo este libro a todo el mundo."
+     ]
+    ]
+   }
+  },
   {
    "title": "Іспити рівнів C1 і C2",
    "paragraphs": [
     "Офіційні дипломи DALF C1 і DALF C2 (Diplôme approfondi de langue française) видає Міністерство освіти Франції; іспити організовує France Éducation international. Дипломи безстрокові.",
     "TCF і TEF – тести, які часто вимагають для навчання, імміграції чи громадянства; їхні результати дійсні обмежений час.",
     "Курс C1/C2 для французької ще готується: тут з'являться тренажери письма й усного мовлення, як у каталанському розділі."
-   ]
+   ],
+   "ca": {
+    "title": "Exàmens dels nivells C1 i C2",
+    "paragraphs": [
+     "Els diplomes oficials DALF C1 i DALF C2 (Diplôme approfondi de langue française) els expedeix el Ministeri d'Educació francès; els exàmens els organitza France Éducation international. Els diplomes no caduquen.",
+     "El TCF i el TEF són proves que sovint es demanen per estudiar, immigrar o obtenir la nacionalitat; els seus resultats són vàlids durant un temps limitat.",
+     "Els entrenadors d'expressió escrita i oral per al francès, com els de la secció de català, arribaran més endavant."
+    ]
+   },
+   "es": {
+    "title": "Exámenes de los niveles C1 y C2",
+    "paragraphs": [
+     "Los diplomas oficiales DALF C1 y DALF C2 (Diplôme approfondi de langue française) los expide el Ministerio de Educación francés; los exámenes los organiza France Éducation international. Los diplomas no caducan.",
+     "El TCF y el TEF son pruebas que a menudo se piden para estudiar, inmigrar u obtener la nacionalidad; sus resultados son válidos durante un tiempo limitado.",
+     "Los entrenadores de expresión escrita y oral para el francés, como los de la sección de catalán, llegarán más adelante."
+    ]
+   }
   }
  ]
 }

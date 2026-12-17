@@ -257,6 +257,79 @@ class FrenchPagesTests(AppTestCase):
         self.assertEqual([], [key for key in EN if key not in FR])
 
 
+class CatalanPagesTests(AppTestCase):
+    """Catalan: the interface in Catalan, chosen by hand only; courses without
+    a Catalan version in English, never in Ukrainian."""
+
+    def setUp(self):
+        super().setUp()
+        grammar_service.seed()
+        vocabulary_service.import_seed()
+        db.session.commit()
+        self.client.get('/?lang=ca')
+
+    def test_pages_have_no_ukrainian(self):
+        unit = GrammarUnit.query.filter_by(number=17).first()
+        lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
+        word = Word.query.filter_by(term='anar').first()
+        for url in ('/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/grammar/unit/70',
+                    '/phonetics', '/phonetics/' + lesson['slug'], '/phonetics/trainer',
+                    '/dictionary', '/dictionary?q=house', '/dictionary?topic=food&level=A1',
+                    '/dictionary/' + word.slug, '/dictionary/eixir', '/dictionary?variety=regional',
+                    '/conjugator?verb=anar', '/conjugator?verb=rentar-se', '/conjugator?verb=xyzzy',
+                    '/faq', '/developers', '/text', '/login', '/register', '/reset_password', '/no-such-page',
+                    '/c1', '/c1/frases-fetes', '/c1/article', '/c1/monologue', '/reading', '/translator'):
+            body = self.client.get(url).data.decode()
+            # The translator's language list names Ukrainian in Ukrainian, like the language menu.
+            body = body.replace('<option value="uk">Українська</option>', '')
+            self.assertEqual([], cyrillic_snippets(body), url)
+            self.assertIn('<html lang="ca"', body, url)
+
+    def test_pages_for_a_logged_in_user(self):
+        user = self.create_user()
+        self.login_as(user)
+        word = Word.query.filter_by(term='casa').first()
+        db.session.add(UserWord(user_id=user.id, word_id=word.id))
+        db.session.commit()
+        for url in ('/my-dictionary', '/my-dictionary?status=known', '/account', '/my-notes', '/my-notes/new'):
+            body = self.client.get(url).data.decode()
+            self.assertEqual([], cyrillic_snippets(body), url)
+
+    def test_interface_is_catalan_and_courses_english(self):
+        home = self.client.get('/').data.decode()
+        self.assertIn('Gramàtica', home)
+        self.assertIn('71 unitats', home)
+        self.assertIn('Català', home)  # the language menu
+        unit = self.client.get('/grammar/unit/1').data.decode()
+        self.assertIn('Exercicis', unit)
+        faq = self.client.get('/faq').data.decode()
+        self.assertIn('How do I turn on audio', faq)
+
+    def test_plural(self):
+        from flaskblog.i18n import plural
+        with self.app.test_request_context('/?lang=ca'):
+            self.assertEqual('1 lliçó', plural(1, ('урок', 'уроки', 'уроків'), ('lesson', 'lessons')))
+            self.assertEqual('5 lliçons', plural(5, ('урок', 'уроки', 'уроків'), ('lesson', 'lessons')))
+
+    def test_the_browser_never_picks_catalan(self):
+        """A Ukrainian in Catalonia whose browser lists Catalan first keeps
+        the Ukrainian interface and course."""
+        self.client.delete_cookie('lang')
+        body = self.client.get('/', headers={'Accept-Language': 'ca-ES,ca;q=0.9,uk;q=0.8'}).data.decode()
+        self.assertIn('<html lang="uk"', body)
+        body = self.client.get('/', headers={'Accept-Language': 'ca-ES,ca;q=0.9'}).data.decode()
+        self.assertIn('<html lang="en"', body)
+
+    def test_catalogue_matches_english(self):
+        import re
+        from flaskblog.i18n.ca import MESSAGES as CA
+        from flaskblog.i18n.en import MESSAGES as EN
+        self.assertEqual([], [key for key in EN if key not in CA])
+        marks = re.compile(r'\{[a-z_0-9]*\}|<[a-z/][^>]*>')
+        self.assertEqual([], [key for key in EN
+                              if sorted(marks.findall(EN[key])) != sorted(marks.findall(CA[key]))])
+
+
 class SpanishPagesTests(AppTestCase):
     """Spanish: the interface in Spanish, the dictionary with the Spanish
     translations from Apertium, courses without a Spanish version in English."""

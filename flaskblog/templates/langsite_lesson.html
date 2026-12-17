@@ -12,6 +12,7 @@
     {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
   </div>
   <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
 
   <div class="content-section explanation" lang="{{ explained_in }}">
     {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
@@ -37,7 +38,7 @@
           <tr>
             <td class="ca-cell">
               <div class="d-flex align-items-start gap-2">
-                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ lang_site.code }}"
+                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ 'en-US' if lang_site.code == 'en' else lang_site.code }}"
                         aria-label="{{ _('Прослухати') }}">🔊</button>
                 <span lang="{{ lang_site.code }}">{{ original }}</span>
               </div>
@@ -49,14 +50,24 @@
     </table>
   {% endif %}
 
+  {% if trainer_url %}
+    <div class="content-section trainer-cta mt-3">
+      <div>
+        <strong>{{ _('Перевірте себе') }}</strong>
+        <div class="small text-muted">{{ _('Вправи до цього уроку в тренажері вимови: відповіді перевіряються одразу.') }}</div>
+      </div>
+      <a class="btn btn-info" href="{{ trainer_url }}">{{ _('Тренуватися') }}</a>
+    </div>
+  {% endif %}
+
   <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">
     {% if number > 1 %}
-      <a class="btn btn-outline-link" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number - 1) }}">
+      <a class="btn btn-outline-link" lang="{{ items[number - 2].explained_in or explained_in }}" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number - 1) }}">
         ← {{ number - 1 }}. {{ items[number - 2].title }}
       </a>
     {% else %}<span></span>{% endif %}
     {% if number < items|length %}
-      <a class="btn btn-outline-link text-end" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number + 1) }}">
+      <a class="btn btn-outline-link text-end" lang="{{ items[number].explained_in or explained_in }}" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number + 1) }}">
         {{ number + 1 }}. {{ items[number].title }} →
       </a>
     {% endif %}

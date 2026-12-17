@@ -14,13 +14,17 @@
     return;
   }
 
+  // lang is a language ("en") or a language and region ("en-US": the English
+  // trainer is American English); a voice of that region comes first.
   function voiceFor(lang) {
     var voices = window.speechSynthesis.getVoices();
-    var matching = voices.filter(function (voice) {
-      return voice.lang && voice.lang.toLowerCase().replace('_', '-').split('-')[0] === lang;
-    });
-    // Prefer voices installed on the device (they work offline).
-    matching.sort(function (a, b) { return (b.localService ? 1 : 0) - (a.localService ? 1 : 0); });
+    var wanted = lang.toLowerCase();
+    var base = wanted.split('-')[0];
+    var code = function (voice) { return (voice.lang || '').toLowerCase().replace('_', '-'); };
+    var matching = voices.filter(function (voice) { return code(voice).split('-')[0] === base; });
+    // The region asked for first, then voices installed on the device (they work offline).
+    var rank = function (voice) { return (code(voice) === wanted ? 2 : 0) + (voice.localService ? 1 : 0); };
+    matching.sort(function (a, b) { return rank(b) - rank(a); });
     return matching[0] || null;
   }
 

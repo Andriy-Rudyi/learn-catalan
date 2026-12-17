@@ -1,18 +1,20 @@
-"""Site languages: English (the main one), Ukrainian, Spanish and French.
+"""Site languages: English (the main one), Ukrainian, Spanish, French and Catalan.
 
 Strings in the code and templates are written in Ukrainian and wrapped in
 ``_()``; other languages look them up in their catalogue (en.MESSAGES,
-es.MESSAGES, fr.MESSAGES). English is the default and the fallback for everything:
+es.MESSAGES, fr.MESSAGES, ca.MESSAGES). English is the default and the fallback for everything:
 visitors whose browser asks for none of the site's languages get English,
 a string missing from the French catalogue is shown in English, and so is
 course content that has no French version yet (grammar, pronunciation,
 FAQ). The dictionary shows French translations where they exist.
 
-The test suite checks that English and French pages contain no Cyrillic,
-so gaps in the catalogues are caught.
+The test suite checks that English, French and Catalan pages contain no
+Cyrillic, so gaps in the catalogues are caught.
 
 The language comes from ``?lang=`` (remembered in a cookie), then the cookie,
-then the browser's Accept-Language header.
+then the browser's Accept-Language header. Catalan is chosen only by hand:
+on a site that teaches Catalan, a browser in Catalonia that lists Catalan
+first should still get the visitor's own language and its course.
 """
 
 import hashlib
@@ -20,11 +22,14 @@ import time
 
 from flask import current_app, has_app_context, has_request_context, request
 
+from flaskblog.i18n.ca import MESSAGES as CA_MESSAGES
 from flaskblog.i18n.en import MESSAGES as EN_MESSAGES
 from flaskblog.i18n.es import MESSAGES as ES_MESSAGES
 from flaskblog.i18n.fr import MESSAGES as FR_MESSAGES
 
-LANGUAGES = ('en', 'uk', 'es', 'fr')
+LANGUAGES = ('en', 'uk', 'es', 'fr', 'ca')
+# Languages the browser's Accept-Language header may pick (see above).
+_BROWSER_LANGUAGES = ('en', 'uk', 'es', 'fr')
 SOURCE_LANGUAGE = 'uk'   # the language the strings are written in
 FALLBACK_LANGUAGE = 'en'  # used for anything missing in the chosen language
 DEFAULT_LANGUAGE = 'en'   # when nothing tells us what the visitor reads
@@ -32,10 +37,10 @@ COOKIE_NAME = 'lang'
 COOKIE_MAX_AGE = 365 * 24 * 3600
 _ENVIRON_KEY = 'learn_catalan.locale'
 
-LANGUAGE_NAMES = {'en': 'English', 'uk': 'Українська', 'es': 'Español', 'fr': 'Français'}
-LANGUAGE_SHORT = {'en': 'EN', 'uk': 'UA', 'es': 'ES', 'fr': 'FR'}
+LANGUAGE_NAMES = {'en': 'English', 'uk': 'Українська', 'es': 'Español', 'fr': 'Français', 'ca': 'Català'}
+LANGUAGE_SHORT = {'en': 'EN', 'uk': 'UA', 'es': 'ES', 'fr': 'FR', 'ca': 'CA'}
 
-_CATALOGS = {'en': EN_MESSAGES, 'es': ES_MESSAGES, 'fr': FR_MESSAGES}
+_CATALOGS = {'en': EN_MESSAGES, 'es': ES_MESSAGES, 'fr': FR_MESSAGES, 'ca': CA_MESSAGES}
 # Languages the courses (grammar, pronunciation, FAQ) are written for; the
 # others are shown the English course.
 COURSE_LANGUAGES = ('uk', 'en')
@@ -61,10 +66,10 @@ def _from_browser():
         return _default_language()
     # Russian-speaking Ukrainians usually prefer the Ukrainian interface;
     # anyone else gets their language if the site has it, English if not.
-    best = request.accept_languages.best_match(('uk', 'ru') + LANGUAGES)
+    best = request.accept_languages.best_match(('uk', 'ru') + _BROWSER_LANGUAGES)
     if best in ('uk', 'ru'):
         return 'uk'
-    return best if best in LANGUAGES else FALLBACK_LANGUAGE
+    return best if best in _BROWSER_LANGUAGES else FALLBACK_LANGUAGE
 
 
 def get_locale():

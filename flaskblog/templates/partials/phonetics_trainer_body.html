@@ -1,0 +1,80 @@
+{#- The pronunciation trainer itself, for the Catalan one (/phonetics/trainer)
+    and the sections' (/<section>/phonetics/trainer). Takes units,
+    lesson_urls, per_round and setup: the language's keys, shortcuts
+    (also shown in the help), voice, syllable vowels, equal notations,
+    storage key, the "no voice" text and the help's note on stress. -#}
+<div class="trainer-grid">
+  <nav class="content-section trainer-units" aria-label="{{ _('Уроки') }}">
+    <h2 class="h6">{{ _('Оберіть урок') }}</h2>
+    <div class="list-group list-group-flush" id="trainer-units">
+      <button type="button" class="list-group-item list-group-item-action trainer-unit" data-unit="*">
+        <span class="unit-number">∑</span> <strong>{{ _('Усі уроки разом') }}</strong>
+        <span class="trainer-best" data-best="*"></span>
+      </button>
+      {% for unit in units %}
+        <button type="button" class="list-group-item list-group-item-action trainer-unit" data-unit="{{ unit.slug }}">
+          <span class="unit-number">{{ unit.number }}</span> <span{% if unit.lang %} lang="{{ unit.lang }}"{% endif %}>{{ unit.title }}</span>
+          <span class="trainer-best" data-best="{{ unit.slug }}"></span>
+        </button>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <section class="content-section trainer-main" id="trainer-main" aria-live="polite">
+    <div id="trainer-start">
+      <p class="mb-2">{{ _('Оберіть урок ліворуч або почніть з усіх уроків разом.') }}</p>
+      <button type="button" class="btn btn-info" data-start="*">{{ _('Почати') }}</button>
+    </div>
+    <noscript><p class="text-danger">{{ _('Для тренажера потрібен JavaScript.') }}</p></noscript>
+  </section>
+</div>
+
+<details class="trainer-help content-section">
+  <summary>{{ _('Як вводити транскрипцію') }}</summary>
+  <p class="small mb-2">{{ _('Натискайте символи на екранній клавіатурі під полем відповіді або вводіть їх зі звичайної клавіатури:') }}</p>
+  <div class="trainer-legend small">
+    {% for key, symbol in setup.shortcuts.items() if key not in ('’',) %}<span><kbd>{{ key }}</kbd> {{ symbol }}</span> {% endfor %}
+  </div>
+  <p class="small text-muted mt-2 mb-0">{{ setup.help }}</p>
+</details>
+
+<script type="application/json" id="trainer-config">{{ {
+  'units': units,
+  'lessonUrls': lesson_urls,
+  'perRound': per_round,
+  'keys': setup['keys'],
+  'shortcuts': setup.shortcuts,
+  'voice': setup.voice,
+  'nuclei': setup.nuclei,
+  'same': setup.same or [],
+  'store': setup.store,
+  'strings': {
+    'all': _('Усі уроки разом'),
+    'question': _('Завдання {n} з {total}'),
+    'score': _('Правильно: {n}'),
+    'sound': _('Як звучить виділене?'),
+    'stress': _('Який склад наголошений?'),
+    'spelling': _('Як записати це слово?'),
+    'listen': _('Яке слово ви почули?'),
+    'play': _('Прослухати'),
+    'transcribe': _('Запишіть транскрипцію'),
+    'spell': _('Яке це слово? Напишіть його'),
+    'silent': _('не вимовляється'),
+    'check': _('Перевірити'),
+    'next': _('Далі'),
+    'finish': _('Результат'),
+    'again': _('Ще раз'),
+    'right': _('Правильно!'),
+    'wrong': _('Ні. Правильна відповідь:'),
+    'noStress': _('Звуки правильні, але позначте наголос ˈ перед наголошеним складом.'),
+    'badStress': _('Звуки правильні, але наголос ˈ стоїть не там.'),
+    'noSecondary': _('Звуки й основний наголос правильні, але тут є ще другорядний наголос ˌ.'),
+    'extraSecondary': _('Звуки й основний наголос правильні, але другорядного наголосу ˌ тут немає.'),
+    'lesson': _('Урок'),
+    'done': _('Раунд завершено'),
+    'best': _('Найкращий результат'),
+    'erase': _('Стерти'),
+    'noVoice': setup.no_voice,
+    'empty': _('Введіть відповідь.'),
+  },
+} | tojson }}</script>

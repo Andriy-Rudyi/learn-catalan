@@ -690,6 +690,21 @@ in the browser (`flaskblog/static/phonetics-trainer.js`) and the best score
 of each unit stays in that browser; nothing is stored on the server.
 `PHONETICS_TRAINER=False` removes the page and its links.
 
+The keyboard has every symbol of the answers, plain letters too, in rows of
+vowels, consonants and stress marks; the tests check that every answer can
+be typed with it. Stress is checked by syllable (which vowel the mark
+stands before), so where a syllable is cut does not matter, and a missing
+or extra secondary stress ˌ gets its own message.
+
+A language section has the same trainer at `/<section>/phonetics/trainer`
+when `flaskblog/langsites/data/<code>/trainer.json` exists (now English):
+its `setup` holds the keyboard, the shortcuts, the voice (`en-US`), the
+vowels that make a syllable and the notations counted as the same ([eɪ] =
+[e], [ɝ] = [ɚ]: the stress marks tell those apart), and its `units` the
+tasks of each phonetics lesson with a `slug`, with the transcriptions and
+the meanings in every interface language (`flaskblog/langsites/trainer.py`).
+The page and its links follow `PHONETICS_TRAINER` too.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -712,12 +727,15 @@ The editor can also change a unit in the admin panel.
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
-Python); English, Spanish and French text live in `flaskblog/i18n/en.py`,
-`flaskblog/i18n/es.py` and `flaskblog/i18n/fr.py`, keyed by the Ukrainian
-original. A string missing from a catalogue falls back to English. The
-language comes from `?lang=en|uk|es|fr`
+Python); English, Spanish, French and Catalan text live in `flaskblog/i18n/en.py`,
+`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py` and `flaskblog/i18n/ca.py`, keyed
+by the Ukrainian original. A string missing from a catalogue falls back to
+English. The language comes from `?lang=en|uk|es|fr|ca`
 (stored in a cookie), then the cookie, then the browser's `Accept-Language`,
 and otherwise `DEFAULT_LANGUAGE` (environment variable, `en` by default).
+Catalan is never picked from the browser: on a site that teaches Catalan, a
+visitor in Catalonia keeps their own language and its course unless they
+choose Català in the menu.
 
 English is the main language of the site: whatever has no version in the
 language asked for (a course, an FAQ answer, a dictionary translation) is
@@ -731,8 +749,10 @@ Course content has separate English versions:
 | Phonetics | `flaskblog/phonetics/data/lessons.json` | `flaskblog/phonetics/data/lessons_en.json` |
 | Dictionary | `flaskblog/vocabulary/data/translations/uk.csv` | `flaskblog/vocabulary/data/translations/en.csv` (one file per language, see [Many languages](#many-languages)) |
 
-French and Spanish have no course versions yet. The French dictionary file
-`data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
+French, Spanish and Catalan have no versions of the Catalan course yet (it is
+shown in English); the German and French sections are explained in Catalan
+when the site is in Catalan (see [Sections of the other languages](#sections-of-the-other-languages)).
+The French dictionary file `data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
 Spanish translations come from Apertium (see [Spanish (Apertium)](#spanish-apertium)),
 and where a word has no Spanish example or note the English one is shown.
 
@@ -922,12 +942,32 @@ of its language.
 look (same templates' markup and CSS classes, the same word panel,
 `static/reader.js`):
 
-- **Grammar, Phonetics, C1/C2 course** (and the Conjugator's page before a search): starter material from
+- **Grammar, Phonetics, Course and exams** (and the Conjugator's page before a search): starter material from
   `langsites/data/<code>/content.json` (`flaskblog/langsites/content.py`):
   a few short, real units for each language (articles and the verb "to be",
   the alphabet and the hardest sounds, the commonest verbs, the official
   C1/C2 exams). The explanations are in Ukrainian, and in English for the
   Ukrainian section, which is for people who do not speak Ukrainian yet.
+  A lesson may carry its explanations in another language too, in a block
+  named by its code (`"ca": {...}`, `"es": {...}`, the same fields; the
+  language columns of a table and the examples stay as they are). German
+  and French lessons are written in Catalan and Spanish first, then in the
+  other languages: every one has `ca` and `es` blocks (the tests check it),
+  and a new one may have nothing else yet (only `level` at its top). Each
+  lesson is shown in the visitor's language if it has it, else in Spanish,
+  else Catalan, else its top-level text, with a short note when that is not
+  the visitor's language (so English and French visitors read Spanish).
+  New lessons go in their place by level; lesson numbers are positions.
+  The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
+  in Deutsch 2): its structure, then one lesson for each part (reading,
+  listening, the short message, the e-mail, the three parts of speaking),
+  with tips, phrases and examples written for this site.
+  English phonetics is General American, in Ukrainian with `ca` blocks:
+  the vowels with the Merriam-Webster symbols beside the IPA (checked
+  against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
+  sounds, the r vowels, the consonants, word stress, suffixes and compounds.
+  The transcriptions are phonemic, as American dictionaries write them:
+  [e] and [o] (not [eɪ], [oʊ]), no length marks, [t] for the flap.
   Example sentences have a listen button in the language of the section
   (`static/speak.js` takes `data-lang`). Like the Catalan grammar and
   pronunciation, the page lists the lessons (number, title, the first
@@ -940,9 +980,11 @@ look (same templates' markup and CSS classes, the same word panel,
   `scripts/draft_lessons.py` over the topics of `scripts/lesson_plan.json`
   that a section lacks, with Gemini (secret `GEMINI_API_KEY`; lighter Gemini
   models when it is busy, then GitHub Models) and leaves the lessons as an
-  artifact, checked (no dashes, whole tables, enough examples). Nothing goes
-  on the site by itself: the drafts are read and corrected, then added to
-  `content.json`.
+  artifact, checked (no dashes, whole tables, enough examples). German and
+  French lessons are drafted in Catalan, then translated into Spanish with
+  their examples and table words kept (a change there is reported), and
+  come as `ca` and `es` blocks. Nothing goes on the site by itself: the
+  drafts are read and corrected, then added to `content.json`.
 - **Conjugator** (`/<section>/conjugator?verb=`), with the look of the
   Catalan one (`flaskblog/langsites/conjugator.py`); the verb can be given
   in any form (`ging`, `hablo`, `написав`), and a form of two verbs shows
@@ -1024,7 +1066,7 @@ SECRET_KEY=your-secret-key-here
 DATABASE_PUBLIC_URL=postgresql://user:password@localhost/learn_catalan
 EMAIL_USER=your-smtp-user
 EMAIL_PASS=your-smtp-password
-ADMIN_USERNAME=Andriy        # the editors' usernames, comma-separated ("Andriy,Olena"; the first is the owner)
+ADMIN_USERNAME=Andriy        # the editors' usernames, comma-separated ("Andriy,Marta"; the first is the owner)
 SHOW_FAQ=True                # set to False to hide the FAQ page
 DESIGN=modern                # set to classic to bring back the earlier look for everyone
 SEO=True                     # set to False to switch off the search engine tags, robots.txt and sitemap.xml
