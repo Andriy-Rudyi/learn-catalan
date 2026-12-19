@@ -255,6 +255,14 @@ def _localize_forms(app):
     FlaskForm.Meta.locales = property(lambda meta: [get_locale()])
 
 
+def language_chosen():
+    """Whether the visitor chose the language themselves (?lang= or the
+    cookie it leaves), rather than the browser's header picking it."""
+    if not has_request_context():
+        return False
+    return (request.args.get('lang') or request.cookies.get(COOKIE_NAME)) in LANGUAGES
+
+
 def init_app(app):
     _localize_forms(app)
 
@@ -265,6 +273,7 @@ def init_app(app):
             '_': gettext,
             'plural': plural,
             'current_lang': locale,
+            'lang_chosen': language_chosen(),
             'content_lang': content_language(locale),
             'site_languages': LANGUAGES,
             'language_names': LANGUAGE_NAMES,

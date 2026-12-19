@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ current_lang }}" data-design="{{ config.DESIGN }}">
+<html lang="{{ current_lang }}" data-design="{{ config.DESIGN }}"{% if lang_chosen %} data-lang-chosen{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +20,26 @@
           inTelegram = inTelegram || sessionStorage.getItem('in-telegram') === '1';
         } catch (e) {}
         if (!inTelegram) { return; }
+        // The first time, the site speaks the language of the visitor's
+        // Telegram (user.language_code in #tgWebAppData), unless they chose one
+        // on the site. Russian goes to Ukrainian, as from the browser; Catalan,
+        // never picked automatically (the site teaches it), to Spanish; a
+        // language the site lacks to English. ?lang= keeps it in the cookie.
+        try {
+          var root = document.documentElement;
+          var data = new URLSearchParams(window.location.hash.slice(1)).get('tgWebAppData');
+          var user = data && JSON.parse(new URLSearchParams(data).get('user') || 'null');
+          var code = user && String(user.language_code || '').toLowerCase().split('-')[0];
+          if (code && !root.hasAttribute('data-lang-chosen')) {
+            var wanted = {uk: 'uk', ru: 'uk', en: 'en', es: 'es', fr: 'fr', ca: 'es'}[code] || 'en';
+            if (wanted !== root.lang) {
+              var query = new URLSearchParams(window.location.search);
+              query.set('lang', wanted);
+              window.location.replace(window.location.pathname + '?' + query.toString() + window.location.hash);
+              return;
+            }
+          }
+        } catch (e) {}
         var script = document.createElement('script');
         script.src = 'https://telegram.org/js/telegram-web-app.js';
         script.onload = function () {
