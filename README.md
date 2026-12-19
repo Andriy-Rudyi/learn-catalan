@@ -1299,6 +1299,19 @@ gpg --decrypt backup.dump.gpg > backup.dump
 pg_restore --no-owner --dbname "$NEW_DATABASE_URL" backup.dump
 ```
 
+## Telegram Mini App
+
+The bot @langs_app opens the site inside Telegram: in @BotFather, the bot's
+Mini App (or menu button) points at the site's address. Telegram's phone and
+desktop apps open it in their own window; its web version shows it in a
+frame, which the site allows only to `https://web.telegram.org` (CSP
+`frame-ancestors`, `flaskblog/security.py`). Telegram adds `#tgWebAppData...`
+to the first address; only then does the page load Telegram's script
+(`telegram-web-app.js`, in `layout.html`), for Telegram's light or dark
+colours (unless the visitor chose one), the full height and Telegram's Back
+button; a flag in the tab's sessionStorage keeps it for the next pages. Other
+visitors never load it.
+
 ## Security
 
 `flaskblog/security.py`: HttpOnly, SameSite=Lax cookies (Secure on the

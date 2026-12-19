@@ -4,8 +4,10 @@
   SameSite=Lax everywhere, and Secure (sent only over HTTPS) on the host
   (``config.is_hosted``) or with ``SECURE_COOKIES=True``.
 * **Headers.** Every response says: do not guess content types
-  (X-Content-Type-Options), the site may be framed only by itself
-  (X-Frame-Options and CSP frame-ancestors), no plugins (object-src),
+  (X-Content-Type-Options), the site may be framed only by itself and by
+  Telegram's web app, where the bot @langs_app opens it as a Mini App (CSP
+  frame-ancestors; X-Frame-Options, which browsers ignore when that is
+  present, says the site itself for very old ones), no plugins (object-src),
   no other base address (base-uri), send only the origin to other sites
   (Referrer-Policy), no camera or location, the microphone only for the
   site itself (the monologue trainer records). Over HTTPS also
@@ -98,6 +100,11 @@ def safe_next(target):
     return target
 
 
+# Telegram's web version shows a Mini App in a frame (its apps on phones and
+# computers open the page in their own window).
+TELEGRAM_WEB = 'https://web.telegram.org'
+
+
 def _headers(response):
     from flask import request
 
@@ -106,7 +113,8 @@ def _headers(response):
     headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
     headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
     headers.setdefault('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)')
-    headers.setdefault('Content-Security-Policy', "frame-ancestors 'self'; object-src 'none'; base-uri 'self'")
+    headers.setdefault('Content-Security-Policy',
+                       "frame-ancestors 'self' " + TELEGRAM_WEB + "; object-src 'none'; base-uri 'self'")
     from flask import current_app
     if current_app.config.get('TEST_SITE'):
         headers['X-Robots-Tag'] = 'noindex, nofollow'

@@ -14,8 +14,15 @@ class HeaderTests(AppTestCase):
             self.assertEqual('nosniff', headers['X-Content-Type-Options'], url)
             self.assertEqual('SAMEORIGIN', headers['X-Frame-Options'], url)
             self.assertEqual('strict-origin-when-cross-origin', headers['Referrer-Policy'], url)
-            self.assertIn("frame-ancestors 'self'", headers['Content-Security-Policy'], url)
+            self.assertIn("frame-ancestors 'self' https://web.telegram.org;", headers['Content-Security-Policy'], url)
             self.assertIn('microphone=(self)', headers['Permissions-Policy'], url)
+
+    def test_telegram_script_only_inside_telegram(self):
+        """Telegram's script is not a tag of the page: the page adds it only
+        when Telegram opened it (#tgWebAppData), so other visitors never load it."""
+        body = self.client.get('/').get_data(as_text=True)
+        self.assertIn("/tgWebApp/.test(window.location.hash)", body)
+        self.assertNotIn('<script src="https://telegram.org', body)
 
     def test_hsts_only_over_https(self):
         self.assertNotIn('Strict-Transport-Security', self.client.get('/').headers)
