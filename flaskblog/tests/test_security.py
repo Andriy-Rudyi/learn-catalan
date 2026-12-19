@@ -24,6 +24,18 @@ class HeaderTests(AppTestCase):
         self.assertIn("/tgWebApp/.test(window.location.hash)", body)
         self.assertNotIn('<script src="https://telegram.org', body)
 
+    def test_page_says_whether_the_language_was_chosen(self):
+        """Inside Telegram the page switches to the visitor's Telegram language
+        only when they have not chosen one on the site (data-lang-chosen)."""
+        import re
+
+        def html_tag(url):
+            return re.search(r'<html[^>]*>', self.client.get(url).get_data(as_text=True)).group(0)
+        self.assertNotIn('data-lang-chosen', html_tag('/'))
+        self.assertIn('data-lang-chosen', html_tag('/?lang=es'))
+        self.assertIn('data-lang-chosen', html_tag('/'))  # the cookie it left
+        self.assertIn("ru: 'uk'", self.client.get('/').get_data(as_text=True))
+
     def test_hsts_only_over_https(self):
         self.assertNotIn('Strict-Transport-Security', self.client.get('/').headers)
         headers = self.client.get('/', headers={'X-Forwarded-Proto': 'https'}).headers

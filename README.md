@@ -1310,7 +1310,12 @@ to the first address; only then does the page load Telegram's script
 (`telegram-web-app.js`, in `layout.html`), for Telegram's light or dark
 colours (unless the visitor chose one), the full height and Telegram's Back
 button; a flag in the tab's sessionStorage keeps it for the next pages. Other
-visitors never load it.
+visitors never load it. The first time, the page also switches to the
+language of the visitor's Telegram (`user.language_code` in `#tgWebAppData`,
+through `?lang=`, which the cookie then keeps), unless they chose a language
+on the site (`data-lang-chosen` on `<html>`): Russian goes to Ukrainian, as
+from the browser; Catalan, never picked automatically, to Spanish; any other
+language the site lacks to English.
 
 ## Security
 
