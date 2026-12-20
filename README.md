@@ -1299,6 +1299,34 @@ gpg --decrypt backup.dump.gpg > backup.dump
 pg_restore --no-owner --dbname "$NEW_DATABASE_URL" backup.dump
 ```
 
+### Moving the main site to another database
+
+In December 2026 Neon's free plan ran out of compute hours (the pings kept
+it awake; see `/healthz` in Deployment) and the main site stopped: Render's
+log says `Your account or project has exceeded the quota`. To move it, for
+example to Supabase (free: no limit on hours, 500 MB of data; the backup is
+a few MB):
+
+1. The owner creates the new database, in the same region as Render
+   (Frankfurt). On Supabase take the **pooler** address (Connect → Session
+   pooler, port 5432): the direct one is IPv6 only and Render cannot reach
+   it. Add `?sslmode=require`.
+2. Restore the newest backup into it (above). pg_restore must be version 18
+   (`docker run --rm -v "$PWD:/b" postgres:18 pg_restore ...`); add
+   `--no-privileges`. Supabase runs PostgreSQL 17: settings it does not know
+   only print warnings. Then check: `flask db current` against the new
+   address shows the newest migration, and the tables have rows.
+3. Render → Environment: `DATABASE_URL` = the new address; GitHub →
+   Settings → Secrets → Actions: `BACKUP_DATABASE_URL` = the same. The
+   addresses hold the password: they go only there, never into chat or code.
+4. Render → Manual Deploy (or the Release workflow, run by the owner, which
+   also brings what waits on `dev`). The build runs the migrations.
+5. cron-job.org pings `https://learn-catalan.onrender.com/healthz` (not a
+   page); the next night's backup run must be green.
+
+Neon keeps the old data until the project is deleted: once the quota
+resets (at the start of the month) a fresh `pg_dump` from it is possible too.
+
 ## Telegram Mini App
 
 The bot @langs_app opens the site inside Telegram: in @BotFather, the bot's
