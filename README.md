@@ -1311,7 +1311,14 @@ a few MB):
    (Frankfurt). On Supabase take the **pooler** address (Connect → Session
    pooler, port 5432): the direct one is IPv6 only and Render cannot reach
    it. Add `?sslmode=require`.
-2. Restore the newest backup into it (above). pg_restore must be version 18
+2. Restore the newest backup into it. The simplest way is on GitHub:
+   Settings → Secrets → Actions, add `RESTORE_DATABASE_URL` (the new
+   address), then Actions → "Restore a backup" → Run workflow
+   (`.github/workflows/restore.yml`). It takes the newest backup (or the
+   run given), decrypts it with `BACKUP_PASSPHRASE`, refuses a database that
+   already has tables, restores it with pg_restore 18 and lists every table
+   with its rows and the migration the database is on; the data never
+   leaves GitHub's runner. By hand instead: pg_restore must be version 18
    (`docker run --rm -v "$PWD:/b" postgres:18 pg_restore ...`); add
    `--no-privileges`. Supabase runs PostgreSQL 17: settings it does not know
    only print warnings. Then check: `flask db current` against the new
@@ -1595,6 +1602,10 @@ Follow PEP 8 standards. Consider using:
 2. Make your changes and commit: `git commit -m 'Add feature'`
 3. Push to the branch: `git push origin feature/description`
 4. Open a pull request
+
+Ideas for what to build next, with what similar services do, are in
+`docs/ideas/` (in Ukrainian): `reverso-preply.md` compares Reverso Context
+and Preply with this site and suggests an order.
 
 ## Troubleshooting
 
