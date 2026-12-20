@@ -50,6 +50,28 @@ class HeaderTests(AppTestCase):
         self.assertIn('SameSite=Lax', ' '.join(response.headers.getlist('Set-Cookie')) or 'SameSite=Lax')
 
 
+class HealthTests(AppTestCase):
+
+    def test_healthz_answers_without_the_database(self):
+        """Keep-alive pings go to /healthz: it must not wake the database,
+        or Neon's free hours run out (December 2026)."""
+        from sqlalchemy import event
+        from flaskblog import db
+        queries = []
+
+        def count(*_args):
+            queries.append(1)
+        event.listen(db.engine, 'before_cursor_execute', count)
+        try:
+            response = self.client.get('/healthz')
+        finally:
+            event.remove(db.engine, 'before_cursor_execute', count)
+        self.assertEqual(200, response.status_code)
+        self.assertEqual('ok\n', response.get_data(as_text=True))
+        self.assertEqual([], queries)
+        self.assertEqual('nosniff', response.headers['X-Content-Type-Options'])
+
+
 class LoginAttemptTests(AppTestCase):
 
     def setUp(self):

@@ -1347,6 +1347,12 @@ flask grammar seed
 The `Procfile` starts the site with `gunicorn run:app` and declares the same
 steps as a `release` command (Heroku runs it automatically).
 
+Keep-alive pings (cron-job.org keeps Render's free server from sleeping)
+go to `/healthz`: it answers `ok` before anything else and never opens the
+database. Pinging a page every few minutes kept Neon's free database awake
+day and night, and in December 2026 its free hours ran out and the main
+site stopped.
+
 ### Oracle Cloud (Always Free)
 
 The site moves to a free Oracle Cloud server (Ampere A1: up to 4 cores and
@@ -1475,8 +1481,9 @@ opened and the laptop's own files stay untouched.
    fewer (the database takes ~350 MB of the 2 GB).
 
 10. Alerts on Telegram: `deploy/laptop/watch.sh` (`langsite-watch`, every 5
-    minutes) checks the site on the laptop, the main site on Render, the
-    disk, the memory and failed services, and sends a message only when
+    minutes) checks the site on the laptop, the main site on Render
+    (`/healthz` every time, the home page, which needs the database, once
+    an hour), the disk, the memory and failed services, and sends a message only when
     something goes wrong or right again. It needs `TELEGRAM_BOT_TOKEN` (a bot
     made with @BotFather) and `TELEGRAM_CHAT_ID` in `/etc/langsite/env`;
     `sudo langsite-watch --test` sends a test message. The laptop cannot

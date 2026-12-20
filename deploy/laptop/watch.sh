@@ -11,7 +11,7 @@
 set -uo pipefail
 ENV_FILE=/etc/langsite/env
 STATE=/var/lib/langsite/watch
-MAIN_SITE=https://learn-catalan.onrender.com/
+MAIN_SITE=https://learn-catalan.onrender.com
 mkdir -p "$STATE"
 
 value() { grep "^$1=" "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2-; }
@@ -55,13 +55,22 @@ if [ "$code" != 200 ]; then
 fi
 check site "$([ "$code" = 200 ] || echo "тестовий сайт на ноутбуці не відповідає (HTTP $code)")"
 
-# The main site, from here.
-main=$(curl -s -o /dev/null -m 60 -w '%{http_code}' "$MAIN_SITE")
-if [ "$main" != 200 ]; then
+# The main site, from here: /healthz every time (it never opens the
+# database), the home page only once an hour. A page every 5 minutes kept
+# Neon's database awake day and night and used up its free hours (12.2026).
+# A 404 from /healthz is the main site before the release that added it.
+main=$(curl -s -o /dev/null -m 60 -w '%{http_code}' "$MAIN_SITE/healthz")
+if [ "$main" != 200 ] && [ "$main" != 404 ]; then
   sleep 60
-  main=$(curl -s -o /dev/null -m 60 -w '%{http_code}' "$MAIN_SITE")
+  main=$(curl -s -o /dev/null -m 60 -w '%{http_code}' "$MAIN_SITE/healthz")
 fi
-check main "$([ "$main" = 200 ] || echo "основний сайт (Render) не відповідає (HTTP $main)")"
+check main "$([ "$main" = 200 ] || [ "$main" = 404 ] || echo "основний сайт (Render) не відповідає (HTTP $main)")"
+
+if [ -z "$(find "$STATE/main-page-checked" -mmin -55 2>/dev/null)" ]; then
+  touch "$STATE/main-page-checked"
+  page=$(curl -s -o /dev/null -m 60 -w '%{http_code}' "$MAIN_SITE/")
+  check main_page "$([ "$page" = 200 ] || echo "основний сайт відкривається з помилкою (HTTP $page): можливо, база даних")"
+fi
 
 used=$(df --output=pcent / | tail -1 | tr -dc '0-9')
 check disk "$([ "$used" -ge 85 ] && echo "диск віртуалки зайнятий на ${used}%")"
