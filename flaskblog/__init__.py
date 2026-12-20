@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, Response, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
@@ -57,6 +57,14 @@ def create_app(config_class=Config):
     mail.init_app(app)
     ckeditor.init_app(app)
     migrate.init_app(app, db)
+
+    @app.before_request
+    def healthz():
+        """/healthz for keep-alive pings: it answers before anything else and
+        never opens the database, so Neon can sleep between visitors (its
+        free plan counts every hour the database is awake)."""
+        if request.path == '/healthz':
+            return Response('ok\n', mimetype='text/plain')
 
     from flaskblog import security
     security.init_app(app)
