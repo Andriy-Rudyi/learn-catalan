@@ -658,6 +658,22 @@
       "Merriam-Webster"
      ]
     }
+   },
+   "es": {
+    "title": "El alfabeto inglés",
+    "paragraphs": [
+     "El alfabeto inglés tiene 26 letras. El nombre de las letras a menudo no coincide con el sonido que tienen dentro de las palabras; por eso conviene aprender cada palabra con su pronunciación.",
+     "Damos la pronunciación del General American (GA), la de la mayoría de los estadounidenses y la que recogen los diccionarios de Estados Unidos. La transcripción está en signos del AFI (IPA) y, al lado, va la notación del diccionario Merriam-Webster, que no usa el AFI sino letras corrientes con diacríticos: \\ā\\ = [e], \\ē\\ = [i], \\ī\\ = [aɪ], \\ō\\ = [o], \\ü\\ = [u].",
+     "Las vocales [e] y [o] del inglés americano «se deslizan» un poco hacia [ɪ] y [ʊ]; por eso muchos manuales las escriben [eɪ] y [oʊ]. Aquí las escribimos de forma breve, [e] y [o], como los diccionarios americanos; en el entrenador se aceptan las dos formas.",
+     "En Estados Unidos la última letra es zee [zi]; el británico zed [zɛd] no se usa. La R se llama [ɑr], y esa r se pronuncia, como todas las r del inglés americano."
+    ],
+    "table": {
+     "head": [
+      "Letra",
+      "AFI",
+      "Merriam-Webster"
+     ]
+    }
    }
   },
   {
@@ -729,6 +745,42 @@
      [
       "both",
       "tots dos"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los sonidos de th: [θ] y [ð]",
+    "paragraphs": [
+     "La combinación th representa dos sonidos. La punta de la lengua se coloca entre los dientes o toca los dientes de arriba, y el aire pasa por la rendija.",
+     "La [θ] sorda (think [θɪŋk], three [θri], month [mʌnθ]) es la misma que la z y la c (ante e, i) del español del centro y el norte de España: cinco, zapato. Quien sesea (en América, Canarias o Andalucía) debe aprenderla: no la cambies por [s], [t] o [f].",
+     "La [ð] sonora (this [ðɪs], mother [ˈmʌðɚ], the [ðə]) también existe en español: es la d entre vocales de dedo o cada, aunque en inglés la lengua asoma más entre los dientes. Además, en inglés aparece al principio de palabra (the, this, that, they, there, then), donde el español haría una [d]: no digas [dɪs].",
+     "La [ð] aparece sobre todo en estas palabras gramaticales y entre vocales (mother, other, weather); la [θ], en la mayoría de las demás (think, thank, both, health).",
+     "Merriam-Webster escribe la [θ] \\th\\ y la [ð] \\t͟h\\ (th con una raya debajo): think \\ˈthiŋk\\, this \\ˈt͟his\\."
+    ],
+    "examples": [
+     [
+      "three",
+      "tres"
+     ],
+     [
+      "think",
+      "pensar"
+     ],
+     [
+      "this",
+      "este"
+     ],
+     [
+      "mother",
+      "madre"
+     ],
+     [
+      "weather",
+      "el tiempo (que hace)"
+     ],
+     [
+      "both",
+      "los dos"
      ]
     ]
    }
@@ -1075,6 +1127,177 @@
       "millor"
      ]
     ]
+   },
+   "es": {
+    "title": "Las vocales del inglés americano",
+    "paragraphs": [
+     "El inglés americano tiene muchos más sonidos vocálicos que letras vocales: unos diecisiete, contando los diptongos y las vocales con r, frente a las cinco vocales del español. Por eso una misma letra suena de maneras distintas (cat, cake, car, about) y un mismo sonido se escribe con letras distintas (see, sea, me, key).",
+     "En la tabla están todas las vocales del General American, con la notación de Merriam-Webster y las palabras de ejemplo que da el propio diccionario. Merriam-Webster usa un solo signo, \\ə\\, para [ʌ] y para [ə]: con acento es [ʌ] (humdrum \\ˈhəm-ˌdrəm\\) y sin él, [ə] (banana \\bə-ˈna-nə\\). Igualmente, \\ər\\ es [ɝ] con acento y [ɚ] sin él.",
+     "Los diccionarios americanos no marcan la duración ([iː], [uː]): la diferencia entre [i] e [ɪ] o entre [u] y [ʊ] es sobre todo de timbre (véase la lección «Vocales tensas y relajadas»).",
+     "Muchos estadounidenses no distinguen cot y caught: pronuncian la [ɔ] como [ɑ], y caught [kɔt] suena igual que cot [kɑt]. Los diccionarios siguen escribiendo [ɔ], y aquí también la distinguimos."
+    ],
+    "table": {
+     "head": [
+      "AFI",
+      "Merriam-Webster",
+      "Palabras",
+      "Cómo se pronuncia"
+     ],
+     "rows": [
+      [
+       "[i]",
+       "\\ē\\",
+       "beat, easy, see",
+       "i tensa, como la española, con los labios estirados"
+      ],
+      [
+       "[ɪ]",
+       "\\i\\",
+       "tip, sit, active",
+       "i corta y relajada, entre la i y la e"
+      ],
+      [
+       "[e] ([eɪ])",
+       "\\ā\\",
+       "day, fade",
+       "e cerrada que se desliza hacia i: «ei»"
+      ],
+      [
+       "[ɛ]",
+       "\\e\\",
+       "bet, bed",
+       "e abierta, algo más abierta que la de perro"
+      ],
+      [
+       "[æ]",
+       "\\a\\",
+       "mat, map, cat",
+       "boca muy abierta, entre la e abierta y la a"
+      ],
+      [
+       "[ɑ]",
+       "\\ä\\",
+       "bother, cot, father",
+       "a del fondo de la boca, muy abierta"
+      ],
+      [
+       "[ɔ]",
+       "\\ȯ\\",
+       "saw, all, caught",
+       "o abierta; muchos estadounidenses la dicen [ɑ]"
+      ],
+      [
+       "[o] ([oʊ])",
+       "\\ō\\",
+       "bone, know",
+       "o cerrada que se desliza hacia u: «ou»"
+      ],
+      [
+       "[ʊ]",
+       "\\u̇\\",
+       "pull, wood, book",
+       "u corta y relajada"
+      ],
+      [
+       "[u]",
+       "\\ü\\",
+       "rule, youth, food",
+       "u tensa, con los labios redondeados"
+      ],
+      [
+       "[ʌ]",
+       "\\ˈə\\",
+       "humdrum, cut, love",
+       "a corta del centro de la boca; solo en sílaba tónica"
+      ],
+      [
+       "[ə]",
+       "\\ə\\",
+       "banana, collide, about",
+       "vocal neutra, breve y relajada; solo en sílaba átona"
+      ],
+      [
+       "[ɝ]",
+       "\\ˈər\\",
+       "bird, her, further",
+       "vocal teñida de r, en sílaba tónica"
+      ],
+      [
+       "[ɚ]",
+       "\\ər\\",
+       "further, better",
+       "vocal teñida de r, en sílaba átona"
+      ],
+      [
+       "[aɪ]",
+       "\\ī\\",
+       "site, side, buy",
+       "«ai», como en aire"
+      ],
+      [
+       "[aʊ]",
+       "\\au̇\\",
+       "now, loud, out",
+       "«au», como en causa"
+      ],
+      [
+       "[ɔɪ]",
+       "\\ȯi\\",
+       "coin, destroy",
+       "«oi», como en hoy"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "see",
+      "ver"
+     ],
+     [
+      "sit",
+      "sentarse"
+     ],
+     [
+      "day",
+      "día"
+     ],
+     [
+      "bed",
+      "cama"
+     ],
+     [
+      "cat",
+      "gato"
+     ],
+     [
+      "hot",
+      "caliente"
+     ],
+     [
+      "go",
+      "ir"
+     ],
+     [
+      "book",
+      "libro"
+     ],
+     [
+      "food",
+      "comida"
+     ],
+     [
+      "cup",
+      "taza"
+     ],
+     [
+      "bird",
+      "pájaro"
+     ],
+     [
+      "better",
+      "mejor"
+     ]
+    ]
    }
   },
   {
@@ -1139,6 +1362,38 @@
      [
       "sit, seat",
       "seure, seient"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Vocales tensas y relajadas",
+    "paragraphs": [
+     "Las vocales inglesas pueden ser tensas (tense): [i], [e], [u], [o], [ɑ], [ɔ], o relajadas (lax): [ɪ], [ɛ], [æ], [ʊ], [ʌ]. Las tensas se pronuncian con la lengua y los labios en tensión y algo más largas; las relajadas, con los músculos flojos y breves.",
+     "Los pares ship [ʃɪp] / sheep [ʃip], live [lɪv] / leave [liv], full [fʊl] / fool [ful], pull [pʊl] / pool [pul] se distinguen sobre todo por el timbre, no solo por la duración. Los diccionarios británicos escriben [ʃiːp], [fuːl], con dos puntos; los americanos, [ʃip], [ful], y nosotros también.",
+     "La [i] es la i española con los labios estirados; la [ɪ] es más abierta y relajada, a medio camino entre la i y la e (sit [sɪt]). La [u] es la u española con los labios redondeados y tensos; la [ʊ] es una u corta y floja, con los labios poco redondeados (book [bʊk]). El español no tiene [ɪ] ni [ʊ]: el peligro es decir sheep cuando se quiere decir ship.",
+     "Las vocales relajadas nunca cierran una sílaba tónica: una palabra puede acabar en [i] (see) o en [u] (too), pero no en [ɪ] o [ʊ].",
+     "Ante una consonante sonora, cualquier vocal es más larga que ante una sorda: la vocal de bead [bid] es más larga que la de beat [bit]. Aquí la duración es una pista de qué consonante viene después."
+    ],
+    "examples": [
+     [
+      "ship, sheep",
+      "barco, oveja"
+     ],
+     [
+      "live, leave",
+      "vivir, irse"
+     ],
+     [
+      "full, fool",
+      "lleno, tonto"
+     ],
+     [
+      "pull, pool",
+      "tirar de, piscina"
+     ],
+     [
+      "sit, seat",
+      "sentarse, asiento"
      ]
     ]
    }
@@ -1251,6 +1506,43 @@
       "mare"
      ]
     ]
+   },
+   "es": {
+    "title": "Los sonidos de la «a»: [æ], [ɑ], [ʌ], [ə] y [a]",
+    "paragraphs": [
+     "Lo que a un hispanohablante le suena como una a, en inglés son cinco sonidos distintos, y distinguen palabras: hat [hæt] (sombrero) / hot [hɑt] (caliente) / hut [hʌt] (cabaña), cap [kæp] / cop [kɑp] / cup [kʌp], bag [bæɡ] / bog [bɑɡ] / bug [bʌɡ].",
+     "[æ] (Merriam-Webster \\a\\: mat, map): la boca se abre mucho, como para la a, pero la lengua se coloca como para una e abierta, con los labios algo estirados. Es un sonido largo y bien audible, sobre todo ante consonante sonora: bad, man. Se escribe sobre todo con a en sílaba cerrada: cat, hand, black.",
+     "[ɑ] (\\ä\\: bother, cot, father): una a pronunciada en el fondo de la boca, con la boca muy abierta y sin redondear los labios; es más posterior que la a española. En inglés americano ocupa el lugar de la [ɒ] británica: hot, stop, box; también aparece en father, spa y ante r: car [kɑr].",
+     "[ʌ] (\\ˈə\\: humdrum, cut): una a corta, con la boca menos abierta y la lengua en el centro. Solo aparece en sílaba tónica (con acento principal o secundario). Se escribe u (cut, bus, sun) y a menudo o (son, love, come, mother, money).",
+     "[ə] (\\ə\\: banana, about) es la vocal neutra o schwa, el sonido más frecuente del inglés: breve, relajada, con la boca en reposo. Solo aparece en sílabas átonas y puede escribirse con cualquier vocal: about, taken, pencil, lemon, circus. El español no la tiene y nunca reduce las vocales átonas, así que hay que entrenarla: no digas [ˈlɛmɔn] sino [ˈlɛmən]. [ʌ] y [ə] son casi el mismo sonido; la diferencia es el acento, y por eso Merriam-Webster escribe las dos \\ə\\.",
+     "La [a] corriente, la a española, en General American solo aparece como primer elemento de los diptongos [aɪ] (my, time; \\ī\\) y [aʊ] (now, out; \\au̇\\). Sola no se escribe."
+    ],
+    "examples": [
+     [
+      "hat, hot, hut",
+      "sombrero, caliente, cabaña"
+     ],
+     [
+      "cap, cup",
+      "gorra, taza"
+     ],
+     [
+      "bag, bug",
+      "bolsa, bicho"
+     ],
+     [
+      "about",
+      "sobre, hacia"
+     ],
+     [
+      "banana",
+      "plátano"
+     ],
+     [
+      "mother",
+      "madre"
+     ]
+    ]
    }
   },
   {
@@ -1347,6 +1639,42 @@
      [
       "go",
       "anar"
+     ]
+    ]
+   },
+   "es": {
+    "title": "[e] y [ɛ]; [o], [ɔ] y [ɑ]",
+    "paragraphs": [
+     "[e] (Merriam-Webster \\ā\\: day, fade) es una e cerrada que se desliza hacia i: day [de] suena casi como «dei»; por eso a menudo se escribe [eɪ]. [ɛ] (\\e\\: bet, bed) es una e abierta sin deslizamiento. Pares: late [let] / let [lɛt], wait [wet] / wet [wɛt], pain [pen] / pen [pɛn], sale [sel] / sell [sɛl]. El español tiene una sola e, a medio camino; en inglés hay que separar las dos.",
+     "[o] (\\ō\\: bone, know) es una o cerrada que se desliza hacia u: go [ɡo] suena casi como «gou»; a menudo se escribe [oʊ]. No la pronuncies como una o española pura: termina en u.",
+     "[ɔ] (\\ȯ\\: saw, all, caught) es una o abierta, más abierta que la española y con los labios menos redondeados, sin deslizamiento. [ɑ] (\\ä\\: cot) ya no es una o, sino una a del fondo de la boca. Tríos: coat [kot] / caught [kɔt] / cot [kɑt], boat [bot] / bought [bɔt] / bot [bɑt]; par: low [lo] / law [lɔ].",
+     "Muchos estadounidenses (en el oeste del país, en Canadá, sobre todo los jóvenes) no distinguen [ɔ] y [ɑ]: para ellos caught = cot, dawn = Don. Es una pronunciación americana normal. Pero ante r todos dicen [ɔ]: north [nɔrθ], more [mɔr], door [dɔr].",
+     "Pistas de la ortografía: a-e, ai, ay → [e] (late, rain, day); o-e, oa, ow → [o] (home, boat, know); aw, au, al → [ɔ] (law, caught, talk); o en sílaba tónica cerrada → [ɑ] (hot, stop). También hay excepciones: said [sɛd], now [naʊ]."
+    ],
+    "examples": [
+     [
+      "late, let",
+      "tarde, dejar"
+     ],
+     [
+      "wait, wet",
+      "esperar, mojado"
+     ],
+     [
+      "coat, caught",
+      "abrigo, atrapó"
+     ],
+     [
+      "boat, bought",
+      "barco, compró"
+     ],
+     [
+      "low, law",
+      "bajo, ley"
+     ],
+     [
+      "go",
+      "ir"
      ]
     ]
    }
@@ -1496,6 +1824,61 @@
      [
       "there",
       "allà"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Vocales con r: [ɝ], [ɚ], [ɑr], [ɔr], [ɛr], [ɪr], [ʊr]",
+    "paragraphs": [
+     "El General American es una pronunciación «rótica»: la r se pronuncia siempre, también a final de palabra y ante consonante: car [kɑr], hard [hɑrd], better [ˈbɛtɚ]. (En la pronunciación británica estas r desaparecen.)",
+     "La r americana no es ni la [ɾ] de cara ni la [r] de carro: la punta de la lengua no toca el paladar, sino que se curva un poco hacia atrás, o bien la lengua se recoge hacia arriba, con los labios ligeramente redondeados. Es un sonido continuo, sin golpe ni vibración.",
+     "[ɝ] y [ɚ] no son una vocal más una r, sino una sola vocal teñida de r: todo el sonido se hace con la lengua en posición de r. [ɝ] (Merriam-Webster \\ˈər\\) va en sílaba tónica: bird [bɝd], her [hɝ], word [wɝd], turn [tɝn], learn [lɝn]. [ɚ] (\\ər\\) va en sílaba átona: better [ˈbɛtɚ], doctor [ˈdɑktɚ], sugar [ˈʃʊɡɚ], teacher [ˈtitʃɚ]. Una palabra puede tener las dos: further [ˈfɝðɚ], murder [ˈmɝdɚ], burger [ˈbɝɡɚ].",
+     "En sílaba tónica, er, ir, ur, or (después de w) y ear (ante consonante) dan [ɝ]: her, bird, turn, word, learn. En sílaba átona, er, or, ar, ur dan [ɚ]: teacher, doctor, dollar, Saturday.",
+     "Después de las demás vocales, la r se añade a una vocal normal. Merriam-Webster escribe estas combinaciones \\är\\, \\ȯr\\, \\er\\, \\ir\\, \\u̇r\\ (véase la tabla). Ante r las vocales suenan algo distintas, y muchos estadounidenses pronuncian igual Mary, marry y merry: [ˈmɛri]."
+    ],
+    "table": {
+     "head": [
+      "AFI",
+      "Merriam-Webster",
+      "Palabras"
+     ]
+    },
+    "examples": [
+     [
+      "bird",
+      "pájaro"
+     ],
+     [
+      "word",
+      "palabra"
+     ],
+     [
+      "better",
+      "mejor"
+     ],
+     [
+      "doctor",
+      "médico"
+     ],
+     [
+      "further",
+      "más lejos"
+     ],
+     [
+      "car",
+      "coche"
+     ],
+     [
+      "door",
+      "puerta"
+     ],
+     [
+      "here",
+      "aquí"
+     ],
+     [
+      "there",
+      "allí"
      ]
     ]
    }
@@ -1661,6 +2044,58 @@
       "jutge"
      ]
     ]
+   },
+   "es": {
+    "title": "Las consonantes del General American",
+    "paragraphs": [
+     "La mayoría de las consonantes inglesas se parecen a las españolas, pero algunos sonidos y hábitos hay que aprenderlos aparte. Merriam-Webster escribe las consonantes con letras corrientes, y algunas no significan lo mismo que en el AFI: \\j\\ es [dʒ] y \\y\\ es [j] (véase la tabla).",
+     "Aspiración. Las sordas [p], [t], [k] al principio de sílaba tónica se pronuncian con un pequeño soplo de aire: pin [pʰɪn], time [tʰaɪm], cat [kʰæt]. Después de s no lo hay: spin, stop, skin. Sin aspiración, a un oído estadounidense el pin pronunciado a la española le suena como bin.",
+     "La t batida (flap). Entre vocales, cuando la sílaba siguiente es átona, la t y la d se pronuncian como un solo golpe de lengua [ɾ], igual que la r de cara: water [ˈwɔɾɚ], city [ˈsɪɾi], better [ˈbɛɾɚ], ladder [ˈlæɾɚ]. Por eso los estadounidenses pronuncian igual latter y ladder. Los diccionarios (y el entrenador) escriben [t] y [d]: [ˈwɔtɚ], [ˈsɪti].",
+     "La l oscura. A final de sílaba la l es velarizada [ɫ], con la parte de atrás de la lengua levantada, casi como una u: feel [fiɫ], milk [mɪɫk], people [ˈpipəɫ]. La l española es siempre clara; en inglés solo lo es a principio de sílaba: light, leave.",
+     "La oclusión glotal. Ante una [n] átona, la t a menudo se convierte en un corte breve de la voz [ʔ]: button [ˈbʌʔn̩], mountain [ˈmaʊʔn̩]. Los diccionarios escriben [ˈbʌtən].",
+     "Además: la [h] se pronuncia siempre, como un soplo suave, no como la j española (hat, behind); la [ŋ] final no lleva [ɡ]: sing [sɪŋ], long [lɔŋ]; las sonoras finales suenan sonoras: bad [bæd] ≠ bat [bæt], dog [dɔɡ] ≠ dock [dɑk]; la [b] y la [v] son sonidos distintos (berry ≠ very, ban ≠ van), y la [v] se hace con los dientes de arriba sobre el labio de abajo; la [w] es una u breve con los labios redondeados: west [wɛst] ≠ vest [vɛst]; la [z] existe y es sonora: zoo [zu]."
+    ],
+    "table": {
+     "head": [
+      "AFI",
+      "Merriam-Webster",
+      "Palabras"
+     ]
+    },
+    "examples": [
+     [
+      "water",
+      "agua"
+     ],
+     [
+      "city",
+      "ciudad"
+     ],
+     [
+      "milk",
+      "leche"
+     ],
+     [
+      "button",
+      "botón"
+     ],
+     [
+      "very, berry",
+      "muy, baya"
+     ],
+     [
+      "west, vest",
+      "oeste, chaleco"
+     ],
+     [
+      "sing",
+      "cantar"
+     ],
+     [
+      "judge",
+      "juez"
+     ]
+    ]
    }
   },
   {
@@ -1774,6 +2209,49 @@
      [
       "university",
       "universitat"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El acento: intensidad, tono, duración y timbre",
+    "paragraphs": [
+     "En inglés la sílaba tónica destaca de cuatro maneras a la vez: es más fuerte, más aguda, más larga, y su vocal es plena, no reducida. Las sílabas átonas son flojas y cortas, y sus vocales se reducen casi siempre a [ə], [ɪ] o [ɚ]: banana [bəˈnænə], about [əˈbaʊt], doctor [ˈdɑktɚ].",
+     "Se distinguen tres niveles: acento principal (ˈ), acento secundario (ˌ) y sílabas átonas. El acento secundario es más débil que el principal, pero la vocal es plena, no [ə]: photograph [ˈfotəˌɡræf], understand [ˌʌndɚˈstænd], university [ˌjunəˈvɝsəti].",
+     "La marca de acento va delante de la sílaba tónica. Merriam-Webster usa los mismos signos ˈ y ˌ y separa las sílabas con guiones: \\ˈfō-tə-ˌgraf\\, \\ˌyü-nə-ˈvər-sə-tē\\. Cada diccionario corta las sílabas a su manera; en el entrenador solo cuenta delante de qué vocal va la marca.",
+     "El acento cambia el timbre de las vocales: photograph [ˈfotəˌɡræf], photography [fəˈtɑɡrəfi], photographic [ˌfotəˈɡræfɪk]. La raíz es la misma, pero las vocales que pierden el acento se vuelven [ə] y las que lo ganan se hacen plenas. El español, en cambio, mantiene las vocales iguales con acento y sin él (casa, casar), y por eso los hispanohablantes tienen que entrenar especialmente la reducción.",
+     "Por eso en inglés un acento mal puesto dificulta la comprensión más que un sonido poco preciso. La ortografía no marca el acento: aprende cada palabra con el suyo."
+    ],
+    "table": {
+     "head": [
+      "Palabra",
+      "AFI",
+      "Merriam-Webster"
+     ]
+    },
+    "examples": [
+     [
+      "banana",
+      "plátano"
+     ],
+     [
+      "photograph",
+      "foto"
+     ],
+     [
+      "photography",
+      "la fotografía (arte)"
+     ],
+     [
+      "about",
+      "sobre, hacia"
+     ],
+     [
+      "understand",
+      "entender"
+     ],
+     [
+      "university",
+      "universidad"
      ]
     ]
    }
@@ -1914,6 +2392,48 @@
       "control; controlar"
      ]
     ]
+   },
+   "es": {
+    "title": "El acento en palabras de dos sílabas: sustantivo o verbo",
+    "paragraphs": [
+     "La mayoría de los sustantivos y adjetivos de dos sílabas llevan el acento en la primera: table [ˈtebəl], happy [ˈhæpi], window [ˈwɪndo]. La mayoría de los verbos de dos sílabas, en la segunda: begin [bɪˈɡɪn], decide [dɪˈsaɪd], forget [fɚˈɡɛt].",
+     "Por eso muchas palabras que se escriben igual se pronuncian distinto: como sustantivo, con el acento en la primera sílaba; como verbo, en la segunda (véase la tabla). La sílaba átona del verbo a menudo tiene [ə] o [ɪ], mientras que el sustantivo tiene ahí un acento secundario y una vocal plena.",
+     "Excepciones que conviene recordar. Verbos con el acento en la primera: travel [ˈtrævəl], study [ˈstʌdi], visit [ˈvɪzət], open [ˈopən], answer [ˈænsɚ], happen [ˈhæpən], listen [ˈlɪsən]. Sustantivos con el acento en la segunda: police [pəˈlis], machine [məˈʃin], hotel [hoˈtɛl], idea [aɪˈdiə], mistake [məˈstek].",
+     "Y algunas palabras tienen el mismo acento como sustantivo y como verbo: control [kənˈtrol], respect [rɪˈspɛkt], report [rɪˈpɔrt], mistake; comment [ˈkɑˌmɛnt], promise [ˈprɑməs], visit."
+    ],
+    "table": {
+     "head": [
+      "Palabra",
+      "Sustantivo",
+      "Verbo"
+     ]
+    },
+    "examples": [
+     [
+      "a record, to record",
+      "una grabación, grabar"
+     ],
+     [
+      "a present, to present",
+      "un regalo, presentar"
+     ],
+     [
+      "an object, to object",
+      "un objeto, objetar"
+     ],
+     [
+      "police",
+      "policía"
+     ],
+     [
+      "travel",
+      "viajar"
+     ],
+     [
+      "control",
+      "control; controlar"
+     ]
+    ]
    }
   },
   {
@@ -2038,6 +2558,48 @@
       "felicitat"
      ]
     ]
+   },
+   "es": {
+    "title": "Los sufijos y el acento",
+    "paragraphs": [
+     "Los sufijos tratan el acento de tres maneras. Los neutros no lo mueven: -ness, -ment, -ful, -less, -er, -ly, -ing, -ize y, casi siempre, -able: happy [ˈhæpi] → happiness [ˈhæpinəs], employ [ɪmˈplɔɪ] → employment [ɪmˈplɔɪmənt], care → careless.",
+     "Los sufijos -ity, -ic, -ical, -ion (-tion, -sion), -ian, -ial, -ious llevan el acento a la sílaba justo anterior: possible [ˈpɑsəbəl] → possibility [ˌpɑsəˈbɪləti], economy [ɪˈkɑnəmi] → economic [ˌɛkəˈnɑmɪk], educate [ˈɛdʒəˌket] → education [ˌɛdʒəˈkeʃən], music [ˈmjuzɪk] → musician [mjuˈzɪʃən], politics [ˈpɑləˌtɪks] → political [pəˈlɪtɪkəl], electric [ɪˈlɛktrɪk] → electricity [ɪˌlɛkˈtrɪsəti]. Ojo: las palabras se parecen a las españolas, pero el acento no siempre cae en el mismo sitio.",
+     "Los sufijos -ee, -eer, -ese, -ette, -ique se llevan el acento: employee [ɪmˌplɔɪˈi], engineer [ˌɛndʒəˈnɪr], volunteer [ˌvɑlənˈtɪr], Japanese [ˌdʒæpəˈniz], cigarette [ˌsɪɡəˈrɛt], technique [tɛkˈnik]. El español hace algo parecido con -és: Japón, japonés.",
+     "Los verbos en -ate de tres sílabas o más llevan el acento dos sílabas antes del sufijo, y -ate recibe un acento secundario con una [e] plena: educate [ˈɛdʒəˌket], communicate [kəˈmjunəˌket], operate [ˈɑpəˌret].",
+     "Cuando el acento se desplaza, también cambian las vocales: en history [ˈhɪstəri] la o suena [ə], y en historic [hɪˈstɔrɪk] es una [ɔ] tónica; en photograph [ˈfotəˌɡræf] la primera o es [o], y en photographer [fəˈtɑɡrəfɚ], [ə]."
+    ],
+    "table": {
+     "head": [
+      "Palabra",
+      "Derivado"
+     ]
+    },
+    "examples": [
+     [
+      "possibility",
+      "posibilidad"
+     ],
+     [
+      "education",
+      "educación"
+     ],
+     [
+      "musician",
+      "músico"
+     ],
+     [
+      "engineer",
+      "ingeniero"
+     ],
+     [
+      "Japanese",
+      "japonés"
+     ],
+     [
+      "happiness",
+      "felicidad"
+     ]
+    ]
    }
   },
   {
@@ -2140,6 +2702,48 @@
      [
       "university",
       "universitat"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Palabras compuestas y acento secundario",
+    "paragraphs": [
+     "En los sustantivos compuestos el acento principal recae en la primera parte, y la segunda recibe uno secundario: blackboard [ˈblækˌbɔrd], greenhouse [ˈɡrinˌhaʊs], bedroom [ˈbɛdˌrum], airport [ˈɛrˌpɔrt], football [ˈfʊtˌbɔl], toothbrush [ˈtuθˌbrʌʃ], hot dog [ˈhɑt ˌdɔɡ].",
+     "En un sintagma de adjetivo y sustantivo, el acento principal va al sustantivo, y eso cambia el significado: a blackboard es la pizarra del colegio, a black board, cualquier tablero negro; a greenhouse es un invernadero, a green house, una casa verde; the White House es la Casa Blanca, a white house, una casa blanca cualquiera.",
+     "Los verbos y adjetivos compuestos suelen llevar el acento principal en la segunda parte: understand [ˌʌndɚˈstænd], overlook [ˌovɚˈlʊk], overcome [ˌovɚˈkʌm], second-hand [ˌsɛkəndˈhænd].",
+     "En las palabras largas el acento secundario suele ir dos sílabas antes del principal, y su vocal es plena: university [ˌjunəˈvɝsəti], conversation [ˌkɑnvɚˈseʃən], independent [ˌɪndəˈpɛndənt], recommend [ˌrɛkəˈmɛnd], Japanese [ˌdʒæpəˈniz]. El español también conoce algo parecido en los adverbios en -mente, que tienen dos acentos: rápidamente.",
+     "El acento secundario es fácil de pasar por alto, pero sin él la palabra suena extraña: en [ˈblækˌbɔrd] la segunda parte no se vuelve [bɚd], y en [ˌjunəˈvɝsəti] la primera sílaba es una [ju] plena, no [jə]."
+    ],
+    "table": {
+     "head": [
+      "Palabra compuesta",
+      "Sintagma"
+     ]
+    },
+    "examples": [
+     [
+      "blackboard",
+      "pizarra"
+     ],
+     [
+      "greenhouse",
+      "invernadero"
+     ],
+     [
+      "bedroom",
+      "dormitorio"
+     ],
+     [
+      "airport",
+      "aeropuerto"
+     ],
+     [
+      "conversation",
+      "conversación"
+     ],
+     [
+      "university",
+      "universidad"
      ]
     ]
    }

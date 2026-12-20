@@ -145,13 +145,17 @@ class EnglishPhoneticsLessonTests(AppTestCase):
     """The English phonetics lessons: Ukrainian and Catalan explanations, in
     General American with the Merriam-Webster symbols."""
 
-    def test_catalan_blocks(self):
+    def test_catalan_and_spanish_blocks(self):
         for item in content._read('en')['phonetics']:
             self.assertTrue(item.get('slug'), item['title'])
-            self.assertTrue(item.get('ca', {}).get('title'), item['title'])
-            self.assertEqual([pair[0] for pair in item.get('examples', ())],
-                             [pair[0] for pair in item['ca'].get('examples', ())], item['title'])
-            self.assertNotRegex(json.dumps(item['ca'], ensure_ascii=False), '[–—]', item['title'])
+            for lang in ('ca', 'es'):
+                block = item.get(lang, {})
+                self.assertTrue(block.get('title'), (item['title'], lang))
+                self.assertEqual([pair[0] for pair in item.get('examples', ())],
+                                 [pair[0] for pair in block.get('examples', ())], (item['title'], lang))
+                self.assertNotRegex(json.dumps(block, ensure_ascii=False), '[–—]', (item['title'], lang))
+                if 'rows' in block.get('table', {}):
+                    self.assertEqual(len(item['table']['rows']), len(block['table']['rows']), (item['title'], lang))
 
     def test_pages(self):
         count = len(content._read('en')['phonetics'])
@@ -166,6 +170,14 @@ class EnglishPhoneticsLessonTests(AppTestCase):
         self.assertIn('\\ȯ\\', vowels)
         self.assertIn('Com es pronuncia', vowels)
         self.assertIn('la vocal neutra de casa', vowels)
+        spanish = self.client.get('/english/phonetics/5?lang=es').data.decode()
+        self.assertIn('Los sonidos de la «a»', spanish)
+        self.assertNotIn('todavía no está disponible', spanish)
+        self.assertEqual([], cyrillic_snippets(spanish))
+        # French visitors read Spanish, with the note.
+        french = self.client.get('/english/phonetics/5?lang=fr').data.decode()
+        self.assertIn('Los sonidos de la «a»', french)
+        self.assertIn('pas encore disponible dans votre langue', french)
         ukrainian = self.client.get('/english/phonetics/3?lang=uk').data.decode()
         self.assertIn('Як вимовляти', ukrainian)
         self.assertIn('data-lang="en-US"', self.client.get('/english/phonetics/2').data.decode())
