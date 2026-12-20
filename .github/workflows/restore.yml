@@ -1,0 +1,131 @@
+# Restore a nightly backup into another database, run by hand.
+#
+# For moving the main site to a new database (README, "Moving the main site
+# to another database"): takes a backup of "Database backup" (the newest one,
+# or the run named below), decrypts it and loads it with pg_restore, then
+# lists the tables with their rows and the migration the database is on.
+# The backup never leaves GitHub's runner and its contents are never printed.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   RESTORE_DATABASE_URL  the new database's address (Supabase: Connect →
+#                         Session pooler, port 5432, with ?sslmode=require)
+#   BACKUP_PASSPHRASE     the passphrase of the backups (already there)
+# Without them the run only says that they are missing.
+#
+# It refuses a database that already has tables, so that it can never write
+# over a live one; "overwrite" lets it go on into such a database, where
+# tables that are already there make errors and the old rows stay.
+name: Restore a backup
+
+on:
+  workflow_dispatch:
+    inputs:
+      backup_run:
+        description: 'Run id of the "Database backup" run to restore (empty: the newest backup)'
+        required: false
+        default: ''
+      overwrite:
+        description: 'Type "yes" to go on even if the new database already has tables'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: database-restore
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TARGET_URL: ${{ secrets.RESTORE_DATABASE_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the secrets
+        run: |
+          if [ -z "$TARGET_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::error::RESTORE_DATABASE_URL or BACKUP_PASSPHRASE is not set: nothing restored."
+            exit 1
+          fi
+
+      - name: Find the backup
+        id: backup
+        env:
+          WANTED_RUN: ${{ inputs.backup_run }}
+        run: |
+          # The newest unexpired artifact named database-N, or the one of the run asked for.
+          query='[.artifacts[] | select(.name | startswith("database-")) | select(.expired | not)'
+          if [ -n "$WANTED_RUN" ]; then
+            query="$query | select(.workflow_run.id == $WANTED_RUN)"
+          fi
+          query="$query] | sort_by(.created_at) | last"
+          found="$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq "$query")"
+          if [ -z "$found" ] || [ "$found" = "null" ]; then
+            echo "::error::No backup found${WANTED_RUN:+ in run $WANTED_RUN}."
+            exit 1
+          fi
+          echo "name=$(jq -r .name <<<"$found")" >> "$GITHUB_OUTPUT"
+          echo "run=$(jq -r .workflow_run.id <<<"$found")" >> "$GITHUB_OUTPUT"
+          echo "Backup: $(jq -r '.name + ", made " + .created_at' <<<"$found")"
+
+      - name: Download it
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.backup.outputs.name }}
+          run-id: ${{ steps.backup.outputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: Decrypt
+        run: |
+          gpg --batch --quiet --pinentry-mode loopback --passphrase "$PASSPHRASE" \
+              --decrypt backup.dump.gpg > backup.dump
+          rm backup.dump.gpg
+          docker run --rm -v "$PWD:/b" postgres:18 pg_restore --list /b/backup.dump > contents.txt
+          echo "Tables in the backup: $(grep -c ' TABLE DATA ' contents.txt)"
+
+      - name: Check that the new database is empty
+        env:
+          OVERWRITE: ${{ inputs.overwrite }}
+        run: |
+          tables="$(docker run --rm -e TARGET_URL postgres:18 psql "$TARGET_URL" -tAc \
+            "select count(*) from information_schema.tables where table_schema = 'public'")"
+          echo "Tables already in the new database: $tables"
+          if [ "$tables" != "0" ] && [ "$OVERWRITE" != "yes" ]; then
+            echo "::error::The new database already has tables. Run again with overwrite = yes only if it is not in use."
+            exit 1
+          fi
+
+      - name: Restore
+        run: |
+          # pg_restore 18, as the dump; Supabase runs 17, and settings it does
+          # not know only make errors that are reported here, then checked below.
+          set +e
+          docker run --rm -e TARGET_URL -v "$PWD:/b" postgres:18 \
+            pg_restore --no-owner --no-privileges --dbname "$TARGET_URL" /b/backup.dump 2> restore.log
+          code=$?
+          set -e
+          rm backup.dump
+          echo "pg_restore finished with code $code"
+          grep -E '^pg_restore: (error|warning)' restore.log | sed -E 's#postgres(ql)?://[^ ]*#<address>#g' | head -40 || true
+
+      - name: Check the restored data
+        run: |
+          # Every table of the backup must be there, the migration table too.
+          missing=0
+          for table in $(awk '{for (i = 1; i < NF - 1; i++) if ($i == "DATA" && $(i + 1) == "public") print $(i + 2)}' contents.txt); do
+            rows="$(docker run --rm -e TARGET_URL postgres:18 psql "$TARGET_URL" -tAc \
+              "select count(*) from public.\"$table\"" 2>/dev/null)" || rows=""
+            if [ -z "$rows" ]; then
+              echo "::error::Table $table is missing."
+              missing=$((missing + 1))
+            else
+              echo "$table: $rows rows"
+            fi
+          done
+          echo "Migration: $(docker run --rm -e TARGET_URL postgres:18 psql "$TARGET_URL" -tAc 'select version_num from alembic_version')"
+          test "$missing" = 0
