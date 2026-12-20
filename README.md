@@ -962,7 +962,7 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English phonetics is General American, in Ukrainian with `ca` blocks:
+  English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
   sounds, the r vowels, the consonants, word stress, suffixes and compounds.
