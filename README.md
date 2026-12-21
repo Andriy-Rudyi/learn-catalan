@@ -224,6 +224,13 @@ letters (*deflection* finds what *deflect* finds), and the page says what it
 looked for instead. The search box suggests Catalan words that start with
 what is typed, then words translated by a word that starts with it.
 
+Accents do not matter for the Catalan words: *cafe* finds *cafè*, *collegi*
+or *col.legi* finds *col·legi*, *facana* finds *façana*, and so do the search
+box's suggestions. Each word keeps its term without accents in `term_plain`
+(`flaskblog/vocabulary/plain.py`, set whenever the word is saved; a trigram
+index on PostgreSQL). The word as typed, accents and all, still comes first
+(*es* before *és*). Translations are still matched as typed.
+
 Logged-in users keep a personal list at `/my-dictionary`: words saved from the
 shared dictionary or typed in themselves, each with a note, a
 learning/known status and CSV export.

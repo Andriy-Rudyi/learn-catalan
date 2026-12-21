@@ -14,6 +14,7 @@ from flaskblog.models import UserWord, Word, WordTranslation
 from flaskblog.i18n import gettext
 from flaskblog.vocabulary import senses, varieties
 from flaskblog.vocabulary.constants import CSV_COLUMNS
+from flaskblog.vocabulary.plain import plain
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 # The bundled dictionary: the Catalan side of every word, and one file per
@@ -107,7 +108,9 @@ def search(query_text=None, topic=None, level=None, part_of_speech=None, variety
     *variety* is 'central' (hide regional and archaic words) or 'regional'
     (only those). With *query_text* the best matches come first: the word
     itself, then words starting with it, then words containing it, then
-    matches in the translations and finally in the examples.
+    matches in the translations and finally in the examples. Accents do not
+    matter for the word ("cafe" finds "cafè"), but the word as typed, accents
+    and all, comes first ("es" before "és").
     """
     query = shown(Word.query)
     rank = None
@@ -124,16 +127,18 @@ def search(query_text=None, topic=None, level=None, part_of_speech=None, variety
         # correlated EXISTS run for every word.
         in_translation = Word.id.in_(
             db.select(WordTranslation.word_id).where(WordTranslation.translation.ilike(pattern)))
+        bare = plain(text)
         rank = case(
             (db.func.lower(Word.term) == text.lower(), 0),
-            (Word.term.ilike(text + '%'), 1),
-            (Word.term.ilike(pattern), 2),
-            (in_translation, 3),
-            else_=4,
+            (Word.term_plain == bare, 1),
+            (Word.term_plain.like(bare + '%'), 2),
+            (Word.term_plain.like('%{}%'.format(bare)), 3),
+            (in_translation, 4),
+            else_=5,
         )
         query = query.filter(
             or_(
-                Word.term.ilike(pattern),
+                Word.term_plain.like('%{}%'.format(bare)),
                 in_translation,
                 Word.example_ca.ilike(pattern),
             )
@@ -208,10 +213,11 @@ def search_with_fallback(query_text=None, **filters):
 
 
 def suggestions(prefix, limit=8):
-    """Words for the search box: Catalan words starting with *prefix*, then
-    words with a translation, in any language, that starts with it."""
+    """Words for the search box: Catalan words starting with *prefix*
+    (accents do not matter), then words with a translation, in any
+    language, that starts with it."""
     text = prefix.replace('%', '').replace('_', '')
-    words = (shown(Word.query).filter(Word.term.ilike(text + '%'))
+    words = (shown(Word.query).filter(Word.term_plain.like(plain(text) + '%'))
              .order_by(db.func.length(Word.term), Word.term).limit(limit).all())
     if len(words) < limit:
         seen = {word.id for word in words}
