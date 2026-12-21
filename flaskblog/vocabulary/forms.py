@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, FileField
 from wtforms import SelectField, StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Length, Optional
+from wtforms.validators import AnyOf, DataRequired, Length, Optional
 
 from flaskblog.i18n import lazy_gettext as _l
 from flaskblog.vocabulary.constants import (
@@ -10,6 +10,7 @@ from flaskblog.vocabulary.constants import (
     PARTS_OF_SPEECH,
     TOPICS,
 )
+from flaskblog.vocabulary.review import GRADES
 
 
 def _choices(pairs, empty_label):
@@ -114,3 +115,9 @@ class ActionForm(FlaskForm):
     """An empty form, so state-changing buttons carry a CSRF token."""
 
     submit = SubmitField(_l('Готово'))
+
+
+class ReviewForm(FlaskForm):
+    """The answer about a card: one of review.GRADES, the button pressed."""
+
+    grade = StringField(validators=[AnyOf(GRADES)])

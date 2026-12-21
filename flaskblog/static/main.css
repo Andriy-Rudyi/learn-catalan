@@ -1907,6 +1907,80 @@ button.course-chip:hover {
   opacity: 0;
 }
 
+/* ---------- Cards (word_review.html) ---------- */
+.page-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.word-review {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.review-card {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.review-term {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin-bottom: 1.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  overflow-wrap: anywhere;
+}
+
+.review-answer > summary {
+  list-style: none;
+}
+
+.review-answer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-answer[open] > summary {
+  display: none;
+}
+
+.review-translation {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.review-note {
+  margin-top: .25rem;
+  color: var(--muted-text);
+}
+
+.review-grades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: 1.5rem;
+}
+
+.review-grades .btn small {
+  display: block;
+  font-size: .75rem;
+  opacity: .8;
+}
+
+.btn .segmented-count {
+  margin-left: .25rem;
+}
+
+@media (hover: none) {
+  .review-keys {
+    display: none;
+  }
+}
+
 /* ---------- My dictionary ---------- */
 .page-head {
   display: flex;

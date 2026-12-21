@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+{#- Cards of "My dictionary" (vocabulary/review.py): the Catalan words, or
+    those of a language section, which passes ``lang_site``. -#}
+{% macro words(count) %}{{ plural(count, ('слово', 'слова', 'слів'), ('word', 'words')) }}{% endmacro %}
+{% macro days(count) %}{{ plural(count, ('день', 'дні', 'днів'), ('day', 'days')) }}{% endmacro %}
+{% block content %}
+{% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
+<div class="word-review">
+  <p class="small mb-2"><a href="{{ links.back }}">← {{ _('Мій словник') }}</a></p>
+  <h1>{{ _('Картки') }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
+  <p class="text-muted">{{ _('Слова з «Мого словника» повертаються тоді, коли їх час повторити: ті, що ви пам’ятаєте, рідше, а забуті частіше.') }}</p>
+
+  {% if card %}
+    <p class="review-count text-muted small">{{ _('До повторення: {count}', count=words(due)) }}</p>
+    <div class="content-section review-card">
+      <div class="review-term">
+        <span{% if lang_site is defined %} lang="{{ lang_site.code }}"{% else %} lang="ca"{% endif %}>{{ card.display_term }}</span>
+        <button class="btn-speak" type="button" data-say="{{ card.display_term }}"{% if speak_lang != 'ca' %} data-lang="{{ speak_lang }}"{% endif %}
+                aria-label="{{ _('Прослухати') }}: {{ card.display_term }}" title="{{ _('Прослухати') }}">🔊</button>
+      </div>
+      <details class="review-answer" id="review-answer">
+        <summary class="btn btn-info">{{ _('Показати переклад') }}</summary>
+        <div class="review-translation">{{ card.display_translation }}</div>
+        {% if card.note %}<div class="review-note">{{ card.note }}</div>{% endif %}
+        {% if item_url(card) %}<p class="small mb-0"><a href="{{ item_url(card) }}">{{ _('Сторінка слова') }}</a></p>{% endif %}
+        <form class="review-grades" method="POST" action="{{ url_for('vocabulary.review_my_word', item_id=card.id) }}">
+          {{ form.hidden_tag() }}
+          <button class="btn btn-outline-danger" type="submit" name="grade" value="again" data-key="1">
+            {{ _('Не пам’ятаю') }}<small>{{ _('за {minutes} хв', minutes=2) }}</small>
+          </button>
+          <button class="btn btn-outline-secondary" type="submit" name="grade" value="hard" data-key="2">
+            {{ _('Важко') }}<small>{{ _('через {days}', days=days(intervals.hard[1].days)) }}</small>
+          </button>
+          <button class="btn btn-outline-success" type="submit" name="grade" value="good" data-key="3">
+            {{ _('Пам’ятаю') }}<small>{% if intervals.good[2] %}{{ _('вивчено') }}{% else %}{{ _('через {days}', days=days(intervals.good[1].days)) }}{% endif %}</small>
+          </button>
+        </form>
+      </details>
+    </div>
+    <p class="review-keys small text-muted">{{ _('Клавіші: пробіл показує переклад, а 1, 2, 3 дають відповідь.') }}</p>
+  {% else %}
+    <div class="empty-state">
+      {% if pause %}
+        <div class="empty-state-icon" aria-hidden="true">☕</div>
+        <p>{{ _('Повторено поспіль: {count}. Можна перепочити або продовжити.', count=words(done)) }}</p>
+        <p class="text-muted small">{{ _('До повторення: {count}', count=words(due)) }}</p>
+        <a class="btn btn-info" href="{{ links.review }}?more=1">{{ _('Ще слова') }}</a>
+        <a class="btn btn-outline-secondary" href="{{ links.back }}">{{ _('Завершити') }}</a>
+      {% elif not learning_count %}
+        <div class="empty-state-icon" aria-hidden="true">📖</div>
+        <p>{{ _('Тут поки немає слів, які ви вчите. Додайте їх у «Мій словник».') }}</p>
+        <a class="btn btn-outline-info" href="{{ links.back }}">{{ _('Мій словник') }}</a>
+      {% else %}
+        <div class="empty-state-icon" aria-hidden="true">✅</div>
+        <p><strong>{{ _('На сьогодні все!') }}</strong></p>
+        {% if next_in_days is not none %}
+          <p class="text-muted">
+            {% if next_in_days <= 0 %}{{ _('Наступні слова повернуться сьогодні пізніше.') }}
+            {% elif next_in_days == 1 %}{{ _('Наступні слова повернуться завтра.') }}
+            {% else %}{{ _('Наступні слова повернуться через {days}.', days=days(next_in_days)) }}{% endif %}
+          </p>
+        {% endif %}
+        <a class="btn btn-outline-info" href="{{ links.back }}">{{ _('Мій словник') }}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock content %}
+{% block scripts %}
+{% if card %}
+<script>
+  // Space or Enter shows the translation, 1 2 3 answer (not while typing).
+  document.addEventListener('keydown', function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, summary')) {
+      return;
+    }
+    var answer = document.getElementById('review-answer');
+    if (!answer.open) {
+      if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        answer.open = true;
+      }
+      return;
+    }
+    var button = answer.querySelector('[data-key="' + event.key + '"]');
+    if (button) {
+      event.preventDefault();
+      button.click();
+    }
+  });
+</script>
+{% endif %}
+{% endblock scripts %}
