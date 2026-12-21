@@ -397,6 +397,58 @@ if __name__ == '__main__':
     unittest.main()
 
 
+class AccentSearchTests(AppTestCase):
+    """The search does not need accents: "cafe" finds "cafè"."""
+
+    def setUp(self):
+        super().setUp()
+        for term, translation in (('cafè', 'кава'), ('col·legi', 'школа'), ('és', 'є'),
+                                  ('es', 'себе'), ('àvia', 'бабуся'), ('façana', 'фасад')):
+            make_word(term, translation)
+
+    def found(self, text):
+        return [word.term for word in service.search(text)]
+
+    def test_plain(self):
+        from flaskblog.vocabulary.plain import plain
+        self.assertEqual('cafe', plain('Cafè'))
+        self.assertEqual('collegi', plain('col·legi'))
+        self.assertEqual('collegi', plain('col.legi'))
+        self.assertEqual('facana pingui raim', plain('façana pingüí raïm'))
+        self.assertEqual('їжак й', plain('Їжак й'))  # Ukrainian letters keep their marks
+
+    def test_kept_in_step_with_the_term(self):
+        word = Word.query.filter_by(term='cafè').one()
+        self.assertEqual('cafe', word.term_plain)
+        word.term = 'Cafès'
+        db.session.commit()
+        self.assertEqual('cafes', db.session.get(Word, word.id).term_plain)
+
+    def test_without_accents(self):
+        self.assertEqual(['cafè'], self.found('cafe'))
+        self.assertEqual(['col·legi'], self.found('collegi'))
+        self.assertEqual(['col·legi'], self.found('col.legi'))
+        self.assertEqual(['façana'], self.found('facana'))
+        self.assertEqual(['àvia'], self.found('AVIA'))
+
+    def test_with_accents_or_the_wrong_ones(self):
+        self.assertEqual(['cafè'], self.found('cafè'))
+        self.assertEqual(['cafè'], self.found('café'))
+
+    def test_the_word_as_typed_comes_first(self):
+        self.assertEqual(['es', 'és'], self.found('es')[:2])
+        self.assertEqual(['és', 'es'], self.found('és')[:2])
+
+    def test_translations_still_found(self):
+        self.assertEqual(['àvia'], self.found('бабус'))
+
+    def test_page_and_suggestions(self):
+        body = self.client.get('/dictionary?q=cafe').get_data(as_text=True)
+        self.assertIn('href="/dictionary/cafe"', body)
+        data = self.client.get('/api/words?q=avi').get_json()
+        self.assertEqual(['àvia'], [word['term'] for word in data['words']])
+
+
 class SearchRankingTests(AppTestCase):
 
     def setUp(self):

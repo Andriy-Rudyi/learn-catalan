@@ -9,6 +9,7 @@ from flask_login import UserMixin
 from flask_admin.contrib.sqla import ModelView
 from flask_admin import AdminIndexView
 from slugify import slugify
+from sqlalchemy import event
 from sqlalchemy.orm import attribute_keyed_dict, declared_attr
 import json
 
@@ -146,6 +147,9 @@ class Word(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     term = db.Column(db.String(100), nullable=False, index=True)
+    # The term without accents, for the search (vocabulary/plain.py); kept
+    # in step with ``term`` by _keep_term_plain below.
+    term_plain = db.Column(db.String(100), nullable=True, index=True)
     slug = db.Column(db.String(120), unique=True, nullable=False)
     part_of_speech = db.Column(db.String(20), nullable=True, index=True)
     gender = db.Column(db.String(10), nullable=True)
@@ -279,6 +283,13 @@ class Word(db.Model):
 
     def __str__(self):
         return f"{self.term}: {self.translation}"
+
+
+@event.listens_for(Word, 'before_insert')
+@event.listens_for(Word, 'before_update')
+def _keep_term_plain(_mapper, _connection, word):
+    from flaskblog.vocabulary.plain import plain
+    word.term_plain = plain(word.term)
 
 
 class WordTranslation(db.Model):
