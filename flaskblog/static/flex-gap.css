@@ -62,6 +62,12 @@ html.no-flex-gap .lc-header-user > :not(:last-child) { margin-right: 8px; }
 html.no-flex-gap .file-picker > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */
+html.no-flex-gap .page-head-actions > :not(:last-child) { margin-right: .4rem; }
+
+/* main.css */
+html.no-flex-gap .review-term > :not(:last-child) { margin-right: .6rem; }
+
+/* main.css */
 html.no-flex-gap .page-head > :not(:last-child) { margin-right: .75rem; }
 
 /* main.css */
