@@ -1,6 +1,7 @@
 """Pages of the language sections (see flaskblog/langsites/__init__.py)."""
 
 import re
+from datetime import datetime
 
 from flask import (Blueprint, Response, abort, flash, jsonify, redirect, render_template, request,
                    url_for)
@@ -13,9 +14,10 @@ from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
                                  reading)
 from flaskblog.models import UserWord
-from flaskblog.vocabulary import service as vocabulary_service
+from flaskblog.vocabulary import review as vocabulary_review, service as vocabulary_service
 from flaskblog.vocabulary.constants import part_of_speech_label, topic_label
 from flaskblog.vocabulary.forms import ActionForm, UserWordForm, UserWordNoteForm
+from flaskblog.vocabulary.routes import render_cards
 from flaskblog.permissions import is_admin
 
 langsites = Blueprint('langsites', __name__)
@@ -336,6 +338,8 @@ def my_dictionary(slug):
     return render_template(
         'my_dictionary.html', title=_('Мій словник'), items=items,
         counts=vocabulary_service.user_word_counts(current_user.id, lang=site.code),
+        due=vocabulary_review.due_count(current_user.id, site.code, datetime.utcnow()),
+        review_url=url_for('langsites.review', slug=site.slug),
         status=status, form=UserWordForm(), note_form=UserWordNoteForm(), action_form=ActionForm(),
         links={
             'dictionary': url_for('langsites.dictionary_page', slug=site.slug),
@@ -348,6 +352,20 @@ def my_dictionary(slug):
         item_url=lambda item: url_for('langsites.word', slug=site.slug, word=dictionary.key(item.term))
         if item.part_of_speech else None,
         term_label=site.native, term_example=example[0], translation_example=example[1],
+        **_common(site))
+
+
+@langsites.route(_PREFIX + '/my-dictionary/review')
+@login_required
+def review(slug):
+    """Cards of the user's own words of this language."""
+    site = _section(slug)
+    return render_cards(
+        site.code, speak_lang=site.code,
+        links={'back': url_for('langsites.my_dictionary', slug=site.slug),
+               'review': url_for('langsites.review', slug=site.slug)},
+        item_url=lambda item: url_for('langsites.word', slug=site.slug, word=dictionary.key(item.term))
+        if item.part_of_speech else None,
         **_common(site))
 
 

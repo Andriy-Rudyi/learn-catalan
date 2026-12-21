@@ -553,6 +553,12 @@ class UserWord(db.Model):
     # code ("en", "es"...) and part of speech; empty for Catalan words.
     lang = db.Column(db.String(5), nullable=True, index=True)
     part_of_speech = db.Column(db.String(20), nullable=True)
+    # Cards (flaskblog/vocabulary/review.py): the Leitner box, 0 for a word
+    # not yet learnt or just forgotten, and when it is shown again (empty:
+    # never reviewed, shown now).
+    box = db.Column(db.Integer, nullable=False, default=0, server_default='0')
+    due_at = db.Column(db.DateTime, nullable=True)
+    last_reviewed = db.Column(db.DateTime, nullable=True)
 
     __table_args__ = (
         db.UniqueConstraint('user_id', 'word_id', name='uq_user_word'),

@@ -144,6 +144,10 @@ class Config:
     # and its links away.
     PHONETICS_TRAINER = os.getenv('PHONETICS_TRAINER', 'True') == 'True'
 
+    # Cards for the words of "My dictionary" (flaskblog/vocabulary/review.py).
+    # WORD_REVIEW=False takes the pages and the button away.
+    WORD_REVIEW = os.getenv('WORD_REVIEW', BETA_DEFAULT) == 'True'
+
     # /c1: the C1/C2 course (flaskblog/course): its programme mapped to the
     # site, frases fetes, opinion article and monologue trainers.
     # COURSE_C1=False takes the pages and the menu item away.
@@ -197,6 +201,7 @@ class TestConfig(Config):
     READING = True
     TRANSLATOR = True
     PHONETICS_TRAINER = True
+    WORD_REVIEW = True
     COURSE_C1 = True
     DACCO = True
     APERTIUM_WORDS = True

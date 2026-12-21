@@ -228,6 +228,20 @@ Logged-in users keep a personal list at `/my-dictionary`: words saved from the
 shared dictionary or typed in themselves, each with a note, a
 learning/known status and CSV export.
 
+Cards (`/my-dictionary/review`, and `/<section>/my-dictionary/review` for the
+words of a language section; `flaskblog/vocabulary/review.py`, switch
+`word_review`, on the test site only for now) bring the "learning" words back
+on a Leitner schedule. The card shows the word and a 🔊 button; "Показати
+переклад" opens the translation and the note, then the learner answers
+"Не пам’ятаю" (box 0, back in 2 minutes), "Важко" (same box) or "Пам’ятаю"
+(next box: 1, 3, 7, 14, 30, 60 days); "Пам’ятаю" in the top box marks the word
+"known". Words seen before and due come first, then new ones, oldest first;
+after 20 answers in a row the page offers a break ("Ще слова" goes on). Each
+`user_word` row keeps `box`, `due_at` (empty: never reviewed) and
+`last_reviewed`; marking a word "learning" again starts it over. The keys:
+Space shows the translation, 1, 2, 3 answer. Reminders in Telegram are a
+later step (`docs/ideas/reverso-preply.md`, idea 1).
+
 The dictionary is filled by the site editor, in the admin panel, through
 `/dictionary/new`, by uploading a CSV at `/dictionary/import`, or from the
 command line:

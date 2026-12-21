@@ -17,7 +17,14 @@
       <h1 class="mb-1">{{ _('Мій словник') }}</h1>
       <p class="text-muted mb-0">{{ _('Слова, які ви вчите. Позначайте вивчені й додавайте нотатки.') }}</p>
     </div>
-    <a class="btn btn-sm btn-outline-secondary" href="{{ links.dictionary }}">{{ _('Загальний словник') }}</a>
+    <div class="page-head-actions">
+      {% if feature('word_review') and review_url is defined and counts.learning %}
+        <a class="btn btn-sm btn-info" href="{{ review_url }}" title="{{ _('Повторити слова картками') }}">
+          {{ _('Картки') }}{% if due %} <span class="segmented-count">{{ due }}</span>{% endif %}
+        </a>
+      {% endif %}
+      <a class="btn btn-sm btn-outline-secondary" href="{{ links.dictionary }}">{{ _('Загальний словник') }}</a>
+    </div>
   </div>
 
   <nav class="segmented" aria-label="{{ _('Фільтр') }}">

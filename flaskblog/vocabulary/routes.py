@@ -1,7 +1,9 @@
 """The shared dictionary and everyone's personal word list."""
 
+from datetime import date, datetime
+
 from flask import (Blueprint, Response, abort, flash, jsonify, redirect,
-                   render_template, request, url_for)
+                   render_template, request, session, url_for)
 from flask_login import current_user, login_required
 
 from flaskblog import db, features
@@ -9,7 +11,7 @@ from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.conjugation import get_service as get_conjugation_service
 from flaskblog.models import UserWord, Word
 from flaskblog.permissions import is_admin
-from flaskblog.vocabulary import dacco, senses, service, transcription, varieties
+from flaskblog.vocabulary import dacco, review, senses, service, transcription, varieties
 from flaskblog.vocabulary.constants import (
     gender_label,
     level_label,
@@ -18,6 +20,7 @@ from flaskblog.vocabulary.constants import (
 )
 from flaskblog.vocabulary.forms import (
     ActionForm,
+    ReviewForm,
     UserWordForm,
     UserWordNoteForm,
     WordForm,
@@ -276,6 +279,8 @@ def my_dictionary():
         title=_('Мій словник'),
         items=items,
         counts=counts,
+        due=review.due_count(current_user.id, None, datetime.utcnow()),
+        review_url=url_for('vocabulary.review_page'),
         status=status,
         form=UserWordForm(),
         note_form=UserWordNoteForm(),
@@ -378,9 +383,11 @@ def toggle_my_word(item_id):
     form = ActionForm()
     if not form.validate_on_submit():
         abort(400)
-    item.status = (
-        UserWord.STATUS_LEARNING if item.is_known else UserWord.STATUS_KNOWN
-    )
+    if item.is_known:
+        item.status = UserWord.STATUS_LEARNING
+        review.reset(item)
+    else:
+        item.status = UserWord.STATUS_KNOWN
     db.session.commit()
     return redirect(request.referrer or _my_dictionary_of(item))
 
@@ -395,6 +402,80 @@ def edit_my_note(item_id):
         db.session.commit()
         flash(_('Нотатку збережено.'), 'success')
     return redirect(_my_dictionary_of(item))
+
+
+# --- cards -------------------------------------------------------------------
+
+
+def _cards_done(lang):
+    """How many cards the person answered today in a row (since the last
+    break), kept in the session: {lang: [date, count]}."""
+    entry = session.get('cards', {}).get(lang or 'ca')
+    return entry[1] if entry and entry[0] == date.today().isoformat() else 0
+
+
+def _set_cards_done(lang, count):
+    cards = dict(session.get('cards', {}))
+    cards[lang or 'ca'] = [date.today().isoformat(), count]
+    session['cards'] = cards
+
+
+def render_cards(lang, **context):
+    """The cards of the words of *lang* (None: Catalan): the next card, a
+    break every review.SESSION_SIZE cards, or "all done". The caller passes
+    ``links`` (``back``, ``review``), ``speak_lang`` and its page's context."""
+    if not features.enabled('word_review'):
+        abort(404)
+    now = datetime.utcnow()
+    if request.args.get('more'):
+        _set_cards_done(lang, 0)
+    done = _cards_done(lang)
+    card = review.next_card(current_user.id, lang, now)
+    pause = card is not None and done >= review.SESSION_SIZE
+    next_due = review.next_due_at(current_user.id, lang) if card is None else None
+    return render_template(
+        'word_review.html', title=_('Картки'),
+        card=None if pause else card, pause=pause, done=done,
+        due=review.due_count(current_user.id, lang, now),
+        learning_count=service.user_word_counts(current_user.id, lang=lang)['learning'],
+        next_in_days=(next_due.date() - now.date()).days if next_due else None,
+        intervals=review.intervals(card.box) if card is not None else None,
+        form=ReviewForm(), **context)
+
+
+@vocabulary.route('/my-dictionary/review')
+@login_required
+def review_page():
+    return render_cards(
+        None, speak_lang='ca',
+        links={'back': url_for('vocabulary.my_dictionary'),
+               'review': url_for('vocabulary.review_page')},
+        item_url=lambda item: url_for('vocabulary.word', slug=item.word.slug) if item.word else None)
+
+
+def _review_page_of(item):
+    if item.lang:
+        from flaskblog import sites
+        site = next((site for site in sites.SECTIONS if site.code == item.lang), None)
+        if site is not None:
+            return url_for('langsites.review', slug=site.slug)
+    return url_for('vocabulary.review_page')
+
+
+@vocabulary.route('/my-dictionary/<int:item_id>/review', methods=['POST'])
+@login_required
+def review_my_word(item_id):
+    """The answer about one card; then the next card."""
+    if not features.enabled('word_review'):
+        abort(404)
+    item = _own_word_or_404(item_id)
+    form = ReviewForm()
+    if not form.validate_on_submit():
+        abort(400)
+    review.answer(item, form.grade.data, datetime.utcnow())
+    db.session.commit()
+    _set_cards_done(item.lang, _cards_done(item.lang) + 1)
+    return redirect(_review_page_of(item))
 
 
 @vocabulary.route('/my-dictionary/export.csv')
