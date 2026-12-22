@@ -167,7 +167,8 @@ class MainSiteDefaultsTests(AppTestCase):
         spec = importlib.util.spec_from_file_location('config_copy', os.path.join(
             os.path.dirname(features.__file__), 'config.py'))
         module = importlib.util.module_from_spec(spec)
-        names = ('TEST_SITE', 'TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS', 'READING', 'WORD_REVIEW')
+        names = ('TEST_SITE', 'TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS', 'READING', 'WORD_REVIEW',
+                 'ADMIN_PANEL')
         clean = {key: value for key, value in os.environ.items() if key not in names}
         with mock.patch.dict(os.environ, dict(clean, **environ), clear=True):
             spec.loader.exec_module(module)
@@ -185,6 +186,32 @@ class MainSiteDefaultsTests(AppTestCase):
         self.assertEqual((True, True, True, True),
                          (test.TRANSLATOR, test.READER, test.COURSE_C1, test.LANGUAGE_SECTIONS))
         self.assertTrue(self._config(TRANSLATOR='True').TRANSLATOR)  # a variable still wins
+
+    def test_no_admin_panel_on_the_main_site(self):
+        """/admin/ answers 404 on the main site, to the editor as well: the
+        users' email addresses and every switch rested on one password."""
+        self.assertFalse(self._config().ADMIN_PANEL)
+        self.assertTrue(self._config(TEST_SITE='True').ADMIN_PANEL)
+        self.assertTrue(self._config(ADMIN_PANEL='True').ADMIN_PANEL)
+
+        from flaskblog import create_app, db
+        from flaskblog.config import TestConfig
+
+        class MainSite(TestConfig):
+            ADMIN_PANEL = False
+
+        app = create_app(MainSite)
+        self.assertNotIn('admin', app.extensions)
+        client = app.test_client()
+        with app.app_context():
+            db.create_all()
+            editor = self.create_admin()
+            client.post('/login', data={'email': editor.email, 'password': 'secret'})
+            self.assertIn('Вийти', client.get('/').get_data(as_text=True))  # logged in as the editor
+            for url in ('/admin/', '/admin/features/', '/admin/user/'):
+                self.assertEqual(404, client.get(url).status_code, url)
+            db.session.remove()
+            db.drop_all()
 
     def test_main_site_pages(self):
         for name in ('TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS'):

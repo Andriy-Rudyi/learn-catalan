@@ -8,8 +8,10 @@ or hides a part asks ``enabled(key)`` (``feature(key)`` in templates), so
 that a part switched off goes from its pages, the menu and the sitemap at
 once.
 
-Each site has its own database (Render: Neon; the test site on the laptop:
-its own copy), so a switch acts on the site where it was set.
+Each site has its own database (Render: Supabase; the test site on the
+laptop: its own copy), so a switch acts on the site where it was set. The
+main site has no admin panel (ADMIN_PANEL): there the setting decides, and
+an override already in its table still counts.
 
 Overrides are read in one query and kept for CACHE_SECONDS in each process;
 a change made here clears this process's copy at once. When the table
