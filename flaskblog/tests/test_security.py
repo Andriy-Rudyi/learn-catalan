@@ -72,6 +72,22 @@ class HealthTests(AppTestCase):
         self.assertEqual('nosniff', response.headers['X-Content-Type-Options'])
 
 
+class StaticVersionTests(AppTestCase):
+
+    def test_static_addresses_carry_the_file_version(self):
+        """Telegram on an iPhone showed the pages without main.css (a copy it
+        kept): every stylesheet and script address names its file's content,
+        so a changed file is always fetched again."""
+        import hashlib
+        import os
+        with open(os.path.join(self.app.static_folder, 'main.css'), 'rb') as handle:
+            version = hashlib.md5(handle.read(), usedforsecurity=False).hexdigest()[:10]
+        page = self.client.get('/').get_data(as_text=True)
+        self.assertIn('/static/main.css?v={}"'.format(version), page)
+        self.assertIn('/static/modern.css?v=', page)
+        self.assertEqual(200, self.client.get('/static/main.css?v={}'.format(version)).status_code)
+
+
 class LoginAttemptTests(AppTestCase):
 
     def setUp(self):
