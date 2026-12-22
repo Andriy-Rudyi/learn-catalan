@@ -235,11 +235,13 @@ When the search finds nothing (or only through the word's first letters),
 the page says "Можливо, ви мали на увазі:" with the dictionary words the
 query may be a typo of (`service.close_words`): one letter added, dropped,
 changed or swapped with the next (two for words longer than four letters),
-accents aside, only the nearest ones (*pomma*: poma; *ctoxe*: cotxe). The
-candidates share the query's first or second letter and are about as long.
-The nearest of the site's own words come first, then the nearest imported
-ones (DACCO, Apertium) unless they are further away: *manjer* gives menjar
-(two letters away) before the rarer manter (one).
+accents aside, only the nearest ones (*pomma*: poma; *ctoxe*: cotxe). A
+letter written for one that sounds the same counts half (`plain.SOUND_ALIKE`:
+unstressed a/e, o/u, b/v), as learners spell what they hear: *manjer* gives
+menjar first. The candidates share the query's first or second letter and
+are about as long. The nearest of the site's own words come first (the
+easier level first among equals), then the nearest imported ones (DACCO,
+Apertium) unless they are further away.
 
 Logged-in users keep a personal list at `/my-dictionary`: words saved from the
 shared dictionary or typed in themselves, each with a note, a

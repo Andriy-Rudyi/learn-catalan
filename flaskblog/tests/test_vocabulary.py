@@ -466,8 +466,8 @@ class TypoTests(AppTestCase):
         from flaskblog.vocabulary.plain import distance
         self.assertEqual(1, distance('pomma', 'poma'))   # a letter too many
         self.assertEqual(1, distance('ctoxe', 'cotxe'))  # two swapped
-        self.assertEqual(1, distance('cotxa', 'cotxe'))  # one changed
-        self.assertEqual(2, distance('manjer', 'menjar'))
+        self.assertEqual(1, distance('cotxi', 'cotxe'))  # one changed
+        self.assertEqual(2, distance('minjir', 'menjar'))
         self.assertEqual(3, distance('abcdef', 'xyz'))
 
     def test_typos(self):
@@ -480,15 +480,29 @@ class TypoTests(AppTestCase):
 
     def test_only_the_nearest(self):
         self.assertEqual(['poma'], self.close('pomma'))  # not pomes, two letters away
-        self.assertEqual(['pomes', 'poma'], self.close('pome'))  # "pome" is all of "pomes"
+        # e for a counts half (they sound the same): poma first, then pomes.
+        self.assertEqual(['poma', 'pomes'], self.close('pome'))
+
+    def test_letters_that_sound_the_same(self):
+        from flaskblog.vocabulary.plain import distance
+        self.assertEqual(1, distance('manjer', 'menjar'))  # a and e twice
+        self.assertEqual(0.5, distance('cutxe', 'cotxe'))
+        self.assertEqual(0.5, distance('vo', 'bo'))
+        self.assertEqual(1, distance('cotxi', 'cotxe'))
+        # The test site's "manjer": menjar (A1) before the other words two
+        # letters away, and before imported ones.
+        for term, level in (('manar', 'B1'), ('mancar', 'B2'), ('major', 'A2'), ('manera', 'A2')):
+            make_word(term, 'x', level=level)
+        make_word('manter', 'манта', source='dacco')
+        self.assertEqual('menjar', self.close('manjer')[0])
+        self.assertEqual('manter', self.close('manjer')[-1])
 
     def test_the_sites_own_words_before_imported_ones(self):
+        # An imported word further away than the site's own is left out.
         make_word('pomo', 'помо', source='dacco')
-        self.assertEqual(['pomes', 'poma', 'pomo'], self.close('pome'))
-        # A rare imported word one letter away does not hide the common one
-        # two letters away; one further away than the site's own is left out.
+        self.assertEqual(['poma', 'pomes'], self.close('pome'))
+        # A rare imported word as near as the common one comes after it.
         make_word('manter', 'манта', source='dacco')
-        make_word('menjars', 'страви', source='dacco')
         self.assertEqual(['menjar', 'manter'], self.close('manjer'))
 
     def test_short_words_allow_one_letter(self):

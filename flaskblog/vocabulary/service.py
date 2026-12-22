@@ -212,9 +212,10 @@ def _ends_shared(first, second):
 def close_words(query_text, limit=5):
     """Dictionary words *query_text* may be a typo of ("pomma" -> poma,
     "ctoxe" -> cotxe): one or two letters added, dropped, changed or swapped
-    (one for words of up to four letters), accents aside. Only the nearest
-    ones, one word per spelling, the site's own words first. Only for a
-    Catalan word written in Latin letters.
+    (one for words of up to four letters), accents aside; a letter that
+    sounds the same (a/e, o/u, b/v) counts half. Only the nearest ones, one
+    word per spelling, the site's own words first. Only for a Catalan word
+    written in Latin letters.
 
     The candidates share the first or the second letter and are about as
     long; only their spellings are read (a few thousand short strings at
@@ -225,21 +226,21 @@ def close_words(query_text, limit=5):
     if not 3 <= len(bare) <= 40 or not re.fullmatch(r"[a-z' -]+", bare):
         return []
     most = 1 if len(bare) <= 4 else 2
-    rows = shown(db.session.query(Word.id, Word.term_plain, Word.term, Word.source)).filter(
+    rows = shown(db.session.query(Word.id, Word.term_plain, Word.term, Word.source, Word.level)).filter(
         db.func.length(Word.term_plain).between(len(bare) - most, len(bare) + most),
         or_(Word.term_plain.like(bare[0] + '%'), Word.term_plain.like('_' + bare[1] + '%')))
     scored = []
-    for word_id, spelling, term, source in rows:
+    for word_id, spelling, term, source, level in rows:
         steps = distance(bare, spelling, most)
         if 0 < steps <= most:
-            # The site's own words before imported ones (rarer), then the
-            # same first letter, the most letters kept at both ends ("casaa":
-            # casa, casas before camaa).
-            scored.append((source is not None, steps, spelling[:1] != bare[:1],
+            # The site's own words before imported ones (rarer); then the
+            # nearest, the easier (A1 before B2), the same first letter, the
+            # most letters kept at both ends ("casaa": casa before camaa).
+            scored.append((source is not None, steps, level or 'Z', spelling[:1] != bare[:1],
                            -_ends_shared(bare, spelling), term, word_id, spelling))
-    # The nearest of the site's own words ("manjer": menjar, two letters
-    # away), and the nearest imported ones unless they are further away
-    # (manter, one letter away, still shown, after menjar).
+    # The nearest of the site's own words, and those half a mistake further
+    # ("manjer": menjar, a and e twice, then manar, mancar...), and the
+    # nearest imported ones unless they are further away (manter, after).
     own = min((item[1] for item in scored if not item[0]), default=None)
     imported = min((item[1] for item in scored if item[0]), default=None)
     if own is not None and imported is not None and imported > own:
@@ -247,7 +248,8 @@ def close_words(query_text, limit=5):
     wanted = {False: own, True: imported}
     ids, seen = [], set()
     for is_imported, steps, *_order, word_id, spelling in sorted(scored):
-        if steps == wanted[is_imported] and spelling not in seen and len(ids) < limit:
+        nearest = wanted[is_imported]
+        if nearest is not None and steps <= nearest + 0.5 and spelling not in seen and len(ids) < limit:
             seen.add(spelling)
             ids.append(word_id)
     words = {word.id: word for word in Word.query.filter(Word.id.in_(ids))} if ids else {}
