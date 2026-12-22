@@ -93,6 +93,7 @@ def main(argv):
         # A token of another bot (the laptop's alerts) must not get this profile.
         print('The token belongs to @{}, not @{}: nothing changed.'.format(username or '?', profile['bot']))
         return 1
+    print('Bot: @{} (id {})'.format(username, me['result'].get('id')))
     failed = 0
     for method, params in planned:
         answer = call(token, method, params)
