@@ -1,0 +1,53 @@
+{#- Exercises with their answer key: of a Catalan grammar unit
+    (grammar_unit.html) and of a language section's lesson
+    (langsite_lesson.html). Takes exercises ([{instruction, items: [{q, a}]}]),
+    show_answers and, in a section, exercise_lang (the questions' language) and
+    explained_in (the instructions'). -#}
+{% if exercises %}
+  <h4 class="grammar-heading">{{ _('Вправи') }}</h4>
+  {% for block in exercises %}
+    <div class="exercise-block">
+      <p class="exercise-instruction"{% if exercise_lang %} lang="{{ explained_in }}"{% endif %}>{{ loop.index }}. {{ block.instruction }}</p>
+      <ol class="exercise-items">
+        {% for item in block['items'] %}
+          <li>
+            <span class="exercise-question"{% if exercise_lang %} lang="{{ exercise_lang }}"{% endif %}>{{ item.q }}</span>
+            <span class="exercise-answer{% if not show_answers %} d-none{% endif %}">
+              → {{ item.a }}
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  {% endfor %}
+
+  <p>
+    <button class="btn btn-sm btn-outline-info" type="button" id="toggle-answers"
+            data-shown="{{ 'yes' if show_answers else 'no' }}">
+      {% if show_answers %}{{ _('Приховати відповіді') }}{% else %}{{ _('Показати відповіді') }}{% endif %}
+    </button>
+    <noscript>
+      <a class="btn btn-sm btn-outline-info"
+         href="{{ url_for(request.endpoint, **dict(request.view_args, answers='1')) }}">
+        {{ _('Показати відповіді') }}
+      </a>
+    </noscript>
+  </p>
+
+<script>
+  // Answers are in the page but hidden, the way a book keeps its answer key
+  // at the back.
+  (function () {
+    var button = document.getElementById('toggle-answers');
+    if (!button) { return; }
+    button.addEventListener('click', function () {
+      var shown = button.getAttribute('data-shown') === 'yes';
+      document.querySelectorAll('.exercise-answer').forEach(function (answer) {
+        answer.classList.toggle('d-none', shown);
+      });
+      button.setAttribute('data-shown', shown ? 'no' : 'yes');
+      button.textContent = shown ? {{ _('Показати відповіді') | tojson }} : {{ _('Приховати відповіді') | tojson }};
+    });
+  })();
+</script>
+{% endif %}

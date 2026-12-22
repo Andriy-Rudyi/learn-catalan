@@ -143,6 +143,45 @@ class SectionTests(AppTestCase):
         self.assertIn('href="/english/grammar/1"', lesson)  # the lesson before
         self.assertIn('href="/english/grammar/3"', lesson)  # and after
 
+    def test_spanish_grammar_from_a1_to_c2(self):
+        """The Spanish grammar goes from A1 to C2 in order, every lesson with
+        examples or a table and with exercises that can be answered."""
+        lessons = content_of('es')['grammar']
+        levels = [item['level'] for item in lessons]
+        self.assertEqual(sorted(levels), levels)
+        self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}, set(levels))
+        self.assertEqual(len(lessons), len({item['title'] for item in lessons}))
+        for item in lessons:
+            self.assertTrue(item.get('examples') or item.get('table'), item['title'])
+            table = item.get('table')
+            if table:
+                self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, item['title'])
+            for block in item['exercises']:
+                self.assertTrue(block['instruction'], item['title'])
+                self.assertTrue(block['items'], item['title'])
+                for task in block['items']:
+                    self.assertTrue(task['q'] and task['a'], (item['title'], task))
+                    # An answer for every gap: "llegué, había".
+                    gaps = task['q'].count('___')
+                    if gaps > 1:
+                        self.assertEqual(gaps, len(task['a'].split(', ')), (item['title'], task))
+        for number in range(1, len(lessons) + 1):
+            self.assertEqual(200, self.client.get('/spanish/grammar/{}'.format(number)).status_code, number)
+
+    def test_exercises_of_a_lesson(self):
+        """A lesson's exercises look like the Catalan grammar's: the answers
+        are hidden until asked for, with or without JavaScript."""
+        body = self.client.get('/spanish/grammar/1?lang=uk').get_data(as_text=True)
+        self.assertIn('Поставте el або la.', body)
+        self.assertIn('<span class="exercise-question" lang="es">___ problema</span>', body)
+        self.assertIn('exercise-answer d-none', body)
+        self.assertIn('id="toggle-answers"', body)
+        self.assertIn('href="/spanish/grammar/1?answers=1"', body)
+        shown = self.client.get('/spanish/grammar/1?lang=uk&answers=1').get_data(as_text=True)
+        self.assertNotIn('exercise-answer d-none', shown)
+        # A lesson without exercises has neither the heading nor the button.
+        self.assertNotIn('toggle-answers', self.client.get('/german/grammar/1').get_data(as_text=True))
+
     def test_german_a2_exam_course(self):
         """The sections' course is "Course and exams"; German prepares for A2."""
         body = self.client.get('/german/course').get_data(as_text=True)

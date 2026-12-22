@@ -38,37 +38,7 @@
   {% endif %}
 
   {% set exercises = unit.l_exercises() %}
-  {% if exercises %}
-    <h4 class="grammar-heading">{{ _('Вправи') }}</h4>
-    {% for block in exercises %}
-      <div class="exercise-block">
-        <p class="exercise-instruction">{{ loop.index }}. {{ block.instruction }}</p>
-        <ol class="exercise-items">
-          {% for item in block['items'] %}
-            <li>
-              <span class="exercise-question">{{ item.q }}</span>
-              <span class="exercise-answer{% if not show_answers %} d-none{% endif %}">
-                → {{ item.a }}
-              </span>
-            </li>
-          {% endfor %}
-        </ol>
-      </div>
-    {% endfor %}
-
-    <p>
-      <button class="btn btn-sm btn-outline-info" type="button" id="toggle-answers"
-              data-shown="{{ 'yes' if show_answers else 'no' }}">
-        {% if show_answers %}{{ _('Приховати відповіді') }}{% else %}{{ _('Показати відповіді') }}{% endif %}
-      </button>
-      <noscript>
-        <a class="btn btn-sm btn-outline-info"
-           href="{{ url_for(request.endpoint, **dict(request.view_args, answers='1')) }}">
-          {{ _('Показати відповіді') }}
-        </a>
-      </noscript>
-    </p>
-  {% endif %}
+  {% include "partials/exercises.html" %}
 
   <nav class="d-flex justify-content-between mt-4">
     {% if previous %}
@@ -83,21 +53,4 @@
     {% endif %}
   </nav>
 </div>
-
-<script>
-  // Answers are in the page but hidden, the way a book keeps its answer key
-  // at the back.
-  (function () {
-    var button = document.getElementById('toggle-answers');
-    if (!button) { return; }
-    button.addEventListener('click', function () {
-      var shown = button.getAttribute('data-shown') === 'yes';
-      document.querySelectorAll('.exercise-answer').forEach(function (answer) {
-        answer.classList.toggle('d-none', shown);
-      });
-      button.setAttribute('data-shown', shown ? 'no' : 'yes');
-      button.textContent = shown ? {{ _('Показати відповіді') | tojson }} : {{ _('Приховати відповіді') | tojson }};
-    });
-  })();
-</script>
 {% endblock content %}

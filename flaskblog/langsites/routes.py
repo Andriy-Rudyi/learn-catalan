@@ -635,5 +635,5 @@ def lesson(slug, page, number):
     item = items[number - 1]
     return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
                            page_key=page, page_name=name, item=item, items=items, number=number,
-                           explained_in=item['explained_in'],
+                           explained_in=item['explained_in'], show_answers=request.args.get('answers') == '1',
                            trainer_url=_trainer_url(site, page, item.get('slug', '')), **_common(site))

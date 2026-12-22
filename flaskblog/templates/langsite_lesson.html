@@ -50,6 +50,8 @@
     </table>
   {% endif %}
 
+  {% with exercises = item.exercises, exercise_lang = lang_site.code %}{% include "partials/exercises.html" %}{% endwith %}
+
   {% if trainer_url %}
     <div class="content-section trainer-cta mt-3">
       <div>
