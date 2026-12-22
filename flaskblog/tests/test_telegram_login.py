@@ -75,6 +75,17 @@ class TelegramLoginTests(AppTestCase):
         self.assertNotIn('telegram.invalid', page)  # no made-up address shown
         self.assertIn('Відключити Telegram', page)
 
+    def test_a_user_id_as_a_string(self):
+        answer = self.post({'id_token': self.id_token(self.nonce(), telegram_id='4242')}).get_json()
+        self.assertTrue(answer['ok'])
+        self.assertEqual(4242, User.query.one().telegram_id)
+
+    def test_no_user_id_says_which_claims_came(self):
+        answer = self.post({'id_token': self.id_token(self.nonce(), telegram_id=None)}).get_json()
+        self.assertIn('no user id', answer['reason'])
+        self.assertIn('preferred_username', answer['reason'])
+        self.assertNotIn('marti', answer['reason'])  # names of the claims, not their values
+
     def test_the_nonce_is_used_once(self):
         nonce = self.nonce()
         self.assertEqual(200, self.post({'id_token': self.id_token(nonce)}).status_code)
