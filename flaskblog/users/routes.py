@@ -82,8 +82,11 @@ def telegram():
         if 'init_data' in data:
             person = telegram_login.init_data_user(str(data['init_data']))
         else:
+            # The nonce goes only with a login that works: a failed try (a
+            # window closed, a slow network) can be repeated on the same page.
             person = telegram_login.id_token_user(str(data.get('id_token', '')),
-                                                  session.pop('telegram_nonce', None))
+                                                  session.get('telegram_nonce'))
+            session.pop('telegram_nonce', None)
     except telegram_login.LoginError as error:
         # The reason (a check's name, never the data) goes to the log and,
         # shortly, to the page: it is what tells a refused token from a

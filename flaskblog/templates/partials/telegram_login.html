@@ -8,7 +8,8 @@
         data-client-id="{{ telegram.client_id }}" data-nonce="{{ telegram.nonce }}"
         data-lang="{{ current_lang }}" data-url="{{ url_for('users.telegram') }}"
         data-next="{{ request.args.get('next', '') }}"
-        data-failed="{{ _('Не вдалося увійти через Telegram. Спробуйте ще раз.') }}">
+        data-failed="{{ _('Не вдалося увійти через Telegram. Спробуйте ще раз.') }}"
+        data-closed="{{ _('Вікно Telegram закрилося до входу. Спробуйте ще раз.') }}">
   <svg class="btn-telegram-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></svg>
   <span>{{ label }}</span>
 </button>
@@ -52,6 +53,7 @@
           nonce: button.dataset.nonce, lang: button.dataset.lang
         }, function (data) {
           if (data && data.id_token) { send({id_token: data.id_token}); }
+          else if (data && data.error === 'popup_closed') { show(button.dataset.closed); }
           else if (data && data.error) { show(button.dataset.failed + ' (Telegram: ' + data.error + ')'); }
         });
       });
