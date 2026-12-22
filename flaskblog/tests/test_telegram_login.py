@@ -200,3 +200,39 @@ class TelegramLoginTests(AppTestCase):
         self.assertNotIn('data-telegram-login', page)
         self.assertNotIn('create: false', page)
         self.assertEqual(404, self.post({'init_data': self.init_data()}).status_code)
+
+
+class TelegramKeysTests(AppTestCase):
+    """Telegram's JWKS: gzipped or not, the key is found by its kid."""
+
+    def test_gzipped_keys_and_the_kid(self):
+        import gzip
+        from jwt.algorithms import RSAAlgorithm
+        jwk = json.loads(RSAAlgorithm.to_jwk(RSA_KEY.public_key()))
+        jwk.update(kid='oidc-1', alg='RS256', use='sig')
+        body = json.dumps({'keys': [jwk]}).encode()
+
+        class Answer:
+            def __init__(self, data):
+                self.data = data
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return self.data
+
+        for data in (gzip.compress(body), body):
+            telegram_login._jwks = None
+            token = jwt.encode({'a': 1}, RSA_KEY, algorithm='RS256', headers={'kid': 'oidc-1'})
+            with mock.patch.object(telegram_login.urllib.request, 'urlopen', return_value=Answer(data)):
+                key = telegram_login._signing_key(token)
+            self.assertEqual(RSA_KEY.public_key().public_numbers(), key.public_numbers())
+        other = jwt.encode({'a': 1}, RSA_KEY, algorithm='RS256', headers={'kid': 'nobody'})
+        with mock.patch.object(telegram_login.urllib.request, 'urlopen', return_value=Answer(body)):
+            with self.assertRaises(telegram_login.LoginError):
+                telegram_login._signing_key(other)
+        telegram_login._jwks = None
