@@ -77,6 +77,11 @@ def dictionary():
         variety=form.variety.data,
     )
     words = query.paginate(page=page, per_page=WORDS_PER_PAGE)
+    # A typo, maybe: nothing found, or only through the word's first
+    # letters ("pomma" -> "pom..."), not through its dictionary form.
+    text = (form.q.data or '').strip()
+    typo = page == 1 and text and (
+        not words.total or (similar and text.lower().startswith(similar.lower())))
 
     return render_template(
         'dictionary.html',
@@ -84,6 +89,7 @@ def dictionary():
         form=form,
         words=words,
         similar=similar,
+        close_words=service.close_words(text) if typo else [],
         base_words=service.base_words(form.q.data) if page == 1 else [],
         total=Word.query.count(),
         saved_word_ids=_saved_word_ids(),

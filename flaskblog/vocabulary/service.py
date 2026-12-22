@@ -14,7 +14,7 @@ from flaskblog.models import UserWord, Word, WordTranslation
 from flaskblog.i18n import gettext
 from flaskblog.vocabulary import senses, varieties
 from flaskblog.vocabulary.constants import CSV_COLUMNS
-from flaskblog.vocabulary.plain import plain
+from flaskblog.vocabulary.plain import distance, plain
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 # The bundled dictionary: the Catalan side of every word, and one file per
@@ -196,6 +196,55 @@ def base_words(query_text, limit=4):
     found = {word.term.lower(): word
              for word in shown(Word.query).filter(db.func.lower(Word.term).in_(lemmas))}
     return [found[lemma] for lemma in lemmas if lemma in found][:limit]
+
+
+def _ends_shared(first, second):
+    """How many letters *first* and *second* share at the start and the end."""
+    start = 0
+    while start < min(len(first), len(second)) and first[start] == second[start]:
+        start += 1
+    end = 0
+    while end < min(len(first), len(second)) - start and first[-1 - end] == second[-1 - end]:
+        end += 1
+    return start + end
+
+
+def close_words(query_text, limit=5):
+    """Dictionary words *query_text* may be a typo of ("pomma" -> poma,
+    "ctoxe" -> cotxe): one or two letters added, dropped, changed or swapped
+    (one for words of up to four letters), accents aside. Only the nearest
+    ones, one word per spelling. Only for a Catalan word written in Latin
+    letters.
+
+    The candidates share the first or the second letter and are about as
+    long; only their spellings are read (a few thousand short strings at
+    most), and the words themselves only for the ones shown.
+    """
+    text = (query_text or '').strip()
+    bare = plain(text)
+    if not 3 <= len(bare) <= 40 or not re.fullmatch(r"[a-z' -]+", bare):
+        return []
+    most = 1 if len(bare) <= 4 else 2
+    rows = shown(db.session.query(Word.id, Word.term_plain, Word.term, Word.source)).filter(
+        db.func.length(Word.term_plain).between(len(bare) - most, len(bare) + most),
+        or_(Word.term_plain.like(bare[0] + '%'), Word.term_plain.like('_' + bare[1] + '%')))
+    scored = []
+    for word_id, spelling, term, source in rows:
+        steps = distance(bare, spelling, most)
+        if 0 < steps <= most:
+            # Among the equally near: the site's own words before imported
+            # ones (rarer), the same first letter, the most letters kept at
+            # both ends ("casaa": casa, casas before camaa).
+            scored.append((steps, source is not None, spelling[:1] != bare[:1],
+                           -_ends_shared(bare, spelling), term, word_id, spelling))
+    nearest = min((item[0] for item in scored), default=0)
+    ids, seen = [], set()
+    for steps, *_order, word_id, spelling in sorted(scored):
+        if steps == nearest and spelling not in seen and len(ids) < limit:
+            seen.add(spelling)
+            ids.append(word_id)
+    words = {word.id: word for word in Word.query.filter(Word.id.in_(ids))} if ids else {}
+    return [words[word_id] for word_id in ids]
 
 
 def search_with_fallback(query_text=None, **filters):

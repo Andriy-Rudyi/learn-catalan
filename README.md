@@ -231,6 +231,14 @@ box's suggestions. Each word keeps its term without accents in `term_plain`
 index on PostgreSQL). The word as typed, accents and all, still comes first
 (*es* before *és*). Translations are still matched as typed.
 
+When the search finds nothing (or only through the word's first letters),
+the page says "Можливо, ви мали на увазі:" with the dictionary words the
+query may be a typo of (`service.close_words`): one letter added, dropped,
+changed or swapped with the next (two for words longer than four letters),
+accents aside, only the nearest ones (*pomma*: poma; *ctoxe*: cotxe). The
+candidates share the query's first or second letter and are about as long;
+the site's own words come before the imported ones.
+
 Logged-in users keep a personal list at `/my-dictionary`: words saved from the
 shared dictionary or typed in themselves, each with a note, a
 learning/known status and CSV export.

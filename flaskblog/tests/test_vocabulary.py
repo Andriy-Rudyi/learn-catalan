@@ -449,6 +449,64 @@ class AccentSearchTests(AppTestCase):
         self.assertEqual(['àvia'], [word['term'] for word in data['words']])
 
 
+class TypoTests(AppTestCase):
+    """"Did you mean": words a search that finds nothing may be a typo of."""
+
+    def setUp(self):
+        super().setUp()
+        for term, translation in (('poma', 'яблуко'), ('pomes', 'яблука'), ('cotxe', 'машина'),
+                                  ('cafè', 'кава'), ('parlar', 'говорити'), ('gat', 'кіт'),
+                                  ('menjar', 'їсти')):
+            make_word(term, translation)
+
+    def close(self, text):
+        return [word.term for word in service.close_words(text)]
+
+    def test_distance(self):
+        from flaskblog.vocabulary.plain import distance
+        self.assertEqual(1, distance('pomma', 'poma'))   # a letter too many
+        self.assertEqual(1, distance('ctoxe', 'cotxe'))  # two swapped
+        self.assertEqual(1, distance('cotxa', 'cotxe'))  # one changed
+        self.assertEqual(2, distance('manjer', 'menjar'))
+        self.assertEqual(3, distance('abcdef', 'xyz'))
+
+    def test_typos(self):
+        self.assertEqual(['poma'], self.close('pomma'))
+        self.assertEqual(['cotxe'], self.close('ctoxe'))
+        self.assertEqual(['cotxe'], self.close('xotxe'))
+        self.assertEqual(['cafè'], self.close('kafe'))
+        self.assertEqual(['menjar'], self.close('manjer'))
+        self.assertEqual(['parlar'], self.close('PARLAAR'))
+
+    def test_only_the_nearest(self):
+        self.assertEqual(['poma'], self.close('pomma'))  # not pomes, two letters away
+        self.assertEqual(['pomes', 'poma'], self.close('pome'))  # "pome" is all of "pomes"
+
+    def test_the_sites_own_words_before_imported_ones(self):
+        make_word('pomo', 'помо', source='dacco')
+        self.assertEqual(['pomes', 'poma', 'pomo'], self.close('pome'))
+
+    def test_short_words_allow_one_letter(self):
+        self.assertEqual(['gat'], self.close('gst'))
+        self.assertEqual([], self.close('gxx'))
+
+    def test_not_for_other_alphabets_or_nonsense(self):
+        self.assertEqual([], self.close('яблко'))
+        self.assertEqual([], self.close('qwertyuiop'))
+        self.assertEqual([], self.close('po'))
+
+    def test_page(self):
+        body = self.client.get('/dictionary?q=pomma').get_data(as_text=True)
+        self.assertIn('Можливо, ви мали на увазі:', body)
+        self.assertIn('href="/dictionary/poma"', body)
+        self.assertIn('яблуко', body)
+        # Not when the search finds the word.
+        self.assertNotIn('мали на увазі', self.client.get('/dictionary?q=poma').get_data(as_text=True))
+        english = self.client.get('/dictionary?q=ctoxe&lang=en').get_data(as_text=True)
+        self.assertIn('Did you mean:', english)
+        self.assertIn('href="/dictionary/cotxe"', english)
+
+
 class SearchRankingTests(AppTestCase):
 
     def setUp(self):
