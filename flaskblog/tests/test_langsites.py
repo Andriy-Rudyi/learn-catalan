@@ -245,9 +245,9 @@ class SectionTests(AppTestCase):
                         words = {tuple(tuple(row[n] for n in columns) for row in table['rows']) for table in tables}
                         self.assertEqual(1, len(words), name)
 
-    def test_english_grammar_from_a2_to_b2(self):
-        """The English grammar goes on past A2, explained in Ukrainian, Catalan
-        and Spanish with the same examples, for visitors who know any of them."""
+    def test_english_grammar_from_a1_to_b2(self):
+        """Every English grammar lesson, A1 to B2, is explained in Ukrainian,
+        Catalan and Spanish with the same examples."""
         from flaskblog.langsites import content
         from flaskblog.tests.test_i18n import cyrillic_snippets
         raw = content_of('en')['grammar']
@@ -255,28 +255,31 @@ class SectionTests(AppTestCase):
         self.assertEqual(sorted(levels), levels)
         self.assertLessEqual({'A1', 'A2', 'B1', 'B2'}, set(levels))
         shown = {lang: content.load('en', lang)['grammar'] for lang in ('uk', 'ca', 'es')}
-        translated = [n for n, item in enumerate(raw) if item.get('ca') or item.get('es')]
-        self.assertGreaterEqual(len(translated), 10)
-        for n in translated:
+        for n in range(len(raw)):
             name = raw[n]['title']
             versions = [shown[lang][n] for lang in ('uk', 'ca', 'es')]
             self.assertEqual(['uk', 'ca', 'es'], [item['explained_in'] for item in versions], name)
             self.assertEqual(1, len({tuple(pair[0] for pair in item['examples']) for item in versions}), name)
-            columns = raw[n]['table']['lang_columns']
-            words = {tuple(tuple(row[c] for c in columns) for row in item['table']['rows']) for item in versions}
-            self.assertEqual(1, len(words), name)
-            self.assertEqual({len(raw[n]['table']['head'])},
-                             {len(row) for item in versions for row in [item['table']['head']] + item['table']['rows']}, name)
+            if 'table' in raw[n]:
+                columns = raw[n]['table']['lang_columns']
+                words = {tuple(tuple(row[c] for c in columns) for row in item['table']['rows']) for item in versions}
+                self.assertEqual(1, len(words), name)
+                self.assertEqual({len(raw[n]['table']['head'])},
+                                 {len(row) for item in versions for row in [item['table']['head']] + item['table']['rows']},
+                                 name)
             for lang, note in (('ca', None), ('es', None), ('en', None),
                                ('fr', 'pas encore disponible dans votre langue')):
                 url = '/english/grammar/{}?lang={}'.format(n + 1, lang)
                 response = self.client.get(url)
                 self.assertEqual(200, response.status_code, url)
-                # Without the links to the lessons around: the first ones are only in Ukrainian yet.
-                body = response.get_data(as_text=True).split('<nav class="d-flex justify-content-between')[0]
+                body = response.get_data(as_text=True)
                 self.assertEqual([], cyrillic_snippets(body), url)
                 if note:  # French visitors read Spanish; English is the section's own language
                     self.assertIn(note, body, url)
+        for lang, title in (('ca', 'Els possessius i &#39;s'), ('es', 'Los posesivos y &#39;s')):
+            listing = self.client.get('/english/grammar?lang=' + lang).get_data(as_text=True)
+            self.assertIn(title, listing)
+            self.assertEqual([], cyrillic_snippets(listing), lang)
         listing = self.client.get('/english/grammar?lang=uk').get_data(as_text=True)
         self.assertIn('Present Perfect чи Past Simple', listing)
         lesson = self.client.get('/english/grammar/{}?lang=uk'.format(levels.index('B1') + 1)).get_data(as_text=True)
