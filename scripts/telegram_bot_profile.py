@@ -67,6 +67,12 @@ def call(token, method, params):
                 time.sleep(wait + 1)
                 continue
             return answer
+        except (urllib.error.URLError, ConnectionError) as error:
+            # A dropped connection (it happened once, 22.12): try again.
+            if attempt == 2:
+                return {'ok': False, 'description': 'no connection ({})'.format(
+                    getattr(error, 'reason', error))}
+            time.sleep(5 * (attempt + 1))
     return answer
 
 

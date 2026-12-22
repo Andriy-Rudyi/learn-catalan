@@ -53,6 +53,26 @@ class TelegramBotProfileTests(unittest.TestCase):
             self.assertEqual(1, self.script.main([]))
         call.assert_not_called()
 
+    def test_a_dropped_connection_is_tried_again(self):
+        import urllib.error
+        from unittest import mock
+
+        class Answer:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self, *args):
+                return b'{"ok": true}'
+
+        with mock.patch.object(self.script.urllib.request, 'urlopen',
+                               side_effect=[ConnectionResetError(104, 'reset'), Answer()]) as urlopen, \
+                mock.patch.object(self.script.time, 'sleep'):
+            self.assertEqual({'ok': True}, self.script.call('x', 'setMyName', {}))
+        self.assertEqual(2, urlopen.call_count)
+
     def test_another_bots_token_is_refused(self):
         from unittest import mock
         with mock.patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN': 'x'}), \
