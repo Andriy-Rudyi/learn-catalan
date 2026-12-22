@@ -14,21 +14,18 @@ account connected to it, or makes one.
 """
 
 import base64
-import gzip
 import json
-import re
 import secrets
 import time
-import urllib.request
 from urllib.parse import parse_qsl
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from flask import current_app
 
-from flaskblog import bcrypt, db
+from flaskblog import db
 from flaskblog.models import TELEGRAM_EMAIL_DOMAIN, User
-from flaskblog.permissions import is_editor_name
+from flaskblog.users import oidc
 
 ISSUER = 'https://oauth.telegram.org'
 JWKS_URL = 'https://oauth.telegram.org/.well-known/jwks.json'
@@ -37,7 +34,7 @@ INIT_DATA_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242
 # initData older than this is refused (it is the moment the Mini App opened).
 INIT_DATA_MAX_AGE = 24 * 3600
 
-_jwks = None
+_KEYS = None  # oidc.Keys, made at the first login
 
 
 class LoginError(Exception):
@@ -56,35 +53,14 @@ def new_nonce():
     return secrets.token_urlsafe(16)
 
 
-def _fetch_jwks():
-    """Telegram's published keys. oauth.telegram.org may send them gzipped
-    even when not asked, which PyJWT's own client cannot read."""
-    import jwt
-    request = urllib.request.Request(JWKS_URL, headers={'Accept-Encoding': 'gzip',
-                                                        'User-Agent': 'LangWave'})
-    with urllib.request.urlopen(request, timeout=10) as response:
-        body = response.read()
-    if body[:2] == b'\x1f\x8b':
-        body = gzip.decompress(body)
-    return jwt.PyJWKSet.from_dict(json.loads(body))
-
-
 def _signing_key(token):
-    """Telegram's key that signed *token* (by its kid), the keys read again
-    at most once an hour, or when a new kid appears (at most every minute)."""
-    global _jwks
-    import jwt
-    kid = jwt.get_unverified_header(token).get('kid')
-    now = time.monotonic()
-    for attempt in range(2):
-        if _jwks is None or _jwks[0] < now or attempt:
-            if _jwks is not None and attempt and _jwks[1] > now - 60:
-                break
-            _jwks = (now + 3600, now, _fetch_jwks())
-        for key in _jwks[2].keys:
-            if key.key_id == kid:
-                return key.key
-    raise LoginError('unknown key')
+    global _KEYS
+    if _KEYS is None:
+        _KEYS = oidc.Keys(JWKS_URL)
+    try:
+        return _KEYS.key_for(token)
+    except oidc.UnknownKey as error:
+        raise LoginError('unknown key') from error
 
 
 def id_token_user(token, nonce):
@@ -144,29 +120,14 @@ def init_data_user(init_data, now=None):
     return {'id': telegram_id, 'username': user.get('username') or '', 'name': name}
 
 
-def _free_username(telegram_user):
-    """A username nobody has (and no editor's), from the Telegram one."""
-    base = re.sub(r'[^\w]', '', telegram_user['username'] or telegram_user['name'] or '')[:20]
-    if len(base) < 2:
-        base = 'tg{}'.format(telegram_user['id'])[:20]
-    candidate, number = base, 1
-    while is_editor_name(candidate) or User.query.filter(
-            db.func.lower(User.username) == candidate.lower()).first():
-        number += 1
-        suffix = str(number)
-        candidate = base[:20 - len(suffix)] + suffix
-    return candidate
-
-
 def account_for(telegram_user, create):
     """The account connected to *telegram_user*; a new one when *create*."""
     user = User.query.filter_by(telegram_id=telegram_user['id']).first()
     if user is None and create:
-        user = User(username=_free_username(telegram_user),
+        user = User(username=oidc.free_username(
+                        (telegram_user['username'], telegram_user['name']), 'tg{}'.format(telegram_user['id'])),
                     email='tg{}@{}'.format(telegram_user['id'], TELEGRAM_EMAIL_DOMAIN),
-                    # Nobody knows this password: the account logs in with Telegram
-                    # until its owner sets one (email, then "Forgot password").
-                    password=bcrypt.generate_password_hash(secrets.token_urlsafe(32)).decode('utf-8'),
+                    password=oidc.unknown_password(),
                     telegram_id=telegram_user['id'])
         db.session.add(user)
         db.session.commit()

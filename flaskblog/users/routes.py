@@ -9,12 +9,20 @@ from flaskblog.models import Post, User
 from flaskblog.users.forms import (LoginForm, RegistrationForm,
                                    RequestResetForm, ResetPasswordForm,
                                    UpdateAccountForm)
-from flaskblog.users import telegram_login
+from flaskblog.users import google_login, telegram_login
 from flaskblog.users.utils import save_picture, send_reset_email
 from flaskblog.vocabulary.forms import ActionForm
 from flaskblog.vocabulary.service import user_word_counts
 
 users = Blueprint('users', __name__)
+
+
+def _google():
+    """What the Google Sign-In button needs, and a fresh nonce."""
+    if not google_login.enabled():
+        return None
+    session['google_nonce'] = nonce = telegram_login.new_nonce()
+    return {'client_id': google_login.client_id(), 'nonce': nonce}
 
 
 def _telegram():
@@ -40,7 +48,7 @@ def register():
         db.session.commit()
         flash(_('Акаунт створено! Тепер можна увійти.'), 'success')
         return redirect(url_for('users.login'))
-    return render_template('register.html', title=_('Реєстрація'), form=form, telegram=_telegram())
+    return render_template('register.html', title=_('Реєстрація'), form=form, telegram=_telegram(), google=_google())
 
 
 @users.route("/login", methods=['GET', 'POST'])
@@ -54,7 +62,7 @@ def login():
         if wait:
             flash(_('Забагато невдалих спроб входу. Спробуйте знову за {minutes} хв.',
                     minutes=max(1, (wait + 59) // 60)), 'danger')
-            return render_template('login.html', title=_('Вхід'), form=form, telegram=_telegram()), 429
+            return render_template('login.html', title=_('Вхід'), form=form, telegram=_telegram(), google=_google()), 429
         user = User.query.filter_by(email=email).first()
         if user and bcrypt.check_password_hash(user.password, form.password.data):
             security.login_succeeded(address, email)
@@ -64,7 +72,7 @@ def login():
         else:
             security.login_failed(current_app, address, email)
             flash(_('Не вдалося увійти. Перевірте email і пароль.'), 'danger')
-    return render_template('login.html', title=_('Вхід'), form=form, telegram=_telegram())
+    return render_template('login.html', title=_('Вхід'), form=form, telegram=_telegram(), google=_google())
 
 
 @users.route('/login/telegram', methods=['POST'])
@@ -112,6 +120,52 @@ def telegram():
     return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
 
 
+@users.route('/login/google', methods=['POST'])
+def google():
+    """Log in (or connect, when logged in) with Google: the ID token of
+    Google's Sign-In button. Only fetch() from the site's own pages."""
+    if not google_login.enabled():
+        abort(404)
+    if request.headers.get('X-Requested-With') != 'fetch':
+        abort(400)
+    data = request.get_json(silent=True)
+    data = data if isinstance(data, dict) else {}
+    try:
+        person = google_login.id_token_user(str(data.get('credential', '')), session.get('google_nonce'))
+    except google_login.LoginError as error:
+        reason = str(error)[:60]
+        current_app.logger.warning('Google login refused: %s', reason)
+        return jsonify(ok=False, reason=reason,
+                       error=_('Не вдалося увійти через Google. Спробуйте ще раз.') + ' (' + reason + ')'), 400
+    session.pop('google_nonce', None)
+    if current_user.is_authenticated:
+        owner = User.query.filter_by(google_id=person['sub']).first()
+        if owner is not None and owner.id != current_user.id:
+            return jsonify(ok=False, error=_('Цей акаунт Google уже підключено до іншого акаунта.')), 409
+        current_user.google_id = person['sub']
+        if not current_user.has_email and not User.query.filter(
+                db.func.lower(User.email) == person['email'].lower()).first():
+            current_user.email = person['email']  # a Telegram account gets its address
+        db.session.commit()
+        flash(_('Google підключено.'), 'success')
+        return jsonify(ok=True, next=url_for('users.account'))
+    login_user(google_login.account_for(person), remember=True)
+    return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
+
+
+@users.route('/account/google/disconnect', methods=['POST'])
+@login_required
+def google_disconnect():
+    if ActionForm().validate_on_submit():
+        if not current_user.has_email:
+            flash(_('Щоб відключити Google, спершу вкажіть email: інакше ви не зможете увійти.'), 'danger')
+        else:
+            current_user.google_id = None
+            db.session.commit()
+            flash(_('Google відключено.'), 'success')
+    return redirect(url_for('users.account'))
+
+
 @users.route('/account/telegram/disconnect', methods=['POST'])
 @login_required
 def telegram_disconnect():
@@ -155,7 +209,7 @@ def account():
     return render_template('account.html', title=_('Моя сторінка'),
                            image_file=image_file, form=form,
                            counts=user_word_counts(current_user.id),
-                           telegram=_telegram(), disconnect_form=ActionForm())
+                           telegram=_telegram(), google=_google(), disconnect_form=ActionForm())
 
 
 @users.route("/user/<string:username>")

@@ -1447,6 +1447,21 @@ goes to one account (`user.telegram_id`). Telegram can be disconnected on the
 account page once the account has an email. Requests come only from the
 site's pages (`X-Requested-With: fetch`, which a cross-site form cannot set).
 
+**Log in with Google** (`flaskblog/users/google_login.py`, `POST
+/login/google`). Google's own Sign-In button (Google Identity Services,
+`accounts.google.com/gsi/client`) gives the page an ID token; the site checks
+it against Google's published keys, the OAuth client (`GOOGLE_CLIENT_ID`, of
+the Google Cloud project "langsite"; empty takes the buttons away) as its
+audience, the issuer, a one-time nonce and a verified email. It logs in the
+account connected to that Google account (`user.google_id`), else the account
+with the same email (connecting it), else a new one with that email. The
+account page connects or disconnects Google; a Telegram account that connects
+Google takes its address. In Google Cloud the site's two addresses are
+"Authorized JavaScript origins"; no redirect URI and no client secret are
+used. Inside Telegram's Mini App the Google button is not shown: Google does
+not sign in from an app's built-in browser. Both logins share
+`flaskblog/users/oidc.py` (the providers' keys, a free username).
+
 ## Security
 
 `flaskblog/security.py`: HttpOnly, SameSite=Lax cookies (Secure on the

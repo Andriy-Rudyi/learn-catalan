@@ -3,6 +3,7 @@
 {% from "partials/icons.html" import icon %}
 {% from "partials/avatar.html" import avatar %}
 {% from "partials/telegram_login.html" import telegram_login with context %}
+{% from "partials/google_login.html" import google_login with context %}
 {% block content %}
 <div class="account">
   <section class="profile-card">
@@ -45,6 +46,22 @@
     {% else %}
     <p class="mb-2">{{ _('Підключіть Telegram, щоб входити одним дотиком, без пароля.') }}</p>
     <div class="telegram-connect">{{ telegram_login(telegram, _('Підключити Telegram')) }}</div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if google %}
+  <section class="content-section settings-card">
+    <h2 class="settings-title">Google</h2>
+    {% if current_user.google_id %}
+    <p class="mb-2">{{ _('Google підключено до цього акаунта: можна входити через нього.') }}</p>
+    <form method="POST" action="{{ url_for('users.google_disconnect') }}">
+      {{ disconnect_form.hidden_tag() }}
+      <button type="submit" class="btn btn-outline-secondary btn-sm">{{ _('Відключити Google') }}</button>
+    </form>
+    {% else %}
+    <p class="mb-2">{{ _('Підключіть Google, щоб входити без пароля.') }}</p>
+    <div class="telegram-connect">{{ google_login(google, 'continue_with') }}</div>
     {% endif %}
   </section>
   {% endif %}

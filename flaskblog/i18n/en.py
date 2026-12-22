@@ -1071,4 +1071,13 @@ MESSAGES = {
     'Відключити Telegram': 'Disconnect Telegram',
     'Підключіть Telegram, щоб входити одним дотиком, без пароля.': 'Connect Telegram to log in with one tap, without a password.',
     'Підключити Telegram': 'Connect Telegram',
+    # Log in with Google (flaskblog/users/google_login.py)
+    'Не вдалося увійти через Google. Спробуйте ще раз.': 'Could not log in with Google. Please try again.',
+    'Цей акаунт Google уже підключено до іншого акаунта.': 'This Google account is already connected to another account.',
+    'Google підключено.': 'Google connected.',
+    'Щоб відключити Google, спершу вкажіть email: інакше ви не зможете увійти.': 'To disconnect Google, add an email first: otherwise you could not log in.',
+    'Google відключено.': 'Google disconnected.',
+    'Google підключено до цього акаунта: можна входити через нього.': 'Google is connected to this account: you can log in with it.',
+    'Відключити Google': 'Disconnect Google',
+    'Підключіть Google, щоб входити без пароля.': 'Connect Google to log in without a password.',
 }
