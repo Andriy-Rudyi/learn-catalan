@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ current_lang }}" data-design="{{ config.DESIGN }}"{% if lang_chosen %} data-lang-chosen{% endif %}>
+<html lang="{{ current_lang }}" data-design="{{ config.DESIGN }}"{% if lang_chosen %} data-lang-chosen{% endif %}{% if current_user.is_authenticated %} data-user{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,6 +56,21 @@
             app.BackButton.onClick(function () { window.history.back(); });
             app.BackButton.show();
           }
+          {% if config.TELEGRAM_BOT_ID %}
+          // Someone whose Telegram is connected to an account is logged in at
+          // once (users.telegram makes no account here: create is false).
+          var tried = sessionStorage.getItem('tg-login') === '1';
+          if (app.initData && !tried && !document.documentElement.hasAttribute('data-user')) {
+            sessionStorage.setItem('tg-login', '1');
+            fetch('{{ url_for('users.telegram') }}', {
+              method: 'POST', credentials: 'same-origin',
+              body: JSON.stringify({init_data: app.initData, create: false}),
+              headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch'}
+            }).then(function (response) { return response.json(); }).then(function (answer) {
+              if (answer.ok) { window.location.reload(); }
+            }).catch(function () {});
+          }
+          {% endif %}
         };
         document.head.appendChild(script);
       })();

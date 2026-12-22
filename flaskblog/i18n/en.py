@@ -1058,4 +1058,16 @@ MESSAGES = {
     # The Telegram bot's answer (flaskblog/telegram.py)
     'Привіт! Тут можна вивчати каталанську: граматика від A1 до C1, словник, дієвідміна і уроки вимови з озвученням. Натисніть кнопку нижче, щоб почати.': 'Hi! Here you can learn Catalan: grammar from A1 to C1, a dictionary, verb conjugation and pronunciation lessons with audio. Tap the button below to start.',
     'Відкрити Langs': 'Open Langs',
+    # Log in with Telegram (flaskblog/users/telegram_login.py)
+    'Увійти через Telegram': 'Log in with Telegram',
+    'Не вдалося увійти через Telegram. Спробуйте ще раз.': 'Could not log in with Telegram. Please try again.',
+    'Цей Telegram уже підключено до іншого акаунта.': 'This Telegram is already connected to another account.',
+    'Telegram підключено.': 'Telegram connected.',
+    'Щоб відключити Telegram, спершу вкажіть email: інакше ви не зможете увійти.': 'To disconnect Telegram, add an email first: otherwise you could not log in.',
+    'Telegram відключено.': 'Telegram disconnected.',
+    'або': 'or',
+    'Telegram підключено до цього акаунта: можна входити через нього.': 'Telegram is connected to this account: you can log in with it.',
+    'Відключити Telegram': 'Disconnect Telegram',
+    'Підключіть Telegram, щоб входити одним дотиком, без пароля.': 'Connect Telegram to log in with one tap, without a password.',
+    'Підключити Telegram': 'Connect Telegram',
 }

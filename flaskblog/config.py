@@ -94,6 +94,11 @@ class Config:
     # password. ADMIN_PANEL=True turns it on elsewhere (a developer's machine).
     ADMIN_PANEL = os.getenv('ADMIN_PANEL', BETA_DEFAULT) == 'True'
 
+    # Log in with Telegram (flaskblog/users/telegram_login.py): the id of the
+    # bot @langs_app, which is also its Telegram Login client id. Public, like
+    # the bot's name; TELEGRAM_BOT_ID= (empty) takes the buttons away.
+    TELEGRAM_BOT_ID = os.getenv('TELEGRAM_BOT_ID', '9262856540')
+
     # FAQ is shown in the menu; set SHOW_FAQ=False to hide the page.
     SHOW_FAQ = os.getenv('SHOW_FAQ', 'True') == 'True'
 
