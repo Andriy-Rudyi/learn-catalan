@@ -55,8 +55,12 @@ jobs:
           # server connection and breaks the site's queries. The direct address
           # is the pooled one without "-pooler".
           export DATABASE_URL="$(printf '%s' "$DATABASE_URL" | sed 's/-pooler\././')"
+          # Only the site's own schema: Supabase keeps its services (auth,
+          # storage, realtime...) in schemas of the same database. pg_trgm,
+          # which the word search's index needs, goes in by name (a migration
+          # creates it, so it is always there).
           docker run --rm -e DATABASE_URL postgres:18 \
-            sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > backup.dump
+            sh -c 'pg_dump --format=custom --no-owner --no-privileges --schema=public --extension=pg_trgm "$DATABASE_URL"' > backup.dump
           test -s backup.dump
           echo "Dump: $(du -h backup.dump | cut -f1)"
 
