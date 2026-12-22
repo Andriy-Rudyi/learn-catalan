@@ -1004,11 +1004,10 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English grammar goes from A1 to B2 (19 lessons); from "be going to and will"
-  on (A2: future, comparison, quantity; B1: Present Perfect, modals,
-  conditionals, passive; B2: reported speech, third conditional and "I wish")
-  each lesson has `ca` and `es` blocks, with the mistakes to watch for from
-  each of the three languages. The texts and examples are written for this site.
+  English grammar goes from A1 to B2 (19 lessons, up to reported speech, the
+  third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
+  point out the mistakes to watch for from each language. The texts and
+  examples are written for this site.
   English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
