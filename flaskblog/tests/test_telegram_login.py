@@ -86,6 +86,11 @@ class TelegramLoginTests(AppTestCase):
         self.assertIn('preferred_username', answer['reason'])
         self.assertNotIn('marti', answer['reason'])  # names of the claims, not their values
 
+    def test_a_failed_try_keeps_the_nonce(self):
+        nonce = self.nonce()
+        self.assertEqual(400, self.post({'id_token': self.id_token(nonce, aud='999')}).status_code)
+        self.assertTrue(self.post({'id_token': self.id_token(nonce)}).get_json()['ok'])
+
     def test_the_nonce_is_used_once(self):
         nonce = self.nonce()
         self.assertEqual(200, self.post({'id_token': self.id_token(nonce)}).status_code)

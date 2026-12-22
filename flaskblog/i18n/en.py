@@ -1059,6 +1059,7 @@ MESSAGES = {
     'Привіт! Тут можна вивчати каталанську: граматика від A1 до C1, словник, дієвідміна і уроки вимови з озвученням. Натисніть кнопку нижче, щоб почати.': 'Hi! Here you can learn Catalan: grammar from A1 to C1, a dictionary, verb conjugation and pronunciation lessons with audio. Tap the button below to start.',
     'Відкрити Langs': 'Open Langs',
     # Log in with Telegram (flaskblog/users/telegram_login.py)
+    'Вікно Telegram закрилося до входу. Спробуйте ще раз.': 'The Telegram window closed before logging in. Please try again.',
     'Увійти через Telegram': 'Log in with Telegram',
     'Не вдалося увійти через Telegram. Спробуйте ще раз.': 'Could not log in with Telegram. Please try again.',
     'Цей Telegram уже підключено до іншого акаунта.': 'This Telegram is already connected to another account.',
