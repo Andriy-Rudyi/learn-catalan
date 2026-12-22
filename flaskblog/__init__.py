@@ -130,6 +130,7 @@ def create_app(config_class=Config):
     from flaskblog.audiobooks import audio_files
     from flaskblog.notes.routes import notes
     from flaskblog.ai_keys.routes import ai_keys
+    from flaskblog.telegram import telegram
     app.register_blueprint(users)
     app.register_blueprint(posts)
     app.register_blueprint(main)
@@ -146,6 +147,7 @@ def create_app(config_class=Config):
     app.register_blueprint(audio_files)
     app.register_blueprint(notes)
     app.register_blueprint(ai_keys)
+    app.register_blueprint(telegram)
 
     from flaskblog.conjugation.cli import conjugation_cli
     from flaskblog.grammar.cli import grammar_cli

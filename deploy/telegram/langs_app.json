@@ -1,5 +1,6 @@
 {
   "bot": "langs_app",
+  "webhook": "https://learn-catalan.onrender.com/telegram/webhook",
   "menu_button": {
     "text": "Langs",
     "url": "https://learn-catalan.onrender.com/"

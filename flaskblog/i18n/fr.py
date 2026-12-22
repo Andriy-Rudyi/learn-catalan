@@ -923,4 +923,7 @@ MESSAGES = {
     'Наступні слова повернуться через {days}.': 'Les prochains mots reviendront dans {days}.',
     'день': 'jour',
     'днів': 'jours',
+    # The Telegram bot's answer (flaskblog/telegram.py)
+    'Привіт! Тут можна вивчати каталанську: граматика від A1 до C1, словник, дієвідміна і уроки вимови з озвученням. Натисніть кнопку нижче, щоб почати.': 'Bonjour ! Ici, vous pouvez apprendre le catalan : grammaire de A1 à C1, un dictionnaire, la conjugaison des verbes et des leçons de prononciation avec audio. Appuyez sur le bouton ci-dessous pour commencer.',
+    'Відкрити Langs': 'Ouvrir Langs',
 }
