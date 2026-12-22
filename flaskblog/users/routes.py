@@ -84,8 +84,14 @@ def telegram():
         else:
             person = telegram_login.id_token_user(str(data.get('id_token', '')),
                                                   session.pop('telegram_nonce', None))
-    except telegram_login.LoginError:
-        return jsonify(ok=False, error=_('Не вдалося увійти через Telegram. Спробуйте ще раз.')), 400
+    except telegram_login.LoginError as error:
+        # The reason (a check's name, never the data) goes to the log and,
+        # shortly, to the page: it is what tells a refused token from a
+        # Telegram window that did not answer.
+        reason = str(error)[:60]
+        current_app.logger.warning('Telegram login refused: %s', reason)
+        return jsonify(ok=False, reason=reason,
+                       error=_('Не вдалося увійти через Telegram. Спробуйте ще раз.') + ' (' + reason + ')'), 400
     if current_user.is_authenticated:
         owner = User.query.filter_by(telegram_id=person['id']).first()
         if owner is not None and owner.id != current_user.id:

@@ -95,7 +95,9 @@ class TelegramLoginTests(AppTestCase):
         for token in bad:
             with self.client.session_transaction() as session:
                 session['telegram_nonce'] = nonce
-            self.assertEqual(400, self.post({'id_token': token}).status_code, token)
+            answer = self.post({'id_token': token})
+            self.assertEqual(400, answer.status_code, token)
+            self.assertTrue(answer.get_json()['reason'], token)  # says which check refused it
         self.assertEqual(0, User.query.count())
 
     # -- the Mini App: initData -------------------------------------------

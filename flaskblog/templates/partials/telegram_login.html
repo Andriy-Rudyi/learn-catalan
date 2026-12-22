@@ -30,14 +30,14 @@
         headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch'}
       }).then(function (response) { return response.json(); }).then(function (answer) {
         if (answer.ok) { window.location.href = answer.next; } else { show(answer.error); }
-      }).catch(function () { show(); });
+      }).catch(function (error) { show(button.dataset.failed + ' (' + error + ')'); });
     }
     function library(then) {
       if (window.Telegram && window.Telegram.Login) { then(); return; }
       var script = document.createElement('script');
       script.src = 'https://oauth.telegram.org/js/telegram-login.js?6';
       script.onload = then;
-      script.onerror = function () { show(); };
+      script.onerror = function () { show(button.dataset.failed + ' (telegram-login.js)'); };
       document.head.appendChild(script);
     }
     // Outside Telegram the library loads with the page, so that the click
@@ -52,7 +52,7 @@
           nonce: button.dataset.nonce, lang: button.dataset.lang
         }, function (data) {
           if (data && data.id_token) { send({id_token: data.id_token}); }
-          else if (data && data.error) { show(); }
+          else if (data && data.error) { show(button.dataset.failed + ' (Telegram: ' + data.error + ')'); }
         });
       });
     });
