@@ -28,6 +28,12 @@
       <strong>{{ words.total }}</strong>
     </p>
     {% endif %}
+    {% if close_words %}
+    <p class="close-words mb-2">
+      {{ _('Можливо, ви мали на увазі:') }}
+      {% for word in close_words %}<a class="word-term" href="{{ url_for('vocabulary.word', slug=word.slug) }}">{{ word.term }}</a>{% if word.t_translation() %} <span class="text-muted">{{ word.t_translation() }}</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+    </p>
+    {% endif %}
     {% if base_words %}
     <p class="mb-2">
       {{ _('Форма слова') }}:
