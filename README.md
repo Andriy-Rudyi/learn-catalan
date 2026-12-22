@@ -1392,7 +1392,12 @@ is everyone else; Russian takes the Ukrainian texts, as the site does).
 Actions → "Telegram bot profile" → Run workflow sends them
 (`scripts/telegram_bot_profile.py`, `--dry-run` prints the calls); it needs the
 repository secret `LANGS_BOT_TOKEN` (the token from @BotFather) and refuses a
-token of any other bot. The avatar, `deploy/telegram/langs-avatar.png`, is
+token of any other bot. It also points the bot's webhook at
+`/telegram/webhook` (`flaskblog/telegram.py`): a private message (/start or
+anything else) gets a welcome in the sender's Telegram language, mapped as for
+the Mini App, with a button that opens the site; the answer goes back in the
+webhook's response, so the site holds no token. Release the site first, then
+run the workflow. The avatar, `deploy/telegram/langs-avatar.png`, is
 and the welcome picture, `deploy/telegram/langs-welcome.png` (640×360, no words to
 translate), are set by hand in @BotFather: the Bot API cannot set them.
 

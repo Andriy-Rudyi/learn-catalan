@@ -72,6 +72,12 @@ def _from_browser():
     return best if best in _BROWSER_LANGUAGES else FALLBACK_LANGUAGE
 
 
+def use_language(locale):
+    """Answer the rest of this request in *locale* (the Telegram bot, which
+    knows its user's language from the message, not from the browser)."""
+    request.environ[_ENVIRON_KEY] = locale if locale in LANGUAGES else FALLBACK_LANGUAGE
+
+
 def get_locale():
     """Language of the current request."""
     if not has_request_context():

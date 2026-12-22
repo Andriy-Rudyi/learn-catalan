@@ -1055,4 +1055,7 @@ MESSAGES = {
     'Наступні слова повернуться сьогодні пізніше.': 'The next words come back later today.',
     'Наступні слова повернуться завтра.': 'The next words come back tomorrow.',
     'Наступні слова повернуться через {days}.': 'The next words come back in {days}.',
+    # The Telegram bot's answer (flaskblog/telegram.py)
+    'Привіт! Тут можна вивчати каталанську: граматика від A1 до C1, словник, дієвідміна і уроки вимови з озвученням. Натисніть кнопку нижче, щоб почати.': 'Hi! Here you can learn Catalan: grammar from A1 to C1, a dictionary, verb conjugation and pronunciation lessons with audio. Tap the button below to start.',
+    'Відкрити Langs': 'Open Langs',
 }

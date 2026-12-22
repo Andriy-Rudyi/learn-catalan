@@ -1,4 +1,4 @@
-"""Set the Telegram bot's name, descriptions and menu button from
+"""Set the Telegram bot's name, descriptions, menu button and webhook from
 deploy/telegram/langs_app.json, in every language listed there.
 
 BotFather sets these in one language only; the Bot API takes a language code
@@ -43,6 +43,10 @@ def calls(profile):
     button = profile['menu_button']
     out.append(('setChatMenuButton', {'menu_button': {
         'type': 'web_app', 'text': button['text'], 'web_app': {'url': button['url']}}}))
+    if profile.get('webhook'):
+        # Messages go to the site, which answers /start (flaskblog/telegram.py).
+        out.append(('setWebhook', {'url': profile['webhook'], 'allowed_updates': ['message'],
+                                   'drop_pending_updates': True}))
     return out
 
 
