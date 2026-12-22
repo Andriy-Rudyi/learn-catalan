@@ -240,8 +240,10 @@ letter written for one that sounds the same counts half (`plain.SOUND_ALIKE`:
 unstressed a/e, o/u, b/v), as learners spell what they hear: *manjer* gives
 menjar first. The candidates share the query's first or second letter and
 are about as long. The nearest of the site's own words come first (the
-easier level first among equals), then the nearest imported ones (DACCO,
-Apertium) unless they are further away.
+easier level first among equals), with those half a mistake further, then
+the nearest imported ones (DACCO, Apertium) unless they are further away
+(*manjer*: menjar, manar, mancar, manejar, manter); an imported word nearer
+than all the site's own comes first.
 
 Logged-in users keep a personal list at `/my-dictionary`: words saved from the
 shared dictionary or typed in themselves, each with a note, a

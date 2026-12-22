@@ -494,8 +494,15 @@ class TypoTests(AppTestCase):
         for term, level in (('manar', 'B1'), ('mancar', 'B2'), ('major', 'A2'), ('manera', 'A2')):
             make_word(term, 'x', level=level)
         make_word('manter', 'манта', source='dacco')
+        # As on the test site: menjar, manar, mancar, then manter.
+        self.assertEqual(['menjar', 'manar', 'mancar', 'manter'], self.close('manjer'))
+
+    def test_a_nearer_imported_word_comes_first(self):
+        # The test site's dictionary may hold menjar as an imported word.
+        Word.query.filter_by(term='menjar').one().source = 'dacco'
+        for term in ('manar', 'mancar', 'manejar'):
+            make_word(term, 'x')
         self.assertEqual('menjar', self.close('manjer')[0])
-        self.assertEqual('manter', self.close('manjer')[-1])
 
     def test_the_sites_own_words_before_imported_ones(self):
         # An imported word further away than the site's own is left out.

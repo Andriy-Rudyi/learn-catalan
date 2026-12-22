@@ -233,23 +233,32 @@ def close_words(query_text, limit=5):
     for word_id, spelling, term, source, level in rows:
         steps = distance(bare, spelling, most)
         if 0 < steps <= most:
-            # The site's own words before imported ones (rarer); then the
-            # nearest, the easier (A1 before B2), the same first letter, the
-            # most letters kept at both ends ("casaa": casa before camaa).
+            # Then the nearest, the easier (A1 before B2), the same first
+            # letter, the most letters kept at both ends ("casaa": casa
+            # before camaa).
             scored.append((source is not None, steps, level or 'Z', spelling[:1] != bare[:1],
                            -_ends_shared(bare, spelling), term, word_id, spelling))
-    # The nearest of the site's own words, and those half a mistake further
-    # ("manjer": menjar, a and e twice, then manar, mancar...), and the
-    # nearest imported ones unless they are further away (manter, after).
+    # The nearest of the site's own words and those half a mistake further
+    # ("manjer": menjar, a and e twice, then manar, mancar...), then the
+    # nearest imported ones unless they are further away (manter). An
+    # imported word nearer than all the site's own comes first.
     own = min((item[1] for item in scored if not item[0]), default=None)
     imported = min((item[1] for item in scored if item[0]), default=None)
     if own is not None and imported is not None and imported > own:
         imported = None
-    wanted = {False: own, True: imported}
+    chosen = []
+    for item in scored:
+        is_imported, steps = item[0], item[1]
+        if not is_imported and steps <= own + 0.5:
+            tier = 0 if steps == own else 1
+        elif is_imported and steps == imported:
+            tier = -1 if own is None or steps < own else 2
+        else:
+            continue
+        chosen.append((tier,) + item)
     ids, seen = [], set()
-    for is_imported, steps, *_order, word_id, spelling in sorted(scored):
-        nearest = wanted[is_imported]
-        if nearest is not None and steps <= nearest + 0.5 and spelling not in seen and len(ids) < limit:
+    for *_order, word_id, spelling in sorted(chosen):
+        if spelling not in seen and len(ids) < limit:
             seen.add(spelling)
             ids.append(word_id)
     words = {word.id: word for word in Word.query.filter(Word.id.in_(ids))} if ids else {}
