@@ -1104,6 +1104,7 @@ LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (defa
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
 APERTIUM_WORDS=True          # set to False to hide the words added from Apertium
 TRANSCRIPTION=True           # set to False to show only pronunciations typed in by an editor
+ADMIN_PANEL=True             # the admin panel at /admin/ (default: on only on the test site)
 TEST_DATABASE_URI=           # optional, tests default to in-memory SQLite
 ```
 
@@ -1112,6 +1113,13 @@ TEST_DATABASE_URI=           # optional, tests default to in-memory SQLite
 owner. An editor's name is reserved in every letter case, so nobody else can
 register or take it: a new editor registers first, then their name is added
 (on Render: Environment; on the laptop: `/etc/langsite/env`).
+
+**No admin panel on the main site.** `/admin/` (users with their email
+addresses, words, grammar, the switches) is on only where `TEST_SITE=True`
+or `ADMIN_PANEL=True`; on the main site it answers 404, like any address that
+does not exist, because everything behind it rested on one password. The
+editors' other pages there (new lessons, word editing, suggestions) stay. A
+developer's machine sets `ADMIN_PANEL=True` (or `TEST_SITE=True`) to use it.
 
 **Beta parts.** The translator, the /text page, the C1/C2 course and the
 sections of the other languages are still being tried out: without their
@@ -1132,7 +1140,7 @@ switched off leaves its pages (404), the menu and the sitemap together. Each
 process reads the switches once every 30 seconds; when the table cannot be
 read the settings apply, so a switch never takes the site down. The test
 site and the main site have their own databases: a switch acts on the site
-whose admin panel set it. The admin pages extend Flask-Admin's own base
+whose admin panel set it (the main site has none: its variables decide). The admin pages extend Flask-Admin's own base
 (`templates/admin/master.html`) with the site's colours and its light or dark
 theme (`static/admin.css`); forms keep their own CSRF tokens (no global
 CSRFProtect: the conjugator, the translator and other pages post without one).

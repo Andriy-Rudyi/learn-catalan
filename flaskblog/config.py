@@ -10,7 +10,8 @@ HOSTED_MARKERS = ('RENDER', 'RAILWAY_ENVIRONMENT', 'DYNO', 'FLY_APP_NAME')
 # Parts still being tried out (the translator, the /text page, the C1/C2
 # course, the sections of the other languages): on by default only on the
 # test site (TEST_SITE=True). The main site shows them once their variable
-# says True, or the editor switches them on at /admin/features/.
+# says True (or, on a site with the admin panel, the editor switches them on
+# at /admin/features/).
 BETA_DEFAULT = 'True' if os.getenv('TEST_SITE', 'False') == 'True' else 'False'
 
 # Local development without any settings: the SQLite file in instance/.
@@ -87,6 +88,11 @@ class Config:
     # TEST_SITE=True shows a banner on every page and asks search engines not
     # to index it.
     TEST_SITE = os.getenv('TEST_SITE', 'False') == 'True'
+
+    # The admin panel (/admin/: users, words, grammar, the switches): only on
+    # the test site, as everything behind it on the main site rests on one
+    # password. ADMIN_PANEL=True turns it on elsewhere (a developer's machine).
+    ADMIN_PANEL = os.getenv('ADMIN_PANEL', BETA_DEFAULT) == 'True'
 
     # FAQ is shown in the menu; set SHOW_FAQ=False to hide the page.
     SHOW_FAQ = os.getenv('SHOW_FAQ', 'True') == 'True'
@@ -202,6 +208,7 @@ class TestConfig(Config):
     TRANSLATOR = True
     PHONETICS_TRAINER = True
     WORD_REVIEW = True
+    ADMIN_PANEL = True
     COURSE_C1 = True
     DACCO = True
     APERTIUM_WORDS = True

@@ -86,7 +86,8 @@ def create_app(config_class=Config):
     api.init_app(app)
     
     from flaskblog.admin.routes import admin_bp, init_admin
-    init_admin(app)
+    if app.config.get('ADMIN_PANEL'):
+        init_admin(app)
     # with app.app_context():
     #     # Create database tables if they do not exist
     #     db.create_all()
