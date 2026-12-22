@@ -1,0 +1,32 @@
+{
+  "bot": "langs_app",
+  "menu_button": {
+    "text": "Langs",
+    "url": "https://learn-catalan.onrender.com/"
+  },
+  "languages": {
+    "": {
+      "name": "Langs: learn Catalan",
+      "short_description": "Learn Catalan: grammar A1–C1, a dictionary, 8,000+ verbs conjugated, pronunciation with audio. Free.",
+      "description": "Learn Catalan right here in Telegram: a grammar course from A1 to C1 with exercises, a Catalan dictionary with English translations, a conjugator for over 8,000 verbs, pronunciation lessons with audio and texts to read. Free. To start, open the app."
+    },
+    "uk": {
+      "name": "Langs: каталанська мова",
+      "short_description": "Каталанська українською: граматика A1–C1, словник, дієвідміна, вимова з озвученням. Безкоштовно.",
+      "description": "Вивчайте каталанську українською просто в Telegram: курс граматики від A1 до C1 з вправами, каталансько-український словник, дієвідміна понад 8 000 дієслів, уроки вимови з озвученням і тексти для читання. Безкоштовно. Щоб почати, відкрийте застосунок."
+    },
+    "ru": {
+      "same_as": "uk"
+    },
+    "es": {
+      "name": "Langs: aprende catalán",
+      "short_description": "Catalán en español: gramática A1–C1, diccionario, conjugador, pronunciación con audio. Gratis.",
+      "description": "Aprende catalán en Telegram: un curso de gramática de A1 a C1 con ejercicios, un diccionario catalán con traducciones al español, un conjugador de más de 8.000 verbos, lecciones de pronunciación con audio y textos para leer. Gratis. Para empezar, abre la aplicación."
+    },
+    "fr": {
+      "name": "Langs : apprendre le catalan",
+      "short_description": "Le catalan en français : grammaire A1–C1, dictionnaire, conjugueur, prononciation avec audio. Gratuit.",
+      "description": "Apprenez le catalan dans Telegram : un cours de grammaire de A1 à C1 avec exercices, un dictionnaire catalan traduit en français et en anglais, un conjugueur de plus de 8 000 verbes, des leçons de prononciation avec audio et des textes à lire. Gratuit. Pour commencer, ouvrez l'application."
+    }
+  }
+}

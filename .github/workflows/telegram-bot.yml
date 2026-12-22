@@ -1,0 +1,24 @@
+# Set the Telegram bot's name, descriptions and menu button, run by hand.
+#
+# The texts are in deploy/telegram/langs_app.json (one block per language
+# code; "" is everyone else); scripts/telegram_bot_profile.py sends them.
+# Needs the repository secret LANGS_BOT_TOKEN (Settings → Secrets and
+# variables → Actions): the token @BotFather gave for @langs_app. The script
+# refuses a token of any other bot.
+name: Telegram bot profile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set the profile
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.LANGS_BOT_TOKEN }}
+        run: python3 scripts/telegram_bot_profile.py
