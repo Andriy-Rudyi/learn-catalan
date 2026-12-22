@@ -993,6 +993,13 @@ look (same templates' markup and CSS classes, the same word panel,
   else Catalan, else its top-level text, with a short note when that is not
   the visitor's language (so English and French visitors read Spanish).
   New lessons go in their place by level; lesson numbers are positions.
+  A lesson may have `exercises`, in the format of the Catalan grammar units
+  (blocks of an instruction and questions with their answers, hidden until
+  asked for; `templates/partials/exercises.html` shows both). The Spanish
+  grammar has them in every lesson: 67 lessons from A1 to C2, in Ukrainian.
+  Their explanations, examples and exercises were written for this site; which
+  topics to cover was checked against the contents of published grammars, whose
+  texts and exercises are under copyright and must not be copied here.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),

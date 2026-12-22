@@ -5,7 +5,9 @@
     {"explained_in": "uk",
      "grammar": [{"title": "...", "level": "A1", "paragraphs": ["..."],
                   "examples": [["text in the language", "translation"]],
-                  "table": {"head": ["...", "..."], "rows": [["...", "..."]]}}],
+                  "table": {"head": ["...", "..."], "rows": [["...", "..."]]},
+                  "exercises": [{"instruction": "...",
+                                 "items": [{"q": "a sentence with ___", "a": "the answer"}]}]}],
      "phonetics": [... the same ...],
      "conjugator": [... the same, a table of forms per verb ...],
      "course": [... the same ...],
@@ -18,9 +20,10 @@ Ukrainian section (learnt by people who do not speak it yet).
 A lesson may also carry its explanations in other languages, in blocks
 named by their codes (``"ca": {"title": ..., "paragraphs": ..., "examples":
 ...}``), so that a translation stays with its lesson however the lessons are
-reordered. The German and French lessons are written in Catalan and Spanish
-first (``ca`` and ``es`` blocks, maybe nothing at the top level yet) and
-translated into the other languages later.
+reordered; a lesson with exercises needs them in every block too, as their
+instructions are explanations. The German and French lessons are written in
+Catalan and Spanish first (``ca`` and ``es`` blocks, maybe nothing at the top
+level yet) and translated into the other languages later.
 
 ``load(code, lang)`` picks a language for each lesson: its block in *lang*,
 else Spanish, else Catalan, else its top-level text (so that English and
