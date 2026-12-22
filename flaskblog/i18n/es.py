@@ -41,7 +41,7 @@ MESSAGES = {
     'Введіть дієслово': 'Escribe un verbo',
     'Відміняти': 'Conjugar',
     'Приклади:': 'Ejemplos:',
-    'Можливо, ви мали на увазі:': '¿Querías decir:',
+    'Можливо, ви мали на увазі:': 'Quizás quisiste decir:',
     'перевірено': 'verificado',
     'Форми цього дієслова звірені з довідниками та перевіряються тестами': 'Las formas de este verbo se han comprobado con gramáticas de referencia y están cubiertas por pruebas',
     'зі словника verbecc': 'del diccionario verbecc',

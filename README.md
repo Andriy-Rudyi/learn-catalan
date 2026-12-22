@@ -236,8 +236,10 @@ the page says "Можливо, ви мали на увазі:" with the dictiona
 query may be a typo of (`service.close_words`): one letter added, dropped,
 changed or swapped with the next (two for words longer than four letters),
 accents aside, only the nearest ones (*pomma*: poma; *ctoxe*: cotxe). The
-candidates share the query's first or second letter and are about as long;
-the site's own words come before the imported ones.
+candidates share the query's first or second letter and are about as long.
+The nearest of the site's own words come first, then the nearest imported
+ones (DACCO, Apertium) unless they are further away: *manjer* gives menjar
+(two letters away) before the rarer manter (one).
 
 Logged-in users keep a personal list at `/my-dictionary`: words saved from the
 shared dictionary or typed in themselves, each with a note, a

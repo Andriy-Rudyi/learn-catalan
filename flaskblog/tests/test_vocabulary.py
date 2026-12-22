@@ -485,6 +485,11 @@ class TypoTests(AppTestCase):
     def test_the_sites_own_words_before_imported_ones(self):
         make_word('pomo', 'помо', source='dacco')
         self.assertEqual(['pomes', 'poma', 'pomo'], self.close('pome'))
+        # A rare imported word one letter away does not hide the common one
+        # two letters away; one further away than the site's own is left out.
+        make_word('manter', 'манта', source='dacco')
+        make_word('menjars', 'страви', source='dacco')
+        self.assertEqual(['menjar', 'manter'], self.close('manjer'))
 
     def test_short_words_allow_one_letter(self):
         self.assertEqual(['gat'], self.close('gst'))
