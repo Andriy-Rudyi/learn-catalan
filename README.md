@@ -1299,7 +1299,8 @@ fails while it is out of date) puts margins in place of the gaps.
 ## Backups
 
 `.github/workflows/backup.yml` dumps the database every night (pg_dump,
-PostgreSQL 18 client, as on Neon) and keeps the dump for 90 days as an artifact of the
+PostgreSQL 18 client; only the `public` schema and the pg_trgm extension, not
+Supabase's own schemas) and keeps the dump for 90 days as an artifact of the
 run, encrypted with a passphrase (GPG, AES-256): it holds email addresses and
 password hashes. It needs two repository secrets (Settings → Secrets and
 variables → Actions): `BACKUP_DATABASE_URL` (the same address as Render's
@@ -1319,6 +1320,9 @@ To restore:
 gpg --decrypt backup.dump.gpg > backup.dump
 pg_restore --no-owner --dbname "$NEW_DATABASE_URL" backup.dump
 ```
+
+pg_restore then reports `schema "public" already exists`: harmless, the
+rest is restored.
 
 ### Moving the main site to another database
 
