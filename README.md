@@ -1413,6 +1413,26 @@ run the workflow. The avatar, `deploy/telegram/langs-avatar.png`, is
 and the welcome picture, `deploy/telegram/langs-welcome.png` (640×360, no words to
 translate), are set by hand in @BotFather: the Bot API cannot set them.
 
+**Log in with Telegram** (`flaskblog/users/telegram_login.py`, `POST
+/login/telegram`). On the login, register and account pages a button opens
+Telegram's confirmation through the Telegram Login library
+(`oauth.telegram.org/js/telegram-login.js`, OpenID Connect) and sends back
+its ID token, a JWT checked against Telegram's published keys (JWKS), the
+bot as its audience and a one-time nonce from the session. Inside the Mini
+App the button sends Telegram's `initData` instead, checked with Telegram's
+Ed25519 key for third parties and the bot's id; the layout also sends it once
+on its own, logging in someone whose Telegram is already connected, without
+making an account. The site holds no bot token or client secret: the bot's
+id (`TELEGRAM_BOT_ID`, 9262856540 for @langs_app, empty to take the buttons
+away) is all it needs. In @BotFather → the bot → Login Widget (OpenID
+Connect), the site's addresses are Trusted Origins. An account made with
+Telegram has no email (`tg<id>@telegram.invalid`, a reserved domain, until
+its owner gives one) and an unknown random password; its name comes from the
+Telegram username or name, never an editor's or a taken one; one Telegram
+goes to one account (`user.telegram_id`). Telegram can be disconnected on the
+account page once the account has an email. Requests come only from the
+site's pages (`X-Requested-With: fetch`, which a cross-site form cannot set).
+
 ## Security
 
 `flaskblog/security.py`: HttpOnly, SameSite=Lax cookies (Secure on the

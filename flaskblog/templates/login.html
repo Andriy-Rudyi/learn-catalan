@@ -1,6 +1,7 @@
 {% extends "layout.html" %}
 {% from "partials/forms.html" import field, password_toggle_script with context %}
 {% from "partials/icons.html" import icon %}
+{% from "partials/telegram_login.html" import telegram_login with context %}
 {% block content %}
 <div class="auth">
   <div class="auth-card">
@@ -20,6 +21,10 @@
       </div>
       {{ form.submit(class="btn btn-outline-info w-100 auth-submit") }}
     </form>
+    {% if telegram %}
+    <div class="auth-or"><span>{{ _('або') }}</span></div>
+    {{ telegram_login(telegram, _('Увійти через Telegram')) }}
+    {% endif %}
   </div>
   <p class="auth-switch">
     {{ _('Потрібен обліковий запис?') }} <a href="{{ url_for('users.register') }}">{{ _('Зареєструватися зараз') }}</a>

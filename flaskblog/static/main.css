@@ -3358,3 +3358,42 @@ a.translator-gloss:hover {
     margin: 0 4px 12px;
   }
 }
+
+/* Log in with Telegram (templates/partials/telegram_login.html) */
+.auth-or {
+  display: flex;
+  align-items: center;
+  margin: 18px 0 14px;
+  color: var(--muted-text);
+  font-size: .85rem;
+}
+
+.auth-or::before,
+.auth-or::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 1px solid var(--border-soft);
+}
+
+.auth-or span { padding: 0 10px; }
+
+.btn-telegram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #2aabee;
+  border-color: #2aabee;
+  font-weight: 600;
+}
+
+.btn-telegram:hover,
+.btn-telegram:focus {
+  color: #fff;
+  background: #229ed9;
+  border-color: #229ed9;
+}
+
+.btn-telegram-icon { margin-right: 8px; }
+
+.telegram-connect { max-width: 320px; }

@@ -1,0 +1,62 @@
+{#- "Log in with Telegram" (flaskblog/users/telegram_login.py). Inside the
+    Mini App the button sends Telegram's initData; elsewhere it opens the
+    Telegram Login library's confirmation and sends the ID token it gives.
+    `telegram` comes from users.routes._telegram(). -#}
+{% macro telegram_login(telegram, label) %}
+{% if telegram %}
+<button type="button" class="btn btn-telegram w-100" data-telegram-login
+        data-client-id="{{ telegram.client_id }}" data-nonce="{{ telegram.nonce }}"
+        data-lang="{{ current_lang }}" data-url="{{ url_for('users.telegram') }}"
+        data-next="{{ request.args.get('next', '') }}"
+        data-failed="{{ _('Не вдалося увійти через Telegram. Спробуйте ще раз.') }}">
+  <svg class="btn-telegram-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></svg>
+  <span>{{ label }}</span>
+</button>
+<p class="small text-danger mt-2 mb-0 d-none" data-telegram-error role="alert"></p>
+<script>
+  (function () {
+    var button = document.querySelector('[data-telegram-login]');
+    var app = window.Telegram && window.Telegram.WebApp;
+    var inTelegram = /tgWebApp/.test(window.location.hash) || sessionStorage.getItem('in-telegram') === '1';
+    function show(text) {
+      var box = document.querySelector('[data-telegram-error]');
+      box.textContent = text || button.dataset.failed;
+      box.classList.remove('d-none');
+    }
+    function send(body) {
+      body.next = button.dataset.next;
+      fetch(button.dataset.url, {
+        method: 'POST', credentials: 'same-origin', body: JSON.stringify(body),
+        headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch'}
+      }).then(function (response) { return response.json(); }).then(function (answer) {
+        if (answer.ok) { window.location.href = answer.next; } else { show(answer.error); }
+      }).catch(function () { show(); });
+    }
+    function library(then) {
+      if (window.Telegram && window.Telegram.Login) { then(); return; }
+      var script = document.createElement('script');
+      script.src = 'https://oauth.telegram.org/js/telegram-login.js?6';
+      script.onload = then;
+      script.onerror = function () { show(); };
+      document.head.appendChild(script);
+    }
+    // Outside Telegram the library loads with the page, so that the click
+    // opens Telegram's window at once (browsers block a later popup).
+    if (!inTelegram) { library(function () {}); }
+    button.addEventListener('click', function () {
+      app = window.Telegram && window.Telegram.WebApp;
+      if (app && app.initData) { send({init_data: app.initData, create: true}); return; }
+      library(function () {
+        window.Telegram.Login.auth({
+          client_id: Number(button.dataset.clientId), scope: ['profile'],
+          nonce: button.dataset.nonce, lang: button.dataset.lang
+        }, function (data) {
+          if (data && data.id_token) { send({id_token: data.id_token}); }
+          else if (data && data.error) { show(); }
+        });
+      });
+    });
+  })();
+</script>
+{% endif %}
+{% endmacro %}

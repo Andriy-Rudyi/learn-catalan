@@ -21,18 +21,30 @@ class MyAdminIndexView(AdminIndexView):
     def is_accessible(self):
         return is_admin()
 
+# An account made with Telegram has no email: it gets tg<id>@ this reserved
+# domain (RFC 2606) until its owner gives one.
+TELEGRAM_EMAIL_DOMAIN = 'telegram.invalid'
+
+
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(20), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     image_file = db.Column(db.String(20), nullable=False, default='default.jpg')
     password = db.Column(db.String(60), nullable=False)
+    # Set when the account logs in with Telegram (flaskblog/users/telegram_login.py).
+    telegram_id = db.Column(db.BigInteger, unique=True, index=True)
     posts = db.relationship('Post', backref='author', lazy=True, cascade="all, delete-orphan")
     comments = db.relationship('Comment', backref='author', lazy=True, cascade="all, delete-orphan")
     saved_words = db.relationship('UserWord', backref='owner', lazy=True, cascade="all, delete-orphan")
     notes = db.relationship('UserNote', backref='owner', lazy=True, cascade="all, delete-orphan")
     ai_keys = db.relationship('UserAIKey', backref='owner', lazy=True, cascade="all, delete-orphan",
                               order_by='UserAIKey.id')
+
+    @property
+    def has_email(self):
+        """False for an account made with Telegram that has no address yet."""
+        return not (self.email or '').endswith('@' + TELEGRAM_EMAIL_DOMAIN)
 
     def get_reset_token(self):
         s = Serializer(current_app.config['SECRET_KEY'])

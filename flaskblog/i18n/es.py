@@ -923,4 +923,16 @@ MESSAGES = {
     # The Telegram bot's answer (flaskblog/telegram.py)
     'Привіт! Тут можна вивчати каталанську: граматика від A1 до C1, словник, дієвідміна і уроки вимови з озвученням. Натисніть кнопку нижче, щоб почати.': '¡Hola! Aquí puedes aprender catalán: gramática de A1 a C1, un diccionario, la conjugación de los verbos y lecciones de pronunciación con audio. Pulsa el botón de abajo para empezar.',
     'Відкрити Langs': 'Abrir Langs',
+    # Log in with Telegram (flaskblog/users/telegram_login.py)
+    'Увійти через Telegram': 'Entrar con Telegram',
+    'Не вдалося увійти через Telegram. Спробуйте ще раз.': 'No se ha podido entrar con Telegram. Inténtalo de nuevo.',
+    'Цей Telegram уже підключено до іншого акаунта.': 'Este Telegram ya está conectado a otra cuenta.',
+    'Telegram підключено.': 'Telegram conectado.',
+    'Щоб відключити Telegram, спершу вкажіть email: інакше ви не зможете увійти.': 'Para desconectar Telegram, añade antes un email: si no, no podrías entrar.',
+    'Telegram відключено.': 'Telegram desconectado.',
+    'або': 'o',
+    'Telegram підключено до цього акаунта: можна входити через нього.': 'Telegram está conectado a esta cuenta: puedes entrar con él.',
+    'Відключити Telegram': 'Desconectar Telegram',
+    'Підключіть Telegram, щоб входити одним дотиком, без пароля.': 'Conecta Telegram para entrar con un toque, sin contraseña.',
+    'Підключити Telegram': 'Conectar Telegram',
 }
