@@ -213,8 +213,8 @@ def close_words(query_text, limit=5):
     """Dictionary words *query_text* may be a typo of ("pomma" -> poma,
     "ctoxe" -> cotxe): one or two letters added, dropped, changed or swapped
     (one for words of up to four letters), accents aside. Only the nearest
-    ones, one word per spelling. Only for a Catalan word written in Latin
-    letters.
+    ones, one word per spelling, the site's own words first. Only for a
+    Catalan word written in Latin letters.
 
     The candidates share the first or the second letter and are about as
     long; only their spellings are read (a few thousand short strings at
@@ -232,15 +232,22 @@ def close_words(query_text, limit=5):
     for word_id, spelling, term, source in rows:
         steps = distance(bare, spelling, most)
         if 0 < steps <= most:
-            # Among the equally near: the site's own words before imported
-            # ones (rarer), the same first letter, the most letters kept at
-            # both ends ("casaa": casa, casas before camaa).
-            scored.append((steps, source is not None, spelling[:1] != bare[:1],
+            # The site's own words before imported ones (rarer), then the
+            # same first letter, the most letters kept at both ends ("casaa":
+            # casa, casas before camaa).
+            scored.append((source is not None, steps, spelling[:1] != bare[:1],
                            -_ends_shared(bare, spelling), term, word_id, spelling))
-    nearest = min((item[0] for item in scored), default=0)
+    # The nearest of the site's own words ("manjer": menjar, two letters
+    # away), and the nearest imported ones unless they are further away
+    # (manter, one letter away, still shown, after menjar).
+    own = min((item[1] for item in scored if not item[0]), default=None)
+    imported = min((item[1] for item in scored if item[0]), default=None)
+    if own is not None and imported is not None and imported > own:
+        imported = None
+    wanted = {False: own, True: imported}
     ids, seen = [], set()
-    for steps, *_order, word_id, spelling in sorted(scored):
-        if steps == nearest and spelling not in seen and len(ids) < limit:
+    for is_imported, steps, *_order, word_id, spelling in sorted(scored):
+        if steps == wanted[is_imported] and spelling not in seen and len(ids) < limit:
             seen.add(spelling)
             ids.append(word_id)
     words = {word.id: word for word in Word.query.filter(Word.id.in_(ids))} if ids else {}
