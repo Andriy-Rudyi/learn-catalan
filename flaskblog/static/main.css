@@ -3397,3 +3397,13 @@ a.translator-gloss:hover {
 .btn-telegram-icon { margin-right: 8px; }
 
 .telegram-connect { max-width: 320px; }
+
+/* Sign in with Google (templates/partials/google_login.html): Google draws
+   the button; this only centres it and keeps room while it loads. */
+.google-login-button {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.auth-gap { height: 10px; }

@@ -34,6 +34,8 @@ class User(db.Model, UserMixin):
     password = db.Column(db.String(60), nullable=False)
     # Set when the account logs in with Telegram (flaskblog/users/telegram_login.py).
     telegram_id = db.Column(db.BigInteger, unique=True, index=True)
+    # Set when the account logs in with Google (flaskblog/users/google_login.py).
+    google_id = db.Column(db.String(255), unique=True, index=True)
     posts = db.relationship('Post', backref='author', lazy=True, cascade="all, delete-orphan")
     comments = db.relationship('Comment', backref='author', lazy=True, cascade="all, delete-orphan")
     saved_words = db.relationship('UserWord', backref='owner', lazy=True, cascade="all, delete-orphan")
