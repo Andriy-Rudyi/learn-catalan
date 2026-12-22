@@ -74,10 +74,24 @@ def id_token_user(token, nonce):
         raise LoginError(str(error)) from error
     if not nonce or not secrets.compare_digest(str(claims.get('nonce', '')), nonce):
         raise LoginError('nonce')
-    if not isinstance(claims.get('id'), int):
-        raise LoginError('no user id')
-    return {'id': claims['id'], 'username': claims.get('preferred_username') or '',
+    telegram_id = _user_id(claims.get('id'))
+    if telegram_id is None:
+        # The claims' names only (never their values) tell what came instead.
+        raise LoginError('no user id: ' + ','.join(sorted(claims)))
+    return {'id': telegram_id, 'username': claims.get('preferred_username') or '',
             'name': claims.get('name') or claims.get('given_name') or ''}
+
+
+def _user_id(value):
+    """The Telegram user id, a number or a string of digits (large ids
+    come as strings in JSON from some clients); None otherwise."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.isdigit():
+        return int(value)
+    return None
 
 
 def init_data_user(init_data, now=None):
@@ -99,10 +113,11 @@ def init_data_user(init_data, now=None):
         raise LoginError('fields') from error
     if not 0 <= age <= INIT_DATA_MAX_AGE:
         raise LoginError('too old')
-    if not isinstance(user, dict) or not isinstance(user.get('id'), int):
+    telegram_id = _user_id(user.get('id')) if isinstance(user, dict) else None
+    if telegram_id is None:
         raise LoginError('no user id')
     name = ' '.join(part for part in (user.get('first_name'), user.get('last_name')) if part)
-    return {'id': user['id'], 'username': user.get('username') or '', 'name': name}
+    return {'id': telegram_id, 'username': user.get('username') or '', 'name': name}
 
 
 def _free_username(telegram_user):
