@@ -14,10 +14,12 @@ account connected to it, or makes one.
 """
 
 import base64
+import gzip
 import json
 import re
 import secrets
 import time
+import urllib.request
 from urllib.parse import parse_qsl
 
 from cryptography.exceptions import InvalidSignature
@@ -54,13 +56,35 @@ def new_nonce():
     return secrets.token_urlsafe(16)
 
 
+def _fetch_jwks():
+    """Telegram's published keys. oauth.telegram.org may send them gzipped
+    even when not asked, which PyJWT's own client cannot read."""
+    import jwt
+    request = urllib.request.Request(JWKS_URL, headers={'Accept-Encoding': 'gzip',
+                                                        'User-Agent': 'LangWave'})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        body = response.read()
+    if body[:2] == b'\x1f\x8b':
+        body = gzip.decompress(body)
+    return jwt.PyJWKSet.from_dict(json.loads(body))
+
+
 def _signing_key(token):
-    """Telegram's key that signed *token*, from its JWKS (cached by PyJWT)."""
+    """Telegram's key that signed *token* (by its kid), the keys read again
+    at most once an hour, or when a new kid appears (at most every minute)."""
     global _jwks
     import jwt
-    if _jwks is None:
-        _jwks = jwt.PyJWKClient(JWKS_URL, cache_keys=True, lifespan=3600, timeout=10)
-    return _jwks.get_signing_key_from_jwt(token).key
+    kid = jwt.get_unverified_header(token).get('kid')
+    now = time.monotonic()
+    for attempt in range(2):
+        if _jwks is None or _jwks[0] < now or attempt:
+            if _jwks is not None and attempt and _jwks[1] > now - 60:
+                break
+            _jwks = (now + 3600, now, _fetch_jwks())
+        for key in _jwks[2].keys:
+            if key.key_id == kid:
+                return key.key
+    raise LoginError('unknown key')
 
 
 def id_token_user(token, nonce):
