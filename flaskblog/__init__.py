@@ -1,3 +1,6 @@
+import hashlib
+import os
+
 from flask import Flask, Response, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
@@ -65,6 +68,26 @@ def create_app(config_class=Config):
         free plan counts every hour the database is awake)."""
         if request.path == '/healthz':
             return Response('ok\n', mimetype='text/plain')
+
+    versions = {}
+
+    @app.url_defaults
+    def static_version(endpoint, values):
+        """/static/main.css?v=<hash of the file>: a browser that kept an old
+        or broken copy (Telegram's view on an iPhone showed the pages without
+        main.css) fetches the file again as soon as it changes."""
+        filename = values.get('filename')
+        if endpoint != 'static' or not filename or 'v' in values:
+            return
+        path = os.path.join(app.static_folder, filename)
+        try:
+            stamp = os.stat(path).st_mtime_ns
+        except OSError:
+            return
+        if versions.get(filename, (None,))[0] != stamp:
+            with open(path, 'rb') as handle:
+                versions[filename] = (stamp, hashlib.md5(handle.read(), usedforsecurity=False).hexdigest()[:10])
+        values['v'] = versions[filename][1]
 
     from flaskblog import security
     security.init_app(app)
