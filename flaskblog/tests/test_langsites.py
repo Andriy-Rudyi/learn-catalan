@@ -128,7 +128,7 @@ class SectionTests(AppTestCase):
                 lesson = self.client.get(first).get_data(as_text=True)
                 self.assertIn('unit-number-big', lesson, (site.slug, part))
                 self.assertIn('href="/{}/{}"'.format(site.slug, part), lesson, (site.slug, part))
-                self.assertEqual(404, self.client.get('/{}/{}/99'.format(site.slug, part)).status_code)
+                self.assertEqual(404, self.client.get('/{}/{}/999'.format(site.slug, part)).status_code)
             self.assertIn('ще готуються', self.client.get('/{}/translator'.format(site.slug)).get_data(as_text=True))
         self.assertEqual(404, self.client.get('/ukrainian/nothing').status_code)
         self.assertEqual(404, self.client.get('/ukrainian/lessons').status_code)
@@ -167,6 +167,22 @@ class SectionTests(AppTestCase):
                         self.assertEqual(gaps, len(task['a'].split(', ')), (item['title'], task))
         for number in range(1, len(lessons) + 1):
             self.assertEqual(200, self.client.get('/spanish/grammar/{}'.format(number)).status_code, number)
+
+    def test_spanish_stress_and_accents(self):
+        """The written accent is taught in the phonetics, with exercises, and
+        the answers of an accent exercise differ from the question only by it."""
+        import unicodedata
+        lessons = content_of('es')['phonetics']
+        self.assertEqual(sorted(item['level'] for item in lessons), [item['level'] for item in lessons])
+        tasks = [task for item in lessons for block in item.get('exercises', ())
+                 if block['instruction'].startswith('Поставте графічний') for task in block['items']]
+        self.assertGreaterEqual(len(tasks), 10)
+        for task in tasks:
+            plain = ''.join(c for c in unicodedata.normalize('NFD', task['a']) if not unicodedata.combining(c))
+            self.assertEqual(plain, task['q'].split(' (')[0], task)
+        body = self.client.get('/spanish/phonetics/3?lang=uk').get_data(as_text=True)
+        self.assertIn('id="toggle-answers"', body)
+        self.assertIn('teléfono', body)
 
     def test_exercises_of_a_lesson(self):
         """A lesson's exercises look like the Catalan grammar's: the answers
