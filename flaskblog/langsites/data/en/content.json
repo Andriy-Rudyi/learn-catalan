@@ -52947,6 +52947,163 @@
    ]
   },
   {
+   "title": "Вітання зі святом і співчуття",
+   "level": "A2",
+   "summary": "Congratulations, good luck, I'm so sorry.",
+   "paragraphs": [
+    "Congratulations кажуть про досягнення, весілля чи народження дитини, а з днем народження Happy birthday. Про смерть близьких I'm so sorry for your loss."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "Congratulations!",
+      "Вітаю!"
+     ],
+     [
+      "Happy birthday!",
+      "З днем народження!"
+     ],
+     [
+      "Happy New Year!",
+      "З Новим роком!"
+     ],
+     [
+      "Merry Christmas!",
+      "З Різдвом!"
+     ],
+     [
+      "Happy anniversary!",
+      "З річницею!"
+     ],
+     [
+      "Good luck!",
+      "Щасти!"
+     ],
+     [
+      "Well done!",
+      "Молодець!"
+     ],
+     [
+      "Get well soon!",
+      "Одужуй швидше!"
+     ],
+     [
+      "Have a safe trip!",
+      "Щасливої дороги!"
+     ],
+     [
+      "Have a nice weekend!",
+      "Гарних вихідних!"
+     ],
+     [
+      "You too!",
+      "І тобі!"
+     ],
+     [
+      "Enjoy your meal!",
+      "Смачного!"
+     ],
+     [
+      "Cheers!",
+      "Будьмо!"
+     ],
+     [
+      "Bless you!",
+      "На здоров'я! (коли чхнули)"
+     ],
+     [
+      "I'm so sorry for your loss.",
+      "Щиро співчуваю."
+     ],
+     [
+      "What a pity!",
+      "Як шкода!"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Congratulations on your new job!",
+     "Вітаю з новою роботою!"
+    ],
+    [
+     "Have a nice weekend! You too!",
+     "Гарних вихідних! І тобі!"
+    ],
+    [
+     "Good luck with your exam!",
+     "Щасти на іспиті!"
+    ],
+    [
+     "I heard about your father. I'm so sorry for your loss.",
+     "Я чув про вашого батька. Щиро співчуваю."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Що ви скажете?",
+     "items": [
+      {
+       "q": "Друг захворів.",
+       "a": "Get well soon!"
+      },
+      {
+       "q": "Подруга народила дитину.",
+       "a": "Congratulations!"
+      },
+      {
+       "q": "Хтось чхнув.",
+       "a": "Bless you!"
+      },
+      {
+       "q": "Брат їде в аеропорт.",
+       "a": "Have a safe trip!"
+      },
+      {
+       "q": "Колега йде на співбесіду.",
+       "a": "Good luck!"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "З днем народження!",
+       "a": "Happy birthday!"
+      },
+      {
+       "q": "З річницею!",
+       "a": "Happy anniversary!"
+      },
+      {
+       "q": "Молодець!",
+       "a": "Well done!"
+      },
+      {
+       "q": "Гарних вихідних!",
+       "a": "Have a nice weekend!"
+      },
+      {
+       "q": "Будьмо!",
+       "a": "Cheers!"
+      },
+      {
+       "q": "Щиро співчуваю.",
+       "a": "I'm so sorry for your loss."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Риси характеру: переваги й недоліки",
    "level": "B1",
    "summary": "Відповідальний, упертий, амбітний.",
@@ -64812,6 +64969,1737 @@
    ]
   },
   {
+   "title": "Краса й догляд за собою",
+   "level": "B1",
+   "summary": "Lipstick, haircut, moisturizer.",
+   "paragraphs": [
+    "Make-up незлічуване: wear make-up, put on make-up, take off make-up. Манікюр роблять у майстра: have my nails done."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "makeup",
+      "макіяж"
+     ],
+     [
+      "lipstick",
+      "губна помада"
+     ],
+     [
+      "mascara",
+      "туш для вій"
+     ],
+     [
+      "foundation",
+      "тональний крем"
+     ],
+     [
+      "nail polish",
+      "лак для нігтів"
+     ],
+     [
+      "moisturizer",
+      "зволожувальний крем"
+     ],
+     [
+      "sunscreen",
+      "сонцезахисний крем"
+     ],
+     [
+      "shampoo",
+      "шампунь"
+     ],
+     [
+      "conditioner",
+      "бальзам для волосся"
+     ],
+     [
+      "perfume",
+      "парфуми"
+     ],
+     [
+      "deodorant",
+      "дезодорант"
+     ],
+     [
+      "razor",
+      "бритва"
+     ],
+     [
+      "to shave",
+      "голитися"
+     ],
+     [
+      "haircut",
+      "стрижка"
+     ],
+     [
+      "hairdresser",
+      "перукар"
+     ],
+     [
+      "beauty salon",
+      "салон краси"
+     ],
+     [
+      "fragrance-free",
+      "без запаху"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I had my nails done yesterday.",
+     "Учора я зробила манікюр."
+    ],
+    [
+     "She doesn't wear makeup.",
+     "Вона не фарбується."
+    ],
+    [
+     "Put on some sunscreen!",
+     "Намастися сонцезахисним кремом!"
+    ],
+    [
+     "He shaves every other day.",
+     "Він голиться через день."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "My skin is dry, I need a good ___.",
+       "a": "moisturizer"
+      },
+      {
+       "q": "Her red ___ was on the glass.",
+       "a": "lipstick"
+      },
+      {
+       "q": "The ___ cut my hair too short.",
+       "a": "hairdresser"
+      },
+      {
+       "q": "First shampoo, then ___.",
+       "a": "conditioner"
+      },
+      {
+       "q": "I can smell your ___. Is it roses?",
+       "a": "perfume"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "губна помада",
+       "a": "lipstick"
+      },
+      {
+       "q": "лак для нігтів",
+       "a": "nail polish"
+      },
+      {
+       "q": "шампунь",
+       "a": "shampoo"
+      },
+      {
+       "q": "парфуми",
+       "a": "perfume"
+      },
+      {
+       "q": "голитися",
+       "a": "to shave"
+      },
+      {
+       "q": "салон краси",
+       "a": "beauty salon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Дорога на роботу",
+   "level": "B1",
+   "summary": "Commute, rush hour, season ticket.",
+   "paragraphs": [
+    "Commute щодня їздити на роботу й назад, а commuter той, хто так їздить. Години пік rush hour."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to commute",
+      "їздити на роботу"
+     ],
+     [
+      "commuter",
+      "той, хто їздить на роботу"
+     ],
+     [
+      "rush hour",
+      "година пік"
+     ],
+     [
+      "season ticket",
+      "проїзний"
+     ],
+     [
+      "crowded",
+      "переповнений"
+     ],
+     [
+      "to change trains",
+      "пересісти на інший поїзд"
+     ],
+     [
+      "platform",
+      "платформа"
+     ],
+     [
+      "delay",
+      "затримка"
+     ],
+     [
+      "to get a seat",
+      "знайти вільне місце"
+     ],
+     [
+      "to stand all the way",
+      "стояти всю дорогу"
+     ],
+     [
+      "suburb",
+      "передмістя"
+     ],
+     [
+      "express train",
+      "швидкий поїзд"
+     ],
+     [
+      "to be stuck in traffic",
+      "застрягти в заторі"
+     ],
+     [
+      "the last train",
+      "останній поїзд"
+     ],
+     [
+      "ticket inspector",
+      "контролер"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I commute an hour each way.",
+     "Я їжджу на роботу годину в один бік."
+    ],
+    [
+     "I hardly ever get a seat.",
+     "Мені майже ніколи не вдається сісти."
+    ],
+    [
+     "We were stuck in traffic for ages.",
+     "Ми цілу вічність стояли в заторі."
+    ],
+    [
+     "Change trains at Central Station.",
+     "Пересядьте на Центральному вокзалі."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Between eight and nine it's ___.",
+       "a": "rush hour"
+      },
+      {
+       "q": "If you travel every day, buy a ___.",
+       "a": "season ticket"
+      },
+      {
+       "q": "We live in a quiet ___ and work downtown.",
+       "a": "suburb"
+      },
+      {
+       "q": "The ___ wants to see your ticket.",
+       "a": "ticket inspector"
+      },
+      {
+       "q": "There's a twenty-minute ___ because of snow.",
+       "a": "delay"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "той, хто їздить на роботу",
+       "a": "commuter"
+      },
+      {
+       "q": "проїзний",
+       "a": "season ticket"
+      },
+      {
+       "q": "платформа",
+       "a": "platform"
+      },
+      {
+       "q": "знайти вільне місце",
+       "a": "to get a seat"
+      },
+      {
+       "q": "швидкий поїзд",
+       "a": "express train"
+      },
+      {
+       "q": "останній поїзд",
+       "a": "the last train"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Гості: запрошуємо й приймаємо",
+   "level": "B1",
+   "summary": "Host, make yourself at home.",
+   "paragraphs": [
+    "Прийти в гості come over, а have someone over прийняти когось удома. Гість дякує: Thank you for having us."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "host",
+      "господар"
+     ],
+     [
+      "guest",
+      "гість"
+     ],
+     [
+      "to have someone over",
+      "запросити до себе"
+     ],
+     [
+      "to come over",
+      "прийти в гості"
+     ],
+     [
+      "Make yourself at home.",
+      "Почувайтеся як удома."
+     ],
+     [
+      "Help yourself!",
+      "Пригощайтеся!"
+     ],
+     [
+      "Would you like some more?",
+      "Хочете ще?"
+     ],
+     [
+      "I'm full, thank you.",
+      "Дякую, я наївся."
+     ],
+     [
+      "It was delicious.",
+      "Було дуже смачно."
+     ],
+     [
+      "Thank you for having us.",
+      "Дякуємо за гостину."
+     ],
+     [
+      "to set the table",
+      "накрити на стіл"
+     ],
+     [
+      "leftovers",
+      "рештки їжі"
+     ],
+     [
+      "potluck",
+      "вечеря, на яку кожен приносить страву"
+     ],
+     [
+      "to overstay your welcome",
+      "засидітися в гостях"
+     ],
+     [
+      "to bring a bottle",
+      "прийти з пляшкою"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "We're having friends over tonight.",
+     "Сьогодні в нас будуть гості."
+    ],
+    [
+     "Take off your coat and make yourself at home.",
+     "Знімайте пальто й почувайтеся як удома."
+    ],
+    [
+     "Help yourself to salad.",
+     "Беріть салат."
+    ],
+    [
+     "Thank you for having us, it was lovely.",
+     "Дякуємо за гостину, було чудово."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Що ви скажете?",
+     "items": [
+      {
+       "q": "Ви пропонуєте гостеві брати їжу.",
+       "a": "Help yourself!"
+      },
+      {
+       "q": "Ви більше не хочете їсти.",
+       "a": "I'm full, thank you."
+      },
+      {
+       "q": "Ви йдете додому після вечері.",
+       "a": "Thank you for having us."
+      },
+      {
+       "q": "Гість щойно зайшов.",
+       "a": "Make yourself at home."
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "гість",
+       "a": "guest"
+      },
+      {
+       "q": "прийти в гості",
+       "a": "to come over"
+      },
+      {
+       "q": "Хочете ще?",
+       "a": "Would you like some more?"
+      },
+      {
+       "q": "Було дуже смачно.",
+       "a": "It was delicious."
+      },
+      {
+       "q": "рештки їжі",
+       "a": "leftovers"
+      },
+      {
+       "q": "засидітися в гостях",
+       "a": "to overstay your welcome"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Як стати: become, get, go, turn",
+   "level": "B1",
+   "summary": "Get tired, go bald, turn red.",
+   "paragraphs": [
+    "Українське «стати, зробитися» англійською вимагає різних дієслів. Get найзагальніше, go про погіршення (go blind), turn про колір, become про професію й офіційний стиль."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to become a doctor",
+      "стати лікарем"
+     ],
+     [
+      "to become famous",
+      "прославитися"
+     ],
+     [
+      "to get tired",
+      "утомитися"
+     ],
+     [
+      "to get angry",
+      "розсердитися"
+     ],
+     [
+      "to get old",
+      "старіти"
+     ],
+     [
+      "to get ready",
+      "приготуватися"
+     ],
+     [
+      "to go bald",
+      "облисіти"
+     ],
+     [
+      "to go blind",
+      "осліпнути"
+     ],
+     [
+      "to go crazy",
+      "збожеволіти"
+     ],
+     [
+      "to go wrong",
+      "піти не так"
+     ],
+     [
+      "to turn red",
+      "почервоніти"
+     ],
+     [
+      "to turn thirty",
+      "зробитися тридцятилітнім"
+     ],
+     [
+      "to grow taller",
+      "підрости"
+     ],
+     [
+      "to fall ill",
+      "захворіти"
+     ],
+     [
+      "to fall asleep",
+      "заснути"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "He went bald at forty.",
+     "У сорок він облисів."
+    ],
+    [
+     "The leaves turn yellow in fall.",
+     "Восени листя жовтіє."
+    ],
+    [
+     "She became a pilot.",
+     "Вона стала пілоткою."
+    ],
+    [
+     "It's getting dark.",
+     "Темніє."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "I want to ___ an engineer.",
+       "a": "become"
+      },
+      {
+       "q": "My grandmother ___ blind in her last years.",
+       "a": "went"
+      },
+      {
+       "q": "I always ___ hungry around noon.",
+       "a": "get"
+      },
+      {
+       "q": "She ___ forty next week.",
+       "a": "turns"
+      },
+      {
+       "q": "The baby ___ asleep in the car.",
+       "a": "fell"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "прославитися",
+       "a": "to become famous"
+      },
+      {
+       "q": "розсердитися",
+       "a": "to get angry"
+      },
+      {
+       "q": "облисіти",
+       "a": "to go bald"
+      },
+      {
+       "q": "збожеволіти",
+       "a": "to go crazy"
+      },
+      {
+       "q": "зробитися тридцятилітнім",
+       "a": "to turn thirty"
+      },
+      {
+       "q": "захворіти",
+       "a": "to fall ill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення з keep",
+   "level": "B1",
+   "summary": "Keep a secret, keep calm.",
+   "paragraphs": [
+    "Keep означає «тримати» й «лишатися»: keep a promise дотримати обіцянки, keep quiet мовчати далі. Keep + -ing робити безперестанку."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to keep a secret",
+      "зберігати таємницю"
+     ],
+     [
+      "to keep a promise",
+      "дотримати обіцянки"
+     ],
+     [
+      "to keep a diary",
+      "вести щоденник"
+     ],
+     [
+      "to keep calm",
+      "зберігати спокій"
+     ],
+     [
+      "to keep quiet",
+      "мовчати"
+     ],
+     [
+      "to keep fit",
+      "підтримувати форму"
+     ],
+     [
+      "to keep in touch",
+      "підтримувати зв'язок"
+     ],
+     [
+      "to keep the change",
+      "залишити решту собі"
+     ],
+     [
+      "to keep an eye on",
+      "наглядати за"
+     ],
+     [
+      "to keep someone waiting",
+      "змушувати чекати"
+     ],
+     [
+      "to keep doing",
+      "робити безперестанку"
+     ],
+     [
+      "to keep warm",
+      "не мерзнути"
+     ],
+     [
+      "to keep score",
+      "вести рахунок"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Keep the change.",
+     "Решти не треба."
+    ],
+    [
+     "Sorry to keep you waiting.",
+     "Вибачте, що змусив чекати."
+    ],
+    [
+     "She keeps losing her keys.",
+     "Вона раз у раз губить ключі."
+    ],
+    [
+     "Keep an eye on the soup, please.",
+     "Приглянь, будь ласка, за супом."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Swimming helps me to ___.",
+       "a": "keep fit"
+      },
+      {
+       "q": "I write in it every night. I've ___ since 2010.",
+       "a": "kept a diary"
+      },
+      {
+       "q": "Don't panic, just ___.",
+       "a": "keep calm"
+      },
+      {
+       "q": "You said you'd come. ___ your ___!",
+       "a": "Keep, promise"
+      },
+      {
+       "q": "Who's going to ___ in the game?",
+       "a": "keep score"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "дотримати обіцянки",
+       "a": "to keep a promise"
+      },
+      {
+       "q": "зберігати спокій",
+       "a": "to keep calm"
+      },
+      {
+       "q": "підтримувати форму",
+       "a": "to keep fit"
+      },
+      {
+       "q": "залишити решту собі",
+       "a": "to keep the change"
+      },
+      {
+       "q": "змушувати чекати",
+       "a": "to keep someone waiting"
+      },
+      {
+       "q": "не мерзнути",
+       "a": "to keep warm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення з give",
+   "level": "B1",
+   "summary": "Give a speech, give it a try.",
+   "paragraphs": [
+    "Give часто замінює дієслово: give a smile усміхнутися, give a call подзвонити. Так звучить природніше, ніж smile чи call."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to give a speech",
+      "виголосити промову"
+     ],
+     [
+      "to give someone a call",
+      "подзвонити"
+     ],
+     [
+      "to give someone a ride",
+      "підвезти"
+     ],
+     [
+      "to give someone a hand",
+      "допомогти"
+     ],
+     [
+      "to give someone a hug",
+      "обійняти"
+     ],
+     [
+      "to give a party",
+      "улаштувати вечірку"
+     ],
+     [
+      "to give it a try",
+      "спробувати"
+     ],
+     [
+      "to give advice",
+      "дати пораду"
+     ],
+     [
+      "to give an example",
+      "навести приклад"
+     ],
+     [
+      "to give permission",
+      "дати дозвіл"
+     ],
+     [
+      "to give birth",
+      "народити"
+     ],
+     [
+      "to give a reason",
+      "назвати причину"
+     ],
+     [
+      "to give someone a headache",
+      "спричинити головний біль"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "My neighbors gave me a hand with the piano.",
+     "Сусіди допомогли мені з піаніно."
+    ],
+    [
+     "Give me a call tomorrow.",
+     "Подзвони мені завтра."
+    ],
+    [
+     "I've never skied, but I'll give it a try.",
+     "Я ніколи не катався на лижах, але спробую."
+    ],
+    [
+     "She gave me a big hug.",
+     "Вона міцно мене обійняла."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "It's raining. I'll ___ you a ___ home.",
+       "a": "give, ride"
+      },
+      {
+       "q": "I don't understand. Can you ___?",
+       "a": "give an example"
+      },
+      {
+       "q": "The bride's father ___ and everyone cried.",
+       "a": "gave a speech"
+      },
+      {
+       "q": "That loud music is ___ me ___!",
+       "a": "giving, a headache"
+      },
+      {
+       "q": "You can't just say no. You must ___.",
+       "a": "give a reason"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "подзвонити",
+       "a": "to give someone a call"
+      },
+      {
+       "q": "допомогти",
+       "a": "to give someone a hand"
+      },
+      {
+       "q": "улаштувати вечірку",
+       "a": "to give a party"
+      },
+      {
+       "q": "дати пораду",
+       "a": "to give advice"
+      },
+      {
+       "q": "дати дозвіл",
+       "a": "to give permission"
+      },
+      {
+       "q": "назвати причину",
+       "a": "to give a reason"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення з pay",
+   "level": "B1",
+   "summary": "Pay attention, pay a visit.",
+   "paragraphs": [
+    "Pay не лише про гроші: pay attention бути уважним, pay a compliment зробити комплімент. Платять for something, а рахунок pay a bill без for."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to pay attention",
+      "бути уважним"
+     ],
+     [
+      "to pay a visit",
+      "відвідати"
+     ],
+     [
+      "to pay a compliment",
+      "зробити комплімент"
+     ],
+     [
+      "to pay your respects",
+      "засвідчити повагу"
+     ],
+     [
+      "to pay a bill",
+      "оплатити рахунок"
+     ],
+     [
+      "to pay in cash",
+      "платити готівкою"
+     ],
+     [
+      "to pay by card",
+      "платити карткою"
+     ],
+     [
+      "to pay in advance",
+      "платити наперед"
+     ],
+     [
+      "to pay a fine",
+      "сплатити штраф"
+     ],
+     [
+      "to pay the price",
+      "розплатитися за"
+     ],
+     [
+      "to pay off a debt",
+      "виплатити борг"
+     ],
+     [
+      "to pay tribute to",
+      "ушанувати"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Pay attention, please!",
+     "Будьте уважні!"
+    ],
+    [
+     "Can I pay by card?",
+     "Можна карткою?"
+    ],
+    [
+     "We paid Grandma a visit.",
+     "Ми відвідали бабусю."
+    ],
+    [
+     "They've paid off the debt.",
+     "Вони виплатили борг."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "He ___ me ___ on my English.",
+       "a": "paid, a compliment"
+      },
+      {
+       "q": "The hotel wants us to ___, before we come.",
+       "a": "pay in advance"
+      },
+      {
+       "q": "I parked there and had to ___.",
+       "a": "pay a fine"
+      },
+      {
+       "q": "He never slept enough and now he's ___.",
+       "a": "paying the price"
+      },
+      {
+       "q": "Thousands came to ___ the dead singer.",
+       "a": "pay tribute to"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "відвідати",
+       "a": "to pay a visit"
+      },
+      {
+       "q": "засвідчити повагу",
+       "a": "to pay your respects"
+      },
+      {
+       "q": "платити готівкою",
+       "a": "to pay in cash"
+      },
+      {
+       "q": "платити наперед",
+       "a": "to pay in advance"
+      },
+      {
+       "q": "розплатитися за",
+       "a": "to pay the price"
+      },
+      {
+       "q": "ушанувати",
+       "a": "to pay tribute to"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення з catch",
+   "level": "B1",
+   "summary": "Catch a cold, catch a bus.",
+   "paragraphs": [
+    "Catch ловити: м'яч, рибу, злодія, а ще автобус і застуду. Catch someone doing something застати за чимось."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to catch a ball",
+      "зловити м'яч"
+     ],
+     [
+      "to catch a bus",
+      "устигнути на автобус"
+     ],
+     [
+      "to catch a cold",
+      "застудитися"
+     ],
+     [
+      "to catch fire",
+      "загорітися"
+     ],
+     [
+      "to catch fish",
+      "ловити рибу"
+     ],
+     [
+      "to catch a thief",
+      "упіймати злодія"
+     ],
+     [
+      "to catch someone's eye",
+      "привернути увагу"
+     ],
+     [
+      "to catch sight of",
+      "помітити"
+     ],
+     [
+      "to catch your breath",
+      "перевести подих"
+     ],
+     [
+      "to catch a glimpse of",
+      "побачити на мить"
+     ],
+     [
+      "to catch someone stealing",
+      "застати за крадіжкою"
+     ],
+     [
+      "I didn't catch your name.",
+      "Я не розчув вашого імені."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Run, or we won't catch the bus!",
+     "Біжи, бо не встигнемо на автобус!"
+    ],
+    [
+     "Sorry, I didn't catch your name.",
+     "Вибачте, я не розчув вашого імені."
+    ],
+    [
+     "The curtains caught fire.",
+     "Загорілися штори."
+    ],
+    [
+     "She caught him reading her diary.",
+     "Вона застала його за читанням її щоденника."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Put on a hat or you'll ___!",
+       "a": "catch a cold"
+      },
+      {
+       "q": "Wait! I need to ___.",
+       "a": "catch my breath"
+      },
+      {
+       "q": "A red dress in the window ___.",
+       "a": "caught my eye"
+      },
+      {
+       "q": "The crowd was huge and we only ___ the queen.",
+       "a": "caught a glimpse of"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "устигнути на автобус",
+       "a": "to catch a bus"
+      },
+      {
+       "q": "загорітися",
+       "a": "to catch fire"
+      },
+      {
+       "q": "упіймати злодія",
+       "a": "to catch a thief"
+      },
+      {
+       "q": "помітити",
+       "a": "to catch sight of"
+      },
+      {
+       "q": "побачити на мить",
+       "a": "to catch a glimpse of"
+      },
+      {
+       "q": "Я не розчув вашого імені.",
+       "a": "I didn't catch your name."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення з miss і lose",
+   "level": "B1",
+   "summary": "Miss a train, lose a game.",
+   "paragraphs": [
+    "Miss не встигнути, пропустити або сумувати, lose загубити, утратити або програти. Не плутайте lose і loose (вільний, нетугий)."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to miss a train",
+      "спізнитися на поїзд"
+     ],
+     [
+      "to miss a chance",
+      "проґавити нагоду"
+     ],
+     [
+      "to miss a lesson",
+      "пропустити урок"
+     ],
+     [
+      "to miss someone",
+      "сумувати за кимось"
+     ],
+     [
+      "to miss the point",
+      "не зрозуміти суті"
+     ],
+     [
+      "to miss a goal",
+      "не влучити у ворота"
+     ],
+     [
+      "to lose your keys",
+      "загубити ключі"
+     ],
+     [
+      "to lose a game",
+      "програти гру"
+     ],
+     [
+      "to lose weight",
+      "схуднути"
+     ],
+     [
+      "to lose your temper",
+      "розсердитися"
+     ],
+     [
+      "to lose your job",
+      "утратити роботу"
+     ],
+     [
+      "to lose your way",
+      "заблукати"
+     ],
+     [
+      "to lose hope",
+      "утратити надію"
+     ],
+     [
+      "to lose interest",
+      "утратити інтерес"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I miss my family.",
+     "Я сумую за родиною."
+    ],
+    [
+     "We missed the last train.",
+     "Ми спізнилися на останній поїзд."
+    ],
+    [
+     "She lost her temper and shouted.",
+     "Вона розсердилася й закричала."
+    ],
+    [
+     "Don't lose hope!",
+     "Не втрачай надії!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте miss або lose у правильній формі.",
+     "items": [
+      {
+       "q": "Hurry or we'll ___ the plane!",
+       "a": "miss"
+      },
+      {
+       "q": "I've ___ five kilos.",
+       "a": "lost"
+      },
+      {
+       "q": "They ___ the game 3:0.",
+       "a": "lost"
+      },
+      {
+       "q": "You've ___ the point.",
+       "a": "missed"
+      },
+      {
+       "q": "He ___ his job last month.",
+       "a": "lost"
+      },
+      {
+       "q": "I ___ you!",
+       "a": "miss"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "проґавити нагоду",
+       "a": "to miss a chance"
+      },
+      {
+       "q": "сумувати за кимось",
+       "a": "to miss someone"
+      },
+      {
+       "q": "не влучити у ворота",
+       "a": "to miss a goal"
+      },
+      {
+       "q": "схуднути",
+       "a": "to lose weight"
+      },
+      {
+       "q": "утратити роботу",
+       "a": "to lose your job"
+      },
+      {
+       "q": "утратити надію",
+       "a": "to lose hope"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Синоніми, які не взаємозамінні",
+   "level": "B1",
+   "summary": "Close чи shut, start чи begin.",
+   "paragraphs": [
+    "Синоніми рідко збігаються цілком. Один із пари звичайний, другий офіційний або живе лише в певних сполученнях."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Слово-пара",
+     "Різниця"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "close",
+      "shut",
+      "shut різкіше; дорогу, рахунок чи нараду лише close"
+     ],
+     [
+      "start",
+      "begin",
+      "машину лише start; begin офіційніше"
+     ],
+     [
+      "end",
+      "finish",
+      "finish довести справу до кінця; end просто скінчитися"
+     ],
+     [
+      "big",
+      "large",
+      "large про розміри одягу й кількість"
+     ],
+     [
+      "tall",
+      "high",
+      "tall люди, дерева, будинки; high гори, ціни"
+     ],
+     [
+      "sick",
+      "ill",
+      "sick і про нудоту; ill серйозніше"
+     ],
+     [
+      "win",
+      "earn",
+      "win перемогти, виграти; earn заробити"
+     ],
+     [
+      "lonely",
+      "alone",
+      "lonely почуття; alone просто без інших"
+     ],
+     [
+      "nearly",
+      "almost",
+      "майже те саме; з never, nothing лише almost"
+     ],
+     [
+      "fast",
+      "quick",
+      "fast car, але quick look"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I can't start the car.",
+     "Не можу завести машину."
+    ],
+    [
+     "She lives alone, but she isn't lonely.",
+     "Вона живе сама, але не самотня."
+    ],
+    [
+     "He's a tall man in a high position.",
+     "Він високий чоловік на високій посаді."
+    ],
+    [
+     "The film ends at ten.",
+     "Фільм закінчується о десятій."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Виберіть слово.",
+     "items": [
+      {
+       "q": "How much do you ___ a month? (win / earn)",
+       "a": "earn"
+      },
+      {
+       "q": "Everest is very ___. (tall / high)",
+       "a": "high"
+      },
+      {
+       "q": "___ the engine! (Begin / Start)",
+       "a": "Start"
+      },
+      {
+       "q": "I felt ___ without my friends. (alone / lonely)",
+       "a": "lonely"
+      },
+      {
+       "q": "We ___ never eat out. (nearly / almost)",
+       "a": "almost"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Слова, що міняють зміст у множині",
+   "level": "B1",
+   "summary": "Glass, a glass, glasses.",
+   "paragraphs": [
+    "Деякі іменники незлічувані як матеріал чи поняття, а злічувані як річ: iron залізо, an iron праска."
+   ],
+   "table": {
+    "head": [
+     "Незлічуване",
+     "Злічуване",
+     "Зміст"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "glass",
+      "a glass, glasses",
+      "скло; склянка, окуляри"
+     ],
+     [
+      "iron",
+      "an iron",
+      "залізо; праска"
+     ],
+     [
+      "paper",
+      "a paper",
+      "папір; газета, стаття"
+     ],
+     [
+      "hair",
+      "a hair",
+      "волосся; волосина"
+     ],
+     [
+      "work",
+      "a work",
+      "праця; твір"
+     ],
+     [
+      "time",
+      "a time, times",
+      "час; раз"
+     ],
+     [
+      "experience",
+      "an experience",
+      "досвід; пригода"
+     ],
+     [
+      "wood",
+      "a wood",
+      "дерево; лісок"
+     ],
+     [
+      "chicken",
+      "a chicken",
+      "курятина; курка"
+     ],
+     [
+      "light",
+      "a light",
+      "світло; лампа"
+     ],
+     [
+      "room",
+      "a room",
+      "місце; кімната"
+     ],
+     [
+      "business",
+      "a business",
+      "справи; фірма"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Is there room for one more?",
+     "Є місце ще для одного?"
+    ],
+    [
+     "There's a hair in my soup!",
+     "У моєму супі волосина!"
+    ],
+    [
+     "I've been there three times.",
+     "Я був там тричі."
+    ],
+    [
+     "This job needs experience.",
+     "Для цієї роботи потрібен досвід."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Чи потрібен артикль a / an? Напишіть a, an або нічого (0).",
+     "items": [
+      {
+       "q": "We saw ___ chicken in the yard.",
+       "a": "a"
+      },
+      {
+       "q": "I like ___ chicken with rice.",
+       "a": "0"
+      },
+      {
+       "q": "Be careful, it's made of ___ glass.",
+       "a": "0"
+      },
+      {
+       "q": "Can you lend me ___ iron?",
+       "a": "an"
+      },
+      {
+       "q": "Her trip to India was ___ amazing experience.",
+       "a": "an"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Частини мови від одного слова",
+   "level": "B1",
+   "summary": "Success, succeed, successful, successfully.",
+   "paragraphs": [
+    "Слова вчать родинами: іменник, дієслово, прикметник, прислівник. Наголос іноді пересувається: ECOnomy, ecoNOMic."
+   ],
+   "table": {
+    "head": [
+     "Іменник",
+     "Дієслово",
+     "Прикметник",
+     "Зміст"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "success",
+      "succeed",
+      "successful",
+      "успіх"
+     ],
+     [
+      "beauty",
+      "beautify",
+      "beautiful",
+      "краса"
+     ],
+     [
+      "danger",
+      "endanger",
+      "dangerous",
+      "небезпека"
+     ],
+     [
+      "decision",
+      "decide",
+      "decisive",
+      "рішення"
+     ],
+     [
+      "difference",
+      "differ",
+      "different",
+      "різниця"
+     ],
+     [
+      "health",
+      "heal",
+      "healthy",
+      "здоров'я"
+     ],
+     [
+      "strength",
+      "strengthen",
+      "strong",
+      "сила"
+     ],
+     [
+      "width",
+      "widen",
+      "wide",
+      "ширина"
+     ],
+     [
+      "knowledge",
+      "know",
+      "knowledgeable",
+      "знання"
+     ],
+     [
+      "belief",
+      "believe",
+      "believable",
+      "віра"
+     ],
+     [
+      "variety",
+      "vary",
+      "various",
+      "різноманіття"
+     ],
+     [
+      "explanation",
+      "explain",
+      "explanatory",
+      "пояснення"
+     ],
+     [
+      "creation",
+      "create",
+      "creative",
+      "створення"
+     ],
+     [
+      "product",
+      "produce",
+      "productive",
+      "виріб"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The show was a great success.",
+     "Вистава мала великий успіх."
+    ],
+    [
+     "They're widening the road.",
+     "Дорогу розширюють."
+    ],
+    [
+     "Prices vary from store to store.",
+     "Ціни різняться від крамниці до крамниці."
+    ],
+    [
+     "She's very knowledgeable about art.",
+     "Вона дуже обізнана в мистецтві."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово в потрібній формі.",
+     "items": [
+      {
+       "q": "It was a hard ___. (decide)",
+       "a": "decision"
+      },
+      {
+       "q": "He ___ in business. (success, минулий час)",
+       "a": "succeeded"
+      },
+      {
+       "q": "Exercise ___ your back. (strong)",
+       "a": "strengthens"
+      },
+      {
+       "q": "What's the ___ of the river? (wide)",
+       "a": "width"
+      },
+      {
+       "q": "She's a very ___ child. (create)",
+       "a": "creative"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Освіта: університет",
    "level": "B2",
    "summary": "Лекції, диплом, стипендія.",
@@ -65651,179 +67539,6 @@
       {
        "q": "ручний",
        "a": "tame"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Рухи тіла та погляди",
-   "level": "B2",
-   "summary": "Stare, whisper, nod.",
-   "paragraphs": [
-    "Замість look можна сказати точніше: stare витріщатися, glance кинути погляд, peep підглядати. Так само walk: stroll, limp, march."
-   ],
-   "table": {
-    "head": [
-     "Англійською",
-     "Українською"
-    ],
-    "lang_columns": [
-     0
-    ],
-    "rows": [
-     [
-      "to stare",
-      "витріщатися"
-     ],
-     [
-      "to glance",
-      "кинути погляд"
-     ],
-     [
-      "to peep",
-      "підглядати"
-     ],
-     [
-      "to blink",
-      "кліпати"
-     ],
-     [
-      "to nod",
-      "кивати"
-     ],
-     [
-      "to shake your head",
-      "похитати головою"
-     ],
-     [
-      "to shrug",
-      "знизати плечима"
-     ],
-     [
-      "to frown",
-      "хмуритися"
-     ],
-     [
-      "to yawn",
-      "позіхати"
-     ],
-     [
-      "to sigh",
-      "зітхати"
-     ],
-     [
-      "to whisper",
-      "шепотіти"
-     ],
-     [
-      "to scream",
-      "верещати"
-     ],
-     [
-      "to giggle",
-      "хихотіти"
-     ],
-     [
-      "to stroll",
-      "прогулюватися"
-     ],
-     [
-      "to limp",
-      "кульгати"
-     ],
-     [
-      "to tiptoe",
-      "іти навшпиньки"
-     ],
-     [
-      "to stumble",
-      "спіткнутися"
-     ],
-     [
-      "to kneel",
-      "стояти навколішки"
-     ],
-     [
-      "to wave",
-      "махати рукою"
-     ],
-     [
-      "to clap",
-      "плескати"
-     ]
-    ]
-   },
-   "examples": [
-    [
-     "It's rude to stare at people.",
-     "Витріщатися на людей неввічливо."
-    ],
-    [
-     "He shrugged and said nothing.",
-     "Він знизав плечима й нічого не сказав."
-    ],
-    [
-     "She waved to us from the train.",
-     "Вона помахала нам із поїзда."
-    ],
-    [
-     "I tiptoed past the baby's room.",
-     "Я навшпиньки пройшов повз дитячу."
-    ]
-   ],
-   "exercises": [
-    {
-     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
-     "items": [
-      {
-       "q": "You ___ a lot. Go to bed!",
-       "a": "yawn / are yawning"
-      },
-      {
-       "q": "Speak quietly. ___!",
-       "a": "Whisper"
-      },
-      {
-       "q": "He ___ because his foot hurt.",
-       "a": "limped"
-      },
-      {
-       "q": "The girls at the back couldn't stop ___.",
-       "a": "giggling"
-      },
-      {
-       "q": "She ___ at her watch and left.",
-       "a": "glanced"
-      }
-     ]
-    },
-    {
-     "instruction": "Перекладіть англійською.",
-     "items": [
-      {
-       "q": "кинути погляд",
-       "a": "to glance"
-      },
-      {
-       "q": "похитати головою",
-       "a": "to shake your head"
-      },
-      {
-       "q": "позіхати",
-       "a": "to yawn"
-      },
-      {
-       "q": "верещати",
-       "a": "to scream"
-      },
-      {
-       "q": "іти навшпиньки",
-       "a": "to tiptoe"
-      },
-      {
-       "q": "махати рукою",
-       "a": "to wave"
       }
      ]
     }
@@ -100826,6 +102541,4803 @@
    ]
   },
   {
+   "title": "Щойно згадане: this, such, the former",
+   "level": "B2",
+   "summary": "Слова, що відсилають назад.",
+   "paragraphs": [
+    "Щоб не повторювати, англійці кажуть this problem, this issue, such a situation. Слово після this узагальнює все попереднє речення."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "this problem",
+      "ця проблема"
+     ],
+     [
+      "this issue",
+      "це питання"
+     ],
+     [
+      "this situation",
+      "ця ситуація"
+     ],
+     [
+      "such cases",
+      "такі випадки"
+     ],
+     [
+      "the former",
+      "перший зі згаданих"
+     ],
+     [
+      "the latter",
+      "другий зі згаданих"
+     ],
+     [
+      "the above",
+      "згадане вище"
+     ],
+     [
+      "the following",
+      "наведене нижче"
+     ],
+     [
+      "the same",
+      "те саме"
+     ],
+     [
+      "this approach",
+      "цей підхід"
+     ],
+     [
+      "this claim",
+      "це твердження"
+     ],
+     [
+      "these factors",
+      "ці чинники"
+     ],
+     [
+      "in this way",
+      "у такий спосіб"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Rents are rising. This problem affects students most.",
+     "Оренда дорожчає. Ця проблема найбільше зачіпає студентів."
+    ],
+    [
+     "We have tea and coffee. The latter is stronger.",
+     "Є чай і кава. Друга міцніша."
+    ],
+    [
+     "Please bring the following: a pen, paper and a ruler.",
+     "Принесіть, будь ласка, таке: ручку, папір і лінійку."
+    ],
+    [
+     "Doctors are often tired. In such cases, mistakes happen.",
+     "Лікарі часто втомлені. У таких випадках трапляються помилки."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Cats and dogs make good pets, but ___ need more walks. (другі)",
+       "a": "the latter"
+      },
+      {
+       "q": "Bus and train both go there, ___ is cheaper. (перший)",
+       "a": "the former"
+      },
+      {
+       "q": "Some say sugar is harmless. ___ is false.",
+       "a": "This claim"
+      },
+      {
+       "q": "Read ___ carefully: no phones, no food.",
+       "a": "the following"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "це питання",
+       "a": "this issue"
+      },
+      {
+       "q": "такі випадки",
+       "a": "such cases"
+      },
+      {
+       "q": "другий зі згаданих",
+       "a": "the latter"
+      },
+      {
+       "q": "наведене нижче",
+       "a": "the following"
+      },
+      {
+       "q": "цей підхід",
+       "a": "this approach"
+      },
+      {
+       "q": "ці чинники",
+       "a": "these factors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Додаємо думку: moreover, besides",
+   "level": "B2",
+   "summary": "Крім того, ба більше.",
+   "paragraphs": [
+    "Besides і what's more розмовні, moreover та furthermore для письма. As well as і apart from після себе мають іменник або -ing."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "in addition",
+      "на додачу"
+     ],
+     [
+      "moreover",
+      "ба більше"
+     ],
+     [
+      "furthermore",
+      "крім того (офіційно)"
+     ],
+     [
+      "besides",
+      "до того ж"
+     ],
+     [
+      "what's more",
+      "ба більше (розм.)"
+     ],
+     [
+      "as well as",
+      "так само, як і"
+     ],
+     [
+      "apart from",
+      "крім"
+     ],
+     [
+      "also",
+      "також"
+     ],
+     [
+      "too",
+      "теж"
+     ],
+     [
+      "likewise",
+      "так само"
+     ],
+     [
+      "on top of that",
+      "понад те"
+     ],
+     [
+      "not to mention",
+      "не кажучи вже про"
+     ],
+     [
+      "and so on",
+      "і так далі"
+     ],
+     [
+      "plus",
+      "ще й"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The hotel was dirty. On top of that, it was expensive.",
+     "Готель був брудний. Понад те, ще й дорогий."
+    ],
+    [
+     "Besides, I'm tired.",
+     "До того ж я втомлений."
+    ],
+    [
+     "She speaks Greek as well as Turkish.",
+     "Вона говорить грецькою, а також турецькою."
+    ],
+    [
+     "The trip costs a lot, not to mention the time.",
+     "Поїздка дорого коштує, не кажучи вже про час."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Виберіть слово.",
+     "items": [
+      {
+       "q": "I don't want to go. ___, it's raining. (Besides / As well as)",
+       "a": "Besides"
+      },
+      {
+       "q": "___ cooking, he does all the shopping. (Moreover / As well as)",
+       "a": "As well as"
+      },
+      {
+       "q": "The report is long. ___, it is unclear. (офіційно)",
+       "a": "Furthermore / Moreover"
+      },
+      {
+       "q": "Everyone came ___ Tom. (apart from / likewise)",
+       "a": "apart from"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "ба більше",
+       "a": "moreover"
+      },
+      {
+       "q": "до того ж",
+       "a": "besides"
+      },
+      {
+       "q": "так само, як і",
+       "a": "as well as"
+      },
+      {
+       "q": "теж",
+       "a": "too"
+      },
+      {
+       "q": "понад те",
+       "a": "on top of that"
+      },
+      {
+       "q": "і так далі",
+       "a": "and so on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Умова: provided that, as long as",
+   "level": "B2",
+   "summary": "Не лише if.",
+   "paragraphs": [
+    "If можна замінити точнішим словом: provided that за умови, що; as long as доки, якщо тільки; unless якщо не; whether or not хоч так, хоч ні."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "provided that",
+      "за умови, що"
+     ],
+     [
+      "as long as",
+      "якщо тільки"
+     ],
+     [
+      "unless",
+      "якщо не"
+     ],
+     [
+      "on condition that",
+      "за умови, що (офіційно)"
+     ],
+     [
+      "in case of",
+      "у разі"
+     ],
+     [
+      "otherwise",
+      "інакше"
+     ],
+     [
+      "whether or not",
+      "чи так, чи ні"
+     ],
+     [
+      "even if",
+      "навіть якщо"
+     ],
+     [
+      "only if",
+      "лише якщо"
+     ],
+     [
+      "if necessary",
+      "за потреби"
+     ],
+     [
+      "if possible",
+      "якщо можливо"
+     ],
+     [
+      "supposing",
+      "припустімо, що"
+     ],
+     [
+      "requirement",
+      "вимога"
+     ],
+     [
+      "prerequisite",
+      "передумова"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The dog can come as long as it doesn't bark.",
+     "Собака може піти з нами, якщо тільки не гавкатиме."
+    ],
+    [
+     "In case of fire, use the stairs.",
+     "У разі пожежі йдіть сходами."
+    ],
+    [
+     "Leave now, otherwise you'll be late.",
+     "Іди зараз, інакше спізнишся."
+    ],
+    [
+     "I'm going whether or not it rains.",
+     "Я піду, хоч дощитиме, хоч ні."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Take a taxi ___.",
+       "a": "if necessary"
+      },
+      {
+       "q": "I won't go ___ you come with me.",
+       "a": "unless"
+      },
+      {
+       "q": "Good English is a ___ for this job.",
+       "a": "prerequisite / requirement"
+      },
+      {
+       "q": "___ you won a million, what would you do?",
+       "a": "Supposing"
+      },
+      {
+       "q": "Wear a helmet, ___ you can't ride.",
+       "a": "otherwise"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "якщо тільки",
+       "a": "as long as"
+      },
+      {
+       "q": "за умови, що (офіційно)",
+       "a": "on condition that"
+      },
+      {
+       "q": "інакше",
+       "a": "otherwise"
+      },
+      {
+       "q": "лише якщо",
+       "a": "only if"
+      },
+      {
+       "q": "якщо можливо",
+       "a": "if possible"
+      },
+      {
+       "q": "вимога",
+       "a": "requirement"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Поступка: even so, mind you",
+   "level": "B2",
+   "summary": "Хоч і так, а проте.",
+   "paragraphs": [
+    "Визнати чужу думку й лишитися при своїй допомагають admittedly, even so, having said that. Вони пом'якшують суперечку."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "even so",
+      "і все ж"
+     ],
+     [
+      "admittedly",
+      "щоправда, мушу визнати"
+     ],
+     [
+      "having said that",
+      "хоч я це й сказав"
+     ],
+     [
+      "mind you",
+      "май на увазі, щоправда"
+     ],
+     [
+      "after all",
+      "зрештою"
+     ],
+     [
+      "all the same",
+      "усе одно"
+     ],
+     [
+      "still",
+      "проте"
+     ],
+     [
+      "that's all very well, but",
+      "це все добре, але"
+     ],
+     [
+      "on the other hand",
+      "з другого боку"
+     ],
+     [
+      "I accept that",
+      "я визнаю, що"
+     ],
+     [
+      "to acknowledge",
+      "визнавати"
+     ],
+     [
+      "to concede",
+      "поступитися в суперечці"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "It was raining. Even so, we had fun.",
+     "Падав дощ. І все ж нам було весело."
+    ],
+    [
+     "Don't be hard on him. After all, he's only six.",
+     "Не будь суворий до нього. Зрештою, йому лише шість."
+    ],
+    [
+     "The food was great. Mind you, it wasn't cheap.",
+     "Їжа була чудова. Щоправда, недешева."
+    ],
+    [
+     "That's all very well, but who will pay?",
+     "Це все добре, але хто платитиме?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "___, I made a mistake, but I fixed it.",
+       "a": "Admittedly"
+      },
+      {
+       "q": "I know you're busy. ___, please call your mother.",
+       "a": "All the same / Even so / Still"
+      },
+      {
+       "q": "Forgive her. ___, she's your sister.",
+       "a": "After all"
+      },
+      {
+       "q": "In the end the minister had to ___ that he was wrong.",
+       "a": "concede / acknowledge"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "щоправда, мушу визнати",
+       "a": "admittedly"
+      },
+      {
+       "q": "май на увазі, щоправда",
+       "a": "mind you"
+      },
+      {
+       "q": "усе одно",
+       "a": "all the same"
+      },
+      {
+       "q": "це все добре, але",
+       "a": "that's all very well, but"
+      },
+      {
+       "q": "я визнаю, що",
+       "a": "I accept that"
+      },
+      {
+       "q": "поступитися в суперечці",
+       "a": "to concede"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Мовлення без точних слів",
+   "level": "B2",
+   "summary": "Thingy, sort of, or something.",
+   "paragraphs": [
+    "Коли слово не згадується, англійці кажуть thingy або whatchamacallit. Sort of, kind of і or something пом'якшують будь-яку фразу."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "sort of, kind of",
+      "ніби, щось таке"
+     ],
+     [
+      "or something",
+      "чи щось таке"
+     ],
+     [
+      "and stuff",
+      "і всяке таке"
+     ],
+     [
+      "thingy",
+      "штукенція"
+     ],
+     [
+      "whatchamacallit",
+      "як його там"
+     ],
+     [
+      "whatsit",
+      "ця, як її"
+     ],
+     [
+      "what's-his-name",
+      "як там його звати"
+     ],
+     [
+      "more or less",
+      "більш-менш"
+     ],
+     [
+      "roughly",
+      "приблизно"
+     ],
+     [
+      "-ish",
+      "десь так"
+     ],
+     [
+      "umpteen",
+      "казна-скільки"
+     ],
+     [
+      "a couple of",
+      "кілька"
+     ],
+     [
+      "a bit of a",
+      "трохи"
+     ],
+     [
+      "or so",
+      "чи десь так"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Pass me that thingy, please.",
+     "Подай мені ту штукенцію."
+    ],
+    [
+     "Let's meet at sevenish.",
+     "Зустріньмося десь о сьомій."
+    ],
+    [
+     "I'm sort of tired.",
+     "Я ніби втомлений."
+    ],
+    [
+     "We need chairs, plates and stuff.",
+     "Нам треба стільці, тарілки і всяке таке."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "I've told you ___ times!",
+       "a": "umpteen"
+      },
+      {
+       "q": "It'll take an hour ___.",
+       "a": "or so"
+      },
+      {
+       "q": "I met ___ from the bank, the tall one.",
+       "a": "what's-his-name"
+      },
+      {
+       "q": "Is he a teacher ___?",
+       "a": "or something"
+      },
+      {
+       "q": "I'll stay ___ days, two or three.",
+       "a": "a couple of"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "чи щось таке",
+       "a": "or something"
+      },
+      {
+       "q": "штукенція",
+       "a": "thingy"
+      },
+      {
+       "q": "ця, як її",
+       "a": "whatsit"
+      },
+      {
+       "q": "приблизно",
+       "a": "roughly"
+      },
+      {
+       "q": "казна-скільки",
+       "a": "umpteen"
+      },
+      {
+       "q": "трохи",
+       "a": "a bit of a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Обіцянки й парі",
+   "level": "B2",
+   "summary": "I bet, give your word, swear.",
+   "paragraphs": [
+    "I bet you ... означає «б'юся об заклад», а розмовне I bet! «ще б пак». Обіцянку give, make, keep або break."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to promise",
+      "обіцяти"
+     ],
+     [
+      "to give your word",
+      "дати слово"
+     ],
+     [
+      "to swear",
+      "клястися"
+     ],
+     [
+      "to keep your word",
+      "дотримати слова"
+     ],
+     [
+      "to go back on your word",
+      "не дотримати слова"
+     ],
+     [
+      "to bet",
+      "битися об заклад"
+     ],
+     [
+      "bet",
+      "парі"
+     ],
+     [
+      "to win a bet",
+      "виграти парі"
+     ],
+     [
+      "to pledge",
+      "урочисто обіцяти"
+     ],
+     [
+      "to vow",
+      "дати обітницю"
+     ],
+     [
+      "to guarantee",
+      "гарантувати"
+     ],
+     [
+      "resolution",
+      "новорічна обіцянка собі"
+     ],
+     [
+      "empty promise",
+      "порожня обіцянка"
+     ],
+     [
+      "I swear!",
+      "Клянуся!"
+     ],
+     [
+      "You're on!",
+      "Згода, б'ємося об заклад!"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I give you my word.",
+     "Даю тобі слово."
+    ],
+    [
+     "I bet you can't eat ten of these.",
+     "Б'юся об заклад, ти не з'їси десяти таких."
+    ],
+    [
+     "My New Year's resolution is to read more.",
+     "Моя новорічна обіцянка: більше читати."
+    ],
+    [
+     "I'll race you for five dollars! You're on!",
+     "Біжімо наввипередки на п'ять доларів! Згода!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Politicians love ___.",
+       "a": "empty promises"
+      },
+      {
+       "q": "I didn't take it, I ___!",
+       "a": "swear"
+      },
+      {
+       "q": "They ___ $1,000 to the hospital.",
+       "a": "pledged"
+      },
+      {
+       "q": "He said he'd help and then he ___.",
+       "a": "went back on his word"
+      },
+      {
+       "q": "She ___ and I had to pay her $10.",
+       "a": "won the bet"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "дати слово",
+       "a": "to give your word"
+      },
+      {
+       "q": "дотримати слова",
+       "a": "to keep your word"
+      },
+      {
+       "q": "парі",
+       "a": "bet"
+      },
+      {
+       "q": "урочисто обіцяти",
+       "a": "to pledge"
+      },
+      {
+       "q": "новорічна обіцянка собі",
+       "a": "resolution"
+      },
+      {
+       "q": "Клянуся!",
+       "a": "I swear!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Жаль і примирення",
+   "level": "B2",
+   "summary": "Make it up to, let bygones be bygones.",
+   "paragraphs": [
+    "Regret doing шкодувати про зроблене, regret to say з жалем повідомляти. Apologize to someone for something."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to apologize for",
+      "вибачитися за"
+     ],
+     [
+      "to regret",
+      "шкодувати"
+     ],
+     [
+      "remorse",
+      "каяття"
+     ],
+     [
+      "guilt",
+      "провина"
+     ],
+     [
+      "to forgive",
+      "пробачити"
+     ],
+     [
+      "to make up with",
+      "помиритися з"
+     ],
+     [
+      "to make it up to",
+      "загладити провину перед"
+     ],
+     [
+      "to accept an apology",
+      "прийняти вибачення"
+     ],
+     [
+      "to bury the hatchet",
+      "закопати сокиру війни"
+     ],
+     [
+      "to let bygones be bygones",
+      "хто старе спом'яне"
+     ],
+     [
+      "I take it back.",
+      "Беру свої слова назад."
+     ],
+     [
+      "No hard feelings.",
+      "Без образ."
+     ],
+     [
+      "to hold a grudge",
+      "тримати образу"
+     ],
+     [
+      "If only",
+      "Якби ж то"
+     ],
+     [
+      "in hindsight",
+      "тепер, коли все відомо"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I apologized to her for being rude.",
+     "Я вибачився перед нею за грубість."
+    ],
+    [
+     "I'm sorry I missed your party. I'll make it up to you.",
+     "Вибач, що пропустив твою вечірку. Я це загладжу."
+    ],
+    [
+     "If only I had listened!",
+     "Якби ж я послухав!"
+    ],
+    [
+     "No hard feelings?",
+     "Без образ?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "He still isn't talking to me. He ___.",
+       "a": "holds a grudge / is holding a grudge"
+      },
+      {
+       "q": "I called you a liar. I'm sorry, ___.",
+       "a": "I take it back"
+      },
+      {
+       "q": "The killer showed no ___.",
+       "a": "remorse"
+      },
+      {
+       "q": "___, it was a bad idea to buy that car.",
+       "a": "In hindsight"
+      },
+      {
+       "q": "After ten years the two brothers ___.",
+       "a": "buried the hatchet"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "шкодувати",
+       "a": "to regret"
+      },
+      {
+       "q": "провина",
+       "a": "guilt"
+      },
+      {
+       "q": "загладити провину перед",
+       "a": "to make it up to"
+      },
+      {
+       "q": "закопати сокиру війни",
+       "a": "to bury the hatchet"
+      },
+      {
+       "q": "Без образ.",
+       "a": "No hard feelings."
+      },
+      {
+       "q": "Якби ж то",
+       "a": "If only"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Спогади про минуле",
+   "level": "B2",
+   "summary": "Those were the days, back then.",
+   "paragraphs": [
+    "Nostalgia туга за минулим. Used to і would розповідають, як було колись: We would swim every day."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to reminisce about",
+      "згадувати"
+     ],
+     [
+      "nostalgia",
+      "туга за минулим"
+     ],
+     [
+      "the good old days",
+      "старі добрі часи"
+     ],
+     [
+      "Those were the days!",
+      "Були ж часи!"
+     ],
+     [
+      "back then",
+      "тоді, у ті часи"
+     ],
+     [
+      "when I was your age",
+      "коли я був у твоєму віці"
+     ],
+     [
+      "as far as I remember",
+      "наскільки я пам'ятаю"
+     ],
+     [
+      "I'll never forget",
+      "ніколи не забуду"
+     ],
+     [
+      "childhood memory",
+      "дитячий спогад"
+     ],
+     [
+      "to recall",
+      "пригадувати"
+     ],
+     [
+      "vivid memory",
+      "яскравий спогад"
+     ],
+     [
+      "to lose track of time",
+      "утратити лік часу"
+     ],
+     [
+      "Time flies.",
+      "Час летить."
+     ],
+     [
+      "it seems like yesterday",
+      "наче вчора було"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "They sat and reminisced about school.",
+     "Вони сиділи й згадували школу."
+    ],
+    [
+     "Back then nobody had a phone.",
+     "Тоді ні в кого не було телефона."
+    ],
+    [
+     "Ten years already? It seems like yesterday.",
+     "Уже десять років? Наче вчора було."
+    ],
+    [
+     "I'll never forget that summer.",
+     "Ніколи не забуду того літа."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "___, we walked to school in the snow!",
+       "a": "When I was your age"
+      },
+      {
+       "q": "Old songs fill me with ___.",
+       "a": "nostalgia"
+      },
+      {
+       "q": "I have a ___ of the fire: the light, the smell.",
+       "a": "vivid memory"
+      },
+      {
+       "q": "You were a baby, and now you're getting married! ___.",
+       "a": "Time flies"
+      },
+      {
+       "q": "The witness couldn't ___ the color of the car.",
+       "a": "recall"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "туга за минулим",
+       "a": "nostalgia"
+      },
+      {
+       "q": "Були ж часи!",
+       "a": "Those were the days!"
+      },
+      {
+       "q": "коли я був у твоєму віці",
+       "a": "when I was your age"
+      },
+      {
+       "q": "дитячий спогад",
+       "a": "childhood memory"
+      },
+      {
+       "q": "яскравий спогад",
+       "a": "vivid memory"
+      },
+      {
+       "q": "Час летить.",
+       "a": "Time flies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Митниця й поліція",
+   "level": "B2",
+   "summary": "Customs, passport control, search.",
+   "paragraphs": [
+    "Declare goods заявити товари на митниці, duty-free без мита. Officer звертання до поліцейського в США."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "customs",
+      "митниця"
+     ],
+     [
+      "customs officer",
+      "митник"
+     ],
+     [
+      "to declare",
+      "задекларувати"
+     ],
+     [
+      "nothing to declare",
+      "нічого декларувати"
+     ],
+     [
+      "duty",
+      "мито"
+     ],
+     [
+      "duty-free",
+      "безмитний"
+     ],
+     [
+      "passport control",
+      "паспортний контроль"
+     ],
+     [
+      "visa",
+      "віза"
+     ],
+     [
+      "landing card",
+      "міграційна картка"
+     ],
+     [
+      "to smuggle",
+      "провозити контрабандою"
+     ],
+     [
+      "to search",
+      "обшукати"
+     ],
+     [
+      "search warrant",
+      "ордер на обшук"
+     ],
+     [
+      "to stop and question",
+      "зупинити й розпитати"
+     ],
+     [
+      "police officer",
+      "поліцейський"
+     ],
+     [
+      "plain-clothes",
+      "у цивільному"
+     ],
+     [
+      "traffic police",
+      "дорожня поліція"
+     ],
+     [
+      "speed camera",
+      "камера швидкості"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Do you have anything to declare?",
+     "Чи маєте що задекларувати?"
+    ],
+    [
+     "They searched our bags at customs.",
+     "На митниці обшукали наші сумки."
+    ],
+    [
+     "He was caught smuggling cigarettes.",
+     "Його спіймали на контрабанді цигарок."
+    ],
+    [
+     "The speed camera flashed.",
+     "Камера швидкості блимнула."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The police can't enter without a ___.",
+       "a": "search warrant"
+      },
+      {
+       "q": "I bought perfume in the ___ shop.",
+       "a": "duty-free"
+      },
+      {
+       "q": "Two ___ officers were standing in the crowd.",
+       "a": "plain-clothes"
+      },
+      {
+       "q": "You must pay ___ on more than two bottles.",
+       "a": "duty"
+      },
+      {
+       "q": "Do Ukrainians need a ___ to go there?",
+       "a": "visa"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "митник",
+       "a": "customs officer"
+      },
+      {
+       "q": "мито",
+       "a": "duty"
+      },
+      {
+       "q": "віза",
+       "a": "visa"
+      },
+      {
+       "q": "провозити контрабандою",
+       "a": "to smuggle"
+      },
+      {
+       "q": "зупинити й розпитати",
+       "a": "to stop and question"
+      },
+      {
+       "q": "дорожня поліція",
+       "a": "traffic police"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Папери й установи",
+   "level": "B2",
+   "summary": "Fill in, deadline, permit.",
+   "paragraphs": [
+    "Red tape «червона стрічка» означає паперову тяганину. Fill in і fill out a form заповнити бланк, sign підписати."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "form",
+      "бланк"
+     ],
+     [
+      "to fill out",
+      "заповнити"
+     ],
+     [
+      "block capitals",
+      "друковані великі літери"
+     ],
+     [
+      "signature",
+      "підпис"
+     ],
+     [
+      "date of birth",
+      "дата народження"
+     ],
+     [
+      "maiden name",
+      "дівоче прізвище"
+     ],
+     [
+      "marital status",
+      "сімейний стан"
+     ],
+     [
+      "to apply for",
+      "подавати заяву на"
+     ],
+     [
+      "permit",
+      "дозвіл"
+     ],
+     [
+      "ID card",
+      "посвідчення особи"
+     ],
+     [
+      "birth certificate",
+      "свідоцтво про народження"
+     ],
+     [
+      "to renew",
+      "поновити"
+     ],
+     [
+      "to stamp",
+      "поставити печатку"
+     ],
+     [
+      "in triplicate",
+      "у трьох примірниках"
+     ],
+     [
+      "red tape",
+      "паперова тяганина"
+     ],
+     [
+      "civil servant",
+      "державний службовець"
+     ],
+     [
+      "to be processed",
+      "розглядатися"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Fill out this form in block capitals.",
+     "Заповніть цей бланк друкованими літерами."
+    ],
+    [
+     "I have to renew my passport.",
+     "Мені треба поновити паспорт."
+    ],
+    [
+     "Your application is being processed.",
+     "Вашу заяву розглядають."
+    ],
+    [
+     "There's too much red tape here.",
+     "Тут забагато паперової тяганини."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Single, married, divorced: write your ___.",
+       "a": "marital status"
+      },
+      {
+       "q": "Her ___ was Smith, now she's Mrs. Brown.",
+       "a": "maiden name"
+      },
+      {
+       "q": "You need a work ___ to have a job there.",
+       "a": "permit"
+      },
+      {
+       "q": "Without your ___ this letter means nothing.",
+       "a": "signature"
+      },
+      {
+       "q": "The ___ shows when and where you were born.",
+       "a": "birth certificate"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "заповнити",
+       "a": "to fill out"
+      },
+      {
+       "q": "дата народження",
+       "a": "date of birth"
+      },
+      {
+       "q": "подавати заяву на",
+       "a": "to apply for"
+      },
+      {
+       "q": "посвідчення особи",
+       "a": "ID card"
+      },
+      {
+       "q": "поставити печатку",
+       "a": "to stamp"
+      },
+      {
+       "q": "державний службовець",
+       "a": "civil servant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Галузі промисловості",
+   "level": "B2",
+   "summary": "Manufacturing, mining, tourism.",
+   "paragraphs": [
+    "Industry і промисловість, і будь-яка галузь: the film industry. Service industry сфера послуг."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "industry",
+      "промисловість, галузь"
+     ],
+     [
+      "manufacturing",
+      "виробництво"
+     ],
+     [
+      "agriculture",
+      "сільське господарство"
+     ],
+     [
+      "mining",
+      "видобування"
+     ],
+     [
+      "construction",
+      "будівництво"
+     ],
+     [
+      "textiles",
+      "текстильна промисловість"
+     ],
+     [
+      "shipbuilding",
+      "суднобудування"
+     ],
+     [
+      "car industry",
+      "автомобільна промисловість"
+     ],
+     [
+      "pharmaceuticals",
+      "фармацевтика"
+     ],
+     [
+      "tourism",
+      "туризм"
+     ],
+     [
+      "hospitality",
+      "готелі й ресторани"
+     ],
+     [
+      "fishing",
+      "рибальство"
+     ],
+     [
+      "forestry",
+      "лісництво"
+     ],
+     [
+      "service sector",
+      "сфера послуг"
+     ],
+     [
+      "heavy industry",
+      "важка промисловість"
+     ],
+     [
+      "raw materials",
+      "сировина"
+     ],
+     [
+      "to export",
+      "вивозити"
+     ],
+     [
+      "to import",
+      "ввозити"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The region lives on tourism.",
+     "Регіон живе з туризму."
+    ],
+    [
+     "Most people work in the service sector.",
+     "Більшість людей працює у сфері послуг."
+    ],
+    [
+     "The country exports wheat.",
+     "Країна вивозить пшеницю."
+    ],
+    [
+     "Mining is dangerous work.",
+     "Видобування небезпечна робота."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Hotels and restaurants are part of the ___ industry.",
+       "a": "hospitality"
+      },
+      {
+       "q": "Coal, wood and cotton are ___.",
+       "a": "raw materials"
+      },
+      {
+       "q": "Making medicines is called ___.",
+       "a": "pharmaceuticals"
+      },
+      {
+       "q": "Growing food is called ___.",
+       "a": "agriculture"
+      },
+      {
+       "q": "Steel and ships belong to ___.",
+       "a": "heavy industry"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "виробництво",
+       "a": "manufacturing"
+      },
+      {
+       "q": "будівництво",
+       "a": "construction"
+      },
+      {
+       "q": "автомобільна промисловість",
+       "a": "car industry"
+      },
+      {
+       "q": "готелі й ресторани",
+       "a": "hospitality"
+      },
+      {
+       "q": "сфера послуг",
+       "a": "service sector"
+      },
+      {
+       "q": "вивозити",
+       "a": "to export"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Енергія: нафта, вітер, сонце",
+   "level": "B2",
+   "summary": "Fossil fuels, solar panel, power plant.",
+   "paragraphs": [
+    "Fossil fuels викопне паливо: coal, oil, gas. Renewable відновлювана енергія: wind, solar, hydro."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "fossil fuels",
+      "викопне паливо"
+     ],
+     [
+      "coal",
+      "вугілля"
+     ],
+     [
+      "oil",
+      "нафта"
+     ],
+     [
+      "natural gas",
+      "природний газ"
+     ],
+     [
+      "nuclear power",
+      "ядерна енергія"
+     ],
+     [
+      "power plant",
+      "електростанція"
+     ],
+     [
+      "solar panel",
+      "сонячна панель"
+     ],
+     [
+      "wind turbine",
+      "вітряк"
+     ],
+     [
+      "wind farm",
+      "вітрова електростанція"
+     ],
+     [
+      "hydroelectric dam",
+      "гребля електростанції"
+     ],
+     [
+      "tidal power",
+      "енергія припливів"
+     ],
+     [
+      "renewable energy",
+      "відновлювана енергія"
+     ],
+     [
+      "to generate",
+      "виробляти"
+     ],
+     [
+      "to run out",
+      "вичерпатися"
+     ],
+     [
+      "oil rig",
+      "нафтова платформа"
+     ],
+     [
+      "pipeline",
+      "трубопровід"
+     ],
+     [
+      "reactor",
+      "реактор"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "We have solar panels on the roof.",
+     "У нас на даху сонячні панелі."
+    ],
+    [
+     "Fossil fuels will run out one day.",
+     "Викопне паливо колись вичерпається."
+    ],
+    [
+     "The dam generates power for the whole city.",
+     "Гребля виробляє струм для всього міста."
+    ],
+    [
+     "The pipeline crosses three countries.",
+     "Трубопровід перетинає три країни."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Coal, oil and gas are ___.",
+       "a": "fossil fuels"
+      },
+      {
+       "q": "A hundred turbines in the sea form a ___.",
+       "a": "wind farm"
+      },
+      {
+       "q": "Men work for weeks on an ___ in the sea.",
+       "a": "oil rig"
+      },
+      {
+       "q": "The ___ was shut down after the accident at the nuclear plant.",
+       "a": "reactor"
+      },
+      {
+       "q": "Energy from the sea's rise and fall is ___.",
+       "a": "tidal power"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "вугілля",
+       "a": "coal"
+      },
+      {
+       "q": "ядерна енергія",
+       "a": "nuclear power"
+      },
+      {
+       "q": "вітряк",
+       "a": "wind turbine"
+      },
+      {
+       "q": "гребля електростанції",
+       "a": "hydroelectric dam"
+      },
+      {
+       "q": "виробляти",
+       "a": "to generate"
+      },
+      {
+       "q": "трубопровід",
+       "a": "pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Особисті гроші",
+   "level": "B2",
+   "summary": "Make ends meet, debt, savings.",
+   "paragraphs": [
+    "Make ends meet зводити кінці з кінцями, live beyond your means жити не за статками. Broke без грошей (розмовне)."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "income",
+      "дохід"
+     ],
+     [
+      "budget",
+      "бюджет"
+     ],
+     [
+      "to make ends meet",
+      "зводити кінці з кінцями"
+     ],
+     [
+      "to live beyond your means",
+      "жити не за статками"
+     ],
+     [
+      "to be broke",
+      "бути без копійки"
+     ],
+     [
+      "to be in debt",
+      "бути в боргах"
+     ],
+     [
+      "to pay back",
+      "повернути борг"
+     ],
+     [
+      "to save up for",
+      "відкладати на"
+     ],
+     [
+      "to cut back on",
+      "заощаджувати на"
+     ],
+     [
+      "to afford",
+      "дозволити собі"
+     ],
+     [
+      "pocket money, allowance",
+      "кишенькові гроші"
+     ],
+     [
+      "pension",
+      "пенсія"
+     ],
+     [
+      "bill",
+      "рахунок"
+     ],
+     [
+      "to waste money",
+      "тринькати гроші"
+     ],
+     [
+      "bargain",
+      "вигідна купівля"
+     ],
+     [
+      "rainy day",
+      "чорний день"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I can't afford a new car.",
+     "Я не можу дозволити собі нову машину."
+    ],
+    [
+     "We're saving up for a trip.",
+     "Ми відкладаємо на поїздку."
+    ],
+    [
+     "It's hard to make ends meet on one salary.",
+     "Важко зводити кінці з кінцями на одну зарплату."
+    ],
+    [
+     "Save something for a rainy day.",
+     "Відклади щось на чорний день."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Can you lend me ten dollars? I'm ___.",
+       "a": "broke"
+      },
+      {
+       "q": "A coat for twenty dollars? What a ___!",
+       "a": "bargain"
+      },
+      {
+       "q": "They have credit cards, two cars, no savings: they ___.",
+       "a": "live beyond their means"
+      },
+      {
+       "q": "Grandpa stopped working and lives on his ___.",
+       "a": "pension"
+      },
+      {
+       "q": "We must ___ eating out.",
+       "a": "cut back on"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "бюджет",
+       "a": "budget"
+      },
+      {
+       "q": "бути без копійки",
+       "a": "to be broke"
+      },
+      {
+       "q": "повернути борг",
+       "a": "to pay back"
+      },
+      {
+       "q": "дозволити собі",
+       "a": "to afford"
+      },
+      {
+       "q": "рахунок",
+       "a": "bill"
+      },
+      {
+       "q": "вигідна купівля",
+       "a": "bargain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Багатство й бідність",
+   "level": "B2",
+   "summary": "The haves and the have-nots.",
+   "paragraphs": [
+    "Wealthy, affluent, well-off нейтральні слова для «багатий», loaded розмовне. Poor м'якше замінюють на low-income, disadvantaged."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "wealthy",
+      "заможний"
+     ],
+     [
+      "affluent",
+      "багатий"
+     ],
+     [
+      "well-off",
+      "забезпечений"
+     ],
+     [
+      "badly off",
+      "незаможний"
+     ],
+     [
+      "poverty line",
+      "межа бідності"
+     ],
+     [
+      "homelessness",
+      "бездомність"
+     ],
+     [
+      "beggar",
+      "жебрак"
+     ],
+     [
+      "shelter",
+      "притулок"
+     ],
+     [
+      "food bank",
+      "банк їжі"
+     ],
+     [
+      "slum",
+      "нетрі"
+     ],
+     [
+      "welfare",
+      "соціальна допомога"
+     ],
+     [
+      "the gap between rich and poor",
+      "прірва між багатими й бідними"
+     ],
+     [
+      "to be deprived of",
+      "бути позбавленим"
+     ],
+     [
+      "the underprivileged",
+      "знедолені"
+     ],
+     [
+      "charity",
+      "доброчинність"
+     ],
+     [
+      "hardship",
+      "злидні, скрута"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Millions live below the poverty line.",
+     "Мільйони живуть за межею бідності."
+    ],
+    [
+     "Her parents are quite well-off.",
+     "Її батьки доволі забезпечені."
+    ],
+    [
+     "The gap between rich and poor is growing.",
+     "Прірва між багатими й бідними росте."
+    ],
+    [
+     "The family lives on welfare.",
+     "Родина живе на соціальну допомогу."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "In winter the ___ is full of people without homes.",
+       "a": "shelter"
+      },
+      {
+       "q": "The ___ gives free groceries to families.",
+       "a": "food bank"
+      },
+      {
+       "q": "He grew up in a ___ without running water.",
+       "a": "slum"
+      },
+      {
+       "q": "A ___ on the corner asked us for change.",
+       "a": "beggar"
+      },
+      {
+       "q": "This is an ___ area with big villas.",
+       "a": "affluent"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "багатий",
+       "a": "affluent"
+      },
+      {
+       "q": "межа бідності",
+       "a": "poverty line"
+      },
+      {
+       "q": "жебрак",
+       "a": "beggar"
+      },
+      {
+       "q": "нетрі",
+       "a": "slum"
+      },
+      {
+       "q": "бути позбавленим",
+       "a": "to be deprived of"
+      },
+      {
+       "q": "доброчинність",
+       "a": "charity"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Міжнародна політика",
+   "level": "B2",
+   "summary": "Ally, border, summit.",
+   "paragraphs": [
+    "Foreign policy зовнішня політика, foreign minister міністр закордонних справ (у США secretary of state)."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "foreign policy",
+      "зовнішня політика"
+     ],
+     [
+      "embassy",
+      "посольство"
+     ],
+     [
+      "ambassador",
+      "посол"
+     ],
+     [
+      "diplomat",
+      "дипломат"
+     ],
+     [
+      "ally",
+      "союзник"
+     ],
+     [
+      "alliance",
+      "союз"
+     ],
+     [
+      "border",
+      "кордон"
+     ],
+     [
+      "summit",
+      "саміт"
+     ],
+     [
+      "negotiations",
+      "переговори"
+     ],
+     [
+      "treaty",
+      "договір"
+     ],
+     [
+      "neutral",
+      "нейтральний"
+     ],
+     [
+      "independence",
+      "незалежність"
+     ],
+     [
+      "republic",
+      "республіка"
+     ],
+     [
+      "federation",
+      "федерація"
+     ],
+     [
+      "to break off relations",
+      "розірвати стосунки"
+     ],
+     [
+      "to recognize",
+      "визнати (державу)"
+     ],
+     [
+      "superpower",
+      "наддержава"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The two leaders met at a summit in Geneva.",
+     "Два лідери зустрілися на саміті в Женеві."
+    ],
+    [
+     "Our embassy is in the old town.",
+     "Наше посольство у старому місті."
+    ],
+    [
+     "Switzerland stayed neutral.",
+     "Швейцарія лишилася нейтральною."
+    ],
+    [
+     "Ukraine declared independence in 1991.",
+     "Україна проголосила незалежність 1991 року."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "A friendly country is an ___.",
+       "a": "ally"
+      },
+      {
+       "q": "The ___ represents her country in Rome.",
+       "a": "ambassador"
+      },
+      {
+       "q": "Soldiers guard the ___.",
+       "a": "border"
+      },
+      {
+       "q": "After the attack they ___ with the neighboring state.",
+       "a": "broke off relations"
+      },
+      {
+       "q": "NATO is a military ___.",
+       "a": "alliance"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "посольство",
+       "a": "embassy"
+      },
+      {
+       "q": "союзник",
+       "a": "ally"
+      },
+      {
+       "q": "саміт",
+       "a": "summit"
+      },
+      {
+       "q": "договір",
+       "a": "treaty"
+      },
+      {
+       "q": "республіка",
+       "a": "republic"
+      },
+      {
+       "q": "визнати (державу)",
+       "a": "to recognize"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Жести й постава",
+   "level": "B2",
+   "summary": "Shrug, nod, cross your arms.",
+   "paragraphs": [
+    "Мова тіла body language. Nod кивнути «так», shake your head похитати головою «ні», shrug знизати плечима «не знаю»."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "body language",
+      "мова тіла"
+     ],
+     [
+      "to nod",
+      "кивнути"
+     ],
+     [
+      "to shake your head",
+      "похитати головою"
+     ],
+     [
+      "to shrug",
+      "знизати плечима"
+     ],
+     [
+      "to wave",
+      "махати рукою"
+     ],
+     [
+      "to point at",
+      "показувати пальцем на"
+     ],
+     [
+      "to clap",
+      "плескати"
+     ],
+     [
+      "to frown",
+      "супитися"
+     ],
+     [
+      "to raise your eyebrows",
+      "звести брови"
+     ],
+     [
+      "to cross your arms",
+      "схрестити руки"
+     ],
+     [
+      "to bite your nails",
+      "гризти нігті"
+     ],
+     [
+      "to wink",
+      "підморгнути"
+     ],
+     [
+      "to blink",
+      "кліпати"
+     ],
+     [
+      "to blush",
+      "зашарітися"
+     ],
+     [
+      "to tremble",
+      "тремтіти"
+     ],
+     [
+      "to fold",
+      "скласти"
+     ],
+     [
+      "thumbs up",
+      "великий палець угору"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "She nodded and smiled.",
+     "Вона кивнула й усміхнулася."
+    ],
+    [
+     "He shrugged and walked away.",
+     "Він знизав плечима й пішов."
+    ],
+    [
+     "Don't point at people!",
+     "Не показуй на людей пальцем!"
+    ],
+    [
+     "I blush when people look at me.",
+     "Я шаріюся, коли на мене дивляться."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "He ___ at me to show it was a joke.",
+       "a": "winked"
+      },
+      {
+       "q": "She ___ from the window as the car left.",
+       "a": "waved"
+      },
+      {
+       "q": "I asked \"Are you hungry?\" and he ___: no.",
+       "a": "shook his head"
+      },
+      {
+       "q": "The audience stood up and ___.",
+       "a": "clapped"
+      },
+      {
+       "q": "His hands were ___ with cold.",
+       "a": "trembling"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "кивнути",
+       "a": "to nod"
+      },
+      {
+       "q": "махати рукою",
+       "a": "to wave"
+      },
+      {
+       "q": "супитися",
+       "a": "to frown"
+      },
+      {
+       "q": "схрестити руки",
+       "a": "to cross your arms"
+      },
+      {
+       "q": "кліпати",
+       "a": "to blink"
+      },
+      {
+       "q": "скласти",
+       "a": "to fold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Театр, балет, опера",
+   "level": "B2",
+   "summary": "Rehearsal, stage, curtain call.",
+   "paragraphs": [
+    "Play п'єса, а performance одна вистава. Актор on stage на сцені, а backstage за лаштунками."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "play",
+      "п'єса"
+     ],
+     [
+      "performance",
+      "вистава"
+     ],
+     [
+      "stage",
+      "сцена"
+     ],
+     [
+      "audience",
+      "глядачі"
+     ],
+     [
+      "rehearsal",
+      "репетиція"
+     ],
+     [
+      "director",
+      "режисер"
+     ],
+     [
+      "playwright",
+      "драматург"
+     ],
+     [
+      "costume",
+      "костюм"
+     ],
+     [
+      "set",
+      "декорації"
+     ],
+     [
+      "opera",
+      "опера"
+     ],
+     [
+      "ballet",
+      "балет"
+     ],
+     [
+      "orchestra",
+      "оркестр"
+     ],
+     [
+      "conductor",
+      "диригент"
+     ],
+     [
+      "opening night",
+      "прем'єра"
+     ],
+     [
+      "intermission",
+      "антракт"
+     ],
+     [
+      "review",
+      "рецензія"
+     ],
+     [
+      "box office",
+      "каса"
+     ],
+     [
+      "to be sold out",
+      "бути розпроданим"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The play got good reviews.",
+     "П'єса отримала добрі рецензії."
+    ],
+    [
+     "There's a fifteen-minute intermission.",
+     "Антракт триває п'ятнадцять хвилин."
+    ],
+    [
+     "All the performances are sold out.",
+     "Квитки на всі вистави розпродано."
+    ],
+    [
+     "The audience clapped for ten minutes.",
+     "Глядачі плескали десять хвилин."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Shakespeare was a great ___.",
+       "a": "playwright"
+      },
+      {
+       "q": "The ___ raised his stick and the orchestra began.",
+       "a": "conductor"
+      },
+      {
+       "q": "We have a ___ every evening before the first show.",
+       "a": "rehearsal"
+      },
+      {
+       "q": "Buy your tickets at the ___.",
+       "a": "box office"
+      },
+      {
+       "q": "The ___ showed a street in old Paris.",
+       "a": "set"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "вистава",
+       "a": "performance"
+      },
+      {
+       "q": "репетиція",
+       "a": "rehearsal"
+      },
+      {
+       "q": "костюм",
+       "a": "costume"
+      },
+      {
+       "q": "балет",
+       "a": "ballet"
+      },
+      {
+       "q": "прем'єра",
+       "a": "opening night"
+      },
+      {
+       "q": "каса",
+       "a": "box office"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Туризм: рекламні слова",
+   "level": "B2",
+   "summary": "Unspoiled, breathtaking, off the beaten track.",
+   "paragraphs": [
+    "Брошури люблять перебільшення: breathtaking такий, що перехоплює подих, unspoiled незайманий, bustling жвавий."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "breathtaking",
+      "такий, що перехоплює подих"
+     ],
+     [
+      "unspoiled",
+      "незайманий"
+     ],
+     [
+      "picturesque",
+      "мальовничий"
+     ],
+     [
+      "secluded",
+      "відлюдний"
+     ],
+     [
+      "exotic",
+      "екзотичний"
+     ],
+     [
+      "bustling",
+      "велелюдний, жвавий"
+     ],
+     [
+      "sun-drenched",
+      "залитий сонцем"
+     ],
+     [
+      "within easy reach of",
+      "недалеко від"
+     ],
+     [
+      "to boast",
+      "пишатися, мати"
+     ],
+     [
+      "a must-see",
+      "те, що треба побачити"
+     ],
+     [
+      "to get away from it all",
+      "утекти від усього"
+     ],
+     [
+      "guided tour",
+      "екскурсія з гідом"
+     ],
+     [
+      "package tour",
+      "тур «усе в одному»"
+     ],
+     [
+      "ecotourism",
+      "екотуризм"
+     ],
+     [
+      "peak season",
+      "гарячий сезон"
+     ],
+     [
+      "off-season",
+      "несезон"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The view from the top is breathtaking.",
+     "Краєвид згори перехоплює подих."
+    ],
+    [
+     "The town boasts three museums.",
+     "Місто пишається трьома музеями."
+    ],
+    [
+     "Prices are lower in the off-season.",
+     "Не в сезон ціни нижчі."
+    ],
+    [
+     "We wanted to get away from it all.",
+     "Ми хотіли втекти від усього."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Flight, hotel and meals in one price: a ___.",
+       "a": "package tour"
+      },
+      {
+       "q": "We found a ___ beach with nobody on it.",
+       "a": "secluded"
+      },
+      {
+       "q": "The castle is a ___ for every visitor.",
+       "a": "must-see"
+      },
+      {
+       "q": "August is ___, so book early.",
+       "a": "peak season"
+      },
+      {
+       "q": "The markets are ___ with people.",
+       "a": "bustling"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "незайманий",
+       "a": "unspoiled"
+      },
+      {
+       "q": "екзотичний",
+       "a": "exotic"
+      },
+      {
+       "q": "залитий сонцем",
+       "a": "sun-drenched"
+      },
+      {
+       "q": "те, що треба побачити",
+       "a": "a must-see"
+      },
+      {
+       "q": "тур «усе в одному»",
+       "a": "package tour"
+      },
+      {
+       "q": "гарячий сезон",
+       "a": "peak season"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Англійська як мова світу",
+   "level": "B2",
+   "summary": "Native speaker, accent, bilingual.",
+   "paragraphs": [
+    "Dialect має свої слова й граматику, accent лише вимову. Lingua franca мова, якою спілкуються люди різних народів."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "native speaker",
+      "носій мови"
+     ],
+     [
+      "mother tongue",
+      "рідна мова"
+     ],
+     [
+      "second language",
+      "друга мова"
+     ],
+     [
+      "foreign language",
+      "іноземна мова"
+     ],
+     [
+      "bilingual",
+      "двомовний"
+     ],
+     [
+      "accent",
+      "акцент"
+     ],
+     [
+      "dialect",
+      "діалект"
+     ],
+     [
+      "fluent",
+      "вільний (про мовлення)"
+     ],
+     [
+      "lingua franca",
+      "мова міжнародного спілкування"
+     ],
+     [
+      "loanword",
+      "запозичене слово"
+     ],
+     [
+      "vocabulary",
+      "словниковий запас"
+     ],
+     [
+      "official language",
+      "державна мова"
+     ],
+     [
+      "to pick up a language",
+      "навчитися мови на слух"
+     ],
+     [
+      "endangered language",
+      "зникома мова"
+     ],
+     [
+      "translator",
+      "перекладач (письмовий)"
+     ],
+     [
+      "interpreter",
+      "перекладач (усний)"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Her mother tongue is Ukrainian.",
+     "Її рідна мова українська."
+    ],
+    [
+     "He speaks with a Scottish accent.",
+     "Він говорить із шотландським акцентом."
+    ],
+    [
+     "The kids picked up English at school.",
+     "Діти навчилися англійської в школі просто на слух."
+    ],
+    [
+     "\"Piano\" is a loanword from Italian.",
+     "Piano слово, запозичене з італійської."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The ___ sat between the presidents and translated every word.",
+       "a": "interpreter"
+      },
+      {
+       "q": "She grew up with two languages, so she's ___.",
+       "a": "bilingual"
+      },
+      {
+       "q": "English is the ___ of science.",
+       "a": "lingua franca"
+      },
+      {
+       "q": "Canada has two ___.",
+       "a": "official languages"
+      },
+      {
+       "q": "My ___ is small, I need more words.",
+       "a": "vocabulary"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "рідна мова",
+       "a": "mother tongue"
+      },
+      {
+       "q": "двомовний",
+       "a": "bilingual"
+      },
+      {
+       "q": "діалект",
+       "a": "dialect"
+      },
+      {
+       "q": "запозичене слово",
+       "a": "loanword"
+      },
+      {
+       "q": "навчитися мови на слух",
+       "a": "to pick up a language"
+      },
+      {
+       "q": "перекладач (письмовий)",
+       "a": "translator"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Розділові знаки й шрифт",
+   "level": "B2",
+   "summary": "Comma, brackets, bold.",
+   "paragraphs": [
+    "Американці кажуть period і parentheses, британці full stop і brackets. Лапки quotation marks, а «в лапках» усно quote, unquote."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "period",
+      "крапка"
+     ],
+     [
+      "comma",
+      "кома"
+     ],
+     [
+      "question mark",
+      "знак питання"
+     ],
+     [
+      "exclamation point",
+      "знак оклику"
+     ],
+     [
+      "colon",
+      "двокрапка"
+     ],
+     [
+      "semicolon",
+      "крапка з комою"
+     ],
+     [
+      "quotation marks",
+      "лапки"
+     ],
+     [
+      "parentheses",
+      "круглі дужки"
+     ],
+     [
+      "apostrophe",
+      "апостроф"
+     ],
+     [
+      "hyphen",
+      "дефіс"
+     ],
+     [
+      "dash",
+      "тире"
+     ],
+     [
+      "slash",
+      "скісна риска"
+     ],
+     [
+      "bold",
+      "жирний шрифт"
+     ],
+     [
+      "italics",
+      "курсив"
+     ],
+     [
+      "font",
+      "шрифт"
+     ],
+     [
+      "capital letter",
+      "велика літера"
+     ],
+     [
+      "to underline",
+      "підкреслити"
+     ],
+     [
+      "asterisk",
+      "зірочка"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Put the title in italics.",
+     "Напиши назву курсивом."
+    ],
+    [
+     "There should be a comma here.",
+     "Тут має бути кома."
+    ],
+    [
+     "What font is this?",
+     "Який це шрифт?"
+    ],
+    [
+     "The important words are in bold.",
+     "Важливі слова виділено жирним."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "\"Well-known\" has a ___.",
+       "a": "hyphen"
+      },
+      {
+       "q": "\"Don't\" has an ___.",
+       "a": "apostrophe"
+      },
+      {
+       "q": "Every question ends with a ___.",
+       "a": "question mark"
+      },
+      {
+       "q": "The date is in ___: (1998).",
+       "a": "parentheses"
+      },
+      {
+       "q": "Put a ___ before a list: milk, eggs, bread.",
+       "a": "colon"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "кома",
+       "a": "comma"
+      },
+      {
+       "q": "двокрапка",
+       "a": "colon"
+      },
+      {
+       "q": "круглі дужки",
+       "a": "parentheses"
+      },
+      {
+       "q": "тире",
+       "a": "dash"
+      },
+      {
+       "q": "курсив",
+       "a": "italics"
+      },
+      {
+       "q": "підкреслити",
+       "a": "to underline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Рід у мові: chairperson, firefighter",
+   "level": "B2",
+   "summary": "Слова без «він» чи «вона».",
+   "paragraphs": [
+    "Сучасна англійська уникає професій на -man. Коли стать невідома, кажуть they: Someone left their bag."
+   ],
+   "table": {
+    "head": [
+     "Раніше",
+     "Тепер",
+     "Українською"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "chairman",
+      "chairperson, chair",
+      "голова зборів"
+     ],
+     [
+      "policeman",
+      "police officer",
+      "поліцейський"
+     ],
+     [
+      "fireman",
+      "firefighter",
+      "пожежник"
+     ],
+     [
+      "stewardess",
+      "flight attendant",
+      "бортпровідник"
+     ],
+     [
+      "mailman",
+      "mail carrier",
+      "листоноша"
+     ],
+     [
+      "waitress, waiter",
+      "server",
+      "офіціант"
+     ],
+     [
+      "salesman",
+      "salesperson",
+      "продавець"
+     ],
+     [
+      "housewife",
+      "homemaker",
+      "той, хто веде дім"
+     ],
+     [
+      "mankind",
+      "humankind, people",
+      "людство"
+     ],
+     [
+      "man-made",
+      "artificial, synthetic",
+      "штучний"
+     ],
+     [
+      "businessman",
+      "businessperson",
+      "підприємець"
+     ],
+     [
+      "spokesman",
+      "spokesperson",
+      "речник"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The flight attendant brought us water.",
+     "Бортпровідниця принесла нам води."
+    ],
+    [
+     "Somebody forgot their umbrella.",
+     "Хтось забув парасольку."
+    ],
+    [
+     "Firefighters arrived in minutes.",
+     "Пожежники приїхали за кілька хвилин."
+    ],
+    [
+     "A spokesperson for the company refused to comment.",
+     "Речник компанії відмовився коментувати."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Замініть сучасним словом.",
+     "items": [
+      {
+       "q": "a fireman",
+       "a": "a firefighter"
+      },
+      {
+       "q": "a policeman",
+       "a": "a police officer"
+      },
+      {
+       "q": "a stewardess",
+       "a": "a flight attendant"
+      },
+      {
+       "q": "the chairman",
+       "a": "the chairperson / the chair"
+      },
+      {
+       "q": "If a student is late, he must wait.",
+       "a": "If a student is late, they must wait."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення про природу й село",
+   "level": "B2",
+   "summary": "Rolling hills, off the beaten track.",
+   "paragraphs": [
+    "Country і countryside обидва «сільська місцевість», але nature лише про природу як таку. In the country за містом, а in nature серед природи."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "rolling hills",
+      "пологі пагорби"
+     ],
+     [
+      "unspoiled countryside",
+      "незаймана місцевість"
+     ],
+     [
+      "a winding road",
+      "звивиста дорога"
+     ],
+     [
+      "a dirt road",
+      "ґрунтова дорога"
+     ],
+     [
+      "fresh air",
+      "свіже повітря"
+     ],
+     [
+      "peace and quiet",
+      "тиша і спокій"
+     ],
+     [
+      "surrounding area",
+      "околиці"
+     ],
+     [
+      "to go for a hike",
+      "піти в похід"
+     ],
+     [
+      "a dense forest",
+      "густий ліс"
+     ],
+     [
+      "a babbling brook",
+      "дзюркотливий струмок"
+     ],
+     [
+      "to live off the land",
+      "жити з землі"
+     ],
+     [
+      "arable land",
+      "орна земля"
+     ],
+     [
+      "open fields",
+      "відкриті поля"
+     ],
+     [
+      "breathtaking scenery",
+      "дивовижні краєвиди"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "We love the peace and quiet here.",
+     "Нам подобається тут тиша і спокій."
+    ],
+    [
+     "A winding road leads to the farm.",
+     "До ферми веде звивиста дорога."
+    ],
+    [
+     "They live off the land.",
+     "Вони живуть із землі."
+    ],
+    [
+     "We went for a hike in the surrounding area.",
+     "Ми пішли в похід околицями."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "No cars can get through this ___.",
+       "a": "dense forest"
+      },
+      {
+       "q": "The car was covered with dust from the ___.",
+       "a": "dirt road"
+      },
+      {
+       "q": "Tuscany is famous for its ___.",
+       "a": "rolling hills"
+      },
+      {
+       "q": "Wheat grows on ___.",
+       "a": "arable land"
+      },
+      {
+       "q": "The Alps have ___.",
+       "a": "breathtaking scenery"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "незаймана місцевість",
+       "a": "unspoiled countryside"
+      },
+      {
+       "q": "ґрунтова дорога",
+       "a": "a dirt road"
+      },
+      {
+       "q": "тиша і спокій",
+       "a": "peace and quiet"
+      },
+      {
+       "q": "густий ліс",
+       "a": "a dense forest"
+      },
+      {
+       "q": "жити з землі",
+       "a": "to live off the land"
+      },
+      {
+       "q": "відкриті поля",
+       "a": "open fields"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучення про дім",
+   "level": "B2",
+   "summary": "Move house, spacious kitchen.",
+   "paragraphs": [
+    "Дім буває spacious просторий, cozy затишний, cramped тісний. Mortgage pay off виплачують, rent pay щомісяця."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "a spacious kitchen",
+      "простора кухня"
+     ],
+     [
+      "a cozy living room",
+      "затишна вітальня"
+     ],
+     [
+      "to feel homesick",
+      "сумувати за домом"
+     ],
+     [
+      "to pay the rent",
+      "платити за квартиру"
+     ],
+     [
+      "to share an apartment",
+      "ділити квартиру"
+     ],
+     [
+      "a furnished apartment",
+      "мебльована квартира"
+     ],
+     [
+      "to do repairs",
+      "робити ремонт"
+     ],
+     [
+      "to overlook the park",
+      "виходити вікнами на парк"
+     ],
+     [
+      "within walking distance",
+      "недалеко пішки"
+     ],
+     [
+      "to feel at home",
+      "почуватися як удома"
+     ],
+     [
+      "fully equipped",
+      "повністю обладнаний"
+     ],
+     [
+      "a sea view",
+      "вид на море"
+     ],
+     [
+      "to extend the house",
+      "добудувати дім"
+     ],
+     [
+      "a housing shortage",
+      "нестача житла"
+     ],
+     [
+      "dream home",
+      "дім мрії"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The apartment overlooks the park.",
+     "Квартира виходить вікнами на парк."
+    ],
+    [
+     "I felt homesick for the first month.",
+     "Перший місяць я сумував за домом."
+    ],
+    [
+     "We share an apartment with two students.",
+     "Ми ділимо квартиру з двома студентами."
+    ],
+    [
+     "They've extended the house.",
+     "Вони добудували дім."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "You don't need a bed, it's a ___.",
+       "a": "furnished apartment"
+      },
+      {
+       "q": "Our room had a ___, we could watch the ships.",
+       "a": "sea view"
+      },
+      {
+       "q": "The family grew, so they ___.",
+       "a": "extended the house"
+      },
+      {
+       "q": "We've just found our ___, with a garden!",
+       "a": "dream home"
+      },
+      {
+       "q": "There's a ___ and prices are crazy.",
+       "a": "housing shortage"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "затишна вітальня",
+       "a": "a cozy living room"
+      },
+      {
+       "q": "платити за квартиру",
+       "a": "to pay the rent"
+      },
+      {
+       "q": "робити ремонт",
+       "a": "to do repairs"
+      },
+      {
+       "q": "недалеко пішки",
+       "a": "within walking distance"
+      },
+      {
+       "q": "вид на море",
+       "a": "a sea view"
+      },
+      {
+       "q": "нестача житла",
+       "a": "a housing shortage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про пам'ять",
+   "level": "B2",
+   "summary": "It's on the tip of my tongue.",
+   "paragraphs": [
+    "Забуття й пригадування: slip my mind вилетіти з голови, ring a bell здаватися знайомим, jog someone's memory допомогти згадати."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "on the tip of my tongue",
+      "на кінчику язика"
+     ],
+     [
+      "to slip my mind",
+      "вилетіти з голови"
+     ],
+     [
+      "to ring a bell",
+      "бути ніби знайомим"
+     ],
+     [
+      "to jog someone's memory",
+      "допомогти згадати"
+     ],
+     [
+      "in one ear and out the other",
+      "в одне вухо влетіло, в друге вилетіло"
+     ],
+     [
+      "to have a memory like a sieve",
+      "мати дірку в голові"
+     ],
+     [
+      "a memory like an elephant",
+      "дуже добра пам'ять"
+     ],
+     [
+      "to know by heart",
+      "знати напам'ять"
+     ],
+     [
+      "to refresh your memory",
+      "освіжити пам'ять"
+     ],
+     [
+      "a trip down memory lane",
+      "мандрівка в минуле"
+     ],
+     [
+      "to draw a blank",
+      "нічого не згадати"
+     ],
+     [
+      "to go blank",
+      "раптом усе забути"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "His name is on the tip of my tongue.",
+     "Його ім'я крутиться на кінчику язика."
+    ],
+    [
+     "The name rings a bell.",
+     "Ім'я ніби знайоме."
+    ],
+    [
+     "I looked at the exam and my mind went blank.",
+     "Я глянув на екзамен і враз усе забув."
+    ],
+    [
+     "Looking at old photos was a trip down memory lane.",
+     "Перегляд старих фото став мандрівкою в минуле."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "I forgot your keys again! I ___.",
+       "a": "have a memory like a sieve"
+      },
+      {
+       "q": "You tell him, but it goes ___.",
+       "a": "in one ear and out the other"
+      },
+      {
+       "q": "Maybe this photo will ___.",
+       "a": "jog your memory"
+      },
+      {
+       "q": "I tried to remember her address, but I ___.",
+       "a": "drew a blank"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "вилетіти з голови",
+       "a": "to slip my mind"
+      },
+      {
+       "q": "допомогти згадати",
+       "a": "to jog someone's memory"
+      },
+      {
+       "q": "мати дірку в голові",
+       "a": "to have a memory like a sieve"
+      },
+      {
+       "q": "знати напам'ять",
+       "a": "to know by heart"
+      },
+      {
+       "q": "мандрівка в минуле",
+       "a": "a trip down memory lane"
+      },
+      {
+       "q": "раптом усе забути",
+       "a": "to go blank"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про похвалу",
+   "level": "B2",
+   "summary": "Take your hat off to, the best thing since sliced bread.",
+   "paragraphs": [
+    "Похвалити щедро sing someone's praises. Обережно з to butter up: це підлещуватися."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to take your hat off to",
+      "зняти капелюха перед"
+     ],
+     [
+      "the best thing since sliced bread",
+      "найкраще, що може бути"
+     ],
+     [
+      "to sing someone's praises",
+      "співати дифірамби"
+     ],
+     [
+      "to be head and shoulders above",
+      "бути на голову вищим за"
+     ],
+     [
+      "to be in a class of its own",
+      "не мати рівних"
+     ],
+     [
+      "out of this world",
+      "неземний"
+     ],
+     [
+      "to pat yourself on the back",
+      "похвалити себе"
+     ],
+     [
+      "to butter up",
+      "підлещуватися до"
+     ],
+     [
+      "to be the cat's meow",
+      "бути неперевершеним"
+     ],
+     [
+      "to be streets ahead of",
+      "далеко випереджати"
+     ],
+     [
+      "to do wonders",
+      "творити дива"
+     ],
+     [
+      "top-notch",
+      "першокласний"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I take my hat off to nurses.",
+     "Перед медсестрами я знімаю капелюха."
+    ],
+    [
+     "The chocolate cake is out of this world.",
+     "Шоколадний торт просто неземний."
+    ],
+    [
+     "Her teacher is always singing her praises.",
+     "Учителька весь час співає їй дифірамби."
+    ],
+    [
+     "The service was top-notch.",
+     "Обслуговування було першокласне."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "He brings the boss coffee and gifts to ___ her ___.",
+       "a": "butter, up"
+      },
+      {
+       "q": "This cream ___ for dry skin.",
+       "a": "does wonders"
+      },
+      {
+       "q": "Their last album is ___: nobody else plays like that.",
+       "a": "in a class of its own"
+      },
+      {
+       "q": "He thinks his new phone is ___.",
+       "a": "the best thing since sliced bread"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "найкраще, що може бути",
+       "a": "the best thing since sliced bread"
+      },
+      {
+       "q": "бути на голову вищим за",
+       "a": "to be head and shoulders above"
+      },
+      {
+       "q": "неземний",
+       "a": "out of this world"
+      },
+      {
+       "q": "підлещуватися до",
+       "a": "to butter up"
+      },
+      {
+       "q": "далеко випереджати",
+       "a": "to be streets ahead of"
+      },
+      {
+       "q": "першокласний",
+       "a": "top-notch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про потребу",
+   "level": "B2",
+   "summary": "At a pinch, there's nothing for it.",
+   "paragraphs": [
+    "Потреба й нестача: be crying out for страшенно потребувати, make do with обходитися чимось гіршим."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to be crying out for",
+      "страшенно потребувати"
+     ],
+     [
+      "to make do with",
+      "обходитися"
+     ],
+     [
+      "beggars can't be choosers",
+      "у біді не перебирають"
+     ],
+     [
+      "last resort",
+      "останній засіб"
+     ],
+     [
+      "there's nothing for it but to",
+      "не лишається нічого, як"
+     ],
+     [
+      "if need be",
+      "якщо буде треба"
+     ],
+     [
+      "in a pinch",
+      "у крайньому разі"
+     ],
+     [
+      "the bare necessities",
+      "найнеобхідніше"
+     ],
+     [
+      "to be in dire need of",
+      "украй потребувати"
+     ],
+     [
+      "can live without",
+      "чудово без цього обійтися"
+     ],
+     [
+      "necessity is the mother of invention",
+      "нужда всього навчить"
+     ],
+     [
+      "a must",
+      "обов'язкова річ"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "This wall is crying out for a picture.",
+     "Ця стіна так і проситься, щоб на ній висіла картина."
+    ],
+    [
+     "We had no table and made do with a box.",
+     "Столу не було, і ми обійшлися коробкою."
+    ],
+    [
+     "I'll work all night if need be.",
+     "Я працюватиму всю ніч, якщо буде треба."
+    ],
+    [
+     "The sofa sleeps two in a pinch.",
+     "У крайньому разі на дивані вміщається двоє."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The car is old and red, but it's free. ___.",
+       "a": "Beggars can't be choosers"
+      },
+      {
+       "q": "We only took ___: water, bread, a map.",
+       "a": "the bare necessities"
+      },
+      {
+       "q": "Surgery is the ___, first we'll try pills.",
+       "a": "last resort"
+      },
+      {
+       "q": "Good shoes are ___ in the mountains.",
+       "a": "a must"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "обходитися",
+       "a": "to make do with"
+      },
+      {
+       "q": "останній засіб",
+       "a": "last resort"
+      },
+      {
+       "q": "якщо буде треба",
+       "a": "if need be"
+      },
+      {
+       "q": "найнеобхідніше",
+       "a": "the bare necessities"
+      },
+      {
+       "q": "чудово без цього обійтися",
+       "a": "can live without"
+      },
+      {
+       "q": "обов'язкова річ",
+       "a": "a must"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про стосунки",
+   "level": "B2",
+   "summary": "Hit it off, on the rocks.",
+   "paragraphs": [
+    "Добрі стосунки hit it off, see eye to eye, погані be on the rocks або give the cold shoulder."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to hit it off",
+      "одразу порозумітися"
+     ],
+     [
+      "to see eye to eye",
+      "мати однакову думку"
+     ],
+     [
+      "to be on the rocks",
+      "бути на межі розриву"
+     ],
+     [
+      "to give the cold shoulder",
+      "ставитися холодно"
+     ],
+     [
+      "to have a soft spot for",
+      "мати слабкість до"
+     ],
+     [
+      "to tie the knot",
+      "одружитися"
+     ],
+     [
+      "to get on someone's nerves",
+      "діяти на нерви"
+     ],
+     [
+      "to be on the same wavelength",
+      "бути на одній хвилі"
+     ],
+     [
+      "to keep someone at arm's length",
+      "тримати на відстані"
+     ],
+     [
+      "to patch things up",
+      "помиритися"
+     ],
+     [
+      "there's no love lost between",
+      "вони не люблять одне одного"
+     ],
+     [
+      "to pop the question",
+      "освідчитися"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "We hit it off right away.",
+     "Ми одразу порозумілися."
+    ],
+    [
+     "Their marriage is on the rocks.",
+     "Їхній шлюб на межі розриву."
+    ],
+    [
+     "She gave me the cold shoulder at the party.",
+     "На вечірці вона мене не помічала."
+    ],
+    [
+     "His whistling gets on my nerves.",
+     "Його свист діє мені на нерви."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "My parents and I don't ___ about money.",
+       "a": "see eye to eye"
+      },
+      {
+       "q": "After the quarrel they ___.",
+       "a": "patched things up"
+      },
+      {
+       "q": "They're going to ___ in a small church.",
+       "a": "tie the knot"
+      },
+      {
+       "q": "Grandpa has ___ his youngest granddaughter.",
+       "a": "a soft spot for"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "мати однакову думку",
+       "a": "to see eye to eye"
+      },
+      {
+       "q": "ставитися холодно",
+       "a": "to give the cold shoulder"
+      },
+      {
+       "q": "одружитися",
+       "a": "to tie the knot"
+      },
+      {
+       "q": "бути на одній хвилі",
+       "a": "to be on the same wavelength"
+      },
+      {
+       "q": "помиритися",
+       "a": "to patch things up"
+      },
+      {
+       "q": "освідчитися",
+       "a": "to pop the question"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про досвід",
+   "level": "B2",
+   "summary": "Learn the hard way, an old hand.",
+   "paragraphs": [
+    "Досвідчена людина an old hand, a dark horse навпаки невідома, a new kid on the block новачок."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to learn the hard way",
+      "навчитися на власних помилках"
+     ],
+     [
+      "an old hand",
+      "досвідчена людина"
+     ],
+     [
+      "to know the ropes",
+      "знати справу"
+     ],
+     [
+      "to know something inside out",
+      "знати до дрібниць"
+     ],
+     [
+      "the new kid on the block",
+      "новачок"
+     ],
+     [
+      "wet behind the ears",
+      "молоко на губах не обсохло"
+     ],
+     [
+      "to have been around the block",
+      "багато побачити в житті"
+     ],
+     [
+      "to be thrown in at the deep end",
+      "одразу дістати найскладніше"
+     ],
+     [
+      "practice makes perfect",
+      "повторення мати навчання"
+     ],
+     [
+      "to live and learn",
+      "вік живи, вік учись"
+     ],
+     [
+      "to get your fingers burned",
+      "обпектися на чомусь"
+     ],
+     [
+      "once bitten, twice shy",
+      "обпікшись на молоці, на воду дмуть"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "I learned the hard way that nothing is free.",
+     "Я дізнався на власній шкурі, що нічого не дають дарма."
+    ],
+    [
+     "Ask Marta, she knows the ropes.",
+     "Спитай Марту, вона знає справу."
+    ],
+    [
+     "He knows this engine inside out.",
+     "Він знає цей двигун до дрібниць."
+    ],
+    [
+     "Really? You live and learn!",
+     "Справді? Вік живи, вік учись!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "She's ___ at organizing weddings.",
+       "a": "an old hand"
+      },
+      {
+       "q": "He's twenty-two and just out of school, still ___.",
+       "a": "wet behind the ears"
+      },
+      {
+       "q": "I lent money to a friend once. Never again: ___.",
+       "a": "once bitten, twice shy"
+      },
+      {
+       "q": "Play it a hundred times. ___!",
+       "a": "Practice makes perfect"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "досвідчена людина",
+       "a": "an old hand"
+      },
+      {
+       "q": "знати до дрібниць",
+       "a": "to know something inside out"
+      },
+      {
+       "q": "молоко на губах не обсохло",
+       "a": "wet behind the ears"
+      },
+      {
+       "q": "одразу дістати найскладніше",
+       "a": "to be thrown in at the deep end"
+      },
+      {
+       "q": "вік живи, вік учись",
+       "a": "to live and learn"
+      },
+      {
+       "q": "обпікшись на молоці, на воду дмуть",
+       "a": "once bitten, twice shy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про суперечки й докази",
+   "level": "B2",
+   "summary": "Not have a leg to stand on.",
+   "paragraphs": [
+    "Аргументи бувають слабкі (not hold water), сильні (hit home) або спірні (a bone of contention)."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "not to have a leg to stand on",
+      "не мати жодних доказів"
+     ],
+     [
+      "not to hold water",
+      "не витримувати критики"
+     ],
+     [
+      "a bone of contention",
+      "яблуко розбрату"
+     ],
+     [
+      "to split hairs",
+      "чіплятися до дрібниць"
+     ],
+     [
+      "to have the last word",
+      "сказати останнє слово"
+     ],
+     [
+      "to talk at cross purposes",
+      "говорити про різні речі"
+     ],
+     [
+      "to play devil's advocate",
+      "навмисне сперечатися з іншого боку"
+     ],
+     [
+      "to go around in circles",
+      "ходити по колу"
+     ],
+     [
+      "the other side of the coin",
+      "другий бік медалі"
+     ],
+     [
+      "to be a matter of opinion",
+      "залежати від думки"
+     ],
+     [
+      "to agree to disagree",
+      "лишитися кожному при своєму"
+     ],
+     [
+      "to prove your point",
+      "довести свою правоту"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Your excuse doesn't hold water.",
+     "Твоє виправдання не витримує критики."
+    ],
+    [
+     "Let's agree to disagree.",
+     "Лишімося кожен при своєму."
+    ],
+    [
+     "We're going around in circles.",
+     "Ми ходимо по колу."
+    ],
+    [
+     "She always has to have the last word.",
+     "Їй завжди треба сказати останнє слово."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Without a contract you ___.",
+       "a": "don't have a leg to stand on"
+      },
+      {
+       "q": "Money has always been ___ in our family.",
+       "a": "a bone of contention"
+      },
+      {
+       "q": "He meant the river bank and I meant the money bank. We were ___.",
+       "a": "talking at cross purposes"
+      },
+      {
+       "q": "I agree with you, but let me ___.",
+       "a": "play devil's advocate"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "не витримувати критики",
+       "a": "not to hold water"
+      },
+      {
+       "q": "чіплятися до дрібниць",
+       "a": "to split hairs"
+      },
+      {
+       "q": "говорити про різні речі",
+       "a": "to talk at cross purposes"
+      },
+      {
+       "q": "ходити по колу",
+       "a": "to go around in circles"
+      },
+      {
+       "q": "залежати від думки",
+       "a": "to be a matter of opinion"
+      },
+      {
+       "q": "довести свою правоту",
+       "a": "to prove your point"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ідіоми про поведінку",
+   "level": "B2",
+   "summary": "Keep a low profile, throw your weight around.",
+   "paragraphs": [
+    "Поведінку часто описують тілом: turn over a new leaf почати жити інакше, keep your head down не висовуватися."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to keep a low profile",
+      "не привертати уваги"
+     ],
+     [
+      "to keep your head down",
+      "не висовуватися"
+     ],
+     [
+      "to be on your best behavior",
+      "поводитися якнайкраще"
+     ],
+     [
+      "to get out of hand",
+      "вийти з-під контролю"
+     ],
+     [
+      "to go too far",
+      "зайти задалеко"
+     ],
+     [
+      "to make a scene",
+      "улаштувати сцену"
+     ],
+     [
+      "to let your hair down",
+      "розслабитися, розгулятися"
+     ],
+     [
+      "to play the fool",
+      "клеїти дурня"
+     ],
+     [
+      "to follow suit",
+      "зробити так само"
+     ],
+     [
+      "to lead by the nose",
+      "водити за носа"
+     ],
+     [
+      "to behave like a bull in a china shop",
+      "поводитися, як слон у посудній крамниці"
+     ],
+     [
+      "to do the right thing",
+      "учинити правильно"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The kids were on their best behavior.",
+     "Діти поводилися якнайкраще."
+    ],
+    [
+     "The party got out of hand.",
+     "Вечірка вийшла з-під контролю."
+    ],
+    [
+     "Please don't make a scene.",
+     "Будь ласка, не влаштовуй сцени."
+    ],
+    [
+     "One bank cut its rates and the others followed suit.",
+     "Один банк знизив ставки, і решта зробила так само."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "After the scandal the actor ___ for a year.",
+       "a": "kept a low profile"
+      },
+      {
+       "q": "Relax and ___! It's Friday!",
+       "a": "let your hair down"
+      },
+      {
+       "q": "Calling him an idiot? This time you've ___.",
+       "a": "gone too far"
+      },
+      {
+       "q": "Stop ___ and do your homework!",
+       "a": "playing the fool"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "не висовуватися",
+       "a": "to keep your head down"
+      },
+      {
+       "q": "вийти з-під контролю",
+       "a": "to get out of hand"
+      },
+      {
+       "q": "улаштувати сцену",
+       "a": "to make a scene"
+      },
+      {
+       "q": "клеїти дурня",
+       "a": "to play the fool"
+      },
+      {
+       "q": "водити за носа",
+       "a": "to lead by the nose"
+      },
+      {
+       "q": "учинити правильно",
+       "a": "to do the right thing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Як дивитися: glance, stare, peer",
+   "level": "B2",
+   "summary": "Погляд короткий, довгий, скоса.",
+   "paragraphs": [
+    "Look at нейтральне. Коротко glance, довго й нечемно stare, вдивлятися peer, замиловано gaze, спідтишка peek."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to glance at",
+      "кинути погляд на"
+     ],
+     [
+      "to stare at",
+      "витріщатися на"
+     ],
+     [
+      "to gaze at",
+      "замиловано дивитися на"
+     ],
+     [
+      "to peer at",
+      "вдивлятися в"
+     ],
+     [
+      "to peek",
+      "підглянути"
+     ],
+     [
+      "to glare at",
+      "сердито дивитися на"
+     ],
+     [
+      "to squint",
+      "мружитися"
+     ],
+     [
+      "to notice",
+      "помітити"
+     ],
+     [
+      "to spot",
+      "угледіти"
+     ],
+     [
+      "to observe",
+      "спостерігати"
+     ],
+     [
+      "to witness",
+      "бути свідком"
+     ],
+     [
+      "to catch a glimpse of",
+      "побачити на мить"
+     ],
+     [
+      "eyesight",
+      "зір"
+     ],
+     [
+      "to look away",
+      "відвести очі"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "She glanced at her watch.",
+     "Вона глянула на годинник."
+    ],
+    [
+     "It's rude to stare.",
+     "Витріщатися нечемно."
+    ],
+    [
+     "He peered through the dirty window.",
+     "Він вдивлявся крізь брудне вікно."
+    ],
+    [
+     "No peeking!",
+     "Не підглядати!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The angry teacher ___ at him.",
+       "a": "glared"
+      },
+      {
+       "q": "They lay on the grass and ___ at the stars.",
+       "a": "gazed"
+      },
+      {
+       "q": "The sun is so bright that I have to ___.",
+       "a": "squint"
+      },
+      {
+       "q": "She was ashamed and ___.",
+       "a": "looked away"
+      },
+      {
+       "q": "Three people ___ the accident.",
+       "a": "witnessed / saw"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "витріщатися на",
+       "a": "to stare at"
+      },
+      {
+       "q": "вдивлятися в",
+       "a": "to peer at"
+      },
+      {
+       "q": "сердито дивитися на",
+       "a": "to glare at"
+      },
+      {
+       "q": "угледіти",
+       "a": "to spot"
+      },
+      {
+       "q": "бути свідком",
+       "a": "to witness"
+      },
+      {
+       "q": "зір",
+       "a": "eyesight"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Звуки, які робить людина",
+   "level": "B2",
+   "summary": "Yawn, sigh, giggle, whisper.",
+   "paragraphs": [
+    "Англійською є окреме слово для кожного звуку: yawn позіхати, sigh зітхати, sneeze чхати, hiccup гикати. Сміх теж різний: laugh, giggle, chuckle."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to yawn",
+      "позіхати"
+     ],
+     [
+      "to sigh",
+      "зітхати"
+     ],
+     [
+      "to whisper",
+      "шепотіти"
+     ],
+     [
+      "to scream",
+      "верещати"
+     ],
+     [
+      "to giggle",
+      "хихотіти"
+     ],
+     [
+      "to chuckle",
+      "тихо сміятися"
+     ],
+     [
+      "to sob",
+      "ридати"
+     ],
+     [
+      "to groan",
+      "стогнати"
+     ],
+     [
+      "to cough",
+      "кашляти"
+     ],
+     [
+      "to sneeze",
+      "чхати"
+     ],
+     [
+      "to hiccup",
+      "гикати"
+     ],
+     [
+      "to snore",
+      "хропіти"
+     ],
+     [
+      "to sniff",
+      "шморгати носом"
+     ],
+     [
+      "to burp",
+      "відригувати"
+     ],
+     [
+      "to mumble",
+      "бурмотіти"
+     ],
+     [
+      "to stutter",
+      "затинатися"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "He snores so loudly that I can't sleep.",
+     "Він так голосно хропе, що я не можу заснути."
+    ],
+    [
+     "Don't mumble, speak clearly!",
+     "Не бурмочи, говори чітко!"
+    ],
+    [
+     "She sighed and closed the book.",
+     "Вона зітхнула й закрила книжку."
+    ],
+    [
+     "Pepper makes me sneeze.",
+     "Від перцю я чхаю."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "You ___ a lot. Go to bed!",
+       "a": "yawn / are yawning"
+      },
+      {
+       "q": "Speak quietly. ___!",
+       "a": "Whisper"
+      },
+      {
+       "q": "The girls at the back couldn't stop ___.",
+       "a": "giggling"
+      },
+      {
+       "q": "I drank cola too fast and now I can't stop ___.",
+       "a": "hiccuping / burping"
+      },
+      {
+       "q": "She ___ all night after he left her.",
+       "a": "sobbed"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "зітхати",
+       "a": "to sigh"
+      },
+      {
+       "q": "хихотіти",
+       "a": "to giggle"
+      },
+      {
+       "q": "ридати",
+       "a": "to sob"
+      },
+      {
+       "q": "чхати",
+       "a": "to sneeze"
+      },
+      {
+       "q": "шморгати носом",
+       "a": "to sniff"
+      },
+      {
+       "q": "бурмотіти",
+       "a": "to mumble"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Характер: тонкі відтінки",
    "level": "C1",
    "summary": "Thrifty чи stingy, determined чи stubborn.",
@@ -116442,6 +122954,2264 @@
       {
        "q": "дихати",
        "a": "to breathe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Активізм і протест",
+   "level": "C1",
+   "summary": "Campaign, activist, lobby.",
+   "paragraphs": [
+    "Campaign for боротися за щось, campaign against проти. Activist учасник руху, lobbyist той, хто за гроші впливає на політиків."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "activist",
+      "активіст"
+     ],
+     [
+      "to campaign for",
+      "боротися за"
+     ],
+     [
+      "movement",
+      "рух"
+     ],
+     [
+      "protest march",
+      "марш протесту"
+     ],
+     [
+      "sit-in",
+      "сидячий протест"
+     ],
+     [
+      "civil disobedience",
+      "громадянська непокора"
+     ],
+     [
+      "to lobby",
+      "лобіювати"
+     ],
+     [
+      "pressure group",
+      "група тиску"
+     ],
+     [
+      "to raise funds",
+      "збирати кошти"
+     ],
+     [
+      "to boycott",
+      "бойкотувати"
+     ],
+     [
+      "banner",
+      "плакат, транспарант"
+     ],
+     [
+      "slogan",
+      "гасло"
+     ],
+     [
+      "minority rights",
+      "права меншин"
+     ],
+     [
+      "grassroots campaign",
+      "кампанія знизу"
+     ],
+     [
+      "to make your voice heard",
+      "зробити так, щоб тебе почули"
+     ],
+     [
+      "supporter",
+      "прихильник"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "She campaigns for clean water.",
+     "Вона бореться за чисту воду."
+    ],
+    [
+     "Students held a sit-in at the library.",
+     "Студенти влаштували сидячий протест у бібліотеці."
+    ],
+    [
+     "Vote and make your voice heard.",
+     "Голосуй, щоб тебе почули."
+    ],
+    [
+     "The group lobbied for a new law.",
+     "Група лобіювала новий закон."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "He refused to pay the unjust tax as an act of ___.",
+       "a": "civil disobedience"
+      },
+      {
+       "q": "People carried ___ with the words \"No war\".",
+       "a": "banners"
+      },
+      {
+       "q": "They sold cakes to ___ for the school.",
+       "a": "raise funds"
+      },
+      {
+       "q": "A few neighbors started it: it was a ___.",
+       "a": "grassroots campaign"
+      },
+      {
+       "q": "Shoppers decided to ___ the brand.",
+       "a": "boycott"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "боротися за",
+       "a": "to campaign for"
+      },
+      {
+       "q": "сидячий протест",
+       "a": "sit-in"
+      },
+      {
+       "q": "лобіювати",
+       "a": "to lobby"
+      },
+      {
+       "q": "бойкотувати",
+       "a": "to boycott"
+      },
+      {
+       "q": "права меншин",
+       "a": "minority rights"
+      },
+      {
+       "q": "зробити так, щоб тебе почули",
+       "a": "to make your voice heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Медицина: аналізи й обстеження",
+   "level": "C1",
+   "summary": "Blood test, scan, biopsy.",
+   "paragraphs": [
+    "Test «роблять» do, have або run: You need to have a blood test. Результат come back приходить, буває positive або negative."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "blood test",
+      "аналіз крові"
+     ],
+     [
+      "urine sample",
+      "зразок сечі"
+     ],
+     [
+      "X-ray",
+      "рентген"
+     ],
+     [
+      "ultrasound",
+      "ультразвук"
+     ],
+     [
+      "scan",
+      "томографія"
+     ],
+     [
+      "biopsy",
+      "біопсія"
+     ],
+     [
+      "endoscopy",
+      "ендоскопія"
+     ],
+     [
+      "to run tests",
+      "зробити аналізи"
+     ],
+     [
+      "result",
+      "результат"
+     ],
+     [
+      "positive",
+      "позитивний"
+     ],
+     [
+      "negative",
+      "негативний"
+     ],
+     [
+      "normal range",
+      "норма"
+     ],
+     [
+      "blood group",
+      "група крові"
+     ],
+     [
+      "screening",
+      "профілактичне обстеження"
+     ],
+     [
+      "to fast before a test",
+      "не їсти перед аналізом"
+     ],
+     [
+      "needle",
+      "голка"
+     ],
+     [
+      "abnormal",
+      "не в нормі"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The blood test came back normal.",
+     "Аналіз крові в нормі."
+    ],
+    [
+     "We'd like to run some more tests.",
+     "Ми хочемо зробити ще кілька аналізів."
+    ],
+    [
+     "Don't eat before the test.",
+     "Не їжте перед аналізом."
+    ],
+    [
+     "What's your blood group?",
+     "Яка у вас група крові?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The ___ showed that the bone was broken.",
+       "a": "X-ray"
+      },
+      {
+       "q": "They took a tiny piece of tissue for a ___.",
+       "a": "biopsy"
+      },
+      {
+       "q": "Women over fifty are invited to breast cancer ___.",
+       "a": "screening"
+      },
+      {
+       "q": "Good news: the test is ___, you don't have the virus.",
+       "a": "negative"
+      },
+      {
+       "q": "Please leave a ___ in this cup.",
+       "a": "urine sample"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "зразок сечі",
+       "a": "urine sample"
+      },
+      {
+       "q": "томографія",
+       "a": "scan"
+      },
+      {
+       "q": "зробити аналізи",
+       "a": "to run tests"
+      },
+      {
+       "q": "позитивний",
+       "a": "positive"
+      },
+      {
+       "q": "група крові",
+       "a": "blood group"
+      },
+      {
+       "q": "голка",
+       "a": "needle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Медицина: операція",
+   "level": "C1",
+   "summary": "Anesthesia, incision, stitches.",
+   "paragraphs": [
+    "Операцію have або undergo пацієнт, а хірург operates on him. Surgery хірургія й операція, найчастіше без артикля."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "surgery",
+      "операція"
+     ],
+     [
+      "to operate on",
+      "оперувати"
+     ],
+     [
+      "to undergo surgery",
+      "перенести операцію"
+     ],
+     [
+      "general anesthesia",
+      "загальний наркоз"
+     ],
+     [
+      "local anesthesia",
+      "місцеве знеболення"
+     ],
+     [
+      "incision",
+      "розріз"
+     ],
+     [
+      "scalpel",
+      "скальпель"
+     ],
+     [
+      "stitches",
+      "шви"
+     ],
+     [
+      "to remove",
+      "видалити"
+     ],
+     [
+      "transplant",
+      "пересадка"
+     ],
+     [
+      "donor",
+      "донор"
+     ],
+     [
+      "recovery room",
+      "палата для пробудження"
+     ],
+     [
+      "scar",
+      "шрам"
+     ],
+     [
+      "complication",
+      "ускладнення"
+     ],
+     [
+      "blood transfusion",
+      "переливання крові"
+     ],
+     [
+      "consent form",
+      "згода на операцію"
+     ],
+     [
+      "sterile",
+      "стерильний"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "He was operated on last night.",
+     "Його оперували вночі."
+    ],
+    [
+     "The stitches come out in ten days.",
+     "Шви знімуть за десять днів."
+    ],
+    [
+     "She's waiting for a kidney transplant.",
+     "Вона чекає на пересадку нирки."
+    ],
+    [
+     "You'll be asleep under general anesthesia.",
+     "Ви спатимете під загальним наркозом."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Please read and sign this ___ before the operation.",
+       "a": "consent form"
+      },
+      {
+       "q": "The dentist used ___, so I was awake but felt nothing.",
+       "a": "local anesthesia"
+      },
+      {
+       "q": "The operation left a long ___ on his knee.",
+       "a": "scar"
+      },
+      {
+       "q": "She lost a lot of blood and needed a ___.",
+       "a": "blood transfusion"
+      },
+      {
+       "q": "All the instruments must be ___.",
+       "a": "sterile"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "оперувати",
+       "a": "to operate on"
+      },
+      {
+       "q": "місцеве знеболення",
+       "a": "local anesthesia"
+      },
+      {
+       "q": "шви",
+       "a": "stitches"
+      },
+      {
+       "q": "пересадка",
+       "a": "transplant"
+      },
+      {
+       "q": "шрам",
+       "a": "scar"
+      },
+      {
+       "q": "згода на операцію",
+       "a": "consent form"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Медицина: кістки й м'язи",
+   "level": "C1",
+   "summary": "Fracture, sprain, arthritis.",
+   "paragraphs": [
+    "Fracture лікарське слово для broken bone. Sprain розтягнення зв'язок, strain розтягнення м'яза."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "bone",
+      "кістка"
+     ],
+     [
+      "joint",
+      "суглоб"
+     ],
+     [
+      "muscle",
+      "м'яз"
+     ],
+     [
+      "ligament",
+      "зв'язка"
+     ],
+     [
+      "tendon",
+      "сухожилля"
+     ],
+     [
+      "spine",
+      "хребет"
+     ],
+     [
+      "rib",
+      "ребро"
+     ],
+     [
+      "skull",
+      "череп"
+     ],
+     [
+      "fracture",
+      "перелом"
+     ],
+     [
+      "sprain",
+      "розтягнення зв'язок"
+     ],
+     [
+      "dislocated",
+      "вивихнутий"
+     ],
+     [
+      "arthritis",
+      "артрит"
+     ],
+     [
+      "osteoporosis",
+      "остеопороз"
+     ],
+     [
+      "cast",
+      "гіпс"
+     ],
+     [
+      "crutches",
+      "милиці"
+     ],
+     [
+      "physical therapy",
+      "фізіотерапія"
+     ],
+     [
+      "stiff",
+      "затерплий, нерухливий"
+     ],
+     [
+      "cramp",
+      "судома"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "He has a fracture of the left leg.",
+     "У нього перелом лівої ноги."
+    ],
+    [
+     "Her arm is in a cast.",
+     "Її рука в гіпсі."
+    ],
+    [
+     "My neck is stiff this morning.",
+     "Сьогодні вранці мені затерпла шия."
+    ],
+    [
+     "She walks on crutches.",
+     "Вона ходить на милицях."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Old people with ___ have painful joints.",
+       "a": "arthritis"
+      },
+      {
+       "q": "I got a ___ in my leg while swimming.",
+       "a": "cramp"
+      },
+      {
+       "q": "The heart is a ___.",
+       "a": "muscle"
+      },
+      {
+       "q": "The ___ protects the brain.",
+       "a": "skull"
+      },
+      {
+       "q": "His shoulder is ___, it's out of its place.",
+       "a": "dislocated"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "суглоб",
+       "a": "joint"
+      },
+      {
+       "q": "сухожилля",
+       "a": "tendon"
+      },
+      {
+       "q": "череп",
+       "a": "skull"
+      },
+      {
+       "q": "вивихнутий",
+       "a": "dislocated"
+      },
+      {
+       "q": "гіпс",
+       "a": "cast"
+      },
+      {
+       "q": "затерплий, нерухливий",
+       "a": "stiff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Медицина: шкіра",
+   "level": "C1",
+   "summary": "Eczema, blister, itch.",
+   "paragraphs": [
+    "Itch свербіти, scratch чухати. Spot, blister, bruise, scar чотири різні сліди на шкірі."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "skin",
+      "шкіра"
+     ],
+     [
+      "rash",
+      "висип"
+     ],
+     [
+      "itch",
+      "свербіж"
+     ],
+     [
+      "to scratch",
+      "чухати"
+     ],
+     [
+      "eczema",
+      "екзема"
+     ],
+     [
+      "acne",
+      "вугри"
+     ],
+     [
+      "blister",
+      "пухир"
+     ],
+     [
+      "bruise",
+      "синець"
+     ],
+     [
+      "mole",
+      "родимка"
+     ],
+     [
+      "wart",
+      "бородавка"
+     ],
+     [
+      "burn",
+      "опік"
+     ],
+     [
+      "sunburn",
+      "сонячний опік"
+     ],
+     [
+      "ulcer",
+      "виразка"
+     ],
+     [
+      "swollen",
+      "набряклий"
+     ],
+     [
+      "flaky",
+      "що лущиться"
+     ],
+     [
+      "sensitive skin",
+      "чутлива шкіра"
+     ],
+     [
+      "ointment",
+      "мазь"
+     ],
+     [
+      "infection",
+      "інфекція"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Don't scratch it!",
+     "Не чухай!"
+    ],
+    [
+     "New shoes always give me blisters.",
+     "Від нових черевиків у мене завжди пухирі."
+    ],
+    [
+     "Has this mole changed recently?",
+     "Ця родимка останнім часом змінилася?"
+    ],
+    [
+     "My skin itches after swimming.",
+     "Після плавання в мене свербить шкіра."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "She fell and has a big blue ___ on her arm.",
+       "a": "bruise"
+      },
+      {
+       "q": "Teenagers often suffer from ___.",
+       "a": "acne"
+      },
+      {
+       "q": "He slept on the beach and got a bad ___.",
+       "a": "sunburn"
+      },
+      {
+       "q": "The skin is dry and ___.",
+       "a": "flaky"
+      },
+      {
+       "q": "Put this ___ on the rash twice a day.",
+       "a": "ointment"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "висип",
+       "a": "rash"
+      },
+      {
+       "q": "екзема",
+       "a": "eczema"
+      },
+      {
+       "q": "синець",
+       "a": "bruise"
+      },
+      {
+       "q": "опік",
+       "a": "burn"
+      },
+      {
+       "q": "набряклий",
+       "a": "swollen"
+      },
+      {
+       "q": "мазь",
+       "a": "ointment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Медицина: інфекції та епідемії",
+   "level": "C1",
+   "summary": "Contagious, outbreak, vaccine.",
+   "paragraphs": [
+    "Contagious передається дотиком, infectious будь-як. Epidemic в одній країні, pandemic у всьому світі."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "infection",
+      "інфекція"
+     ],
+     [
+      "bacteria",
+      "бактерії"
+     ],
+     [
+      "virus",
+      "вірус"
+     ],
+     [
+      "contagious",
+      "заразний"
+     ],
+     [
+      "to spread",
+      "поширюватися"
+     ],
+     [
+      "outbreak",
+      "спалах"
+     ],
+     [
+      "epidemic",
+      "епідемія"
+     ],
+     [
+      "pandemic",
+      "пандемія"
+     ],
+     [
+      "incubation period",
+      "інкубаційний період"
+     ],
+     [
+      "to quarantine",
+      "ізолювати"
+     ],
+     [
+      "vaccine",
+      "вакцина"
+     ],
+     [
+      "immunity",
+      "імунітет"
+     ],
+     [
+      "to vaccinate",
+      "щепити"
+     ],
+     [
+      "fever",
+      "гарячка"
+     ],
+     [
+      "measles",
+      "кір"
+     ],
+     [
+      "chickenpox",
+      "вітряна віспа"
+     ],
+     [
+      "flu",
+      "грип"
+     ],
+     [
+      "public health",
+      "громадське здоров'я"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Is it contagious?",
+     "Це заразно?"
+    ],
+    [
+     "The virus spreads through the air.",
+     "Вірус поширюється повітрям."
+    ],
+    [
+     "Children are vaccinated against measles.",
+     "Дітей щеплять проти кору."
+    ],
+    [
+     "After the disease you have immunity.",
+     "Після хвороби у вас є імунітет."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Antibiotics kill ___, not viruses.",
+       "a": "bacteria"
+      },
+      {
+       "q": "In 2020 there was a ___ that reached every country.",
+       "a": "pandemic"
+      },
+      {
+       "q": "The sailors were ___ for two weeks.",
+       "a": "quarantined"
+      },
+      {
+       "q": "The ___ of the disease is about ten days.",
+       "a": "incubation period"
+      },
+      {
+       "q": "There was an ___ of food poisoning at the school.",
+       "a": "outbreak"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "бактерії",
+       "a": "bacteria"
+      },
+      {
+       "q": "поширюватися",
+       "a": "to spread"
+      },
+      {
+       "q": "пандемія",
+       "a": "pandemic"
+      },
+      {
+       "q": "вакцина",
+       "a": "vaccine"
+      },
+      {
+       "q": "гарячка",
+       "a": "fever"
+      },
+      {
+       "q": "грип",
+       "a": "flu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Інформаційні технології: операційна система й програми",
+   "level": "C1",
+   "summary": "Install, update, license.",
+   "paragraphs": [
+    "Software незлічуване: a piece of software. App (application) програма для користувача, operating system керує самим комп'ютером."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "operating system",
+      "операційна система"
+     ],
+     [
+      "software",
+      "програмне забезпечення"
+     ],
+     [
+      "application, app",
+      "застосунок"
+     ],
+     [
+      "to install",
+      "установити"
+     ],
+     [
+      "to uninstall",
+      "видалити програму"
+     ],
+     [
+      "update",
+      "оновлення"
+     ],
+     [
+      "to upgrade",
+      "перейти на новішу версію"
+     ],
+     [
+      "to reboot",
+      "перезавантажити"
+     ],
+     [
+      "folder",
+      "папка"
+     ],
+     [
+      "file",
+      "файл"
+     ],
+     [
+      "desktop",
+      "робочий стіл"
+     ],
+     [
+      "taskbar",
+      "панель завдань"
+     ],
+     [
+      "shortcut",
+      "ярлик, комбінація клавіш"
+     ],
+     [
+      "to crash",
+      "аварійно закритися"
+     ],
+     [
+      "bug",
+      "помилка в програмі"
+     ],
+     [
+      "patch",
+      "виправлення"
+     ],
+     [
+      "freeware",
+      "безплатні програми"
+     ],
+     [
+      "trial version",
+      "пробна версія"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Have you tried rebooting?",
+     "Ти пробував перезавантажити?"
+    ],
+    [
+     "The app crashes every time I open it.",
+     "Застосунок щоразу вилітає, коли я його відкриваю."
+    ],
+    [
+     "Save the file in this folder.",
+     "Збережи файл у цій папці."
+    ],
+    [
+     "Install the update tonight.",
+     "Установи оновлення сьогодні ввечері."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The ___ is free for thirty days.",
+       "a": "trial version"
+      },
+      {
+       "q": "They released a ___ to fix the problem.",
+       "a": "patch"
+      },
+      {
+       "q": "Ctrl+C is the ___ for copying.",
+       "a": "shortcut"
+      },
+      {
+       "q": "I don't need this game, I'll ___ it.",
+       "a": "uninstall"
+      },
+      {
+       "q": "There's a ___ in the program: 2 + 2 gives 5.",
+       "a": "bug"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "програмне забезпечення",
+       "a": "software"
+      },
+      {
+       "q": "видалити програму",
+       "a": "to uninstall"
+      },
+      {
+       "q": "перезавантажити",
+       "a": "to reboot"
+      },
+      {
+       "q": "робочий стіл",
+       "a": "desktop"
+      },
+      {
+       "q": "аварійно закритися",
+       "a": "to crash"
+      },
+      {
+       "q": "безплатні програми",
+       "a": "freeware"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Інформаційні технології: вебсайт",
+   "level": "C1",
+   "summary": "Browser, domain, hosting.",
+   "paragraphs": [
+    "Website складається зі сторінок pages, homepage головна. Address диктують: www dot lumen dot com slash books."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "website",
+      "вебсайт"
+     ],
+     [
+      "homepage",
+      "головна сторінка"
+     ],
+     [
+      "browser",
+      "браузер"
+     ],
+     [
+      "domain name",
+      "доменне ім'я"
+     ],
+     [
+      "hosting",
+      "хостинг"
+     ],
+     [
+      "server",
+      "сервер"
+     ],
+     [
+      "link",
+      "посилання"
+     ],
+     [
+      "menu",
+      "меню"
+     ],
+     [
+      "layout",
+      "макет сторінки"
+     ],
+     [
+      "responsive design",
+      "адаптивний дизайн"
+     ],
+     [
+      "content management system",
+      "система керування вмістом"
+     ],
+     [
+      "to load",
+      "завантажуватися"
+     ],
+     [
+      "to be down",
+      "не працювати"
+     ],
+     [
+      "traffic",
+      "відвідуваність"
+     ],
+     [
+      "search bar",
+      "рядок пошуку"
+     ],
+     [
+      "cache",
+      "кеш"
+     ],
+     [
+      "front end",
+      "те, що бачить відвідувач"
+     ],
+     [
+      "back end",
+      "те, що працює на сервері"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The site is down again.",
+     "Сайт знову не працює."
+    ],
+    [
+     "The page takes ages to load.",
+     "Сторінка завантажується цілу вічність."
+    ],
+    [
+     "We've bought the domain name.",
+     "Ми купили доменне ім'я."
+    ],
+    [
+     "Click on the menu in the top corner.",
+     "Натисни на меню у верхньому кутку."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Chrome and Firefox are ___.",
+       "a": "browsers"
+      },
+      {
+       "q": "The site looks good on phones too, thanks to ___.",
+       "a": "responsive design"
+      },
+      {
+       "q": "Type the word in the ___.",
+       "a": "search bar"
+      },
+      {
+       "q": "All our files are on a ___ in Germany.",
+       "a": "server"
+      },
+      {
+       "q": "She designs what visitors see: she's a ___ developer.",
+       "a": "front end / front-end"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "головна сторінка",
+       "a": "homepage"
+      },
+      {
+       "q": "хостинг",
+       "a": "hosting"
+      },
+      {
+       "q": "меню",
+       "a": "menu"
+      },
+      {
+       "q": "система керування вмістом",
+       "a": "content management system"
+      },
+      {
+       "q": "відвідуваність",
+       "a": "traffic"
+      },
+      {
+       "q": "те, що бачить відвідувач",
+       "a": "front end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Інформаційні технології: зображення, звук, відео",
+   "level": "C1",
+   "summary": "Resolution, editing, stream.",
+   "paragraphs": [
+    "Raster image складається з пікселів і псується при збільшенні, vector ні. To compress зменшити файл."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "image",
+      "зображення"
+     ],
+     [
+      "pixel",
+      "піксель"
+     ],
+     [
+      "resolution",
+      "роздільна здатність"
+     ],
+     [
+      "to edit",
+      "редагувати"
+     ],
+     [
+      "to crop",
+      "обрізати"
+     ],
+     [
+      "filter",
+      "фільтр"
+     ],
+     [
+      "layer",
+      "шар"
+     ],
+     [
+      "to compress",
+      "стиснути"
+     ],
+     [
+      "file format",
+      "формат файлу"
+     ],
+     [
+      "audio",
+      "звук"
+     ],
+     [
+      "video editing",
+      "монтаж відео"
+     ],
+     [
+      "special effects",
+      "спецефекти"
+     ],
+     [
+      "frame",
+      "кадр"
+     ],
+     [
+      "three-dimensional",
+      "тривимірний"
+     ],
+     [
+      "animation",
+      "анімація"
+     ],
+     [
+      "to stream",
+      "передавати наживо"
+     ],
+     [
+      "to render",
+      "візуалізувати"
+     ],
+     [
+      "watermark",
+      "водяний знак"
+     ],
+     [
+      "caption",
+      "підпис"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Crop the photo so that only the face is visible.",
+     "Обріж фото, щоб було видно лише обличчя."
+    ],
+    [
+     "Which file format do you need?",
+     "Який формат файлу вам потрібен?"
+    ],
+    [
+     "The animation took six months.",
+     "Анімація забрала пів року."
+    ],
+    [
+     "The file is too big, compress it.",
+     "Файл завеликий, стисни його."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Cinema shows 24 ___ per second.",
+       "a": "frames"
+      },
+      {
+       "q": "The free version puts a ___ on every picture.",
+       "a": "watermark"
+      },
+      {
+       "q": "Read the ___ under the photo.",
+       "a": "caption"
+      },
+      {
+       "q": "The ___ is too low to print a poster.",
+       "a": "resolution"
+      },
+      {
+       "q": "Put the text on a separate ___.",
+       "a": "layer"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "піксель",
+       "a": "pixel"
+      },
+      {
+       "q": "обрізати",
+       "a": "to crop"
+      },
+      {
+       "q": "стиснути",
+       "a": "to compress"
+      },
+      {
+       "q": "спецефекти",
+       "a": "special effects"
+      },
+      {
+       "q": "анімація",
+       "a": "animation"
+      },
+      {
+       "q": "водяний знак",
+       "a": "watermark"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Маркетинг: зв'язки з громадськістю",
+   "level": "C1",
+   "summary": "Press release, spokesperson, media coverage.",
+   "paragraphs": [
+    "Advertising платять, а public relations (PR) здобуває увагу безплатно: через новини, події та добрі справи."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "public relations",
+      "зв'язки з громадськістю"
+     ],
+     [
+      "press release",
+      "пресреліз"
+     ],
+     [
+      "press conference",
+      "пресконференція"
+     ],
+     [
+      "spokesperson",
+      "речник"
+     ],
+     [
+      "media coverage",
+      "висвітлення в медіа"
+     ],
+     [
+      "publicity",
+      "розголос"
+     ],
+     [
+      "goodwill",
+      "добра слава"
+     ],
+     [
+      "reputation",
+      "репутація"
+     ],
+     [
+      "crisis communication",
+      "спілкування під час кризи"
+     ],
+     [
+      "to go public with",
+      "оприлюднити"
+     ],
+     [
+      "exclusive",
+      "ексклюзив"
+     ],
+     [
+      "to issue a statement",
+      "випустити заяву"
+     ],
+     [
+      "to comment on",
+      "коментувати"
+     ],
+     [
+      "off the record",
+      "не для преси"
+     ],
+     [
+      "fundraising event",
+      "благодійний захід"
+     ],
+     [
+      "opinion leader",
+      "лідер думок"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The company issued a statement this morning.",
+     "Сьогодні вранці компанія випустила заяву."
+    ],
+    [
+     "The launch got good media coverage.",
+     "Медіа добре висвітлили запуск."
+    ],
+    [
+     "This is off the record.",
+     "Це не для преси."
+    ],
+    [
+     "The spokesperson refused to comment.",
+     "Речник відмовився від коментарів."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Send the ___ to every newspaper in town.",
+       "a": "press release"
+      },
+      {
+       "q": "Any ___ is good, they say, even bad.",
+       "a": "publicity"
+      },
+      {
+       "q": "The mayor answered questions at a ___.",
+       "a": "press conference"
+      },
+      {
+       "q": "Losing people's data destroyed their ___.",
+       "a": "reputation"
+      },
+      {
+       "q": "We collected $5,000 at the ___.",
+       "a": "fundraising event"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "пресреліз",
+       "a": "press release"
+      },
+      {
+       "q": "висвітлення в медіа",
+       "a": "media coverage"
+      },
+      {
+       "q": "добра слава",
+       "a": "goodwill"
+      },
+      {
+       "q": "оприлюднити",
+       "a": "to go public with"
+      },
+      {
+       "q": "коментувати",
+       "a": "to comment on"
+      },
+      {
+       "q": "благодійний захід",
+       "a": "fundraising event"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Маркетинг: торговельний персонал",
+   "level": "C1",
+   "summary": "Lead, pitch, commission.",
+   "paragraphs": [
+    "Sales rep торговий представник, sales pitch промова, якою переконують купити. Cold call дзвінок незнайомій людині."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "sales representative",
+      "торговий представник"
+     ],
+     [
+      "sales pitch",
+      "промова продавця"
+     ],
+     [
+      "cold call",
+      "холодний дзвінок"
+     ],
+     [
+      "prospect",
+      "потенційний покупець"
+     ],
+     [
+      "to close a sale",
+      "завершити продаж"
+     ],
+     [
+      "commission",
+      "відсоток із продажу"
+     ],
+     [
+      "sales target",
+      "план продажів"
+     ],
+     [
+      "territory",
+      "закріплена територія"
+     ],
+     [
+      "to follow up",
+      "зв'язатися ще раз"
+     ],
+     [
+      "objection",
+      "заперечення клієнта"
+     ],
+     [
+      "to upsell",
+      "продати дорожче"
+     ],
+     [
+      "account manager",
+      "менеджер клієнта"
+     ],
+     [
+      "persuasive",
+      "переконливий"
+     ],
+     [
+      "key account",
+      "головний клієнт"
+     ],
+     [
+      "demo",
+      "показ товару в дії"
+     ],
+     [
+      "bonus",
+      "премія"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "She gets a five percent commission.",
+     "Вона отримує п'ять відсотків із продажу."
+    ],
+    [
+     "He hates making cold calls.",
+     "Він ненавидить дзвонити незнайомим."
+    ],
+    [
+     "We've met our sales target.",
+     "Ми виконали план продажів."
+    ],
+    [
+     "I'll follow up next week.",
+     "Наступного тижня я зв'яжуся ще раз."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "\"It's too expensive\" is the most common ___.",
+       "a": "objection"
+      },
+      {
+       "q": "She's very ___: I came for a pen and bought a laptop.",
+       "a": "persuasive"
+      },
+      {
+       "q": "Would you like a large one? He's trying to ___ you.",
+       "a": "upsell"
+      },
+      {
+       "q": "Our biggest client is a ___.",
+       "a": "key account"
+      },
+      {
+       "q": "After a short ___ they saw how the machine worked.",
+       "a": "demo"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "промова продавця",
+       "a": "sales pitch"
+      },
+      {
+       "q": "завершити продаж",
+       "a": "to close a sale"
+      },
+      {
+       "q": "план продажів",
+       "a": "sales target"
+      },
+      {
+       "q": "заперечення клієнта",
+       "a": "objection"
+      },
+      {
+       "q": "переконливий",
+       "a": "persuasive"
+      },
+      {
+       "q": "показ товару в дії",
+       "a": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Менеджмент: оцінювання працівників",
+   "level": "C1",
+   "summary": "Appraisal, objectives, feedback.",
+   "paragraphs": [
+    "Performance review (appraisal) розмова про роботу раз на рік. SMART-цілі: specific, measurable, achievable, realistic, timed."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "performance review",
+      "оцінювання роботи"
+     ],
+     [
+      "objective",
+      "ціль"
+     ],
+     [
+      "measurable",
+      "вимірюваний"
+     ],
+     [
+      "achievable",
+      "досяжний"
+     ],
+     [
+      "feedback",
+      "відгук"
+     ],
+     [
+      "strength",
+      "сильний бік"
+     ],
+     [
+      "area for improvement",
+      "те, що слід покращити"
+     ],
+     [
+      "to underperform",
+      "працювати гірше, ніж треба"
+     ],
+     [
+      "to exceed expectations",
+      "перевершити сподівання"
+     ],
+     [
+      "promotion",
+      "підвищення"
+     ],
+     [
+      "pay raise",
+      "підвищення зарплати"
+     ],
+     [
+      "peer review",
+      "оцінка колег"
+     ],
+     [
+      "self-assessment",
+      "самооцінювання"
+     ],
+     [
+      "bonus scheme",
+      "система премій"
+     ],
+     [
+      "career path",
+      "шлях кар'єри"
+     ],
+     [
+      "to set goals",
+      "ставити цілі"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "My performance review is on Friday.",
+     "Моє оцінювання в п'ятницю."
+    ],
+    [
+     "Set yourself three clear goals.",
+     "Постав собі три чіткі цілі."
+    ],
+    [
+     "She was given a pay raise.",
+     "Їй підвищили зарплату."
+    ],
+    [
+     "He's good, but time management is an area for improvement.",
+     "Він добрий працівник, але планування часу слід покращити."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Double sales in a week? That's not ___.",
+       "a": "achievable"
+      },
+      {
+       "q": "First fill out the ___: what do you think of your own work?",
+       "a": "self-assessment"
+      },
+      {
+       "q": "She went from assistant to manager. She got a ___.",
+       "a": "promotion"
+      },
+      {
+       "q": "\"Be better\" isn't ___. How much better?",
+       "a": "measurable"
+      },
+      {
+       "q": "Two people on the team ___, and we have to talk to them.",
+       "a": "underperform / are underperforming"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "ціль",
+       "a": "objective"
+      },
+      {
+       "q": "відгук",
+       "a": "feedback"
+      },
+      {
+       "q": "те, що слід покращити",
+       "a": "area for improvement"
+      },
+      {
+       "q": "підвищення",
+       "a": "promotion"
+      },
+      {
+       "q": "самооцінювання",
+       "a": "self-assessment"
+      },
+      {
+       "q": "шлях кар'єри",
+       "a": "career path"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Право: шлюб, розлучення, діти",
+   "level": "C1",
+   "summary": "Custody, alimony, prenup.",
+   "paragraphs": [
+    "Divorce розлучення, separation окреме проживання без розлучення. Alimony утримання колишнього подружжя, child support на дитину."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "marriage certificate",
+      "свідоцтво про шлюб"
+     ],
+     [
+      "prenuptial agreement",
+      "шлюбний договір"
+     ],
+     [
+      "separation",
+      "окреме проживання"
+     ],
+     [
+      "to file for divorce",
+      "подати на розлучення"
+     ],
+     [
+      "custody",
+      "опіка над дитиною"
+     ],
+     [
+      "joint custody",
+      "спільна опіка"
+     ],
+     [
+      "visitation rights",
+      "право бачитися з дитиною"
+     ],
+     [
+      "alimony",
+      "утримання колишнього подружжя"
+     ],
+     [
+      "child support",
+      "гроші на утримання дитини"
+     ],
+     [
+      "to split the assets",
+      "поділити майно"
+     ],
+     [
+      "adoption",
+      "усиновлення"
+     ],
+     [
+      "foster parents",
+      "прийомні батьки"
+     ],
+     [
+      "domestic violence",
+      "домашнє насильство"
+     ],
+     [
+      "restraining order",
+      "заборона наближатися"
+     ],
+     [
+      "mediator",
+      "посередник"
+     ],
+     [
+      "next of kin",
+      "найближчі родичі"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "She filed for divorce in March.",
+     "У березні вона подала на розлучення."
+    ],
+    [
+     "They have joint custody of the children.",
+     "Вони мають спільну опіку над дітьми."
+    ],
+    [
+     "He pays child support every month.",
+     "Щомісяця він платить на утримання дитини."
+    ],
+    [
+     "A mediator helped them to agree.",
+     "Посередник допоміг їм домовитися."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The rich singer asked his bride to sign a ___.",
+       "a": "prenuptial agreement"
+      },
+      {
+       "q": "He isn't allowed within 100 meters of her. There's a ___.",
+       "a": "restraining order"
+      },
+      {
+       "q": "They don't live together, but it's a ___, not a divorce.",
+       "a": "separation"
+      },
+      {
+       "q": "The children live with their mother, but he has ___.",
+       "a": "visitation rights"
+      },
+      {
+       "q": "They couldn't have children and chose ___.",
+       "a": "adoption"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "шлюбний договір",
+       "a": "prenuptial agreement"
+      },
+      {
+       "q": "опіка над дитиною",
+       "a": "custody"
+      },
+      {
+       "q": "право бачитися з дитиною",
+       "a": "visitation rights"
+      },
+      {
+       "q": "поділити майно",
+       "a": "to split the assets"
+      },
+      {
+       "q": "домашнє насильство",
+       "a": "domestic violence"
+      },
+      {
+       "q": "посередник",
+       "a": "mediator"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Право: як читати договір",
+   "level": "C1",
+   "summary": "Hereby, null and void, clause.",
+   "paragraphs": [
+    "Юридична англійська любить старі слова й пари: null and void, terms and conditions. Shall тут означає обов'язок: The tenant shall pay."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "hereby",
+      "цим (документом)"
+     ],
+     [
+      "herein",
+      "у цьому документі"
+     ],
+     [
+      "hereinafter",
+      "надалі"
+     ],
+     [
+      "aforementioned",
+      "вищезгаданий"
+     ],
+     [
+      "null and void",
+      "недійсний"
+     ],
+     [
+      "in witness whereof",
+      "на посвідчення чого"
+     ],
+     [
+      "shall",
+      "зобов'язаний"
+     ],
+     [
+      "pursuant to",
+      "згідно з"
+     ],
+     [
+      "notwithstanding",
+      "незважаючи на"
+     ],
+     [
+      "to be deemed",
+      "вважатися"
+     ],
+     [
+      "party",
+      "сторона"
+     ],
+     [
+      "whereas",
+      "беручи до уваги, що"
+     ],
+     [
+      "to stipulate",
+      "передбачати, обумовлювати"
+     ],
+     [
+      "without prejudice",
+      "без шкоди для прав"
+     ],
+     [
+      "in lieu of",
+      "замість"
+     ],
+     [
+      "force majeure",
+      "непереборна сила"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The tenant shall pay on the first of the month.",
+     "Орендар зобов'язаний платити першого числа."
+    ],
+    [
+     "This contract is null and void.",
+     "Цей договір недійсний."
+    ],
+    [
+     "The contract stipulates a notice of thirty days.",
+     "Договір передбачає попередження за тридцять днів."
+    ],
+    [
+     "He got money in lieu of vacation.",
+     "Замість відпустки він отримав гроші."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Скажіть простою мовою.",
+     "items": [
+      {
+       "q": "null and void",
+       "a": "not valid"
+      },
+      {
+       "q": "pursuant to",
+       "a": "according to"
+      },
+      {
+       "q": "in lieu of",
+       "a": "instead of"
+      },
+      {
+       "q": "The seller shall deliver the goods.",
+       "a": "The seller must deliver the goods."
+      },
+      {
+       "q": "the aforementioned company",
+       "a": "this company"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "у цьому документі",
+       "a": "herein"
+      },
+      {
+       "q": "недійсний",
+       "a": "null and void"
+      },
+      {
+       "q": "зобов'язаний",
+       "a": "shall"
+      },
+      {
+       "q": "вважатися",
+       "a": "to be deemed"
+      },
+      {
+       "q": "передбачати, обумовлювати",
+       "a": "to stipulate"
+      },
+      {
+       "q": "замість",
+       "a": "in lieu of"
       }
      ]
     }

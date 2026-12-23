@@ -1059,7 +1059,7 @@ look (same templates' markup and CSS classes, the same word panel,
   linking, stress in the sentence, intonation), each with exercises, are in
   Ukrainian only for now; the translations come after all the material.
   English also has a part of its own, "Лексика" (`"vocabulary"` in content.json):
-  476 lessons from A1 to C1 (everyday topics, word formation, collocations,
+  534 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English), one
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. A section
