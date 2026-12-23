@@ -8,6 +8,7 @@
                   "table": {"head": ["...", "..."], "rows": [["...", "..."]]},
                   "exercises": [{"instruction": "...",
                                  "items": [{"q": "a sentence with ___", "a": "the answer"}]}]}],
+     "vocabulary": [... the same, words by topic; not every section has it ...],
      "phonetics": [... the same ...],
      "conjugator": [... the same, a table of forms per verb ...],
      "course": [... the same ...],
@@ -41,7 +42,7 @@ import os
 from flaskblog.langsites.dictionary import DATA_DIR
 
 
-_PARTS = ('grammar', 'phonetics', 'conjugator', 'course')
+_PARTS = ('grammar', 'vocabulary', 'phonetics', 'conjugator', 'course')
 
 
 @functools.lru_cache(maxsize=8)

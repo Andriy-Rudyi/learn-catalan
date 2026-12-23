@@ -1055,6 +1055,13 @@ look (same templates' markup and CSS classes, the same word panel,
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
   sounds, the r vowels, the consonants, word stress, suffixes and compounds.
+  Another 41 lessons (single sounds, endings, spelling and sound, weak forms,
+  linking, stress in the sentence, intonation), each with exercises, are in
+  Ukrainian only for now; the translations come after all the material.
+  English also has a part of its own, "Лексика" (`"vocabulary"` in content.json):
+  words and phrases by topic, one topic to a lesson, a table of words with
+  listen buttons, examples and exercises, in Ukrainian for now. A section
+  without this part in its content.json does not show it.
   The transcriptions are phonemic, as American dictionaries write them:
   [e] and [o] (not [eɪ], [oʊ]), no length marks, [t] for the flap.
   Example sentences have a listen button in the language of the section
