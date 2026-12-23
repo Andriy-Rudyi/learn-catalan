@@ -1080,6 +1080,7 @@ MESSAGES = {
     'Підключіть Telegram, щоб входити одним дотиком, без пароля.': 'Connect Telegram to log in with one tap, without a password.',
     'Підключити Telegram': 'Connect Telegram',
     # Log in with Google (flaskblog/users/google_login.py)
+    'Google підключається у звичайному браузері: відкрийте цю сторінку поза Telegram.': 'Google is connected in an ordinary browser: open this page outside Telegram.',
     'Не вдалося увійти через Google. Спробуйте ще раз.': 'Could not log in with Google. Please try again.',
     'Цей акаунт Google уже підключено до іншого акаунта.': 'This Google account is already connected to another account.',
     'Google підключено.': 'Google connected.',

@@ -25,7 +25,7 @@ export function order(data, home) {
           el('button', { class: 'main', onclick: () => order(data, home) }, t('again')),
           el('button', { onclick: home }, t('home')))),
       el('ul', { class: 'words' }, ...round.map((sentence) => el('li', {},
-        el('b', { lang: code }, sentence.text), el('span', {}, sentence.translation)))),
+        el('b', { lang: code }, sentence.text), sentence.translation && el('span', {}, sentence.translation)))),
     ]);
   }
 
@@ -66,7 +66,7 @@ export function order(data, home) {
       show([
         top(t('order'), home, el('div', { class: 'state' }, el('span', {}, `${number + 1}/${ROUND}`))),
         el('p', { class: 'note' }, t('orderTask')),
-        el('p', { class: 'translation' }, translation),
+        translation && el('p', { class: 'translation' }, translation),
         el('div', { class: 'sentence', lang: code },
           el('span', { class: 'tile given' }, first), ...placed.slice(0, -1).map(word),
           // The final sign never goes to a line of its own.

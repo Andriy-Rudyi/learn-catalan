@@ -117,6 +117,11 @@ class GoogleLoginTests(AppTestCase):
         self.assertIn('data-google-login', page)
         self.assertIn('data-client-id="{}"'.format(CLIENT), page)
         self.assertIn('accounts.google.com/gsi/client', page)
+        # Inside Telegram the account page says where Google is connected.
+        self.login_as(self.create_user(username='anna'))
+        account = self.client.get('/account').get_data(as_text=True)
+        self.assertIn('data-hint=', account)
+        self.assertNotIn('data-hint=', self.client.get('/login').get_data(as_text=True))
         self.app.config['GOOGLE_CLIENT_ID'] = ''
         self.assertNotIn('data-google-login', self.client.get('/login').get_data(as_text=True))
         self.assertEqual(404, self.post('x').status_code)
