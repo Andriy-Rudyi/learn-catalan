@@ -7,12 +7,24 @@
                   "examples": [["text in the language", "translation"]],
                   "table": {"head": ["...", "..."], "rows": [["...", "..."]]},
                   "exercises": [{"instruction": "...",
-                                 "items": [{"q": "a sentence with ___", "a": "the answer"}]}]}],
+                                 "items": [{"q": "a sentence with ___", "a": "the answer"}]}],
+                  "picture": {...},
+                  "more": [{"title": "...", "paragraphs": ["..."], "table": {...}, "examples": [...]}],
+                  "mistakes": [["the wrong sentence", "the right one", "why"]]}],
      "vocabulary": [... the same, words by topic; not every section has it ...],
      "phonetics": [... the same ...],
      "conjugator": [... the same, a table of forms per verb ...],
      "course": [... the same ...],
      "text_example": "a short text for the Text page"}
+
+``picture``, ``more`` (the explanation in detail, in parts) and ``mistakes``
+are optional. A picture is described, not drawn: the site draws it in its own
+colours (``templates/partials/lesson_picture.html``), so that the pictures of
+every lesson look alike, on both themes. ``PICTURES`` lists the kinds and the
+fields of their items; ``text``, ``title`` and ``items`` are in the language
+being learnt, ``note`` and the roles of a scheme in the explaining one, and a
+picture may have a ``caption``. Icons are named in ``data/icons.json``
+(``flask langsites icons`` adds more).
 
 ``explained_in`` is the language the explanations are written in:
 Ukrainian for the sections learnt from Ukrainian, English for the
@@ -42,6 +54,23 @@ import os
 from flaskblog.langsites.dictionary import DATA_DIR
 
 
+# The kinds of pictures, and the fields an item of each may have.
+PICTURES = {
+    'cards': ('icon', 'text', 'note'),              # things with their names
+    'compare': ('icon', 'title', 'note', 'items'),  # two or three choices side by side
+    'scheme': ('pieces',),                          # a sentence piece by piece: [text, role(, key)]
+    'timeline': ('text', 'note', 'marks'),          # ['point', 30], ['span', 10, 50], ['dots', 10, 20]; 50 is now
+    'scale': ('text', 'note', 'percent'),           # from always to never, from all to nothing
+    'place': ('where', 'text', 'note'),             # a ball and a box: PLACES
+    'clock': ('time', 'text', 'note'),              # "3:15"
+}
+PLACES = ('on', 'in', 'under', 'above', 'front', 'behind', 'beside', 'between', 'near', 'far',
+          'around', 'through', 'to', 'from', 'into', 'out', 'along', 'across', 'up', 'down')
+
+# Shown only where the visitor's block of a lesson has them: the ones of
+# another language would be half a page in it.
+_OWN = ('picture', 'more', 'mistakes')
+
 _PARTS = ('grammar', 'vocabulary', 'phonetics', 'conjugator', 'course')
 
 
@@ -54,9 +83,19 @@ def _read(code):
         return {}
 
 
+ICONS = os.path.join(DATA_DIR, 'icons.json')
+
+
 # Where a lesson without the visitor's language is read from, before its
 # top-level text.
 FALLBACK = ('es', 'ca')
+
+
+@functools.lru_cache(maxsize=1)
+def icons():
+    """The drawings of the icons in lesson pictures, by name (24 x 24, lines)."""
+    with io.open(ICONS, encoding='utf-8') as handle:
+        return json.load(handle)
 
 
 @functools.lru_cache(maxsize=32)
@@ -82,6 +121,9 @@ def _shown(item, lang, base, learnt):
         block = item if code == base and item.get('title') else item.get(code)
         if isinstance(block, dict) and block.get('title'):
             out = dict(item, **block) if block is not item else dict(item)
+            for key in _OWN:
+                if key not in block:
+                    out.pop(key, None)
             if 'table' in block and 'table' in item and block is not item:
                 out['table'] = dict(item['table'], **block['table'])
             out['explained_in'] = code

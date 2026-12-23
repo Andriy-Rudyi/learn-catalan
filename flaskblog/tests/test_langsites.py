@@ -178,6 +178,82 @@ class SectionTests(AppTestCase):
         for number in range(1, len(lessons) + 1):
             self.assertEqual(200, self.client.get('/spanish/grammar/{}'.format(number)).status_code, number)
 
+    def test_pictures_and_parts_of_lessons(self):
+        """Every picture is of a known kind, with its fields and icons that
+        exist; the parts of an explanation have something in them; a mistake
+        has the wrong sentence, the right one and the reason."""
+        from flaskblog.langsites import content
+        count = 0
+        for site in sites.SECTIONS:
+            for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
+                for lesson in content_of(site.code).get(part, ()):
+                    for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'uk')
+                                            if isinstance(lesson.get(code), dict)]:
+                        name = (site.code, part, item.get('title'))
+                        self.check_parts(item, name)
+                        if 'picture' in item:
+                            count += 1
+                            self.check_picture(item['picture'], content, name)
+        self.assertGreater(count, 50)
+
+    def check_parts(self, item, name):
+        for section in item.get('more', ()):
+            self.assertTrue(section['title'], name)
+            self.assertTrue(section.get('paragraphs') or section.get('table') or section.get('examples'), name)
+            if 'table' in section:
+                table = section['table']
+                self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, name)
+            self.assertTrue(all(len(pair) == 2 and all(pair) for pair in section.get('examples', ())), name)
+        for mistake in item.get('mistakes', ()):
+            self.assertEqual(3, len(mistake), name)
+            self.assertTrue(all(mistake), name)
+            self.assertNotEqual(mistake[0], mistake[1], name)
+
+    def check_picture(self, picture, content, name):
+        fields = content.PICTURES[picture['type']]
+        self.assertGreaterEqual(len(picture['items']), 1, name)
+        for entry in picture['items']:
+            self.assertLessEqual(set(entry), set(fields), name)
+            if 'icon' in entry:
+                self.assertIn(entry['icon'], content.icons(), name)
+            if 'where' in fields:
+                self.assertIn(entry['where'], content.PLACES, name)
+            if 'percent' in fields:
+                self.assertTrue(0 <= entry['percent'] <= 100, name)
+            for mark in entry.get('marks', ()):
+                self.assertIn(mark[0], ('point', 'span', 'dots'), name)
+                self.assertTrue(all(0 <= at <= 100 for at in mark[1:]), name)
+                self.assertEqual(sorted(mark[1:]), mark[1:], name)
+
+    def test_lesson_in_detail(self):
+        """A lesson shows its picture, the parts of its explanation and the
+        common mistakes; the pictures of places and clocks are drawn."""
+        body = self.client.get('/spanish/grammar/1?lang=uk').get_data(as_text=True)
+        for text in ('<figure class="content-section lesson-picture"', 'class="pic-icon"', 'class="pic-compare"',
+                     'Узгодження крок за кроком', 'Типові помилки', '<s lang="es">la mapa</s>'):
+            self.assertIn(text, body)
+        self.assertIn('class="pic-dial"', self.client.get('/spanish/grammar/31?lang=uk').get_data(as_text=True))
+        self.assertIn('class="pic-spot"', self.client.get('/spanish/grammar/42?lang=uk').get_data(as_text=True))
+        from flaskblog.langsites import content
+        with self.app.test_request_context():
+            from flask import render_template
+            for where in content.PLACES:
+                html = render_template('partials/lesson_picture.html', icons={}, explained_in='uk',
+                                       lang_site=sites.BY_SLUG['spanish'],
+                                       item={'picture': {'type': 'place', 'items': [{'where': where, 'text': 'a'}]}})
+                self.assertIn('class="pic-ball"', html, where)
+
+    def test_parts_of_another_language_are_not_shown(self):
+        """A translation without its own picture, parts or mistakes does not
+        show those written in another language."""
+        from flaskblog.langsites import content
+        lesson = {'title': 'Рід', 'paragraphs': ['а'], 'more': [{'title': 'Ще'}], 'picture': {'type': 'cards'},
+                  'mistakes': [['a', 'b', 'в']], 'es': {'title': 'Género', 'paragraphs': ['a']}}
+        shown = content._shown(lesson, 'es', 'uk', False)
+        self.assertEqual('Género', shown['title'])
+        self.assertFalse({'more', 'picture', 'mistakes'} & set(shown))
+        self.assertIn('more', content._shown(lesson, 'uk', 'uk', False))
+
     def test_spanish_stress_and_accents(self):
         """The written accent is taught in the phonetics, with exercises, and
         the answers of an accent exercise differ from the question only by it."""

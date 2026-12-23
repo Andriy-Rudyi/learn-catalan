@@ -1,0 +1,96 @@
+{#- The picture of a lesson (langsite_lesson.html), drawn from its description
+    in content.json: see PICTURES in langsites/content.py. Everything is HTML
+    and line icons in the site's colours, so one look for every lesson, both
+    themes and any width. Takes item, icons, explained_in and lang_site. -#}
+{% macro drawing(name) -%}
+<svg class="pic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[name]|safe }}</svg>
+{%- endmacro %}
+{#- Where a ball is, next to a box. -#}
+{% macro place(where) -%}
+{% set boxes = {'under': [18, 12, 28, 6], 'between': [6, 18, 14, 20], 'far': [4, 22, 16, 16], 'near': [10, 18, 20, 20],
+                'beside': [10, 18, 20, 20], 'above': [18, 28, 28, 12], 'on': [18, 24, 28, 16]} %}
+{% set balls = {'on': [32, 17], 'in': [32, 28], 'under': [32, 33], 'above': [32, 10], 'front': [32, 34], 'behind': [42, 14],
+                'beside': [38, 31], 'between': [32, 31], 'near': [44, 31], 'far': [57, 31], 'to': [9, 28], 'from': [55, 28],
+                'into': [9, 28], 'out': [32, 28], 'around': [50, 28], 'through': [7, 28], 'along': [8, 12],
+                'across': [8, 34], 'up': [12, 38], 'down': [12, 10]} %}
+{% set arrows = {'to': 'M17 28h8m-3-3 3 3-3 3', 'from': 'M41 28h7m-3-3 3 3-3 3', 'into': 'M17 28h17m-3-3 3 3-3 3',
+                 'out': 'M39 28h19m-3-3 3 3-3 3', 'around': 'M49 20a18 17 0 1 0-1 17m1-5-1 5-5-1',
+                 'through': 'M14 28h44m-3-3 3 3-3 3', 'along': 'M15 12h42m-3-3 3 3-3 3',
+                 'across': 'M13 27C18 6 46 6 53 30m1-5-1 5-5-2', 'up': 'M17 34 50 10m-5 0h5v5', 'down': 'M17 14l33 24m0-5v5h-5'} %}
+{% set box = boxes.get(where, [22, 18, 20, 20]) %}{% set ball = balls[where] %}
+<svg class="pic-spot" viewBox="0 0 64 46" fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if where == 'behind' %}<circle class="pic-ball" cx="{{ ball[0] }}" cy="{{ ball[1] }}" r="6"/>{% endif %}
+  {% if where not in ('up', 'down') %}<rect class="pic-box" x="{{ box[0] }}" y="{{ box[1] }}" width="{{ box[2] }}" height="{{ box[3] }}" rx="2.5"/>{% endif %}
+  {% if where == 'under' %}<path d="M21 18v21M43 18v21"/>{% endif %}
+  {% if where == 'between' %}<rect class="pic-box" x="44" y="18" width="14" height="20" rx="2.5"/>{% endif %}
+  {% if where in ('up', 'down') %}<path d="M8 {{ 44 if where == 'up' else 20 }}{{ 'L58 14' if where == 'up' else 'l44 24' }}" opacity=".35"/>
+  {% elif where != 'along' %}<path d="M3 {{ 39 if where in ('under', 'above', 'on') else 38 }}h58" opacity=".35"/>{% endif %}
+  {% if where in arrows %}<path class="pic-arrow" d="{{ arrows[where] }}"/>{% endif %}
+  {% if where != 'behind' %}<circle class="pic-ball" cx="{{ ball[0] }}" cy="{{ ball[1] }}" r="6"/>{% endif %}
+</svg>
+{%- endmacro %}
+{% macro clock(time) -%}
+{% set hour, minute = time.split(':') %}
+<svg class="pic-dial" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+  <circle class="pic-box" cx="32" cy="32" r="28"/>
+  <path d="M32 8v3M56 32h-3M32 56v-3M8 32h3" stroke-width="2" opacity=".5"/>
+  <path d="M32 32V20" stroke-width="3.5" transform="rotate({{ (hour|int % 12) * 30 + minute|int / 2 }} 32 32)"/>
+  <path class="pic-arrow" d="M32 32V12" transform="rotate({{ minute|int * 6 }} 32 32)"/>
+  <circle cx="32" cy="32" r="1.5" fill="currentColor"/>
+</svg>
+{%- endmacro %}
+{% macro label(entry) -%}
+  {% if entry.text %}<span class="pic-text" lang="{{ lang_site.code }}">{{ entry.text }}</span>{% endif %}
+  {% if entry.note %}<span class="pic-note">{{ entry.note }}</span>{% endif %}
+{%- endmacro %}
+
+{% set picture = item.picture %}
+<figure class="content-section lesson-picture" lang="{{ explained_in }}">
+  {% if picture.type == 'timeline' %}
+    <div class="pic-axis" aria-hidden="true"><span>{{ _('минуле') }}</span><span>{{ _('зараз') }}</span><span>{{ _('майбутнє') }}</span></div>
+  {% endif %}
+  <div class="pic-{{ picture.type }}">
+    {% for entry in picture['items'] %}
+      <div class="pic-item">
+        {% if picture.type == 'cards' %}
+          {% if entry.icon %}{{ drawing(entry.icon) }}{% endif %}{{ label(entry) }}
+        {% elif picture.type == 'place' %}
+          {{ place(entry.where) }}{{ label(entry) }}
+        {% elif picture.type == 'clock' %}
+          {{ clock(entry.time) }}{{ label(entry) }}
+        {% elif picture.type == 'compare' %}
+          <div class="pic-head">
+            {% if entry.icon %}{{ drawing(entry.icon) }}{% endif %}
+            <div>
+              {% if entry.title %}<strong class="pic-text" lang="{{ lang_site.code }}">{{ entry.title }}</strong>{% endif %}
+              {% if entry.note %}<span class="pic-note">{{ entry.note }}</span>{% endif %}
+            </div>
+          </div>
+          {% if entry['items'] %}<ul lang="{{ lang_site.code }}">{% for line in entry['items'] %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+        {% elif picture.type == 'scheme' %}
+          {% for piece in entry.pieces %}
+            <span class="pic-piece{% if piece|length > 2 and piece[2] %} pic-key{% endif %}">
+              <span class="pic-text" lang="{{ lang_site.code }}">{{ piece[0] }}</span>
+              {% if piece[1] %}<span class="pic-note">{{ piece[1] }}</span>{% endif %}
+            </span>
+          {% endfor %}
+        {% elif picture.type == 'timeline' %}
+          <div class="pic-track" aria-hidden="true">
+            {% for mark in entry.marks %}
+              {% if mark[0] == 'span' %}<i class="pic-span" style="left: {{ mark[1] }}%; width: {{ mark[2] - mark[1] }}%"></i>
+              {% else %}{% for at in mark[1:] %}<i class="pic-dot" style="left: {{ at }}%"></i>{% endfor %}{% endif %}
+            {% endfor %}
+          </div>
+          <div>{{ label(entry) }}</div>
+        {% elif picture.type == 'scale' %}
+          <span class="pic-text" lang="{{ lang_site.code }}">{{ entry.text }}</span>
+          <span class="pic-bar" aria-hidden="true"><i style="width: {{ entry.percent }}%"></i></span>
+          <span class="pic-note">{{ entry.note }}</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% if picture.caption %}<figcaption>{{ picture.caption }}</figcaption>{% endif %}
+</figure>

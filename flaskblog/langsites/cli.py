@@ -56,6 +56,31 @@ def catalog_command(codes, frequencies, wiktionary):
         click.echo('{}: {} слів у списку.'.format(code, listed))
 
 
+@langsites_cli.command('icons')
+@click.argument('folder', type=click.Path(exists=True, file_okay=False))
+@click.argument('names', nargs=-1, required=True)
+def icons_command(folder, names):
+    """Add line icons to the lesson pictures: NAMES of the .svg files in
+    FOLDER (icons/outline of the npm package @tabler/icons, or icons of
+    lucide-static)."""
+    import json
+    import os
+    import re
+    from flaskblog.langsites import content
+    icons = dict(content.icons()) if os.path.exists(content.ICONS) else {}
+    for name in names:
+        with open(os.path.join(folder, name + '.svg'), encoding='utf-8') as handle:
+            drawing = re.search(r'<svg[^>]*>(.*)</svg>', handle.read(), re.S).group(1)
+        drawing = drawing.replace('<path stroke="none" d="M0 0h24v24H0z" fill="none" />', '')
+        if set(re.findall(r'<(\w+)', drawing)) - {'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse'}:
+            raise click.UsageError('Не лише лінії: {}.'.format(name))
+        icons[name] = re.sub(r'\s*\n\s*', '', drawing).replace(' />', '/>')
+    with open(content.ICONS, 'w', encoding='utf-8') as handle:
+        json.dump(icons, handle, ensure_ascii=False, indent=1, sort_keys=True)
+        handle.write('\n')
+    click.echo('Іконок: {}.'.format(len(icons)))
+
+
 @langsites_cli.command('import-play')
 @click.argument('xml_path', type=click.Path(exists=True, dir_okay=False))
 @click.argument('code')
