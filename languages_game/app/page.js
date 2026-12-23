@@ -1,5 +1,5 @@
 // Small helpers every screen uses: elements, texts, messages.
-import { STRINGS } from './strings.js';
+import { LEARNED_NAMES, STRINGS } from './strings.js';
 import { telegram } from './store.js';
 
 let language = 'en';
@@ -16,6 +16,8 @@ export function t(key, values = {}) {
   }
   return text.replace(/\{(\w+)\}/g, (_match, name) => values[name]);
 }
+
+export const languageName = (code) => LEARNED_NAMES[language][code];
 
 // el('button', { class: 'x', onclick: f }, 'text', child…)
 export function el(tag, attributes = {}, ...children) {
@@ -36,6 +38,7 @@ export function show(nodes, onLeave = null) {
   leave?.();
   leave = onLeave;
   document.getElementById('app').replaceChildren(...nodes);
+  document.getElementById('message').classList.remove('shown');
   window.scrollTo(0, 0);
 }
 

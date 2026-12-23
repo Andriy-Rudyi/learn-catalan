@@ -39,7 +39,8 @@ jobs:
           mkdir -p .tgcloud
           npx tgcloud fetch         # a fresh checkout does not know what is published
           npx tgcloud push
-          # Telegram may answer "Too Many Requests: retry after 1" right after a push.
-          again() { for wait in 5 15 0; do "$@" && return; sleep "$wait"; done; return 1; }
+          # Telegram may answer "Too Many Requests: retry after 1" right after a push,
+          # and stops a run after 3 seconds: the next one goes on with what is left.
+          again() { for wait in 5 10 15 15 0; do "$@" && return; sleep "$wait"; done; return 1; }
           again npx tgcloud webhook sync  # messages to the bot come to handlers/
           again npx tgcloud run tasks/profile "{ avatar: '$(base64 -w0 ../deploy/telegram/games-avatar.jpg)' }"
