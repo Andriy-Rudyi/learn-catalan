@@ -112,7 +112,11 @@
     }
 
     function step(from, to, text) {
-      return call('translate', { route: [from + '-' + to], text: undotted(text) });
+      return call('translate', { route: [from + '-' + to], text: undotted(text) }).then(function (made) {
+        // An engine that breaks in some browser gives nothing: that is no translation.
+        if (!made.trim() && /\p{L}/u.test(text)) { throw new Error('empty translation'); }
+        return made;
+      });
     }
 
     // From English on, with the words that keep the person and the gender.
