@@ -9,13 +9,16 @@ import { CODES, textsFor } from '../lib/texts.js';
 
 export default async function ({ avatar } = {}) {
   const changed = [];
-  for (const language_code of CODES) {
+  // Asked all at once: a run has 3 seconds.
+  const published = await Promise.all(CODES.map((language_code) => Promise.all([
+    api.getMyShortDescription({ language_code }), api.getMyDescription({ language_code })])));
+  for (const [i, language_code] of CODES.entries()) {
     const { about, description } = textsFor(language_code);
-    if ((await api.getMyShortDescription({ language_code })).short_description !== about) {
+    if (published[i][0].short_description !== about) {
       await api.setMyShortDescription({ short_description: about, language_code });
       changed.push(`about ${language_code}`);
     }
-    if ((await api.getMyDescription({ language_code })).description !== description) {
+    if (published[i][1].description !== description) {
       await api.setMyDescription({ description, language_code });
       changed.push(`description ${language_code}`);
     }

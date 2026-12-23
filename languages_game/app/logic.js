@@ -69,3 +69,16 @@ export function mixed(rest, random = Math.random) {
   do out = shuffle(rest, random); while (out.every((word, i) => word === rest[i]));
   return out;
 }
+
+// The two questions about an English irregular verb: its three different forms
+// to choose from, or its form and the likeliest mistakes.
+export function verbQuestions([base, past, participle, wrong, _group, translation]) {
+  return [['yesterday …', past, participle], ['have …', participle, past]].map(([prompt, right, other]) => ({
+    word: base,
+    translation,
+    prompt,
+    choices: [...new Set([right, other, ...wrong])].slice(0, 3),
+    right,
+    answer: `${base} – ${past} – ${participle}`,
+  }));
+}

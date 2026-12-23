@@ -11,10 +11,10 @@
 // the better result stays, and so does the longer game of the later day.
 // The build copies this file next to the page (scripts/build_languages_game.py).
 
-const LANGS = ['uk', 'en', 'es', 'fr'];
-export const LEARNED = ['ca', 'es', 'fr', 'de', 'en'];
+const LANGS = ['uk', 'en', 'es', 'fr', 'ca'];
+export const LEARNED = ['ca', 'es', 'fr', 'de', 'en', 'uk'];
 const LEVELS = [1, 2, 3];
-const BEST = /^(ca|es|fr|de|en)-(gender|order)[123]$/;
+const BEST = /^(ca|es|fr|de|en|uk)-(gender|verbs|order)[123]$/;
 const MAX_DAYS = 1000;
 const MAX_GUESSES = 6;
 
@@ -41,7 +41,7 @@ export function clean(raw, lastDay = Infinity) {
     const game = from.daily?.[code];
     if (!isDay(game?.day)) continue;
     const guesses = (Array.isArray(game.guesses) ? game.guesses : [])
-      .filter((guess) => typeof guess === 'string' && /^[a-zçñäöü]{5}$/.test(guess))
+      .filter((guess) => typeof guess === 'string' && /^[a-zçñäöüа-яєії]{5}$/.test(guess))
       .slice(0, MAX_GUESSES);
     daily[code] = { day: game.day, guesses, hint: game.hint === true };
   }
