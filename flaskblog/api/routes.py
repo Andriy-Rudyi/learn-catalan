@@ -53,6 +53,12 @@ SOURCES = [
         'url': 'https://github.com/Softcatala/sinonims-cat',
     },
     {
+        'data': 'The neural translations of the /translator page (made in the browser)',
+        'source': 'Firefox translation models by Mozilla, with the Bergamot translator engine',
+        'license': 'MPL 2.0',
+        'url': 'https://github.com/mozilla/translations',
+    },
+    {
         'data': 'Dictionary words marked source "dacco", and the DACCO entries on word pages',
         'source': 'DACCO, Diccionari Obert Català de Codi Obert (editor Dr Linda Oxnard '
                   'and contributors), catalandictionary.org',

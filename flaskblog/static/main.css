@@ -3174,6 +3174,25 @@ button.course-chip:hover {
   color: #6fcf97;
 }
 
+.translator-badge.is-model {
+  background: rgba(13, 110, 253, .12);
+  color: #0a58ca;
+}
+
+[data-bs-theme="dark"] .translator-badge.is-model {
+  color: #8bb9fe;
+}
+
+.translator-progress {
+  width: 100%;
+  accent-color: var(--brand);
+}
+
+.translator-words {
+  color: var(--muted-text);
+  font-size: .95rem;
+}
+
 .translator-target-text {
   font-size: 1.15rem;
   margin: .25rem 0;

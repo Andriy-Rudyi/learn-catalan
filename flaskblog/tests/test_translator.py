@@ -1,9 +1,15 @@
 # flaskblog/tests/test_translator.py
 
+import gzip
+import json
+import os
+import re
+
 from flaskblog import db
 from flaskblog.models import Translator, TranslationMemory, Word
 from flaskblog.tests.helpers import AppTestCase
-from flaskblog.translator import engine
+from flaskblog.translator import engine, models
+from flaskblog.translator.routes import TARGETS
 
 
 class TranslatorTestCase(AppTestCase):
@@ -73,6 +79,74 @@ class EngineTests(TranslatorTestCase):
         sentence = engine.translate('la casa gran', 'ca', 'uk')['sentences'][0]
         self.assertEqual(('memory', 'Великий будинок.'), (sentence['method'], sentence['target']))
 
+    def _one(self, text, source, target):
+        sentence = engine.translate(text, source, target, words=False)['sentences'][0]
+        return sentence['target'], sentence['method'], sentence.get('origin')
+
+    def test_set_phrases(self):
+        self.assertEqual(('Смачного!', 'memory', 'phrases'), self._one('Bon profit!', 'ca', 'uk'))
+        self.assertEqual('смачного', self._one('bon profit', 'ca', 'uk')[0])
+        self.assertEqual('Bon profit!', self._one('Смачного!', 'uk', 'ca')[0])
+        self.assertEqual('Bon appétit\u00a0!', self._one('Bon profit!', 'ca', 'fr')[0])
+        self.assertEqual("I'm hungry", self._one('tinc gana', 'ca', 'en')[0])
+        self.assertEqual('Я втомилася.', self._one('Estic cansada.', 'ca', 'uk')[0])
+
+    def test_a_correction_wins_over_a_set_phrase(self):
+        engine.propose('ca', 'uk', 'Bon profit!', 'Приємного апетиту!', None, approved=True)
+        db.session.commit()
+        engine.forget()
+        self.assertEqual(('Приємного апетиту!', 'memory', 'people'), self._one('Bon profit!', 'ca', 'uk'))
+
+    def test_a_word_looked_up_comes_from_the_dictionary(self):
+        self.assertEqual(('дім, будинок', 'dictionary', None), self._one('casa', 'ca', 'uk'))
+        self.assertEqual('obrir', self._one('to open', 'en', 'ca')[0])
+        self.assertEqual('casa', self._one('будинок', 'uk', 'ca')[0])
+        self.assertEqual(('', None, None), self._one('Casa!', 'ca', 'uk'))   # a sentence
+
+    def test_without_words_the_rest_is_left_to_the_model(self):
+        sentence = engine.translate('La casa gran.', 'ca', 'uk', words=False)['sentences'][0]
+        self.assertEqual(('', None, None), (sentence['target'], sentence['method'], sentence['tokens']))
+
+    def test_phrase_file(self):
+        with open(engine.PHRASES, encoding='utf-8') as handle:
+            rows = json.load(handle)
+        seen = set()
+        for row in rows:
+            self.assertEqual({'ca', *TARGETS}, set(row))
+            for wordings in row.values():
+                self.assertTrue(wordings and all(text == text.strip() and text for text in wordings), row)
+            for text in row['ca']:
+                self.assertNotIn(engine.normalise(text), seen)
+                seen.add(engine.normalise(text))
+
+
+class ModelTests(TranslatorTestCase):
+
+    def test_every_pair_has_its_files(self):
+        self.assertEqual(['ca-en', 'en-uk'], models.route('ca', 'uk'))
+        self.assertEqual(['en-ca'], models.route('en', 'ca'))
+        for code in TARGETS:
+            for direction in models.route('ca', code) + models.route(code, 'ca'):
+                self.assertEqual(2, len(models.FILES[direction]))
+                for name, size, digest in models.FILES[direction]:
+                    self.assertGreater(size, 100000)
+                    self.assertRegex(digest, '^[0-9a-f]{64}$')
+
+    def test_page_has_what_the_engine_needs(self):
+        page = self.client.get('/translator').data.decode()
+        config = json.loads(re.search(r'id="translator-config"[^>]*>(.*?)</script>', page, re.S).group(1))['model']
+        self.assertEqual({'ca-uk', 'uk-ca', 'ca-en', 'en-ca', 'ca-fr', 'fr-ca'}, set(config['routes']))
+        for key in ('worker', 'glue', 'wasm'):
+            with self.client.get(config[key]) as response:
+                self.assertEqual(200, response.status_code, key)
+        self.assertIn('translator-model.js', page)
+
+    def test_engine_is_whole(self):
+        folder = os.path.join(self.app.static_folder, 'vendor', 'bergamot-0.4.9')
+        with gzip.open(os.path.join(folder, 'bergamot-translator-worker.wasm.gz')) as handle:
+            self.assertEqual(b'\0asm', handle.read(4))
+        self.assertTrue(os.path.exists(os.path.join(folder, 'LICENSE')))
+
 
 class PageTests(TranslatorTestCase):
 
@@ -91,6 +165,17 @@ class PageTests(TranslatorTestCase):
         self.assertEqual(400, self.run_('Hola', 'uk', 'en').status_code)   # no Catalan side
         self.assertEqual(400, self.run_('', 'ca', 'uk').status_code)
         self.assertEqual(413, self.run_('a' * (engine.MAX_TEXT + 1), 'ca', 'uk').status_code)
+
+    def test_sentences_cut_by_the_page(self):
+        # The real site has CSRF on; the translator posts without a token.
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        body = {'text': 'El Sr. Puig ve.\ncasa', 'sentences': ['El Sr. Puig ve.', 'casa'],
+                'source': 'ca', 'target': 'uk', 'words': False}
+        found = self.client.post('/translator/run', json=body).get_json()['sentences']
+        self.assertEqual([None, 'dictionary'], [s['method'] for s in found])
+        self.assertEqual('/dictionary/casa', found[1]['url'])
+        for wrong in ('casa', [1], ['x' * 50], [''] * (engine.MAX_SENTENCES + 1)):
+            self.assertEqual(400, self.client.post('/translator/run', json=dict(body, sentences=wrong)).status_code)
 
     def test_suggestion_needs_login_and_review(self):
         form = {'source': 'ca', 'target': 'uk', 'source_text': 'La porta gran.', 'target_text': 'Великі двері.'}
