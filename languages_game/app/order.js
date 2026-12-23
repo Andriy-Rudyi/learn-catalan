@@ -1,0 +1,88 @@
+// Build the sentence: its words are mixed, the first one is given. A sentence
+// counts when the first full try is right.
+import { mixed, shuffle, splitSentence } from './logic.js';
+import { buzz, el, show, t, top } from './page.js';
+import { finish, progress } from './store.js';
+
+const ROUND = 5;
+
+export function order(data, home) {
+  const level = progress.settings.level || 1;
+  const round = shuffle(data.words.sentences
+    .map(([text, group], i) => ({ text, group, translation: data.own.sentences[i] }))
+    .filter((sentence) => sentence.group === level)).slice(0, ROUND);
+  let score = 0;
+
+  function over() {
+    const record = finish('order', score);
+    buzz('success');
+    show([
+      top(t('order'), home),
+      el('section', { class: 'answer' },
+        record && el('p', { class: 'note' }, t('newBest')),
+        el('p', { class: 'score' }, `${score}/${ROUND}`),
+        el('p', {}, t('orderDone', { n: score })),
+        el('div', { class: 'actions' },
+          el('button', { class: 'main', onclick: () => order(data, home) }, t('again')),
+          el('button', { onclick: home }, t('home')))),
+      el('ul', { class: 'words' }, ...round.map((sentence) => el('li', {},
+        el('b', { lang: 'ca' }, sentence.text), el('span', {}, sentence.translation)))),
+    ]);
+  }
+
+  function play(number) {
+    const { text, translation } = round[number];
+    const { first, rest, end } = splitSentence(text);
+    const tiles = mixed(rest);
+    let placed = []; // indexes of tiles, in the order chosen
+    let tried = false;
+    let solved = false;
+
+    function put(i) {
+      placed.push(i);
+      if (placed.length === tiles.length) {
+        solved = placed.every((tile, place) => tiles[tile] === rest[place]);
+        if (solved && !tried) score += 1;
+        tried = true;
+        buzz(solved ? 'success' : 'error');
+      }
+      draw();
+    }
+
+    function reveal() {
+      const free = tiles.map((_word, i) => i);
+      placed = rest.map((word) => free.splice(free.findIndex((i) => tiles[i] === word), 1)[0]);
+      solved = true;
+      draw();
+    }
+
+    function draw() {
+      const full = placed.length === tiles.length;
+      const word = (i, place) => el('button', {
+        class: `tile${full ? (tiles[i] === rest[place] ? ' right' : ' wrong') : ''}`,
+        disabled: solved,
+        onclick: () => { placed.splice(place, 1); draw(); },
+      }, tiles[i]);
+      const more = number + 1 < ROUND ? () => play(number + 1) : over;
+      show([
+        top(t('order'), home, el('div', { class: 'state' }, el('span', {}, `${number + 1}/${ROUND}`))),
+        el('p', { class: 'note' }, t('orderTask')),
+        translation && el('p', { class: 'translation' }, translation),
+        el('div', { class: 'sentence', lang: 'ca' },
+          el('span', { class: 'tile given' }, first), ...placed.map(word), el('span', { class: 'end' }, end)),
+        el('div', { class: 'pool', lang: 'ca' }, ...tiles.map((tile, i) => el('button', {
+          class: `tile${placed.includes(i) ? ' used' : ''}`,
+          disabled: placed.includes(i),
+          onclick: () => put(i),
+        }, tile))),
+        el('div', { 'aria-live': 'polite' },
+          full && !solved && el('p', { class: 'note' }, t('orderWrong'))),
+        el('div', { class: 'actions' },
+          solved && el('button', { class: 'main', onclick: more }, number + 1 < ROUND ? t('next') : t('result')),
+          tried && !solved && el('button', { onclick: reveal }, t('showAnswer'))),
+      ].filter(Boolean));
+    }
+    draw();
+  }
+  play(0);
+}
