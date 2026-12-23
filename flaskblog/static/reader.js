@@ -1,6 +1,8 @@
 /* /text: click a word of a Catalan text for its form, translation and
  * synonyms in that same form (flaskblog/reader). A synonym can replace the
  * word; every replacement is kept in a history you can go back through.
+ * An expression of the dictionary the word belongs to is shown before it,
+ * and a few words selected together are translated as a whole.
  *
  * The reading pages (/reading/...) use the same panel in "read" mode: the
  * text is already on the page, its words are clickable, nothing is replaced.
@@ -43,7 +45,8 @@
   };
 
   // history[0] is the text as pasted; each later step = {text, from, to}.
-  var state = { history: [], active: -1, request: 0 };
+  var CONTEXT = 8;   // words sent on each side of a click (reader/phrases.py)
+  var state = { history: [], active: -1, request: 0, selected: null };
   var cache = {};
 
   // -- helpers -------------------------------------------------------------------
@@ -163,6 +166,8 @@
   }
 
   function showEmpty() {
+    state.selected = null;
+    mark(0, 0);
     els.body.textContent = '';
     els.empty.hidden = false;
     closeSheet();
@@ -195,12 +200,112 @@
     document.body.classList.remove('reader-sheet-open');
   }
 
+  // -- a few words: an expression, or a selection ---------------------------------
+  function mark(from, count) {
+    words().forEach(function (span, index) {
+      span.classList.toggle('is-phrase', index >= from && index < from + count);
+    });
+  }
+
+  // The words next to a click, within its paragraph or speech.
+  function context(list, index) {
+    function place(span) {
+      var node = span.closest('.play-lines, [data-words]');
+      return node && node.parentNode.closest('.play-lines') || node;
+    }
+    var here = place(list[index]);
+    function side(step) {
+      var found = [];
+      for (var i = index + step; list[i] && found.length < CONTEXT && place(list[i]) === here; i += step) {
+        found.push(list[i].textContent);
+      }
+      return found;
+    }
+    return { before: side(-1).reverse().join(' '), after: side(1).join(' ') };
+  }
+
+  // Words from..to (both included), by mouse, touch or Shift and the arrows.
+  function selectPhrase(from, to) {
+    var list = words();
+    var text = Array.prototype.slice.call(list, from, to + 1)
+      .map(function (span) { return span.textContent; }).join(' ');
+    state.selected = { from: from, to: to };
+    list.forEach(function (span) { span.classList.remove('is-active'); });
+    mark(from, to - from + 1);
+    openSheet(list[from]);
+    if (text.length > S.phraseMax) {
+      state.request += 1;
+      message(S.phraseTooLong, 'text-muted');
+      return;
+    }
+    ask(config.phraseUrl + '?q=' + encodeURIComponent(text), showPhrase);
+  }
+
+  function showPhrase(data) {
+    els.body.textContent = '';
+    els.body.appendChild(head(data.text, 'reader-panel-word is-long'));
+    if (data.translation) {
+      els.body.appendChild(el('div', 'reader-phrase-translation', data.translation));
+      els.body.appendChild(el('div', 'reader-reading-form', data.method === 'memory' ? S.memory : S.words));
+    } else if (!data.phrases.length) {
+      els.body.appendChild(el('p', 'text-muted mb-0', S.phraseNothing));
+    }
+    if (!data.phrases.length) { return; }
+    if (data.method !== 'dictionary') { els.body.appendChild(heading(S.phrases)); }
+    data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase)); });
+  }
+
+  // The words the browser's own selection touches, or null.
+  function selectedWords() {
+    var selection = window.getSelection ? window.getSelection() : null;
+    if (!selection || !selection.rangeCount || selection.isCollapsed) { return null; }
+    var range = selection.getRangeAt(0);
+    if (!els.text.contains(range.commonAncestorContainer)) { return null; }
+    var from = -1;
+    var to = -1;
+    words().forEach(function (span, index) {
+      var inside = document.createRange();
+      inside.selectNodeContents(span);
+      // Touching the edge of a word is not selecting it.
+      if (range.compareBoundaryPoints(Range.END_TO_START, inside) < 0 &&
+          range.compareBoundaryPoints(Range.START_TO_END, inside) > 0) {
+        if (from < 0) { from = index; }
+        to = index;
+      }
+    });
+    return to > from ? { from: from, to: to } : null;
+  }
+
+  function watchSelection() {
+    var timer = null;
+    var pressed = false;
+    function later(delay) {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        var found = pressed ? null : selectedWords();
+        var last = state.selected;
+        if (found && !(last && last.from === found.from && last.to === found.to)) {
+          state.active = found.from;
+          selectPhrase(found.from, found.to);
+        }
+      }, delay);
+    }
+    document.addEventListener('mousedown', function () { pressed = true; });
+    document.addEventListener('mouseup', function () { pressed = false; later(10); });
+    // Touch: the handles send no other event; wait until they rest.
+    document.addEventListener('selectionchange', function () { later(600); });
+  }
+
   // -- one word ------------------------------------------------------------------------------
   function select(index) {
     var list = words();
     if (!list.length) { return; }
     index = Math.max(0, Math.min(list.length - 1, index));
     state.active = index;
+    // The browser's selection would bring the last passage back.
+    if (state.selected && window.getSelection) { window.getSelection().removeAllRanges(); }
+    state.selected = null;
+    mark(0, 0);
     list.forEach(function (span) { span.classList.remove('is-active'); });
     var span = list[index];
     span.classList.add('is-active');
@@ -210,50 +315,75 @@
       span.scrollIntoView({ block: 'nearest' });
     }
     var previous = index > 0 ? list[index - 1].textContent : '';
-    lookup(span.textContent, previous, index);
+    var near = context(list, index);
+    ask(config.wordUrl + '?w=' + encodeURIComponent(span.textContent) + '&prev=' + encodeURIComponent(previous) +
+        '&before=' + encodeURIComponent(near.before) + '&after=' + encodeURIComponent(near.after),
+        function (data) { show(data, index); });
   }
 
-  function lookup(surface, previous, index) {
-    var key = surface + '\u0000' + previous;
-    var ticket = ++state.request;
+  function message(text, className) {
     els.empty.hidden = true;
     els.body.textContent = '';
-    els.body.appendChild(el('p', 'text-muted mb-0', S.loading));
-    if (cache[key]) {
-      show(cache[key], index);
+    els.body.appendChild(el('p', className + ' mb-0', text));
+  }
+
+  // The server's answer, once for each address; only the last one asked for is shown.
+  function ask(url, done) {
+    var ticket = ++state.request;
+    message(S.loading, 'text-muted');
+    if (cache[url]) {
+      done(cache[url]);
       return;
     }
-    var url = config.wordUrl + '?w=' + encodeURIComponent(surface) + '&prev=' + encodeURIComponent(previous);
     fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
       .then(function (response) {
         if (!response.ok) { throw new Error(String(response.status)); }
         return response.json();
       })
       .then(function (data) {
-        cache[key] = data;
-        if (ticket === state.request) { show(data, index); }
+        cache[url] = data;
+        if (ticket === state.request) { done(data); }
       })
       .catch(function () {
-        if (ticket !== state.request) { return; }
-        els.body.textContent = '';
-        els.body.appendChild(el('p', 'text-danger mb-0', S.error));
+        if (ticket === state.request) { message(S.error, 'text-danger'); }
       });
   }
 
-  function show(data, index) {
-    els.body.textContent = '';
-    var head = el('div', 'reader-panel-head');
-    head.appendChild(el('span', 'reader-panel-word', data.word || '–'));
-    if (data.word) {
+  function heading(text) {
+    var title = el('div', 'reader-panel-title', text);
+    title.setAttribute('role', 'heading');
+    title.setAttribute('aria-level', '2');
+    return title;
+  }
+
+  // A word or a selection, with its "listen" button.
+  function head(text, className) {
+    var box = el('div', 'reader-panel-head');
+    box.appendChild(el('span', className, text || '–'));
+    if (text) {
       var listen = el('button', 'btn-speak btn-speak-sm', '🔊');
       listen.type = 'button';
-      listen.setAttribute('data-say', data.word);
+      listen.setAttribute('data-say', text);
       if (config.speechLang) { listen.setAttribute('data-lang', config.speechLang); }
-      listen.setAttribute('aria-label', S.listen + ': ' + data.word);
+      listen.setAttribute('aria-label', S.listen + ': ' + text);
       listen.title = S.listen;
-      head.appendChild(listen);
+      box.appendChild(listen);
     }
-    els.body.appendChild(head);
+    return box;
+  }
+
+  function show(data, index) {
+    var phrases = data.phrases || [];
+    els.body.textContent = '';
+    if (phrases.length) {
+      // The expression first: it often means something its words do not.
+      mark(index - data.focus + phrases[0].start, phrases[0].length);
+      var box = el('div', 'reader-phrases');
+      box.appendChild(heading(S.phrase));
+      phrases.forEach(function (phrase) { box.appendChild(readingCard(phrase)); });
+      els.body.appendChild(box);
+    }
+    els.body.appendChild(head(data.word, 'reader-panel-word'));
     if (data.transcription) {
       var sound = el('div', 'reader-panel-sound',
                      (data.transcription.certain ? '' : '≈ ') + '[' + data.transcription.ipa + ']' +
@@ -270,10 +400,7 @@
     data.readings.forEach(function (reading) { els.body.appendChild(readingCard(reading)); });
     if (!SYNONYMS) { return; }
 
-    var title = el('div', 'reader-panel-title', S.synonyms);
-    title.setAttribute('role', 'heading');
-    title.setAttribute('aria-level', '2');
-    els.body.appendChild(title);
+    els.body.appendChild(heading(S.synonyms));
     if (!data.groups.length) {
       els.body.appendChild(el('p', 'text-muted small', S.noSynonyms));
       return;
@@ -455,6 +582,21 @@
     wireTextControls();
   }
 
+  if (config.phraseUrl) { watchSelection(); }
+
+  // Shift and an arrow: the selection grows or shrinks by a word at its far end.
+  function extend(step, count) {
+    if (state.active < 0) { select(0); }
+    var last = state.selected;
+    var end = last ? (last.from < state.active ? last.from : last.to) : state.active;
+    end = Math.max(0, Math.min(count - 1, end + step));
+    if (end === state.active) {
+      select(end);
+    } else {
+      selectPhrase(Math.min(end, state.active), Math.max(end, state.active));
+    }
+  }
+
   els.text.addEventListener('click', function (event) {
     var span = event.target.closest ? event.target.closest('.reader-word') : null;
     if (span) { select(parseInt(span.getAttribute('data-i'), 10)); }
@@ -462,7 +604,10 @@
   els.text.addEventListener('keydown', function (event) {
     var count = words().length;
     if (!count) { return; }
-    if (event.key === 'ArrowRight') {
+    if (event.shiftKey && config.phraseUrl && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+      event.preventDefault();
+      extend(event.key === 'ArrowRight' ? 1 : -1, count);
+    } else if (event.key === 'ArrowRight') {
       event.preventDefault();
       select(state.active < 0 ? 0 : state.active + 1);
     } else if (event.key === 'ArrowLeft') {

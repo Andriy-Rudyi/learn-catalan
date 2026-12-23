@@ -2783,6 +2783,12 @@ button.course-chip:hover {
   color: var(--brand-contrast);
 }
 
+/* An expression of the dictionary in the text, or the words selected. */
+.reader-word.is-phrase:not(.is-active) {
+  background: rgba(224, 165, 38, .25);
+  box-shadow: 0 0 0 2px rgba(224, 165, 38, .25);
+}
+
 .reader-word.is-preview {
   background: rgba(224, 165, 38, .25);
   color: inherit;
@@ -2828,6 +2834,21 @@ button.course-chip:hover {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--heading-color);
+}
+
+/* A selection may be a whole sentence. */
+.reader-panel-word.is-long {
+  font-size: 1.05rem;
+}
+
+.reader-phrase-translation {
+  font-size: 1.1rem;
+}
+
+.reader-phrases {
+  margin-bottom: .9rem;
+  padding: .1rem .75rem .25rem;
+  border-left: 3px solid var(--brand);
 }
 
 .reader-panel-sound {
@@ -3002,6 +3023,10 @@ button.course-chip:hover {
 
   .reader-panel-close {
     display: block;
+  }
+
+  .reader-panel-head {
+    padding-right: 2.25rem;
   }
 
   /* Room under the text so its last lines can be scrolled above the sheet. */
