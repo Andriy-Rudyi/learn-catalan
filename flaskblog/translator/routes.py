@@ -12,7 +12,7 @@ from flaskblog.languages import LANGUAGES, SOURCE
 from flaskblog.models import TranslationMemory
 from flaskblog.reader.routes import panel_strings
 from flaskblog.translate import service as platform
-from flaskblog.translator import engine
+from flaskblog.translator import engine, models
 from flaskblog.vocabulary.forms import ActionForm
 
 translator = Blueprint('translator', __name__)
@@ -53,7 +53,18 @@ def index():
         has_review=current_user.is_authenticated and bool(_review_languages()),
         panel_strings=panel_strings(),
         action_form=ActionForm(),
+        models=models.page_config([pair for code in TARGETS for pair in ((SOURCE, code), (code, SOURCE))]),
     )
+
+
+def _parts(value, text):
+    """The sentences the page cut *text* into, None when it sent none."""
+    if value is None:
+        return None
+    if not isinstance(value, list) or len(value) > engine.MAX_SENTENCES \
+            or not all(isinstance(part, str) for part in value) or sum(map(len, value)) > len(text):
+        abort(400)
+    return value
 
 
 @translator.route('/translator/run', methods=['POST'])
@@ -68,8 +79,11 @@ def run():
     allowed, wait = _limiter.allow(client_ip(), REQUESTS_PER_MINUTE)
     if not allowed:
         return jsonify({'error': 'too many requests', 'retry_after': wait}), 429
-    result = engine.translate(text, *pair)
+    result = engine.translate(text, *pair, parts=_parts(data.get('sentences'), text),
+                              words=data.get('words') is not False)
     for sentence in result['sentences']:
+        if sentence.get('slug'):
+            sentence['url'] = url_for('vocabulary.word', slug=sentence.pop('slug'))
         for token in sentence.get('tokens') or ():
             if token.get('slug'):
                 token['url'] = url_for('vocabulary.word', slug=token.pop('slug'))

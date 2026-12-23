@@ -1,29 +1,15 @@
 {% extends "layout.html" %}
+{% set say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}
 {#- One lesson of a language section's grammar, vocabulary, phonetics or course
     (langsites/data/<code>/content.json), laid out like a Catalan grammar unit. -#}
-{% block content %}
-{% include "partials/langsite_header.html" %}
-{% set say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}
-<div class="grammar-unit">
-  <p class="small"><a href="{{ url_for('langsites.content_page', slug=lang_site.slug, page=page_key) }}">← {{ _('До списку уроків') }}</a></p>
-
-  <div class="d-flex flex-wrap align-items-baseline gap-2" lang="{{ explained_in }}">
-    <span class="unit-number-big">{{ number }}</span>
-    <h1 class="mb-0">{{ item.title }}</h1>
-    {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
-  </div>
-  <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
-  {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
-
-  <div class="content-section explanation" lang="{{ explained_in }}">
-    {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
-    {% if item.table %}
+{% macro lesson_table(table) %}
+    {% if table %}
     <div class="table-responsive">
       <table class="table table-sm">
-        {% if item.table.head %}<thead><tr>{% for cell in item.table.head %}<th>{{ cell }}</th>{% endfor %}</tr></thead>{% endif %}
+        {% if table.head %}<thead><tr>{% for cell in table.head %}<th>{{ cell }}</th>{% endfor %}</tr></thead>{% endif %}
         <tbody>
-          {% for row in item.table.rows %}
-          <tr>{% for cell in row %}<td{% if loop.first or item.table.lang_columns and loop.index0 in item.table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>
+          {% for row in table.rows %}
+          <tr>{% for cell in row %}<td{% if loop.first or table.lang_columns and loop.index0 in table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>
             {%- if page_key == 'vocabulary' and loop.first -%}
             <button class="btn-speak btn-speak-sm" type="button" data-say="{{ cell }}" data-lang="{{ say_lang }}" aria-label="{{ _('Прослухати') }}">🔊</button> {% endif -%}
             {{ cell }}</td>{% endfor %}</tr>
@@ -32,13 +18,12 @@
       </table>
     </div>
     {% endif %}
-  </div>
-
-  {% if item.examples %}
-    <h4 class="grammar-heading">{{ _('Приклади') }}</h4>
+{% endmacro %}
+{% macro lesson_examples(examples) %}
+    {% if examples %}
     <table class="table table-sm examples-table">
       <tbody>
-        {% for original, translation in item.examples %}
+        {% for original, translation in examples %}
           <tr>
             <td class="ca-cell">
               <div class="d-flex align-items-start gap-2">
@@ -52,6 +37,53 @@
         {% endfor %}
       </tbody>
     </table>
+    {% endif %}
+{% endmacro %}
+{% block content %}
+{% include "partials/langsite_header.html" %}
+<div class="grammar-unit">
+  <p class="small"><a href="{{ url_for('langsites.content_page', slug=lang_site.slug, page=page_key) }}">← {{ _('До списку уроків') }}</a></p>
+
+  <div class="d-flex flex-wrap align-items-baseline gap-2" lang="{{ explained_in }}">
+    <span class="unit-number-big">{{ number }}</span>
+    <h1 class="mb-0">{{ item.title }}</h1>
+    {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
+  </div>
+  <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
+
+  <div class="content-section explanation" lang="{{ explained_in }}">
+    {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
+    {{ lesson_table(item.table) }}
+  </div>
+
+  {% if item.picture %}{% include "partials/lesson_picture.html" %}{% endif %}
+
+  {% for part in item.more or () %}
+    <div class="content-section explanation lesson-part" lang="{{ explained_in }}">
+      <h2>{{ part.title }}</h2>
+      {% for paragraph in part.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
+      {{ lesson_table(part.table) }}
+      {{ lesson_examples(part.examples) }}
+    </div>
+  {% endfor %}
+
+  {% if item.examples %}
+    <h4 class="grammar-heading">{{ _('Приклади') }}</h4>
+    {{ lesson_examples(item.examples) }}
+  {% endif %}
+
+  {% if item.mistakes %}
+    <h4 class="grammar-heading">{{ _('Типові помилки') }}</h4>
+    <ul class="lesson-mistakes">
+      {% for wrong, right, why in item.mistakes %}
+        <li>
+          <span class="mistake-wrong"><span class="visually-hidden">{{ _('Неправильно') }}: </span><s lang="{{ lang_site.code }}">{{ wrong }}</s></span>
+          <span class="mistake-right"><span class="visually-hidden">{{ _('Правильно') }}: </span><span lang="{{ lang_site.code }}">{{ right }}</span></span>
+          <span class="mistake-why" lang="{{ explained_in }}">{{ why }}</span>
+        </li>
+      {% endfor %}
+    </ul>
   {% endif %}
 
   {% with exercises = item.exercises, exercise_lang = lang_site.code %}{% include "partials/exercises.html" %}{% endwith %}

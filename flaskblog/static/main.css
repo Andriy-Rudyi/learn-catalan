@@ -530,6 +530,247 @@ a.article-title:hover {
   color: var(--accent-text);
 }
 
+/* ---------- Lessons: the parts of an explanation, pictures, mistakes ----------
+   The pictures are described in content.json and drawn here
+   (partials/lesson_picture.html), alike in every lesson. */
+.grammar-unit .lesson-part h2 {
+  margin-bottom: .5rem;
+  font-size: 1.1rem;
+}
+
+.grammar-unit .lesson-part .table-responsive,
+.grammar-unit .lesson-part .examples-table {
+  margin-bottom: 0;
+}
+
+.lesson-picture {
+  --pic-tint: var(--brand-tint, var(--surface-muted));
+  color: var(--accent-text);
+}
+
+.lesson-picture .pic-text {
+  display: block;
+  color: var(--bs-body-color);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lesson-picture .pic-note,
+.lesson-picture figcaption {
+  display: block;
+  color: var(--muted-text);
+  font-size: .85rem;
+  line-height: 1.35;
+}
+
+.lesson-picture figcaption {
+  margin-top: .85rem;
+}
+
+.pic-cards,
+.pic-place,
+.pic-clock,
+.pic-compare {
+  display: grid;
+  grid-gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+}
+
+.pic-compare {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.pic-cards > .pic-item,
+.pic-place > .pic-item,
+.pic-clock > .pic-item,
+.pic-compare > .pic-item {
+  padding: .85rem .75rem;
+  border-radius: 12px;
+  background: var(--pic-tint);
+}
+
+.pic-cards > .pic-item,
+.pic-place > .pic-item,
+.pic-clock > .pic-item {
+  text-align: center;
+}
+
+.lesson-picture svg {
+  display: block;
+  margin: 0 auto .4rem;
+}
+
+.lesson-picture .pic-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.lesson-picture svg.pic-spot {
+  width: 5.5rem;
+  height: 4rem;
+}
+
+.lesson-picture svg.pic-dial {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.lesson-picture .pic-box {
+  fill: var(--surface);
+}
+
+.lesson-picture .pic-ball {
+  fill: var(--brand);
+  stroke: var(--brand);
+}
+
+.lesson-picture .pic-arrow {
+  stroke: var(--brand);
+}
+
+.pic-compare .pic-head {
+  display: flex;
+  align-items: center;
+}
+
+.pic-compare .pic-head svg {
+  flex: none;
+  margin: 0 .65rem 0 0;
+}
+
+.pic-compare ul {
+  margin: .65rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bs-body-color);
+}
+
+.pic-scheme > .pic-item {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -.2rem;
+}
+
+.pic-scheme > .pic-item + .pic-item {
+  margin-top: .55rem;
+}
+
+.pic-scheme .pic-piece {
+  margin: .2rem;
+  padding: .45rem .75rem;
+  border-radius: 10px;
+  background: var(--pic-tint);
+  text-align: center;
+}
+
+.pic-scheme .pic-key {
+  background: var(--brand);
+}
+
+.pic-scheme .pic-key .pic-text,
+.pic-scheme .pic-key .pic-note {
+  color: var(--brand-contrast);
+}
+
+.lesson-picture .pic-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-text);
+  font-size: .8rem;
+}
+
+.pic-timeline > .pic-item + .pic-item {
+  margin-top: .9rem;
+}
+
+.pic-track {
+  position: relative;
+  height: 1.5rem;
+  background: linear-gradient(var(--border-soft), var(--border-soft)) center / 100% 2px no-repeat;
+}
+
+.pic-track::before {
+  content: "";
+  position: absolute;
+  top: .15rem;
+  bottom: .15rem;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--muted-text);
+}
+
+.pic-track i {
+  position: absolute;
+  top: calc(50% - .35rem);
+  height: .7rem;
+  border-radius: .35rem;
+  background: var(--brand);
+}
+
+.pic-track .pic-span {
+  opacity: .55;
+}
+
+.pic-track .pic-dot {
+  width: .7rem;
+  margin-left: -.35rem;
+}
+
+.pic-scale > .pic-item {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) 2fr minmax(5.5rem, 1fr);
+  align-items: center;
+  grid-gap: .75rem;
+}
+
+.pic-scale > .pic-item + .pic-item {
+  margin-top: .45rem;
+}
+
+.pic-bar {
+  height: .7rem;
+  border-radius: .35rem;
+  background: var(--pic-tint);
+  overflow: hidden;
+}
+
+.pic-bar i {
+  display: block;
+  height: 100%;
+  border-radius: .35rem;
+  background: var(--brand);
+}
+
+.lesson-mistakes {
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-mistakes li {
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.lesson-mistakes .mistake-wrong,
+.lesson-mistakes .mistake-right {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+.lesson-mistakes .mistake-wrong {
+  color: var(--muted-text);
+}
+
+.lesson-mistakes .mistake-right {
+  color: var(--answer-color);
+  font-weight: 600;
+}
+
+.lesson-mistakes .mistake-why {
+  display: block;
+  color: var(--muted-text);
+  font-size: .9rem;
+}
+
 /* Word cards are tappable on small screens */
 @media (max-width: 575.98px) {
   body {
@@ -1600,7 +1841,8 @@ button.course-chip:hover {
 }
 
 .faq-section,
-.faq-question {
+.faq-question,
+.grammar .list-group-item[id] {
   scroll-margin-top: 70px;  /* clear the fixed header after a #link */
 }
 
@@ -3172,6 +3414,25 @@ button.course-chip:hover {
 
 [data-bs-theme="dark"] .translator-badge.is-memory {
   color: #6fcf97;
+}
+
+.translator-badge.is-model {
+  background: rgba(13, 110, 253, .12);
+  color: #0a58ca;
+}
+
+[data-bs-theme="dark"] .translator-badge.is-model {
+  color: #8bb9fe;
+}
+
+.translator-progress {
+  width: 100%;
+  accent-color: var(--brand);
+}
+
+.translator-words {
+  color: var(--muted-text);
+  font-size: .95rem;
 }
 
 .translator-target-text {

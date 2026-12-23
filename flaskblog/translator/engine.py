@@ -3,9 +3,13 @@
 A sentence is translated, best first, from:
 
 1. the translation memory: sentences people translated, the ones approved
-   on /translator (TranslationMemory) and the ones bundled with the course
-   (dictionary examples, grammar examples);
-2. word by word: the dictionary's fixed expressions, contractions (del, al),
+   on /translator (TranslationMemory), the set phrases of everyday talk
+   (data/phrases.json: "Bon profit!" is nobody's profit) and the ones
+   bundled with the course (dictionary examples, grammar examples);
+2. the dictionary, when the text is one of its words or expressions;
+3. a neural model in the visitor's browser (models.py): nothing of it is
+   here, the page puts its translation where this one has none;
+4. without the model, or when asked for, word by word: the dictionary's fixed expressions, contractions (del, al),
    articles as the target language uses them, clitics (l', d', -ho) and the
    reader's analysis of forms (decidiren -> decidir). This is a gloss, not a
    translation, and is shown as one.
@@ -20,6 +24,8 @@ Catalan. Into Catalan, word by word uses the dictionary the other way round.
 
 import difflib
 import hashlib
+import json
+import os
 import re
 import time
 import unicodedata
@@ -32,10 +38,13 @@ from flaskblog.languages import SOURCE
 from flaskblog.models import SenseTranslation, TranslationMemory, Word, WordSense, WordTranslation
 
 MAX_TEXT = 2000           # characters per request
-CACHE_SECONDS = 300       # dictionary and bundled memory
+MAX_SENTENCES = 400       # when the page has cut the text itself
+CACHE_SECONDS = 3600      # dictionary and bundled memory: seconds of work on a small server
 MEMORY_SECONDS = 60       # approved sentences from the database
 SIMILAR_RATIO = 0.6       # how close a memory sentence must be to be offered
 MAX_PHRASE = 12           # tokens of a fixed expression
+MAX_TERM = 5              # words of a text looked up whole in the dictionary
+PHRASES = os.path.join(os.path.dirname(__file__), 'data', 'phrases.json')
 LEVEL_RANK = {'A1': 0, 'A2': 1, 'B1': 2, 'B2': 3, 'C1': 4}
 
 Pair = namedtuple('Pair', 'source target origin')
@@ -46,6 +55,7 @@ _TOKEN = re.compile(r"[\w·]+(?:['’][\w·]+)*(?:-[\w·]+)*|[^\w\s]", re.UNICOD
 _ELIDED = re.compile(r"^([ldmtsn])['’](?=\w)", re.IGNORECASE)
 _CLITIC = re.compile(r"^(.+?)(-(?:hi|ho|la|les|li|lo|los|me|ne|nos|se|te|us|vos|en|el|m|t|s|n|l|ns|ls))+$",
                      re.IGNORECASE)
+_ENDING = re.compile(r'\s*([.!?…]*)\s*$')
 _PARENTHESES = re.compile(r'\([^)]*\)')
 
 # Function words the dictionary cannot translate word for word.
@@ -280,6 +290,58 @@ def memory(source, target):
                 result.add(pair.source, pair.target, pair.origin)
         return result
     return _cached('memory:%s:%s' % (source, target), MEMORY_SECONDS, build)
+
+
+def _set_phrases():
+    """{(source, target): {key: translation}} of data/phrases.json: the
+    first wording of each language is the one given."""
+    with open(PHRASES, encoding='utf-8') as handle:
+        rows = json.load(handle)
+    phrases = defaultdict(dict)
+    for row in rows:
+        for other in row:
+            if other != SOURCE:
+                for source, target in ((SOURCE, other), (other, SOURCE)):
+                    for wording in row[source]:
+                        phrases[source, target].setdefault(normalise(wording), row[target][0])
+    return dict(phrases)
+
+
+def _dressed(sentence, text, target):
+    """*text* with the capital letter and the final marks of *sentence*."""
+    ending = _ENDING.search(sentence).group(1)
+    if target == 'fr' and ending[:1] in ('!', '?'):
+        ending = '\u00a0' + ending
+    first = sentence.lstrip('«"(¡¿ ')[:1]
+    if first.isupper():
+        text = text[0].upper() + text[1:]
+    elif first.islower() and not re.match(r'I\b', text):
+        text = text[0].lower() + text[1:]
+    return text + ending
+
+
+def _whole(sentence, source, target, known, mem):
+    """The sentence as people, the set phrases or the dictionary translate
+    it, or None: what no model does better."""
+    pair = mem.find(sentence)
+    if pair is None or pair.origin != 'people':
+        phrase = _cached('set phrases', CACHE_SECONDS, _set_phrases).get((source, target), {}).get(normalise(sentence))
+        if phrase:
+            return {'target': _dressed(sentence, phrase, target), 'method': 'memory', 'origin': 'phrases'}
+    if pair is not None:
+        return {'target': pair.target, 'method': 'memory', 'origin': pair.origin}
+    # A word or an expression looked up, not a sentence of one word.
+    key = normalise(sentence)
+    size = len(key.split())
+    if size > MAX_TERM or (size == 1 and _ENDING.search(sentence).group(1)):
+        return None
+    if source == SOURCE:
+        gloss, full, slug = known[target]['words'].get(key, (None, None, None))
+        return {'target': full, 'method': 'dictionary', 'slug': slug} if gloss else None
+    if source == 'en' and key.startswith('to '):
+        key = key[3:]
+    term = known[source]['reverse'].get(key)
+    return {'target': term, 'method': 'dictionary'} if term else None
 
 
 # -- word by word -------------------------------------------------------------------------------
@@ -551,28 +613,35 @@ def _capitalise(source, line):
 
 # -- public ----------------------------------------------------------------------------------------
 
-def translate(text, source, target):
-    """{'sentences': [{source, target, method, similar, tokens}]} for *text*.
+def translate(text, source, target, parts=None, words=True):
+    """{'sentences': [{source, target, method, similar, tokens}]} for *text*,
+    or for its sentences *parts* when the page has cut it already.
 
-    method: 'memory' (a sentence people translated), 'words' (word by word)."""
+    method: 'memory' (a sentence people translated), 'dictionary' (one of its
+    words or expressions), 'words' (word by word) or, with words=False, None:
+    the browser's model translates those, and the glosses, the slow part, are
+    not made."""
     text = (text or '')[:MAX_TEXT]
     known = dictionary()
     mem = memory(source, target)
     result = []
-    for sentence in sentences(text):
+    for sentence in sentences(text) if parts is None else parts:
         stripped = sentence.strip()
         if not stripped:
             continue
         item = {'source': stripped, 'similar': None}
-        pair = mem.find(stripped)
-        if pair is not None:
-            item.update(target=pair.target, method='memory', origin=pair.origin, tokens=None)
+        whole = _whole(stripped, source, target, known, mem)
+        if whole is not None:
+            item.update(whole, tokens=None)
         else:
-            if source == SOURCE:
-                tokens = _from_catalan(stripped, target, known)
+            if not words:
+                item.update(target='', method=None, tokens=None)
             else:
-                tokens = _into_catalan(stripped, source, known)
-            item.update(target=_capitalise(stripped, _join(tokens)), method='words', tokens=tokens)
+                if source == SOURCE:
+                    tokens = _from_catalan(stripped, target, known)
+                else:
+                    tokens = _into_catalan(stripped, source, known)
+                item.update(target=_capitalise(stripped, _join(tokens)), method='words', tokens=tokens)
             close = mem.similar(stripped)
             if close is not None:
                 item['similar'] = {'source': close.source, 'target': close.target}

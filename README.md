@@ -686,13 +686,31 @@ better as it is used:
    exactly as they translated it: the dictionary's example sentences, the
    grammar course's examples, and every correction approved on the site
    (table `translation_memory`). A close sentence from the memory is shown
-   next to the result.
-2. **Word by word.** Anything else is glossed: the dictionary's fixed
+   next to the result. The set phrases of everyday talk ("Bon profit!",
+   "Tinc gana") are in `translator/data/phrases.json`, the first wording of
+   each language being the one given; a word or expression typed alone comes
+   from the dictionary.
+2. **A neural model in the visitor's browser.** The other sentences are
+   translated by Firefox's translation models (Mozilla) and their engine,
+   Bergamot, compiled to WebAssembly (`static/vendor/bergamot-0.4.9/`,
+   `static/translator-worker.js`, `static/translator-model.js`): the server
+   has neither the memory nor the processor for it. Catalan and Ukrainian or
+   French go through English. The models are listed in
+   `translator/models.py`; a pair is 25-52 MB, downloaded once from copies on
+   Hugging Face, used only if the SHA-256 is that of Mozilla's file, and kept
+   in the browser. A computer downloads them at the first translation; a
+   phone or a data-saving connection asks first. On 200 FLORES sentences
+   (chrF, before -> now): ca-uk 27 -> 53, uk-ca 20 -> 55, ca-en 47 -> 69,
+   en-ca 37 -> 67. Known limits: the speaker's gender is lost through
+   English ("Estic cansada" is a set phrase for that reason), and so are some
+   idioms.
+3. **Word by word.** Until the model is there, in a browser that cannot run
+   it, or on request under a sentence, it is glossed: the dictionary's fixed
    expressions, contractions (del, al), articles as the target language uses
    them, clitics (l', d', -ho), "va" + infinitive and "ha" + participle, and
    the reader's analysis of forms (decidiren → decidir). It is marked as an
    approximate translation; words the dictionary lacks are highlighted.
-3. **Corrections.** Anyone logged in can suggest a better translation of a
+4. **Corrections.** Anyone logged in can suggest a better translation of a
    sentence. A translator of that language (the same role as on
    `/translate`) approves it on `/translator/review`, or it goes straight in
    when they wrote it. From then on the sentence is translated from memory.
@@ -700,7 +718,9 @@ better as it is used:
 The Catalan side of every translation can be clicked word by word (the
 `/text` panel), listened to, and the last 20 translations stay in the
 browser. `TRANSLATOR=False` removes the page and its menu item; migration
-`d5a8c3e1f907` adds the table (downgrade drops it).
+`d5a8c3e1f907` adds the table (downgrade drops it). The dictionary is read
+into memory for an hour (`CACHE_SECONDS`): an edited word reaches the
+translator within that time.
 
 ## C1/C2 course
 
@@ -1033,6 +1053,19 @@ look (same templates' markup and CSS classes, the same word panel,
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
+  A lesson can explain in detail: `more` (parts of the explanation, each with a
+  title, paragraphs, a table, examples), `mistakes` (the wrong sentence, the
+  right one, why) and a `picture`. A picture is described in content.json, not
+  drawn as a file: seven kinds (`PICTURES` in `langsites/content.py`: cards with
+  icons, two choices side by side, a sentence piece by piece, a timeline, a
+  scale, places of a ball and a box, clocks), which
+  `templates/partials/lesson_picture.html` draws in the site's colours, so they
+  look alike everywhere and on both themes. The icons are line icons of Tabler
+  (and a few of Lucide) kept in `langsites/data/icons.json`; to add some:
+  `npm pack @tabler/icons`, unpack it, then
+  `flask langsites icons package/icons/outline apple bread`. A translation
+  (`ca`, `es`... block) brings its own three; those of another language are not
+  shown in it.
   French grammar goes from A1 to B2: 411 lessons, one topic to a lesson, in
   Ukrainian, Catalan and Spanish, each with examples and
   exercises, the same in every language but for their instructions. The same
@@ -1055,11 +1088,11 @@ look (same templates' markup and CSS classes, the same word panel,
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
   sounds, the r vowels, the consonants, word stress, suffixes and compounds.
-  Another 41 lessons (single sounds, endings, spelling and sound, weak forms,
+  Another 64 lessons (single sounds, endings, spelling and sound, weak forms,
   linking, stress in the sentence, intonation), each with exercises, are in
   Ukrainian only for now; the translations come after all the material.
   English also has a part "Лексика" (`"vocabulary"` in content.json):
-  235 lessons from A1 to C1 (everyday topics, word formation, collocations,
+  534 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English), one
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. Spanish has it too: 85 topics from A1 to B2,
@@ -1954,6 +1987,8 @@ them. Third-party material:
 | Spanish translations of dictionary words (`vocabulary/data/sources/apertium/ca-es.jsonl`) | Apertium spa-cat bilingual dictionary ([apertium/apertium-spa-cat](https://github.com/apertium/apertium-spa-cat)), converted with `flask vocabulary apertium-convert` | GPL-2.0 | Credit Apertium; the pairs and the Spanish translations made from them stay under the GPL |
 | Ukrainian-English and Ukrainian-Spanish dictionaries (`vocabulary/data/sources/wiktionary/`), and the Ukrainian drafts and `data/derived/uk-ca.jsonl` derived with them | Wiktionary, English and Spanish editions, as extracted by wiktextract ([kaikki.org](https://kaikki.org)), converted with `flask vocabulary wiktionary-convert` | CC BY-SA 4.0 | Credit Wiktionary; the files and what is derived from them stay under CC BY-SA |
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
+| Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
+| Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |
 
 The same list is on `/developers` and in the API index (`/api/v1/`,
