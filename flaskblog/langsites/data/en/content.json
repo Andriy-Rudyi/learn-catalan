@@ -33602,7 +33602,7 @@
      ],
      [
       "She can't have seen us, or she would have waved.",
-      "No ens deu haver vist; si no, ens hauria saludat."
+      "No ens pot haver vist; si no, ens hauria saludat."
      ],
      [
       "They may have taken the wrong road.",
@@ -37910,10 +37910,10 @@
    "examples": [
     [
      "The government promised to help the homeless.",
-     "Уряд пообіцяв допомогти безхатькам."
+     "Уряд пообіцяв допомогти бездомним."
     ],
     [
-     "The injured were taken to hospital.",
+     "The injured were taken to the hospital.",
      "Поранених відвезли до лікарні."
     ],
     [
@@ -37983,7 +37983,7 @@
       "El govern va prometre ajudar les persones sense sostre."
      ],
      [
-      "The injured were taken to hospital.",
+      "The injured were taken to the hospital.",
       "Van portar els ferits a l'hospital."
      ],
      [
@@ -38054,7 +38054,7 @@
       "El gobierno prometió ayudar a las personas sin hogar."
      ],
      [
-      "The injured were taken to hospital.",
+      "The injured were taken to the hospital.",
       "Llevaron a los heridos al hospital."
      ],
      [
@@ -38918,6 +38918,23 @@
        "a": "Had she not helped, we would have failed."
       }
      ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "Hadn't it rained, we would have gone out.",
+       "a": "Had it not rained, we would have gone out."
+      },
+      {
+       "q": "Should you will need a receipt, ask the driver.",
+       "a": "Should you need a receipt, ask the driver."
+      },
+      {
+       "q": "Had I knew, I would have waited.",
+       "a": "Had I known, I would have waited."
+      }
+     ]
     }
    ],
    "ca": {
@@ -38979,6 +38996,23 @@
        {
         "q": "If she hadn't helped, we would have failed.",
         "a": "Had she not helped, we would have failed."
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "Hadn't it rained, we would have gone out.",
+        "a": "Had it not rained, we would have gone out."
+       },
+       {
+        "q": "Should you will need a receipt, ask the driver.",
+        "a": "Should you need a receipt, ask the driver."
+       },
+       {
+        "q": "Had I knew, I would have waited.",
+        "a": "Had I known, I would have waited."
        }
       ]
      }
@@ -39043,6 +39077,23 @@
        {
         "q": "If she hadn't helped, we would have failed.",
         "a": "Had she not helped, we would have failed."
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "Hadn't it rained, we would have gone out.",
+        "a": "Had it not rained, we would have gone out."
+       },
+       {
+        "q": "Should you will need a receipt, ask the driver.",
+        "a": "Should you need a receipt, ask the driver."
+       },
+       {
+        "q": "Had I knew, I would have waited.",
+        "a": "Had I known, I would have waited."
        }
       ]
      }
