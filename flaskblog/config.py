@@ -69,14 +69,8 @@ class Config:
     #SQLALCHEMY_DATABASE_URI = DB_URL
 
 
-    # Reading photos of notes into "My notes" (flaskblog/notes/scan.py):
-    # a Gemini API key from Google AI Studio. Without it the photo button
-    # says it is not set up yet.
-    GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
-    GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-flash-latest')
-    # Photos a user may have read in a day.
-    PHOTOS_PER_DAY = int(os.getenv('PHOTOS_PER_DAY', '20'))
-    # With their own AI key (flaskblog/ai_keys) people read more photos a day.
+    # Photos of notes a user may have read in a day, with their own AI key
+    # (flaskblog/notes/scan.py, flaskblog/ai_keys): the site has no key.
     OWN_KEY_PHOTOS_PER_DAY = int(os.getenv('OWN_KEY_PHOTOS_PER_DAY', '200'))
     # Encrypts people's own AI keys; SECRET_KEY when unset. Changing it makes
     # the stored keys unreadable (their owners add them again).
@@ -206,7 +200,6 @@ class TestConfig(Config):
 
     TESTING = True
     SECRET_KEY = 'test-secret-key'
-    GEMINI_API_KEY = 'test-key'  # the requests themselves are replaced in the tests
     SQLALCHEMY_DATABASE_URI = os.getenv('TEST_DATABASE_URI', 'sqlite:///:memory:')
     WTF_CSRF_ENABLED = False
     MAIL_SUPPRESS_SEND = True

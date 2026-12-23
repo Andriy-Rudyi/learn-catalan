@@ -2,7 +2,7 @@
 
 Word by word (reader/routes.py) is only a gloss. Someone who has added a
 key of their own (flaskblog/ai_keys) can ask for a real translation of the
-words they selected; the site's own key is never used here, so that
+words they selected; the site has no key of its own for it, so that
 everyone's reading does not live off one quota. Only the selection and the
 words next to it are sent, and only when the button is pressed.
 """

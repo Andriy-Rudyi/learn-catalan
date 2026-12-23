@@ -597,9 +597,8 @@ Under a word-by-word translation there is a button for a better one by an AI
 model (`/text/phrase/ai`, `flaskblog/reader/ai.py`), for people who have
 added an AI key of their own (`/account/ai-keys`): their keys are tried in
 turn, at most 10 requests a minute, and the selection goes out with up to 8
-words on each side, only when the button is pressed. The site's own
-`GEMINI_API_KEY` is never used for it. Without a login or a key the panel
-links to where to get one.
+words on each side, only when the button is pressed. The site has no key of
+its own for it. Without a login or a key the panel links to where to get one.
 
 The text and its history stay in the visitor's browser. The page asks the
 server one word at a time (`/text/word?w=&prev=&before=&after=`; the last
@@ -950,40 +949,36 @@ A note can be made from a photo (`.../my-notes/photo`, the "From a photo"
 button; on a phone it opens the camera): handwritten or printed notes or a
 word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
 the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
-sends it to the Gemini API (`GEMINI_API_KEY`, model `GEMINI_MODEL`, default
-`gemini-flash-latest`; when it is busy, over its limit, gone or slow,
-`gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-flash-lite-latest` and
-`gemini-3.1-flash-lite` are tried in turn, within about 100 seconds in all:
-Google retires models for new users, `gemini-2.5-flash` already answers 404) asking for the text exactly as written (a table of words one row a line,
+sends it with the person's own AI key (below; the site has no key for this),
+asking for the text exactly as written (a table of words one row a line,
 its cells separated by " | ") and the vocabulary items in it (word,
 language, every translation the notes give; "gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
-photo nor anything else from Google but that answer. The text becomes the
+photo nor anything else from the service but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's
 dictionary of its language or new, and the ticked ones go into "My
 dictionary" of their language (Catalan or a section's). Words no dictionary
 of the site has are counted in `word_suggestion` (admin panel, the commonest
 first): the candidates for enriching the dictionaries once an editor has
-checked them. At most `PHOTOS_PER_DAY` (20) photos a user a day; the page
-warns that on Google's free tier what is sent may be used by Google.
+checked them. Without a key the page only says where to add one. At most
+`OWN_KEY_PHOTOS_PER_DAY` (200) photos a user a day; the page warns that on a
+free tier the service may use what is sent.
 
 **Own AI keys** (`/account/ai-keys`, `flaskblog/ai_keys/`, table
-`user_ai_key`). The site's free Gemini quota is shared and runs out; when it
-does (or the daily limit is reached) the photo page offers to add a key of
-one's own: Google Gemini, OpenRouter, Groq, Mistral (all with free tiers),
-OpenAI or Anthropic, with the model of one's choice (the default of each
-reads images). A key is tried with a tiny request before it is kept (a
+`user_ai_key`). Everything that asks an AI model for a visitor uses a key of
+their own, never one of the site: photos of notes and passages selected
+while reading (see “Text page”). The key is one of Google Gemini,
+OpenRouter, Groq, Mistral (all with free tiers), OpenAI or Anthropic, with
+the model of one's choice (the default of each reads images). A key is tried with a tiny request before it is kept (a
 refused key or an unknown model is not kept; at most 10 tries an hour a
 person, so the site cannot be used to test stolen keys), stored encrypted
 (Fernet, with `AI_KEYS_SECRET`, or a key made from `SECRET_KEY` when unset:
 changing it makes the stored keys unreadable, and their owners are asked to
-add them again), and shown only by its last 4 characters. Photos are then
-read with the person's keys first, in the order added, up to
-`OWN_KEY_PHOTOS_PER_DAY` (200) a day; when they all fail (refused, out of
-credit, busy), the site's key reads it if the person is within its daily
-limit, and the page says what went wrong with their key. The same keys translate
-passages selected while reading (see “Text page”); there the site's key is
-not used. Only the listed
+add them again), and shown only by its last 4 characters. The keys are tried
+in the order added, and the page says what went wrong with those that failed.
+A Gemini key with the default model reads photos with lighter models too
+(`FALLBACK_MODELS` in `notes/scan.py`) when that one is busy, over its limit
+or gone, within about 100 seconds in all. Only the listed
 providers at their own addresses can be called: no address comes from the
 user.
 

@@ -4,7 +4,7 @@
 <div class="my-notes ai-keys">
   {% if back %}<p class="small"><a href="{{ back }}">← {{ _('Назад') }}</a></p>{% endif %}
   <h1>{{ _('Мої ключі ШІ') }}</h1>
-  <p class="text-muted">{{ _('Безкоштовний ліміт сайту на штучний інтелект спільний для всіх і іноді закінчується. Зі своїм ключем фото ваших конспектів читатиме обраний вами сервіс, без денного ліміту сайту. Ключі пробуються по черзі, а коли жоден не спрацює, фото читає ключ сайту. Своїм ключем можна також точніше перекладати виділені фрази під час читання.') }}</p>
+  <p class="text-muted">{{ _('Зі своїм ключем штучного інтелекту можна читати фото ваших конспектів і точніше перекладати виділені фрази під час читання. Спільного ключа на сайті немає: у кожного свій. Якщо ключів кілька, вони пробуються по черзі.') }}</p>
 
   {% if keys %}
   <div class="content-section">
@@ -22,7 +22,7 @@
           {% if key.last_error %}<div class="small text-danger">{{ problem_text(key.last_error, key) }}</div>{% endif %}
         </div>
         <form method="POST" action="{{ url_for('ai_keys.delete', key_id=key.id) }}"
-              onsubmit="return confirm({{ _('Вилучити цей ключ?') | tojson }});">
+              onsubmit='return confirm({{ _('Вилучити цей ключ?') | tojson }});'>
           {{ form.hidden_tag() }}
           <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
         </form>

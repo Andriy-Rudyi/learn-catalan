@@ -59,7 +59,7 @@
   {% endif %}
   {% if delete_url %}
   <form class="mt-4" method="POST" action="{{ delete_url }}"
-        onsubmit="return confirm({{ _('Вилучити цей конспект?') | tojson }});">
+        onsubmit='return confirm({{ _('Вилучити цей конспект?') | tojson }});'>
     {{ form.hidden_tag() }}
     <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
   </form>

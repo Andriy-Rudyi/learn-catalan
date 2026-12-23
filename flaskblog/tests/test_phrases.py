@@ -232,7 +232,6 @@ class AITranslationTests(AppTestCase):
         response, asked = self.ask()
         self.assertEqual((401, 0), (response.status_code, asked.call_count))
         self.login_as(self.user)
-        # The site has a key of its own (TestConfig): it is not for this.
         response, asked = self.ask()
         self.assertEqual((403, 0), (response.status_code, asked.call_count))
         self.assertIn('свій ключ', response.get_json()['error'])

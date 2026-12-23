@@ -1,10 +1,10 @@
 """Calling an AI model with someone's own API key.
 
-The site reads photos of notes with its own Gemini key (notes/scan.py); its
-free quota runs out. A user can then add a key of their own, for one of
-PROVIDERS, and their photos are read with it, without the site's daily
-limit. Only the providers listed here, at their own addresses: a user
-cannot point the server at an address of their choosing.
+Photos of notes (notes/scan.py) and passages selected while reading
+(reader/ai.py) are sent to a model only with a key the person has added, for
+one of PROVIDERS: the site has none of its own for them. Only the
+providers listed here, at their own addresses: a user cannot point
+the server at an address of their choosing.
 
 Keys are kept encrypted (``seal``/``unseal``, Fernet): with AI_KEYS_SECRET
 when set, otherwise with a key made from SECRET_KEY. Changing that secret

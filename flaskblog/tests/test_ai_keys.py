@@ -1,6 +1,6 @@
 # flaskblog/tests/test_ai_keys.py
 """People's own AI keys: kept encrypted, checked before they are kept, and
-used for their photos of notes before the site's key."""
+used for their photos of notes: the site has no key for them."""
 
 import io
 import json
@@ -186,7 +186,7 @@ class KeySettingsTests(AppTestCase):
 
 
 class OwnKeyPhotoTests(AppTestCase):
-    """A photo is read with the person's own key first, the site's key after."""
+    """A photo is read only with the person's own keys."""
 
     def setUp(self):
         super().setUp()
@@ -200,73 +200,100 @@ class OwnKeyPhotoTests(AppTestCase):
         db.session.commit()
         return key
 
-    def _upload(self, own=None, site=None, url='/my-notes/photo'):
-        with mock.patch.object(scan, '_ask_own', **(own or {'return_value': ANSWER})) as asked_own, \
-                mock.patch.object(scan, '_ask', **(site or {'return_value': ANSWER})) as asked_site:
+    def _upload(self, *answers, url='/my-notes/photo'):
+        """The page after a photo, and [(provider, key, model)] that were asked."""
+        with mock.patch.object(providers, 'ask_json', side_effect=list(answers)) as asked:
             response = self.client.post(url, data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
                                         content_type='multipart/form-data')
-        return response, asked_own, asked_site
+        return response, [call[0][:3] for call in asked.call_args_list]
 
-    def test_own_key_first(self):
+    def test_own_key(self):
         key = self._key()
-        response, asked_own, asked_site = self._upload()
+        response, asked = self._upload(ANSWER)
         self.assertEqual(302, response.status_code)
-        self.assertTrue(asked_own.called)
-        self.assertFalse(asked_site.called)
-        key = db.session.get(UserAIKey, key.id)
+        self.assertEqual([('openrouter', 'sk-own-12345678', 'openrouter/auto')], asked)
         self.assertIsNotNone(key.last_used)
         self.assertIsNone(key.last_error)
         self.assertEqual('Mots', UserNote.query.one().title)
 
-    def test_site_key_when_own_fails(self):
-        key = self._key()
-        response, _own, asked_site = self._upload(
-            own={'side_effect': providers.ProviderError('credit', 'no money')})
-        self.assertEqual(302, response.status_code)
-        self.assertTrue(asked_site.called)
-        self.assertEqual('credit', db.session.get(UserAIKey, key.id).last_error)
-        page = self.client.get(response.headers['Location']).get_data(as_text=True)
-        self.assertIn('закінчився ліміт або кошти', page)
-        self.assertIn('Фото прочитав ключ сайту', page)
+    def test_without_a_key_nothing_is_asked(self):
+        # A key of the site left in the environment is not used either.
+        with mock.patch.dict('os.environ', GEMINI_API_KEY='site-key'):
+            self.app.config['GEMINI_API_KEY'] = 'site-key'
+            response, asked = self._upload(ANSWER)
+        self.assertEqual((200, []), (response.status_code, asked))
+        self.assertEqual(0, UserNote.query.count())
+        for url in ('/my-notes/photo', '/english/my-notes/photo'):
+            page = self.client.get(url).get_data(as_text=True)
+            self.assertIn('у вас його ще немає', page)
+            self.assertIn('/account/ai-keys?next=' + url, page)
+            self.assertNotIn('type="file"', page)
 
-    def test_site_quota_gone_offers_a_key(self):
-        response, _own, _site = self._upload(
-            site={'side_effect': scan.ScanError('вичерпано', offer_key=True)})
+    def test_next_key_when_one_fails(self):
+        first, second = self._key(), self._key('openai', 'gpt')
+        response, asked = self._upload(providers.ProviderError('credit', 'no money'), ANSWER)
+        self.assertEqual(['openrouter', 'openai'], [provider for provider, _key, _model in asked])
+        self.assertEqual(('credit', None), (first.last_error, second.last_error))
+        page = self.client.get(response.headers['Location']).get_data(as_text=True)
+        self.assertIn('На вашому ключі OpenRouter закінчився ліміт або кошти', page)
+
+    def test_all_keys_failing(self):
+        key = self._key()
+        response, asked = self._upload(providers.ProviderError('key', 'bad'))
         page = response.get_data(as_text=True)
-        self.assertEqual(200, response.status_code)
-        self.assertIn('Додайте свій ключ ШІ', page)
-        self.assertIn('/account/ai-keys?next=/my-notes/photo', page)
+        self.assertEqual((200, 1), (response.status_code, len(asked)))
+        self.assertIn('не прийняв ваш ключ', page)
+        self.assertIn('Ваші ключі ШІ зараз не спрацювали', page)
+        self.assertEqual('key', key.last_error)
         self.assertEqual(0, UserNote.query.count())
 
-    def test_daily_limit_offers_a_key_and_own_key_lifts_it(self):
-        self.app.config['PHOTOS_PER_DAY'] = 1
-        self._upload()
-        response, _own, asked_site = self._upload()
-        self.assertFalse(asked_site.called)
-        self.assertIn('Додайте свій ключ ШІ', response.get_data(as_text=True))
-        self._key()
-        response, asked_own, asked_site = self._upload()
+    def test_lighter_gemini_models_after_every_key(self):
+        """A busy default model: the other keys first, then the lighter ones."""
+        gemini, _other = self._key('gemini', 'gemini-flash-latest'), self._key()
+        busy = providers.ProviderError('busy', '503')
+        response, asked = self._upload(busy, busy, providers.ProviderError('model', '404'), ANSWER)
         self.assertEqual(302, response.status_code)
-        self.assertTrue(asked_own.called)
-        self.assertEqual(2, UserNote.query.count())
+        self.assertEqual(['gemini-flash-latest', 'openrouter/auto', *scan.FALLBACK_MODELS[:2]],
+                         [model for _provider, _key, model in asked])
+        self.assertIsNone(gemini.last_error)
+        self.assertIsNotNone(gemini.last_used)
 
-    def test_over_the_site_limit_own_key_failing_does_not_use_the_site(self):
-        self.app.config['PHOTOS_PER_DAY'] = 1
-        self._upload()
-        self._key()
-        response, _own, asked_site = self._upload(own={'side_effect': providers.ProviderError('key', 'bad')})
-        self.assertFalse(asked_site.called)
-        self.assertIn('не прийняв ваш ключ', response.get_data(as_text=True))
+    def test_no_lighter_models_for_a_chosen_model_or_a_refused_key(self):
+        key = self._key('gemini', 'gemini-pro-latest')
+        _response, asked = self._upload(providers.ProviderError('busy', '503'))
+        self.assertEqual(1, len(asked))
+        key.model = 'gemini-flash-latest'
+        db.session.commit()
+        _response, asked = self._upload(providers.ProviderError('key', 'bad'))
+        self.assertEqual(1, len(asked))
 
     def test_unreadable_key(self):
         key = self._key()
         key.sealed_key = 'not-a-fernet-token'
         db.session.commit()
-        with mock.patch.object(scan, '_ask', return_value=ANSWER):
-            self.client.post('/my-notes/photo', data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
-                             content_type='multipart/form-data')
-        self.assertEqual('key', db.session.get(UserAIKey, key.id).last_error)
-        self.assertEqual(1, UserNote.query.count())
+        _response, asked = self._upload()
+        self.assertEqual([], asked)
+        self.assertEqual('key', key.last_error)
+        self.assertEqual(0, UserNote.query.count())
+
+    def test_scripts_of_the_forms_are_whole(self):
+        """tojson writes double quotes: inside onsubmit="..." they cut the
+        script, and a key or a note went without the question."""
+        from html.parser import HTMLParser
+        found = []
+
+        class Forms(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                found.extend(value for name, value in attrs if name == 'onsubmit')
+
+        self._key()
+        self._upload(ANSWER)
+        note = UserNote.query.one()
+        for url in ('/account/ai-keys', '/my-notes/{}'.format(note.id), '/my-notes/photo'):
+            Forms().feed(self.client.get(url).get_data(as_text=True))
+        self.assertEqual(3, len(found))
+        for script in found:
+            self.assertTrue(script.endswith((');', '";')), script)
 
     def test_photo_page_names_the_key(self):
         self._key()
@@ -311,6 +338,9 @@ class ExpiredFormTests(AppTestCase):
         self.assertEqual(0, UserNote.query.count())
 
     def test_photo_form(self):
+        db.session.add(UserAIKey(user_id=self.user.id, provider='gemini', model='m',
+                                 sealed_key=providers.seal('own-key-12345678'), key_end='5678'))
+        db.session.commit()
         with mock.patch.object(scan, '_ask') as asked:
             response = self.client.post('/my-notes/photo', data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
                                         content_type='multipart/form-data')
