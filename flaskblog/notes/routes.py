@@ -1,4 +1,5 @@
-"""Everyone's own notes ("My notes"): private, in plain text.
+"""Everyone's own notes ("My notes"): private, with tables, colours and
+highlights (notes/rich.py; written in the browser with the editor Jodit).
 
 ``/my-notes`` holds the notes about Catalan; inside a language section,
 ``/<section>/my-notes`` those about its language (``UserNote.lang``).
@@ -17,7 +18,7 @@ from flask_login import current_user, login_required
 from flaskblog import db, sites
 from flaskblog.i18n import gettext as _
 from flaskblog.models import UserNote
-from flaskblog.notes import scan, words as note_words
+from flaskblog.notes import rich, scan, words as note_words
 from flaskblog.vocabulary.forms import ActionForm
 
 notes = Blueprint('notes', __name__)
@@ -55,16 +56,86 @@ def _own(note_id, lang):
 
 
 def _read_form():
+    """(title, the note's cleaned HTML, its plain text, errors). A form
+    without "body_html" (a page open since before the editor) sends text."""
     title = (request.form.get('title') or '').strip()
-    body = (request.form.get('body') or '').replace('\r\n', '\n').strip()
+    if 'body_html' in request.form:
+        html = rich.clean(request.form.get('body_html'))
+    else:
+        html = rich.from_text(request.form.get('body'))
+    body = rich.plain(html)
     errors = []
     if not title:
         errors.append(_('Напишіть заголовок.'))
     if len(title) > UserNote.TITLE_LENGTH:
         errors.append(_('Заголовок задовгий.'))
-    if len(body) > UserNote.BODY_LENGTH:
+    if len(body) > UserNote.BODY_LENGTH or len(html) > rich.HTML_LENGTH:
         errors.append(_('Текст задовгий.'))
-    return title, body, errors
+    return title, html, body, errors
+
+
+# Jodit's words (English, its keys) of the buttons and menus the editor shows.
+EDITOR_STRINGS = {
+    'Bold': 'Жирний',
+    'Italic': 'Курсив',
+    'Underline': 'Підкреслений',
+    'Strike through': 'Закреслений',
+    'Fill color or set the text color': 'Колір тексту й виділення',
+    'Background': 'Виділення',
+    'Text': 'Текст',
+    'Remove': 'Без кольору',
+    'Insert format block': 'Стиль абзацу',
+    'Normal': 'Звичайний текст',
+    'Heading 2': 'Великий заголовок',
+    'Heading 3': 'Малий заголовок',
+    'Quote': 'Цитата',
+    'Insert Unordered List': 'Список',
+    'Insert Ordered List': 'Нумерований список',
+    'Insert table': 'Таблиця',
+    'Align': 'Вирівнювання',
+    'Align Left': 'Ліворуч',
+    'Align Center': 'По центру',
+    'Align Right': 'Праворуч',
+    'Align Justify': 'По ширині',
+    'Clear Formatting': 'Прибрати оформлення',
+    'Undo': 'Крок назад',
+    'Redo': 'Крок уперед',
+    'Add column': 'Додати стовпчик',
+    'Add row': 'Додати рядок',
+    'Insert column before': 'Стовпчик ліворуч',
+    'Insert column after': 'Стовпчик праворуч',
+    'Insert row above': 'Рядок вище',
+    'Insert row below': 'Рядок нижче',
+    'Delete': 'Вилучити',
+    'Delete table': 'Вилучити таблицю',
+    'Delete row': 'Вилучити рядок',
+    'Delete column': 'Вилучити стовпчик',
+    'Empty cell': 'Очистити клітинку',
+    'Merge': "Об'єднати клітинки",
+    'Split': 'Розділити клітинку',
+    'Split vertical': 'Розділити на стовпчики',
+    'Split horizontal': 'Розділити на рядки',
+    'Vertical align': 'Вертикальне вирівнювання',
+    'Top': 'Угорі',
+    'Middle': 'Посередині',
+    'Bottom': 'Унизу',
+    'Header row': 'Рядок заголовків',
+    'Press Alt for custom resizing': 'Утримуйте Alt, щоб змінити розмір вільно',
+}
+
+
+def _editor(lang):
+    """The settings of the note's editor (static/notes-editor.js): its words
+    in the interface's language, the note's language, the colours."""
+    from flaskblog.i18n import get_locale
+    return {'language': get_locale(), 'strings': {key: _(text) for key, text in EDITOR_STRINGS.items()},
+            'placeholder': _('Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.'),
+            'colours': list(rich.COLOURS), 'highlights': list(rich.HIGHLIGHTS)}
+
+
+def _html(note):
+    """The note as HTML; a note written before it had any is its text."""
+    return note.body_html if note.body_html is not None else rich.from_text(note.body)
 
 
 def _list(slug=None):
@@ -88,7 +159,7 @@ def _edit(slug=None, note_id=None):
     note = _own(note_id, lang) if note_id is not None else None
     form = ActionForm()
     if request.method == 'POST':
-        title, body, errors = _read_form()
+        title, html, body, errors = _read_form()
         if not form.validate_on_submit():
             # Open for too long (the form's token expired): the text stays in the form.
             errors = [_('Сторінка була відкрита задовго: текст лишився в полі, натисніть «Зберегти» ще раз.')]
@@ -96,26 +167,26 @@ def _edit(slug=None, note_id=None):
             errors.append(_('Забагато конспектів: вилучіть старі.'))
         if not errors:
             if note is None:
-                note = UserNote(user_id=current_user.id, lang=lang, title=title, body=body)
+                note = UserNote(user_id=current_user.id, lang=lang, title=title, body=body, body_html=html)
                 db.session.add(note)
             else:
-                note.title, note.body = title, body
+                note.title, note.body, note.body_html = title, body, html
                 note.date_updated = datetime.utcnow()
             db.session.commit()
             flash(_('Конспект збережено.'), 'success')
             return redirect(_url('edit_note', slug, note_id=note.id))
         for error in errors:
             flash(error, 'warning')
-        draft = {'title': title, 'body': body}
+        draft = {'title': title, 'html': html}
     else:
-        draft = {'title': note.title if note else '', 'body': note.body if note else ''}
+        draft = {'title': note.title if note else '', 'html': _html(note) if note else ''}
     return render_template('note_edit.html', title=draft['title'] or _('Новий конспект'), note=note,
                            draft=draft, form=form, list_url=_url('my_notes', slug),
                            action=_url('edit_note', slug, note_id=note.id) if note else _url('new_note', slug),
                            delete_url=_url('delete_note', slug, note_id=note.id) if note else None,
                            found_words=note_words.describe(note.words()) if note else [],
                            words_url=_url('save_words', slug, note_id=note.id) if note else None,
-                           title_length=UserNote.TITLE_LENGTH, body_length=UserNote.BODY_LENGTH,
+                           title_length=UserNote.TITLE_LENGTH, editor=_editor(lang),
                            **context)
 
 
@@ -168,7 +239,9 @@ def _photo(slug=None):
             else:
                 title = found['title'] or _('Фото {date}', date=datetime.utcnow().strftime('%d.%m.%Y'))
                 note = UserNote(user_id=current_user.id, lang=lang, title=title[:UserNote.TITLE_LENGTH],
-                                body=found['text'][:UserNote.BODY_LENGTH] or '', source='photo',
+                                body=found['text'][:UserNote.BODY_LENGTH] or '',
+                                body_html=found['html'] if len(found['html']) <= rich.HTML_LENGTH else None,
+                                source='photo',
                                 words_json=json.dumps(found['words'], ensure_ascii=False)
                                 if found['words'] else None)
                 db.session.add(note)

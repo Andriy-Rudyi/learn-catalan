@@ -1,0 +1,22 @@
+/* "My notes": the editor (Jodit) in the site's colours, light and dark
+   (static/notes-editor.js switches Jodit's dark theme with the site's). */
+.note-editor .jodit-container { border-radius: .5rem; overflow: visible; }
+.note-editor .jodit-wysiwyg { font-size: 1rem; line-height: 1.5; }
+.note-editor .jodit-wysiwyg table { border-collapse: collapse; margin: .5rem 0; }
+.note-editor .jodit-wysiwyg td,
+.note-editor .jodit-wysiwyg th { border: 1px solid var(--bs-border-color); padding: .25rem .5rem; min-width: 3rem; vertical-align: top; }
+.note-editor .jodit-wysiwyg th { background: var(--bs-tertiary-bg); font-weight: 600; }
+/* A highlight keeps dark text, whatever the theme. */
+.note-editor .jodit-wysiwyg [style*="background-color"],
+.note-editor .jodit-wysiwyg mark { color: #1d1d1f; padding: 0 .1em; border-radius: .15em; }
+.jodit_theme_dark {
+  --jd-dark-background-color: var(--bs-body-bg);
+  --jd-dark-background-darknes: var(--bs-tertiary-bg);
+  --jd-dark-toolbar-color: var(--bs-tertiary-bg);
+  --jd-dark-text-color: var(--bs-body-color);
+  --jd-dark-icon-color: var(--bs-body-color);
+  --jd-color-border: var(--bs-border-color);
+}
+.jodit_theme_dark .jodit-wysiwyg { color: var(--bs-body-color); background: var(--bs-body-bg); }
+.jodit_theme_dark .jodit-toolbar__box:not(:empty) { background: var(--bs-tertiary-bg); }
+.jodit-popup .jodit-tabs__button { min-width: 7rem; }
