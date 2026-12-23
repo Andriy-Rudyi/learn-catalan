@@ -283,7 +283,120 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "question-mark",
+      "title": "a dog",
+      "note": "якийсь, уперше",
+      "items": [
+       "I saw a dog.",
+       "an apple",
+       "a job"
+      ]
+     },
+     {
+      "icon": "hand-finger-right",
+      "title": "the dog",
+      "note": "той самий, відомий",
+      "items": [
+       "The dog was wet.",
+       "the sun",
+       "the kitchen"
+      ]
+     }
+    ],
+    "caption": "A dog: якийсь один. The dog: той самий, про якого вже знаємо."
+   },
+   "more": [
+    {
+     "title": "Як вибрати артикль",
+     "paragraphs": [
+      "Поставте собі запитання: чи слухач знає, про який саме предмет ідеться? Якщо ні, беріть a або an. Якщо так, беріть the. Тому розповідь часто починається з a, а продовжується з the.",
+      "Українською цю різницю часто передає порядок слів: «У дворі стоїть машина» (a car), але «Машина стоїть у дворі» (the car)."
+     ],
+     "examples": [
+      [
+       "There's a car in the yard. The car is blue.",
+       "У дворі стоїть машина. Машина синя."
+      ],
+      [
+       "I bought a shirt and a hat. The hat was cheap.",
+       "Я купив сорочку й капелюх. Капелюх був дешевий."
+      ]
+     ]
+    },
+    {
+     "title": "A чи an: слухаємо звук",
+     "paragraphs": [
+      "Важливо, як слово звучить, а не як пишеться. У слові hour літеру h не вимовляють, тому an hour. Слово university починається зі звука [j], як українське «ю», тому a university."
+     ],
+     "table": {
+      "head": [
+       "a",
+       "an"
+      ],
+      "rows": [
+       [
+        "a uniform",
+        "an umbrella"
+       ],
+       [
+        "a European city",
+        "an egg"
+       ],
+       [
+        "a house",
+        "an honest man"
+       ],
+       [
+        "a one-way street",
+        "an old street"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Де артикль обов'язковий",
+     "paragraphs": [
+      "Професію однієї людини називають з a або an: She is a teacher. Українською артикля немає, тому його часто забувають саме тут.",
+      "A і an означають «один», тому з множиною їх не вживають: a book, але books. The можна ставити і з множиною: the books."
+     ],
+     "examples": [
+      [
+       "My brother is a doctor.",
+       "Мій брат лікар."
+      ],
+      [
+       "The books on this shelf are mine.",
+       "Книжки на цій полиці мої."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I am student.",
+     "I am a student.",
+     "Перед назвою професії чи заняття однієї людини потрібен артикль."
+    ],
+    [
+     "She waited a hour.",
+     "She waited an hour.",
+     "H у слові hour не вимовляють, слово починається з голосного звука."
+    ],
+    [
+     "I have a dogs.",
+     "I have dogs.",
+     "A означає «один», тому з множиною не поєднується."
+    ]
+   ]
   },
   {
    "title": "Дієслово to be в теперішньому часі",
@@ -592,7 +705,167 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I",
+        "я"
+       ],
+       [
+        "am",
+        "є",
+        true
+       ],
+       [
+        "tired",
+        "втомлений"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "She",
+        "вона"
+       ],
+       [
+        "is",
+        "є",
+        true
+       ],
+       [
+        "at home",
+        "удома"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "They",
+        "вони"
+       ],
+       [
+        "are",
+        "є",
+        true
+       ],
+       [
+        "doctors",
+        "лікарі"
+       ]
+      ]
+     }
+    ],
+    "caption": "Українською дієслова немає, англійською воно обов'язкове."
+   },
+   "more": [
+    {
+     "title": "Коли потрібне be",
+     "paragraphs": [
+      "Be ставлять там, де українською між підметом і рештою речення дієслова немає або де можна сказати «є»: хто це, який він, де він."
+     ],
+     "table": {
+      "head": [
+       "Про що",
+       "Приклад",
+       "Переклад"
+      ],
+      "rows": [
+       [
+        "хто або що",
+        "This is my wife.",
+        "Це моя дружина."
+       ],
+       [
+        "який",
+        "The coffee is hot.",
+        "Кава гаряча."
+       ],
+       [
+        "де",
+        "We are in the car.",
+        "Ми в машині."
+       ],
+       [
+        "скільки років",
+        "He is ten.",
+        "Йому десять."
+       ],
+       [
+        "звідки",
+        "They are from Poland.",
+        "Вони з Польщі."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Заперечення та коротка відповідь",
+     "paragraphs": [
+      "Скорочувати можна двома способами: she isn't або she's not. З I лише один варіант: I'm not.",
+      "На запитання відповідають коротко: Yes, I am. No, she isn't. У ствердній короткій відповіді скорочень не роблять: Yes, I am, а не Yes, I'm."
+     ],
+     "examples": [
+      [
+       "Are you hungry? Yes, I am.",
+       "Ти голодний? Так."
+      ],
+      [
+       "Is Marta here? No, she isn't.",
+       "Марта тут? Ні."
+      ],
+      [
+       "We're not ready.",
+       "Ми не готові."
+      ]
+     ]
+    },
+    {
+     "title": "Вислови, де українською інакше",
+     "paragraphs": [
+      "Вік, холод, голод і страх англійською передають через be: I'm cold («мені холодно»), I'm thirsty («я хочу пити»), I'm afraid («мені страшно»)."
+     ],
+     "examples": [
+      [
+       "I'm thirty years old.",
+       "Мені тридцять років."
+      ],
+      [
+       "Are you cold?",
+       "Тобі холодно?"
+      ],
+      [
+       "She's afraid of dogs.",
+       "Вона боїться собак."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I tired.",
+     "I am tired.",
+     "Англійське речення не буває без дієслова."
+    ],
+    [
+     "I have twenty years.",
+     "I am twenty.",
+     "Про вік кажуть з be, а не з have."
+    ],
+    [
+     "Yes, she's.",
+     "Yes, she is.",
+     "У короткій ствердній відповіді скорочення не вживають."
+    ]
+   ]
   },
   {
    "title": "Займенники: I чи me, he чи him",
@@ -1002,7 +1275,148 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I",
+        "хто",
+        true
+       ],
+       [
+        "know",
+        ""
+       ],
+       [
+        "him",
+        "кого",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "He",
+        "хто",
+        true
+       ],
+       [
+        "knows",
+        ""
+       ],
+       [
+        "me",
+        "кого",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "They",
+        "хто",
+        true
+       ],
+       [
+        "help",
+        ""
+       ],
+       [
+        "us",
+        "кому",
+        true
+       ]
+      ]
+     }
+    ],
+    "caption": "Перед дієсловом одна форма, після нього інша."
+   },
+   "more": [
+    {
+     "title": "Одна форма замість багатьох",
+     "paragraphs": [
+      "Українською займенник змінюється за відмінками: мене, мені, мною. Англійською після дієслова або прийменника завжди одна форма: me. Прийменник показує решту: to me «мені», with me «зі мною», about me «про мене»."
+     ],
+     "table": {
+      "head": [
+       "Англійською",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "She sees him.",
+        "Вона бачить його."
+       ],
+       [
+        "She writes to him.",
+        "Вона пише йому."
+       ],
+       [
+        "She lives with him.",
+        "Вона живе з ним."
+       ],
+       [
+        "She talks about him.",
+        "Вона говорить про нього."
+       ]
+      ]
+     }
+    },
+    {
+     "title": "It, he чи she",
+     "paragraphs": [
+      "Українською стіл «він», а книжка «вона». Англійською речі не мають роду: про обидва кажуть it. Про домашню тварину господарі часто кажуть he або she, бо знають її стать."
+     ],
+     "examples": [
+      [
+       "Where's my phone? It's on the table.",
+       "Де мій телефон? Він на столі."
+      ],
+      [
+       "This is Luna. She's three.",
+       "Це Луна. Їй три роки."
+      ]
+     ]
+    },
+    {
+     "title": "Коли людей двоє",
+     "paragraphs": [
+      "Себе ввічливо називають другим: my sister and I. Перевірити форму легко: приберіть другу людину. I went, тому my sister and I went. He saw me, тому he saw my sister and me."
+     ],
+     "examples": [
+      [
+       "Ivan and I work together.",
+       "Ми з Іваном працюємо разом."
+      ],
+      [
+       "Come with Ivan and me.",
+       "Ходи з Іваном і зі мною."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me and Ivan work here.",
+     "Ivan and I work here.",
+     "Перед дієсловом стоїть I. У розмові почуєте й me, але на письмі це помилка."
+    ],
+    [
+     "I like this book. She is interesting.",
+     "I like this book. It is interesting.",
+     "Книжка англійською it, хоч українською «вона»."
+    ],
+    [
+     "Can you help I?",
+     "Can you help me?",
+     "Після дієслова потрібна форма me."
+    ]
+   ]
   },
   {
    "title": "Множина іменників та винятки",
@@ -1391,7 +1805,170 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "cat",
+      "text": "cat, cats",
+      "note": "кіт, коти"
+     },
+     {
+      "icon": "box",
+      "text": "box, boxes",
+      "note": "коробка, коробки"
+     },
+     {
+      "icon": "woman",
+      "text": "woman, women",
+      "note": "жінка, жінки"
+     },
+     {
+      "icon": "mood-kid",
+      "text": "child, children",
+      "note": "дитина, діти"
+     },
+     {
+      "icon": "users-group",
+      "text": "person, people",
+      "note": "людина, люди"
+     },
+     {
+      "icon": "fish",
+      "text": "fish, fish",
+      "note": "риба, риби"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Правила письма",
+     "table": {
+      "head": [
+       "Кінець слова",
+       "Що робимо",
+       "Приклади"
+      ],
+      "rows": [
+       [
+        "більшість слів",
+        "+ s",
+        "cups, days, phones"
+       ],
+       [
+        "-s, -sh, -ch, -x",
+        "+ es",
+        "buses, dishes, matches, boxes"
+       ],
+       [
+        "приголосна + y",
+        "y на ies",
+        "city, cities; baby, babies"
+       ],
+       [
+        "голосна + y",
+        "+ s",
+        "boy, boys; key, keys"
+       ],
+       [
+        "-f, -fe",
+        "часто ves",
+        "knife, knives; leaf, leaves"
+       ],
+       [
+        "-o",
+        "es або s",
+        "potatoes, tomatoes; photos, pianos"
+       ]
+      ],
+      "lang_columns": [
+       2
+      ]
+     }
+    },
+    {
+     "title": "Як це звучить",
+     "paragraphs": [
+      "Закінчення читається трьома способами. Після глухих приголосних [s]: cats, books. Після дзвінких і голосних [z]: dogs, days. Після шиплячих і свистячих додається цілий склад [ɪz]: boxes, watches."
+     ]
+    },
+    {
+     "title": "Винятки, які варто вивчити",
+     "table": {
+      "head": [
+       "Однина",
+       "Множина",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "person",
+        "people",
+        "людина, люди"
+       ],
+       [
+        "foot",
+        "feet",
+        "стопа, стопи"
+       ],
+       [
+        "mouse",
+        "mice",
+        "миша, миші"
+       ],
+       [
+        "sheep",
+        "sheep",
+        "вівця, вівці"
+       ],
+       [
+        "fish",
+        "fish",
+        "риба, риби"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Слова лише в множині",
+     "paragraphs": [
+      "Деякі речі з двох частин бувають тільки в множині: jeans, scissors, glasses. Щоб сказати «одні», беруть a pair of: a pair of jeans.",
+      "Буває й навпаки: money та news англійською завжди однина. The news is good. Money isn't everything."
+     ],
+     "examples": [
+      [
+       "These scissors are sharp.",
+       "Ці ножиці гострі."
+      ],
+      [
+       "The news is bad.",
+       "Новини погані."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "two childs",
+     "two children",
+     "Children виняток, його треба запам'ятати."
+    ],
+    [
+     "many peoples",
+     "many people",
+     "People уже означає «люди»."
+    ],
+    [
+     "The money are on the table.",
+     "The money is on the table.",
+     "Money англійською однина, хоч українською «гроші» множина."
+    ]
+   ]
   },
   {
    "title": "Вказівні слова: this, that, these, those",
@@ -1726,7 +2303,91 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "hand-finger",
+      "title": "this, these",
+      "note": "тут, поруч",
+      "items": [
+       "this cup",
+       "these cups",
+       "this week"
+      ]
+     },
+     {
+      "icon": "eye",
+      "title": "that, those",
+      "note": "там, далі",
+      "items": [
+       "that house",
+       "those houses",
+       "that day"
+      ]
+     }
+    ],
+    "caption": "This і these ніби на відстані руки, that і those там, далі."
+   },
+   "more": [
+    {
+     "title": "Далеко не лише в просторі",
+     "paragraphs": [
+      "Те саме правило діє для часу. This про теперішнє або близьке: this week, these days. That про минуле: that day, in those years."
+     ],
+     "examples": [
+      [
+       "This summer is very hot.",
+       "Це літо дуже спекотне."
+      ],
+      [
+       "That summer we lived by the sea.",
+       "Того літа ми жили біля моря."
+      ]
+     ]
+    },
+    {
+     "title": "«Це» українською, що англійською",
+     "paragraphs": [
+      "Наше «це» не змінюється: це стіл, це столи. Англійською число важливе: This is a table, These are tables. Дієслово теж змінюється: is або are.",
+      "Коли відповідають на запитання, замість this і that беруть it, а замість these і those they."
+     ],
+     "examples": [
+      [
+       "What's this? It's a map.",
+       "Що це? Це мапа."
+      ],
+      [
+       "What are those? They're bats.",
+       "Що то таке? Це кажани."
+      ]
+     ]
+    },
+    {
+     "title": "Як вимовляти",
+     "paragraphs": [
+      "This закінчується глухим коротким [s], these довшим [z]. Голосний теж різний: у this короткий, як між «и» та «і», у these довге «і»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "This are my friends.",
+     "These are my friends.",
+     "Друзів багато, тому потрібна множина these."
+    ],
+    [
+     "These is my keys.",
+     "These are my keys.",
+     "Після these дієслово теж у множині."
+    ],
+    [
+     "What's this? This is a pen.",
+     "What's this? It's a pen.",
+     "У відповіді природніше сказати it."
+    ]
+   ]
   },
   {
    "title": "Прикметник: місце і форма",
@@ -1988,7 +2649,169 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "a",
+        ""
+       ],
+       [
+        "red",
+        "червона",
+        true
+       ],
+       [
+        "car",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "two",
+        ""
+       ],
+       [
+        "red",
+        "червоні",
+        true
+       ],
+       [
+        "cars",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "The car",
+        ""
+       ],
+       [
+        "is",
+        ""
+       ],
+       [
+        "red",
+        "червона",
+        true
+       ]
+      ]
+     }
+    ],
+    "caption": "Прикметник не змінюється, а множину показує лише іменник."
+   },
+   "more": [
+    {
+     "title": "Порядок кількох прикметників",
+     "paragraphs": [
+      "Коли прикметників два або три, спершу йде думка, потім розмір, вік, колір, а наприкінці матеріал чи походження. Більше трьох підряд майже не кажуть."
+     ],
+     "table": {
+      "head": [
+       "Думка",
+       "Розмір",
+       "Вік",
+       "Колір",
+       "Матеріал",
+       "Іменник"
+      ],
+      "rows": [
+       [
+        "nice",
+        "small",
+        "",
+        "white",
+        "",
+        "cat"
+       ],
+       [
+        "lovely",
+        "",
+        "old",
+        "",
+        "wooden",
+        "table"
+       ],
+       [
+        "",
+        "big",
+        "new",
+        "black",
+        "leather",
+        "bag"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "title": "Після be та інших дієслів",
+     "paragraphs": [
+      "Прикметник без іменника стоїть після be, look (виглядати), feel (почуватися), smell (пахнути), taste (смакувати), sound (звучати)."
+     ],
+     "examples": [
+      [
+       "This soup tastes great.",
+       "Цей суп дуже смачний."
+      ],
+      [
+       "That sounds good.",
+       "Звучить добре."
+      ],
+      [
+       "You look happy.",
+       "Ти маєш щасливий вигляд."
+      ]
+     ]
+    },
+    {
+     "title": "Very, really, a bit",
+     "paragraphs": [
+      "Щоб підсилити чи пом'якшити, слово ставлять перед прикметником: very cold, really good, a bit tired. A bit зазвичай додають до чогось не дуже приємного."
+     ],
+     "examples": [
+      [
+       "The room is a bit dark.",
+       "Кімната трохи темна."
+      ],
+      [
+       "It's a really good film.",
+       "Це справді добрий фільм."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "three bigs dogs",
+     "three big dogs",
+     "Прикметник не має множини."
+    ],
+    [
+     "a car red",
+     "a red car",
+     "Прикметник стоїть перед іменником."
+    ],
+    [
+     "You look beautifully.",
+     "You look beautiful.",
+     "Після look потрібен прикметник, а не прислівник."
+    ]
+   ]
   },
   {
    "title": "Присвійні займенники і 's",
@@ -2310,7 +3133,138 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user",
+      "text": "my key",
+      "note": "мій ключ"
+     },
+     {
+      "icon": "man",
+      "text": "his key",
+      "note": "його ключ"
+     },
+     {
+      "icon": "woman",
+      "text": "her key",
+      "note": "її ключ"
+     },
+     {
+      "icon": "cat",
+      "text": "its tail",
+      "note": "його хвіст (кота)"
+     },
+     {
+      "icon": "users-group",
+      "text": "our house",
+      "note": "наш дім"
+     },
+     {
+      "icon": "users",
+      "text": "their house",
+      "note": "їхній дім"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "«Свій» англійською",
+     "paragraphs": [
+      "Окремого слова «свій» немає. Беруть my, your, his, her, our, their залежно від підмета: I love my job, She loves her job. Англійці кажуть my, your навіть там, де ми слово пропускаємо: Wash your hands («Помий руки»)."
+     ],
+     "examples": [
+      [
+       "He's washing his car.",
+       "Він миє свою машину."
+      ],
+      [
+       "Close your eyes.",
+       "Заплющ очі."
+      ],
+      [
+       "We forgot our tickets.",
+       "Ми забули квитки."
+      ]
+     ]
+    },
+    {
+     "title": "Апостроф: один чи багато власників",
+     "table": {
+      "head": [
+       "Власник",
+       "Форма",
+       "Переклад"
+      ],
+      "rows": [
+       [
+        "один",
+        "my friend's house",
+        "дім мого друга"
+       ],
+       [
+        "кілька, слово на -s",
+        "my friends' house",
+        "дім моїх друзів"
+       ],
+       [
+        "множина без -s",
+        "the children's room",
+        "кімната дітей"
+       ],
+       [
+        "двоє разом",
+        "Ann and Tom's car",
+        "машина Енн і Тома"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "'s чи of",
+     "paragraphs": [
+      "Про людей і тварин кажуть 's: Olha's bag. Про речі частіше of: the end of the film, the name of the street. З часом теж буває 's: today's news."
+     ],
+     "examples": [
+      [
+       "What's the name of this street?",
+       "Як називається ця вулиця?"
+      ],
+      [
+       "It's my dog's toy.",
+       "Це іграшка мого собаки."
+      ]
+     ]
+    },
+    {
+     "title": "Its та it's",
+     "paragraphs": [
+      "Its без апострофа означає «його» про річ чи тварину. It's з апострофом завжди скорочене it is або it has."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "the book of Anna",
+     "Anna's book",
+     "Коли власник людина, природніше 's."
+    ],
+    [
+     "The cat ate it's food.",
+     "The cat ate its food.",
+     "It's означає it is, а тут потрібне «його»."
+    ],
+    [
+     "She loves his husband.",
+     "She loves her husband.",
+     "Ідеться про її чоловіка, тому her."
+    ]
+   ]
   },
   {
    "title": "Чиє це? Mine, yours, hers",
@@ -2632,7 +3586,102 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "box",
+      "title": "my bag",
+      "note": "разом з іменником",
+      "items": [
+       "my bag",
+       "your bag",
+       "her bag",
+       "their bag"
+      ]
+     },
+     {
+      "icon": "circle-check",
+      "title": "mine",
+      "note": "замість іменника",
+      "items": [
+       "It's mine.",
+       "It's yours.",
+       "It's hers.",
+       "It's theirs."
+      ]
+     }
+    ],
+    "caption": "Є іменник: my. Немає іменника: mine."
+   },
+   "more": [
+    {
+     "title": "Навіщо друга форма",
+     "paragraphs": [
+      "Українською ми можемо сказати «Твоя машина нова, а моя стара». Англійською після my не можна зупинитися, там мусить бути іменник. Тому: Your car is new and mine is old."
+     ],
+     "examples": [
+      [
+       "Your coffee is hot, mine is cold.",
+       "Твоя кава гаряча, а моя холодна."
+      ],
+      [
+       "Our team won and theirs lost.",
+       "Наша команда виграла, а їхня програла."
+      ]
+     ]
+    },
+    {
+     "title": "A friend of mine",
+     "paragraphs": [
+      "Щоб сказати «один мій друг», вживають a friend of mine. Після of стоїть саме mine, yours, his, hers, ours, theirs."
+     ],
+     "examples": [
+      [
+       "A friend of mine lives in Lviv.",
+       "Один мій друг живе у Львові."
+      ],
+      [
+       "Is he a friend of yours?",
+       "Він твій друг?"
+      ]
+     ]
+    },
+    {
+     "title": "Whose та who's",
+     "paragraphs": [
+      "Обидва слова звучать однаково. Whose питає про власника: Whose keys are these? Who's скорочене who is: Who's that? Перевірте себе: якщо можна сказати who is, пишіть who's."
+     ],
+     "examples": [
+      [
+       "Whose turn is it?",
+       "Чия зараз черга?"
+      ],
+      [
+       "Who's at the door?",
+       "Хто біля дверей?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "This book is my.",
+     "This book is mine.",
+     "Без іменника потрібна форма mine."
+    ],
+    [
+     "That's mine phone.",
+     "That's my phone.",
+     "Перед іменником стоїть my."
+    ],
+    [
+     "This is her's.",
+     "This is hers.",
+     "У цих словах апострофа не буває."
+    ]
+   ]
   },
   {
    "title": "Конструкції There is та There are",
@@ -2994,7 +4043,113 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "map-pin",
+      "title": "There is a café.",
+      "note": "щось є десь",
+      "items": [
+       "There's a café here.",
+       "There are two parks.",
+       "There isn't a bank."
+      ]
+     },
+     {
+      "icon": "info-circle",
+      "title": "It is a nice café.",
+      "note": "яке воно",
+      "items": [
+       "It's cheap.",
+       "It's near the park.",
+       "It's open now."
+      ]
+     }
+    ],
+    "caption": "There is повідомляє, що щось є. It is описує те, про що вже говоримо."
+   },
+   "more": [
+    {
+     "title": "Чому не можна почати з місця",
+     "paragraphs": [
+      "Українською ми починаємо з місця: «На столі ключі». Дослівне On the table keys англійською не речення, бо в ньому немає ні підмета, ні дієслова. Починайте з there, а місце лишіть на кінець."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "На столі ключі.",
+        "There are keys on the table."
+       ],
+       [
+        "У місті є музей.",
+        "There is a museum in the city."
+       ],
+       [
+        "У мене в сумці яблуко.",
+        "There's an apple in my bag."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Some, any, no",
+     "paragraphs": [
+      "У ствердженні з множиною часто додають some: There are some eggs. У запитанні й запереченні any: Are there any eggs? There aren't any eggs. No замінює not any: There are no eggs."
+     ],
+     "examples": [
+      [
+       "There's some juice in the fridge.",
+       "У холодильнику є сік."
+      ],
+      [
+       "There are no seats.",
+       "Місць немає."
+      ]
+     ]
+    },
+    {
+     "title": "Коротка відповідь і скільки",
+     "paragraphs": [
+      "Відповідають з there: Yes, there is. No, there aren't. Про кількість питають How many ... are there?"
+     ],
+     "examples": [
+      [
+       "Is there a pharmacy here? Yes, there is.",
+       "Тут є аптека? Так, є."
+      ],
+      [
+       "How many rooms are there?",
+       "Скільки там кімнат?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "In the room is a table.",
+     "There is a table in the room.",
+     "Повідомлення про те, що десь є, починають з there."
+    ],
+    [
+     "It is a problem with my phone.",
+     "There is a problem with my phone.",
+     "Кажемо, що проблема існує, тому there."
+    ],
+    [
+     "There is many people.",
+     "There are many people.",
+     "People множина, тому are."
+    ]
+   ]
   },
   {
    "title": "It is cold, it is late: речення з it",
@@ -3256,7 +4411,132 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "snowflake",
+      "text": "It's cold.",
+      "note": "Холодно."
+     },
+     {
+      "icon": "cloud-rain",
+      "text": "It's raining.",
+      "note": "Іде дощ."
+     },
+     {
+      "icon": "clock",
+      "text": "It's late.",
+      "note": "Пізно."
+     },
+     {
+      "icon": "calendar-event",
+      "text": "It's Friday.",
+      "note": "П'ятниця."
+     },
+     {
+      "icon": "map",
+      "text": "It's far.",
+      "note": "Далеко."
+     },
+     {
+      "icon": "bulb",
+      "text": "It's easy.",
+      "note": "Легко."
+     }
+    ],
+    "caption": "У всіх цих реченнях підмет it."
+   },
+   "more": [
+    {
+     "title": "Погода",
+     "paragraphs": [
+      "Одні слова прикметники: It's sunny, windy, foggy. Інші дієслова: It's raining, It's snowing. Про звичну погоду кажуть у Present Simple: It rains a lot here."
+     ],
+     "examples": [
+      [
+       "It's foggy this morning.",
+       "Сьогодні вранці туман."
+      ],
+      [
+       "It snows every January.",
+       "Щосічня йде сніг."
+      ],
+      [
+       "Is it sunny there?",
+       "Там сонячно?"
+      ]
+     ]
+    },
+    {
+     "title": "«Мені холодно» і «холодно»",
+     "paragraphs": [
+      "Надворі холодно: It's cold. Людині холодно: I'm cold. Так само It's hot in here («тут жарко») та I'm hot («мені жарко»)."
+     ],
+     "table": {
+      "head": [
+       "Про погоду чи місце",
+       "Про людину"
+      ],
+      "rows": [
+       [
+        "It's cold outside.",
+        "I'm cold."
+       ],
+       [
+        "It's boring here.",
+        "I'm bored."
+       ],
+       [
+        "It's safe.",
+        "I'm safe."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "It is + прикметник + to",
+     "paragraphs": [
+      "Оцінку дії починають з it, а саму дію ставлять у кінець із to. Для кого це, показує for: It's hard for me to wake up early."
+     ],
+     "examples": [
+      [
+       "It's nice to be home.",
+       "Добре бути вдома."
+      ],
+      [
+       "It's important to sleep well.",
+       "Важливо добре спати."
+      ],
+      [
+       "It's hard for him to wait.",
+       "Йому важко чекати."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Today cold.",
+     "It's cold today.",
+     "Потрібні й підмет, і дієслово."
+    ],
+    [
+     "Is raining.",
+     "It's raining.",
+     "Підмет it пропускати не можна."
+    ],
+    [
+     "Me cold.",
+     "I'm cold.",
+     "Про відчуття людини кажуть I'm."
+    ]
+   ]
   },
   {
    "title": "Present Simple: I work, she works",
@@ -3663,7 +4943,141 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I",
+        ""
+       ],
+       [
+        "work",
+        "працюю"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "You",
+        ""
+       ],
+       [
+        "work",
+        "працюєш"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "We, They",
+        ""
+       ],
+       [
+        "work",
+        "працюємо, працюють"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "He, She, It",
+        ""
+       ],
+       [
+        "works",
+        "працює",
+        true
+       ]
+      ]
+     }
+    ],
+    "caption": "Лише в he, she, it дієслово має -s."
+   },
+   "more": [
+    {
+     "title": "Коли вживають",
+     "paragraphs": [
+      "Цей час описує не «зараз», а «взагалі»: звички, розклади, роботу, смаки, загальновідоме. Допоможуть слова every day, usually, on Mondays, always."
+     ],
+     "table": {
+      "head": [
+       "Про що",
+       "Приклад",
+       "Переклад"
+      ],
+      "rows": [
+       [
+        "звичка",
+        "I walk to work.",
+        "Я ходжу на роботу пішки."
+       ],
+       [
+        "факт",
+        "Water boils at 212 °F.",
+        "Вода кипить при 212 °F (100 °C)."
+       ],
+       [
+        "смак",
+        "She likes jazz.",
+        "Вона любить джаз."
+       ],
+       [
+        "розклад",
+        "The train leaves at nine.",
+        "Поїзд відходить о дев'ятій."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Підказка для -s",
+     "paragraphs": [
+      "Подумайте, чи можна замінити підмет на he, she або it. My mother це she, тому My mother works. My parents це they, тому My parents work. Підмет не завжди стоїть поруч із дієсловом: One of my friends lives here, бо йдеться про одного."
+     ],
+     "examples": [
+      [
+       "My phone rings all day.",
+       "Мій телефон дзвонить цілий день."
+      ],
+      [
+       "My parents live in a village.",
+       "Мої батьки живуть у селі."
+      ]
+     ]
+    },
+    {
+     "title": "Як звучить закінчення",
+     "paragraphs": [
+      "Після глухих [s]: works, eats. Після дзвінких [z]: plays, lives. Після шиплячих цілий склад [ɪz]: watches, closes. Два слова треба вивчити: does [dʌz] і says [sez], голосний у них короткий."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "She work in a bank.",
+     "She works in a bank.",
+     "Після she потрібне -s."
+    ],
+    [
+     "My parents lives here.",
+     "My parents live here.",
+     "Parents це they, тому без -s."
+    ],
+    [
+     "He haves a car.",
+     "He has a car.",
+     "У have особлива форма has."
+    ]
+   ]
   },
   {
    "title": "Заперечення: don't і doesn't",
@@ -3969,7 +5383,157 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "She",
+        ""
+       ],
+       [
+        "likes",
+        "любить",
+        true
+       ],
+       [
+        "tea",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "She",
+        ""
+       ],
+       [
+        "doesn't",
+        "не",
+        true
+       ],
+       [
+        "like",
+        "без -s"
+       ],
+       [
+        "tea",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "I",
+        ""
+       ],
+       [
+        "don't",
+        "не",
+        true
+       ],
+       [
+        "like",
+        ""
+       ],
+       [
+        "tea",
+        ""
+       ]
+      ]
+     }
+    ],
+    "caption": "Does забирає закінчення -s собі."
+   },
+   "more": [
+    {
+     "title": "Be і решта дієслів",
+     "paragraphs": [
+      "Є дві системи. Be заперечує сам: I'm not, she isn't. Усі інші дієслова беруть помічника do або does. Разом їх не змішують."
+     ],
+     "table": {
+      "head": [
+       "З be",
+       "З іншим дієсловом"
+      ],
+      "rows": [
+       [
+        "I'm not tired.",
+        "I don't sleep well."
+       ],
+       [
+        "She isn't at work.",
+        "She doesn't work today."
+       ],
+       [
+        "They aren't rich.",
+        "They don't have money."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Одне заперечення в реченні",
+     "paragraphs": [
+      "Українською «Я нічого не знаю» має два заперечення. Англійською досить одного, і вибрати можна будь-яке: I don't know anything або I know nothing. Перший варіант у розмові звичайніший."
+     ],
+     "examples": [
+      [
+       "He doesn't eat anything in the morning.",
+       "Уранці він нічого не їсть."
+      ],
+      [
+       "Nobody lives here.",
+       "Тут ніхто не живе."
+      ],
+      [
+       "I never watch TV.",
+       "Я ніколи не дивлюся телевізор."
+      ]
+     ]
+    },
+    {
+     "title": "Do як звичайне дієслово",
+     "paragraphs": [
+      "Do означає ще й «робити». Тоді в запереченні воно трапляється двічі: перше слово помічник, друге сама дія."
+     ],
+     "examples": [
+      [
+       "I don't do sports.",
+       "Я не займаюся спортом."
+      ],
+      [
+       "He doesn't do his homework.",
+       "Він не робить домашніх завдань."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "He don't smoke.",
+     "He doesn't smoke.",
+     "Після he, she, it помічник does."
+    ],
+    [
+     "She doesn't likes fish.",
+     "She doesn't like fish.",
+     "Закінчення вже є в does."
+    ],
+    [
+     "I'm not smoke.",
+     "I don't smoke.",
+     "Be не допомагає дієслову в Present Simple."
+    ]
+   ]
   },
   {
    "title": "Питання з do та does",
@@ -4292,7 +5856,162 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Do",
+        "чи",
+        true
+       ],
+       [
+        "you",
+        "ти"
+       ],
+       [
+        "live",
+        "живеш"
+       ],
+       [
+        "here?",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Does",
+        "чи",
+        true
+       ],
+       [
+        "she",
+        "вона"
+       ],
+       [
+        "live",
+        "живе"
+       ],
+       [
+        "here?",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Where",
+        "де"
+       ],
+       [
+        "does",
+        "",
+        true
+       ],
+       [
+        "she",
+        "вона"
+       ],
+       [
+        "live?",
+        "живе"
+       ]
+      ]
+     }
+    ],
+    "caption": "Порядок завжди той самий: помічник, підмет, дієслово."
+   },
+   "more": [
+    {
+     "title": "Навіщо потрібне do",
+     "paragraphs": [
+      "Українською запитання роблять голосом: «Ти працюєш тут?» Порядок слів той самий. Англійською слухач чекає на сигнал на самому початку, і ним є do або does. Воно не перекладається, це ніби наше «чи»."
+     ],
+     "examples": [
+      [
+       "Do your parents speak English?",
+       "Твої батьки говорять англійською?"
+      ],
+      [
+       "Does this road go to the lake?",
+       "Ця дорога веде до озера?"
+      ]
+     ]
+    },
+    {
+     "title": "Короткі відповіді",
+     "paragraphs": [
+      "Просте Yes або No звучить різкувато. Додають підмет і помічника: Yes, I do. No, he doesn't. Основне дієслово не повторюють."
+     ],
+     "table": {
+      "head": [
+       "Запитання",
+       "Так",
+       "Ні"
+      ],
+      "rows": [
+       [
+        "Do you smoke?",
+        "Yes, I do.",
+        "No, I don't."
+       ],
+       [
+        "Does it hurt?",
+        "Yes, it does.",
+        "No, it doesn't."
+       ],
+       [
+        "Do they know?",
+        "Yes, they do.",
+        "No, they don't."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Do чи are",
+     "paragraphs": [
+      "Якщо в реченні є дія (work, like, know), потрібне do. Якщо кажемо, хто, який або де, потрібне be. Do you work? але Are you busy?"
+     ],
+     "examples": [
+      [
+       "Are you from Kyiv?",
+       "Ти з Києва?"
+      ],
+      [
+       "Do you come from Kyiv?",
+       "Ти родом із Києва?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Does she works here?",
+     "Does she work here?",
+     "Після does дієслово без -s."
+    ],
+    [
+     "You like coffee?",
+     "Do you like coffee?",
+     "У розмові так часом кажуть, але правильне запитання починається з do."
+    ],
+    [
+     "Are you like pizza?",
+     "Do you like pizza?",
+     "Like дія, тому помічник do, а не are."
+    ]
+   ]
   },
   {
    "title": "Питальні слова: who, what, where, when, why, how",
@@ -4699,7 +6418,162 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user",
+      "text": "who",
+      "note": "хто"
+     },
+     {
+      "icon": "box",
+      "text": "what",
+      "note": "що, який"
+     },
+     {
+      "icon": "map-pin",
+      "text": "where",
+      "note": "де, куди"
+     },
+     {
+      "icon": "clock",
+      "text": "when",
+      "note": "коли"
+     },
+     {
+      "icon": "question-mark",
+      "text": "why",
+      "note": "чому"
+     },
+     {
+      "icon": "route",
+      "text": "how",
+      "note": "як"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Як складене запитання",
+     "paragraphs": [
+      "Візьміть звичайне запитання й поставте питальне слово попереду. Решта не змінюється: Do you work? Where do you work? Are you sad? Why are you sad?"
+     ],
+     "table": {
+      "head": [
+       "Слово",
+       "Помічник",
+       "Підмет",
+       "Решта"
+      ],
+      "rows": [
+       [
+        "Where",
+        "do",
+        "you",
+        "live?"
+       ],
+       [
+        "What",
+        "does",
+        "this",
+        "mean?"
+       ],
+       [
+        "When",
+        "is",
+        "your",
+        "birthday?"
+       ],
+       [
+        "Why",
+        "are",
+        "they",
+        "late?"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "title": "Сполучення з how і what",
+     "table": {
+      "head": [
+       "Запитання",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "how old",
+        "скільки років"
+       ],
+       [
+        "how far",
+        "як далеко"
+       ],
+       [
+        "how big",
+        "якого розміру"
+       ],
+       [
+        "how much",
+        "скільки (про гроші, воду, час)"
+       ],
+       [
+        "how many",
+        "скільки (про те, що лічать)"
+       ],
+       [
+        "what time",
+        "котра година, о котрій"
+       ],
+       [
+        "what kind of",
+        "який саме, якого виду"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Українське «як», а англійською не how",
+     "paragraphs": [
+      "Кілька щоденних запитань починаються не з того слова, на яке ми сподіваємося. What's your name? («Як тебе звати?») What does he look like? («Який він на вигляд?») What do you call this? («Як це називається?»)"
+     ],
+     "examples": [
+      [
+       "What's the weather like?",
+       "Яка погода?"
+      ],
+      [
+       "What's your phone number?",
+       "Який у тебе номер телефону?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Where you live?",
+     "Where do you live?",
+     "Після питального слова помічник усе одно потрібен."
+    ],
+    [
+     "How is called this?",
+     "What is this called?",
+     "Про назву питають зі словом what."
+    ],
+    [
+     "From where are you?",
+     "Where are you from?",
+     "Прийменник природніше лишити в кінці."
+    ]
+   ]
   },
   {
    "title": "Як часто: always, usually, often, never",
@@ -4961,7 +6835,134 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "always",
+      "note": "завжди",
+      "percent": 100
+     },
+     {
+      "text": "usually",
+      "note": "зазвичай",
+      "percent": 85
+     },
+     {
+      "text": "often",
+      "note": "часто",
+      "percent": 70
+     },
+     {
+      "text": "sometimes",
+      "note": "іноді",
+      "percent": 45
+     },
+     {
+      "text": "rarely",
+      "note": "рідко",
+      "percent": 15
+     },
+     {
+      "text": "never",
+      "note": "ніколи",
+      "percent": 1
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Місце в реченні",
+     "paragraphs": [
+      "Правило просте: перед звичайним дієсловом, але після be. Якщо є помічник (don't, can), слово стає між ним і основним дієсловом."
+     ],
+     "table": {
+      "head": [
+       "Випадок",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "звичайне дієслово",
+        "I often cook."
+       ],
+       [
+        "be",
+        "I am often tired."
+       ],
+       [
+        "заперечення",
+        "I don't often cook."
+       ],
+       [
+        "can",
+        "You can always call me."
+       ],
+       [
+        "запитання",
+        "Do you usually walk?"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "На початку речення",
+     "paragraphs": [
+      "Sometimes та usually можна поставити й на початок: Sometimes I work at night. Always і never так не вживають."
+     ],
+     "examples": [
+      [
+       "Usually we eat at home.",
+       "Зазвичай ми їмо вдома."
+      ],
+      [
+       "Sometimes it snows in April.",
+       "Іноді у квітні йде сніг."
+      ]
+     ]
+    },
+    {
+     "title": "Скільки разів",
+     "paragraphs": [
+      "Один раз once, два twice, далі число і times: three times. Потім a і період: once a day, three times a year. Запитують How often?"
+     ],
+     "examples": [
+      [
+       "How often do you see him?",
+       "Як часто ти його бачиш?"
+      ],
+      [
+       "I run three times a week.",
+       "Я бігаю тричі на тиждень."
+      ],
+      [
+       "The bus comes every ten minutes.",
+       "Автобус ходить що десять хвилин."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I don't never eat meat.",
+     "I never eat meat.",
+     "Never вже означає «не»."
+    ],
+    [
+     "She always is late.",
+     "She is always late.",
+     "Після be, а не перед ним."
+    ],
+    [
+     "I go often to the gym.",
+     "I often go to the gym.",
+     "Слово стоїть перед дієсловом."
+    ]
+   ]
   },
   {
    "title": "Have і have got: у мене є",
@@ -5302,7 +7303,170 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I",
+        "я"
+       ],
+       [
+        "have",
+        "маю",
+        true
+       ],
+       [
+        "a cat",
+        "кота"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "She",
+        "вона"
+       ],
+       [
+        "has",
+        "має",
+        true
+       ],
+       [
+        "a cat",
+        "кота"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "She",
+        "вона"
+       ],
+       [
+        "doesn't have",
+        "не має",
+        true
+       ],
+       [
+        "a cat",
+        "кота"
+       ]
+      ]
+     }
+    ],
+    "caption": "«У мене є кіт» стає «я маю кота»."
+   },
+   "more": [
+    {
+     "title": "Не плутайте з there is",
+     "paragraphs": [
+      "Українською «є» і в «У мене є машина», і в «На вулиці є машина». Англійською це різні речі. Якщо є власник, беріть have. Якщо є лише місце, беріть there is."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "У нього є брат.",
+        "He has a brother."
+       ],
+       [
+        "У парку є озеро.",
+        "There is a lake in the park."
+       ],
+       [
+        "У нас є час.",
+        "We have time."
+       ],
+       [
+        "Немає часу.",
+        "There's no time."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Що ще «мають»",
+     "paragraphs": [
+      "З have говорять про зовнішність (She has long hair), хвороби (I have a headache), родину (They have two kids) і плани (I have a meeting at ten)."
+     ],
+     "examples": [
+      [
+       "I have a cold.",
+       "У мене застуда."
+      ],
+      [
+       "Does he have a job?",
+       "Він має роботу?"
+      ]
+     ]
+    },
+    {
+     "title": "Сталі вислови",
+     "paragraphs": [
+      "Тут have означає «робити», а не «мати», тому їх уживають і в Present Continuous: We're having lunch."
+     ],
+     "table": {
+      "head": [
+       "Вислів",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "have breakfast",
+        "снідати"
+       ],
+       [
+        "have a shower",
+        "приймати душ"
+       ],
+       [
+        "have a rest",
+        "відпочивати"
+       ],
+       [
+        "have a look",
+        "глянути"
+       ],
+       [
+        "have fun",
+        "весело проводити час"
+       ],
+       [
+        "have a baby",
+        "народити дитину"
+       ]
+      ]
+     }
+    }
+   ],
+   "mistakes": [
+    [
+     "At me is a car.",
+     "I have a car.",
+     "«У мене є» не перекладають дослівно."
+    ],
+    [
+     "She doesn't has time.",
+     "She doesn't have time.",
+     "Після does форма have."
+    ],
+    [
+     "I'm having a brother.",
+     "I have a brother.",
+     "Коли have означає «мати», -ing не вживають."
+    ]
+   ]
   },
   {
    "title": "Present Continuous: що відбувається зараз",
@@ -5653,7 +7817,144 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "I'm reading.",
+      "note": "зараз, триває",
+      "marks": [
+       [
+        "span",
+        42,
+        58
+       ]
+      ]
+     },
+     {
+      "text": "I read every day.",
+      "note": "взагалі, щодня",
+      "marks": [
+       [
+        "dots",
+        12,
+        25,
+        38,
+        50,
+        62,
+        75,
+        88
+       ]
+      ]
+     }
+    ],
+    "caption": "Present Continuous охоплює мить навколо «зараз»."
+   },
+   "more": [
+    {
+     "title": "З чого складається",
+     "paragraphs": [
+      "Потрібні обидві частини: am, is, are і дієслово з -ing. Українською одне слово «читаю» означає і «зараз», і «взагалі», тому легко забути am або взяти не той час."
+     ],
+     "table": {
+      "head": [
+       "Дієслово",
+       "З -ing",
+       "Що сталося"
+      ],
+      "rows": [
+       [
+        "read",
+        "reading",
+        "просто + ing"
+       ],
+       [
+        "write",
+        "writing",
+        "-e зникає"
+       ],
+       [
+        "sit",
+        "sitting",
+        "подвоєння"
+       ],
+       [
+        "lie",
+        "lying",
+        "ie стає y"
+       ],
+       [
+        "begin",
+        "beginning",
+        "наголос на кінці, подвоєння"
+       ],
+       [
+        "open",
+        "opening",
+        "наголос на початку, без подвоєння"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "«Зараз» буває широке",
+     "paragraphs": [
+      "Дія не мусить тривати саме цієї секунди. Так кажуть і про тимчасове: this week, these days, at the moment."
+     ],
+     "examples": [
+      [
+       "I'm reading a great book these days.",
+       "Я тепер читаю чудову книжку."
+      ],
+      [
+       "She's staying with friends this month.",
+       "Цього місяця вона живе в друзів."
+      ],
+      [
+       "Prices are going up.",
+       "Ціни зростають."
+      ]
+     ]
+    },
+    {
+     "title": "Дієслова, які не люблять -ing",
+     "paragraphs": [
+      "Це не дії, а стани: know, understand, believe, want, need, like, love, hate, remember, belong. Про них кажуть у Present Simple навіть зараз."
+     ],
+     "examples": [
+      [
+       "I don't understand you.",
+       "Я тебе не розумію."
+      ],
+      [
+       "Do you want some water now?",
+       "Хочеш зараз води?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I reading now.",
+     "I'm reading now.",
+     "Без am, is, are речення неповне."
+    ],
+    [
+     "I'm not understanding.",
+     "I don't understand.",
+     "Understand стан, а не дія."
+    ],
+    [
+     "What you are doing?",
+     "What are you doing?",
+     "У запитанні are стоїть перед підметом."
+    ]
+   ]
   },
   {
    "title": "Can і can't: уміння та можливість",
@@ -5903,7 +8204,114 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle-check",
+      "title": "can",
+      "note": "уміння, можливість, дозвіл",
+      "items": [
+       "I can swim.",
+       "I can come at six.",
+       "You can sit here."
+      ]
+     },
+     {
+      "icon": "circle-x",
+      "title": "can't",
+      "note": "не вмію, не можу, не можна",
+      "items": [
+       "I can't swim.",
+       "I can't come.",
+       "You can't park here."
+      ]
+     }
+    ],
+    "caption": "Одне слово на «вмію», «можу» і «можна»."
+   },
+   "more": [
+    {
+     "title": "Три значення",
+     "table": {
+      "head": [
+       "Значення",
+       "Приклад",
+       "Переклад"
+      ],
+      "rows": [
+       [
+        "уміння",
+        "She can ski.",
+        "Вона вміє кататися на лижах."
+       ],
+       [
+        "можливість",
+        "We can take a taxi.",
+        "Ми можемо взяти таксі."
+       ],
+       [
+        "дозвіл",
+        "You can leave now.",
+        "Можеш іти."
+       ],
+       [
+        "заборона",
+        "You can't smoke here.",
+        "Тут не можна курити."
+       ],
+       [
+        "прохання",
+        "Can you open the door?",
+        "Можеш відчинити двері?"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Can і відчуття",
+     "paragraphs": [
+      "З дієсловами see, hear, smell, feel, taste слово can часто вживають там, де ми кажемо просто «бачу», «чую»: I can hear music. Окремо перекладати його не треба."
+     ],
+     "examples": [
+      [
+       "I can see the sea from here!",
+       "Звідси я бачу море!"
+      ],
+      [
+       "Can you smell gas?",
+       "Чуєш запах газу?"
+      ]
+     ]
+    },
+    {
+     "title": "Як це звучить",
+     "paragraphs": [
+      "У реченні can вимовляють дуже коротко, майже [kən]: I can swim з наголосом на swim. Can't має повний голосний [kænt] і завжди наголошене. Саме за наголосом їх і розрізняють."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I can to swim.",
+     "I can swim.",
+     "Після can немає to."
+    ],
+    [
+     "He cans drive.",
+     "He can drive.",
+     "Can не змінюється за особами."
+    ],
+    [
+     "Do you can help me?",
+     "Can you help me?",
+     "У запитанні can саме виходить наперед."
+    ]
+   ]
   },
   {
    "title": "Накази та прохання: Open the window, Don't run, Let's go",
@@ -6153,7 +8561,124 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "hand-stop",
+      "text": "Stop!",
+      "note": "Стій!"
+     },
+     {
+      "icon": "door-enter",
+      "text": "Come in.",
+      "note": "Заходьте."
+     },
+     {
+      "icon": "volume-3",
+      "text": "Don't shout.",
+      "note": "Не кричи."
+     },
+     {
+      "icon": "walk",
+      "text": "Let's go.",
+      "note": "Ходімо."
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Як не звучати грубо",
+     "paragraphs": [
+      "Сам наказ може прозвучати різко. Його пом'якшують please або запитанням із can чи could. Для незнайомих людей краще запитання."
+     ],
+     "table": {
+      "head": [
+       "Різкість",
+       "Приклад",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "наказ",
+        "Close the door.",
+        "Зачини двері."
+       ],
+       [
+        "ввічливіше",
+        "Close the door, please.",
+        "Зачини, будь ласка, двері."
+       ],
+       [
+        "ще ввічливіше",
+        "Could you close the door?",
+        "Ви не могли б зачинити двері?"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Коли наказ цілком ввічливий",
+     "paragraphs": [
+      "Побажання, запрошення, інструкції та дорога звучать нормально і без please: Have a good trip! Take a seat. Mix the eggs. Turn right."
+     ],
+     "examples": [
+      [
+       "Sleep well!",
+       "На добраніч, добре спи!"
+      ],
+      [
+       "Help yourself!",
+       "Пригощайся!"
+      ],
+      [
+       "Add salt and stir.",
+       "Додайте сіль і перемішайте."
+      ]
+     ]
+    },
+    {
+     "title": "Let's",
+     "paragraphs": [
+      "Let's має апостроф, бо це let us. Далі дієслово без to. На пропозицію відповідають Good idea! OK або Let's not."
+     ],
+     "examples": [
+      [
+       "Let's eat out tonight.",
+       "Повечеряймо сьогодні не вдома."
+      ],
+      [
+       "Let's not argue.",
+       "Не сперечаймося."
+      ],
+      [
+       "Let me help you.",
+       "Дозволь тобі допомогти."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Not run!",
+     "Don't run!",
+     "Заборону починають з don't."
+    ],
+    [
+     "Let's to go.",
+     "Let's go.",
+     "Після let's немає to."
+    ],
+    [
+     "Don't be late you.",
+     "Don't be late.",
+     "Підмет у наказі не потрібен."
+    ]
+   ]
   },
   {
    "title": "Would like: ввічливе «я хотів би»",
@@ -6406,7 +8931,110 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "heart",
+      "title": "I like coffee.",
+      "note": "подобається загалом",
+      "items": [
+       "I like coffee.",
+       "Do you like tea?",
+       "She likes dancing."
+      ]
+     },
+     {
+      "icon": "coffee",
+      "title": "I'd like a coffee.",
+      "note": "хочу зараз, ввічливо",
+      "items": [
+       "I'd like a coffee.",
+       "Would you like tea?",
+       "She'd like to dance."
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Розмова в кафе",
+     "examples": [
+      [
+       "Hello! What would you like?",
+       "Вітаю! Що бажаєте?"
+      ],
+      [
+       "I'd like the soup and some bread, please.",
+       "Мені суп і хліб, будь ласка."
+      ],
+      [
+       "Would you like anything to drink?",
+       "Бажаєте щось випити?"
+      ],
+      [
+       "Just water, please. And I'd like to pay by card.",
+       "Просто воду, будь ласка. І я хотів би заплатити карткою."
+      ]
+     ],
+     "paragraphs": [
+      "Так само природно сказати Can I have ... або I'll have ...: Can I have the soup, please? I'll have the soup."
+     ]
+    },
+    {
+     "title": "Що стоїть після would like",
+     "table": {
+      "head": [
+       "Після would like",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "річ",
+        "I'd like a map."
+       ],
+       [
+        "to + дієслово",
+        "I'd like to ask a question."
+       ],
+       [
+        "людина + to + дієслово",
+        "I'd like you to help me."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     },
+     "paragraphs": [
+      "Третій рядок означає «я хотів би, щоб ви мені допомогли». Слова «щоб» англійською тут немає."
+     ]
+    },
+    {
+     "title": "Як відповісти",
+     "paragraphs": [
+      "Погоджуються Yes, please. Відмовляються No, thank you або I'm fine, thanks. На запрошення з дієсловом відповідають I'd love to! або I'd love to, but I can't."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I'd like pay.",
+     "I'd like to pay.",
+     "Перед дієсловом потрібне to."
+    ],
+    [
+     "Do you like some tea?",
+     "Would you like some tea?",
+     "Ви пропонуєте чай, а не питаєте про смаки."
+    ],
+    [
+     "I would like that you come.",
+     "I would like you to come.",
+     "Після would like немає that."
+    ]
+   ]
   },
   {
    "title": "Прийменники часу: at, on, in",
@@ -6768,7 +9396,128 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "calendar-month",
+      "title": "in",
+      "note": "місяць, рік, пора року",
+      "items": [
+       "in May",
+       "in 2030",
+       "in winter",
+       "in the morning"
+      ]
+     },
+     {
+      "icon": "calendar-event",
+      "title": "on",
+      "note": "день, дата",
+      "items": [
+       "on Monday",
+       "on May 5",
+       "on my birthday"
+      ]
+     },
+     {
+      "icon": "clock",
+      "title": "at",
+      "note": "точний час",
+      "items": [
+       "at six",
+       "at noon",
+       "at night"
+      ]
+     }
+    ],
+    "caption": "Що точніший час, то коротший крок: in, on, at."
+   },
+   "more": [
+    {
+     "title": "Як запам'ятати",
+     "paragraphs": [
+      "Уявіть, що ви наближаєтеся. Великий відрізок in: рік, сезон, місяць. Один день on. Одна точка at. Частини доби виняток: in the morning, in the afternoon, in the evening, але at night.",
+      "Свята: at Christmas про весь святковий період, on Christmas Day про сам день. Вихідні в американській англійській on the weekend, у британській at the weekend."
+     ]
+    },
+    {
+     "title": "Де прийменника немає",
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "цієї неділі",
+        "this Sunday"
+       ],
+       [
+        "минулого року",
+        "last year"
+       ],
+       [
+        "наступної зими",
+        "next winter"
+       ],
+       [
+        "щоп'ятниці",
+        "every Friday"
+       ],
+       [
+        "завтра вранці",
+        "tomorrow morning"
+       ],
+       [
+        "сьогодні ввечері",
+        "tonight"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "From, to, until, in",
+     "paragraphs": [
+      "Відрізок від і до: from nine to five. До якого моменту: until six. «Через» in: in an hour. «Тому» ставлять після слова: two days ago."
+     ],
+     "examples": [
+      [
+       "The bank is open from nine to four.",
+       "Банк працює з дев'ятої до четвертої."
+      ],
+      [
+       "I'll be back in an hour.",
+       "Я повернуся за годину."
+      ],
+      [
+       "He called two days ago.",
+       "Він дзвонив два дні тому."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "in Monday",
+     "on Monday",
+     "З днями тижня вживають on."
+    ],
+    [
+     "on next week",
+     "next week",
+     "Перед next прийменника немає."
+    ],
+    [
+     "at the morning",
+     "in the morning",
+     "Частини дня з in, лише night з at."
+    ]
+   ]
   },
   {
    "title": "Прийменники місця: in, on, at, under, next to",
@@ -7163,7 +9912,148 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "place",
+    "items": [
+     {
+      "where": "in",
+      "text": "in the box",
+      "note": "у коробці"
+     },
+     {
+      "where": "on",
+      "text": "on the box",
+      "note": "на коробці"
+     },
+     {
+      "where": "under",
+      "text": "under the table",
+      "note": "під столом"
+     },
+     {
+      "where": "beside",
+      "text": "next to the box",
+      "note": "поруч із коробкою"
+     },
+     {
+      "where": "behind",
+      "text": "behind the box",
+      "note": "за коробкою"
+     },
+     {
+      "where": "front",
+      "text": "in front of the box",
+      "note": "перед коробкою"
+     },
+     {
+      "where": "between",
+      "text": "between the boxes",
+      "note": "між коробками"
+     },
+     {
+      "where": "near",
+      "text": "near the box",
+      "note": "біля коробки"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "In, on чи at",
+     "paragraphs": [
+      "In обгортає з усіх боків: кімната, місто, країна, книжка. On торкається поверхні: стіл, стіна, стеля, екран. At точка на мапі або місце зі звичною справою: зупинка, вхід, робота."
+     ],
+     "table": {
+      "head": [
+       "in",
+       "on",
+       "at"
+      ],
+      "rows": [
+       [
+        "in the kitchen",
+        "on the floor",
+        "at the door"
+       ],
+       [
+        "in Lviv",
+        "on the wall",
+        "at the bus stop"
+       ],
+       [
+        "in the photo",
+        "on page ten",
+        "at the top"
+       ],
+       [
+        "in bed",
+        "on the second floor",
+        "at a party"
+       ],
+       [
+        "in a car",
+        "on a bus",
+        "at work"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Авто й автобус",
+     "paragraphs": [
+      "У машині чи таксі сидять: in a car, in a taxi. В автобусі, поїзді, літаку можна ходити: on a bus, on a train, on a plane."
+     ],
+     "examples": [
+      [
+       "I'm on the train, I can't talk.",
+       "Я в поїзді, не можу говорити."
+      ],
+      [
+       "She left her bag in the taxi.",
+       "Вона забула сумку в таксі."
+      ]
+     ]
+    },
+    {
+     "title": "Без артикля",
+     "paragraphs": [
+      "Коли йдеться про звичну справу, а не про будівлю, артикля немає: at home, at work, at school, in bed, in class."
+     ],
+     "examples": [
+      [
+       "The kids are at school.",
+       "Діти в школі."
+      ],
+      [
+       "He's still in bed.",
+       "Він іще в ліжку."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "on the picture",
+     "in the picture",
+     "Те, що зображено, міститься «всередині» картини."
+    ],
+    [
+     "I live on Kyiv.",
+     "I live in Kyiv.",
+     "З містами та країнами in."
+    ],
+    [
+     "next the bank",
+     "next to the bank",
+     "Next to складається з двох слів."
+    ]
+   ]
   },
   {
    "title": "Сполучники: and, but, or, so, because",
@@ -7413,7 +10303,141 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I'm tired",
+        "втомився"
+       ],
+       [
+        "because",
+        "бо",
+        true
+       ],
+       [
+        "I worked late",
+        "працював допізна"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "I worked late",
+        "працював допізна"
+       ],
+       [
+        "so",
+        "тому",
+        true
+       ],
+       [
+        "I'm tired",
+        "втомився"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "It's old",
+        "старе"
+       ],
+       [
+        "but",
+        "але",
+        true
+       ],
+       [
+        "it works",
+        "працює"
+       ]
+      ]
+     }
+    ],
+    "caption": "Because веде до причини, so до наслідку."
+   },
+   "more": [
+    {
+     "title": "Коли підмет можна не повторювати",
+     "paragraphs": [
+      "Після and, but, or друге дієслово може мати той самий підмет, тоді його пропускають: I got up and made coffee. Після because і so підмет обов'язковий."
+     ],
+     "examples": [
+      [
+       "She sings and plays the guitar.",
+       "Вона співає і грає на гітарі."
+      ],
+      [
+       "He stayed home because he was sick.",
+       "Він лишився вдома, бо був хворий."
+      ]
+     ]
+    },
+    {
+     "title": "Because і because of",
+     "paragraphs": [
+      "Після because стоїть речення з дієсловом, після because of лише іменник: because it rained, because of the rain."
+     ],
+     "table": {
+      "head": [
+       "because",
+       "because of"
+      ],
+      "rows": [
+       [
+        "because the traffic was bad",
+        "because of the traffic"
+       ],
+       [
+        "because he was ill",
+        "because of his illness"
+       ],
+       [
+        "because it's noisy",
+        "because of the noise"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Кома в переліку",
+     "paragraphs": [
+      "Перелічуючи три речі, and ставлять перед останньою: eggs, milk and bread. Американці часто додають перед and ще одну кому: eggs, milk, and bread. Обидва варіанти правильні."
+     ],
+     "examples": [
+      [
+       "We need eggs, milk, and bread.",
+       "Нам потрібні яйця, молоко й хліб."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Because it was cold, so we left.",
+     "It was cold, so we left.",
+     "Досить одного сполучника: або because, або so."
+    ],
+    [
+     "I don't like tea and coffee.",
+     "I don't like tea or coffee.",
+     "У запереченні «ні чаю, ні кави» передає or."
+    ],
+    [
+     "I like it because is cheap.",
+     "I like it because it is cheap.",
+     "Після because потрібен підмет."
+    ]
+   ]
   },
   {
    "title": "Was і were: минуле дієслова be",
@@ -7755,7 +10779,119 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "I was at school.",
+      "note": "учора, тоді",
+      "marks": [
+       [
+        "span",
+        15,
+        30
+       ]
+      ]
+     },
+     {
+      "text": "I am at home.",
+      "note": "тепер",
+      "marks": [
+       [
+        "span",
+        42,
+        58
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Чому це важливо",
+     "paragraphs": [
+      "Українською минуле «був, була, було, були» залежить від роду. Англійською рід неважливий, важливі особа й число: he was, she was, it was, але they were. You завжди were, навіть до однієї людини."
+     ],
+     "table": {
+      "head": [
+       "Тепер",
+       "Учора"
+      ],
+      "rows": [
+       [
+        "I am tired.",
+        "I was tired."
+       ],
+       [
+        "She is here.",
+        "She was here."
+       ],
+       [
+        "We are late.",
+        "We were late."
+       ],
+       [
+        "There is a problem.",
+        "There was a problem."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Слова, що вказують на минуле",
+     "paragraphs": [
+      "Yesterday, last night, last week, two years ago, in 2010, when I was a child. Вони стоять на початку або в кінці речення."
+     ],
+     "examples": [
+      [
+       "I was in Rome last summer.",
+       "Минулого літа я був у Римі."
+      ],
+      [
+       "When I was a child, we were neighbors.",
+       "Коли я був дитиною, ми були сусідами."
+      ]
+     ]
+    },
+    {
+     "title": "Короткі відповіді та запитання",
+     "paragraphs": [
+      "Were you busy? Yes, I was. No, I wasn't. Питальне слово стає попереду: Where were you? How was the film?"
+     ],
+     "examples": [
+      [
+       "How was your weekend? It was great.",
+       "Як минули вихідні? Чудово."
+      ],
+      [
+       "Why weren't you at the meeting?",
+       "Чому тебе не було на нараді?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "You was right.",
+     "You were right.",
+     "З you завжди were."
+    ],
+    [
+     "Did you were at home?",
+     "Were you at home?",
+     "Be не потребує помічника did."
+    ],
+    [
+     "I born in 1995.",
+     "I was born in 1995.",
+     "Англійською кажуть was born, у два слова."
+    ]
+   ]
   },
   {
    "title": "Present Simple і Present Continuous",
@@ -7999,7 +11135,143 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "She works in a bank.",
+      "note": "постійно, взагалі",
+      "marks": [
+       [
+        "dots",
+        8,
+        22,
+        36,
+        50,
+        64,
+        78,
+        92
+       ]
+      ]
+     },
+     {
+      "text": "She is working at home this week.",
+      "note": "тимчасово",
+      "marks": [
+       [
+        "span",
+        38,
+        62
+       ]
+      ]
+     }
+    ],
+    "caption": "Цятки: повторюється. Смужка: триває навколо «зараз»."
+   },
+   "more": [
+    {
+     "title": "Як вибрати час",
+     "paragraphs": [
+      "Поставте запитання: це взагалі так чи лише тепер? Українською обидва рази «працює», тому підказку шукайте в словах навколо."
+     ],
+     "table": {
+      "head": [
+       "Present Simple",
+       "Present Continuous"
+      ],
+      "rows": [
+       [
+        "every day, usually, often",
+        "now, at the moment"
+       ],
+       [
+        "on Mondays, twice a week",
+        "today, this week"
+       ],
+       [
+        "I live in Odesa.",
+        "I'm living with my aunt for now."
+       ],
+       [
+        "It rains a lot here.",
+        "It's raining."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Дієслова з двома значеннями",
+     "paragraphs": [
+      "Кілька дієслів означають то стан, то дію. Коли це стан, -ing не беруть, коли дія, беруть."
+     ],
+     "table": {
+      "head": [
+       "Стан",
+       "Дія"
+      ],
+      "rows": [
+       [
+        "I think it's true. (вважаю)",
+        "I'm thinking about you. (міркую)"
+       ],
+       [
+        "I have a dog. (маю)",
+        "I'm having lunch. (обідаю)"
+       ],
+       [
+        "The soup tastes good. (смакує)",
+        "I'm tasting the soup. (куштую)"
+       ],
+       [
+        "I see the sea. (бачу)",
+        "I'm seeing a doctor today. (маю зустріч)"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Always із Continuous",
+     "paragraphs": [
+      "Коли щось дратує своїм повторенням, кажуть always із Present Continuous: You're always losing your keys! Це не факт, а невдоволення."
+     ],
+     "examples": [
+      [
+       "He's always complaining.",
+       "Він вічно скаржиться."
+      ],
+      [
+       "She always leaves at five.",
+       "Вона завжди йде о п'ятій."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "What do you do now? I read.",
+     "What are you doing now? I'm reading.",
+     "Про дію цієї миті питають у Present Continuous."
+    ],
+    [
+     "I'm going to work every day.",
+     "I go to work every day.",
+     "Щоденна звичка потребує Present Simple."
+    ],
+    [
+     "I'm knowing the answer.",
+     "I know the answer.",
+     "Know означає стан."
+    ]
+   ]
   },
   {
    "title": "Past Simple: правильні та неправильні дієслова",
@@ -8451,7 +11723,189 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "I called you yesterday.",
+      "note": "один раз, учора",
+      "marks": [
+       [
+        "point",
+        32
+       ]
+      ]
+     },
+     {
+      "text": "I lived there for two years.",
+      "note": "тривало, але вже минуло",
+      "marks": [
+       [
+        "span",
+        8,
+        28
+       ]
+      ]
+     }
+    ],
+    "caption": "Дія закінчилася, і час її відомий."
+   },
+   "more": [
+    {
+     "title": "Три схеми",
+     "paragraphs": [
+      "У ствердженні минуле показує саме дієслово. У запереченні та запитанні його показує did, а дієслово повертається до словникової форми."
+     ],
+     "table": {
+      "head": [
+       "Тип",
+       "Приклад",
+       "Переклад"
+      ],
+      "rows": [
+       [
+        "ствердження",
+        "She went home.",
+        "Вона пішла додому."
+       ],
+       [
+        "заперечення",
+        "She didn't go home.",
+        "Вона не пішла додому."
+       ],
+       [
+        "запитання",
+        "Did she go home?",
+        "Вона пішла додому?"
+       ],
+       [
+        "з питальним словом",
+        "Where did she go?",
+        "Куди вона пішла?"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Як читати -ed",
+     "paragraphs": [
+      "Після глухих звуків [t]: worked, stopped. Після дзвінких і голосних [d]: called, played. Окремий склад [ɪd] буває лише після t і d: wanted, needed."
+     ]
+    },
+    {
+     "title": "Найпотрібніші неправильні дієслова",
+     "table": {
+      "head": [
+       "Дієслово",
+       "Минуле",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "come",
+        "came",
+        "приходити"
+       ],
+       [
+        "do",
+        "did",
+        "робити"
+       ],
+       [
+        "eat",
+        "ate",
+        "їсти"
+       ],
+       [
+        "get",
+        "got",
+        "отримувати"
+       ],
+       [
+        "give",
+        "gave",
+        "давати"
+       ],
+       [
+        "make",
+        "made",
+        "створювати"
+       ],
+       [
+        "say",
+        "said",
+        "казати"
+       ],
+       [
+        "see",
+        "saw",
+        "бачити"
+       ],
+       [
+        "take",
+        "took",
+        "брати"
+       ],
+       [
+        "tell",
+        "told",
+        "розповідати"
+       ],
+       [
+        "think",
+        "thought",
+        "думати"
+       ],
+       [
+        "write",
+        "wrote",
+        "писати"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Де ставити час дії",
+     "paragraphs": [
+      "Слова про час стоять у кінці або на самому початку: I saw him yesterday. Yesterday I saw him. «Тому» завжди після числа: two years ago."
+     ],
+     "examples": [
+      [
+       "We moved here three years ago.",
+       "Ми переїхали сюди три роки тому."
+      ],
+      [
+       "Last Friday I didn't work.",
+       "Минулої п'ятниці я не працював."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I didn't went there.",
+     "I didn't go there.",
+     "Після did дієслово у словниковій формі."
+    ],
+    [
+     "She buyed a coat.",
+     "She bought a coat.",
+     "Buy неправильне дієслово."
+    ],
+    [
+     "When you arrived?",
+     "When did you arrive?",
+     "У запитанні потрібне did."
+    ]
+   ]
   },
   {
    "title": "Who called? Who did you call?",
@@ -8749,7 +12203,141 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Who",
+        "хто",
+        true
+       ],
+       [
+        "called",
+        ""
+       ],
+       [
+        "you?",
+        "тобі"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Who",
+        "кому",
+        true
+       ],
+       [
+        "did",
+        ""
+       ],
+       [
+        "you",
+        "ти"
+       ],
+       [
+        "call?",
+        ""
+       ]
+      ]
+     }
+    ],
+    "caption": "Немає підмета після who: did не потрібне."
+   },
+   "more": [
+    {
+     "title": "Як не сплутати",
+     "paragraphs": [
+      "Дайте відповідь повним реченням. Якщо відповідь стоїть на місці who, помічник не потрібен: Who broke it? Tom broke it. Якщо відповідь стоїть у кінці, потрібен: Who did you see? I saw Tom."
+     ],
+     "table": {
+      "head": [
+       "Відповідь",
+       "Запитання до підмета",
+       "Запитання до додатка"
+      ],
+      "rows": [
+       [
+        "Ann invited Leo.",
+        "Who invited Leo?",
+        "Who did Ann invite?"
+       ],
+       [
+        "The storm broke the tree.",
+        "What broke the tree?",
+        "What did the storm break?"
+       ],
+       [
+        "Kate works with Ben.",
+        "Who works with Ben?",
+        "Who does Kate work with?"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "title": "How many, which, whose",
+     "paragraphs": [
+      "Те саме правило діє, коли питальне слово стоїть разом з іменником: How many people came? («Скільки людей прийшло?») але How many people did you invite?"
+     ],
+     "examples": [
+      [
+       "Which team won?",
+       "Яка команда виграла?"
+      ],
+      [
+       "Which team do you support?",
+       "За яку команду ти вболіваєш?"
+      ],
+      [
+       "Whose dog bit you?",
+       "Чий собака тебе вкусив?"
+      ]
+     ]
+    },
+    {
+     "title": "Прийменник у кінці",
+     "paragraphs": [
+      "Коли питають «з ким», «на кого», «про що», прийменник лишається після дієслова: Who are you waiting for? What are you talking about?"
+     ],
+     "examples": [
+      [
+       "Who did you go with?",
+       "З ким ти ходив?"
+      ],
+      [
+       "What is this song about?",
+       "Про що ця пісня?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Who did break the cup?",
+     "Who broke the cup?",
+     "Who тут підмет, did не потрібне."
+    ],
+    [
+     "What did happen?",
+     "What happened?",
+     "What тут підмет."
+    ],
+    [
+     "Who you saw?",
+     "Who did you see?",
+     "Питаємо «кого», тому did обов'язкове."
+    ]
+   ]
   },
   {
    "title": "Used to: колись було так",
@@ -9032,7 +12620,110 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "I used to live in Lviv.",
+      "note": "колись, а тепер ні",
+      "marks": [
+       [
+        "span",
+        5,
+        38
+       ]
+      ]
+     },
+     {
+      "text": "I live in Kyiv.",
+      "note": "тепер",
+      "marks": [
+       [
+        "span",
+        40,
+        60
+       ]
+      ]
+     }
+    ],
+    "caption": "Колись так, тепер ні."
+   },
+   "more": [
+    {
+     "title": "Що саме каже used to",
+     "paragraphs": [
+      "У цих словах уже захована думка «а тепер не так». Тому додавати «але тепер ні» не обов'язково. Говорять і про дії (I used to run), і про стани (There used to be a lake here)."
+     ],
+     "examples": [
+      [
+       "There used to be a bakery on this corner.",
+       "На цьому розі колись була пекарня."
+      ],
+      [
+       "My hair used to be long.",
+       "Колись у мене було довге волосся."
+      ],
+      [
+       "We didn't use to have the internet.",
+       "Колись у нас не було інтернету."
+      ]
+     ]
+    },
+    {
+     "title": "Used to чи Past Simple",
+     "paragraphs": [
+      "Якщо кажете, скільки це тривало або скільки разів, used to не підходить, потрібен Past Simple."
+     ],
+     "table": {
+      "head": [
+       "Used to",
+       "Past Simple"
+      ],
+      "rows": [
+       [
+        "I used to play tennis.",
+        "I played tennis for five years."
+       ],
+       [
+        "She used to visit us.",
+        "She visited us twice."
+       ],
+       [
+        "He used to be shy.",
+        "He was shy at the party."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Вимова",
+     "paragraphs": [
+      "Used to вимовляють разом, [ˈjuːstə]: літеру d майже не чути. Не плутайте з дієсловом use [juːz] «користуватися»: I used a knife."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I use to smoke.",
+     "I used to smoke.",
+     "Для минулого потрібне -d. Для теперішнього кажіть I usually smoke."
+    ],
+    [
+     "Did you used to work here?",
+     "Did you use to work here?",
+     "Після did форма use."
+    ],
+    [
+     "I used to go to Paris in 2019.",
+     "I went to Paris in 2019.",
+     "Один раз, тому Past Simple."
+    ]
+   ]
   },
   {
    "title": "Past Continuous: тривала дія в минулому",
@@ -9337,7 +13028,104 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "I was cooking",
+      "note": "я готував",
+      "marks": [
+       [
+        "span",
+        12,
+        40
+       ]
+      ]
+     },
+     {
+      "text": "when you called.",
+      "note": "коли ти подзвонив",
+      "marks": [
+       [
+        "point",
+        26
+       ]
+      ]
+     }
+    ],
+    "caption": "Довга дія триває, а коротка її перебиває."
+   },
+   "more": [
+    {
+     "title": "Тло і подія",
+     "paragraphs": [
+      "У розповіді Past Continuous малює тло: світило сонце, люди гуляли. Past Simple рухає події: раптом хтось закричав."
+     ],
+     "examples": [
+      [
+       "The sun was shining and people were walking in the park. Suddenly a dog ran out.",
+       "Світило сонце, люди гуляли в парку. Раптом вибіг собака."
+      ],
+      [
+       "I was sleeping when the alarm rang.",
+       "Я спав, коли задзвонив будильник."
+      ]
+     ]
+    },
+    {
+     "title": "Українська підказка",
+     "paragraphs": [
+      "Часто допомагає вид дієслова. Недоконаний «я читав (саме тоді)» це was reading, доконаний «я прочитав» це read. Але просте «Я читав цю книжку» про факт теж Past Simple."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "О восьмій я вечеряв.",
+        "At eight I was having dinner."
+       ],
+       [
+        "Я повечеряв о восьмій.",
+        "I had dinner at eight."
+       ],
+       [
+        "Поки він спав, ми прибрали.",
+        "While he was sleeping, we cleaned up."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "When і while",
+     "paragraphs": [
+      "Після while зазвичай довга дія (while I was driving), після when коротка (when the phone rang). Дві довгі дії разом: She was reading while I was cooking."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I was seeing him yesterday.",
+     "I saw him yesterday.",
+     "Просто подія, без тривання."
+    ],
+    [
+     "They was playing.",
+     "They were playing.",
+     "З they форма were."
+    ],
+    [
+     "While I was walk home, it rained.",
+     "While I was walking home, it rained.",
+     "Після was потрібне -ing."
+    ]
+   ]
   },
   {
    "title": "When, while, before, after, until",
@@ -9705,7 +13493,122 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I'll call you",
+        "подзвоню"
+       ],
+       [
+        "when",
+        "коли",
+        true
+       ],
+       [
+        "I get home",
+        "прийду"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Wait",
+        "зачекай"
+       ],
+       [
+        "until",
+        "доки не",
+        true
+       ],
+       [
+        "it stops",
+        "перестане"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Eat",
+        "поїж"
+       ],
+       [
+        "before",
+        "перш ніж",
+        true
+       ],
+       [
+        "you go",
+        "підеш"
+       ]
+      ]
+     }
+    ],
+    "caption": "Після when, before, after, until теперішній час, хоч ідеться про майбутнє."
+   },
+   "more": [
+    {
+     "title": "When чи if",
+     "paragraphs": [
+      "When кажуть, якщо подія точно станеться, if, якщо вона лише можлива. When I see her означає, що зустріч буде, If I see her, що невідомо."
+     ],
+     "examples": [
+      [
+       "When I get paid, I'll buy it.",
+       "Коли отримаю зарплату, куплю."
+      ],
+      [
+       "If I win, I'll buy it.",
+       "Якщо виграю, куплю."
+      ]
+     ]
+    },
+    {
+     "title": "Until і by",
+     "paragraphs": [
+      "Until «аж до»: дія триває весь час. By «не пізніше ніж»: дія стається один раз. I'll be here until six. I'll finish by six.",
+      "Українське «доки не» має «не», а в until заперечення вже всередині: Wait until he comes («Чекай, доки він не прийде»)."
+     ]
+    },
+    {
+     "title": "As soon as",
+     "paragraphs": [
+      "«Щойно, як тільки» це as soon as. Правило часу таке саме: As soon as I know, I'll tell you."
+     ],
+     "examples": [
+      [
+       "As soon as the rain stops, we'll go.",
+       "Щойно дощ ущухне, ми підемо."
+      ],
+      [
+       "Lock the door after you leave.",
+       "Замкни двері, коли підеш."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "When I will come, I'll help.",
+     "When I come, I'll help.",
+     "Після when will не вживають."
+    ],
+    [
+     "Wait until he doesn't come.",
+     "Wait until he comes.",
+     "Until уже означає «доки не»."
+    ],
+    [
+     "during I was sleeping",
+     "while I was sleeping",
+     "During стоїть перед іменником, а не перед реченням."
+    ]
+   ]
   },
   {
    "title": "Be going to: я збираюся",
@@ -9974,7 +13877,148 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I",
+        "я"
+       ],
+       [
+        "am going to",
+        "збираюся",
+        true
+       ],
+       [
+        "sell",
+        "продати"
+       ],
+       [
+        "the car",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Are",
+        "чи",
+        true
+       ],
+       [
+        "you",
+        "ти"
+       ],
+       [
+        "going to",
+        "збираєшся",
+        true
+       ],
+       [
+        "sell it?",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "It",
+        "воно"
+       ],
+       [
+        "is going to",
+        "от-от",
+        true
+       ],
+       [
+        "rain",
+        "піде дощ"
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Два значення",
+     "table": {
+      "head": [
+       "Значення",
+       "Приклад",
+       "Переклад"
+      ],
+      "rows": [
+       [
+        "намір",
+        "I'm going to change jobs.",
+        "Я збираюся змінити роботу."
+       ],
+       [
+        "ознаки вже є",
+        "That glass is going to fall!",
+        "Та склянка зараз упаде!"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Going to go",
+     "paragraphs": [
+      "Going to go правильне, але довге, тому часто кажуть просто going: I'm going to the store. У розмові чутно gonna [ˈɡənə]: I'm gonna call him. На письмі, крім листування з друзями, пишуть повністю."
+     ],
+     "examples": [
+      [
+       "What are you going to cook?",
+       "Що ти збираєшся готувати?"
+      ],
+      [
+       "She's going to have a baby.",
+       "У неї буде дитина."
+      ],
+      [
+       "I'm not going to tell anyone.",
+       "Я нікому не скажу."
+      ]
+     ]
+    },
+    {
+     "title": "Was going to",
+     "paragraphs": [
+      "Намір, з якого нічого не вийшло: was або were going to, а далі but: We were going to walk, but it was too hot."
+     ],
+     "examples": [
+      [
+       "I was going to text you, but my phone died.",
+       "Я збирався тобі написати, але сів телефон."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I going to study tonight.",
+     "I'm going to study tonight.",
+     "Без am, is, are речення неповне."
+    ],
+    [
+     "She's going to moves.",
+     "She's going to move.",
+     "Після to словникова форма."
+    ],
+    [
+     "Are you going to selling the boat?",
+     "Are you going to sell the boat?",
+     "Після to не буває -ing."
+    ]
+   ]
   },
   {
    "title": "Will і won't: рішення, обіцянки, припущення",
@@ -10200,7 +14244,121 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "bulb",
+      "text": "I'll take it.",
+      "note": "рішення щойно"
+     },
+     {
+      "icon": "heart-handshake",
+      "text": "I'll help you.",
+      "note": "пропозиція"
+     },
+     {
+      "icon": "flag",
+      "text": "I'll be there.",
+      "note": "обіцянка"
+     },
+     {
+      "icon": "cloud",
+      "text": "It'll be hot.",
+      "note": "припущення"
+     },
+     {
+      "icon": "hand-stop",
+      "text": "It won't open.",
+      "note": "відмова: ніяк не хоче"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Рішення в момент розмови",
+     "paragraphs": [
+      "Will показує, що думка щойно з'явилася. Якщо ви вирішили раніше, will звучить дивно, потрібне be going to."
+     ],
+     "examples": [
+      [
+       "We're out of milk. OK, I'll buy some.",
+       "Закінчилося молоко. Гаразд, я куплю."
+      ],
+      [
+       "I think I'll have the fish.",
+       "Мабуть, візьму рибу."
+      ],
+      [
+       "This bag is heavy. I'll carry it.",
+       "Ця сумка важка. Я понесу."
+      ]
+     ]
+    },
+    {
+     "title": "Наскільки ви певні",
+     "table": {
+      "head": [
+       "Слово",
+       "Приклад",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "definitely",
+        "She'll definitely win.",
+        "Вона точно виграє."
+       ],
+       [
+        "probably",
+        "She'll probably win.",
+        "Мабуть, виграє."
+       ],
+       [
+        "maybe",
+        "Maybe she'll win.",
+        "Може, виграє."
+       ],
+       [
+        "probably won't",
+        "She probably won't win.",
+        "Мабуть, не виграє."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     },
+     "paragraphs": [
+      "Probably стоїть після will, але перед won't. Maybe на початку речення."
+     ]
+    },
+    {
+     "title": "Will у питаннях",
+     "paragraphs": [
+      "Will you ...? часто прохання: Will you help me? Запропонувати свою допомогу можна словами Shall I ...?, а в Америці частіше Should I ...? або Do you want me to ...?"
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I will to call you.",
+     "I will call you.",
+     "Після will немає to."
+    ],
+    [
+     "She wills come.",
+     "She will come.",
+     "Will не змінюється."
+    ],
+    [
+     "The phone's ringing. I answer.",
+     "The phone's ringing. I'll answer.",
+     "Рішення щойно: потрібне will."
+    ]
+   ]
   },
   {
    "title": "Майбутнє: be going to і will",
@@ -10533,7 +14691,99 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "calendar-event",
+      "title": "be going to",
+      "note": "вирішено раніше або вже видно",
+      "items": [
+       "I'm going to paint it.",
+       "It's going to fall!"
+      ]
+     },
+     {
+      "icon": "bulb",
+      "title": "will",
+      "note": "вирішую зараз, обіцяю, припускаю",
+      "items": [
+       "I'll get the door.",
+       "I'll be careful.",
+       "You'll like it."
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Одна ситуація, дві форми",
+     "paragraphs": [
+      "Телефон дзвонить, і ви підводитеся: I'll get it. А якщо ви планували зателефонувати зранку: I'm going to call the bank today. Різниця в тому, коли з'явилося рішення."
+     ],
+     "examples": [
+      [
+       "Did you buy bread? Sorry, I forgot. I'll go now.",
+       "Ти купив хліб? Вибач, забув. Зараз піду."
+      ],
+      [
+       "Why do you need flour? I'm going to make a pie.",
+       "Навіщо тобі борошно? Я збираюся спекти пиріг."
+      ]
+     ]
+    },
+    {
+     "title": "Припущення",
+     "paragraphs": [
+      "Обидві форми годяться, але основа різна. Going to: я бачу ознаки. Will: я так думаю."
+     ],
+     "table": {
+      "head": [
+       "Ознаки видно",
+       "Лише думка"
+      ],
+      "rows": [
+       [
+        "He's running so fast! He's going to win!",
+        "I think he'll win."
+       ],
+       [
+        "I feel awful. I'm going to be sick.",
+        "Don't worry, you'll be fine."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Коли підходять обидві",
+     "paragraphs": [
+      "Про далеке майбутнє без особливого наміру часто можна сказати і так, і так: It'll be a long day. It's going to be a long day. Не бійтеся помилитися тут.",
+      "У новинах і офіційних оголошеннях частіше will: The bridge will open in May."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I will visit my aunt tomorrow, I bought a ticket.",
+     "I'm going to visit my aunt tomorrow, I bought a ticket.",
+     "План уже є, квиток куплено."
+    ],
+    [
+     "If it will rain, we'll stay.",
+     "If it rains, we'll stay.",
+     "Після if will не ставлять."
+    ],
+    [
+     "I'm going to will call.",
+     "I'm going to call.",
+     "Дві форми разом не вживають."
+    ]
+   ]
   },
   {
    "title": "I'm meeting Ana at six: домовленість на майбутнє",
@@ -10858,7 +15108,104 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "calendar-event",
+      "title": "I'm seeing Leo at six.",
+      "note": "домовлено з кимось",
+      "items": [
+       "I'm flying on Friday.",
+       "We're having guests tonight."
+      ]
+     },
+     {
+      "icon": "train",
+      "title": "The train leaves at six.",
+      "note": "розклад",
+      "items": [
+       "The film starts at 8.",
+       "School begins in September."
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Перевірка записником",
+     "paragraphs": [
+      "Якщо це можна записати в календар із часом і людиною, Present Continuous звучить найприродніше. Погоду чи вік так не «домовляють», тому It's raining tomorrow неможливе."
+     ],
+     "examples": [
+      [
+       "Are you doing anything on Saturday?",
+       "Ти щось робиш у суботу?"
+      ],
+      [
+       "I'm having my hair cut at three.",
+       "О третій я стрижуся."
+      ],
+      [
+       "We're not going anywhere this summer.",
+       "Цього літа ми нікуди не їдемо."
+      ]
+     ]
+    },
+    {
+     "title": "Три форми поруч",
+     "table": {
+      "head": [
+       "Приклад",
+       "Що означає"
+      ],
+      "rows": [
+       [
+        "I'm leaving at nine.",
+        "Усе домовлено, речі спаковано."
+       ],
+       [
+        "I'm going to leave early.",
+        "Я так вирішив."
+       ],
+       [
+        "My bus leaves at nine.",
+        "Так у розкладі."
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Як відмовити ввічливо",
+     "paragraphs": [
+      "Саме цією формою пояснюють, чому не можуть прийти: I'd love to, but I'm working on Sunday."
+     ],
+     "examples": [
+      [
+       "Sorry, I can't. I'm meeting a client at ten.",
+       "Вибач, не можу. О десятій у мене зустріч із клієнтом."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I meet Ana tonight.",
+     "I'm meeting Ana tonight.",
+     "Домовленість людини, а не розклад."
+    ],
+    [
+     "It's snowing tomorrow.",
+     "It's going to snow tomorrow.",
+     "Про погоду не домовляються."
+    ],
+    [
+     "What time is the film starting usually?",
+     "What time does the film usually start?",
+     "Звичний розклад: Present Simple."
+    ]
+   ]
   },
   {
    "title": "Прислівники: quickly, well, hard",
@@ -11277,7 +15624,146 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "car",
+      "title": "a slow car",
+      "note": "яка? прикметник",
+      "items": [
+       "a slow car",
+       "a careful driver",
+       "good food"
+      ]
+     },
+     {
+      "icon": "route",
+      "title": "drive slowly",
+      "note": "як? прислівник",
+      "items": [
+       "He drives slowly.",
+       "She works carefully.",
+       "He cooks well."
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Правила письма",
+     "table": {
+      "head": [
+       "Прикметник",
+       "Прислівник",
+       "Що змінилося"
+      ],
+      "rows": [
+       [
+        "quick",
+        "quickly",
+        "+ ly"
+       ],
+       [
+        "happy",
+        "happily",
+        "y на i"
+       ],
+       [
+        "gentle",
+        "gently",
+        "-le на -ly"
+       ],
+       [
+        "fantastic",
+        "fantastically",
+        "+ ally"
+       ],
+       [
+        "careful",
+        "carefully",
+        "дві l"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Слова, що обманюють",
+     "paragraphs": [
+      "Friendly, lovely, lonely, silly закінчуються на -ly, але це прикметники: a friendly dog. Прислівника від friendly немає, кажуть in a friendly way."
+     ],
+     "table": {
+      "head": [
+       "Слово",
+       "Означає",
+       "Не плутати"
+      ],
+      "rows": [
+       [
+        "hard",
+        "старанно, сильно",
+        "hardly (майже не)"
+       ],
+       [
+        "late",
+        "пізно",
+        "lately (останнім часом)"
+       ],
+       [
+        "near",
+        "близько",
+        "nearly (майже)"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Куди його поставити",
+     "paragraphs": [
+      "Не між дієсловом і додатком. She closed the door quietly або She quietly closed the door."
+     ],
+     "examples": [
+      [
+       "He hardly works.",
+       "Він майже не працює."
+      ],
+      [
+       "He works hard.",
+       "Він старанно працює."
+      ],
+      [
+       "They greeted us in a friendly way.",
+       "Вони привітно нас зустріли."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "She sings beautiful.",
+     "She sings beautifully.",
+     "Описуємо, як вона співає."
+    ],
+    [
+     "He speaks well English.",
+     "He speaks English well.",
+     "Прислівник не розриває дієслово й додаток."
+    ],
+    [
+     "I worked hardly today.",
+     "I worked hard today.",
+     "Hardly означає «майже не»."
+    ]
+   ]
   },
   {
    "title": "Порівняння: cheaper, more comfortable, the best",
@@ -11790,7 +16276,122 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "cheap",
+      "note": "дешевий",
+      "percent": 35
+     },
+     {
+      "text": "cheaper",
+      "note": "дешевший",
+      "percent": 65
+     },
+     {
+      "text": "the cheapest",
+      "note": "найдешевший",
+      "percent": 100
+     }
+    ],
+    "caption": "Кожен наступний ступінь сильніший за попередній."
+   },
+   "more": [
+    {
+     "title": "-er чи more",
+     "table": {
+      "head": [
+       "Слово",
+       "Що робимо",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "один склад",
+        "-er",
+        "old, older"
+       ],
+       [
+        "два склади на -y",
+        "-ier",
+        "happy, happier"
+       ],
+       [
+        "інші з двох складів",
+        "more",
+        "modern, more modern"
+       ],
+       [
+        "три склади й більше",
+        "more",
+        "expensive, more expensive"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       2
+      ]
+     },
+     "paragraphs": [
+      "Кілька двоскладових слів бувають з -er: quiet, quieter; narrow, narrower; simple, simpler."
+     ]
+    },
+    {
+     "title": "Після than",
+     "paragraphs": [
+      "У розмові після than кажуть me, him, her: She's taller than me. Повний варіант: She's taller than I am. Than I без дієслова звучить надто книжно."
+     ],
+     "examples": [
+      [
+       "You cook better than me.",
+       "Ти готуєш краще за мене."
+      ],
+      [
+       "It's colder than yesterday.",
+       "Холодніше, ніж учора."
+      ]
+     ]
+    },
+    {
+     "title": "Наскільки більше",
+     "paragraphs": [
+      "Набагато: much, a lot, far. Трохи: a bit, a little, slightly. Дедалі більше: слово повторюють двічі."
+     ],
+     "examples": [
+      [
+       "The new phone is a lot faster.",
+       "Новий телефон набагато швидший."
+      ],
+      [
+       "It's getting warmer and warmer.",
+       "Стає дедалі тепліше."
+      ],
+      [
+       "Rents are more and more expensive.",
+       "Оренда дедалі дорожча."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "more easier",
+     "easier",
+     "Досить одного способу."
+    ],
+    [
+     "He's older that me.",
+     "He's older than me.",
+     "«Ніж» це than."
+    ],
+    [
+     "This is very better.",
+     "This is much better.",
+     "З вищим ступенем вживають much."
+    ]
+   ]
   },
   {
    "title": "Найвищий ступінь: the oldest, the most famous",
@@ -12028,7 +16629,114 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "the smallest",
+      "note": "найменший",
+      "percent": 15
+     },
+     {
+      "text": "small",
+      "note": "малий",
+      "percent": 35
+     },
+     {
+      "text": "big",
+      "note": "великий",
+      "percent": 70
+     },
+     {
+      "text": "the biggest",
+      "note": "найбільший",
+      "percent": 100
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "In, of чи нічого",
+     "table": {
+      "head": [
+       "Прийменник",
+       "З чим",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "in",
+        "місце, родина, команда",
+        "the oldest in the family"
+       ],
+       [
+        "of",
+        "час, перелік, «з усіх»",
+        "the best day of my life"
+       ],
+       [
+        "на яке",
+        "речення з ever",
+        "the best film I've ever seen"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Один із найкращих",
+     "paragraphs": [
+      "One of + the + найвищий ступінь + множина: one of the best cafés. Іменник у множині, а дієслово в однині: One of the oldest houses is ours."
+     ],
+     "examples": [
+      [
+       "It's one of the most beautiful cities in Europe.",
+       "Це одне з найкрасивіших міст Європи."
+      ],
+      [
+       "That was one of my worst mistakes.",
+       "То була одна з найгірших моїх помилок."
+      ]
+     ]
+    },
+    {
+     "title": "Коли the немає",
+     "paragraphs": [
+      "The зникає після my, your, Tom's: my oldest friend. Також у розмові про дію: Who can run fastest?"
+     ],
+     "examples": [
+      [
+       "She's my youngest sister.",
+       "Це моя наймолодша сестра."
+      ],
+      [
+       "What's Italy's largest city?",
+       "Яке найбільше місто Італії?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "the most old church",
+     "the oldest church",
+     "Коротке слово отримує -est."
+    ],
+    [
+     "the biggest city of the world",
+     "the biggest city in the world",
+     "З місцем вживають in."
+    ],
+    [
+     "one of the best film",
+     "one of the best films",
+     "Після one of потрібна множина."
+    ]
+   ]
   },
   {
    "title": "As ... as: такий самий, як",
@@ -12254,7 +16962,160 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "She's",
+        ""
+       ],
+       [
+        "as",
+        "такий самий",
+        true
+       ],
+       [
+        "tall",
+        "висока"
+       ],
+       [
+        "as",
+        "як",
+        true
+       ],
+       [
+        "me",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "It's",
+        ""
+       ],
+       [
+        "not as",
+        "не такий",
+        true
+       ],
+       [
+        "hot",
+        "спекотно"
+       ],
+       [
+        "as",
+        "як",
+        true
+       ],
+       [
+        "yesterday",
+        ""
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Як виразити майже й удвічі",
+     "table": {
+      "head": [
+       "Вислів",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "just as good as",
+        "достоту такий добрий, як"
+       ],
+       [
+        "almost as big as",
+        "майже такий великий, як"
+       ],
+       [
+        "nearly as fast as",
+        "майже такий швидкий, як"
+       ],
+       [
+        "not quite as cold as",
+        "не зовсім такий холодний, як"
+       ],
+       [
+        "twice as long as",
+        "удвічі довший за"
+       ],
+       [
+        "half as much as",
+        "удвічі менше, ніж"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Два способи сказати те саме",
+     "paragraphs": [
+      "Not as ... as замінює порівняння з протилежним словом і звучить м'якше."
+     ],
+     "table": {
+      "head": [
+       "Прямо",
+       "М'якше"
+      ],
+      "rows": [
+       [
+        "My phone is worse than yours.",
+        "My phone isn't as good as yours."
+       ],
+       [
+        "He's shorter than you.",
+        "He's not as tall as you."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Корисні вислови",
+     "paragraphs": [
+      "As far as I know («наскільки я знаю»), as long as you like («скільки захочеш»), as usual («як завжди»). Є й сталі порівняння: as white as snow, as light as a feather."
+     ],
+     "examples": [
+      [
+       "Come as soon as you can.",
+       "Приходь якнайшвидше."
+      ],
+      [
+       "As far as I know, he's single.",
+       "Наскільки я знаю, він неодружений."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "She's as tall like me.",
+     "She's as tall as me.",
+     "Друге слово теж as."
+    ],
+    [
+     "He's not as older as me.",
+     "He's not as old as me.",
+     "Між as і as звичайна форма."
+    ],
+    [
+     "the same size than mine",
+     "the same size as mine",
+     "Після the same стоїть as."
+    ]
+   ]
   },
   {
    "title": "Too і enough: занадто й достатньо",
@@ -12610,7 +17471,113 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "too hot",
+      "note": "занадто гаряча, пити не можна",
+      "percent": 100
+     },
+     {
+      "text": "hot enough",
+      "note": "достатньо гаряча",
+      "percent": 60
+     },
+     {
+      "text": "not hot enough",
+      "note": "недостатньо гаряча",
+      "percent": 25
+     }
+    ],
+    "caption": "Для кави на сніданок."
+   },
+   "more": [
+    {
+     "title": "Місце слів",
+     "paragraphs": [
+      "Too завжди перед словом. Enough стрибає: після прикметника, але перед іменником."
+     ],
+     "table": {
+      "head": [
+       "З прикметником",
+       "З іменником"
+      ],
+      "rows": [
+       [
+        "too old",
+        "too many years"
+       ],
+       [
+        "old enough",
+        "enough years"
+       ],
+       [
+        "not old enough",
+        "not enough years"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Too чи very",
+     "paragraphs": [
+      "Very просто «дуже», too каже, що через це щось не вийде. The tea is very hot: обережно, але п'ємо. The tea is too hot: пити не можна."
+     ],
+     "examples": [
+      [
+       "This jacket is too expensive for me.",
+       "Ця куртка задорога для мене."
+      ],
+      [
+       "You're too young to drive.",
+       "Ти ще замалий, щоб водити."
+      ],
+      [
+       "Is there enough bread for everyone?",
+       "Хліба вистачить на всіх?"
+      ]
+     ]
+    },
+    {
+     "title": "Too much чи much too",
+     "paragraphs": [
+      "Too much стоїть перед іменником: too much sugar. Перед прикметником для підсилення кажуть much too або way too: It's much too loud."
+     ],
+     "examples": [
+      [
+       "I ate too much.",
+       "Я переїв."
+      ],
+      [
+       "The music is way too loud.",
+       "Музика надто гучна."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "It's too much cold.",
+     "It's too cold.",
+     "Перед прикметником лише too."
+    ],
+    [
+     "I'm not enough tall.",
+     "I'm not tall enough.",
+     "Enough стоїть після прикметника."
+    ],
+    [
+     "You're too beautiful!",
+     "You're so beautiful!",
+     "Too означає «занадто», компліментом це не звучить."
+    ]
+   ]
   },
   {
    "title": "Bored чи boring: прикметники на -ed та -ing",
@@ -12978,7 +17945,142 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "news",
+      "title": "boring",
+      "note": "річ викликає почуття",
+      "items": [
+       "a boring film",
+       "a tiring day",
+       "an exciting game"
+      ]
+     },
+     {
+      "icon": "zzz",
+      "title": "bored",
+      "note": "людина відчуває",
+      "items": [
+       "I'm bored.",
+       "She's tired.",
+       "We're excited."
+      ]
+     }
+    ],
+    "caption": "Причина з -ing, почуття з -ed."
+   },
+   "more": [
+    {
+     "title": "Перевірка запитанням",
+     "paragraphs": [
+      "Запитайте: хто це відчуває? Якщо людина, про яку говоримо, відчуває сама, потрібне -ed. Якщо вона викликає почуття в інших, -ing. Тому My teacher is bored («йому нудно») і My teacher is boring («з ним нудно») зовсім різні речі."
+     ],
+     "table": {
+      "head": [
+       "-ed (що відчуваю)",
+       "-ing (яке воно)",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "relaxed",
+        "relaxing",
+        "спокійний; що розслабляє"
+       ],
+       [
+        "frightened",
+        "frightening",
+        "наляканий; страшний"
+       ],
+       [
+        "disappointed",
+        "disappointing",
+        "розчарований; невтішний"
+       ],
+       [
+        "embarrassed",
+        "embarrassing",
+        "зніяковілий; незручний"
+       ],
+       [
+        "annoyed",
+        "annoying",
+        "роздратований; дратівливий"
+       ],
+       [
+        "amazed",
+        "amazing",
+        "вражений; дивовижний"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Який прийменник далі",
+     "table": {
+      "head": [
+       "Слово",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "interested in",
+        "I'm interested in art."
+       ],
+       [
+        "bored with",
+        "He's bored with his job."
+       ],
+       [
+        "excited about",
+        "We're excited about the trip."
+       ],
+       [
+        "tired of",
+        "I'm tired of waiting."
+       ],
+       [
+        "disappointed with",
+        "She was disappointed with the hotel."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Вимова",
+     "paragraphs": [
+      "Закінчення -ed у цих словах зазвичай не читають складом: bored [bɔːrd], tired [ˈtaɪərd]. Склад чути лише після t і d: excited, disappointed."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I'm very interesting in music.",
+     "I'm very interested in music.",
+     "Це ваше почуття, тому -ed."
+    ],
+    [
+     "The lesson was bored.",
+     "The lesson was boring.",
+     "Урок сам не нудьгує, він нудний."
+    ],
+    [
+     "I'm exciting about it.",
+     "I'm excited about it.",
+     "Захоплення відчуваєте ви."
+    ]
+   ]
   },
   {
    "title": "Злічувані й незлічувані іменники: some, any, much, many",
@@ -13475,7 +18577,125 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "cookie",
+      "title": "a cookie, two cookies",
+      "note": "можна полічити",
+      "items": [
+       "an egg",
+       "three eggs",
+       "many eggs"
+      ]
+     },
+     {
+      "icon": "droplet",
+      "title": "water, milk",
+      "note": "не лічать, множини немає",
+      "items": [
+       "water",
+       "some water",
+       "much water"
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Чим міряти незлічуване",
+     "paragraphs": [
+      "Щоб полічити, беруть посуд, шматок або міру. У множині змінюється саме воно: two cups of coffee."
+     ],
+     "table": {
+      "head": [
+       "Вислів",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "a cup of tea",
+        "чашка чаю"
+       ],
+       [
+        "a slice of bread",
+        "скибка хліба"
+       ],
+       [
+        "a bar of chocolate",
+        "плитка шоколаду"
+       ],
+       [
+        "a carton of milk",
+        "пакет молока"
+       ],
+       [
+        "a piece of furniture",
+        "один предмет меблів"
+       ],
+       [
+        "a piece of information",
+        "одна відомість"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Пастка для українців",
+     "paragraphs": [
+      "Ці слова українською мають множину, англійською ні: advice, information, news, furniture, homework, luggage, money, hair, research, knowledge. Тому some advice, а не advices, і The money is here, а не are."
+     ],
+     "examples": [
+      [
+       "Her hair is long.",
+       "У неї довге волосся."
+      ],
+      [
+       "Our luggage was lost.",
+       "Наш багаж загубили."
+      ],
+      [
+       "I need some information.",
+       "Мені потрібна деяка інформація."
+      ]
+     ]
+    },
+    {
+     "title": "Слова, що бувають і тим, і тим",
+     "paragraphs": [
+      "A coffee означає одну чашку, coffee напій узагалі. A chicken курка, chicken курятина. A glass склянка, glass скло."
+     ],
+     "examples": [
+      [
+       "Two coffees, please.",
+       "Дві кави, будь ласка."
+      ],
+      [
+       "I don't drink coffee.",
+       "Я не п'ю кави."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "She gave me an advice.",
+     "She gave me some advice.",
+     "Advice незлічуване."
+    ],
+    [
+     "How many money did it cost?",
+     "How much money did it cost?",
+     "Money незлічуване."
+    ],
+    [
+     "These informations are old.",
+     "This information is old.",
+     "Множини немає."
+    ]
+   ]
   },
   {
    "title": "Much, many, a lot of: багато",
@@ -13755,7 +18975,138 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "many",
+        "багато",
+        true
+       ],
+       [
+        "friends",
+        "злічуване"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "much",
+        "багато",
+        true
+       ],
+       [
+        "time",
+        "незлічуване"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "a lot of",
+        "багато",
+        true
+       ],
+       [
+        "friends, time",
+        "усе"
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Де яке слово звучить природно",
+     "table": {
+      "head": [
+       "Речення",
+       "Злічуване",
+       "Незлічуване"
+      ],
+      "rows": [
+       [
+        "ствердження",
+        "We grow a lot of apples.",
+        "We drink a lot of milk."
+       ],
+       [
+        "заперечення",
+        "We don't grow many apples.",
+        "We don't drink much milk."
+       ],
+       [
+        "запитання",
+        "Do you grow many apples?",
+        "Do you drink much milk?"
+       ],
+       [
+        "після so, too",
+        "so many apples",
+        "too much milk"
+       ]
+      ],
+      "lang_columns": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Інші слова для «багато»",
+     "paragraphs": [
+      "Lots of те саме, що a lot of, трохи розмовніше. Plenty of означає «більш ніж досить». На письмі трапляється a great deal of (незлічуване) і a large number of (злічуване)."
+     ],
+     "examples": [
+      [
+       "There's plenty of soup for everyone.",
+       "Супу вдосталь на всіх."
+      ],
+      [
+       "There were lots of people.",
+       "Було багато людей."
+      ]
+     ]
+    },
+    {
+     "title": "«Багато» про дію",
+     "paragraphs": [
+      "A lot без of може стояти в кінці й означати «багато, часто, дуже»: He travels a lot. I like it a lot. Thanks a lot."
+     ],
+     "examples": [
+      [
+       "She reads a lot.",
+       "Вона багато читає."
+      ],
+      [
+       "Do you see him much?",
+       "Ти часто його бачиш?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "We saw much birds.",
+     "We saw a lot of birds.",
+     "Birds лічать, а в ствердженні природне a lot of."
+    ],
+    [
+     "a lot of of people",
+     "a lot of people",
+     "Of потрібне лише один раз."
+    ],
+    [
+     "I like it a lot of.",
+     "I like it a lot.",
+     "Без іменника of зникає."
+    ]
+   ]
   },
   {
    "title": "A few, a little, few, little: трохи чи замало",
@@ -14054,7 +19405,118 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "a lot of",
+      "note": "багато",
+      "percent": 90
+     },
+     {
+      "text": "some",
+      "note": "трохи, дещо",
+      "percent": 50
+     },
+     {
+      "text": "a few, a little",
+      "note": "трохи, але є",
+      "percent": 30
+     },
+     {
+      "text": "few, little",
+      "note": "майже нічого",
+      "percent": 8
+     },
+     {
+      "text": "no",
+      "note": "жодного",
+      "percent": 1
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Маленьке a змінює настрій",
+     "paragraphs": [
+      "A few friends: «є кілька друзів, і добре». Few friends: «друзів мало, шкода». Склянка та сама, але в першому випадку вона наполовину повна."
+     ],
+     "table": {
+      "head": [
+       "Добре, є",
+       "Погано, мало"
+      ],
+      "rows": [
+       [
+        "I have a little money, let's eat.",
+        "I have little money, I can't pay."
+       ],
+       [
+        "A few people came, it was fun.",
+        "Few people came, it was sad."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Little і small",
+     "paragraphs": [
+      "Little буває ще й прикметником «маленький»: a little house. Тоді воно не про кількість. A little перед прикметником означає «трохи»: a little tired."
+     ],
+     "examples": [
+      [
+       "I speak a little English.",
+       "Я трохи говорю англійською."
+      ],
+      [
+       "I'm a little cold.",
+       "Мені трохи холодно."
+      ],
+      [
+       "See you in a few minutes.",
+       "Побачимося за кілька хвилин."
+      ]
+     ]
+    },
+    {
+     "title": "Fewer і less",
+     "paragraphs": [
+      "«Менше» зі злічуваними fewer, з незлічуваними less: fewer cars, less noise. У розмові багато хто каже less і про злічуване, але на письмі краще розрізняти."
+     ],
+     "examples": [
+      [
+       "Fewer people smoke now.",
+       "Тепер курить менше людей."
+      ],
+      [
+       "I should drink less coffee.",
+       "Мені варто пити менше кави."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I have a few money.",
+     "I have a little money.",
+     "Money незлічуване."
+    ],
+    [
+     "a little friends",
+     "a few friends",
+     "Friends лічать."
+    ],
+    [
+     "Hurry, we have a little time!",
+     "Hurry, we have little time!",
+     "Часу мало, тому без a."
+    ]
+   ]
   },
   {
    "title": "Без артикля: I like music, dogs are friendly",
@@ -14368,7 +19830,120 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "world",
+      "title": "I like music.",
+      "note": "узагалі",
+      "items": [
+       "Cats like milk.",
+       "Life is short.",
+       "Sugar is cheap."
+      ]
+     },
+     {
+      "icon": "hand-finger-right",
+      "title": "I like the music.",
+      "note": "саме ця",
+      "items": [
+       "The cats next door.",
+       "The milk in the fridge."
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Запитання для перевірки",
+     "paragraphs": [
+      "Чи можна додати «взагалі» або «будь-який»? Тоді артикля немає: Children like games. Чи можна додати «саме ці»? Тоді the: The children are in the yard."
+     ],
+     "examples": [
+      [
+       "Dogs are loyal animals.",
+       "Собаки вірні тварини."
+      ],
+      [
+       "The dogs are hungry.",
+       "Собаки (наші) голодні."
+      ],
+      [
+       "Money can't buy love.",
+       "За гроші любові не купиш."
+      ]
+     ]
+    },
+    {
+     "title": "Місця за призначенням",
+     "table": {
+      "head": [
+       "Без артикля",
+       "З артиклем"
+      ],
+      "rows": [
+       [
+        "go to school (учитися)",
+        "go to the school (до будівлі)"
+       ],
+       [
+        "be in bed (спати)",
+        "sit on the bed (на ліжко)"
+       ],
+       [
+        "be in prison (в'язень)",
+        "visit the prison (відвідувач)"
+       ],
+       [
+        "go to church (молитися)",
+        "paint the church (будівля)"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     },
+     "paragraphs": [
+      "Але the cinema, the bank, the doctor, the airport завжди з the, навіть загалом. В Америці кажуть in the hospital, у Британії in hospital."
+     ]
+    },
+    {
+     "title": "Ще без артикля",
+     "paragraphs": [
+      "Дні й місяці (on Monday), спорт (play tennis), сполучення з by (by bus, by car), вислови at night, on foot, at home. Музичні інструменти навпаки з the: play the guitar."
+     ],
+     "examples": [
+      [
+       "She goes to work by bike.",
+       "Вона їздить на роботу велосипедом."
+      ],
+      [
+       "He plays the piano and basketball.",
+       "Він грає на піаніно і в баскетбол."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I love the nature.",
+     "I love nature.",
+     "Природа взагалі, без артикля."
+    ],
+    [
+     "The people are strange.",
+     "People are strange.",
+     "Якщо про людей узагалі, the не потрібне."
+    ],
+    [
+     "She's at the work.",
+     "She's at work.",
+     "At work сталий вислів."
+    ]
+   ]
   },
   {
    "title": "The з географічними назвами: the Alps, Spain, the Thames",
@@ -14698,7 +20273,138 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "map-pin",
+      "title": "Kyiv, Spain",
+      "note": "без артикля",
+      "items": [
+       "Lviv",
+       "France",
+       "Africa",
+       "Lake Como",
+       "Everest"
+      ]
+     },
+     {
+      "icon": "mountain",
+      "title": "the Alps",
+      "note": "з the",
+      "items": [
+       "the Dnipro",
+       "the Black Sea",
+       "the Alps",
+       "the USA"
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Просте правило",
+     "paragraphs": [
+      "Одна точка на мапі (місто, гора, озеро, острів) артикля не має. Те, що тягнеться або складається з багатьох частин (річка, море, хребет, архіпелаг), має the."
+     ],
+     "table": {
+      "head": [
+       "Одне",
+       "Багато або довге"
+      ],
+      "rows": [
+       [
+        "Mount Hoverla",
+        "the Carpathians"
+       ],
+       [
+        "Lake Synevyr",
+        "the Dniester"
+       ],
+       [
+        "Crete",
+        "the Greek Islands"
+       ],
+       [
+        "Asia",
+        "the Pacific"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Країни",
+     "paragraphs": [
+      "З the лише ті, у чиїй назві є звичайне слово або множина: the United States, the United Kingdom, the Philippines. Ukraine без the: форма the Ukraine застаріла й неприємна для українців, бо звучить як назва краю, а не держави."
+     ],
+     "examples": [
+      [
+       "Ukraine has a border with Poland.",
+       "Україна має кордон із Польщею."
+      ],
+      [
+       "She lives in the Netherlands.",
+       "Вона живе в Нідерландах."
+      ]
+     ]
+    },
+    {
+     "title": "У місті",
+     "table": {
+      "head": [
+       "Без артикля",
+       "З the"
+      ],
+      "rows": [
+       [
+        "Broadway, Main Street",
+        "the Hilton"
+       ],
+       [
+        "Central Park",
+        "the Louvre"
+       ],
+       [
+        "Heathrow Airport",
+        "the Golden Gate Bridge"
+       ],
+       [
+        "Harvard University",
+        "the University of Texas"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     },
+     "paragraphs": [
+      "Слово of майже завжди веде за собою the: the Bay of Naples, the city of Kyiv."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I live in the Ukraine.",
+     "I live in Ukraine.",
+     "Назва держави без артикля."
+    ],
+    [
+     "We swam in Black Sea.",
+     "We swam in the Black Sea.",
+     "Моря мають the."
+    ],
+    [
+     "the Lake Garda",
+     "Lake Garda",
+     "Озера без артикля."
+    ]
+   ]
   },
   {
    "title": "Something, anybody, nowhere: хтось, щось, ніде",
@@ -15070,7 +20776,131 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user-question",
+      "text": "somebody",
+      "note": "хтось"
+     },
+     {
+      "icon": "box",
+      "text": "something",
+      "note": "щось"
+     },
+     {
+      "icon": "map-pin",
+      "text": "somewhere",
+      "note": "десь"
+     },
+     {
+      "icon": "circle-x",
+      "text": "nobody",
+      "note": "ніхто"
+     },
+     {
+      "icon": "users-group",
+      "text": "everybody",
+      "note": "усі"
+     },
+     {
+      "icon": "world",
+      "text": "everywhere",
+      "note": "скрізь"
+     }
+    ],
+    "caption": "Перша частина каже скільки, друга про кого чи про що."
+   },
+   "more": [
+    {
+     "title": "Any у ствердженні",
+     "paragraphs": [
+      "Any- означає не лише «ніхто» в запереченні. У ствердженні це «будь-хто», «будь-що», «байдуже де»: Anybody can learn it. Call me any time."
+     ],
+     "examples": [
+      [
+       "You can sit anywhere.",
+       "Сідай де завгодно."
+      ],
+      [
+       "Anyone can make a mistake.",
+       "Помилитися може кожен."
+      ],
+      [
+       "Ask me anything.",
+       "Питай про що завгодно."
+      ]
+     ]
+    },
+    {
+     "title": "Одне заперечення",
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "Я нікого не бачу.",
+        "I can't see anybody."
+       ],
+       [
+        "Я нічого не сказав.",
+        "I didn't say anything. / I said nothing."
+       ],
+       [
+        "Ніхто не прийшов.",
+        "Nobody came."
+       ],
+       [
+        "Ми нікуди не їдемо.",
+        "We aren't going anywhere."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     },
+     "paragraphs": [
+      "На початку речення anybody в запереченні не вживають: Nobody came, а не Anybody didn't come."
+     ]
+    },
+    {
+     "title": "Else і they",
+     "paragraphs": [
+      "«Ще хтось», «більше ніхто» передає else: somebody else, nothing else. А хоч дієслово в однині, далі про «когось» кажуть they, their: Somebody left their umbrella."
+     ],
+     "examples": [
+      [
+       "Do you want anything else?",
+       "Бажаєте ще щось?"
+      ],
+      [
+       "Has everybody got their ticket?",
+       "Усі мають квитки?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Nobody didn't call.",
+     "Nobody called.",
+     "Nobody вже заперечення."
+    ],
+    [
+     "Everybody are here.",
+     "Everybody is here.",
+     "Дієслово в однині."
+    ],
+    [
+     "I want new something.",
+     "I want something new.",
+     "Прикметник стоїть після."
+    ]
+   ]
   },
   {
    "title": "One і ones: щоб не повторювати слово",
@@ -15320,7 +21150,116 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "the",
+        ""
+       ],
+       [
+        "red",
+        "червоний",
+        true
+       ],
+       [
+        "one",
+        "(шарф)"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "the",
+        ""
+       ],
+       [
+        "red",
+        "червоні",
+        true
+       ],
+       [
+        "ones",
+        "(шарфи)"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "this",
+        "цей",
+        true
+       ],
+       [
+        "one",
+        ""
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "It, one чи some",
+     "paragraphs": [
+      "Уявіть, що ви загубили ручку. Знайшли її ж: I found it. Купили іншу: I bought one. Якщо річ незлічувана, one не підходить: We need milk. I'll buy some."
+     ],
+     "examples": [
+      [
+       "I like your bag. Where did you buy it?",
+       "Мені подобається твоя сумка. Де ти її купила?"
+      ],
+      [
+       "I like your bag. I want one too.",
+       "Мені подобається твоя сумка. Я теж таку хочу."
+      ]
+     ]
+    },
+    {
+     "title": "Which one? This one",
+     "paragraphs": [
+      "Вибираючи в крамниці, без one не обійтися: Which one? This one or that one? The one on the left."
+     ],
+     "examples": [
+      [
+       "Which one do you want? The big one.",
+       "Який ви хочете? Великий."
+      ],
+      [
+       "Not these cups, the ones with flowers.",
+       "Не ці чашки, а ті, що з квітами."
+      ]
+     ]
+    },
+    {
+     "title": "Коли one не потрібне",
+     "paragraphs": [
+      "Після my, your, Tom's кажуть mine, yours, Tom's: This is my coat and that's yours. Після числа теж нічого не додають: I'll take two. А от із прикметником one повертається: my old one."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I prefer the green.",
+     "I prefer the green one.",
+     "Прикметник сам не стоїть."
+    ],
+    [
+     "This phone is my one.",
+     "This phone is mine.",
+     "Без прикметника кажуть mine."
+    ],
+    [
+     "We have no milk. I'll buy one.",
+     "We have no milk. I'll buy some.",
+     "Milk незлічуване, one його не замінює."
+    ]
+   ]
   },
   {
    "title": "Every, each, all: кожен та всі",
@@ -15669,7 +21608,118 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "stack-2",
+      "title": "all the rooms",
+      "note": "усі разом, множина",
+      "items": [
+       "all children",
+       "all my friends",
+       "all day"
+      ]
+     },
+     {
+      "icon": "list-check",
+      "title": "every room",
+      "note": "кожна, однина",
+      "items": [
+       "every child",
+       "every friend",
+       "every day"
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Time: every day, all day",
+     "table": {
+      "head": [
+       "Вислів",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "every day",
+        "щодня"
+       ],
+       [
+        "all day",
+        "цілий день"
+       ],
+       [
+        "every other day",
+        "через день"
+       ],
+       [
+        "every two weeks",
+        "що два тижні"
+       ],
+       [
+        "all night",
+        "всю ніч"
+       ],
+       [
+        "all the time",
+        "весь час"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Each по одному",
+     "paragraphs": [
+      "Each дивиться на кожного окремо, тому ним зручно роздавати й лічити. Воно може стояти і в кінці: The tickets are $5 each. We got two apples each."
+     ],
+     "examples": [
+      [
+       "Each player gets seven cards.",
+       "Кожен гравець отримує сім карт."
+      ],
+      [
+       "They cost ten dollars each.",
+       "Вони коштують по десять доларів."
+      ]
+     ]
+    },
+    {
+     "title": "«Усі» як підмет",
+     "paragraphs": [
+      "Про всіх людей кажуть everybody або everyone, а не all: Everybody knows. All може стояти після займенника: We all know. They are all here. Про «усе» частіше everything: Everything is ready."
+     ],
+     "examples": [
+      [
+       "We all love Grandma's pie.",
+       "Ми всі любимо бабусин пиріг."
+      ],
+      [
+       "Is everything OK?",
+       "Усе гаразд?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "every days",
+     "every day",
+     "Після every однина."
+    ],
+    [
+     "All like pizza.",
+     "Everybody likes pizza.",
+     "All саме так підметом не вживають."
+    ],
+    [
+     "I'm tired, I worked every day today.",
+     "I'm tired, I worked all day today.",
+     "«Цілий день» це all day."
+    ]
+   ]
   },
   {
    "title": "Most people, most of my friends: більшість, деякі, жоден",
@@ -15975,7 +22025,112 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "all of them",
+      "note": "усі",
+      "percent": 100
+     },
+     {
+      "text": "most of them",
+      "note": "більшість",
+      "percent": 75
+     },
+     {
+      "text": "half of them",
+      "note": "половина",
+      "percent": 50
+     },
+     {
+      "text": "some of them",
+      "note": "деякі",
+      "percent": 30
+     },
+     {
+      "text": "none of them",
+      "note": "жоден",
+      "percent": 1
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "З of чи без",
+     "paragraphs": [
+      "Of з'являється, коли після нього є «вказівник»: the, my, these або займенник. Якщо іменник стоїть голий, of не потрібне."
+     ],
+     "table": {
+      "head": [
+       "Узагалі",
+       "Певна група"
+      ],
+      "rows": [
+       [
+        "most dogs",
+        "most of our dogs"
+       ],
+       [
+        "some water",
+        "some of the water"
+       ],
+       [
+        "many students",
+        "many of these students"
+       ],
+       [
+        "most people",
+        "most of them"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Дієслово після of",
+     "paragraphs": [
+      "Число визначає іменник: Most of the money is gone, але Most of the shops are closed. Після one of завжди однина: One of my cousins is a pilot. Після none of можна і так, і так."
+     ],
+     "examples": [
+      [
+       "Half of the bread is moldy.",
+       "Половина хліба з пліснявою."
+      ],
+      [
+       "One of the windows is open.",
+       "Одне з вікон відчинене."
+      ]
+     ]
+    },
+    {
+     "title": "Українське «більшість»",
+     "paragraphs": [
+      "«Більшість людей» це просто most people, без the і без of. The most означає зовсім інше, «най-»: the most popular song."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "most of people",
+     "most people",
+     "Без the чи my слово of не вживають."
+    ],
+    [
+     "the most of my friends",
+     "most of my friends",
+     "The тут зайве."
+    ],
+    [
+     "some of them is late",
+     "some of them are late",
+     "Them множина."
+    ]
+   ]
   },
   {
    "title": "Both, either, neither: коли йдеться про двох",
@@ -16312,7 +22467,127 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "circle-check",
+      "text": "both",
+      "note": "обидва"
+     },
+     {
+      "icon": "arrow-right",
+      "text": "either",
+      "note": "будь-який із двох"
+     },
+     {
+      "icon": "circle-x",
+      "text": "neither",
+      "note": "жоден із двох"
+     }
+    ],
+    "caption": "Лише коли предметів двоє."
+   },
+   "more": [
+    {
+     "title": "Двоє і більше ніж двоє",
+     "table": {
+      "head": [
+       "Двоє",
+       "Троє й більше"
+      ],
+      "rows": [
+       [
+        "both",
+        "all"
+       ],
+       [
+        "either",
+        "any"
+       ],
+       [
+        "neither",
+        "none"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     },
+     "paragraphs": [
+      "Тому про двох батьків кажуть both my parents, а не all, про двох друзів neither of them, а не none."
+     ]
+    },
+    {
+     "title": "У розмові про вибір",
+     "paragraphs": [
+      "Tea or coffee? На це можна відповісти: Either is fine («Байдуже»). Neither, thanks («Ні того, ні того»). Both! («І те, і те!»)"
+     ],
+     "examples": [
+      [
+       "Monday or Tuesday? Either is fine.",
+       "Понеділок чи вівторок? Байдуже."
+      ],
+      [
+       "Neither of my brothers drives.",
+       "Жоден із двох моїх братів не водить машину."
+      ],
+      [
+       "Both of us were tired.",
+       "Ми обоє були втомлені."
+      ]
+     ]
+    },
+    {
+     "title": "Парні сполучники",
+     "table": {
+      "head": [
+       "Сполучник",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "both ... and",
+        "She's both smart and funny."
+       ],
+       [
+        "either ... or",
+        "Either call or write."
+       ],
+       [
+        "neither ... nor",
+        "He neither smokes nor drinks."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     },
+     "paragraphs": [
+      "Після neither ... nor дієслово без заперечення, бо воно вже є."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Both of them doesn't know.",
+     "Neither of them knows.",
+     "«Обидва не» англійською передає neither."
+    ],
+    [
+     "both of my parents is",
+     "both of my parents are",
+     "Both завжди множина."
+    ],
+    [
+     "Neither he doesn't eat nor drinks.",
+     "He neither eats nor drinks.",
+     "Друге заперечення зайве."
+    ]
+   ]
   },
   {
    "title": "So do I, neither do I: я теж",
@@ -16634,7 +22909,156 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I'm tired.",
+        ""
+       ],
+       [
+        "So",
+        "теж",
+        true
+       ],
+       [
+        "am",
+        ""
+       ],
+       [
+        "I.",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "I like it.",
+        ""
+       ],
+       [
+        "So",
+        "теж",
+        true
+       ],
+       [
+        "do",
+        ""
+       ],
+       [
+        "I.",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "I can't swim.",
+        ""
+       ],
+       [
+        "Neither",
+        "теж ні",
+        true
+       ],
+       [
+        "can",
+        ""
+       ],
+       [
+        "I.",
+        ""
+       ]
+      ]
+     }
+    ],
+    "caption": "Помічник із першого речення повертається у відповіді."
+   },
+   "more": [
+    {
+     "title": "Не лише про себе",
+     "paragraphs": [
+      "Замість I може стояти будь-хто: So does my sister. Neither did they. Помічник узгоджується з новим підметом: I live here. So does Tom."
+     ],
+     "examples": [
+      [
+       "Ann plays chess. So does her dad.",
+       "Енн грає в шахи. Її тато теж."
+      ],
+      [
+       "They didn't go. Neither did we.",
+       "Вони не пішли. Ми теж."
+      ],
+      [
+       "He was late. So were you!",
+       "Він запізнився. І ти теж!"
+      ]
+     ]
+    },
+    {
+     "title": "Коли думки розходяться",
+     "paragraphs": [
+      "Щоб сказати «а я ні» або «а я так», порядок слів звичайний, а помічник наголошують."
+     ],
+     "table": {
+      "head": [
+       "Ви чуєте",
+       "Згода",
+       "Незгода"
+      ],
+      "rows": [
+       [
+        "I'm hungry.",
+        "So am I.",
+        "I'm not."
+       ],
+       [
+        "I don't like fish.",
+        "Neither do I.",
+        "I do."
+       ],
+       [
+        "I went home.",
+        "So did I.",
+        "I didn't."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Простіший шлях",
+     "paragraphs": [
+      "Me too і Me neither підходять до будь-якого часу, але лише про себе. Їх досить для щоденної розмови, а So do I звучить охайніше."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "So I do.",
+     "So do I.",
+     "Спершу помічник, потім підмет."
+    ],
+    [
+     "I don't smoke. So do I.",
+     "I don't smoke. Neither do I.",
+     "На заперечення відповідають neither."
+    ],
+    [
+     "I like it. So am I.",
+     "I like it. So do I.",
+     "У реченні не було be, тому do."
+    ]
+   ]
   },
   {
    "title": "Зворотні займенники: myself, yourself, themselves",
@@ -16948,7 +23372,112 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "user",
+      "title": "himself",
+      "note": "сам на себе",
+      "items": [
+       "He hurt himself.",
+       "He's talking to himself."
+      ]
+     },
+     {
+      "icon": "users",
+      "title": "each other",
+      "note": "один одного",
+      "items": [
+       "They help each other.",
+       "They love each other."
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Коли «себе» не перекладають",
+     "paragraphs": [
+      "Українська частка -ся часто не має відповідника. Вона є в «зустрітися, відпочити, почуватися, розслабитися, хвилюватися», а англійською просте дієслово."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "Я поголився.",
+        "I shaved."
+       ],
+       [
+        "Ми зустрілися о п'ятій.",
+        "We met at five."
+       ],
+       [
+        "Двері відчинилися.",
+        "The door opened."
+       ],
+       [
+        "Я почуваюся добре.",
+        "I feel fine."
+       ],
+       [
+        "Не хвилюйся.",
+        "Don't worry."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Де self потрібне",
+     "paragraphs": [
+      "Коли дію зазвичай спрямовують на інших, а тут на себе: cut, hurt, burn, teach, introduce, look after."
+     ],
+     "examples": [
+      [
+       "Let me introduce myself.",
+       "Дозвольте представитися."
+      ],
+      [
+       "She taught herself Spanish.",
+       "Вона сама вивчила іспанську."
+      ],
+      [
+       "Be careful, don't burn yourself.",
+       "Обережно, не обпечися."
+      ]
+     ]
+    },
+    {
+     "title": "Сталі вислови",
+     "paragraphs": [
+      "Enjoy yourself! («Гарно проведи час!») Help yourself! («Пригощайся!») Behave yourself! («Поводься чемно!») Make yourself at home («Почувайся як удома»)."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I feel myself bad.",
+     "I feel bad.",
+     "Після feel self не потрібне."
+    ],
+    [
+     "He did it hisself.",
+     "He did it himself.",
+     "Форма himself."
+    ],
+    [
+     "They love themselves since school.",
+     "They have loved each other since school.",
+     "Ідеться про взаємність, тому each other."
+    ]
+   ]
   },
   {
    "title": "Give me the book, give it to me",
@@ -17250,7 +23779,152 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Give",
+        ""
+       ],
+       [
+        "me",
+        "кому",
+        true
+       ],
+       [
+        "the book",
+        "що"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Give",
+        ""
+       ],
+       [
+        "the book",
+        "що"
+       ],
+       [
+        "to me",
+        "кому",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Give",
+        ""
+       ],
+       [
+        "it",
+        "що"
+       ],
+       [
+        "to me",
+        "кому",
+        true
+       ]
+      ]
+     }
+    ],
+    "caption": "Людина відразу після дієслова, або річ і потім to."
+   },
+   "more": [
+    {
+     "title": "Який порядок кращий",
+     "paragraphs": [
+      "Останнє слово в реченні найважливіше. I gave Anna the keys відповідає на «Що ти дав Анні?», а I gave the keys to Anna на «Кому ти дав ключі?»"
+     ],
+     "examples": [
+      [
+       "Who did you give it to? I gave it to Leo.",
+       "Кому ти це віддав? Лео."
+      ],
+      [
+       "What did you give Leo? I gave him a book.",
+       "Що ти подарував Лео? Книжку."
+      ]
+     ]
+    },
+    {
+     "title": "To чи for",
+     "table": {
+      "head": [
+       "to (передаємо)",
+       "for (робимо заради когось)"
+      ],
+      "rows": [
+       [
+        "give, send, show",
+        "buy, make, cook"
+       ],
+       [
+        "tell, teach, read",
+        "find, get, bring back"
+       ],
+       [
+        "lend, sell, offer",
+        "order, keep, save"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     },
+     "examples": [
+      [
+       "Could you keep a seat for me?",
+       "Займеш для мене місце?"
+      ],
+      [
+       "She read a story to the kids.",
+       "Вона прочитала дітям казку."
+      ]
+     ]
+    },
+    {
+     "title": "Дієслова, що завжди хочуть to",
+     "paragraphs": [
+      "Explain, describe, say, suggest не можна ставити просто перед людиною. Explain me звичайна помилка."
+     ],
+     "examples": [
+      [
+       "He explained the joke to everyone.",
+       "Він пояснив жарт усім."
+      ],
+      [
+       "Describe the man to us.",
+       "Опишіть нам того чоловіка."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Explain me the rule.",
+     "Explain the rule to me.",
+     "Після explain людина з to."
+    ],
+    [
+     "She said me hello.",
+     "She said hello to me.",
+     "Після say людина з to."
+    ],
+    [
+     "Give to me the salt.",
+     "Give me the salt.",
+     "Якщо людина перша, to не потрібне."
+    ]
+   ]
   },
   {
    "title": "Порядок слів: що, де, коли",
@@ -17545,7 +24219,143 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "I",
+        "хто",
+        true
+       ],
+       [
+        "met",
+        "дія"
+       ],
+       [
+        "Olha",
+        "кого"
+       ],
+       [
+        "in the park",
+        "де"
+       ],
+       [
+        "on Sunday",
+        "коли"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "We",
+        "хто",
+        true
+       ],
+       [
+        "had",
+        "дія"
+       ],
+       [
+        "lunch",
+        "що"
+       ],
+       [
+        "at home",
+        "де"
+       ],
+       [
+        "today",
+        "коли"
+       ]
+      ]
+     }
+    ],
+    "caption": "Хто, що робить, що, де, коли."
+   },
+   "more": [
+    {
+     "title": "Чому не можна переставляти",
+     "paragraphs": [
+      "«Собаку вкусив чоловік» і «Собака вкусив чоловіка» українською розрізняють закінчення. Англійською закінчень немає, тому роль слова видно лише з місця: перед дієсловом той, хто діє."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Англійською"
+      ],
+      "rows": [
+       [
+        "Цю книжку написав мій дід.",
+        "My grandfather wrote this book."
+       ],
+       [
+        "Мені подобається це місто.",
+        "I like this city."
+       ],
+       [
+        "Учора прийшов лист.",
+        "A letter came yesterday."
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Де стоять дрібні слова",
+     "paragraphs": [
+      "Often, always, just, also перед основним дієсловом: I often see her. Very much, a lot, well після додатка: I like it a lot. Час на краю речення, а не всередині."
+     ],
+     "examples": [
+      [
+       "I really love this song.",
+       "Я справді люблю цю пісню."
+      ],
+      [
+       "She speaks Polish very well.",
+       "Вона дуже добре говорить польською."
+      ]
+     ]
+    },
+    {
+     "title": "Коли місць або часів кілька",
+     "paragraphs": [
+      "Від меншого до більшого: at a café in Lviv, at ten on Monday. Про час теж спершу точніше."
+     ],
+     "examples": [
+      [
+       "We met at a small hotel in Rome.",
+       "Ми зустрілися в маленькому готелі в Римі."
+      ],
+      [
+       "The meeting is at ten on Monday.",
+       "Нарада в понеділок о десятій."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I yesterday saw him.",
+     "I saw him yesterday.",
+     "Час не ставлять між підметом і дієсловом."
+    ],
+    [
+     "I like very much tea.",
+     "I like tea very much.",
+     "Дієслово й додаток стоять поруч."
+    ],
+    [
+     "She every day goes to the gym.",
+     "She goes to the gym every day.",
+     "Every day стоїть на краю речення."
+    ]
+   ]
   },
   {
    "title": "Want to go, enjoy going: дієслово після дієслова",
@@ -17879,7 +24689,122 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "arrow-right",
+      "title": "want to go",
+      "note": "далі буде",
+      "items": [
+       "want to go",
+       "decide to stay",
+       "hope to see"
+      ]
+     },
+     {
+      "icon": "refresh",
+      "title": "enjoy going",
+      "note": "уже роблю або робив",
+      "items": [
+       "enjoy cooking",
+       "finish eating",
+       "stop smoking"
+      ]
+     }
+    ],
+    "caption": "To часто дивиться вперед, -ing на те, що вже є."
+   },
+   "more": [
+    {
+     "title": "Як запам'ятати",
+     "paragraphs": [
+      "Після to дія ще попереду: want, plan, hope, promise, decide. Після -ing дія вже триває або знайома: enjoy, finish, stop, keep. Правило не залізне, але допомагає вгадати."
+     ],
+     "table": {
+      "head": [
+       "+ to",
+       "+ -ing"
+      ],
+      "rows": [
+       [
+        "agree to help",
+        "suggest going"
+       ],
+       [
+        "offer to pay",
+        "avoid driving"
+       ],
+       [
+        "learn to swim",
+        "practice speaking"
+       ],
+       [
+        "refuse to answer",
+        "give up smoking"
+       ],
+       [
+        "seem to know",
+        "can't stand waiting"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Заперечення між дієсловами",
+     "paragraphs": [
+      "Not стоїть перед другим дієсловом: I decided not to go. She promised not to tell. I enjoy not working."
+     ],
+     "examples": [
+      [
+       "Try not to laugh.",
+       "Постарайся не сміятися."
+      ],
+      [
+       "He decided not to buy it.",
+       "Він вирішив не купувати."
+      ]
+     ]
+    },
+    {
+     "title": "Дієслова зовсім без to",
+     "paragraphs": [
+      "Після can, will, must, should, let, make to не ставлять: You should rest. Let me see. This song makes me cry."
+     ],
+     "examples": [
+      [
+       "Let me think.",
+       "Дай подумати."
+      ],
+      [
+       "My dad let us stay up late.",
+       "Тато дозволив нам довго не лягати."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I enjoy to read.",
+     "I enjoy reading.",
+     "Після enjoy потрібне -ing."
+    ],
+    [
+     "I want going home.",
+     "I want to go home.",
+     "Після want потрібне to."
+    ],
+    [
+     "She's good at to draw.",
+     "She's good at drawing.",
+     "Після прийменника -ing."
+    ]
+   ]
   },
   {
    "title": "To і for: для чого",
@@ -18205,7 +25130,109 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "walk",
+      "title": "to + дієслово",
+      "note": "мета: що зробити",
+      "items": [
+       "I came to help.",
+       "to buy milk",
+       "to see you"
+      ]
+     },
+     {
+      "icon": "gift",
+      "title": "for + іменник",
+      "note": "мета: заради чого",
+      "items": [
+       "I came for help.",
+       "for milk",
+       "for lunch"
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Розмовні й офіційні способи",
+     "paragraphs": [
+      "У розмові досить to. Офіційніше so as to та in order to. Мету з «не» кажуть лише так: in order not to, so as not to."
+     ],
+     "examples": [
+      [
+       "I'm calling to ask about the room.",
+       "Я телефоную, щоб запитати про кімнату."
+      ],
+      [
+       "We left early in order not to be late.",
+       "Ми вийшли раніше, щоб не спізнитися."
+      ]
+     ]
+    },
+    {
+     "title": "«Щоб» із двома людьми",
+     "paragraphs": [
+      "Якщо другу дію виконує інша людина, to не годиться, потрібне so that: I'll write it down so that you remember («щоб ти пам'ятав»)."
+     ],
+     "table": {
+      "head": [
+       "Той самий виконавець",
+       "Інший виконавець"
+      ],
+      "rows": [
+       [
+        "I stopped to rest.",
+        "I stopped so that she could rest."
+       ],
+       [
+        "He called to say sorry.",
+        "He called so that we wouldn't worry."
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "For з часом",
+     "paragraphs": [
+      "For означає ще й «на, протягом»: for two hours («дві години»), for a week («на тиждень»). Там це не про мету."
+     ],
+     "examples": [
+      [
+       "What do you use this for?",
+       "Для чого ти це використовуєш?"
+      ],
+      [
+       "It's a box for keeping letters.",
+       "Це скринька для листів."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I came for to see you.",
+     "I came to see you.",
+     "Перед дієсловом лише to."
+    ],
+    [
+     "I went to the store for buy eggs.",
+     "I went to the store to buy eggs.",
+     "Мета з дієсловом передається через to."
+    ],
+    [
+     "I study English that I travel.",
+     "I study English to travel.",
+     "«Щоб» тут не перекладають словом that."
+    ]
+   ]
   },
   {
    "title": "Make чи do: обидва «робити»",
@@ -18523,7 +25550,115 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "cake",
+      "title": "make",
+      "note": "створити, спричинити",
+      "items": [
+       "make a cake",
+       "make a plan",
+       "make noise"
+      ]
+     },
+     {
+      "icon": "list-check",
+      "title": "do",
+      "note": "виконати роботу",
+      "items": [
+       "do homework",
+       "do the dishes",
+       "do sports"
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Перевірка результатом",
+     "paragraphs": [
+      "Після дії щось з'явилося, чого можна торкнутися чи що можна почути? Тоді make. Це була справа, завдання, обов'язок? Тоді do."
+     ],
+     "table": {
+      "head": [
+       "make",
+       "do"
+      ],
+      "rows": [
+       [
+        "make a sandwich",
+        "do the cooking"
+       ],
+       [
+        "make a decision",
+        "do your job"
+       ],
+       [
+        "make an appointment",
+        "do your hair"
+       ],
+       [
+        "make an effort",
+        "do a good job"
+       ],
+       [
+        "make a difference",
+        "do damage"
+       ],
+       [
+        "make sure",
+        "do without"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Make + людина",
+     "paragraphs": [
+      "Make someone + прикметник або дієслово без to: «зробити когось якимось», «змусити»: You make me happy. The film made her cry."
+     ],
+     "examples": [
+      [
+       "This hat makes me look old.",
+       "У цьому капелюсі я маю старий вигляд."
+      ],
+      [
+       "Spicy food makes me thirsty.",
+       "Від гострої їжі мені хочеться пити."
+      ]
+     ]
+    },
+    {
+     "title": "Вислови з пасткою",
+     "paragraphs": [
+      "«Робити фото» take a photo, «робити перерву» take a break, «робити вправи» do exercises, «робити висновок» draw a conclusion. Кожен вислів учіть цілим."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I did a mistake.",
+     "I made a mistake.",
+     "Помилку «створюють»: make."
+    ],
+    [
+     "I must make my homework.",
+     "I must do my homework.",
+     "Завдання виконують: do."
+    ],
+    [
+     "What are you making tonight?",
+     "What are you doing tonight?",
+     "Про плани питають з do. Making питає, що ти готуєш чи майструєш."
+    ]
+   ]
   },
   {
    "title": "Дієслово get: отримати, стати, дістатися",
@@ -18839,7 +25974,158 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "gift",
+      "text": "get a letter",
+      "note": "отримати"
+     },
+     {
+      "icon": "zzz",
+      "text": "get tired",
+      "note": "стати"
+     },
+     {
+      "icon": "home",
+      "text": "get home",
+      "note": "дістатися"
+     },
+     {
+      "icon": "bus",
+      "text": "get on the bus",
+      "note": "сісти в"
+     },
+     {
+      "icon": "coffee",
+      "text": "get some milk",
+      "note": "купити, принести"
+     },
+     {
+      "icon": "bulb",
+      "text": "I get it.",
+      "note": "зрозуміти"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Get + прикметник",
+     "paragraphs": [
+      "Там, де українською дієслово на -іти чи -ся (старіти, розсердитися), англійською часто get + прикметник."
+     ],
+     "table": {
+      "head": [
+       "Англійською",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "get old",
+        "старіти"
+       ],
+       [
+        "get angry",
+        "розсердитися"
+       ],
+       [
+        "get lost",
+        "заблукати"
+       ],
+       [
+        "get dressed",
+        "одягтися"
+       ],
+       [
+        "get better",
+        "одужувати"
+       ],
+       [
+        "get used to",
+        "звикати"
+       ],
+       [
+        "get divorced",
+        "розлучитися"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Get + частка",
+     "table": {
+      "head": [
+       "Вислів",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "get up",
+        "уставати"
+       ],
+       [
+        "get on, get off",
+        "сісти, вийти (автобус, поїзд)"
+       ],
+       [
+        "get in, get out of",
+        "сісти, вийти (авто)"
+       ],
+       [
+        "get back",
+        "повернутися"
+       ],
+       [
+        "get along with",
+        "ладнати з"
+       ],
+       [
+        "get together",
+        "зібратися"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "What time do you get up?",
+       "О котрій ти встаєш?"
+      ],
+      [
+       "Let's get together on Sunday.",
+       "Зберімося в неділю."
+      ],
+      [
+       "I get along well with my boss.",
+       "Я добре ладнаю з начальником."
+      ]
+     ]
+    },
+    {
+     "title": "Де get недоречне",
+     "paragraphs": [
+      "Get розмовне слово. У діловому листі краще receive (отримати), become (стати), arrive (прибути), obtain (здобути)."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I got to home late.",
+     "I got home late.",
+     "Перед home немає to."
+    ],
+    [
+     "She got wet the hair.",
+     "She got her hair wet.",
+     "Спершу річ, потім прикметник."
+    ],
+    [
+     "Get off the car!",
+     "Get out of the car!",
+     "Про авто кажуть get out of."
+    ]
+   ]
   },
   {
    "title": "How long does it take? Скільки часу це займає",
@@ -19053,7 +26339,135 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "It",
+        "підмет"
+       ],
+       [
+        "takes",
+        "займає",
+        true
+       ],
+       [
+        "me",
+        "у мене"
+       ],
+       [
+        "an hour",
+        "скільки"
+       ],
+       [
+        "to cook",
+        "що"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "How long",
+        "скільки",
+        true
+       ],
+       [
+        "does it take",
+        ""
+       ],
+       [
+        "to get there?",
+        ""
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "У всіх часах",
+     "table": {
+      "head": [
+       "Час",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "тепер",
+        "It takes ten minutes."
+       ],
+       [
+        "минуле",
+        "It took ten minutes."
+       ],
+       [
+        "майбутнє",
+        "It will take ten minutes."
+       ],
+       [
+        "щойно",
+        "It has taken ages!"
+       ]
+      ],
+      "lang_columns": [
+       1
+      ]
+     }
+    },
+    {
+     "title": "Чим відрізняється від last",
+     "paragraphs": [
+      "Take про час, який ви мусите витратити. Last про те, скільки щось триває саме: The film lasts two hours. The trip takes two hours."
+     ],
+     "examples": [
+      [
+       "How long does the concert last?",
+       "Скільки триває концерт?"
+      ],
+      [
+       "How long does it take to bake it?",
+       "Скільки часу треба, щоб це спекти?"
+      ]
+     ]
+    },
+    {
+     "title": "Корисні вислови",
+     "paragraphs": [
+      "Take your time («не поспішай»), It won't take long («це недовго»), It takes time («на це потрібен час»), It took me a while («мені знадобився якийсь час»)."
+     ],
+     "examples": [
+      [
+       "Take your time, there's no hurry.",
+       "Не поспішай, часу досить."
+      ],
+      [
+       "It won't take long, I promise.",
+       "Обіцяю, це недовго."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I need two hours for go there.",
+     "It takes me two hours to get there.",
+     "Найприродніше сказати через it takes."
+    ],
+    [
+     "How long time does it take?",
+     "How long does it take?",
+     "Слово time тут зайве."
+    ],
+    [
+     "It takes to me an hour.",
+     "It takes me an hour.",
+     "Перед людиною немає to."
+    ]
+   ]
   },
   {
    "title": "Who, which, that: людина, яка; річ, яка",
@@ -19406,7 +26820,140 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "the man",
+        "чоловік"
+       ],
+       [
+        "who",
+        "який",
+        true
+       ],
+       [
+        "lives here",
+        "тут живе"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "the bus",
+        "автобус"
+       ],
+       [
+        "that",
+        "який",
+        true
+       ],
+       [
+        "goes downtown",
+        "їде в центр"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "the film",
+        "фільм"
+       ],
+       [
+        "(that)",
+        "який",
+        true
+       ],
+       [
+        "we saw",
+        "ми бачили"
+       ]
+      ]
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Коли слово можна викинути",
+     "paragraphs": [
+      "Гляньте, що стоїть після who або that. Якщо дієслово, лишайте: the girl who called. Якщо новий підмет (I, we, she), можна викинути: the girl (that) I met."
+     ],
+     "table": {
+      "head": [
+       "Не можна пропустити",
+       "Можна пропустити"
+      ],
+      "rows": [
+       [
+        "the dog that barks",
+        "the dog (that) we saw"
+       ],
+       [
+        "people who smoke",
+        "people (who) I know"
+       ],
+       [
+        "a shop which sells tea",
+        "the tea (which) I bought"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Рід і число не важать",
+     "paragraphs": [
+      "Українською «який, яка, яке, які», англійською who для будь-якої людини чи людей: the woman who, the men who. Не кажіть which про людей."
+     ],
+     "examples": [
+      [
+       "Do you know anyone who speaks Greek?",
+       "Ти знаєш когось, хто говорить грецькою?"
+      ],
+      [
+       "The keys that were here are gone.",
+       "Ключі, що були тут, зникли."
+      ]
+     ]
+    },
+    {
+     "title": "Прийменник у кінці",
+     "paragraphs": [
+      "«Люди, з якими я працюю» the people I work with. «Крісло, на якому я сидів» the chair I was sitting on. Прийменник лишається після дієслова."
+     ],
+     "examples": [
+      [
+       "This is the song I told you about.",
+       "Це та пісня, про яку я тобі казав."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "the man which works here",
+     "the man who works here",
+     "Про людей who або that."
+    ],
+    [
+     "the book that I read it",
+     "the book that I read",
+     "It зайве, бо that уже означає книжку."
+    ],
+    [
+     "the woman called is my aunt",
+     "the woman who called is my aunt",
+     "Перед дієсловом who пропускати не можна."
+    ]
+   ]
   },
   {
    "title": "Прийменники руху: to, into, across, through",
@@ -19801,7 +27348,142 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "place",
+    "items": [
+     {
+      "where": "into",
+      "text": "into the box",
+      "note": "усередину"
+     },
+     {
+      "where": "out",
+      "text": "out of the box",
+      "note": "назовні"
+     },
+     {
+      "where": "through",
+      "text": "through the tunnel",
+      "note": "крізь"
+     },
+     {
+      "where": "across",
+      "text": "across the road",
+      "note": "на інший бік"
+     },
+     {
+      "where": "along",
+      "text": "along the wall",
+      "note": "уздовж"
+     },
+     {
+      "where": "around",
+      "text": "around the box",
+      "note": "навколо"
+     },
+     {
+      "where": "up",
+      "text": "up the hill",
+      "note": "угору"
+     },
+     {
+      "where": "down",
+      "text": "down the hill",
+      "note": "униз"
+     }
+    ]
+   },
+   "more": [
+    {
+     "title": "Де чи куди",
+     "paragraphs": [
+      "Українською «в кімнаті» і «в кімнату» розрізняє відмінок. Англійською це роблять прийменники: in the room (де), into the room (куди). Так само on і onto, at і to."
+     ],
+     "table": {
+      "head": [
+       "Де",
+       "Куди",
+       "Звідки"
+      ],
+      "rows": [
+       [
+        "in the car",
+        "into the car",
+        "out of the car"
+       ],
+       [
+        "on the roof",
+        "onto the roof",
+        "off the roof"
+       ],
+       [
+        "at school",
+        "to school",
+        "from school"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "title": "Across чи through",
+     "paragraphs": [
+      "Across про плоске: вулиця, річка, поле, підлога. Through про те, що оточує з усіх боків: ліс, тунель, натовп, вікно."
+     ],
+     "examples": [
+      [
+       "They walked across the field.",
+       "Вони перейшли поле."
+      ],
+      [
+       "The train goes through a long tunnel.",
+       "Поїзд їде крізь довгий тунель."
+      ],
+      [
+       "Light came through the window.",
+       "Крізь вікно йшло світло."
+      ]
+     ]
+    },
+    {
+     "title": "Пояснюємо дорогу",
+     "paragraphs": [
+      "Go along this street, go past the bank, turn left at the lights, go over the bridge. Цього набору досить, щоб довести когось до музею."
+     ],
+     "examples": [
+      [
+       "Go past the church and turn right.",
+       "Пройдіть повз церкву й поверніть праворуч."
+      ],
+      [
+       "Go over the bridge.",
+       "Перейдіть мостом."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "I went to home.",
+     "I went home.",
+     "Перед home прийменника немає."
+    ],
+    [
+     "We arrived to London.",
+     "We arrived in London.",
+     "З arrive вживають in або at, не to."
+    ],
+    [
+     "He walked through the street.",
+     "He walked across the street.",
+     "Вулицю переходять з боку на бік: across."
+    ]
+   ]
   },
   {
    "title": "Числа, дати й порядок: first, May 3rd, in 1995",
@@ -20174,7 +27856,132 @@
       ]
      }
     ]
-   }
+   },
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "number-1",
+      "text": "1st",
+      "note": "first, перший"
+     },
+     {
+      "icon": "number-2",
+      "text": "2nd",
+      "note": "second, другий"
+     },
+     {
+      "icon": "number-3",
+      "text": "3rd",
+      "note": "third, третій"
+     },
+     {
+      "icon": "number-4",
+      "text": "4th",
+      "note": "fourth, четвертий"
+     },
+     {
+      "icon": "number-5",
+      "text": "5th",
+      "note": "fifth, п'ятий"
+     },
+     {
+      "icon": "number-6",
+      "text": "6th",
+      "note": "sixth, шостий"
+     }
+    ],
+    "caption": "Скорочення бере дві останні літери слова."
+   },
+   "more": [
+    {
+     "title": "Великі числа",
+     "paragraphs": [
+      "Hundred, thousand, million після числа без -s: three hundred, two million. Тисячі відділяють комою, а дробову частину крапкою, навпаки, ніж у нас: 1,500 це півтори тисячі, 1.5 це півтора."
+     ],
+     "table": {
+      "head": [
+       "Пишемо",
+       "Читаємо"
+      ],
+      "rows": [
+       [
+        "250",
+        "two hundred fifty"
+       ],
+       [
+        "1,500",
+        "one thousand five hundred"
+       ],
+       [
+        "3.14",
+        "three point one four"
+       ],
+       [
+        "50%",
+        "fifty percent"
+       ],
+       [
+        "1/2, 1/4",
+        "a half, a quarter"
+       ]
+      ],
+      "lang_columns": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "title": "Телефон, ціни, поверхи",
+     "paragraphs": [
+      "Номер телефону читають по одній цифрі, а нуль часто кажуть як oh: 501 five oh one. Ціна $4.99 four ninety-nine. В Америці first floor наземний поверх, у Британії він другий за нашою лічбою."
+     ],
+     "examples": [
+      [
+       "My number is five five five, oh one two three.",
+       "Мій номер 555-0123."
+      ],
+      [
+       "It costs three ninety-five.",
+       "Це коштує три дев'яносто п'ять."
+      ]
+     ]
+    },
+    {
+     "title": "Дні народження й століття",
+     "paragraphs": [
+      "When is your birthday? It's on June 12th. Століття: 2026 рік це the twenty-first century. Десятиліття: the 1990s, the nineties."
+     ],
+     "examples": [
+      [
+       "She was born on May 3, 1998.",
+       "Вона народилася 3 травня 1998 року."
+      ],
+      [
+       "This house is from the 18th century.",
+       "Цей будинок із вісімнадцятого століття."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "two millions people",
+     "two million people",
+     "Після числа без -s."
+    ],
+    [
+     "on 5 of May",
+     "on May 5",
+     "Кажуть on May fifth, а пишуть on May 5."
+    ],
+    [
+     "the twenty-one century",
+     "the twenty-first century",
+     "Століття рахують порядковим числом."
+    ]
+   ]
   },
   {
    "title": "Present Perfect: минуле, пов'язане з теперішнім",

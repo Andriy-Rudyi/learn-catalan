@@ -196,6 +196,21 @@ class SectionTests(AppTestCase):
                             self.check_picture(item['picture'], content, name)
         self.assertGreater(count, 50)
 
+    def test_english_grammar_in_detail(self):
+        """The English grammar of A1 and A2 is explained in detail, in Ukrainian
+        for now: the other languages do not show the Ukrainian parts."""
+        lessons = [item for item in content_of('en')['grammar'] if item['level'] in ('A1', 'A2')]
+        for item in lessons:
+            self.assertIn('picture', item, item['title'])
+            self.assertGreaterEqual(len(item['more']), 2, item['title'])
+            self.assertGreaterEqual(len(item['mistakes']), 2, item['title'])
+        page = self.client.get('/english/grammar/1?lang=uk').get_data(as_text=True)
+        self.assertIn('lesson-picture', page)
+        self.assertIn(lessons[0]['more'][0]['title'], page)
+        page = self.client.get('/english/grammar/1?lang=es').get_data(as_text=True)
+        self.assertNotIn('lesson-picture', page)
+        self.assertNotIn(lessons[0]['more'][0]['title'], page)
+
     def check_parts(self, item, name):
         for section in item.get('more', ()):
             self.assertTrue(section['title'], name)
