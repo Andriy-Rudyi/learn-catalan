@@ -1,7 +1,8 @@
 // What differs between the languages one can learn here.
 //   rows:     the letters of its keyboard
 //   accents:  a letter whose accent does not count, and what it is typed as
-//   articles: of the genders its nouns have, in the order of the buttons
+//   articles: of the genders its nouns have, in the order of the buttons (in
+//             Ukrainian, "my")
 export const LEARNED = {
   ca: {
     rows: ['qwertyuiop', 'asdfghjklç', 'zxcvbnm'], accents: ['à', 'a'], articles: { m: 'el', f: 'la' },
@@ -16,4 +17,7 @@ export const LEARNED = {
     rows: ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnm'], articles: { m: 'der', f: 'die', n: 'das' },
   },
   en: { rows: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'] },
+  uk: {
+    rows: ['йцукенгшщзхї', 'фівапролджє', 'ячсмитьбю'], articles: { m: 'мій', f: 'моя', n: 'моє' },
+  },
 };
