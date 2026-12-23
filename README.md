@@ -576,8 +576,26 @@ clickable. A click shows:
   go back through. The word before decides whether noun or verb readings
   come first (“les obres” / “ells obren”).
 
+If the word belongs to an expression of the dictionary, the expression comes
+first and is marked in the text, also when it is inflected: *mala* in
+“sempre tenia mala llet” shows *tenir mala llet*, *d'una* in “arran d'una
+baralla” shows *arran de* (`flaskblog/reader/phrases.py`).
+
+Several words selected together (mouse, touch, or Shift and the arrows; up
+to 300 characters) are translated as a whole (`/text/phrase?q=`): from the
+dictionary when the selection is an expression, from the translator's
+memory when people have translated exactly that text, otherwise word by
+word with the translator's engine, with the expressions kept whole and
+listed below. Word by word is marked as approximate: verbs stay in the
+infinitive. Nothing is sent to an outside service. The reading section, the
+translator and the `/text` and reading pages of the other languages do the
+same; those languages use their section's dictionary
+(`flaskblog/langsites/phrases.py`), in the interface language when it has at
+least 60% of the words, otherwise in the language that has the most.
+
 The text and its history stay in the visitor's browser. The page asks the
-server one word at a time (`/text/word?w=&prev=`). Verb forms come from
+server one word at a time (`/text/word?w=&prev=&before=&after=`; the last
+two are the words around it). Verb forms come from
 the conjugator's own data (verbecc with this project's corrections): the
 forms of the verbs that start with the same three letters are built when
 first needed, and forms that start differently from their infinitive
