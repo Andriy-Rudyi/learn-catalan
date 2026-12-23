@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.tgcloud/
+# The repository ignores every lib/; this one is code.
+!tgcloud/lib/

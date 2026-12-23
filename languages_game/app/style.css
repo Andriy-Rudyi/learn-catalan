@@ -1,0 +1,182 @@
+/* Colours follow Telegram's theme; outside Telegram, the device's. */
+:root {
+  color-scheme: light dark;
+  --bg: var(--tg-theme-secondary-bg-color, #f1f3f6);
+  --card: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #16202c);
+  --muted: var(--tg-theme-subtitle-text-color, #5c6875);
+  --accent: var(--tg-theme-button-color, #1f6fd1);
+  --on-accent: var(--tg-theme-button-text-color, #ffffff);
+  --line: color-mix(in srgb, var(--text) 16%, transparent);
+  --soft: color-mix(in srgb, var(--text) 8%, transparent);
+  --right: #2e7d4a;
+  --near: #96690a;
+  --none: #66707b;
+  --wrong: #c0392b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--tg-theme-secondary-bg-color, #10161d);
+    --card: var(--tg-theme-bg-color, #1a232d);
+    --text: var(--tg-theme-text-color, #eef2f6);
+    --muted: var(--tg-theme-subtitle-text-color, #a0acb8);
+    --accent: var(--tg-theme-button-color, #3b82d9);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior: none;
+}
+#app {
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+  margin: 0 auto;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: 22px; line-height: 1.2; }
+h2 { font-size: 19px; line-height: 1.25; }
+button, select { font: inherit; color: inherit; }
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: var(--soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active { transform: scale(.97); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.main { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.note { color: var(--muted); font-size: 15px; }
+.centre { text-align: center; }
+.link { background: none; color: var(--accent); padding: 8px; align-self: center; }
+
+/* Menu */
+.title { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.title select { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 8px; font-size: 14px; }
+.streak { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 15px; color: var(--muted); }
+.streak b { color: var(--text); }
+.card { background: var(--card); border-radius: 18px; }
+.daily { padding: 20px; display: grid; gap: 10px; justify-items: start; }
+.daily .main { width: 100%; padding: 14px; margin-top: 4px; }
+.sample { display: flex; gap: 5px; }
+.sample .cell { width: 34px; font-size: 18px; border-radius: 8px; }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); }
+.levels button { display: grid; padding: 8px 2px; background: none; border-radius: 11px; line-height: 1.25; }
+.levels small { font-size: 12px; color: var(--muted); }
+.levels [aria-pressed=true], .levels [aria-pressed=true] small { background: var(--accent); color: var(--on-accent); }
+.small { display: flex; align-items: center; gap: 14px; padding: 14px; text-align: left; }
+.icon { flex: none; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 14px; color: #fff; font-weight: 700; }
+.icon.gender { background: #a33b63; }
+.icon.order { background: #5a4fb0; letter-spacing: -1px; }
+.text { display: grid; }
+.text b { font-size: 17px; }
+.text small { font-size: 14px; color: var(--muted); }
+.text .best { color: var(--text); }
+.more { color: var(--accent); text-align: center; text-decoration: none; font-size: 15px; padding: 6px; }
+
+/* Every game */
+.top { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.top h1 { flex: 1; font-size: 20px; }
+.back { width: 44px; height: 44px; padding: 0 0 4px; font-size: 28px; line-height: 1; }
+.in-telegram .back { display: none; }
+.state { display: flex; align-items: center; gap: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.actions button { flex: 1 1 140px; padding: 14px; }
+.answer { background: var(--card); border-radius: 18px; padding: 20px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.answer .actions { margin-top: 8px; }
+.word { font-size: 34px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.example { font-size: 17px; margin-top: 4px; }
+.score { font-size: 60px; font-weight: 800; line-height: 1.1; }
+.words { list-style: none; padding: 4px 16px; background: var(--card); border-radius: 18px; margin-top: 8px; }
+.words li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.words li:last-child { border: 0; }
+.words span { color: var(--muted); font-size: 15px; }
+
+/* Word of the day */
+.grid { display: grid; gap: 6px; justify-content: center; margin: auto 0; }
+.line { display: flex; gap: 6px; }
+.cell {
+  width: min(56px, 15vw, 6.6vh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  font-size: 26px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cell.typed { border-color: var(--muted); }
+.cell.right, .cell.near, .cell.none, .key.right, .key.near, .key.none { color: #fff; border-color: transparent; }
+.right { background: var(--right); }
+.near { background: var(--near); }
+.cell.none { background: var(--none); }
+.key.none { background: color-mix(in srgb, var(--none) 45%, transparent); color: var(--muted); }
+.new .cell { animation: turn .35s both; }
+.new .cell:nth-child(2) { animation-delay: .08s; }
+.new .cell:nth-child(3) { animation-delay: .16s; }
+.new .cell:nth-child(4) { animation-delay: .24s; }
+.new .cell:nth-child(5) { animation-delay: .32s; }
+@keyframes turn { from { transform: rotateX(90deg); } }
+.hint { text-align: center; padding: 8px; font-weight: 600; }
+.keyboard { display: grid; gap: 7px; margin: 0 -10px; }
+.keyboard div { display: flex; justify-content: center; gap: 5px; }
+.key { flex: 1 1 0; max-width: 44px; height: min(52px, 7.6vh); padding: 0; border-radius: 8px; font-size: 19px; text-transform: uppercase; background: var(--card); }
+.key.wide { flex-grow: 1.6; max-width: 70px; background: var(--soft); }
+.key.right { background: var(--right); }
+.key.near { background: var(--near); }
+
+/* El or la? */
+.clock { min-width: 48px; text-align: center; padding: 6px 10px; border-radius: 10px; background: var(--card); }
+.points { min-width: 48px; text-align: center; padding: 6px 10px; border-radius: 10px; background: var(--right); color: #fff; }
+.noun { flex: 1; min-height: 200px; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; background: var(--card); border-radius: 18px; padding: 20px; }
+.noun.wrong { box-shadow: inset 0 0 0 3px var(--wrong); }
+.articles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.article { display: grid; color: #fff; padding: 20px 8px; border-radius: 18px; }
+.article b { font-size: 32px; line-height: 1.1; }
+.article.m { background: #23649e; }
+.article.f { background: #a33b63; }
+
+/* Build the sentence */
+.translation { font-size: 18px; font-weight: 600; }
+.sentence { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 8px; min-height: 124px; padding: 14px; border-radius: 18px; background: var(--card); }
+.pool { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile { padding: 10px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 18px; }
+.sentence .tile { background: var(--soft); border-color: transparent; }
+.sentence .given { padding-inline: 4px; background: none; }
+.sentence .tile.right { background: var(--right); color: #fff; }
+.sentence .tile.wrong { background: var(--wrong); color: #fff; }
+.tile.used { opacity: .25; }
+.end { font-size: 20px; font-weight: 700; }
+
+#message {
+  position: fixed;
+  left: 50%;
+  top: 14px;
+  transform: translate(-50%, -80px);
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--card);
+  font-size: 15px;
+  visibility: hidden;
+  transition: transform .2s, visibility .2s;
+}
+#message.shown { transform: translate(-50%, 0); visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
