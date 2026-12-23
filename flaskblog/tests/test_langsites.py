@@ -143,6 +143,19 @@ class SectionTests(AppTestCase):
         self.assertIn('href="/english/grammar/1"', lesson)  # the lesson before
         self.assertIn('href="/english/grammar/3"', lesson)  # and after
 
+    def check_exercises(self, item):
+        """The exercises of a lesson can be answered."""
+        self.assertTrue(item['exercises'], item['title'])
+        for block in item['exercises']:
+            self.assertTrue(block['instruction'], item['title'])
+            self.assertTrue(block['items'], item['title'])
+            for task in block['items']:
+                self.assertTrue(task['q'] and task['a'], (item['title'], task))
+                # An answer for every gap: "llegué, había".
+                gaps = task['q'].count('___')
+                if gaps > 1:
+                    self.assertEqual(gaps, len(task['a'].split(', ')), (item['title'], task))
+
     def test_spanish_grammar_from_a1_to_c2(self):
         """The Spanish grammar goes from A1 to C2 in order, every lesson with
         examples or a table and with exercises that can be answered."""
@@ -156,15 +169,7 @@ class SectionTests(AppTestCase):
             table = item.get('table')
             if table:
                 self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, item['title'])
-            for block in item['exercises']:
-                self.assertTrue(block['instruction'], item['title'])
-                self.assertTrue(block['items'], item['title'])
-                for task in block['items']:
-                    self.assertTrue(task['q'] and task['a'], (item['title'], task))
-                    # An answer for every gap: "llegué, había".
-                    gaps = task['q'].count('___')
-                    if gaps > 1:
-                        self.assertEqual(gaps, len(task['a'].split(', ')), (item['title'], task))
+            self.check_exercises(item)
         for number in range(1, len(lessons) + 1):
             self.assertEqual(200, self.client.get('/spanish/grammar/{}'.format(number)).status_code, number)
 
@@ -286,7 +291,7 @@ class SectionTests(AppTestCase):
 
     def test_english_grammar_from_a1_to_b2(self):
         """Every English grammar lesson, A1 to B2, is explained in Ukrainian,
-        Catalan and Spanish with the same examples."""
+        Catalan and Spanish with the same examples and exercises."""
         from flaskblog.langsites import content
         from flaskblog.tests.test_i18n import cyrillic_snippets
         raw = content_of('en')['grammar']
@@ -299,6 +304,12 @@ class SectionTests(AppTestCase):
             versions = [shown[lang][n] for lang in ('uk', 'ca', 'es')]
             self.assertEqual(['uk', 'ca', 'es'], [item['explained_in'] for item in versions], name)
             self.assertEqual(1, len({tuple(pair[0] for pair in item['examples']) for item in versions}), name)
+            for item in versions:
+                self.check_exercises(item)
+            tasks = [[block['items'] for block in item['exercises']] for item in versions]
+            self.assertTrue(tasks[0] == tasks[1] == tasks[2], name)
+            for blocks in zip(*(item['exercises'] for item in versions)):  # only the instructions are translated
+                self.assertEqual(3, len({block['instruction'] for block in blocks}), name)
             if 'table' in raw[n]:
                 columns = raw[n]['table']['lang_columns']
                 words = {tuple(tuple(row[c] for c in columns) for row in item['table']['rows']) for item in versions}
