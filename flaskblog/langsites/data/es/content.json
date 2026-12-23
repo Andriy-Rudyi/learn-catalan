@@ -51416,6 +51416,48 @@
        "a": "me caigo"
       }
      ]
+    },
+    {
+     "instruction": "Газетний заголовок: перекажіть новину в розмові (pretérito perfecto).",
+     "items": [
+      {
+       "q": "Cierra la librería más antigua de la ciudad. → ___ la librería más antigua de la ciudad.",
+       "a": "Ha cerrado"
+      },
+      {
+       "q": "Los bomberos rescatan a un gato. → Los bomberos ___ a un gato.",
+       "a": "han rescatado"
+      },
+      {
+       "q": "Sube el precio del pan. → ___ el precio del pan.",
+       "a": "Ha subido"
+      },
+      {
+       "q": "Vuelven las cigüeñas. → ___ las cigüeñas.",
+       "a": "Han vuelto"
+      }
+     ]
+    },
+    {
+     "instruction": "Жвава розповідь: перекажіть спокійно, в imperfecto або indefinido.",
+     "items": [
+      {
+       "q": "Es de noche y no hay nadie. → ___ de noche y no ___ nadie.",
+       "a": "Era, había"
+      },
+      {
+       "q": "De pronto oigo un grito. → De pronto ___ un grito.",
+       "a": "oí"
+      },
+      {
+       "q": "Abro la puerta y veo a mi vecina. → ___ la puerta y ___ a mi vecina.",
+       "a": "Abrí, vi"
+      },
+      {
+       "q": "Lleva un loro en el hombro. → ___ un loro en el hombro.",
+       "a": "Llevaba"
+      }
+     ]
     }
    ],
    "more": [
@@ -51426,10 +51468,56 @@
      ]
     },
     {
-     "title": "Коли не варто",
+     "title": "Заголовки й підписи під фото",
      "paragraphs": [
-      "У звичайному повідомленні про вчорашнє потрібен минулий час: Ayer fui al médico. Теперішній пожвавлює лише розповідь, у якій уже ясно, коли все було."
+      "Свіжу новину газета подає в presente, а під знімком пише, що на ньому відбувається: подія вже минула, але на фото вона триває."
+     ],
+     "examples": [
+      [
+       "El Barça gana la final.",
+       "«Барса» виграє фінал. (заголовок)"
+      ],
+      [
+       "La reina inaugura el nuevo hospital.",
+       "Королева відкриває нову лікарню. (підпис під фото)"
+      ]
      ]
+    },
+    {
+     "title": "Що кажуть у розмові",
+     "paragraphs": [
+      "Теперішній про минуле живе переважно на письмі та в жвавій розповіді. У звичайній бесіді беруть минулі часи, і кожному вжитку відповідає свій.",
+      "Лише casi та por poco тримають presente і в розмові: Casi me atropella una moto «мене мало не збив мотоцикл»."
+     ],
+     "table": {
+      "head": [
+       "На письмі або жваво",
+       "У звичайній розмові",
+       "Який час"
+      ],
+      "rows": [
+       [
+        "Lorca nace en 1898.",
+        "Lorca nació en 1898.",
+        "indefinido: дата, факт"
+       ],
+       [
+        "Está todo en silencio y llueve.",
+        "Estaba todo en silencio y llovía.",
+        "imperfecto: тло, обставини"
+       ],
+       [
+        "Oigo un ruido y salgo.",
+        "Oí un ruido y salí.",
+        "indefinido: окремі дії"
+       ],
+       [
+        "Dimite el ministro.",
+        "Ha dimitido el ministro.",
+        "perfecto: свіжа новина"
+       ]
+      ]
+     }
     }
    ],
    "mistakes": [
