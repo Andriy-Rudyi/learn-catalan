@@ -1,5 +1,6 @@
 // The server part, with a stand-in for the platform's "sdk".
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { beforeEach, test } from 'node:test';
@@ -47,7 +48,9 @@ test('a private message gets a welcome in the language of the sender', async () 
   assert.equal(button.text, 'Грати');
   assert.match(button.web_app.url, /^https:\/\/app\d+\.tgcloud\.ai\/$/);
   const picture = new URL(params.photo).pathname;
-  assert.ok(readFileSync(new URL(`../dist${picture}`, import.meta.url)).length, 'the picture is published');
+  const content = readFileSync(new URL(`../dist${picture}`, import.meta.url));
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 8);
+  assert.equal(picture, `/pictures/welcome-${hash}.jpg`, 'a changed picture has a new name');
 });
 
 test('the link of a duel gets a button that opens the duel', async () => {

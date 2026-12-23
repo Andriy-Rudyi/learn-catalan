@@ -7,7 +7,8 @@ site (TEST_SITE), only for the editors, in a folder outside the code
 
 A big file arrives in pieces (shelf.html), each a request of its own, since
 the site takes no request over MAX_CONTENT_LENGTH; a broken upload goes on
-from where it stopped. A zip archive is unpacked on arrival.
+from where it stopped. A zip archive is unpacked on arrival. A PDF opens in
+the shelf's own reader (shelf_books.py).
 """
 
 import hashlib
@@ -23,10 +24,12 @@ from flask_admin import BaseView, expose
 from flask_login import current_user
 from flask_wtf.csrf import generate_csrf
 
+from flaskblog.admin import shelf_books
+from flaskblog.langsites import content
 from flaskblog.permissions import is_admin
 from flaskblog.vocabulary.forms import ActionForm
 
-AUDIO = ('.mp3', '.wav', '.m4a', '.ogg')
+AUDIO = shelf_books.AUDIO
 IMAGES = ('.jpg', '.jpeg', '.png')
 KINDS = ('.pdf',) + AUDIO + IMAGES
 MAX_SIZE = 1024 ** 3          # one uploaded file
@@ -88,6 +91,22 @@ def listing():
         if found:
             folders.append({'path': '' if path == '.' else path, 'files': found})
     return sorted(folders, key=lambda folder: _natural(folder['path']))
+
+
+def books(folders):
+    """The PDFs of the shelf to read: [{'path', 'title', 'folder'}], without
+    the answer keys, which open beside their books; the known ones first, by level."""
+    found = []
+    for folder in folders:
+        names = [file['name'] for file in folder['files']]
+        keys = {shelf_books.key_of(name, names) for name in names}
+        for file in folder['files']:
+            if _kind(file['name']) == '.pdf' and file['name'] not in keys:
+                book = shelf_books.recognise(file['name'])
+                found.append({'path': file['path'], 'folder': folder['path'],
+                              'title': book['title'] if book else os.path.splitext(file['name'])[0],
+                              'order': shelf_books.known().index(book) if book else len(shelf_books.known())})
+    return sorted(found, key=lambda each: each['order'])
 
 
 def _check_room(size):
@@ -183,6 +202,46 @@ def receive(name, folder, total, modified, offset, chunk):
         os.remove(part)
 
 
+def _pdf(path):
+    full = locate(path)
+    if full is None or not os.path.isfile(full) or _kind(full) != '.pdf':
+        abort(404)
+    return full
+
+
+def _reader(path, full, count):
+    """What shelf_book.html needs to know of the book at *path*."""
+    folder, name = path.rpartition('/')[::2]
+    names = sorted(os.listdir(os.path.dirname(full)))
+    book = shelf_books.recognise(name)
+    if book and book['pages'] != count:   # another edition: its pages are elsewhere
+        book = None
+    key = shelf_books.key_of(name, names)
+    key_path = '/'.join(filter(None, (folder, key))) if key else None
+    data = {'path': path, 'count': count, 'offset': 0, 'contents': [], 'tracks': [], 'answers': [],
+            'page_url': url_for('.page', path=path, number=0),
+            'key_url': url_for('.page', path=key_path, number=0) if key else None,
+            'key_count': shelf_books.page_count(locate(key_path)) if key else 0}
+    if not book:
+        return data
+    files = [file['path'] for each in listing()
+             if each['path'] == folder or not folder or each['path'].startswith(folder + '/')
+             for file in each['files']]
+    recordings = shelf_books.recordings(book, files)
+    lessons = content.load('fr', 'uk').get('grammar', ())
+    data.update(
+        offset=book['offset'],
+        contents=[{'title': title, 'page': page + book['offset'],
+                   'lessons': [{'title': lessons[number - 1]['title'],
+                                'url': url_for('langsites.lesson', slug='french', page='grammar', number=number)}
+                               for number in numbers]}
+                  for title, page, numbers in book['contents']],
+        tracks=[{'number': number, 'page': page + book['offset'], 'url': url_for('.file', path=recordings[number])}
+                for number, page in enumerate(book['tracks'], 1) if number in recordings],
+        answers=[[page + book['offset'], answers] for page, answers in book['answers']] if key else [])
+    return data
+
+
 class ShelfView(BaseView):
 
     def is_accessible(self):
@@ -193,8 +252,30 @@ class ShelfView(BaseView):
 
     @expose('/')
     def index(self):
-        return self.render('admin/shelf.html', folders=listing(), form=ActionForm(),
+        folders = listing()
+        return self.render('admin/shelf.html', folders=folders, books=books(folders), form=ActionForm(),
                            accept=','.join(KINDS + ('.zip',)))
+
+    @expose('/read/<path:path>')
+    def read(self, path):
+        full = _pdf(path)
+        count = shelf_books.page_count(full)
+        if not count:
+            flash('Цей PDF не відкривається: можливо, файл пошкоджений або з паролем.', 'warning')
+            return redirect(url_for('.index'))
+        book = shelf_books.recognise(os.path.basename(full))
+        return self.render('admin/shelf_book.html', reader=_reader(path, full, count),
+                           title=book['title'] if book else os.path.splitext(os.path.basename(full))[0])
+
+    @expose('/page/<int:number>/<path:path>')
+    def page(self, number, path):
+        size = 'cover' if request.args.get('size') == 'cover' else 'page'
+        picture = shelf_books.draw(_pdf(path), number, size, root())
+        if picture is None:
+            abort(404)
+        response = send_file(picture, mimetype='image/webp', conditional=True)
+        response.headers['Cache-Control'] = 'private, max-age=86400'
+        return response
 
     @expose('/upload', methods=['POST'])
     def upload(self):
@@ -225,6 +306,7 @@ class ShelfView(BaseView):
         if full is None:
             abort(404)
         shutil.rmtree(full) if os.path.isdir(full) else os.remove(full)
+        shelf_books.forget_pages(root())
         flash('Видалено.', 'success')
         return redirect(url_for('.index'))
 

@@ -18,7 +18,8 @@ from flaskblog.tests.helpers import AppTestCase
 BOOK = b'%PDF-1.4 a book under copyright'
 
 
-class ShelfTests(AppTestCase):
+class ShelfCase(AppTestCase):
+    """A test site with an empty shelf."""
 
     def setUp(self):
         self.folder = tempfile.mkdtemp()
@@ -54,6 +55,9 @@ class ShelfTests(AppTestCase):
             for name, data in files.items():
                 bundle.writestr(name, data)
         return out.getvalue()
+
+
+class ShelfTests(ShelfCase):
 
     def test_editors_only(self):
         self.login_as(self.create_admin())

@@ -1034,7 +1034,7 @@ look (same templates' markup and CSS classes, the same word panel,
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
   French grammar goes from A1 to B2: 411 lessons, one topic to a lesson, in
-  Catalan and Spanish (18 of them in Ukrainian too), each with examples and
+  Ukrainian, Catalan and Spanish, each with examples and
   exercises, the same in every language but for their instructions. The same
   rule holds: only the choice of topics was checked against published grammars.
   Its course part has reviews, a final test of 20 questions for each level and
@@ -1209,6 +1209,19 @@ outside the code in `PRIVATE_FILES_DIR` (on the laptop
 `/srv/app/private-files`), so a deploy does not touch them. They are not
 backed up. Uploads go in pieces and continue after a break; one that would
 leave less than 20% of the disk free is refused.
+
+A PDF on the shelf opens in a reader (`/admin/shelf/read/<book>`,
+`flaskblog/admin/shelf_books.py`, `static/shelf-book.js`): the server draws
+the pages as pictures (pypdfium2), one when it is asked for, and keeps them in
+the hidden folder `.pages` of the shelf until the book is deleted. The reader
+remembers the page, shows one page or two, turns them by keys and swipes,
+keeps notes in the browser and opens "<Book> Corrigés.pdf" beside "<Book>.pdf".
+For the books named in `shelf_books.json` it also has the topics in Ukrainian,
+our own lessons for each, the recordings of the page and the page of the
+answers. That file holds page numbers and titles in our own words only; never
+put anything copied from a book into it. Its lesson numbers are the places of
+the lessons in the French grammar: a lesson added in the middle moves them
+(`test_shelf_books.py` notices).
 
 **Beta parts.** The translator, the /text page, the C1/C2 course and the
 sections of the other languages are still being tried out: without their
