@@ -50,6 +50,18 @@
     [
      "el día",
      "день"
+    ],
+    [
+     "La mano está fría.",
+     "Рука холодна."
+    ],
+    [
+     "Compro unas flores rojas.",
+     "Я купую кілька червоних квіток."
+    ],
+    [
+     "El mapa es viejo.",
+     "Мапа стара."
     ]
    ],
    "exercises": [
@@ -111,7 +123,94 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Як упізнати рід",
+     "paragraphs": [
+      "Українське слово підказує рід не завжди: «книжка» жіночого роду, а el libro чоловічого; «стіл» чоловічого, а la mesa жіночого. Середнього роду в іспанських іменників немає зовсім, тому «вікно» (la ventana) і «море» (el mar) теж мають один із двох родів.",
+      "Найпростіше вчити кожне нове слово разом з артиклем: не mesa, а la mesa. Тоді рід запам'ятається сам."
+     ]
+    },
+    {
+     "title": "Узгодження крок за кроком",
+     "paragraphs": [
+      "Візьміть іменник, наприклад casa. Він жіночого роду, отже артикль la або una. Прикметник blanco теж стає жіночим: blanca. У множині -s додають усі три слова."
+     ],
+     "table": {
+      "head": [
+       "Крок",
+       "Чоловічий рід",
+       "Жіночий рід"
+      ],
+      "rows": [
+       [
+        "однина",
+        "el coche blanco",
+        "la casa blanca"
+       ],
+       [
+        "множина",
+        "los coches blancos",
+        "las casas blancas"
+       ],
+       [
+        "один із багатьох",
+        "un coche blanco",
+        "una casa blanca"
+       ],
+       [
+        "кілька",
+        "unos coches blancos",
+        "unas casas blancas"
+       ]
+      ]
+     }
+    }
+   ],
+   "mistakes": [
+    [
+     "la mapa",
+     "el mapa",
+     "Слово закінчується на -a, але воно чоловічого роду."
+    ],
+    [
+     "el mano",
+     "la mano",
+     "Закінчення -o, а рід жіночий: la mano fría."
+    ],
+    [
+     "las casas blanca",
+     "las casas blancas",
+     "Прикметник теж переходить у множину."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "book",
+      "title": "el libro",
+      "note": "чоловічий рід",
+      "items": [
+       "un libro",
+       "los libros",
+       "unos libros nuevos"
+      ]
+     },
+     {
+      "icon": "home",
+      "title": "la casa",
+      "note": "жіночий рід",
+      "items": [
+       "una casa",
+       "las casas",
+       "unas casas nuevas"
+      ]
+     }
+    ],
+    "caption": "Артикль, іменник і прикметник завжди мають однаковий рід і число."
+   }
   },
   {
    "title": "Рід: люди та професії",
@@ -142,6 +241,14 @@
     [
      "Tu tío es una persona muy tranquila.",
      "Твій дядько дуже спокійна людина."
+    ],
+    [
+     "Mi hermana es taxista.",
+     "Моя сестра таксистка."
+    ],
+    [
+     "La profesora habla con el director.",
+     "Учителька розмовляє з директором."
     ]
    ],
    "exercises": [
@@ -190,7 +297,107 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чотири способи назвати жінку",
+     "paragraphs": [
+      "Перший: замінити -o на -a. Другий: додати -a до приголосної. Третій: змінити лише артикль, бо саме слово однакове для обох. Четвертий: узяти зовсім інше слово."
+     ],
+     "table": {
+      "head": [
+       "Спосіб",
+       "Він",
+       "Вона"
+      ],
+      "rows": [
+       [
+        "-o на -a",
+        "el cocinero",
+        "la cocinera"
+       ],
+       [
+        "додаємо -a",
+        "el pintor",
+        "la pintora"
+       ],
+       [
+        "лише артикль",
+        "el periodista",
+        "la periodista"
+       ],
+       [
+        "інше слово",
+        "el hombre",
+        "la mujer"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Коли рід слова не залежить від людини",
+     "paragraphs": [
+      "La persona, la víctima, la estrella завжди жіночого роду, навіть якщо йдеться про чоловіка. Прикметник узгоджується зі словом, а не з людиною."
+     ],
+     "examples": [
+      [
+       "Tu padre es una persona muy simpática.",
+       "Твій батько дуже приємна людина."
+      ],
+      [
+       "El bebé de Ana es una niña.",
+       "Немовля Ани дівчинка."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "el periodisto",
+     "el periodista",
+     "Слова на -ista не мають форми на -o."
+    ],
+    [
+     "Juan es un buen persona",
+     "Juan es una buena persona",
+     "Persona жіночого роду, про кого б не говорили."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user",
+      "text": "el vecino",
+      "note": "сусід"
+     },
+     {
+      "icon": "woman",
+      "text": "la vecina",
+      "note": "сусідка"
+     },
+     {
+      "icon": "palette",
+      "text": "el artista",
+      "note": "художник"
+     },
+     {
+      "icon": "brush",
+      "text": "la artista",
+      "note": "художниця"
+     },
+     {
+      "icon": "crown",
+      "text": "el rey",
+      "note": "король"
+     },
+     {
+      "icon": "diamond",
+      "text": "la reina",
+      "note": "королева"
+     }
+    ]
+   }
   },
   {
    "title": "Рід: закінчення предметів",
@@ -251,6 +458,14 @@
     [
      "Me duele la mano.",
      "У мене болить рука."
+    ],
+    [
+     "La canción es bonita.",
+     "Пісня гарна."
+    ],
+    [
+     "El garaje está cerrado.",
+     "Гараж зачинений."
     ]
    ],
    "exercises": [
@@ -287,7 +502,76 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому el problema",
+     "paragraphs": [
+      "Слова на -ma, які прийшли з грецької, чоловічого роду: el problema, el tema, el idioma, el programa, el sistema. Українські відповідники теж часто закінчуються на -ма, але «проблема» й «тема» в нас жіночого роду, тож тут легко помилитися. Звичайні іспанські слова на -ma залишаються жіночими: la cama, la crema, la forma."
+     ],
+     "examples": [
+      [
+       "Es un tema difícil.",
+       "Це складна тема."
+      ],
+      [
+       "La cama es cómoda.",
+       "Ліжко зручне."
+      ]
+     ]
+    },
+    {
+     "title": "Скорочені слова",
+     "paragraphs": [
+      "La foto це скорочення від la fotografía, la moto від la motocicleta. Тому вони жіночого роду, хоч і закінчуються на -o."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "la problema",
+     "el problema",
+     "Слово грецького походження на -ma: чоловічий рід."
+    ],
+    [
+     "el foto",
+     "la foto",
+     "Рід повного слова: la fotografía."
+    ],
+    [
+     "el ciudad",
+     "la ciudad",
+     "Усі слова на -dad жіночого роду."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle",
+      "title": "el",
+      "note": "часто чоловічий рід",
+      "items": [
+       "-o: el vaso",
+       "-aje: el viaje",
+       "-or: el color",
+       "-ma: el problema"
+      ]
+     },
+     {
+      "icon": "circle-dashed",
+      "title": "la",
+      "note": "часто жіночий рід",
+      "items": [
+       "-a: la mesa",
+       "-ción, -sión: la canción",
+       "-dad, -tad: la ciudad",
+       "-tud, -umbre: la costumbre"
+      ]
+     }
+    ],
+    "caption": "Дивіться на кінець слова: він підказує рід у більшості випадків."
+   }
   },
   {
    "title": "El gato, la gata; la jirafa: назви тварин",
@@ -352,6 +636,14 @@
     [
      "Es una rana macho.",
      "Це жаба-самець."
+    ],
+    [
+     "El perro de mi abuelo se llama Tino.",
+     "Собаку мого дідуся звати Тіно."
+    ],
+    [
+     "Las ranas viven cerca del agua.",
+     "Жаби живуть біля води."
     ]
    ],
    "exercises": [
@@ -396,7 +688,79 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Три групи назв",
+     "paragraphs": [
+      "Якщо тварина живе поруч із людиною, самця й самицю зазвичай називають по-різному. Диких і маленьких тварин рідко розрізняють, тож слово одне.",
+      "Артикль при macho та hembra не змінюється: la jirafa macho, хоч це й самець. Рід має слово jirafa, а не сама тварина."
+     ],
+     "examples": [
+      [
+       "La jirafa macho es muy alta.",
+       "Самець жирафа дуже високий."
+      ],
+      [
+       "El ratón hembra tiene cinco crías.",
+       "Самиця миші має п'ятеро малят."
+      ]
+     ]
+    },
+    {
+     "title": "Pez і pescado",
+     "paragraphs": [
+      "Живу рибу називають el pez, рибу як їжу el pescado. Так само розрізняють el cerdo (тварина або м'ясо) і la carne de cerdo (саме м'ясо)."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "el jirafa macho",
+     "la jirafa macho",
+     "Слово jirafa завжди жіночого роду."
+    ],
+    [
+     "el caballa",
+     "la yegua",
+     "Самицю коня називають окремим словом."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "cat",
+      "text": "el gato, la gata",
+      "note": "дві форми"
+     },
+     {
+      "icon": "dog",
+      "text": "el perro, la perra",
+      "note": "дві форми"
+     },
+     {
+      "icon": "horse",
+      "text": "el caballo, la yegua",
+      "note": "різні слова"
+     },
+     {
+      "icon": "fish",
+      "text": "el pez",
+      "note": "лише чоловічий рід"
+     },
+     {
+      "icon": "bird",
+      "text": "el pájaro",
+      "note": "лише чоловічий рід"
+     },
+     {
+      "icon": "turtle",
+      "text": "la tortuga",
+      "note": "лише жіночий рід"
+     }
+    ]
+   }
   },
   {
    "title": "Особові займенники: yo, tú, usted, vosotros",
@@ -462,6 +826,14 @@
     [
      "Tú siempre tienes razón.",
      "Ти завжди маєш рацію."
+    ],
+    [
+     "¿Vosotros sois de aquí?",
+     "Ви тутешні?"
+    ],
+    [
+     "Usted primero, por favor.",
+     "Спершу Ви, прошу."
     ]
    ],
    "exercises": [
@@ -502,7 +874,84 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Коли займенник потрібен",
+     "paragraphs": [
+      "Українською ми майже завжди кажемо «я живу», «ти знаєш». Іспанською закінчення дієслова вже показує особу, тому yo vivo у звичайній розмові звучить так, ніби ви себе виділяєте: «це я живу».",
+      "Займенник ставлять, коли порівнюють двох людей, коли відповідають на «хто?» або коли без нього незрозуміло: habla може стосуватися його, її чи Вас."
+     ],
+     "examples": [
+      [
+       "Yo soy de Lviv y ella es de Odesa.",
+       "Я зі Львова, а вона з Одеси."
+      ],
+      [
+       "¿Quién paga? Pago yo.",
+       "Хто платить? Плачу я."
+      ]
+     ]
+    },
+    {
+     "title": "Tú чи usted",
+     "paragraphs": [
+      "Tú кажуть друзям, родині, ровесникам, дітям і часто колегам. Usted доречне з незнайомою старшою людиною, у лікаря, в установі. В Іспанії на «ти» переходять швидше, ніж в Україні. У багатьох країнах Америки usted чути частіше."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Usted hablas muy bien",
+     "Usted habla muy bien",
+     "З usted дієслово стоїть у третій особі."
+    ],
+    [
+     "Él es caro (про стіл)",
+     "Es caro",
+     "Про речі займенник не вживають."
+    ],
+    [
+     "Yo y mi padre",
+     "Mi padre y yo",
+     "Себе називають останнім."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user",
+      "text": "yo",
+      "note": "я"
+     },
+     {
+      "icon": "user-heart",
+      "text": "tú",
+      "note": "ти"
+     },
+     {
+      "icon": "user-star",
+      "text": "usted",
+      "note": "Ви, одна людина"
+     },
+     {
+      "icon": "users",
+      "text": "nosotros, nosotras",
+      "note": "ми"
+     },
+     {
+      "icon": "friends",
+      "text": "vosotros, vosotras",
+      "note": "ви, друзі"
+     },
+     {
+      "icon": "users-group",
+      "text": "ustedes",
+      "note": "Ви, кілька людей"
+     }
+    ]
+   }
   },
   {
    "title": "Дієслово ser: хто, який, звідки",
@@ -566,6 +1015,14 @@
     [
      "¿De quién son estas botas?",
      "Чиї це чоботи?"
+    ],
+    [
+     "¿De dónde sois? Somos de Járkiv.",
+     "Звідки ви? Ми з Харкова."
+    ],
+    [
+     "La reunión es en el aula tres.",
+     "Збори в третій аудиторії."
     ]
    ],
    "exercises": [
@@ -602,7 +1059,84 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "В українській «є» пропускають, в іспанській ні",
+     "paragraphs": [
+      "Ми кажемо «Я студентка», «Він високий» без дієслова. Іспанською ser обов'язкове: Soy estudiante. Es alto. Якщо в українському реченні можна подумки вставити «є» і мова про те, хто або який це, майже завжди потрібне ser."
+     ],
+     "examples": [
+      [
+       "Mi madre es profesora.",
+       "Моя мама вчителька."
+      ],
+      [
+       "Los ejercicios son fáciles.",
+       "Вправи легкі."
+      ]
+     ]
+    },
+    {
+     "title": "Запитання й заперечення",
+     "paragraphs": [
+      "Щоб заперечити, поставте no перед дієсловом: No soy de aquí. Щоб запитати, змініть інтонацію або поставте дієслово на початок: ¿Es usted española?"
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Yo estudiante",
+     "Soy estudiante",
+     "Дієслово не можна пропустити."
+    ],
+    [
+     "Es las tres",
+     "Son las tres",
+     "Години від двох до дванадцяти мають множину."
+    ],
+    [
+     "Soy de médico",
+     "Soy médico",
+     "Професія йде без de й без артикля."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "id-badge-2",
+      "text": "Soy Olena.",
+      "note": "хто"
+     },
+     {
+      "icon": "briefcase",
+      "text": "Eres médico.",
+      "note": "професія"
+     },
+     {
+      "icon": "map-pin",
+      "text": "Somos de Kyiv.",
+      "note": "звідки"
+     },
+     {
+      "icon": "ruler-2",
+      "text": "La casa es grande.",
+      "note": "яка вона"
+     },
+     {
+      "icon": "clock",
+      "text": "Son las dos.",
+      "note": "котра година"
+     },
+     {
+      "icon": "key",
+      "text": "Es de Eva.",
+      "note": "чиє це"
+     }
+    ],
+    "caption": "Шість запитань, на які відповідає ser."
+   }
   },
   {
    "title": "Дієслово estar: де і в якому стані",
@@ -666,6 +1200,14 @@
     [
      "Hoy está de mal humor.",
      "Сьогодні він у поганому настрої."
+    ],
+    [
+     "Los platos están sucios.",
+     "Тарілки брудні."
+    ],
+    [
+     "Kyiv está en Ucrania.",
+     "Київ в Україні."
     ]
    ],
    "exercises": [
@@ -702,7 +1244,74 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Вимова й наголос",
+     "paragraphs": [
+      "В усіх формах, крім estamos, наголос падає на закінчення й у більшості з них позначений на письмі: estás, está, estáis, están. Без наголосу está перетворюється на esta «ця», а están на слово, якого немає."
+     ]
+    },
+    {
+     "title": "Відповідаємо на ¿Cómo estás?",
+     "paragraphs": [
+      "Найчастіше кажуть Bien, gracias, ¿y tú? Можна й точніше: muy bien, regular, mal, cansado, un poco nerviosa. Чоловік каже cansado, жінка cansada."
+     ],
+     "examples": [
+      [
+       "¿Qué tal estás? Estoy un poco cansada.",
+       "Як ти? Я трохи втомлена."
+      ],
+      [
+       "Estamos listos.",
+       "Ми готові."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Esta en casa",
+     "Está en casa",
+     "Esta без наголосу означає «ця»."
+    ],
+    [
+     "Ella está contento",
+     "Ella está contenta",
+     "Прикметник узгоджується з людиною."
+    ],
+    [
+     "Estoy en Madrid de",
+     "Estoy en Madrid",
+     "Місце називають з en, без інших прийменників."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "map-pin",
+      "text": "Estoy en casa.",
+      "note": "де я"
+     },
+     {
+      "icon": "mood-smile",
+      "text": "Estoy contento.",
+      "note": "настрій"
+     },
+     {
+      "icon": "mood-sick",
+      "text": "Está enferma.",
+      "note": "здоров'я"
+     },
+     {
+      "icon": "window",
+      "text": "La ventana está abierta.",
+      "note": "стан речі"
+     }
+    ],
+    "caption": "Estar каже, де хтось чи щось і в якому стані."
+   }
   },
   {
    "title": "Ser чи estar: порівняння",
@@ -728,6 +1337,14 @@
     [
      "Mi hermano es médico.",
      "Мій брат лікар."
+    ],
+    [
+     "Mi coche es rojo.",
+     "Моя машина червона."
+    ],
+    [
+     "Mi coche está en el garaje.",
+     "Моя машина в гаражі."
     ]
    ],
    "exercises": [
@@ -773,7 +1390,99 @@
      ]
     }
    ],
-   "summary": "Ви навчитеся обирати одне з двох дієслів «бути»."
+   "summary": "Ви навчитеся обирати одне з двох дієслів «бути».",
+   "more": [
+    {
+     "title": "Два запитання для вибору",
+     "paragraphs": [
+      "Запитайте себе: «хто або який?» чи «де або в якому стані?». На перше відповідає ser, на друге estar. Не думайте лише про «завжди» і «тимчасово»: Madrid está en España, хоч місто нікуди не дінеться, бо це запитання «де?»."
+     ]
+    },
+    {
+     "title": "Той самий прикметник, інший зміст",
+     "table": {
+      "head": [
+       "З ser",
+       "З estar"
+      ],
+      "rows": [
+       [
+        "Es guapo. Він гарний.",
+        "Está guapo. Сьогодні він гарно виглядає."
+       ],
+       [
+        "Es aburrido. Він нудний.",
+        "Está aburrido. Йому нудно."
+       ],
+       [
+        "Es listo. Він розумний.",
+        "Está listo. Він готовий."
+       ],
+       [
+        "Es malo. Він поганий.",
+        "Está malo. Він хворий."
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "La película es aburrida y yo estoy aburrido.",
+       "Фільм нудний, і мені нудно."
+      ]
+     ]
+    },
+    {
+     "title": "Подія і предмет",
+     "paragraphs": [
+      "Де стоїть предмет, каже estar: La mesa está en el salón. Де відбувається подія, каже ser: El concierto es en el parque."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Soy cansado",
+     "Estoy cansado",
+     "Втома це стан, а не риса."
+    ],
+    [
+     "Estoy ucraniana",
+     "Soy ucraniana",
+     "Національність це ознака."
+    ],
+    [
+     "El banco es en la plaza",
+     "El banco está en la plaza",
+     "На запитання «де?» про предмет відповідає estar."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "id-badge-2",
+      "title": "ser",
+      "note": "який він завжди; хто, звідки",
+      "items": [
+       "Soy alta.",
+       "Es médico.",
+       "Somos de Lviv.",
+       "Son las tres."
+      ]
+     },
+     {
+      "icon": "temperature",
+      "title": "estar",
+      "note": "де він; як він зараз",
+      "items": [
+       "Estoy en casa.",
+       "Está cansado.",
+       "La sopa está fría.",
+       "Estamos listos."
+      ]
+     }
+    ],
+    "caption": "Ser називає ознаку, estar описує стан або місце."
+   }
   },
   {
    "title": "Теперішній час правильних дієслів",
@@ -888,9 +1597,116 @@
     [
      "No comprendo la pregunta.",
      "Я не розумію запитання."
+    ],
+    [
+     "Mi abuela cocina muy bien.",
+     "Моя бабуся дуже добре готує."
+    ],
+    [
+     "¿Dónde vivís?",
+     "Де ви живете?"
     ]
    ],
-   "summary": "Ви навчитеся змінювати дієслова на -ar, -er та -ir."
+   "summary": "Ви навчитеся змінювати дієслова на -ar, -er та -ir.",
+   "more": [
+    {
+     "title": "Як це зробити",
+     "paragraphs": [
+      "Візьміть hablar. Відкиньте -ar: лишиться habl-. Додайте закінчення: hablo, hablas, habla. Так само працюють сотні дієслів: trabajar, estudiar, comprar, llamar; beber, leer, aprender; abrir, escribir, subir.",
+      "Упізнати особу допомагає кінець слова: -o це завжди «я», -s «ти», -mos «ми», -is «ви», -n «вони»."
+     ]
+    },
+    {
+     "title": "Коли вживаємо теперішній час",
+     "paragraphs": [
+      "Про те, що робимо зазвичай (Ceno a las nueve), що діється зараз (¿Qué lees?), і про домовлене найближче майбутнє (Mañana trabajo). Іспанський теперішній час часто відповідає нашому і «я їм», і «я завжди їм»."
+     ],
+     "examples": [
+      [
+       "Los domingos como con mis padres.",
+       "У неділю я обідаю з батьками."
+      ],
+      [
+       "Mañana viajamos a Toledo.",
+       "Завтра ми їдемо до Толедо."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Yo hablar español",
+     "Hablo español",
+     "Початкова форма не може бути присудком: потрібне закінчення."
+    ],
+    [
+     "Nosotros vivemos",
+     "Nosotros vivimos",
+     "Дієслова на -ir мають -imos."
+    ],
+    [
+     "Mi familia viven aquí",
+     "Mi familia vive aquí",
+     "Familia це однина."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "habl",
+        "корінь",
+        true
+       ],
+       [
+        "-o",
+        "yo"
+       ],
+       [
+        "hablo",
+        "я говорю"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "com",
+        "корінь",
+        true
+       ],
+       [
+        "-emos",
+        "nosotros"
+       ],
+       [
+        "comemos",
+        "ми їмо"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "viv",
+        "корінь",
+        true
+       ],
+       [
+        "-en",
+        "ellos"
+       ],
+       [
+        "viven",
+        "вони живуть"
+       ]
+      ]
+     }
+    ],
+    "caption": "Відкидаємо -ar, -er, -ir і додаємо закінчення особи."
+   }
   },
   {
    "title": "Утворення множини іменників та прикметників",
@@ -964,6 +1780,14 @@
     [
      "Los chicos altos juegan al fútbol.",
      "Високі хлопці грають у футбол."
+    ],
+    [
+     "Los domingos cierran las tiendas.",
+     "У неділю крамниці зачинені."
+    ],
+    [
+     "Los peces son grises.",
+     "Рибки сірі."
     ]
    ],
    "exercises": [
@@ -1008,7 +1832,104 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Наголос у множині",
+     "paragraphs": [
+      "Наголос залишається на тому самому складі. Тому знак наголосу інколи зникає (la canción, las canciones; el inglés, los ingleses), а інколи з'являється: el joven, los jóvenes; el examen, los exámenes."
+     ]
+    },
+    {
+     "title": "Слова на наголошене -í, -ú",
+     "paragraphs": [
+      "Вони зазвичай додають -es: marroquí, marroquíes. Поширені слова на -é, -á, -ó додають лише -s: el café, los cafés; el sofá, los sofás."
+     ],
+     "examples": [
+      [
+       "Tomamos dos cafés.",
+       "Ми п'ємо дві кави."
+      ],
+      [
+       "Hay dos sofás en el salón.",
+       "У вітальні два дивани."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "los lápizes",
+     "los lápices",
+     "Перед e пишемо c, а не z."
+    ],
+    [
+     "las cancións",
+     "las canciones",
+     "Після приголосної -es, і наголосу на письмі вже немає."
+    ],
+    [
+     "los lunés",
+     "los lunes",
+     "Дні тижня на -s у множині не змінюються."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "casa",
+        "голосна"
+       ],
+       [
+        "+ s",
+        "додаємо",
+        true
+       ],
+       [
+        "casas",
+        "будинки"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "papel",
+        "приголосна"
+       ],
+       [
+        "+ es",
+        "додаємо",
+        true
+       ],
+       [
+        "papeles",
+        "папери"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "lápiz",
+        "-z"
+       ],
+       [
+        "z на c + es",
+        "міняємо",
+        true
+       ],
+       [
+        "lápices",
+        "олівці"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Los padres, los hijos: він і вона разом",
@@ -1069,6 +1990,14 @@
     [
      "Los profesores de esta escuela son simpáticos.",
      "Учителі й учительки цієї школи приємні."
+    ],
+    [
+     "Mis tíos tienen tres hijos.",
+     "Мої дядько й тітка мають трьох дітей."
+    ],
+    [
+     "Los vecinos son muy amables.",
+     "Сусіди дуже люб'язні."
     ]
    ],
    "exercises": [
@@ -1097,7 +2026,70 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Як сказати точно",
+     "paragraphs": [
+      "Los hermanos може означати і «брати», і «брати й сестри». Якщо це важливо, уточніть: dos hermanos y una hermana. Запитання ¿Tienes hermanos? стосується всіх, тож дівчина, у якої є лише сестра, відповідає Sí, una hermana."
+     ],
+     "examples": [
+      [
+       "Tengo un hermano y dos hermanas.",
+       "У мене брат і дві сестри."
+      ]
+     ]
+    },
+    {
+     "title": "Коли самі жінки",
+     "paragraphs": [
+      "Якщо в групі лише жінки, вживають жіночу форму: las hijas, las profesoras, nosotras. Один чоловік у групі змінює форму на чоловічу."
+     ],
+     "examples": [
+      [
+       "Mis dos hijas son altas.",
+       "Обидві мої дочки високі."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Mis padres es altos",
+     "Mis padres son altos",
+     "Двоє людей: дієслово в множині."
+    ],
+    [
+     "los madres y padres",
+     "los padres",
+     "Одне слово вже означає маму й тата."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "users",
+      "text": "los padres",
+      "note": "мама й тато"
+     },
+     {
+      "icon": "mood-kid",
+      "text": "los hijos",
+      "note": "син і дочка, діти"
+     },
+     {
+      "icon": "friends",
+      "text": "los hermanos",
+      "note": "брат і сестра"
+     },
+     {
+      "icon": "heart-handshake",
+      "text": "los abuelos",
+      "note": "дідусь і бабуся"
+     }
+    ]
+   }
   },
   {
    "title": "Las gafas, los pantalones: слова в множині",
@@ -1144,6 +2136,14 @@
     [
      "Estos pantalones son muy cortos.",
      "Ці штани дуже короткі."
+    ],
+    [
+     "Las tijeras están en la cocina.",
+     "Ножиці на кухні."
+    ],
+    [
+     "Llevo gafas desde pequeña.",
+     "Я ношу окуляри змалку."
     ]
    ],
    "exercises": [
@@ -1172,7 +2172,69 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому це легко для нас",
+     "paragraphs": [
+      "Українською окуляри, ножиці, штани теж живуть лише в множині, тож тут мови збігаються. Різниця в тому, як рахувати: ми кажемо «двоє ножиць», а іспанська просто dos tijeras або dos pares de tijeras.",
+      "Слово unas із такими предметами означає «одні»: unas gafas це одні окуляри, а не «кілька»."
+     ]
+    },
+    {
+     "title": "Інші слова, що звичні в множині",
+     "paragraphs": [
+      "Las vacaciones «відпустка, канікули», los deberes «домашнє завдання», las afueras «околиці», los alrededores «довкілля міста»."
+     ],
+     "examples": [
+      [
+       "Las vacaciones empiezan en julio.",
+       "Канікули починаються в липні."
+      ],
+      [
+       "Vivimos en las afueras.",
+       "Ми живемо на околиці."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Mi gafa está rota",
+     "Mis gafas están rotas",
+     "Іменник, дієслово й прикметник стоять у множині."
+    ],
+    [
+     "un gafas",
+     "unas gafas",
+     "Одні окуляри: unas."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "eyeglass",
+      "text": "las gafas",
+      "note": "окуляри"
+     },
+     {
+      "icon": "scissors",
+      "text": "las tijeras",
+      "note": "ножиці"
+     },
+     {
+      "icon": "hanger",
+      "text": "los pantalones",
+      "note": "штани"
+     },
+     {
+      "icon": "headphones",
+      "text": "los auriculares",
+      "note": "навушники"
+     }
+    ]
+   }
   },
   {
    "title": "Hay: «є», «існує»",
@@ -1200,6 +2262,14 @@
     [
      "¿Hay algún médico aquí?",
      "Тут є лікар?"
+    ],
+    [
+     "En esta ciudad hay un museo muy bueno.",
+     "У цьому місті є дуже добрий музей."
+    ],
+    [
+     "¿Hay clase mañana?",
+     "Завтра є заняття?"
     ]
    ],
    "exercises": [
@@ -1232,7 +2302,105 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Порядок слів",
+     "paragraphs": [
+      "Українською кажемо «У кімнаті є стіл» і «Стіл є в кімнаті». Іспанською hay стоїть перед тим, про що мова: En la habitación hay una mesa або Hay una mesa en la habitación. Сказати Una mesa hay не можна."
+     ]
+    },
+    {
+     "title": "Немає",
+     "paragraphs": [
+      "«Немає» це no hay, без артикля: No hay pan. No hay entradas. Якщо кажуть «немає жодного», додають ningún, ninguna: No hay ningún problema."
+     ],
+     "examples": [
+      [
+       "No hay autobuses por la noche.",
+       "Уночі автобусів немає."
+      ],
+      [
+       "No hay ningún hotel aquí.",
+       "Тут немає жодного готелю."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Hay el gato en el jardín",
+     "Hay un gato en el jardín",
+     "Після hay немає el, la."
+    ],
+    [
+     "Hayan muchas personas",
+     "Hay muchas personas",
+     "Hay не змінюється у множині."
+    ],
+    [
+     "Es un banco por aquí",
+     "Hay un banco por aquí",
+     "«Є, існує» це hay, а не ser."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Hay",
+        "є",
+        true
+       ],
+       [
+        "un gato",
+        "одна річ"
+       ],
+       [
+        "en el jardín",
+        "де"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Hay",
+        "є",
+        true
+       ],
+       [
+        "tres sillas",
+        "кілька"
+       ],
+       [
+        "en la cocina",
+        "де"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "No hay",
+        "немає",
+        true
+       ],
+       [
+        "leche",
+        "без артикля"
+       ],
+       [
+        "en la nevera",
+        "де"
+       ]
+      ]
+     }
+    ],
+    "caption": "Одне слово на однину й множину."
+   }
   },
   {
    "title": "Hay чи estar: порівняння",
@@ -1272,6 +2440,10 @@
     [
      "¿Dónde está el baño?",
      "Де знаходиться туалет?"
+    ],
+    [
+     "Hay dos farmacias en esta calle; una está al lado del banco.",
+     "На цій вулиці дві аптеки, одна поруч із банком."
     ]
    ],
    "exercises": [
@@ -1316,7 +2488,103 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Підказка: погляньте на слово поруч",
+     "paragraphs": [
+      "Якщо поруч un, una, число, mucho, poco, algún або іменник без артикля, беріть hay. Якщо el, la, mi, tu, este або ім'я, беріть estar."
+     ],
+     "table": {
+      "head": [
+       "Поруч стоїть",
+       "Дієслово",
+       "Приклад"
+      ],
+      "rows": [
+       [
+        "un, una, dos",
+        "hay",
+        "Hay una silla libre."
+       ],
+       [
+        "mucho, poco",
+        "hay",
+        "Hay poca luz."
+       ],
+       [
+        "el, la, los, las",
+        "estar",
+        "La silla está rota."
+       ],
+       [
+        "mi, tu, este",
+        "estar",
+        "Mi bolso está aquí."
+       ],
+       [
+        "ім'я, назва",
+        "estar",
+        "Lviv está en el oeste."
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Розмова на вулиці",
+     "paragraphs": [
+      "Незнайома людина спершу питає, чи є таке взагалі, а потім де саме."
+     ],
+     "examples": [
+      [
+       "Perdone, ¿hay un supermercado cerca?",
+       "Перепрошую, чи є поблизу супермаркет?"
+      ],
+      [
+       "Sí, hay uno. Está en la calle Mayor.",
+       "Так, є один. Він на вулиці Майор."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Dónde hay el baño?",
+     "¿Dónde está el baño?",
+     "Означений артикль вимагає estar."
+    ],
+    [
+     "En la mesa están dos libros",
+     "En la mesa hay dos libros",
+     "Число без артикля вимагає hay."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "question-mark",
+      "title": "hay",
+      "note": "щось нове, ще невідоме",
+      "items": [
+       "Hay un banco aquí.",
+       "Hay tres mesas.",
+       "Hay mucha gente."
+      ]
+     },
+     {
+      "icon": "map-pin",
+      "title": "está, están",
+      "note": "відоме, шукаємо місце",
+      "items": [
+       "El banco está aquí.",
+       "Las mesas están fuera.",
+       "Ana está en casa."
+      ]
+     }
+    ],
+    "caption": "Hay відповідає на «що тут є?», estar на «де це?»."
+   }
   },
   {
    "title": "Неправильні дієслова в теперішньому часі: tener, ir, hacer",
@@ -1402,6 +2670,14 @@
     [
      "Haces un trabajo excelente.",
      "Ти робиш чудову роботу."
+    ],
+    [
+     "¿Qué haces los fines de semana?",
+     "Що ти робиш у вихідні?"
+    ],
+    [
+     "Mis hijos van al colegio a pie.",
+     "Мої діти ходять до школи пішки."
     ]
    ],
    "exercises": [
@@ -1442,7 +2718,76 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Tener: «у мене є»",
+     "paragraphs": [
+      "Українською ми кажемо «у мене є кіт», іспанською «я маю кота»: Tengo un gato. Той, у кого щось є, стає підметом. Прийменника немає."
+     ],
+     "examples": [
+      [
+       "Mi hermano tiene dos trabajos.",
+       "У мого брата дві роботи."
+      ]
+     ]
+    },
+    {
+     "title": "Ir: йти, їхати, їздити",
+     "paragraphs": [
+      "Одне дієслово на всі способи пересування: Voy a pie, Voy en coche. Куди саме, каже прийменник a: Voy a la farmacia. Зі словом el він зливається: Vamos al mercado."
+     ]
+    },
+    {
+     "title": "Hacer у готових виразах",
+     "paragraphs": [
+      "Hacer la cama «застелити ліжко», hacer deporte «займатися спортом», hacer la compra «купувати продукти», hacer una pregunta «поставити запитання», hacer una foto «сфотографувати»."
+     ],
+     "examples": [
+      [
+       "Hacemos la compra los sábados.",
+       "Ми купуємо продукти щосуботи."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Yo teno un perro",
+     "Tengo un perro",
+     "У формі yo з'являється g."
+    ],
+    [
+     "Voy en la playa",
+     "Voy a la playa",
+     "Напрямок показує a, а не en."
+    ],
+    [
+     "Haco los deberes",
+     "Hago los deberes",
+     "Форма yo: hago."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "hand-grab",
+      "text": "tengo",
+      "note": "я маю"
+     },
+     {
+      "icon": "walk",
+      "text": "voy",
+      "note": "я йду, їду"
+     },
+     {
+      "icon": "tools",
+      "text": "hago",
+      "note": "я роблю"
+     }
+    ]
+   }
   },
   {
    "title": "Tener: вік, голод, холод та інші вирази",
@@ -1474,6 +2819,14 @@
     [
      "¡Ten cuidado!",
      "Обережно!"
+    ],
+    [
+     "Mi hija tiene tres años.",
+     "Моїй доньці три роки."
+    ],
+    [
+     "¿Tenéis calor?",
+     "Вам жарко?"
     ]
    ],
    "exercises": [
@@ -1510,7 +2863,117 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому не ser і не estar",
+     "paragraphs": [
+      "Українською «мені холодно», «я голодний», «мені двадцять». Іспанською в усіх цих реченнях людина щось має: Tengo frío, Tengo hambre, Tengo veinte años. Слово años зазвичай називають: Tengo veinte años. Коротко, без нього, відповідають лише на запитання про вік: ¿Cuántos años tienes? Veinte."
+     ]
+    },
+    {
+     "title": "Холод: три дієслова",
+     "table": {
+      "head": [
+       "Про що",
+       "Іспанською",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "людина",
+        "Tengo frío.",
+        "Мені холодно."
+       ],
+       [
+        "річ",
+        "El té está frío.",
+        "Чай холодний."
+       ],
+       [
+        "погода",
+        "Hace frío.",
+        "Надворі холодно."
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Mucho чи mucha",
+     "paragraphs": [
+      "Hambre, sed, prisa, suerte, razón жіночого роду: mucha hambre, mucha sed. Frío, calor, sueño, miedo чоловічого: mucho sueño."
+     ],
+     "examples": [
+      [
+       "Tengo mucha prisa, lo siento.",
+       "Я дуже поспішаю, вибач."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Soy veinte años",
+     "Tengo veinte años",
+     "Вік називає tener."
+    ],
+    [
+     "Estoy muy hambre",
+     "Tengo mucha hambre",
+     "Hambre це іменник: tener і mucha."
+    ],
+    [
+     "Soy frío",
+     "Tengo frío",
+     "Ser frío означало б «бути холодною людиною»."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-look-down",
+      "text": "tener hambre",
+      "note": "бути голодним"
+     },
+     {
+      "icon": "glass",
+      "text": "tener sed",
+      "note": "хотіти пити"
+     },
+     {
+      "icon": "snowflake",
+      "text": "tener frío",
+      "note": "мерзнути"
+     },
+     {
+      "icon": "sun",
+      "text": "tener calor",
+      "note": "коли жарко"
+     },
+     {
+      "icon": "zzz",
+      "text": "tener sueño",
+      "note": "хотіти спати"
+     },
+     {
+      "icon": "ghost",
+      "text": "tener miedo",
+      "note": "боятися"
+     },
+     {
+      "icon": "run",
+      "text": "tener prisa",
+      "note": "поспішати"
+     },
+     {
+      "icon": "cake",
+      "text": "tener 20 años",
+      "note": "мати 20 років"
+     }
+    ],
+    "caption": "Іспанською голод, спрагу й роки «мають»."
+   }
   },
   {
    "title": "Дієслова зі зміною голосної в корені: e>ie, o>ue, e>i",
@@ -1594,6 +3057,18 @@
     [
      "Sirven la cena a las nueve.",
      "Вони подають вечерю о дев'ятій."
+    ],
+    [
+     "¿A qué hora empieza la película?",
+     "О котрій починається фільм?"
+    ],
+    [
+     "Duermo ocho horas.",
+     "Я сплю вісім годин."
+    ],
+    [
+     "¿Qué piensas?",
+     "Що ти думаєш?"
     ]
    ],
    "exercises": [
@@ -1634,7 +3109,142 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Правило черевика",
+     "paragraphs": [
+      "Якщо записати форми у два стовпчики (зліва yo, tú, él; справа nosotros, vosotros, ellos) й обвести ті, де корінь змінився, вийде обрис черевика. Чотири форми всередині мають новий корінь, дві зовні старий.",
+      "Причина в наголосі: у cierro він падає на корінь, у cerramos на закінчення."
+     ]
+    },
+    {
+     "title": "Найпотрібніші дієслова кожного типу",
+     "table": {
+      "head": [
+       "Зміна",
+       "Дієслова"
+      ],
+      "rows": [
+       [
+        "e на ie",
+        "querer, empezar, pensar, entender, preferir, cerrar"
+       ],
+       [
+        "o на ue",
+        "poder, dormir, volver, encontrar, costar, recordar"
+       ],
+       [
+        "e на i",
+        "pedir, servir, repetir, seguir, vestir"
+       ],
+       [
+        "u на ue",
+        "jugar"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "Quiero un helado.",
+       "Я хочу морозива."
+      ],
+      [
+       "Mis padres no recuerdan la dirección.",
+       "Мої батьки не пам'ятають адреси."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Nosotros puedemos",
+     "Nosotros podemos",
+     "Форма nosotros зберігає старий корінь."
+    ],
+    [
+     "Yo pedo un café",
+     "Yo pido un café",
+     "У pedir голосна e переходить на i."
+    ],
+    [
+     "El niño dorme",
+     "El niño duerme",
+     "Під наголосом o стає ue."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "cerrar",
+        "e на ie"
+       ],
+       [
+        "cierro",
+        "yo",
+        true
+       ],
+       [
+        "cierra",
+        "él",
+        true
+       ],
+       [
+        "cerramos",
+        "nosotros"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "poder",
+        "o на ue"
+       ],
+       [
+        "puedo",
+        "yo",
+        true
+       ],
+       [
+        "puede",
+        "él",
+        true
+       ],
+       [
+        "podemos",
+        "nosotros"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "pedir",
+        "e на i"
+       ],
+       [
+        "pido",
+        "yo",
+        true
+       ],
+       [
+        "pide",
+        "él",
+        true
+       ],
+       [
+        "pedimos",
+        "nosotros"
+       ]
+      ]
+     }
+    ],
+    "caption": "Корінь змінюється всюди, крім nosotros і vosotros."
+   }
   },
   {
    "title": "Дієслово gustar і подібні до нього",
@@ -1713,6 +3323,14 @@
     [
      "Les gusta comer aquí.",
      "Їм подобається їсти тут."
+    ],
+    [
+     "¿Te gustan los gatos?",
+     "Тобі подобаються коти?"
+    ],
+    [
+     "A mi padre le gusta cocinar.",
+     "Моєму татові подобається готувати."
     ]
    ],
    "exercises": [
@@ -1758,7 +3376,127 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Точно як в українській",
+     "paragraphs": [
+      "«Мені подобається кава» побудоване так само: «мені» (me), «подобається» (gusta), «кава» (el café). Тож не перекладайте з англійської «I like», а думайте українською.",
+      "Відмінність одна: після gusta іменник має артикль: Me gusta la música."
+     ]
+    },
+    {
+     "title": "A mí, a ti: коли їх додають",
+     "paragraphs": [
+      "Щоб виділити людину або порівняти смаки, додають a mí, a ti, a él, a Ana. Коротке слово me, te, le при цьому залишається."
+     ],
+     "examples": [
+      [
+       "A mí me gusta el té y a ti te gusta el café.",
+       "Мені подобається чай, а тобі кава."
+      ],
+      [
+       "A Marta no le gusta el frío.",
+       "Марті не подобається холод."
+      ]
+     ]
+    },
+    {
+     "title": "Інші дієслова з такою будовою",
+     "paragraphs": [
+      "Encantar «дуже подобатися», interesar «цікавити», doler «боліти», parecer «здаватися», importar «мати значення». З encantar слово mucho не вживають: воно вже сильне."
+     ],
+     "examples": [
+      [
+       "Me duelen los pies.",
+       "У мене болять ноги."
+      ],
+      [
+       "Nos encanta esta canción.",
+       "Ми обожнюємо цю пісню."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Yo gusto el café",
+     "Me gusta el café",
+     "Yo gusto означало б «я подобаюся»."
+    ],
+    [
+     "Me gusta los perros",
+     "Me gustan los perros",
+     "Собак багато: gustan."
+    ],
+    [
+     "Me gusta música",
+     "Me gusta la música",
+     "Потрібен артикль."
+    ],
+    [
+     "A Pedro gusta el fútbol",
+     "A Pedro le gusta el fútbol",
+     "Le не пропускають, навіть коли людину названо."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Me",
+        "кому"
+       ],
+       [
+        "gusta",
+        "одне",
+        true
+       ],
+       [
+        "el café",
+        "що подобається"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Me",
+        "кому"
+       ],
+       [
+        "gustan",
+        "багато",
+        true
+       ],
+       [
+        "los libros",
+        "що подобається"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Me",
+        "кому"
+       ],
+       [
+        "gusta",
+        "дія",
+        true
+       ],
+       [
+        "leer",
+        "що подобається"
+       ]
+      ]
+     }
+    ],
+    "caption": "Дієслово дивиться на те, що подобається, а не на людину."
+   }
   },
   {
    "title": "Un, una, unos, unas: неозначений артикль",
@@ -1785,6 +3523,14 @@
     [
      "Es un aula muy pequeña.",
      "Це дуже мала аудиторія."
+    ],
+    [
+     "Mi primo tiene un barco.",
+     "У мого двоюрідного брата є човен."
+    ],
+    [
+     "Quiero una botella de agua.",
+     "Я хочу пляшку води."
     ]
    ],
    "exercises": [
@@ -1817,7 +3563,69 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Коли українською ми нічого не кажемо",
+     "paragraphs": [
+      "Українська не має артиклів, тому учні часто їх пропускають. Спробуйте вставити «якийсь» або «один»: якщо речення зберігає зміст, потрібне un, una. «Я шукаю (якийсь) подарунок»: Busco un regalo."
+     ]
+    },
+    {
+     "title": "Чому un aula",
+     "paragraphs": [
+      "Una перед наголошеним a- важко вимовити, тому кажуть un: un aula, un águila, un hacha. Але слово лишається жіночим, і прикметник це показує: un aula pequeña. У множині все звично: unas aulas."
+     ],
+     "examples": [
+      [
+       "Hay un águila en la montaña.",
+       "У горах є орел."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "un mesa",
+     "una mesa",
+     "Mesa жіночого роду."
+    ],
+    [
+     "uno libro",
+     "un libro",
+     "Перед іменником чоловічого роду кажуть un, а не uno."
+    ],
+    [
+     "un aula pequeño",
+     "un aula pequeña",
+     "Рід жіночий, попри un."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "number-1",
+      "title": "un, una",
+      "note": "один, якийсь",
+      "items": [
+       "un vaso",
+       "una taza",
+       "un amigo"
+      ]
+     },
+     {
+      "icon": "stack-2",
+      "title": "unos, unas",
+      "note": "кілька, якісь",
+      "items": [
+       "unos vasos",
+       "unas tazas",
+       "unos amigos"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "El, la, los, las: означений артикль",
@@ -1879,6 +3687,14 @@
     [
      "El agua está helada.",
      "Вода крижана."
+    ],
+    [
+     "La luna está muy bonita hoy.",
+     "Місяць сьогодні дуже гарний."
+    ],
+    [
+     "El libro del profesor es azul.",
+     "Книжка вчителя синя."
     ]
    ],
    "exercises": [
@@ -1915,7 +3731,103 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Три причини поставити el або la",
+     "paragraphs": [
+      "Перша: річ одна на світі або одна тут (el sol, la cocina). Друга: про неї вже говорили. Третя: говоримо про все такого роду загалом (Me gusta el queso). Саме третю причину найчастіше забувають, бо українською кажемо просто «сир»."
+     ],
+     "examples": [
+      [
+       "Las abejas hacen miel.",
+       "Бджоли роблять мед."
+      ],
+      [
+       "La vida es corta.",
+       "Життя коротке."
+      ]
+     ]
+    },
+    {
+     "title": "З днями тижня й титулами",
+     "paragraphs": [
+      "El lunes «у понеділок», los lunes «щопонеділка». Перед señor, señora, profesor, коли говоримо про людину, теж артикль: El señor Ruiz no está. А коли звертаємося до неї, артикля немає: Buenos días, señor Ruiz."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Voy a el mercado",
+     "Voy al mercado",
+     "A та el зливаються завжди."
+    ],
+    [
+     "Me gusta queso",
+     "Me gusta el queso",
+     "Говоримо про сир загалом: артикль потрібен."
+    ],
+    [
+     "la agua fría",
+     "el agua fría",
+     "Перед наголошеним a- в однині el, але прикметник жіночий."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "a",
+        "куди"
+       ],
+       [
+        "+ el",
+        "артикль",
+        true
+       ],
+       [
+        "al parque",
+        "до парку"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "de",
+        "звідки, чий"
+       ],
+       [
+        "+ el",
+        "артикль",
+        true
+       ],
+       [
+        "del parque",
+        "з парку"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "a",
+        "куди"
+       ],
+       [
+        "+ la",
+        "не зливається"
+       ],
+       [
+        "a la playa",
+        "на пляж"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "El чи un: порівняння артиклів",
@@ -1960,6 +3872,10 @@
     [
      "Vamos al cine del centro.",
      "Ми йдемо в кінотеатр у центрі."
+    ],
+    [
+     "¿Tienes un bolígrafo? El mío no escribe.",
+     "Маєш ручку? Моя не пише."
     ]
    ],
    "exercises": [
@@ -1988,7 +3904,69 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Маленька історія",
+     "paragraphs": [
+      "Подивіться, як артикль змінюється, коли про предмет уже сказано. У першому реченні співрозмовник ще нічого не знає, у другому вже знає."
+     ],
+     "examples": [
+      [
+       "En la calle hay un coche rojo. El coche es de mi jefa.",
+       "На вулиці червона машина. Машина моєї начальниці."
+      ],
+      [
+       "Tengo un gato y un perro. El gato se llama Luna.",
+       "У мене є кіт і собака. Кота звати Луна."
+      ]
+     ]
+    },
+    {
+     "title": "Перевірка українською",
+     "paragraphs": [
+      "Якщо доречно «той самий, про який ми говоримо», ставте el. Якщо доречно «якийсь, один», ставте un. «Дай мені (ту) книжку»: Dame el libro. «Дай мені (якусь) книжку»: Dame un libro."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Cierra una puerta (двері в кімнаті одні)",
+     "Cierra la puerta",
+     "Зрозуміло, які двері: la."
+    ],
+    [
+     "Un sol sale temprano",
+     "El sol sale temprano",
+     "Сонце одне."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "question-mark",
+      "title": "un",
+      "note": "уперше, один із багатьох",
+      "items": [
+       "Veo un perro.",
+       "Busco un piso.",
+       "Hay una carta."
+      ]
+     },
+     {
+      "icon": "pointer",
+      "title": "el",
+      "note": "відоме нам обом",
+      "items": [
+       "El perro es de Ana.",
+       "El piso tiene balcón.",
+       "La carta es para ti."
+      ]
+     }
+    ],
+    "caption": "Спершу un, а коли річ уже знайома, el."
+   }
   },
   {
    "title": "Коли артикля немає",
@@ -2017,6 +3995,14 @@
     [
      "Vamos a clase en bici.",
      "Ми їдемо на заняття велосипедом."
+    ],
+    [
+     "Mi padre es taxista y mi madre es médica.",
+     "Мій тато таксист, а мама лікарка."
+    ],
+    [
+     "¿Tomas café por la mañana?",
+     "Ти п'єш каву зранку?"
     ]
    ],
    "exercises": [
@@ -2053,7 +4039,75 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Професія: з артиклем і без",
+     "paragraphs": [
+      "Soy cocinero просто називає роботу. Щойно з'являється опис, потрібне un: Soy un cocinero muy lento. Те саме з національністю: Es ucraniano, але Es un ucraniano muy alegre."
+     ]
+    },
+    {
+     "title": "Каву загалом чи трохи кави",
+     "paragraphs": [
+      "Після gustar артикль є, бо йдеться про каву взагалі: Me gusta el café. Після beber, comprar, comer його немає, бо беремо якусь кількість: Bebo café. Порівняйте ще: Compro pan (хліба) і Compro el pan (той хліб, який ми купуємо щодня)."
+     ],
+     "examples": [
+      [
+       "Me gusta el pescado, pero hoy como carne.",
+       "Мені подобається риба, але сьогодні я їм м'ясо."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Soy un médico",
+     "Soy médico",
+     "Просто професія, без опису."
+    ],
+    [
+     "Quiero un otro café",
+     "Quiero otro café",
+     "Перед otro немає un."
+    ],
+    [
+     "Voy en el tren al trabajo",
+     "Voy en tren al trabajo",
+     "Транспорт як спосіб пересування йде без артикля."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "briefcase",
+      "text": "Soy cocinero.",
+      "note": "професія"
+     },
+     {
+      "icon": "train",
+      "text": "en tren",
+      "note": "транспорт"
+     },
+     {
+      "icon": "home",
+      "text": "en casa",
+      "note": "сталий вислів"
+     },
+     {
+      "icon": "milk",
+      "text": "Compro leche.",
+      "note": "скільки, неважливо"
+     },
+     {
+      "icon": "repeat",
+      "text": "otro café",
+      "note": "після otro"
+     }
+    ],
+    "caption": "У цих випадках артикль не ставлять."
+   }
   },
   {
    "title": "Прикметник: рід, число, місце в реченні",
@@ -2123,6 +4177,14 @@
     [
      "Fue un gran actor.",
      "Він був видатним актором."
+    ],
+    [
+     "Mis zapatos nuevos son cómodos.",
+     "Мої нові черевики зручні."
+    ],
+    [
+     "Es una chica muy alegre.",
+     "Це дуже весела дівчина."
     ]
    ],
    "exercises": [
@@ -2167,7 +4229,132 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Порядок інший, ніж в українській",
+     "paragraphs": [
+      "Ми кажемо «біла сорочка», іспанською навпаки: una camisa blanca. Звикнути легше, якщо спершу називати предмет, а потім додавати, який він: una mesa... grande... de madera."
+     ]
+    },
+    {
+     "title": "Прикметники, що скорочуються",
+     "table": {
+      "head": [
+       "Повна форма",
+       "Перед чоловічим родом однини",
+       "Після іменника"
+      ],
+      "rows": [
+       [
+        "bueno",
+        "un buen libro",
+        "un libro bueno"
+       ],
+       [
+        "malo",
+        "un mal día",
+        "un día malo"
+       ],
+       [
+        "primero",
+        "el primer piso",
+        "el piso primero"
+       ],
+       [
+        "tercero",
+        "el tercer mes",
+        "el mes tercero"
+       ],
+       [
+        "grande",
+        "un gran amigo",
+        "un piso grande"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "Es una buena idea.",
+       "Це добра ідея."
+      ],
+      [
+       "El primer autobús sale a las seis.",
+       "Перший автобус вирушає о шостій."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "una blanca casa",
+     "una casa blanca",
+     "Колір стоїть після іменника."
+    ],
+    [
+     "un bueno amigo",
+     "un buen amigo",
+     "Перед чоловічим родом однини коротка форма."
+    ],
+    [
+     "una mujer hablador",
+     "una mujer habladora",
+     "Прикметники на -or у жіночому роді мають -a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "una casa",
+        "іменник"
+       ],
+       [
+        "blanca",
+        "який, після нього",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "un",
+        "артикль"
+       ],
+       [
+        "buen",
+        "коротка форма",
+        true
+       ],
+       [
+        "amigo",
+        "іменник"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "una",
+        "артикль"
+       ],
+       [
+        "gran",
+        "видатна",
+        true
+       ],
+       [
+        "escritora",
+        "іменник"
+       ]
+      ]
+     }
+    ],
+    "caption": "Зазвичай прикметник стоїть після іменника, а кілька коротких слів перед ним."
+   }
   },
   {
    "title": "Національності та мови: español, ucraniana",
@@ -2239,6 +4426,14 @@
     [
      "Me gusta la comida china.",
      "Мені подобається китайська їжа."
+    ],
+    [
+     "¿Hablas ucraniano?",
+     "Ти розмовляєш українською?"
+    ],
+    [
+     "Mi profesora es peruana.",
+     "Моя вчителька перуанка."
     ]
    ],
    "exercises": [
@@ -2292,7 +4487,77 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Розповідаємо про себе",
+     "paragraphs": [
+      "Три речі зручно сказати поспіль: звідки ви, хто за національністю і якими мовами говорите. Країна з великої літери, національність і мова з малої."
+     ],
+     "examples": [
+      [
+       "Soy de Ucrania.",
+       "Я з України."
+      ],
+      [
+       "Soy ucraniana y vivo en Barcelona.",
+       "Я українка й живу в Барселоні."
+      ],
+      [
+       "Hablo ucraniano, inglés y un poco de español.",
+       "Я розмовляю українською, англійською і трохи іспанською."
+      ]
+     ]
+    },
+    {
+     "title": "Артикль із мовами",
+     "paragraphs": [
+      "Після hablar та estudiar артикля немає: Estudio español. Коли мова є підметом або про неї щось кажуть, артикль потрібен: El español es bonito."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Soy de ucraniana",
+     "Soy ucraniana",
+     "Або soy ucraniana, або soy de Ucrania."
+    ],
+    [
+     "Hablo Español",
+     "Hablo español",
+     "Мови пишуть з малої літери."
+    ],
+    [
+     "una mujer inglésa",
+     "una mujer inglesa",
+     "У жіночому роді знак наголосу зникає."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "flag",
+      "text": "ucraniano, ucraniana",
+      "note": "-o на -a"
+     },
+     {
+      "icon": "flag-2",
+      "text": "español, española",
+      "note": "додаємо -a"
+     },
+     {
+      "icon": "flag-3",
+      "text": "francés, francesa",
+      "note": "знак наголосу зникає"
+     },
+     {
+      "icon": "world",
+      "text": "canadiense",
+      "note": "одна форма"
+     }
+    ]
+   }
   },
   {
    "title": "Вказівні слова: este, ese, aquel",
@@ -2375,6 +4640,10 @@
     [
      "Esta semana trabajo en casa.",
      "Цього тижня я працюю вдома."
+    ],
+    [
+     "Ese chico de la camisa verde es mi primo.",
+     "Той хлопець у зеленій сорочці мій двоюрідний брат."
     ]
    ],
    "exercises": [
@@ -2415,7 +4684,92 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Цей», «той» і ще один «той»",
+     "paragraphs": [
+      "Українська має два слова, іспанська три. Este відповідає нашому «цей». Українське «той» ділиться навпіл: ese про недалеке, aquel про далеке. Якщо сумніваєтеся між ними, беріть ese, воно частіше."
+     ],
+     "examples": [
+      [
+       "¿Me das ese vaso, por favor?",
+       "Подаси мені ту склянку, будь ласка?"
+      ]
+     ]
+    },
+    {
+     "title": "У крамниці",
+     "paragraphs": [
+      "Покупець показує на річ біля себе або біля продавця, і слово змінюється."
+     ],
+     "examples": [
+      [
+       "Quiero esta camiseta y esos pantalones de ahí.",
+       "Я хочу цю футболку й ті штани, що там."
+      ],
+      [
+       "¿Cuál? ¿Esta o aquella del fondo?",
+       "Яку? Цю чи ту, що в глибині?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "esto libro",
+     "este libro",
+     "Esto ніколи не стоїть перед іменником."
+    ],
+    [
+     "este mesa",
+     "esta mesa",
+     "Mesa жіночого роду."
+    ],
+    [
+     "¿Qué es este? (про невідому річ)",
+     "¿Qué es esto?",
+     "Про щось неназване кажуть esto."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "hand-finger",
+      "title": "este",
+      "note": "поруч зі мною: aquí",
+      "items": [
+       "este libro",
+       "esta mesa",
+       "estos libros",
+       "estas mesas"
+      ]
+     },
+     {
+      "icon": "hand-finger-right",
+      "title": "ese",
+      "note": "ближче до тебе: ahí",
+      "items": [
+       "ese libro",
+       "esa mesa",
+       "esos libros",
+       "esas mesas"
+      ]
+     },
+     {
+      "icon": "mountain",
+      "title": "aquel",
+      "note": "далеко від нас: allí",
+      "items": [
+       "aquel monte",
+       "aquella casa",
+       "aquellos montes",
+       "aquellas casas"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Mi, tu, su: присвійні слова перед іменником",
@@ -2442,6 +4796,14 @@
     [
      "Su hija estudia en Praga.",
      "Його (її, Ваша) донька вчиться в Празі."
+    ],
+    [
+     "Tus llaves están en la puerta.",
+     "Твої ключі у дверях."
+    ],
+    [
+     "Vuestra casa es muy acogedora.",
+     "Ваш дім дуже затишний."
     ]
    ],
    "exercises": [
@@ -2470,7 +4832,85 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "З чим узгоджується слово",
+     "paragraphs": [
+      "Дивіться на предмет, а не на власника. Один брат: mi hermano. Двоє братів: mis hermanos. Для mi, tu, su рід не важливий: mi casa, mi coche. Для nuestro і vuestro важливий: nuestro coche, nuestra casa."
+     ]
+    },
+    {
+     "title": "«Свій» іспанською",
+     "paragraphs": [
+      "Окремого слова «свій» немає: кожна особа має власне. «Я люблю свою роботу»: Me gusta mi trabajo. «Він живе зі своїми батьками»: Vive con sus padres."
+     ],
+     "examples": [
+      [
+       "Ana llama a su madre cada día.",
+       "Ана щодня телефонує своїй мамі."
+      ]
+     ]
+    },
+    {
+     "title": "Чиє su",
+     "paragraphs": [
+      "Su libro може бути його, її, їхньою або Вашою книжкою. Зазвичай усе зрозуміло з розмови. Якщо ні, скажіть el libro de ella, el libro de ustedes."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "mis casa",
+     "mi casa",
+     "Дім один: mi, навіть якщо в родині багато людей."
+    ],
+    [
+     "tú casa",
+     "tu casa",
+     "Tú з наголосом означає «ти», tu «твій»."
+    ],
+    [
+     "su padres",
+     "sus padres",
+     "Батьків двоє: sus."
+    ],
+    [
+     "Me duele mi cabeza",
+     "Me duele la cabeza",
+     "З частинами тіла артикль."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user",
+      "text": "mi, mis",
+      "note": "мій, моя, мої"
+     },
+     {
+      "icon": "user-heart",
+      "text": "tu, tus",
+      "note": "твій, твоя, твої"
+     },
+     {
+      "icon": "users",
+      "text": "su, sus",
+      "note": "його, її, їхній, Ваш"
+     },
+     {
+      "icon": "friends",
+      "text": "nuestro, nuestra",
+      "note": "наш, наша"
+     },
+     {
+      "icon": "users-group",
+      "text": "vuestro, vuestra",
+      "note": "ваш, ваша"
+     }
+    ]
+   }
   },
   {
    "title": "Mío, tuyo, suyo: повні присвійні форми",
@@ -2537,6 +4977,14 @@
     [
      "¿Es vuestra esta pelota?",
      "Цей м'яч ваш?"
+    ],
+    [
+     "Esa mochila es nuestra.",
+     "Той рюкзак наш."
+    ],
+    [
+     "¿Son tuyos estos guantes?",
+     "Ці рукавички твої?"
     ]
    ],
    "exercises": [
@@ -2573,7 +5021,107 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Коли яка форма",
+     "paragraphs": [
+      "Перед іменником коротка: mi perro. Після іменника, після ser або зовсім без іменника повна: El perro es mío. Українською «мій» в обох випадках однакове, тож зважайте на місце в реченні."
+     ]
+    },
+    {
+     "title": "El mío без іменника",
+     "paragraphs": [
+      "Щоб не повторювати слово, лишають артикль і повну форму. Артикль бере рід і число того предмета, про який мовиться."
+     ],
+     "table": {
+      "head": [
+       "Повністю",
+       "Коротко"
+      ],
+      "rows": [
+       [
+        "mi coche y tu coche",
+        "mi coche y el tuyo"
+       ],
+       [
+        "mi casa y su casa",
+        "mi casa y la suya"
+       ],
+       [
+        "mis hijos y vuestros hijos",
+        "mis hijos y los vuestros"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "Mi teléfono no funciona. ¿Me dejas el tuyo?",
+       "Мій телефон не працює. Даси мені свій?"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es mío libro",
+     "Es mi libro",
+     "Перед іменником коротка форма."
+    ],
+    [
+     "La casa es mi",
+     "La casa es mía",
+     "Після ser повна форма."
+    ],
+    [
+     "un amigo de mí",
+     "un amigo mío",
+     "«Мій друг, один із друзів» це un amigo mío."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "mi casa",
+        "коротка форма, перед"
+       ],
+       [
+        "=",
+        "те саме"
+       ],
+       [
+        "la casa",
+        "артикль"
+       ],
+       [
+        "mía",
+        "повна форма, після",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Mi café está frío",
+        "моя кава"
+       ],
+       [
+        "¿y",
+        "а"
+       ],
+       [
+        "el tuyo?",
+        "твоя, без іменника",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Числа від 0 до 100",
@@ -2600,6 +5148,14 @@
     [
      "Mi abuela tiene noventa años.",
      "Моїй бабусі дев'яносто років."
+    ],
+    [
+     "El autobús veintisiete va al centro.",
+     "Двадцять сьомий автобус їде в центр."
+    ],
+    [
+     "Son cuarenta y ocho euros.",
+     "Сорок вісім євро."
     ]
    ],
    "exercises": [
@@ -2742,6 +5298,94 @@
       "cien"
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Як запам'ятати",
+     "paragraphs": [
+      "Від 11 до 15 окремі слова: once, doce, trece, catorce, quince. Далі видно складові: dieciséis це diez y seis, veintidós це veinte y dos. Після тридцяти схема одна для всіх: десяток, y, одиниця.",
+      "Не плутайте sesenta (60) і setenta (70): перше має s, як seis, друге t, як siete."
+     ],
+     "examples": [
+      [
+       "Mi padre tiene sesenta años y mi abuela setenta.",
+       "Моєму татові шістдесят років, а бабусі сімдесят."
+      ]
+     ]
+    },
+    {
+     "title": "Uno перед іменником",
+     "paragraphs": [
+      "Uno втрачає -o перед чоловічим родом: un euro, veintiún euros, treinta y un euros. Перед жіночим стає una: veintiuna páginas."
+     ],
+     "examples": [
+      [
+       "Este mes tiene treinta y un días.",
+       "У цьому місяці тридцять один день."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "treinta uno",
+     "treinta y uno",
+     "Між десятками та одиницями стоїть y."
+    ],
+    [
+     "veinte y dos",
+     "veintidós",
+     "До тридцяти пишуть разом."
+    ],
+    [
+     "cuarenta y uno años",
+     "cuarenta y un años",
+     "Перед іменником uno скорочується."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "treinta",
+        "30"
+       ],
+       [
+        "y",
+        "i"
+       ],
+       [
+        "uno",
+        "1"
+       ],
+       [
+        "treinta y uno",
+        "31, три слова",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "veinti",
+        "20 і"
+       ],
+       [
+        "uno",
+        "1"
+       ],
+       [
+        "veintiuno",
+        "21, одне слово",
+        true
+       ]
+      ]
+     }
+    ],
+    "caption": "До 30 пишемо разом, після 30 окремо, з y посередині."
    }
   },
   {
@@ -2834,6 +5478,14 @@
     [
      "La ciudad tiene un millón de habitantes.",
      "У місті мільйон жителів."
+    ],
+    [
+     "Trescientas personas esperan en la calle.",
+     "Триста людей чекають на вулиці."
+    ],
+    [
+     "El coche cuesta quince mil euros.",
+     "Машина коштує п'ятнадцять тисяч євро."
     ]
    ],
    "exercises": [
@@ -2866,7 +5518,98 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Cien, ciento, cientos",
+     "paragraphs": [
+      "Cien це рівно сто або сто перед більшим словом: cien casas, cien mil. Ciento, коли далі йде менше число: ciento cinco. Cientos de означає «сотні»: cientos de turistas."
+     ]
+    },
+    {
+     "title": "Сотні мають рід",
+     "paragraphs": [
+      "Від 200 до 900 сотні узгоджуються з іменником, навіть якщо після них є ще число: doscientas cincuenta páginas, quinientos libros. Mil і millón роду не мають."
+     ],
+     "examples": [
+      [
+       "El libro tiene cuatrocientas páginas.",
+       "У книжці чотириста сторінок."
+      ]
+     ]
+    },
+    {
+     "title": "Роки",
+     "paragraphs": [
+      "Рік читають як одне велике число, не парами, як в англійській: 1984 це mil novecientos ochenta y cuatro."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "un mil euros",
+     "mil euros",
+     "Перед mil немає un."
+    ],
+    [
+     "cien veinte",
+     "ciento veinte",
+     "Перед меншим числом ciento."
+    ],
+    [
+     "dos millones euros",
+     "dos millones de euros",
+     "Після millón перед іменником потрібне de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "dos mil",
+        "2000"
+       ],
+       [
+        "quinientos",
+        "500"
+       ],
+       [
+        "treinta y dos",
+        "32"
+       ],
+       [
+        "2532",
+        "разом",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "mil",
+        "1000"
+       ],
+       [
+        "novecientos",
+        "900"
+       ],
+       [
+        "noventa y ocho",
+        "98"
+       ],
+       [
+        "1998",
+        "рік",
+        true
+       ]
+      ]
+     }
+    ],
+    "caption": "Читаємо зліва направо, y лише перед останньою цифрою."
+   }
   },
   {
    "title": "Tres con cincuenta: ціни, вага, номер телефону",
@@ -2920,6 +5663,14 @@
     [
      "Mido un metro setenta.",
      "Мій зріст метр сімдесят."
+    ],
+    [
+     "¿Cuánto cuestan las naranjas? A dos euros el kilo.",
+     "Скільки коштують апельсини? По два євро за кілограм."
+    ],
+    [
+     "El niño pesa doce kilos.",
+     "Дитина важить дванадцять кілограмів."
     ]
    ],
    "exercises": [
@@ -2948,7 +5699,84 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "У крамниці",
+     "paragraphs": [
+      "Про ціну питають ¿Cuánto es? (скільки за все), ¿Cuánto cuesta esto? (одна річ), ¿A cuánto están los tomates? (ціна, що змінюється щодня)."
+     ],
+     "examples": [
+      [
+       "¿Cuánto es todo? Son doce con ochenta.",
+       "Скільки за все? Дванадцять вісімдесят."
+      ],
+      [
+       "¿A cuánto están las fresas hoy?",
+       "Почім сьогодні полуниця?"
+      ]
+     ]
+    },
+    {
+     "title": "Кількість товару",
+     "paragraphs": [
+      "Після міри стоїть de: un kilo de arroz, medio litro de leche, cien gramos de queso, una docena de huevos. Перед medio немає un."
+     ],
+     "examples": [
+      [
+       "Quiero medio kilo de tomates.",
+       "Я хочу пів кіло помідорів."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "tres punto cinco",
+     "tres coma cinco",
+     "В Іспанії дробову частину відділяє кома."
+    ],
+    [
+     "un medio kilo",
+     "medio kilo",
+     "Medio не потребує артикля."
+    ],
+    [
+     "un kilo patatas",
+     "un kilo de patatas",
+     "Після міри de."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "tag",
+      "text": "2,50 €",
+      "note": "dos con cincuenta"
+     },
+     {
+      "icon": "weight",
+      "text": "1,5 kg",
+      "note": "un kilo y medio"
+     },
+     {
+      "icon": "ruler-2",
+      "text": "1,70 m",
+      "note": "un metro setenta"
+     },
+     {
+      "icon": "phone",
+      "text": "612 34...",
+      "note": "seis uno dos..."
+     },
+     {
+      "icon": "percentage",
+      "text": "0,5 %",
+      "note": "cero coma cinco"
+     }
+    ]
+   }
   },
   {
    "title": "Котра година",
@@ -3006,6 +5834,14 @@
     [
      "¿A qué hora cierra la tienda?",
      "О котрій зачиняється крамниця?"
+    ],
+    [
+     "La clase empieza a las nueve y cuarto.",
+     "Заняття починається чверть на десяту."
+    ],
+    [
+     "Son las once de la noche.",
+     "Одинадцята вечора."
     ]
    ],
    "exercises": [
@@ -3038,7 +5874,74 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Пастка: «пів на п'яту»",
+     "paragraphs": [
+      "Українською 4:30 це «пів на п'яту», ми називаємо годину, яка настане. Іспанською називають ту, що вже минула: las cuatro y media. Те саме з чвертю: 4:15 «чверть на п'яту», а іспанською las cuatro y cuarto. Лише після половини мови сходяться: «за десять п'ята», las cinco menos diez."
+     ]
+    },
+    {
+     "title": "Котра година і о котрій",
+     "paragraphs": [
+      "Для часу зараз потрібне ser: Son las dos. Для часу події прийменник a: a las dos. Не змішуйте їх."
+     ],
+     "examples": [
+      [
+       "¿Qué hora es? Son casi las tres.",
+       "Котра година? Майже третя."
+      ],
+      [
+       "¿A qué hora comes? A las dos y media.",
+       "О котрій ти обідаєш? О пів на третю."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Son las cinco y media (про 4:30)",
+     "Son las cuatro y media",
+     "Беремо годину, яка вже минула."
+    ],
+    [
+     "Es las dos",
+     "Son las dos",
+     "Однина лише з la una."
+    ],
+    [
+     "La película es las ocho",
+     "La película es a las ocho",
+     "«О восьмій»: a las ocho."
+    ]
+   ],
+   "picture": {
+    "type": "clock",
+    "items": [
+     {
+      "time": "1:00",
+      "text": "Es la una.",
+      "note": "рівно перша"
+     },
+     {
+      "time": "4:15",
+      "text": "las cuatro y cuarto",
+      "note": "чверть на п'яту"
+     },
+     {
+      "time": "4:30",
+      "text": "las cuatro y media",
+      "note": "пів на п'яту"
+     },
+     {
+      "time": "4:45",
+      "text": "las cinco menos cuarto",
+      "note": "за чверть п'ята"
+     }
+    ],
+    "caption": "До половини y, після половини menos і вже наступна година."
+   }
   },
   {
    "title": "Дні тижня, місяці, дати",
@@ -3065,6 +5968,14 @@
     [
      "En febrero hace frío.",
      "У лютому холодно."
+    ],
+    [
+     "El viernes vamos al teatro.",
+     "У п'ятницю ми йдемо в театр."
+    ],
+    [
+     "Nací el tres de marzo de 1995.",
+     "Я народилася третього березня 1995 року."
     ]
    ],
    "exercises": [
@@ -3106,7 +6017,75 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«У» перед днями не перекладаємо",
+     "paragraphs": [
+      "Українською «у вівторок», «у суботи». Іспанською лише артикль: el martes, los sábados. Прийменник en з днем тижня буде помилкою. А з місяцем en якраз потрібне: en julio."
+     ]
+    },
+    {
+     "title": "Число місяця",
+     "paragraphs": [
+      "Дата складається з числа, de, місяця, de, року: el ocho de enero de 2026. Число звичайне (ocho), а не «восьме». Лише для першого можна сказати primero."
+     ],
+     "examples": [
+      [
+       "¿Qué fecha es hoy? Es doce de octubre.",
+       "Яке сьогодні число? Дванадцяте жовтня."
+      ]
+     ]
+    },
+    {
+     "title": "Коротко про календар",
+     "paragraphs": [
+      "Тиждень починається з понеділка, як і в нас. «Вихідні» це el fin de semana, «будні» los días laborables, «свято» un día festivo."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "en lunes",
+     "el lunes",
+     "Перед днем тижня лише артикль."
+    ],
+    [
+     "el Lunes, en Mayo",
+     "el lunes, en mayo",
+     "Дні й місяці з малої літери."
+    ],
+    [
+     "el quinto de mayo",
+     "el cinco de mayo",
+     "У даті звичайне число."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "calendar-event",
+      "text": "el lunes",
+      "note": "у понеділок"
+     },
+     {
+      "icon": "calendar-repeat",
+      "text": "los lunes",
+      "note": "щопонеділка"
+     },
+     {
+      "icon": "calendar-month",
+      "text": "en mayo",
+      "note": "у травні"
+     },
+     {
+      "icon": "cake",
+      "text": "el 5 de mayo",
+      "note": "п'ятого травня"
+     }
+    ]
+   }
   },
   {
    "title": "¿Vives aquí? ¿Dónde trabaja Ana?: як поставити запитання",
@@ -3158,6 +6137,14 @@
     [
      "Vivís cerca, ¿verdad?",
      "Ви живете близько, правда?"
+    ],
+    [
+     "¿Tienen ustedes mesa para dos?",
+     "У вас є столик на двох?"
+    ],
+    [
+     "¿Qué come tu gato?",
+     "Що їсть твій кіт?"
     ]
    ],
    "exercises": [
@@ -3186,7 +6173,80 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому це просто",
+     "paragraphs": [
+      "Слова «чи» в іспанському прямому запитанні немає, допоміжного дієслова, як в англійській do, теж. Досить підняти голос у кінці. На письмі це показують два знаки: перевернутий на початку і звичайний наприкінці. Те саме з окликом: ¡Qué bien!"
+     ]
+    },
+    {
+     "title": "Коротка відповідь",
+     "paragraphs": [
+      "Відповідають sí або no і часто повторюють дієслово: ¿Vives aquí? Sí, vivo aquí. Перше no означає «ні», друге «не»."
+     ],
+     "examples": [
+      [
+       "¿Hablas alemán? No, no hablo alemán.",
+       "Ти розмовляєш німецькою? Ні, не розмовляю."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Dónde Ana vive?",
+     "¿Dónde vive Ana?",
+     "Підмет іде за дієсловом."
+    ],
+    [
+     "Tienes hambre?",
+     "¿Tienes hambre?",
+     "Знак ставлять і на початку."
+    ],
+    [
+     "¿Haces tú hablas español?",
+     "¿Hablas español?",
+     "Допоміжне дієслово не потрібне."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Trabajas aquí.",
+        "твердження"
+       ],
+       [
+        "¿Trabajas aquí?",
+        "лише інтонація",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¿Dónde",
+        "питальне слово"
+       ],
+       [
+        "trabaja",
+        "дієслово",
+        true
+       ],
+       [
+        "Ana?",
+        "підмет"
+       ]
+      ]
+     }
+    ],
+    "caption": "Після питального слова одразу дієслово."
+   }
   },
   {
    "title": "¿Quién? ¿Qué? Запитання про людей і речі",
@@ -3213,6 +6273,14 @@
     [
      "¿A quién buscáis?",
      "Кого ви шукаєте?"
+    ],
+    [
+     "¿Quiénes son esos chicos?",
+     "Хто ті хлопці?"
+    ],
+    [
+     "¿Qué quieres para cenar?",
+     "Що ти хочеш на вечерю?"
     ]
    ],
    "exercises": [
@@ -3245,7 +6313,109 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Кого», «кому», «ким», «з ким»",
+     "paragraphs": [
+      "Українське «хто» відмінюється, іспанське quién лише додає прийменник, і він завжди стоїть попереду."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Іспанською"
+      ],
+      "rows": [
+       [
+        "хто?",
+        "¿Quién?"
+       ],
+       [
+        "кого? кому?",
+        "¿A quién?"
+       ],
+       [
+        "з ким?",
+        "¿Con quién?"
+       ],
+       [
+        "для кого?",
+        "¿Para quién?"
+       ],
+       [
+        "чий? від кого?",
+        "¿De quién?"
+       ],
+       [
+        "про що?",
+        "¿De qué?"
+       ],
+       [
+        "чим?",
+        "¿Con qué?"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "¿Con qué escribes?",
+       "Чим ти пишеш?"
+      ],
+      [
+       "¿De quién es este paraguas?",
+       "Чия це парасолька?"
+      ]
+     ]
+    },
+    {
+     "title": "Чому наголос важливий",
+     "paragraphs": [
+      "Qué з наголосом питає, que без нього означає «що» як сполучник: Creo que viene. Так само quién питає, а quien з'єднує речення."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Quién son ellos?",
+     "¿Quiénes son ellos?",
+     "Про кількох людей quiénes."
+    ],
+    [
+     "¿Quién esperas?",
+     "¿A quién esperas?",
+     "«Кого»: перед людиною потрібне a."
+    ],
+    [
+     "¿Qué hablas de?",
+     "¿De qué hablas?",
+     "Прийменник не може стояти в кінці."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "user-question",
+      "title": "¿Quién? ¿Quiénes?",
+      "note": "хто",
+      "items": [
+       "¿Quién es?",
+       "¿Quiénes son?",
+       "¿A quién ves?"
+      ]
+     },
+     {
+      "icon": "package",
+      "title": "¿Qué?",
+      "note": "що, який",
+      "items": [
+       "¿Qué es?",
+       "¿Qué haces?",
+       "¿Qué ves?"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¿Qué? чи ¿cuál?",
@@ -3273,6 +6443,14 @@
     [
      "¿Qué significa esta palabra?",
      "Що означає це слово?"
+    ],
+    [
+     "¿Cuál es tu color favorito?",
+     "Який твій улюблений колір?"
+    ],
+    [
+     "¿Qué zapatos llevas mañana?",
+     "Які черевики ти взуєш завтра?"
     ]
    ],
    "exercises": [
@@ -3309,7 +6487,69 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «який» ділиться навпіл",
+     "paragraphs": [
+      "«Яку книжку ти читаєш?» має іменник, тому qué: ¿Qué libro lees? «Яка твоя адреса?» питає конкретні дані, їх вибирають із можливих, тому cuál: ¿Cuál es tu dirección?",
+      "Порівняйте: ¿Qué es la capital? просить пояснити слово «столиця», а ¿Cuál es la capital? просить назвати місто."
+     ],
+     "examples": [
+      [
+       "¿Cuál es tu número de teléfono?",
+       "Який твій номер телефону?"
+      ],
+      [
+       "¿Qué es un gazpacho? Es una sopa fría.",
+       "Що таке гаспачо? Це холодний суп."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Qué es tu nombre?",
+     "¿Cuál es tu nombre?",
+     "Просимо назвати, а не пояснити."
+    ],
+    [
+     "¿Cuál libro quieres?",
+     "¿Qué libro quieres?",
+     "Перед іменником в Іспанії кажуть qué."
+    ],
+    [
+     "¿Cuál son tus hijos?",
+     "¿Cuáles son tus hijos?",
+     "Кількох вибирають словом cuáles."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "help",
+      "title": "¿qué?",
+      "note": "поясни або який саме, перед іменником",
+      "items": [
+       "¿Qué es esto?",
+       "¿Qué libro lees?",
+       "¿Qué hora es?"
+      ]
+     },
+     {
+      "icon": "list-check",
+      "title": "¿cuál?",
+      "note": "вибери з кількох, без іменника",
+      "items": [
+       "¿Cuál prefieres?",
+       "¿Cuál es tu nombre?",
+       "¿Cuáles son tus llaves?"
+      ]
+     }
+    ],
+    "caption": "Є іменник одразу після запитання: qué. Немає і треба вибрати: cuál."
+   }
   },
   {
    "title": "¿Dónde? ¿Cuándo? ¿Cómo? ¿Cuánto? ¿Por qué?",
@@ -3338,6 +6578,14 @@
     [
      "¿Desde cuándo vives aquí?",
      "Відколи ти тут живеш?"
+    ],
+    [
+     "¿Cuántos hermanos tienes?",
+     "Скільки в тебе братів і сестер?"
+    ],
+    [
+     "¿Adónde vais este verano?",
+     "Куди ви їдете цього літа?"
     ]
    ],
    "exercises": [
@@ -3374,7 +6622,97 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Знайомимося",
+     "paragraphs": [
+      "Цими словами можна поставити всі основні запитання про людину."
+     ],
+     "examples": [
+      [
+       "¿Cómo te llamas?",
+       "Як тебе звати?"
+      ],
+      [
+       "¿De dónde eres?",
+       "Звідки ти?"
+      ],
+      [
+       "¿Cuántos años tienes?",
+       "Скільки тобі років?"
+      ],
+      [
+       "¿Cuándo es tu cumpleaños?",
+       "Коли в тебе день народження?"
+      ]
+     ]
+    },
+    {
+     "title": "Por qué та porque",
+     "paragraphs": [
+      "¿Por qué? у запитанні пишуть окремо й з наголосом. Porque у відповіді разом і без нього. Українською різниця така сама: «чому» і «тому що»."
+     ]
+    },
+    {
+     "title": "Cómo es чи cómo está",
+     "paragraphs": [
+      "¿Cómo es Marta? питає, яка вона: висока, весела. ¿Cómo está Marta? питає, як вона почувається."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Cuánto personas hay?",
+     "¿Cuántas personas hay?",
+     "Перед іменником узгоджуємо рід і число."
+    ],
+    [
+     "¿Porque lloras?",
+     "¿Por qué lloras?",
+     "У запитанні два слова й наголос."
+    ],
+    [
+     "¿Dónde vas? (на іспиті)",
+     "¿Adónde vas?",
+     "Dónde тут теж трапляється, але з рухом надійніше adónde."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "map-pin",
+      "text": "¿Dónde?",
+      "note": "де"
+     },
+     {
+      "icon": "arrow-right",
+      "text": "¿Adónde?",
+      "note": "куди"
+     },
+     {
+      "icon": "calendar-question",
+      "text": "¿Cuándo?",
+      "note": "коли"
+     },
+     {
+      "icon": "tool",
+      "text": "¿Cómo?",
+      "note": "як, який"
+     },
+     {
+      "icon": "calculator",
+      "text": "¿Cuánto?",
+      "note": "скільки"
+     },
+     {
+      "icon": "help",
+      "text": "¿Por qué?",
+      "note": "чому"
+     }
+    ]
+   }
   },
   {
    "title": "Прийменники a та en: куди і де",
@@ -3397,6 +6735,14 @@
     [
      "Las llaves están en el cajón.",
      "Ключі в шухляді."
+    ],
+    [
+     "Mis amigos llegan a Kyiv mañana.",
+     "Мої друзі прибувають до Києва завтра."
+    ],
+    [
+     "Hay un reloj en la pared.",
+     "На стіні є годинник."
     ]
    ],
    "exercises": [
@@ -3433,7 +6779,85 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Іду в школу» і «я в школі»",
+     "paragraphs": [
+      "Українською обидва рази «в», а міняється відмінок: «у школу», «у школі». Іспанською відмінків немає, тож різницю показує прийменник: Voy a la escuela, але Estoy en la escuela."
+     ],
+     "table": {
+      "head": [
+       "Куди?",
+       "Де?"
+      ],
+      "rows": [
+       [
+        "Voy a casa.",
+        "Estoy en casa."
+       ],
+       [
+        "Vamos al parque.",
+        "Estamos en el parque."
+       ],
+       [
+        "Viajo a Italia.",
+        "Vivo en Italia."
+       ]
+      ]
+     }
+    },
+    {
+     "title": "En «в» і «на»",
+     "paragraphs": [
+      "En la mesa може означати «на столі» і «в столі», розуміємо зі змісту. Щоб сказати точно, вживають sobre або encima de («на») і dentro de («всередині»)."
+     ],
+     "examples": [
+      [
+       "El dinero está dentro del bolso.",
+       "Гроші всередині сумки."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Voy en Madrid",
+     "Voy a Madrid",
+     "Рух вимагає a."
+    ],
+    [
+     "Estoy a casa",
+     "Estoy en casa",
+     "Місце вимагає en."
+    ],
+    [
+     "Llego en la estación",
+     "Llego a la estación",
+     "Llegar теж іде з a."
+    ]
+   ],
+   "picture": {
+    "type": "place",
+    "items": [
+     {
+      "where": "to",
+      "text": "a la caja",
+      "note": "куди: рух"
+     },
+     {
+      "where": "in",
+      "text": "en la caja",
+      "note": "де: всередині"
+     },
+     {
+      "where": "on",
+      "text": "en la mesa",
+      "note": "де: на поверхні"
+     }
+    ],
+    "caption": "A показує рух, en місце."
+   }
   },
   {
    "title": "A las cinco, en mayo, por la mañana: прийменники часу",
@@ -3494,6 +6918,14 @@
     [
      "El avión llega a las tres de la mañana.",
      "Літак прилітає о третій ночі."
+    ],
+    [
+     "Mi hermana nació en 2001.",
+     "Моя сестра народилася у 2001 році."
+    ],
+    [
+     "Los sábados por la mañana hago deporte.",
+     "Щосуботи зранку я займаюся спортом."
     ]
    ],
    "exercises": [
@@ -3534,7 +6966,103 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Від години до року",
+     "paragraphs": [
+      "Запам'ятайте за величиною. Найменше, година, має a. День не має нічого, крім артикля. Усе, що більше за день (місяць, пора року, рік), має en."
+     ]
+    },
+    {
+     "title": "Mañana двічі",
+     "paragraphs": [
+      "Mañana це і «завтра», і «ранок». «Завтра зранку» буде mañana por la mañana. «Сьогодні ввечері» esta tarde або esta noche."
+     ],
+     "examples": [
+      [
+       "Mañana por la tarde tengo dentista.",
+       "Завтра після обіду я йду до стоматолога."
+      ]
+     ]
+    },
+    {
+     "title": "Tarde і noche",
+     "paragraphs": [
+      "La tarde триває від обіду до смерку, десь від першої до восьмої. Тому «о сьомій вечора» це las siete de la tarde, а «о десятій вечора» las diez de la noche."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "en las cinco",
+     "a las cinco",
+     "Перед годиною a."
+    ],
+    [
+     "en la mañana (в Іспанії)",
+     "por la mañana",
+     "En la mañana кажуть у Латинській Америці, в Іспанії por."
+    ],
+    [
+     "a las ocho por la mañana",
+     "a las ocho de la mañana",
+     "Після названої години de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "a",
+        "година"
+       ],
+       [
+        "las nueve",
+        "о дев'ятій"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "en",
+        "місяць, рік, пора року"
+       ],
+       [
+        "mayo, 2020, verano",
+        "у травні, у 2020, улітку"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "por",
+        "частина доби"
+       ],
+       [
+        "la mañana",
+        "зранку"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "el",
+        "день, дата"
+       ],
+       [
+        "lunes, 3 de mayo",
+        "без прийменника"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Antes de la cena, durante la clase, después del partido",
@@ -3588,6 +7116,14 @@
     [
      "Vuelvo dentro de media hora.",
      "Повернуся за пів години."
+    ],
+    [
+     "Antes del viaje compramos una guía.",
+     "Перед поїздкою ми купуємо путівник."
+    ],
+    [
+     "¿Qué haces después del trabajo?",
+     "Що ти робиш після роботи?"
     ]
    ],
    "exercises": [
@@ -3616,7 +7152,95 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Два з de, одне без",
+     "paragraphs": [
+      "Antes і después потребують de, durante ні. Перед чоловічим el не забудьте злиття: antes del, después del."
+     ]
+    },
+    {
+     "title": "Перед дією",
+     "paragraphs": [
+      "Після antes de і después de може стояти й інфінітив: antes de comer «перед тим як їсти», después de cenar «повечерявши»."
+     ],
+     "examples": [
+      [
+       "Me lavo las manos antes de comer.",
+       "Я мию руки перед їжею."
+      ]
+     ]
+    },
+    {
+     "title": "Через годину",
+     "paragraphs": [
+      "«Через годину» це dentro de una hora або en una hora. Слово después саме по собі означає «потім»: Primero como, después trabajo."
+     ],
+     "examples": [
+      [
+       "El tren sale dentro de diez minutos.",
+       "Поїзд вирушає через десять хвилин."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "antes la cena",
+     "antes de la cena",
+     "Antes без de не вживають."
+    ],
+    [
+     "durante de la clase",
+     "durante la clase",
+     "Durante не має de."
+    ],
+    [
+     "después de el partido",
+     "después del partido",
+     "De та el зливаються."
+    ]
+   ],
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "antes de la clase",
+      "note": "до заняття",
+      "marks": [
+       [
+        "span",
+        15,
+        40
+       ]
+      ]
+     },
+     {
+      "text": "durante la clase",
+      "note": "під час заняття",
+      "marks": [
+       [
+        "span",
+        40,
+        62
+       ]
+      ]
+     },
+     {
+      "text": "después de la clase",
+      "note": "після заняття",
+      "marks": [
+       [
+        "span",
+        62,
+        90
+       ]
+      ]
+     }
+    ],
+    "caption": "Вертикальна риска стоїть посеред заняття."
+   }
   },
   {
    "title": "En tren, a pie: на чому ми їдемо",
@@ -3643,6 +7267,14 @@
     [
      "¿Vienes en coche o en autobús?",
      "Ти їдеш машиною чи автобусом?"
+    ],
+    [
+     "¿Cómo vas a la universidad? Voy en tranvía.",
+     "Як ти добираєшся до університету? Трамваєм."
+    ],
+    [
+     "En avión son dos horas.",
+     "Літаком дві години."
     ]
    ],
    "exercises": [
@@ -3675,7 +7307,83 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Орудний відмінок українською, en іспанською",
+     "paragraphs": [
+      "«Поїздом», «машиною», «метром»: де в нас орудний відмінок, там іспанською en без артикля. Два винятки, де людина не сідає в транспорт: a pie і a caballo."
+     ]
+    },
+    {
+     "title": "Дієслова в дорозі",
+     "paragraphs": [
+      "Coger el autobús «сісти на автобус» (в Іспанії; у багатьох країнах Америки кажуть tomar, бо coger там груба лайка), subir al tren «сісти в поїзд», bajar del tren «вийти з поїзда», perder el avión «запізнитися на літак»."
+     ],
+     "examples": [
+      [
+       "Subimos al tren y buscamos los asientos.",
+       "Ми сідаємо в поїзд і шукаємо місця."
+      ],
+      [
+       "Bajo en la próxima parada.",
+       "Я виходжу на наступній зупинці."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "con coche",
+     "en coche",
+     "Спосіб пересування передає en, а не con."
+    ],
+    [
+     "en pie a la escuela",
+     "a pie a la escuela",
+     "Пішки: a pie."
+    ],
+    [
+     "Voy en el metro cada día",
+     "Voy en metro cada día",
+     "Без уточнення артикль не потрібен."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "train",
+      "text": "en tren",
+      "note": "поїздом"
+     },
+     {
+      "icon": "bus",
+      "text": "en autobús",
+      "note": "автобусом"
+     },
+     {
+      "icon": "car",
+      "text": "en coche",
+      "note": "машиною"
+     },
+     {
+      "icon": "bike",
+      "text": "en bici",
+      "note": "велосипедом"
+     },
+     {
+      "icon": "plane",
+      "text": "en avión",
+      "note": "літаком"
+     },
+     {
+      "icon": "walk",
+      "text": "a pie",
+      "note": "пішки"
+     }
+    ]
+   }
   },
   {
    "title": "Прийменники de, desde, hasta",
@@ -3703,6 +7411,14 @@
     [
      "Es un anillo de oro.",
      "Це золота каблучка."
+    ],
+    [
+     "La biblioteca está abierta desde las ocho.",
+     "Бібліотека відкрита з восьмої."
+    ],
+    [
+     "Es un café de Colombia.",
+     "Це кава з Колумбії."
     ]
    ],
    "exercises": [
@@ -3739,7 +7455,68 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "De замість українських відмінків",
+     "paragraphs": [
+      "Українською «чашка мами», «урок музики», «сік з апельсина» мають різні закінчення й прийменники. Іспанською всюди de: la taza de mamá, la clase de música, el zumo de naranja."
+     ]
+    },
+    {
+     "title": "Від і до: дві пари",
+     "paragraphs": [
+      "Desde ... hasta йдуть разом і мають артикль: desde las nueve hasta las cinco. De ... a йдуть разом і артикля з годинами зазвичай не мають: de nueve a cinco. Змішувати пари не варто."
+     ],
+     "examples": [
+      [
+       "Trabajo de lunes a viernes.",
+       "Я працюю з понеділка до п'ятниці."
+      ],
+      [
+       "Desde aquí hasta el centro hay una hora a pie.",
+       "Звідси до центру година пішки."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "de las nueve hasta cinco",
+     "de nueve a cinco",
+     "De йде в парі з a."
+    ],
+    [
+     "la madre de el niño",
+     "la madre del niño",
+     "De та el зливаються."
+    ],
+    [
+     "Soy desde Lviv",
+     "Soy de Lviv",
+     "Походження називає de."
+    ]
+   ],
+   "picture": {
+    "type": "place",
+    "items": [
+     {
+      "where": "from",
+      "text": "desde la caja",
+      "note": "від, починаючи звідси"
+     },
+     {
+      "where": "to",
+      "text": "hasta la caja",
+      "note": "аж до"
+     },
+     {
+      "where": "out",
+      "text": "de la caja",
+      "note": "звідси, з цього місця"
+     }
+    ]
+   }
   },
   {
    "title": "Al lado de, debajo de: точне місце",
@@ -3767,6 +7544,14 @@
     [
      "Hay un árbol delante de la ventana.",
      "Перед вікном росте дерево."
+    ],
+    [
+     "Las zapatillas están detrás de la puerta.",
+     "Капці за дверима."
+    ],
+    [
+     "Me siento entre Ana y Luis.",
+     "Я сідаю між Аною та Луїсом."
     ]
    ],
    "exercises": [
@@ -3803,7 +7588,99 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Одна схема на всі вирази",
+     "paragraphs": [
+      "Місце, de, предмет: debajo de la mesa. З el виходить del: debajo del sofá. Лише entre обходиться без de, як і наше «між»."
+     ]
+    },
+    {
+     "title": "Delante чи enfrente",
+     "paragraphs": [
+      "Delante del banco означає «перед банком», поруч зі входом. Enfrente del banco означає «навпроти», через вулицю. Українською різниця така сама."
+     ],
+     "examples": [
+      [
+       "Te espero delante del cine.",
+       "Я чекаю на тебе перед кінотеатром."
+      ],
+      [
+       "Vivo enfrente del parque.",
+       "Я живу навпроти парку."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "debajo la cama",
+     "debajo de la cama",
+     "Потрібне de."
+    ],
+    [
+     "al lado de el banco",
+     "al lado del banco",
+     "De та el зливаються."
+    ],
+    [
+     "detrás de yo",
+     "detrás de mí",
+     "Після прийменника mí, а не yo."
+    ]
+   ],
+   "picture": {
+    "type": "place",
+    "items": [
+     {
+      "where": "on",
+      "text": "encima de",
+      "note": "зверху"
+     },
+     {
+      "where": "under",
+      "text": "debajo de",
+      "note": "під"
+     },
+     {
+      "where": "in",
+      "text": "dentro de",
+      "note": "всередині"
+     },
+     {
+      "where": "front",
+      "text": "delante de",
+      "note": "перед"
+     },
+     {
+      "where": "behind",
+      "text": "detrás de",
+      "note": "за"
+     },
+     {
+      "where": "beside",
+      "text": "al lado de",
+      "note": "поруч"
+     },
+     {
+      "where": "between",
+      "text": "entre",
+      "note": "між"
+     },
+     {
+      "where": "near",
+      "text": "cerca de",
+      "note": "близько"
+     },
+     {
+      "where": "far",
+      "text": "lejos de",
+      "note": "далеко"
+     }
+    ],
+    "caption": "Синя куля завжди показує, де предмет щодо коробки."
+   }
   },
   {
    "title": "Дієслова з особливою формою yo: salgo, conozco",
@@ -3921,6 +7798,14 @@
     [
      "Mis hijos juegan al ajedrez.",
      "Мої діти грають у шахи."
+    ],
+    [
+     "Traigo una tarta.",
+     "Я несу торт."
+    ],
+    [
+     "¿A qué hora vienes?",
+     "О котрій ти приходиш?"
     ]
    ],
    "exercises": [
@@ -3953,7 +7838,138 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чотири групи форми yo",
+     "table": {
+      "head": [
+       "Закінчення yo",
+       "Дієслова"
+      ],
+      "rows": [
+       [
+        "-go",
+        "salgo, pongo, traigo, hago, tengo, vengo, digo, oigo"
+       ],
+       [
+        "-zco",
+        "conozco, conduzco, traduzco, parezco"
+       ],
+       [
+        "-oy",
+        "soy, estoy, voy, doy"
+       ],
+       [
+        "інше",
+        "sé, veo"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Лише yo або ще й корінь",
+     "paragraphs": [
+      "Salir, poner, traer мають незвичним тільки yo. Tener, venir, decir змінюють ще й корінь: tengo, але tienes; digo, але dices."
+     ],
+     "examples": [
+      [
+       "Pongo la mesa y tú traes el pan.",
+       "Я накриваю на стіл, а ти несеш хліб."
+      ],
+      [
+       "Conduzco despacio.",
+       "Я їжджу повільно."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Yo salo a las ocho",
+     "Salgo a las ocho",
+     "Форма yo має g."
+    ],
+    [
+     "Yo conoco a Eva",
+     "Conozco a Eva",
+     "Дієслова на -cer: -zco."
+    ],
+    [
+     "Yo sabo la respuesta",
+     "Sé la respuesta",
+     "Saber: sé, з наголосом."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "salir",
+        "виходити"
+       ],
+       [
+        "salgo",
+        "yo",
+        true
+       ],
+       [
+        "sales",
+        "tú"
+       ],
+       [
+        "sale",
+        "él"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "conocer",
+        "знати"
+       ],
+       [
+        "conozco",
+        "yo",
+        true
+       ],
+       [
+        "conoces",
+        "tú"
+       ],
+       [
+        "conoce",
+        "él"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "dar",
+        "давати"
+       ],
+       [
+        "doy",
+        "yo",
+        true
+       ],
+       [
+        "das",
+        "tú"
+       ],
+       [
+        "da",
+        "él"
+       ]
+      ]
+     }
+    ],
+    "caption": "Незвична лише форма yo, решта за правилом."
+   }
   },
   {
    "title": "Saber чи conocer",
@@ -3980,6 +7996,14 @@
     [
      "Queremos conocer a tus padres.",
      "Ми хочемо познайомитися з твоїми батьками."
+    ],
+    [
+     "Mi abuelo sabe muchas canciones.",
+     "Мій дідусь знає багато пісень."
+    ],
+    [
+     "Conozco un restaurante muy bueno.",
+     "Я знаю дуже добрий ресторан."
     ]
    ],
    "exercises": [
@@ -4012,7 +8036,76 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Як вибрати",
+     "paragraphs": [
+      "Якщо «знаю» можна замінити на «знайомий із», беріть conocer: «я знаю Рим» це «я там був». Якщо можна додати «що», «де», «як» або це вміння, беріть saber."
+     ],
+     "examples": [
+      [
+       "Conozco a su hermano, pero no sé cómo se llama.",
+       "Я знайомий з його братом, але не знаю, як його звати."
+      ]
+     ]
+    },
+    {
+     "title": "Уміти чи могти",
+     "paragraphs": [
+      "Sé nadar означає «я вмію плавати», puedo nadar «я можу, маю змогу». Для вміння ніколи не кажуть conocer nadar."
+     ],
+     "examples": [
+      [
+       "No puedo nadar hoy, estoy resfriada.",
+       "Я не можу сьогодні плавати, я застуджена."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Sé a tu madre",
+     "Conozco a tu madre",
+     "З людьми знайомляться: conocer."
+    ],
+    [
+     "Conozco cocinar",
+     "Sé cocinar",
+     "Уміння: saber та інфінітив."
+    ],
+    [
+     "Conozco Ana",
+     "Conozco a Ana",
+     "Перед людиною потрібне a."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "bulb",
+      "title": "saber",
+      "note": "факт, уміння",
+      "items": [
+       "Sé la verdad.",
+       "Sé nadar.",
+       "No sé dónde vive."
+      ]
+     },
+     {
+      "icon": "heart-handshake",
+      "title": "conocer",
+      "note": "знайомство",
+      "items": [
+       "Conozco a Eva.",
+       "Conozco Roma.",
+       "¿Conoces este libro?"
+      ]
+     }
+    ],
+    "caption": "Українське «знати» ділиться на два дієслова."
+   }
   },
   {
    "title": "Muy чи mucho",
@@ -4038,6 +8131,14 @@
     [
      "Mis hijos leen mucho.",
      "Мої діти багато читають."
+    ],
+    [
+     "Tu hermana canta muy bien.",
+     "Твоя сестра дуже добре співає."
+    ],
+    [
+     "Te quiero mucho.",
+     "Я тебе дуже люблю."
     ]
    ],
    "exercises": [
@@ -4070,7 +8171,109 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Дуже» й «багато»",
+     "paragraphs": [
+      "Перед словом на «який?» або «як?» це muy: muy caro, muy lejos. З дієсловом «дуже» й «багато» однаково mucho: Me gusta mucho, Come mucho. Перед іменником це «багато», і слово узгоджується: muchas ideas."
+     ],
+     "table": {
+      "head": [
+       "Українською",
+       "Іспанською"
+      ],
+      "rows": [
+       [
+        "дуже гарний",
+        "muy bonito"
+       ],
+       [
+        "дуже швидко",
+        "muy rápido"
+       ],
+       [
+        "дуже подобається",
+        "gusta mucho"
+       ],
+       [
+        "багато снігу",
+        "mucha nieve"
+       ],
+       [
+        "набагато краще",
+        "mucho mejor"
+       ]
+      ]
+     }
+    }
+   ],
+   "mistakes": [
+    [
+     "muy gente",
+     "mucha gente",
+     "Перед іменником mucho, і воно узгоджується."
+    ],
+    [
+     "Me gusta muy",
+     "Me gusta mucho",
+     "Після дієслова mucho."
+    ],
+    [
+     "mucho cansado",
+     "muy cansado",
+     "Перед прикметником muy."
+    ],
+    [
+     "muy mejor",
+     "mucho mejor",
+     "Перед mejor, peor, más, menos стоїть mucho."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "muy",
+        "не змінюється",
+        true
+       ],
+       [
+        "alto, tarde, bien",
+        "який, як"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "trabaja",
+        "дієслово"
+       ],
+       [
+        "mucho",
+        "не змінюється",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "mucha, muchos",
+        "змінюється",
+        true
+       ],
+       [
+        "gente, amigos",
+        "іменник"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Muchos libros, poca sal: скільки чого",
@@ -4131,6 +8334,14 @@
     [
      "¿Hay suficiente leche?",
      "Чи досить молока?"
+    ],
+    [
+     "Mi hermano tiene pocos amigos.",
+     "У мого брата мало друзів."
+    ],
+    [
+     "Hay demasiadas sillas en esta habitación.",
+     "У цій кімнаті забагато стільців."
     ]
    ],
    "exercises": [
@@ -4163,7 +8374,74 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Рахуємо чи ні",
+     "paragraphs": [
+      "Те, що рахують по одному, стоїть у множині: muchos libros, pocas sillas. Те, що не рахують (вода, час, гроші, терпіння), в однині: mucha agua, poco tiempo. Українською після «багато» завжди родовий відмінок, іспанською просто іменник."
+     ],
+     "examples": [
+      [
+       "No tenemos mucho tiempo.",
+       "У нас небагато часу."
+      ]
+     ]
+    },
+    {
+     "title": "Bastante: скільки це",
+     "paragraphs": [
+      "Bastante означає «досить» або «чимало», тобто менше, ніж mucho, але цілком задовільно. Воно має лише дві форми: bastante pan, bastantes platos."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "muchos de amigos",
+     "muchos amigos",
+     "De не потрібне."
+    ],
+    [
+     "mucho gente",
+     "mucha gente",
+     "Gente жіночого роду й однини."
+    ],
+    [
+     "demasiado cosas",
+     "demasiadas cosas",
+     "Перед іменником узгоджуємо."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "demasiado",
+      "note": "забагато",
+      "percent": 100
+     },
+     {
+      "text": "mucho",
+      "note": "багато",
+      "percent": 75
+     },
+     {
+      "text": "bastante",
+      "note": "чимало, досить",
+      "percent": 50
+     },
+     {
+      "text": "poco",
+      "note": "мало",
+      "percent": 20
+     },
+     {
+      "text": "nada",
+      "note": "нічого",
+      "percent": 2
+     }
+    ]
+   }
   },
   {
    "title": "Come poco, es demasiado caro: з дієсловом і прикметником",
@@ -4185,6 +8463,14 @@
     [
      "El hotel es bastante cómodo.",
      "Готель досить зручний."
+    ],
+    [
+     "Estos zapatos son demasiado pequeños.",
+     "Ці черевики замалі."
+    ],
+    [
+     "Mi abuela camina bastante.",
+     "Моя бабуся чимало ходить."
     ]
    ],
    "exercises": [
@@ -4250,6 +8536,102 @@
       "багато працює; дуже втомлена"
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Іменник чи ні",
+     "paragraphs": [
+      "Подивіться, що стоїть поруч. Перед іменником слово змінюється: demasiadas personas. Перед прикметником або після дієслова ні: demasiado altas, trabajan demasiado. Навіть якщо прикметник у множині, demasiado не змінюється."
+     ],
+     "table": {
+      "head": [
+       "Є іменник",
+       "Немає іменника"
+      ],
+      "rows": [
+       [
+        "muchas horas",
+        "duerme mucho"
+       ],
+       [
+        "pocos exámenes",
+        "estudian poco"
+       ],
+       [
+        "demasiada sal",
+        "demasiado salada"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "La sopa tiene demasiada sal. Está demasiado salada.",
+       "У супі забагато солі. Він пересолений."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Son demasiados caros",
+     "Son demasiado caros",
+     "Перед прикметником форма одна."
+    ],
+    [
+     "Trabajan muchos",
+     "Trabajan mucho",
+     "Після дієслова не узгоджуємо."
+    ],
+    [
+     "Es mucho alto",
+     "Es muy alto",
+     "Перед прикметником muy."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "come",
+        "дієслово"
+       ],
+       [
+        "poco",
+        "мало",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "demasiado",
+        "занадто",
+        true
+       ],
+       [
+        "caro",
+        "прикметник"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "bastante",
+        "досить",
+        true
+       ],
+       [
+        "lejos",
+        "прислівник"
+       ]
+      ]
+     }
+    ],
+    "caption": "Немає іменника, немає й узгодження."
    }
   },
   {
@@ -4302,6 +8684,14 @@
     [
      "¿Hablas ucraniano? Un poco.",
      "Ти розмовляєш українською? Трохи."
+    ],
+    [
+     "¿Quieres un poco de agua?",
+     "Хочеш трохи води?"
+    ],
+    [
+     "Tenemos poco tiempo.",
+     "У нас мало часу."
     ]
    ],
    "exercises": [
@@ -4334,7 +8724,70 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Маленьке un змінює настрій",
+     "paragraphs": [
+      "Hablo poco español звучить як скарга: «я мало говорю». Hablo un poco de español звучить спокійно: «трохи говорю». На співбесіді краще сказати друге."
+     ]
+    },
+    {
+     "title": "Un poco не змінюється",
+     "paragraphs": [
+      "Перед жіночим родом теж un poco de: un poco de leche. А poco перед іменником узгоджується: poca leche."
+     ],
+     "examples": [
+      [
+       "Ponme un poco de salsa, por favor.",
+       "Поклади мені трохи соусу, будь ласка."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "un poco pan",
+     "un poco de pan",
+     "Перед іменником потрібне de."
+    ],
+    [
+     "una poca de leche",
+     "un poco de leche",
+     "Un poco має одну форму."
+    ],
+    [
+     "un poco amigos",
+     "pocos amigos, unos pocos amigos",
+     "Те, що рахують, іде без un poco de."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "mood-sad",
+      "title": "poco",
+      "note": "мало, і це погано",
+      "items": [
+       "Tengo poco dinero.",
+       "Come poco.",
+       "Hay poca luz."
+      ]
+     },
+     {
+      "icon": "mood-smile",
+      "title": "un poco (de)",
+      "note": "трохи є",
+      "items": [
+       "Tengo un poco de dinero.",
+       "Come un poco.",
+       "Hay un poco de luz."
+      ]
+     }
+    ],
+    "caption": "Склянка майже порожня чи в ній щось є."
+   }
   },
   {
    "title": "Yo también, yo tampoco: згода й незгода",
@@ -4400,6 +8853,14 @@
     [
      "Tampoco hay pan.",
      "Хліба теж немає."
+    ],
+    [
+     "No tengo coche. Mi hermano tampoco.",
+     "У мене немає машини. У мого брата теж."
+    ],
+    [
+     "Me encanta el mar. A nosotros también.",
+     "Я обожнюю море. Ми теж."
     ]
    ],
    "exercises": [
@@ -4441,7 +8902,100 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Теж» має два переклади",
+     "paragraphs": [
+      "Українське «теж» підходить до будь-якого речення. Іспанською дивіться, чи є в першому реченні заперечення: якщо немає, también; якщо є, tampoco."
+     ]
+    },
+    {
+     "title": "Yo чи a mí",
+     "paragraphs": [
+      "Слухайте, як почалося речення. Якщо підмет «я» (Tengo, Vivo), відповідайте yo. Якщо «мені» (Me gusta, Me duele), відповідайте a mí. Українською так само: «Я люблю чай. Я теж» і «Мені подобається чай. Мені теж»."
+     ],
+     "examples": [
+      [
+       "Me duele la cabeza. A mí también.",
+       "У мене болить голова. У мене теж."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "No fumo. Yo también.",
+     "No fumo. Yo tampoco.",
+     "Після заперечення tampoco."
+    ],
+    [
+     "Me gusta el té. Yo también.",
+     "Me gusta el té. A mí también.",
+     "З gustar відповідь має a."
+    ],
+    [
+     "A yo también",
+     "A mí también",
+     "Після прийменника mí."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Tengo hambre.",
+        "так"
+       ],
+       [
+        "Yo también.",
+        "згода",
+        true
+       ],
+       [
+        "Yo no.",
+        "незгода"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "No tengo hambre.",
+        "ні"
+       ],
+       [
+        "Yo tampoco.",
+        "згода",
+        true
+       ],
+       [
+        "Yo sí.",
+        "незгода"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Me gusta.",
+        "з gustar"
+       ],
+       [
+        "A mí también.",
+        "згода",
+        true
+       ],
+       [
+        "A mí no.",
+        "незгода"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Як часто: siempre, a menudo, a veces, nunca",
@@ -4505,6 +9059,14 @@
     [
      "Los domingos comemos con mis abuelos.",
      "Щонеділі ми обідаємо з бабусею й дідусем."
+    ],
+    [
+     "Siempre llego a tiempo.",
+     "Я завжди приходжу вчасно."
+    ],
+    [
+     "A menudo comemos fuera.",
+     "Ми часто їмо не вдома."
     ]
    ],
    "exercises": [
@@ -4541,7 +9103,112 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Nunca й подвійне заперечення",
+     "paragraphs": [
+      "Українською «ніколи не»: завжди два заперечення. Іспанською два лише тоді, коли nunca стоїть після дієслова: No bebo café nunca. Якщо nunca попереду, no зникає: Nunca bebo café."
+     ]
+    },
+    {
+     "title": "Скільки разів",
+     "paragraphs": [
+      "Схема: кількість, vez або veces, потім al чи a la, por і період. Vez «раз» у множині стає veces."
+     ],
+     "table": {
+      "head": [
+       "Вираз",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "una vez al mes",
+        "раз на місяць"
+       ],
+       [
+        "dos veces a la semana",
+        "двічі на тиждень"
+       ],
+       [
+        "tres veces al año",
+        "тричі на рік"
+       ],
+       [
+        "cada tres días",
+        "кожні три дні"
+       ],
+       [
+        "todos los días",
+        "щодня"
+       ]
+      ]
+     },
+     "examples": [
+      [
+       "Voy al gimnasio tres veces por semana.",
+       "Я ходжу до спортзалу тричі на тиждень."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Nunca no llueve",
+     "Nunca llueve",
+     "Nunca попереду: без no."
+    ],
+    [
+     "Llueve nunca",
+     "No llueve nunca",
+     "Nunca після дієслова: потрібне no."
+    ],
+    [
+     "dos vezes",
+     "dos veces",
+     "Перед e пишемо c."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "siempre",
+      "note": "завжди",
+      "percent": 100
+     },
+     {
+      "text": "casi siempre",
+      "note": "майже завжди",
+      "percent": 88
+     },
+     {
+      "text": "a menudo",
+      "note": "часто",
+      "percent": 68
+     },
+     {
+      "text": "a veces",
+      "note": "інколи",
+      "percent": 42
+     },
+     {
+      "text": "de vez en cuando",
+      "note": "час від часу",
+      "percent": 28
+     },
+     {
+      "text": "casi nunca",
+      "note": "майже ніколи",
+      "percent": 8
+     },
+     {
+      "text": "nunca",
+      "note": "ніколи",
+      "percent": 1
+     }
+    ]
+   }
   },
   {
    "title": "Погода: hace, hay, está, llueve",
@@ -4607,6 +9274,14 @@
     [
      "En otoño anochece pronto.",
      "Восени рано темніє."
+    ],
+    [
+     "Hoy está despejado y hace sol.",
+     "Сьогодні ясно й сонячно."
+    ],
+    [
+     "Hay tormenta, apaga el ordenador.",
+     "Гроза, вимкни комп'ютер."
     ]
    ],
    "exercises": [
@@ -4656,7 +9331,93 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Три дієслова для погоди",
+     "paragraphs": [
+      "Hace, hay та está не можна вибирати навмання. Hace іде з відчуттям (frío, calor, viento, sol, fresco). Hay з тим, що видно (nubes, niebla, nieve, hielo). Está з прикметником (nublado, soleado, lluvioso)."
+     ]
+    },
+    {
+     "title": "Пори року",
+     "paragraphs": [
+      "En primavera hace buen tiempo. En verano hace calor. En otoño llueve. En invierno nieva. Про прогноз кажуть: Mañana va a llover."
+     ],
+     "examples": [
+      [
+       "Mañana va a hacer frío.",
+       "Завтра буде холодно."
+      ],
+      [
+       "¡Qué calor hace!",
+       "Як спекотно!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es frío hoy",
+     "Hoy hace frío",
+     "Погоду передає hacer."
+    ],
+    [
+     "Hace muy calor",
+     "Hace mucho calor",
+     "Calor це іменник: mucho."
+    ],
+    [
+     "Está lloviendo mucho calor",
+     "Hace mucho calor",
+     "Llover лише про дощ."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "sun",
+      "text": "hace sol",
+      "note": "сонячно"
+     },
+     {
+      "icon": "wind",
+      "text": "hace viento",
+      "note": "вітряно"
+     },
+     {
+      "icon": "temperature-minus",
+      "text": "hace frío",
+      "note": "холодно"
+     },
+     {
+      "icon": "temperature-plus",
+      "text": "hace calor",
+      "note": "жарко"
+     },
+     {
+      "icon": "mist",
+      "text": "hay niebla",
+      "note": "туман"
+     },
+     {
+      "icon": "cloud",
+      "text": "está nublado",
+      "note": "хмарно"
+     },
+     {
+      "icon": "cloud-rain",
+      "text": "llueve",
+      "note": "дощить"
+     },
+     {
+      "icon": "snowflake",
+      "text": "nieva",
+      "note": "сніжить"
+     }
+    ]
+   }
   },
   {
    "title": "Де саме: aquí, ahí, allí, arriba, abajo",
@@ -4722,6 +9483,14 @@
     [
      "El pueblo está muy lejos.",
      "Село дуже далеко."
+    ],
+    [
+     "Mi oficina está cerca.",
+     "Мій офіс близько."
+    ],
+    [
+     "Ven aquí, por favor.",
+     "Іди сюди, будь ласка."
     ]
    ],
    "exercises": [
@@ -4780,7 +9549,120 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Aquí, ahí, allí і este, ese, aquel",
+     "paragraphs": [
+      "Три відстані збігаються з вказівними словами: este libro de aquí, ese libro de ahí, aquel libro de allí. Українське «сюди» й «тут» іспанською однакове: aquí."
+     ]
+    },
+    {
+     "title": "Сам чи з предметом",
+     "paragraphs": [
+      "Якщо після слова названо предмет, додайте de: Está dentro del armario. Якщо предмета немає, de не потрібне: Está dentro."
+     ],
+     "table": {
+      "head": [
+       "Без предмета",
+       "З предметом"
+      ],
+      "rows": [
+       [
+        "Está cerca.",
+        "Está cerca del río."
+       ],
+       [
+        "Espera fuera.",
+        "Espera fuera de la sala."
+       ],
+       [
+        "Vive arriba.",
+        "Vive encima de una tienda."
+       ],
+       [
+        "Duerme abajo.",
+        "Duerme debajo de un árbol."
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Пояснюємо дорогу",
+     "examples": [
+      [
+       "Sigue todo recto hasta el semáforo.",
+       "Іди прямо до світлофора."
+      ],
+      [
+       "Después gira a la derecha.",
+       "Потім поверни праворуч."
+      ],
+      [
+       "El museo está allí, al fondo.",
+       "Музей там, у глибині."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Está cerca de",
+     "Está cerca",
+     "Без предмета de зникає."
+    ],
+    [
+     "arriba de la mesa (в Іспанії)",
+     "encima de la mesa",
+     "В Іспанії з предметом кажуть encima de."
+    ],
+    [
+     "a la recta",
+     "todo recto",
+     "«Прямо»: todo recto."
+    ]
+   ],
+   "picture": {
+    "type": "place",
+    "items": [
+     {
+      "where": "on",
+      "text": "arriba",
+      "note": "нагорі"
+     },
+     {
+      "where": "under",
+      "text": "abajo",
+      "note": "внизу"
+     },
+     {
+      "where": "in",
+      "text": "dentro",
+      "note": "всередині"
+     },
+     {
+      "where": "front",
+      "text": "delante",
+      "note": "попереду"
+     },
+     {
+      "where": "behind",
+      "text": "detrás",
+      "note": "позаду"
+     },
+     {
+      "where": "near",
+      "text": "cerca",
+      "note": "близько"
+     },
+     {
+      "where": "far",
+      "text": "lejos",
+      "note": "далеко"
+     }
+    ],
+    "caption": "Ці слова стоять самі, без предмета після них."
+   }
   },
   {
    "title": "Зворотні дієслова (verbos reflexivos)",
