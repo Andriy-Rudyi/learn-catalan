@@ -171,6 +171,10 @@ class SectionTests(AppTestCase):
             if table:
                 self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, item['title'])
             self.check_exercises(item)
+            questions = [(block['instruction'], task['q']) for block in item.get('exercises', ()) for task in block['items']]
+            self.assertEqual(len(questions), len(set(questions)), item['title'])
+            examples = [example[0] for example in item.get('examples', ())]
+            self.assertEqual(len(examples), len(set(examples)), item['title'])
         for number in range(1, len(lessons) + 1):
             self.assertEqual(200, self.client.get('/spanish/grammar/{}'.format(number)).status_code, number)
 

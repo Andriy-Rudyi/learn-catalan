@@ -1028,7 +1028,7 @@ look (same templates' markup and CSS classes, the same word panel,
   A lesson may have `exercises`, in the format of the Catalan grammar units
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish
-  grammar has them in every lesson: 378 lessons from A1 to C2, in
+  grammar has them in every lesson: 477 lessons from A1 to C2, in
   Ukrainian, one topic to a lesson.
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
