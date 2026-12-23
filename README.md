@@ -892,7 +892,7 @@ its pages:
 | Section | Words | Built from |
 | --- | --- | --- |
 | Ukrainian (`uk`) | 44,102 | Wiktionary `uk-en`, `uk-es` and the derived Ukrainian-Catalan pairs |
-| English (`en`) | 39,707 | Wiktionary translation tables (`senses.jsonl`: meanings with Ukrainian, Spanish, Catalan) and DACCO English-Catalan |
+| English (`en`) | 40,208 | Wiktionary translation tables (`senses.jsonl`: meanings with Ukrainian, Spanish, Catalan), DACCO English-Catalan and the site's own phrases (below) |
 | Spanish (`es`) | 132,327 | Apertium Spanish-Catalan, Wiktionary `uk-es` (turned round), the Spanish of `senses.jsonl`, and the English meanings of the Wiktionary Spanish extract |
 | French (`fr`) | 93,557 | the French translations of this site's Catalan words, turned round (Ukrainian and English through the same Catalan word), and the English meanings of the Wiktionary French extract |
 | German (`de`) | 93,458 | the Wiktionary German extract: English meanings and gender |
@@ -907,6 +907,14 @@ usual word, the one Wiktionary lists first. Descriptions of names and places
 are Ukrainian proper names. These are marked unchecked (a "?" on the page).
 About a third of the words get one (German 35%, Spanish 39%, French 32%,
 counting the Ukrainian that came from elsewhere).
+
+Phrasal verbs, collocations and idioms written for the English section are in
+`data/en/phrases.tsv` (799: the phrase, its part of speech, a short meaning
+and its Ukrainian, Catalan and Spanish equivalents, separated by " / "). To
+add one, add a line, then run `flask langsites build en` and `flask langsites
+catalog en --wiktionary <folder>` (without the folder the list of words loses
+its varieties, see below). The build only fills what the sources lack: a phrase they
+translate into the three languages stays as it is.
 
 The extracts are kaikki.org's files made from the English Wiktionary
 (`kaikki.org-dictionary-<Language>.jsonl.gz`, CC BY-SA), passed to the build:

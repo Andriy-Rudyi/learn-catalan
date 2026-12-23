@@ -1,5 +1,6 @@
 # flaskblog/tests/test_langsites.py
 
+import os
 import unittest
 from unittest import mock
 from urllib.parse import quote
@@ -445,6 +446,27 @@ class SectionDictionaryListTests(AppTestCase):
     """The dictionary of a section is browsed like the Catalan one: every
     word, the commonest first, with filters, a "+" and its own "My
     dictionary"."""
+
+    def test_english_phrases_of_the_site(self):
+        """Every phrase of data/en/phrases.tsv is in the dictionary with its
+        Ukrainian, Catalan and Spanish, and is found and shown."""
+        import csv
+        file_path = os.path.join(dictionary.DATA_DIR, 'en', 'phrases.tsv')
+        with open(file_path, encoding='utf-8') as handle:
+            rows = list(csv.DictReader(handle, delimiter='\t', quoting=csv.QUOTE_NONE))
+        self.assertGreater(len(rows), 700)
+        self.assertEqual(len(rows), len({dictionary.key(row['phrase']) for row in rows}))
+        for row in rows:
+            self.assertTrue(all(row.values()), row)
+            self.assertIn(row['part of speech'], ('verb', 'phrase'))
+            entries = dictionary.lookup('en', row['phrase'])
+            self.assertTrue(any(entry.get('uk') and entry.get('ca') and entry.get('es') for entry in entries),
+                            row['phrase'])
+        for lang, word in (('uk', 'закінчити на сьогодні'), ('ca', 'plegar'), ('es', 'dejarlo por hoy')):
+            body = self.client.get('/english/dictionary?q=call+it+a+day&lang=' + lang).get_data(as_text=True)
+            self.assertIn(word, body)
+        body = self.client.get('/english/dictionary?q=' + 'під тиском' + '&lang=uk').get_data(as_text=True)
+        self.assertIn('under pressure', body)
 
     def test_catalog_files_are_up_to_date(self):
         """Run ``flask langsites catalog`` after changing a dictionary."""

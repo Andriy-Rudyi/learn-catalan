@@ -31,6 +31,7 @@ _DACCO = 'DACCO, Diccionari Obert Català de Codi Obert (LGPL 2.1)'
 _APERTIUM = 'Apertium spa-cat (GPL 2.0)'
 _DERIVED = 'Catalan equivalents derived through English and Spanish (this project)'
 _SITE = 'Translations of the Catalan dictionary of this site'
+_PHRASES = 'Phrasal verbs, collocations and idioms written for this site'
 
 BUILDERS = {}
 
@@ -155,6 +156,30 @@ _DACCO_POS = {'exclamation': 'interjection', 'verb form': 'verb', 'acronym': 'no
               'abbreviation': 'noun', 'determiner': 'pronoun'}
 
 
+def _add_phrases(entries, code, langs=('uk', 'ca', 'es')):
+    """The section's own phrases (``data/<code>/phrases.tsv``: equivalents
+    separated by " / "). The sources come first: a phrase they translate
+    into all *langs* stays as it is, one they have in part (often only in
+    Catalan) gets the languages and the meaning it lacks."""
+    known = {}
+    for (word_key, _pos), item in entries.items():
+        known.setdefault(word_key, []).append(item)
+    with io.open(os.path.join(dictionary.DATA_DIR, code, 'phrases.tsv'), encoding='utf-8') as handle:
+        for row in csv.DictReader(handle, delimiter='\t', quoting=csv.QUOTE_NONE):
+            pos = row['part of speech']
+            found = known.get(dictionary.key(row['phrase']), ())
+            if any(all(item.get(lang) for lang in langs) for item in found):
+                continue
+            item = next((item for item in found if item['pos'] == pos), found[0] if found else None)
+            if item is None:
+                item = entries.get_entry(row['phrase'], pos)
+            if not item['senses']:
+                item['senses'].append({'en': row['meaning']})
+            for lang in langs:
+                if not item.get(lang):
+                    item[lang] = row[lang].split(' / ')
+
+
 @_builder('en')
 def build_english(extract=None):
     """English: the meanings of Wiktionary's translation tables with their
@@ -178,7 +203,8 @@ def build_english(extract=None):
             for expression in row.get('expressions', ()):
                 entries.add(expression['text'], 'phrase', 'ca',
                             [sense['text'] for sense in expression.get('senses', ())])
-    _write_meta('en', [_WIKTIONARY, _DACCO])
+    _add_phrases(entries, 'en')
+    _write_meta('en', [_WIKTIONARY, _DACCO, _PHRASES])
     return _write('en', entries)
 
 
