@@ -948,6 +948,7 @@ MESSAGES = {
     'Підключіть Telegram, щоб входити одним дотиком, без пароля.': 'Associez Telegram pour vous connecter d’un geste, sans mot de passe.',
     'Підключити Telegram': 'Associer Telegram',
     # Log in with Google (flaskblog/users/google_login.py)
+    'Google підключається у звичайному браузері: відкрийте цю сторінку поза Telegram.': 'Google s’associe dans un navigateur ordinaire : ouvrez cette page en dehors de Telegram.',
     'Не вдалося увійти через Google. Спробуйте ще раз.': 'Impossible de se connecter avec Google. Veuillez réessayer.',
     'Цей акаунт Google уже підключено до іншого акаунта.': 'Ce compte Google est déjà associé à un autre compte.',
     'Google підключено.': 'Google associé.',
