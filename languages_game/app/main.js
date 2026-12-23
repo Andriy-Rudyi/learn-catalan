@@ -98,9 +98,10 @@ function home() {
   telegram?.BackButton?.hide();
   show([
     el('header', { class: 'title' },
-      el('h1', {}, 'Languages Game'),
+      // Telegram writes the name of the bot above the page itself.
+      telegram ? streakLine() : el('h1', {}, 'Languages Game'),
       select('language', Object.keys(LANGUAGE_NAMES), data.language, (code) => LANGUAGE_NAMES[code], 'lang')),
-    streakLine(),
+    telegram ? '' : streakLine(),
     el('label', { class: 'list learn' }, el('span', {}, t('learn')),
       select('learn', Object.keys(LEARNED).filter((code) => code !== data.language), data.code, languageName, 'learn')),
     dailyCard(),
@@ -128,6 +129,11 @@ function home() {
 if (telegram) {
   telegram.ready();
   telegram.expand();
+  if (telegram.isVersionAtLeast('6.1')) {
+    // The same colour as the page (--bg), so that they are not two pieces.
+    telegram.setHeaderColor('secondary_bg_color');
+    telegram.setBackgroundColor('secondary_bg_color');
+  }
   telegram.BackButton?.onClick(home);
   // Dragging tiles about should not close the game.
   if (telegram.isVersionAtLeast('7.7')) telegram.disableVerticalSwipes();

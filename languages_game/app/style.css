@@ -75,6 +75,7 @@ button:active { opacity: .55; }
 .title { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
 .title select { border: 0; color: var(--link); font-size: 15px; padding: 8px 16px 8px 0; text-align: right; }
 .streak { font-size: 15px; color: var(--muted); margin-top: -10px; }
+.title .streak { margin: 0; }
 .streak b { font-weight: 600; color: var(--text); }
 .daily { display: grid; gap: 6px; padding: 18px 16px 16px; border-radius: 14px; background: var(--card); }
 .daily p { color: var(--muted); font-size: 15px; }
