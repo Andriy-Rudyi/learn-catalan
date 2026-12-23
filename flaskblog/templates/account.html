@@ -11,6 +11,14 @@
     <div class="profile-info">
       <h1 class="profile-name">{{ current_user.username }}</h1>
       {% if current_user.has_email %}<p class="profile-email">{{ current_user.email }}</p>{% endif %}
+      {% if current_user.email_pending %}
+      <p class="small text-muted mb-1">{{ _('Нова адреса {email} чекає підтвердження: перейдіть за посиланням з листа.', email=current_user.email_pending) }}</p>
+      <form method="POST" action="{{ url_for('users.confirm_resend') }}">
+        {{ resend_form.hidden_tag() }}
+        <input type="hidden" name="email" value="{{ current_user.email_pending }}">
+        <button type="submit" class="btn btn-link btn-sm p-0">{{ _('Надіслати лист ще раз') }}</button>
+      </form>
+      {% endif %}
       {% if is_admin() %}<span class="badge profile-role">{{ _('Редактор сайту') }}</span>{% endif %}
     </div>
     <a class="btn btn-outline-secondary btn-sm profile-logout" href="{{ url_for('users.logout') }}">{{ _('Вийти') }}</a>
