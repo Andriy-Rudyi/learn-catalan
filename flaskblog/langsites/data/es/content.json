@@ -114,6 +114,230 @@
    ]
   },
   {
+   "title": "Рід: люди, професії та закінчення",
+   "level": "A1",
+   "summary": "Ви навчитеся визначати рід іменника за закінченням і називати людей чоловічої та жіночої статі.",
+   "paragraphs": [
+    "У людей рід збігається зі статтю. Найчастіше -o змінюється на -a: el vecino, la vecina. До приголосної додають -a: el lector, la lectora. Іменники на -ista та більшість на -ante однакові для обох: el artista, la artista; el cantante, la cantante.",
+    "Деякі пари треба вивчити: el actor, la actriz; el rey, la reina; el príncipe, la princesa; el yerno, la nuera; el hombre, la mujer.",
+    "У предметів допомагає закінчення. Жіночий рід мають слова на -ción, -sión, -dad, -tad, -tud, -umbre: la estación, la verdad, la costumbre. Чоловічий рід мають слова на -aje та -or: el viaje, el color, але la flor, la labor.",
+    "Багато слів на -ma грецького походження чоловічого роду: el problema, el tema, el clima, el idioma. Скорочені слова зберігають рід повного: la foto, la moto, la radio. Дні тижня, числа й кольори чоловічого роду, а літери жіночого: el azul, la eme."
+   ],
+   "table": {
+    "head": [
+     "Закінчення",
+     "Рід",
+     "Приклади"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "-ción, -sión",
+      "жіночий",
+      "la canción, la decisión"
+     ],
+     [
+      "-dad, -tad",
+      "жіночий",
+      "la ciudad, la libertad"
+     ],
+     [
+      "-aje",
+      "чоловічий",
+      "el garaje, el mensaje"
+     ],
+     [
+      "-ma",
+      "часто чоловічий",
+      "el sistema, el programa"
+     ],
+     [
+      "-ista",
+      "обидва",
+      "el dentista, la dentista"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Mi nuera es periodista.",
+     "Моя невістка журналістка."
+    ],
+    [
+     "El viaje fue muy largo.",
+     "Подорож була дуже довга."
+    ],
+    [
+     "Tengo un problema con la moto.",
+     "У мене проблема з мотоциклом."
+    ],
+    [
+     "La actriz habla tres idiomas.",
+     "Акторка говорить трьома мовами."
+    ],
+    [
+     "La verdad es sencilla.",
+     "Правда проста."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте el або la.",
+     "items": [
+      {
+       "q": "___ equipaje",
+       "a": "el"
+      },
+      {
+       "q": "___ libertad",
+       "a": "la"
+      },
+      {
+       "q": "___ clima",
+       "a": "el"
+      },
+      {
+       "q": "___ foto",
+       "a": "la"
+      },
+      {
+       "q": "___ decisión",
+       "a": "la"
+      },
+      {
+       "q": "___ calor",
+       "a": "el"
+      }
+     ]
+    },
+    {
+     "instruction": "Напишіть форму жіночого роду.",
+     "items": [
+      {
+       "q": "el rey",
+       "a": "la reina"
+      },
+      {
+       "q": "el pianista",
+       "a": "la pianista"
+      },
+      {
+       "q": "el escritor",
+       "a": "la escritora"
+      },
+      {
+       "q": "el yerno",
+       "a": "la nuera"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Особові займенники: yo, tú, usted, vosotros",
+   "level": "A1",
+   "summary": "Ви навчитеся обирати між tú та usted і розуміти, коли займенник узагалі потрібен.",
+   "paragraphs": [
+    "Іспанська зазвичай обходиться без підмета, бо особу видно з дієслова: Vivo en Lugo. Займенник додають, щоб протиставити або уточнити: Yo cocino y él friega. Після usted його лишають частіше, це звучить чемно.",
+    "До однієї людини на «ти» кажуть tú, на «Ви» usted. Usted вимагає третьої особи: Usted habla muy bien. Скорочення на письмі: Ud. або Vd.",
+    "До кількох людей в Іспанії кажуть vosotros, vosotras (на «ти») та ustedes (на «Ви»). У Латинській Америці, на Канарах і в частині Андалусії vosotros не вживають, усім кажуть ustedes.",
+    "Nosotras, vosotras, ellas вживають, коли в групі самі жінки. Якщо є хоч один чоловік, форма чоловічого роду. Займенника «воно» для речей немає: Es caro, «воно дороге», без підмета."
+   ],
+   "table": {
+    "head": [
+     "Особа",
+     "Однина",
+     "Множина"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "перша",
+      "yo",
+      "nosotros, nosotras"
+     ],
+     [
+      "друга, на «ти»",
+      "tú",
+      "vosotros, vosotras"
+     ],
+     [
+      "друга, на «Ви»",
+      "usted",
+      "ustedes"
+     ],
+     [
+      "третя",
+      "él, ella",
+      "ellos, ellas"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Es usted la señora Campos?",
+     "Ви пані Кампос?"
+    ],
+    [
+     "Nosotras vamos en metro, ellos van a pie.",
+     "Ми їдемо в метро, а вони йдуть пішки."
+    ],
+    [
+     "¿Quién ha sido? Yo no.",
+     "Хто це зробив? Не я."
+    ],
+    [
+     "¿Ustedes desean tomar algo?",
+     "Бажаєте щось випити?"
+    ],
+    [
+     "Tú siempre tienes razón.",
+     "Ти завжди маєш рацію."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте займенник, який відповідає дієслову або підказці.",
+     "items": [
+      {
+       "q": "___ tenemos hambre. (самі жінки)",
+       "a": "Nosotras"
+      },
+      {
+       "q": "¿___ sois hermanos?",
+       "a": "Vosotros"
+      },
+      {
+       "q": "¿De dónde es ___, señor Rey?",
+       "a": "usted"
+      },
+      {
+       "q": "___ trabajo y tú descansas.",
+       "a": "Yo"
+      },
+      {
+       "q": "Ana y Luis viven aquí. ___ son médicos.",
+       "a": "Ellos"
+      },
+      {
+       "q": "¿Están ___ cómodos, señores?",
+       "a": "ustedes"
+      },
+      {
+       "q": "___ eres muy amable.",
+       "a": "Tú"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Ser і estar",
    "level": "A1",
    "paragraphs": [
@@ -1943,6 +2167,428 @@
    ]
   },
   {
+   "title": "Yo también, yo tampoco: згода й незгода",
+   "level": "A1",
+   "summary": "Ви навчитеся коротко погоджуватися й заперечувати, не повторюючи всього речення.",
+   "paragraphs": [
+    "Згода зі стверджувальним реченням: también. Згода із заперечним: tampoco. Soy zurdo. Yo también. No fumo. Yo tampoco.",
+    "Незгода: якщо співрозмовник стверджує, відповідають no, якщо заперечує, відповідають sí: Tengo frío. Yo no. No tengo frío. Yo sí. Слово sí тут має графічний наголос.",
+    "З дієсловами на зразок gustar відповідь починається з a: Me gusta el té. A mí también. No me gusta el té. A mí tampoco.",
+    "Tampoco перед дієсловом не потребує no: Yo tampoco lo sé. Якщо воно стоїть після, no обов'язкове: No lo sé tampoco."
+   ],
+   "table": {
+    "head": [
+     "Репліка",
+     "Згода",
+     "Незгода"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "Vivo solo.",
+      "Yo también.",
+      "Yo no."
+     ],
+     [
+      "No vivo solo.",
+      "Yo tampoco.",
+      "Yo sí."
+     ],
+     [
+      "Me gusta nadar.",
+      "A mí también.",
+      "A mí no."
+     ],
+     [
+      "No me gusta nadar.",
+      "A mí tampoco.",
+      "A mí sí."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Estoy cansada. Nosotros también.",
+     "Я втомлена. Ми теж."
+    ],
+    [
+     "No entiendo nada. Yo tampoco.",
+     "Я нічого не розумію. Я теж ні."
+    ],
+    [
+     "A Marcos no le gusta el queso, pero a mí sí.",
+     "Маркосові не подобається сир, а мені подобається."
+    ],
+    [
+     "Mi hermana conduce, yo no.",
+     "Моя сестра водить машину, а я ні."
+    ],
+    [
+     "Tampoco hay pan.",
+     "Хліба теж немає."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Погодьтеся: también або tampoco.",
+     "items": [
+      {
+       "q": "Hablo inglés. Yo ___.",
+       "a": "también"
+      },
+      {
+       "q": "No tengo coche. Yo ___.",
+       "a": "tampoco"
+      },
+      {
+       "q": "Me encanta bailar. A mí ___.",
+       "a": "también"
+      },
+      {
+       "q": "Nunca llego tarde. Nosotros ___.",
+       "a": "tampoco"
+      }
+     ]
+    },
+    {
+     "instruction": "Не погодьтеся: sí або no.",
+     "items": [
+      {
+       "q": "No me gustan los gatos. A mí ___.",
+       "a": "sí"
+      },
+      {
+       "q": "Estudio por la noche. Yo ___.",
+       "a": "no"
+      },
+      {
+       "q": "No conozco a Inés. Pues yo ___.",
+       "a": "sí"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Як часто: siempre, a menudo, a veces, nunca",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, як часто щось відбувається.",
+   "paragraphs": [
+    "Від найчастішого до найрідшого: siempre, casi siempre, a menudo, a veces, de vez en cuando, casi nunca, nunca. Ці слова можуть стояти на початку, після дієслова або в кінці: A veces ceno fuera. Ceno fuera a veces.",
+    "Nunca перед дієсловом не потребує заперечення: Nunca llueve aquí. Після дієслова потрібне no: No llueve nunca aquí. Jamás означає те саме, але сильніше.",
+    "Точну частоту передають так: una vez al día, dos veces por semana, tres veces al mes, cada dos días. Щодня: todos los días або cada día. Щопонеділка: los lunes.",
+    "Soler + інфінітив уже містить значення «зазвичай»: Suelo leer en la cama. Запитують так: ¿Con qué frecuencia? або ¿Cada cuánto?"
+   ],
+   "table": {
+    "head": [
+     "Вираз",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "siempre",
+      "Siempre desayuno en casa."
+     ],
+     [
+      "a menudo",
+      "Voy a menudo a la piscina."
+     ],
+     [
+      "de vez en cuando",
+      "De vez en cuando escribe poemas."
+     ],
+     [
+      "casi nunca",
+      "Casi nunca veo la tele."
+     ],
+     [
+      "nunca",
+      "Nunca bebo café."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Con qué frecuencia vas al dentista?",
+     "Як часто ти ходиш до стоматолога?"
+    ],
+    [
+     "Voy una vez al año.",
+     "Я ходжу раз на рік."
+    ],
+    [
+     "Regamos las plantas cada dos días.",
+     "Ми поливаємо рослини через день."
+    ],
+    [
+     "Mi vecino no saluda nunca.",
+     "Мій сусід ніколи не вітається."
+    ],
+    [
+     "Los domingos comemos con mis abuelos.",
+     "Щонеділі ми обідаємо з бабусею й дідусем."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть речення одним або кількома словами.",
+     "items": [
+      {
+       "q": "___ como carne: soy vegetariano.",
+       "a": "Nunca"
+      },
+      {
+       "q": "Me ducho todos ___ días.",
+       "a": "los"
+      },
+      {
+       "q": "Hago deporte dos veces ___ semana.",
+       "a": "por"
+      },
+      {
+       "q": "Tomo la medicina una vez ___ día.",
+       "a": "al"
+      },
+      {
+       "q": "No voy ___ al teatro, es muy caro. (жодного разу)",
+       "a": "nunca"
+      },
+      {
+       "q": "Llama a su madre ___ noche. (кожного)",
+       "a": "cada"
+      },
+      {
+       "q": "De vez en ___ salimos a bailar.",
+       "a": "cuando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Погода: hace, hay, está, llueve",
+   "level": "A1",
+   "summary": "Ви навчитеся говорити про погоду, температуру й пору року.",
+   "paragraphs": [
+    "Для погоди найчастіше вживають hace + іменник: hace frío, hace calor, hace sol, hace viento, hace buen tiempo. Тому «дуже» тут mucho, а не muy: Hace mucho calor.",
+    "Hay вживають із тим, що можна побачити: hay niebla, hay nubes, hay tormenta. Está описує небо: está nublado, está despejado.",
+    "Llover та nevar мають лише третю особу однини і змінюють корінь: llueve, nieva. Зараз: Está lloviendo.",
+    "Людина відчуває холод дієсловом tener: Tengo frío. Річ холодна на дотик: La sopa está fría. Погода: Hace frío. Температура: Estamos a diez grados."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "З чим",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "hace",
+      "frío, calor, sol, viento",
+      "Hoy hace viento."
+     ],
+     [
+      "hay",
+      "niebla, nubes, tormenta",
+      "Hay niebla en el valle."
+     ],
+     [
+      "está",
+      "nublado, despejado",
+      "Está nublado."
+     ],
+     [
+      "llueve, nieva",
+      "без інших слів",
+      "En abril llueve mucho."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Qué tiempo hace en tu ciudad?",
+     "Яка погода у твоєму місті?"
+    ],
+    [
+     "En verano hace mucho calor.",
+     "Улітку дуже спекотно."
+    ],
+    [
+     "Estamos a cinco grados bajo cero.",
+     "Зараз п'ять градусів морозу."
+    ],
+    [
+     "Ponte el gorro, está nevando.",
+     "Надягни шапку, йде сніг."
+    ],
+    [
+     "En otoño anochece pronto.",
+     "Восени рано темніє."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте hace, hay або está.",
+     "items": [
+      {
+       "q": "Hoy ___ mucho viento.",
+       "a": "hace"
+      },
+      {
+       "q": "___ nublado, coge el paraguas.",
+       "a": "Está"
+      },
+      {
+       "q": "En la carretera ___ niebla.",
+       "a": "hay"
+      },
+      {
+       "q": "En primavera ___ buen tiempo.",
+       "a": "hace"
+      },
+      {
+       "q": "El cielo ___ despejado.",
+       "a": "está"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово або прислівник.",
+     "items": [
+      {
+       "q": "En el norte ___ bastante. (llover)",
+       "a": "llueve"
+      },
+      {
+       "q": "Hace ___ frío. (muy, mucho)",
+       "a": "mucho"
+      },
+      {
+       "q": "En enero ___ en la sierra. (nevar)",
+       "a": "nieva"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Де саме: aquí, ahí, allí, arriba, abajo",
+   "level": "A1",
+   "summary": "Ви навчитеся вказувати місце та напрямок прислівниками.",
+   "paragraphs": [
+    "Aquí поруч зі мною, ahí недалеко або біля тебе, allí далеко. Acá та allá означають приблизно те саме, у Латинській Америці їх чути частіше: Ven acá. Más allá означає «далі».",
+    "Arriba нагорі, abajo внизу, delante попереду, detrás позаду, dentro всередині, fuera надворі, cerca близько, lejos далеко. Самі по собі вони не мають de: El baño está arriba. Із місцем після них de потрібне: dentro del cajón.",
+    "Не плутайте: encima, debajo вимагають предмета поруч (encima de la mesa), а arriba, abajo показують поверх або напрямок. Кажуть також boca arriba, calle abajo.",
+    "Рух: adelante, atrás, adentro, afuera: Vamos adentro. A la derecha, a la izquierda, todo recto допомагають пояснити дорогу."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Протилежне"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "arriba",
+      "abajo"
+     ],
+     [
+      "delante",
+      "detrás"
+     ],
+     [
+      "dentro",
+      "fuera"
+     ],
+     [
+      "cerca",
+      "lejos"
+     ],
+     [
+      "encima",
+      "debajo"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Los dormitorios están arriba.",
+     "Спальні нагорі."
+    ],
+    [
+     "¿Hay alguien ahí?",
+     "Там хтось є?"
+    ],
+    [
+     "Los niños juegan fuera.",
+     "Діти граються надворі."
+    ],
+    [
+     "Gira a la izquierda y sigue todo recto.",
+     "Поверни ліворуч і йди прямо."
+    ],
+    [
+     "El pueblo está muy lejos.",
+     "Село дуже далеко."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте протилежне слово.",
+     "items": [
+      {
+       "q": "La cocina no está arriba, está ___.",
+       "a": "abajo"
+      },
+      {
+       "q": "El hotel no está cerca, está ___.",
+       "a": "lejos"
+      },
+      {
+       "q": "No te sientes delante, siéntate ___.",
+       "a": "detrás"
+      },
+      {
+       "q": "El perro no está fuera, está ___.",
+       "a": "dentro"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте aquí, ahí або allí.",
+     "items": [
+      {
+       "q": "Ven ___, a mi lado.",
+       "a": "aquí"
+      },
+      {
+       "q": "Mi primo vive en Australia. ___ ahora es invierno.",
+       "a": "Allí"
+      },
+      {
+       "q": "¿Qué tienes ___, en la mano?",
+       "a": "ahí"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Зворотні дієслова (verbos reflexivos)",
    "level": "A2",
    "summary": "Ви навчитеся використовувати зворотні дієслова для опису повсякденних дій та догляду за собою.",
@@ -3650,6 +4296,1174 @@
       {
        "q": "Nosotros ___ una semana sin internet.",
        "a": "llevamos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Порядкові числа та дроби",
+   "level": "A2",
+   "summary": "Ви навчитеся лічити по порядку, називати частини цілого й кратність.",
+   "paragraphs": [
+    "Порядкові числа узгоджуються з іменником: la segunda calle, los primeros días. Primero та tercero перед чоловічим родом однини втрачають -o: el primer plato, el tercer intento.",
+    "Після десятого в розмові зазвичай кажуть просте число: el piso doce, el siglo veinte. Для королів і пап до десяти порядкове, далі звичайне: Felipe segundo, Luis catorce. Артикля немає.",
+    "Половина: la mitad de, medio, media. La mitad з іменником має de (la mitad del pan), а medio ставлять прямо перед іменником (medio litro). «Півтора»: uno y medio, una hora y media.",
+    "Третина: un tercio, чверть: un cuarto, далі порядкові: un quinto. Удвічі більше: el doble. Відсотки мають артикль: el veinte por ciento."
+   ],
+   "table": {
+    "head": [
+     "Число",
+     "Порядкове",
+     "Число",
+     "Порядкове"
+    ],
+    "lang_columns": [
+     1,
+     3
+    ],
+    "rows": [
+     [
+      "1",
+      "primero",
+      "6",
+      "sexto"
+     ],
+     [
+      "2",
+      "segundo",
+      "7",
+      "séptimo"
+     ],
+     [
+      "3",
+      "tercero",
+      "8",
+      "octavo"
+     ],
+     [
+      "4",
+      "cuarto",
+      "9",
+      "noveno"
+     ],
+     [
+      "5",
+      "quinto",
+      "10",
+      "décimo"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Es la tercera vez que llamo.",
+     "Я дзвоню вже втретє."
+    ],
+    [
+     "Vivimos en el séptimo piso.",
+     "Ми живемо на сьомому поверсі."
+    ],
+    [
+     "Quiero medio kilo de uvas.",
+     "Мені пів кілограма винограду."
+    ],
+    [
+     "La mitad de la clase está enferma.",
+     "Половина класу хвора."
+    ],
+    [
+     "Gana el doble que yo.",
+     "Він заробляє вдвічі більше за мене."
+    ],
+    [
+     "El diez por ciento de los alumnos trabaja.",
+     "Десять відсотків учнів працюють."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Напишіть число словом у потрібній формі.",
+     "items": [
+      {
+       "q": "Es mi ___ día de trabajo. (1)",
+       "a": "primer"
+      },
+      {
+       "q": "Vive en la ___ planta. (4)",
+       "a": "cuarta"
+      },
+      {
+       "q": "Hoy es el ___ aniversario. (3)",
+       "a": "tercer"
+      },
+      {
+       "q": "Los ___ minutos fueron difíciles. (1)",
+       "a": "primeros"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте medio, media, mitad або doble.",
+     "items": [
+      {
+       "q": "Espera ___ hora.",
+       "a": "media"
+      },
+      {
+       "q": "Se comió la ___ de la tarta.",
+       "a": "mitad"
+      },
+      {
+       "q": "Compra ___ litro de leche.",
+       "a": "medio"
+      },
+      {
+       "q": "Esto cuesta diez euros y aquello veinte, el ___.",
+       "a": "doble"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Артикль з іменами, країнами та іграми",
+   "level": "A2",
+   "summary": "Ви навчитеся вирішувати, чи потрібен артикль перед власною назвою, мовою чи грою.",
+   "paragraphs": [
+    "Імена людей артикля не мають: Marta está aquí. Він з'являється перед титулом (el doctor Soler) і перед прізвищем родини в множині, яке не змінюється: los García.",
+    "Міста й більшість країн без артикля: Madrid, Francia. Є винятки, де він частина назви: La Habana, El Salvador, Los Ángeles. З деякими країнами він можливий: (la) Argentina, (el) Perú, (la) India. З означенням артикль обов'язковий: la España rural.",
+    "Річки, моря, гори, вулиці, готелі та музеї мають артикль: el Ebro, el Mediterráneo, los Pirineos, la calle Real, el Prado.",
+    "Мови мають артикль, крім позиції після hablar, estudiar, saber, en: El ruso es difícil, але Hablo ruso. Гра та спорт: jugar al fútbol, jugar a las cartas; музика: tocar la flauta."
+   ],
+   "examples": [
+    [
+     "Los Romero viven enfrente.",
+     "Родина Ромеро живе навпроти."
+    ],
+    [
+     "El Tajo pasa por Toledo.",
+     "Тахо протікає через Толедо."
+    ],
+    [
+     "¿Juegas al tenis?",
+     "Ти граєш у теніс?"
+    ],
+    [
+     "Mi hijo toca la batería.",
+     "Мій син грає на барабанах."
+    ],
+    [
+     "El catalán se parece al occitano.",
+     "Каталанська схожа на окситанську."
+    ],
+    [
+     "Nos vemos en la plaza Nueva.",
+     "Побачимося на площі Нуева."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте артикль, де він потрібен (якщо ні, –).",
+     "items": [
+      {
+       "q": "___ Sena cruza París.",
+       "a": "El"
+      },
+      {
+       "q": "Vivo en ___ calle Goya.",
+       "a": "la"
+      },
+      {
+       "q": "___ Portugal está al oeste.",
+       "a": "–"
+      },
+      {
+       "q": "Estudio ___ japonés desde enero.",
+       "a": "–"
+      },
+      {
+       "q": "___ doctora Ríos está de vacaciones.",
+       "a": "La"
+      },
+      {
+       "q": "Jugamos ___ ajedrez. (a + el)",
+       "a": "al"
+      },
+      {
+       "q": "___ Alpes son muy altos.",
+       "a": "Los"
+      },
+      {
+       "q": "Toca ___ guitarra en un grupo.",
+       "a": "la"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "El rojo, uno grande, el de Ana: без іменника",
+   "level": "A2",
+   "summary": "Ви навчитеся не повторювати іменник, коли й так зрозуміло, про що мова.",
+   "paragraphs": [
+    "Іменник можна пропустити, лишивши артикль та означення: ¿Qué falda te gusta? La verde. Los zapatos negros y los marrones.",
+    "Те саме з de, що вказує на власника чи матеріал: mi coche y el de Sara, la mesa de madera y la de cristal. І з que: la chica alta y la que lleva gafas.",
+    "Після неозначеного артикля в чоловічому роді ставлять uno, а не un: ¿Tienes un boli? Sí, tengo uno azul. Без означення uno теж заміняє іменник: No tengo maleta, tengo que comprar una.",
+    "Перед прийменниками інших, крім de, такий пропуск на письмі краще не робити: la carta para Eva y la carta para Juan."
+   ],
+   "table": {
+    "head": [
+     "Повністю",
+     "Без іменника"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "la camisa blanca",
+      "la blanca"
+     ],
+     [
+      "el libro de Pedro",
+      "el de Pedro"
+     ],
+     [
+      "los niños que cantan",
+      "los que cantan"
+     ],
+     [
+      "un piso pequeño",
+      "uno pequeño"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Cuál es tu abrigo? El gris.",
+     "Котре твоє пальто? Сіре."
+    ],
+    [
+     "Esta llave no es la del garaje.",
+     "Цей ключ не від гаража."
+    ],
+    [
+     "Quiero una más barata.",
+     "Я хочу якусь дешевшу."
+    ],
+    [
+     "Los que llegan tarde se quedan fuera.",
+     "Ті, хто спізнюється, лишаються надворі."
+    ],
+    [
+     "Mi barrio es más tranquilo que el de Olga.",
+     "Мій район спокійніший за Ольжин."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Замініть повторений іменник.",
+     "items": [
+      {
+       "q": "Prefiero la sopa fría a la sopa caliente. (a ...)",
+       "a": "la caliente"
+      },
+      {
+       "q": "Mis hijos y los hijos de Nuria. (y ...)",
+       "a": "los de Nuria"
+      },
+      {
+       "q": "¿Quieres un helado? Sí, un helado pequeño. (sí, ...)",
+       "a": "uno pequeño"
+      },
+      {
+       "q": "Las casas viejas y las casas nuevas. (y ...)",
+       "a": "las nuevas"
+      },
+      {
+       "q": "El profesor que habla y el profesor que escucha. (y ...)",
+       "a": "el que escucha"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте un, uno або una.",
+     "items": [
+      {
+       "q": "¿Un taxi? Allí viene ___.",
+       "a": "uno"
+      },
+      {
+       "q": "Tengo ___ hermano.",
+       "a": "un"
+      },
+      {
+       "q": "¿Una silla? Aquí hay ___ libre.",
+       "a": "una"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Вигуки: ¡qué!, ¡cuánto!, ¡cómo!",
+   "level": "A2",
+   "summary": "Ви навчитеся захоплюватися, дивуватися й обурюватися.",
+   "paragraphs": [
+    "¡Qué! стоїть перед прикметником, прислівником або іменником: ¡Qué bonito! ¡Qué lejos! ¡Qué calor! Артикля після нього немає.",
+    "Якщо є й іменник, і прикметник, між ними ставлять más або tan: ¡Qué niña más lista! ¡Qué paisaje tan bonito!",
+    "¡Cuánto! говорить про кількість і узгоджується з іменником: ¡Cuánta gente! ¡Cuántos libros! З дієсловом не змінюється: ¡Cuánto trabajas!",
+    "¡Cómo! показує, наскільки сильно щось роблять: ¡Cómo llueve! Усі ці слова мають графічний наголос, а речення відкриває перевернутий знак."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Перед чим",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "qué",
+      "прикметник",
+      "¡Qué rico!"
+     ],
+     [
+      "qué ... más, tan",
+      "іменник + прикметник",
+      "¡Qué día más raro!"
+     ],
+     [
+      "cuánto",
+      "іменник, дієслово",
+      "¡Cuántas flores!"
+     ],
+     [
+      "cómo",
+      "дієслово",
+      "¡Cómo canta!"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¡Qué suerte tienes!",
+     "Як тобі щастить!"
+    ],
+    [
+     "¡Qué bien cocinas!",
+     "Як добре ти готуєш!"
+    ],
+    [
+     "¡Cuánto has crecido!",
+     "Як ти виріс!"
+    ],
+    [
+     "¡Qué ojos más grandes!",
+     "Які великі очі!"
+    ],
+    [
+     "¡Cómo pasa el tiempo!",
+     "Як минає час!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте qué, cuánto (у потрібній формі) або cómo.",
+     "items": [
+      {
+       "q": "¡___ frío hace!",
+       "a": "Qué"
+      },
+      {
+       "q": "¡___ coches hay!",
+       "a": "Cuántos"
+      },
+      {
+       "q": "¡___ simpática es tu tía!",
+       "a": "Qué"
+      },
+      {
+       "q": "¡___ nieva!",
+       "a": "Cómo"
+      },
+      {
+       "q": "¡___ ruido! (кількість)",
+       "a": "Cuánto"
+      },
+      {
+       "q": "¡Qué casa ___ grande!",
+       "a": "más"
+      },
+      {
+       "q": "¡___ tarde es!",
+       "a": "Qué"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Para mí, contigo, sin ti: займенники після прийменника",
+   "level": "A2",
+   "summary": "Ви навчитеся вживати займенники після para, de, con, sin та інших прийменників.",
+   "paragraphs": [
+    "Після прийменника стоять ті самі форми, що й у ролі підмета, крім двох: yo стає mí, tú стає ti: para mí, de ti, pero para ella, sin nosotros. Mí має графічний наголос, ti не має.",
+    "З con є окремі слова: conmigo, contigo. Далі звичайно: con él, con usted, con vosotros.",
+    "Після entre, según, excepto, menos, incluso вживають yo та tú: entre tú y yo, según tú.",
+    "Конструкція a mí, a ti підсилює або уточнює: A mí me gusta, ¿y a ti? Сам займенник me при цьому лишається."
+   ],
+   "table": {
+    "head": [
+     "Підмет",
+     "Після прийменника",
+     "З con"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "yo",
+      "mí",
+      "conmigo"
+     ],
+     [
+      "tú",
+      "ti",
+      "contigo"
+     ],
+     [
+      "él, ella, usted",
+      "él, ella, usted",
+      "con él, con ella, con usted"
+     ],
+     [
+      "nosotros",
+      "nosotros",
+      "con nosotros"
+     ],
+     [
+      "vosotros",
+      "vosotros",
+      "con vosotros"
+     ],
+     [
+      "ellos, ustedes",
+      "ellos, ustedes",
+      "con ellos, con ustedes"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Este mensaje es para ti.",
+     "Це повідомлення для тебе."
+    ],
+    [
+     "¿Quieres bailar conmigo?",
+     "Хочеш потанцювати зі мною?"
+    ],
+    [
+     "No puedo vivir sin ella.",
+     "Я не можу жити без неї."
+    ],
+    [
+     "Entre tú y yo no hay secretos.",
+     "Між нами немає таємниць."
+    ],
+    [
+     "¿Os acordáis de nosotros?",
+     "Ви нас пам'ятаєте?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте займенник у потрібній формі.",
+     "items": [
+      {
+       "q": "Han preguntado por ___. (yo)",
+       "a": "mí"
+      },
+      {
+       "q": "Voy ___. (con + tú)",
+       "a": "contigo"
+      },
+      {
+       "q": "La carta es de ___. (él)",
+       "a": "él"
+      },
+      {
+       "q": "Según ___, la culpa es mía. (tú)",
+       "a": "tú"
+      },
+      {
+       "q": "¿Vienes ___? (con + yo)",
+       "a": "conmigo"
+      },
+      {
+       "q": "No hemos empezado sin ___. (tú)",
+       "a": "ti"
+      },
+      {
+       "q": "A ___ no nos interesa. (nosotros)",
+       "a": "nosotros"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Теперішній час про майбутнє та про правила",
+   "level": "A2",
+   "summary": "Ви навчитеся вживати presente не лише для «зараз».",
+   "paragraphs": [
+    "Presente говорить про домовлене майбутнє, якщо є слово часу: Mañana trabajo. El avión sale a las tres. Українською це теж звичайно: «завтра працюю».",
+    "Він описує звички, розклади й загальні істини: Los bancos cierran por la tarde. El agua hierve a cien grados.",
+    "Запитанням у теперішньому пропонують і просять: ¿Me pasas la sal? ¿Vamos al parque? ¿Abro la ventana? Перша особа тут означає «мені відчинити?».",
+    "Ним дають інструкції: Coges la línea dos y bajas en Sol. Про те, що почалося раніше й триває, теж кажуть у теперішньому: Vivo aquí desde niño."
+   ],
+   "table": {
+    "head": [
+     "Значення",
+     "Приклад"
+    ],
+    "lang_columns": [
+     1
+    ],
+    "rows": [
+     [
+      "домовленість",
+      "El lunes empiezo un curso."
+     ],
+     [
+      "розклад",
+      "La película termina a las diez."
+     ],
+     [
+      "прохання",
+      "¿Me ayudas?"
+     ],
+     [
+      "пропозиція",
+      "¿Pedimos una pizza?"
+     ],
+     [
+      "інструкція",
+      "Cortas la cebolla y la fríes."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Este sábado se casan Rita y Joan.",
+     "Цієї суботи Ріта й Жуан одружуються."
+    ],
+    [
+     "¿Cerramos ya?",
+     "Уже зачиняємо?"
+    ],
+    [
+     "El Sol sale por el este.",
+     "Сонце сходить на сході."
+    ],
+    [
+     "¿Me dejas tu chaqueta?",
+     "Даси мені свою куртку?"
+    ],
+    [
+     "Llego en cinco minutos.",
+     "Буду за п'ять хвилин."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в теперішньому часі.",
+     "items": [
+      {
+       "q": "Mañana mis padres ___ de Roma. (volver)",
+       "a": "vuelven"
+      },
+      {
+       "q": "¿Me ___ un favor? (tú, hacer)",
+       "a": "haces"
+      },
+      {
+       "q": "¿___ un café? (nosotros, tomar)",
+       "a": "Tomamos"
+      },
+      {
+       "q": "Las hojas ___ en otoño. (caer)",
+       "a": "caen"
+      },
+      {
+       "q": "Primero tú ___ el botón rojo. (pulsar)",
+       "a": "pulsas"
+      },
+      {
+       "q": "El domingo yo no ___. (salir)",
+       "a": "salgo"
+      },
+      {
+       "q": "¿___ la luz? (yo, encender)",
+       "a": "Enciendo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ya, todavía, aún, luego, entonces: слова часу",
+   "level": "A2",
+   "summary": "Ви навчитеся точніше розміщувати події в часі.",
+   "paragraphs": [
+    "Ya означає «вже»: Ya he terminado. Ya no означає «більше не»: Ya no vive aquí. Todavía та aún означають «ще»: Todavía duerme. Todavía no: ще не.",
+    "Не плутайте: ¿Ya has comido? питає про завершення, ¿Todavía comes? питає, чи триває дія.",
+    "Коли: anteayer, ayer, anoche, hoy, mañana, pasado mañana. Послідовність: primero, luego, después, al final. Entonces означає «тоді» або «отже».",
+    "Відносно «зараз»: antes, ahora, pronto, enseguida. Temprano означає «рано» вдень чи вранці, tarde «пізно». Іменники mañana та tarde мають артикль: por la mañana."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Переклад",
+     "Слово",
+     "Переклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "anteayer",
+      "позавчора",
+      "pasado mañana",
+      "післязавтра"
+     ],
+     [
+      "anoche",
+      "учора ввечері, уночі",
+      "esta noche",
+      "сьогодні ввечері"
+     ],
+     [
+      "antes",
+      "раніше",
+      "después, luego",
+      "потім"
+     ],
+     [
+      "enseguida",
+      "одразу",
+      "pronto",
+      "скоро"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Ya son las ocho.",
+     "Уже восьма."
+    ],
+    [
+     "Aún no ha llegado el correo.",
+     "Пошта ще не прийшла."
+    ],
+    [
+     "Primero comemos y luego hablamos.",
+     "Спершу поїмо, а потім поговоримо."
+    ],
+    [
+     "Entonces yo tenía quince años.",
+     "Тоді мені було п'ятнадцять."
+    ],
+    [
+     "Pasado mañana es fiesta.",
+     "Післязавтра свято."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте ya, todavía, ya no.",
+     "items": [
+      {
+       "q": "¿___ estás en la cama? ¡Son las doce!",
+       "a": "Todavía"
+      },
+      {
+       "q": "___ trabaja aquí, se jubiló en mayo.",
+       "a": "Ya no"
+      },
+      {
+       "q": "No hace falta que llames, ___ he llamado yo.",
+       "a": "ya"
+      },
+      {
+       "q": "El bebé ___ no habla, tiene seis meses.",
+       "a": "todavía"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте слово часу.",
+     "items": [
+      {
+       "q": "___ cenamos en un restaurante. (учора ввечері)",
+       "a": "Anoche"
+      },
+      {
+       "q": "Espera, vuelvo ___. (одразу)",
+       "a": "enseguida"
+      },
+      {
+       "q": "Nos vemos ___ mañana. (після)",
+       "a": "pasado"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Прислівники способу: bien, despacio, fácilmente",
+   "level": "A2",
+   "summary": "Ви навчитеся описувати, як саме щось роблять.",
+   "paragraphs": [
+    "Прикметник описує річ, прислівник описує дію і не змінюється: una respuesta rápida, Responde rápidamente. Bueno та malo мають прислівники bien та mal: Es un buen cocinero, cocina bien.",
+    "Щоб утворити прислівник, до жіночого роду прикметника додають -mente: lento, lentamente; fácil, fácilmente. Графічний наголос прикметника зберігається.",
+    "Якщо таких прислівників два поспіль, -mente має лише останній: Habló clara y tranquilamente.",
+    "Часто замість нього вживають con + іменник (con cuidado, con calma) або de manera, de forma + прикметник. Деякі слова однакові для обох ролей: rápido, alto, fuerte, claro: Habla más alto. Así означає «так, ось так», despacio «повільно»."
+   ],
+   "table": {
+    "head": [
+     "Прикметник",
+     "Прислівник"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "tranquilo",
+      "tranquilamente"
+     ],
+     [
+      "rápido",
+      "rápidamente"
+     ],
+     [
+      "amable",
+      "amablemente"
+     ],
+     [
+      "feliz",
+      "felizmente"
+     ],
+     [
+      "bueno",
+      "bien"
+     ],
+     [
+      "malo",
+      "mal"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Conduce despacio, por favor.",
+     "Їдь повільно, будь ласка."
+    ],
+    [
+     "Todo ha salido bien.",
+     "Усе вийшло добре."
+    ],
+    [
+     "Lo hizo con mucho cuidado.",
+     "Він зробив це дуже обережно."
+    ],
+    [
+     "Se hace así.",
+     "Це роблять ось так."
+    ],
+    [
+     "Normalmente llega puntual.",
+     "Зазвичай він приходить вчасно."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Утворіть прислівник.",
+     "items": [
+      {
+       "q": "fácil",
+       "a": "fácilmente"
+      },
+      {
+       "q": "claro",
+       "a": "claramente"
+      },
+      {
+       "q": "reciente",
+       "a": "recientemente"
+      },
+      {
+       "q": "cómodo",
+       "a": "cómodamente"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте bueno (у потрібній формі) або bien.",
+     "items": [
+      {
+       "q": "Hoy no me siento ___.",
+       "a": "bien"
+      },
+      {
+       "q": "Es una ___ idea.",
+       "a": "buena"
+      },
+      {
+       "q": "Pronuncias muy ___.",
+       "a": "bien"
+      },
+      {
+       "q": "Estas naranjas son ___.",
+       "a": "buenas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Сполучники: y, e, o, u, ni, pero, sino",
+   "level": "A2",
+   "summary": "Ви навчитеся з'єднувати слова й речення та уникати типових помилок.",
+   "paragraphs": [
+    "Y перед словом, що починається зі звука [i], змінюється на e: padre e hijo, aguja e hilo. Але перед ie, hie лишається y: nieve y hielo. O перед звуком [o] змінюється на u: siete u ocho.",
+    "Ni з'єднує заперечення: No tengo ni tiempo ni dinero. «Ні ... ні» на початку не потребує no: Ni Juan ni Eva lo saben. Ni siquiera означає «навіть не».",
+    "Pero додає протиставлення: Es caro, pero bueno. Sino виправляє заперечене: No es mío, sino tuyo. Перед дієсловом кажуть sino que: No lo compré, sino que me lo regalaron.",
+    "No solo ... sino también означає «не лише, а й»: No solo canta, sino que también baila."
+   ],
+   "table": {
+    "head": [
+     "Сполучник",
+     "Коли",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "e",
+      "перед звуком [i]",
+      "verano e invierno"
+     ],
+     [
+      "u",
+      "перед звуком [o]",
+      "uno u otro"
+     ],
+     [
+      "ni",
+      "обидва заперечено",
+      "ni frío ni calor"
+     ],
+     [
+      "sino",
+      "виправлення",
+      "No es sal, sino azúcar."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Habla francés e italiano.",
+     "Він говорить французькою та італійською."
+    ],
+    [
+     "¿Mujer u hombre?",
+     "Жінка чи чоловік?"
+    ],
+    [
+     "No bebe ni fuma.",
+     "Він не п'є і не курить."
+    ],
+    [
+     "Quiero ir, pero no puedo.",
+     "Я хочу піти, але не можу."
+    ],
+    [
+     "No llegó el jueves, sino el viernes.",
+     "Він приїхав не в четвер, а в п'ятницю."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте y, e, o, u.",
+     "items": [
+      {
+       "q": "Isabel ___ Ignacio",
+       "a": "e"
+      },
+      {
+       "q": "plata ___ oro (або)",
+       "a": "u"
+      },
+      {
+       "q": "leones ___ hienas",
+       "a": "y"
+      },
+      {
+       "q": "geografía ___ historia",
+       "a": "e"
+      },
+      {
+       "q": "hoy ___ mañana (або)",
+       "a": "o"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте pero, sino, sino que або ni.",
+     "items": [
+      {
+       "q": "No vive en Vigo, ___ en Lugo.",
+       "a": "sino"
+      },
+      {
+       "q": "No come carne ___ pescado.",
+       "a": "ni"
+      },
+      {
+       "q": "Es joven, ___ sabe mucho.",
+       "a": "pero"
+      },
+      {
+       "q": "No se fue, ___ se escondió.",
+       "a": "sino que"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vos: як говорять в Аргентині та Уругваї",
+   "level": "A2",
+   "summary": "Ви навчитеся розуміти й утворювати форми з vos, якими користуються мільйони людей.",
+   "paragraphs": [
+    "Vos замість tú кажуть в Аргентині, Уругваї, Парагваї, більшій частині Центральної Америки та в деяких регіонах Колумбії, Чилі, Болівії. Це звичайна мова, а не помилка.",
+    "Теперішній час у найпоширенішому варіанті: візьміть інфінітив, замість -r поставте -s і наголосіть останній склад: hablar, hablás; comer, comés; vivir, vivís. Кореневої зміни немає: podés, querés, dormís. Неправильне лише ser: vos sos. Vas та has такі самі, як із tú.",
+    "Наказ: інфінітив без -r: hablá, comé, vení, decí. Дієслово ir позичає форму в andar: andá. Із займенником знак часто зникає: sentate, decime.",
+    "Решта займенників як у tú: te, tu, tuyo. Після прийменника лишається vos: para vos, con vos. Минулі та майбутній часи збігаються з tú: vos hablaste."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "tú",
+     "vos",
+     "наказ vos"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "rows": [
+     [
+      "hablar",
+      "hablas",
+      "hablás",
+      "hablá"
+     ],
+     [
+      "tener",
+      "tienes",
+      "tenés",
+      "tené"
+     ],
+     [
+      "dormir",
+      "duermes",
+      "dormís",
+      "dormí"
+     ],
+     [
+      "decir",
+      "dices",
+      "decís",
+      "decí"
+     ],
+     [
+      "venir",
+      "vienes",
+      "venís",
+      "vení"
+     ],
+     [
+      "ser",
+      "eres",
+      "sos",
+      "sé"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Vos de dónde sos?",
+     "А ти звідки?"
+    ],
+    [
+     "¿Querés un mate?",
+     "Хочеш мате?"
+    ],
+    [
+     "Vení, sentate acá.",
+     "Іди сюди, сідай тут."
+    ],
+    [
+     "Esto es para vos.",
+     "Це для тебе."
+    ],
+    [
+     "¿Qué hiciste ayer vos?",
+     "А ти що робив учора?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Замініть форму tú на форму vos.",
+     "items": [
+      {
+       "q": "Tú cantas",
+       "a": "vos cantás"
+      },
+      {
+       "q": "Tú bebes",
+       "a": "vos bebés"
+      },
+      {
+       "q": "Tú duermes",
+       "a": "vos dormís"
+      },
+      {
+       "q": "Tú eres",
+       "a": "vos sos"
+      },
+      {
+       "q": "contigo",
+       "a": "con vos"
+      },
+      {
+       "q": "¡Ven!",
+       "a": "¡Vení!"
+      },
+      {
+       "q": "¡Come!",
+       "a": "¡Comé!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Велика чи мала літера",
+   "level": "A2",
+   "summary": "Ви навчитеся ставити великі літери за іспанськими правилами.",
+   "paragraphs": [
+    "З великої літери пишуть початок речення, імена, прізвища, географічні назви та назви установ: el Ministerio de Cultura, la Universidad de Granada. Артикль міста велика літера має, коли він частина назви: La Habana.",
+    "З малої пишуть дні тижня, місяці, пори року, мови, національності та релігії: el lunes, en julio, un ucraniano.",
+    "Посади й звертання малі: el rey, la presidenta, don Luis, señor Vidal. Скорочення великі: Sr., Dra., D. Загальна частина географічної назви мала: el río Duero, la calle Mayor, el mar Negro.",
+    "У назвах книжок, фільмів і пісень велике лише перше слово та власні імена: Cien años de soledad. Графічний наголос на великих літерах обов'язковий: Álvaro, PERÚ. Після ¿ та ¡ на початку речення велика літера стоїть одразу: ¿Vienes?"
+   ],
+   "table": {
+    "head": [
+     "Велика",
+     "Мала"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Francia",
+      "francés"
+     ],
+     [
+      "Navidad",
+      "diciembre"
+     ],
+     [
+      "el Museo del Prado",
+      "un museo"
+     ],
+     [
+      "Sr. Vidal",
+      "señor Vidal"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "El martes viajo a Italia.",
+     "У вівторок я їду до Італії."
+    ],
+    [
+     "La reina visitó Ávila en otoño.",
+     "Королева відвідала Авілу восени."
+    ],
+    [
+     "Estudia en la Facultad de Medicina.",
+     "Вона вчиться на медичному факультеті."
+    ],
+    [
+     "He leído «La casa de los espíritus».",
+     "Я прочитав «Дім духів»."
+    ],
+    [
+     "El río Ebro nace en Cantabria.",
+     "Річка Ебро починається в Кантабрії."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Перепишіть із правильними літерами.",
+     "items": [
+      {
+       "q": "Hablo Inglés y Chino.",
+       "a": "Hablo inglés y chino."
+      },
+      {
+       "q": "Nos vemos el Viernes, 3 de Mayo.",
+       "a": "Nos vemos el viernes, 3 de mayo."
+      },
+      {
+       "q": "la señora ortiz",
+       "a": "la señora Ortiz"
+      },
+      {
+       "q": "el río miño",
+       "a": "el río Miño"
+      },
+      {
+       "q": "Soy Español, de málaga.",
+       "a": "Soy español, de Málaga."
+      },
+      {
+       "q": "«El Amor En Los Tiempos Del Cólera»",
+       "a": "«El amor en los tiempos del cólera»"
       }
      ]
     }
@@ -5450,6 +7264,956 @@
    ]
   },
   {
+   "title": "Todo, cada, varios, cualquiera, otro",
+   "level": "B1",
+   "summary": "Ви навчитеся говорити про всіх, кожного, кількох і будь-кого.",
+   "paragraphs": [
+    "Todo з артиклем або вказівним словом означає «весь»: toda la noche, todos estos libros. Без артикля в однині «будь-який»: Todo ciudadano tiene derechos. Якщо todo є прямим додатком, перед дієсловом часто стоїть lo: Lo sé todo.",
+    "Cada підкреслює кожного окремо й не змінюється: cada niño, cada tres horas. Самостійно: cada uno, cada una. Todos los días та cada día близькі, але «з кожним днем усе більше» лише cada: Cada día hace más frío.",
+    "Varios, varias означає «кілька», más de uno. Unos перед числом означає «приблизно»: unos veinte euros.",
+    "Cualquier стоїть перед іменником обох родів: cualquier día, cualquier persona. Cualquiera стоїть самостійно або після іменника: Cualquiera puede hacerlo, un día cualquiera. Otro не вживають з un, але можна el otro, otros dos, muchos otros."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "З іменником",
+     "Без іменника"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "todo",
+      "todos los alumnos",
+      "Todos lo saben."
+     ],
+     [
+      "cada",
+      "cada alumno",
+      "Cada uno trae algo."
+     ],
+     [
+      "varios",
+      "varias veces",
+      "Han venido varios."
+     ],
+     [
+      "cualquiera",
+      "cualquier alumno",
+      "Cualquiera lo sabe."
+     ],
+     [
+      "otro",
+      "otra vez",
+      "Quiero otro."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "He estado allí varias veces.",
+     "Я був там кілька разів."
+    ],
+    [
+     "Puedes llamar a cualquier hora.",
+     "Можеш дзвонити будь-коли."
+    ],
+    [
+     "Cada uno paga lo suyo.",
+     "Кожен платить за себе."
+    ],
+    [
+     "Se lo ha comido todo.",
+     "Він з'їв усе."
+    ],
+    [
+     "Faltan unos diez minutos.",
+     "Лишилося хвилин із десять."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте todo, cada, varios, cualquier, cualquiera, otro у потрібній формі.",
+     "items": [
+      {
+       "q": "Hay un premio para ___ participante. (кожного)",
+       "a": "cada"
+      },
+      {
+       "q": "___ mis amigas viven lejos. (усі)",
+       "a": "Todas"
+      },
+      {
+       "q": "Eso lo sabe ___. (будь-хто)",
+       "a": "cualquiera"
+      },
+      {
+       "q": "Tráeme ___ tenedor, este está sucio. (інший)",
+       "a": "otro"
+      },
+      {
+       "q": "Elige ___ mesa. (будь-який)",
+       "a": "cualquier"
+      },
+      {
+       "q": "Me lo ha dicho ___ veces. (кілька)",
+       "a": "varias"
+      },
+      {
+       "q": "___ vez hay más turistas. (щоразу)",
+       "a": "Cada"
+      },
+      {
+       "q": "Ha llovido ___ la semana. (весь)",
+       "a": "toda"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Взаємні дії: nos queremos, se escriben",
+   "level": "B1",
+   "summary": "Ви навчитеся казати «один одного» за допомогою nos, os, se.",
+   "paragraphs": [
+    "Займенники nos, os, se у множині можуть означати взаємну дію: Nos queremos mucho. Se escriben cada semana. Однини в такого значення не буває.",
+    "Речення Se miran може означати «дивляться на себе» або «дивляться одне на одного». Щоб уточнити взаємність, додають el uno al otro або mutuamente: Se ayudan el uno al otro. Щоб уточнити «самі себе»: a sí mismos.",
+    "Прийменник усередині виразу залежить від дієслова: Se ríen el uno del otro. Confían el uno en el otro. Якщо йдеться про більше ніж двох: los unos a los otros. Про двох жінок: la una a la otra.",
+    "Взаємними часто бувають quererse, conocerse, verse, besarse, abrazarse, saludarse, pelearse, casarse, llevarse bien."
+   ],
+   "table": {
+    "head": [
+     "Речення",
+     "Зміст"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "Me miro.",
+      "дивлюся на себе"
+     ],
+     [
+      "Nos miramos en el espejo.",
+      "дивимося на себе"
+     ],
+     [
+      "Nos miramos el uno al otro.",
+      "дивимося одне на одного"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Dónde os conocisteis?",
+     "Де ви познайомилися?"
+    ],
+    [
+     "Mis hijos se pelean por todo.",
+     "Мої діти сваряться через усе."
+    ],
+    [
+     "Nos vemos poco, pero nos llamamos.",
+     "Ми рідко бачимося, але телефонуємо одне одному."
+    ],
+    [
+     "Se dieron un abrazo.",
+     "Вони обійнялися."
+    ],
+    [
+     "Mi suegra y yo nos llevamos muy bien.",
+     "Ми зі свекрухою дуже добре ладнаємо."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово із займенником у теперішньому часі.",
+     "items": [
+      {
+       "q": "Ana y yo ___ desde niñas. (conocerse)",
+       "a": "nos conocemos"
+      },
+      {
+       "q": "¿Vosotros ___ a menudo? (verse)",
+       "a": "os veis"
+      },
+      {
+       "q": "Los vecinos ___ en la escalera. (saludarse)",
+       "a": "se saludan"
+      },
+      {
+       "q": "Marta y Leo ___ mucho. (quererse)",
+       "a": "se quieren"
+      }
+     ]
+    },
+    {
+     "instruction": "Доповніть прийменником.",
+     "items": [
+      {
+       "q": "Siempre hablan mal el uno ___ otro. (de + el)",
+       "a": "del"
+      },
+      {
+       "q": "Se cuidan el uno ___ otro. (a + el)",
+       "a": "al"
+      },
+      {
+       "q": "Viven el uno ___ el otro. (заради)",
+       "a": "para"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Estaba haciendo, estuve haciendo",
+   "level": "B1",
+   "summary": "Ви навчитеся говорити про тривалу дію в минулому двома способами.",
+   "paragraphs": [
+    "Estaba + герундій показує дію посередині, без меж. Часто її щось перериває: Estaba duchándome cuando llamaron. Майже завжди це можна замінити на imperfecto: Me duchaba.",
+    "Estuve + герундій показує дію, яка тривала певний час і закінчилася: Ayer estuve estudiando toda la tarde. Потрібне слово тривалості або межі: dos horas, hasta las diez.",
+    "Різниця з простим indefinido: Leí el libro означає, що книжку прочитано, а Estuve leyendo el libro каже лише, чим я був зайнятий.",
+    "Для сьогодні є he estado: Esta mañana he estado limpiando. Стани не вживають із герундієм: Sabía la respuesta, а не Estaba sabiendo."
+   ],
+   "table": {
+    "head": [
+     "Форма",
+     "Що показує",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "estaba + герундій",
+      "дія в розпалі",
+      "A las ocho estaba cenando."
+     ],
+     [
+      "estuve + герундій",
+      "уся тривалість",
+      "Estuve cenando dos horas."
+     ],
+     [
+      "he estado + герундій",
+      "сьогодні, недавно",
+      "He estado pensando en ti."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Qué estabais haciendo cuando se fue la luz?",
+     "Що ви робили, коли зникло світло?"
+    ],
+    [
+     "Estuvimos hablando hasta las tres.",
+     "Ми розмовляли до третьої."
+    ],
+    [
+     "Estaba lloviendo y no salimos.",
+     "Ішов дощ, і ми не вийшли."
+    ],
+    [
+     "Ha estado todo el día durmiendo.",
+     "Він увесь день спав."
+    ],
+    [
+     "Estuvo viviendo un año con sus tíos.",
+     "Він рік прожив у дядька з тіткою."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте estar в imperfecto або indefinido.",
+     "items": [
+      {
+       "q": "Cuando entré, ellos ___ discutiendo.",
+       "a": "estaban"
+      },
+      {
+       "q": "Anoche yo ___ trabajando hasta la una.",
+       "a": "estuve"
+      },
+      {
+       "q": "Nosotros ___ esperando dos horas y nos fuimos.",
+       "a": "estuvimos"
+      },
+      {
+       "q": "Me caí mientras ___ bajando la escalera. (yo)",
+       "a": "estaba"
+      },
+      {
+       "q": "El domingo ___ lloviendo todo el día.",
+       "a": "estuvo"
+      },
+      {
+       "q": "¿Qué ___ haciendo tú a las once cuando te llamé?",
+       "a": "estabas"
+      },
+      {
+       "q": "Los niños ___ jugando desde las cuatro hasta las siete.",
+       "a": "estuvieron"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lo hago, voy a hacerlo, lo haré: три майбутні",
+   "level": "B1",
+   "summary": "Ви навчитеся обирати між теперішнім часом, ir a та futuro.",
+   "paragraphs": [
+    "Presente: усе домовлено або стоїть у розкладі: Mañana ceno con mi jefe. El curso empieza el lunes.",
+    "Ir a + інфінітив: намір або те, що видно вже зараз: Voy a dejar este trabajo. ¡Cuidado, se va a caer!",
+    "Futuro: прогноз, обіцянка, рішення в мить розмови або щось менш певне: Algún día viviré junto al mar. No te preocupes, te lo traeré yo. У Латинській Америці ця форма в розмові рідкісна, там переважає ir a.",
+    "Часто можливі два варіанти з невеликою різницею. Із creo que, supongo que, seguramente частіше стоїть futuro. Після si та cuando жодна форма futuro не підходить: Si vienes, Cuando vengas."
+   ],
+   "table": {
+    "head": [
+     "Ситуація",
+     "Форма",
+     "Приклад"
+    ],
+    "lang_columns": [
+     2
+    ],
+    "rows": [
+     [
+      "квиток куплено",
+      "presente",
+      "El jueves vuelo a Lima."
+     ],
+     [
+      "намір",
+      "ir a",
+      "Voy a pedir un aumento."
+     ],
+     [
+      "видно ознаки",
+      "ir a",
+      "Va a llover, mira esas nubes."
+     ],
+     [
+      "прогноз",
+      "futuro",
+      "En 2050 habrá menos nieve."
+     ],
+     [
+      "обіцянка",
+      "futuro",
+      "Te escribiré todos los días."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Esta noche salgo con unas amigas.",
+     "Сьогодні ввечері я йду кудись із подругами."
+    ],
+    [
+     "¿Qué vas a hacer con tanto dinero?",
+     "Що ти робитимеш із такими грошима?"
+    ],
+    [
+     "Supongo que llegarán cansados.",
+     "Гадаю, вони приїдуть втомлені."
+    ],
+    [
+     "Vale, lo haré mañana.",
+     "Гаразд, зроблю завтра."
+    ],
+    [
+     "El niño se va a resfriar.",
+     "Дитина застудиться."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Оберіть найприродніший варіант: presente, ir a або futuro.",
+     "items": [
+      {
+       "q": "¡Mira, ese coche ___ chocar! (бачимо ознаки)",
+       "a": "va a"
+      },
+      {
+       "q": "El tren ___ a las 8:15. (salir, розклад)",
+       "a": "sale"
+      },
+      {
+       "q": "Te prometo que no ___ nada. (yo, decir)",
+       "a": "diré"
+      },
+      {
+       "q": "Hemos decidido que ___ vender el piso. (намір)",
+       "a": "vamos a"
+      },
+      {
+       "q": "Creo que ___ el partido. (ellos, ganar, прогноз)",
+       "a": "ganarán"
+      },
+      {
+       "q": "Mañana ___ médico a las diez. (yo, tener, домовлено)",
+       "a": "tengo"
+      },
+      {
+       "q": "Los expertos dicen que los precios ___. (subir, прогноз)",
+       "a": "subirán"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Інфінітив як іменник і після прийменників",
+   "level": "B1",
+   "summary": "Ви навчитеся вживати інфінітив там, де українська має іменник або ціле речення.",
+   "paragraphs": [
+    "Інфінітив може бути підметом: Nadar es sano. Conducir de noche me cansa. Артикль зазвичай не потрібен. Прикметник при ньому чоловічого роду: Es peligroso cruzar por aquí.",
+    "Після прийменника дієслово завжди стоїть в інфінітиві: antes de comer, sin decir nada, después de cenar, por llegar tarde, para dormir. Герундій тут помилковий.",
+    "Al + інфінітив означає «коли, під час»: Al salir, apaga la luz.",
+    "Займенники приєднуються в кінці: Es difícil explicártelo. Після дієслів ver та oír інфінітив показує дію іншої людини: La vi salir. Te oigo cantar."
+   ],
+   "table": {
+    "head": [
+     "Будова",
+     "Значення",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "antes de + інфінітив",
+      "перед тим, як",
+      "Llama antes de venir."
+     ],
+     [
+      "sin + інфінітив",
+      "не роблячи",
+      "Se fue sin pagar."
+     ],
+     [
+      "al + інфінітив",
+      "коли",
+      "Al verme, sonrió."
+     ],
+     [
+      "por + інфінітив",
+      "бо, через те, що",
+      "Lo multaron por correr."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Aprender un idioma lleva tiempo.",
+     "Вивчення мови забирає час."
+    ],
+    [
+     "Me fui sin despedirme.",
+     "Я пішов не попрощавшись."
+    ],
+    [
+     "Al abrir la puerta, oí un ruido.",
+     "Відчиняючи двері, я почув шум."
+    ],
+    [
+     "Fumar está prohibido.",
+     "Курити заборонено."
+    ],
+    [
+     "Nunca la he visto llorar.",
+     "Я ніколи не бачив, як вона плаче."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте antes de, después de, sin, al або por.",
+     "items": [
+      {
+       "q": "Lávate los dientes ___ comer. (потім)",
+       "a": "después de"
+      },
+      {
+       "q": "Entró en casa ___ hacer ruido.",
+       "a": "sin"
+      },
+      {
+       "q": "Lo castigaron ___ mentir.",
+       "a": "por"
+      },
+      {
+       "q": "___ llegar a casa, se quitó los zapatos. (коли)",
+       "a": "Al"
+      },
+      {
+       "q": "Piénsalo bien ___ decidir. (перед тим)",
+       "a": "antes de"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "___ temprano es bueno. (levantarse)",
+       "a": "Levantarse"
+      },
+      {
+       "q": "Gracias por ___. (venir, ви всі: vosotros)",
+       "a": "venir"
+      },
+      {
+       "q": "Os oímos ___ anoche. (reír)",
+       "a": "reír"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Герундій: cantando, sin prisa, llegando",
+   "level": "B1",
+   "summary": "Ви навчитеся казати, як і коли відбувається дія, за допомогою герундія.",
+   "paragraphs": [
+    "Герундій відповідає на «як?»: Aprendí español viendo series. Entró corriendo. Українською це часто дієприслівник: «дивлячись», «біжучи».",
+    "Він також показує одночасну дію: Desayuno leyendo las noticias, або місце на шляху: Pasando el puente, a la derecha.",
+    "Займенники приєднуються в кінці й потребують графічного наголосу: mirándola, contándoselo.",
+    "«Не роблячи» перекладають sin + інфінітив: Salió sin mirar, а не no mirando. Герундій не буває означенням до предмета: «людина, що живе тут» буде la persona que vive aquí. Не вживають його і як назву дії: «плавання корисне» буде Nadar es bueno."
+   ],
+   "table": {
+    "head": [
+     "Питання",
+     "Приклад"
+    ],
+    "lang_columns": [
+     1
+    ],
+    "rows": [
+     [
+      "як?",
+      "Se gana la vida escribiendo."
+     ],
+     [
+      "коли?",
+      "Volviendo a casa, vi a Hugo."
+     ],
+     [
+      "де?",
+      "Está saliendo del metro, a la izquierda."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Bajó las escaleras cantando.",
+     "Вона спустилася сходами, співаючи."
+    ],
+    [
+     "Se pasa el día quejándose.",
+     "Він цілими днями скаржиться."
+    ],
+    [
+     "Ahorramos dinero cocinando en casa.",
+     "Ми заощаджуємо гроші, готуючи вдома."
+    ],
+    [
+     "Perdona, no estaba escuchándote.",
+     "Вибач, я тебе не слухав."
+    ],
+    [
+     "Se fue sin decir adiós.",
+     "Він пішов, не сказавши «до побачення»."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Замініть виділену частину герундієм.",
+     "items": [
+      {
+       "q": "Aprendió a cocinar (miraba a su madre).",
+       "a": "mirando a su madre"
+      },
+      {
+       "q": "Me relajo (escucho música).",
+       "a": "escuchando música"
+      },
+      {
+       "q": "Llegaron (corrían).",
+       "a": "corriendo"
+      },
+      {
+       "q": "Se hizo rico (vendía zapatos).",
+       "a": "vendiendo zapatos"
+      }
+     ]
+    },
+    {
+     "instruction": "Оберіть герундій, інфінітив або que + дієслово.",
+     "items": [
+      {
+       "q": "___ es mi pasión. (viajar)",
+       "a": "Viajar"
+      },
+      {
+       "q": "La mujer ___ en el tercero es pintora. (vivir)",
+       "a": "que vive"
+      },
+      {
+       "q": "Salió sin ___ la puerta. (cerrar)",
+       "a": "cerrar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Дієприкметник: abierto, cansada, hecho a mano",
+   "level": "B1",
+   "summary": "Ви навчитеся вживати дієприкметник як прикметник і не плутати його з частиною дієслова.",
+   "paragraphs": [
+    "З haber дієприкметник не змінюється: Las he escrito. Як прикметник він узгоджується: una carta escrita, los platos rotos, puertas abiertas.",
+    "З estar він показує результат: La cena está hecha. З іншими дієсловами описує стан людини під час дії: Llegaron cansados. Parece preocupada.",
+    "Дієприкметник може замінити речення з que: los coches fabricados en Japón, тобто que se fabrican en Japón. Іноді він став іменником: el herido, la salida, un pedido.",
+    "Кілька прикметників мають особливе значення: aburrido, нудний або знуджений; divertido, веселий; pesado, важкий або набридливий; educado, чемний; atrevido, сміливий."
+   ],
+   "table": {
+    "head": [
+     "З haber",
+     "Як прикметник"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Hemos cerrado las ventanas.",
+      "Las ventanas están cerradas."
+     ],
+     [
+      "Ha roto la taza.",
+      "la taza rota"
+     ],
+     [
+      "He frito los huevos.",
+      "los huevos fritos"
+     ],
+     [
+      "Han puesto la mesa.",
+      "La mesa está puesta."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Compro pan recién hecho.",
+     "Я купую щойно спечений хліб."
+    ],
+    [
+     "Es una blusa hecha a mano.",
+     "Це блузка ручної роботи."
+    ],
+    [
+     "Encontré la puerta abierta.",
+     "Я побачив, що двері відчинені."
+    ],
+    [
+     "Los niños volvieron mojados.",
+     "Діти повернулися мокрі."
+    ],
+    [
+     "Tu hijo es muy educado.",
+     "Твій син дуже чемний."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієприкметник у потрібній формі.",
+     "items": [
+      {
+       "q": "Las luces están ___. (encender)",
+       "a": "encendidas"
+      },
+      {
+       "q": "Han ___ dos cartas para ti. (traer)",
+       "a": "traído"
+      },
+      {
+       "q": "Me gustan las patatas ___. (freír)",
+       "a": "fritas"
+      },
+      {
+       "q": "Mi abuela ha ___ muchas cosas. (ver)",
+       "a": "visto"
+      },
+      {
+       "q": "Es un libro ___ en 1920. (escribir)",
+       "a": "escrito"
+      },
+      {
+       "q": "Mis hermanas parecen ___. (enfadar)",
+       "a": "enfadadas"
+      },
+      {
+       "q": "Tengo los pies ___. (mojar)",
+       "a": "mojados"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Con, sin, sobre, hacia, contra, según та інші прийменники",
+   "level": "B1",
+   "summary": "Ви навчитеся вживати прийменники, яких не було на початкових рівнях.",
+   "paragraphs": [
+    "Hacia означає «у бік» або приблизний час: Caminaba hacia el río. Llegaremos hacia las ocho. Hasta вказує межу, a саму мету руху.",
+    "Sobre означає «на», «про» або «близько»: sobre la mesa, un libro sobre abejas, sobre las cinco. En годиться для більшості поверхонь, encima de підкреслює «зверху».",
+    "Contra: проти або впритул: un partido contra el Betis, apoyado contra la pared. En contra de про думку: Estoy en contra de la idea. A favor de: за. Según: за словами, залежно: Según Marta, es falso.",
+    "Con вказує супутника або знаряддя: con un cuchillo. Tras означає «після» або «за»: tras la guerra, día tras día. Ante означає «перед»: ante el juez. Bajo: під: bajo la lluvia. Durante: протягом: durante el viaje."
+   ],
+   "table": {
+    "head": [
+     "Прийменник",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "hacia",
+      "у бік, близько",
+      "hacia el sur"
+     ],
+     [
+      "sobre",
+      "на, про, близько",
+      "una charla sobre arte"
+     ],
+     [
+      "contra",
+      "проти",
+      "contra el viento"
+     ],
+     [
+      "según",
+      "за, залежно від",
+      "según el tiempo"
+     ],
+     [
+      "durante",
+      "протягом",
+      "durante la noche"
+     ],
+     [
+      "bajo",
+      "під",
+      "bajo cero"
+     ],
+     [
+      "tras",
+      "після, за",
+      "uno tras otro"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Corta el pan con este cuchillo.",
+     "Наріж хліб цим ножем."
+    ],
+    [
+     "Vamos hacia el centro.",
+     "Ми йдемо в бік центру."
+    ],
+    [
+     "Durante la cena no hablamos.",
+     "Під час вечері ми не розмовляли."
+    ],
+    [
+     "Según el periódico, mañana hay huelga.",
+     "За словами газети, завтра страйк."
+    ],
+    [
+     "Dejó la bici contra el muro.",
+     "Він поставив велосипед до муру."
+    ],
+    [
+     "Bailamos bajo la lluvia.",
+     "Ми танцювали під дощем."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте прийменник: con, contra, durante, hacia, según, sobre, bajo.",
+     "items": [
+      {
+       "q": "Hizo un documental ___ los lobos.",
+       "a": "sobre"
+      },
+      {
+       "q": "Se durmió ___ la clase.",
+       "a": "durante"
+      },
+      {
+       "q": "___ mi madre, soy un desastre.",
+       "a": "Según"
+      },
+      {
+       "q": "El coche chocó ___ un árbol.",
+       "a": "contra"
+      },
+      {
+       "q": "Escribo ___ la mano izquierda.",
+       "a": "con"
+      },
+      {
+       "q": "El barco navega ___ el norte.",
+       "a": "hacia"
+      },
+      {
+       "q": "Los perros dormían ___ el puente. (під)",
+       "a": "bajo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Un hombre pobre чи un pobre hombre: місце прикметника",
+   "level": "B1",
+   "summary": "Ви навчитеся помічати, як місце прикметника змінює зміст.",
+   "paragraphs": [
+    "Після іменника прикметник розрізняє: Quiero la camisa blanca, саме білу. Перед іменником він лише характеризує відоме або додає ставлення: la blanca nieve, un magnífico regalo.",
+    "Декілька прикметників мають різні значення залежно від місця. Після іменника значення пряме, перед ним переносне або оцінне.",
+    "Слова порядку й кількості стоять попереду: el próximo tren, la última vez, varios días, ambos lados. Прикметники походження, форми, кольору та ті, що мають доповнення, завжди після: vino francés, una mesa redonda, una caja llena de fotos.",
+    "Bueno, malo та grande скорочуються перед чоловічим родом, grande перед обома: un mal sueño, una gran noticia. Mejor та peor зазвичай попереду: mi mejor amigo."
+   ],
+   "table": {
+    "head": [
+     "Прикметник",
+     "Перед іменником",
+     "Після іменника"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "pobre",
+      "нещасний",
+      "бідний, без грошей"
+     ],
+     [
+      "viejo",
+      "давній",
+      "старий за віком"
+     ],
+     [
+      "grande",
+      "видатний",
+      "великий за розміром"
+     ],
+     [
+      "nuevo",
+      "інший, ще один",
+      "щойно виготовлений"
+     ],
+     [
+      "antiguo",
+      "колишній",
+      "старовинний"
+     ],
+     [
+      "único",
+      "єдиний",
+      "неповторний"
+     ],
+     [
+      "cierto",
+      "якийсь",
+      "правдивий"
+     ],
+     [
+      "simple",
+      "лише, звичайний",
+      "простий, нехитрий"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Es un viejo amigo de la familia.",
+     "Це давній друг родини."
+    ],
+    [
+     "Mi antiguo colegio ahora es un hotel.",
+     "Моя колишня школа тепер готель."
+    ],
+    [
+     "El pobre gato tiene miedo.",
+     "Бідолашний кіт боїться."
+    ],
+    [
+     "Es la única solución.",
+     "Це єдине рішення."
+    ],
+    [
+     "Compraron muebles antiguos.",
+     "Вони купили старовинні меблі."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте прикметник перед іменником або після: напишіть сполуку повністю.",
+     "items": [
+      {
+       "q": "un amigo з дитинства (viejo)",
+       "a": "un viejo amigo"
+      },
+      {
+       "q": "una mujer без грошей (pobre)",
+       "a": "una mujer pobre"
+      },
+      {
+       "q": "un pianista видатний (grande)",
+       "a": "un gran pianista"
+      },
+      {
+       "q": "mi jefe колишній (antiguo)",
+       "a": "mi antiguo jefe"
+      },
+      {
+       "q": "un cuadro неповторний (único)",
+       "a": "un cuadro único"
+      },
+      {
+       "q": "una noticia правдива (cierto)",
+       "a": "una noticia cierta"
+      },
+      {
+       "q": "el tren наступний (próximo)",
+       "a": "el próximo tren"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Imperfecto de subjuntivo: форми та вживання",
    "level": "B2",
    "summary": "Ви навчитеся утворювати минулий суб'юнктив і вживати його після дієслів у минулому.",
@@ -6521,6 +9285,722 @@
    ]
   },
   {
+   "title": "El capital і la capital: рід змінює значення",
+   "level": "B2",
+   "summary": "Ви навчитеся розрізняти слова, у яких від артикля залежить зміст.",
+   "paragraphs": [
+    "Деякі іменники мають обидва роди, але з різними значеннями: el capital, гроші; la capital, столиця. Артикль тут не дрібниця, а частина слова.",
+    "Назви дерев часто чоловічого роду, а плодів жіночого: el manzano, la manzana; el cerezo, la cereza. Є винятки: el limonero, el limón; la higuera, el higo.",
+    "Іноді рід показує розмір або вид: el cesto, la cesta; el barco, la barca; el bolso, la bolsa. Єдиного правила немає, такі пари вивчають.",
+    "Mar та azúcar вживають в обох родах без зміни значення. Моряки й поети кажуть la mar, а в сталих висловах вона теж жіночого роду: en alta mar. Arte в однині зазвичай чоловічого роду, у множині жіночого: el arte moderno, las bellas artes."
+   ],
+   "table": {
+    "head": [
+     "Чоловічий рід",
+     "Значення",
+     "Жіночий рід",
+     "Значення"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "el cura",
+      "священник",
+      "la cura",
+      "лікування"
+     ],
+     [
+      "el orden",
+      "порядок, лад",
+      "la orden",
+      "наказ"
+     ],
+     [
+      "el frente",
+      "фронт",
+      "la frente",
+      "чоло"
+     ],
+     [
+      "el cometa",
+      "комета",
+      "la cometa",
+      "повітряний змій"
+     ],
+     [
+      "el pendiente",
+      "сережка",
+      "la pendiente",
+      "схил"
+     ],
+     [
+      "el editorial",
+      "редакційна стаття",
+      "la editorial",
+      "видавництво"
+     ],
+     [
+      "el corte",
+      "розріз, стрижка",
+      "la corte",
+      "королівський двір"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Se ha dado un golpe en la frente.",
+     "Він ударився чолом."
+    ],
+    [
+     "La editorial ha perdido mucho capital.",
+     "Видавництво втратило багато капіталу."
+    ],
+    [
+     "Los niños hacen volar la cometa.",
+     "Діти запускають повітряного змія."
+    ],
+    [
+     "Me gusta el orden en la cocina.",
+     "Я люблю порядок на кухні."
+    ],
+    [
+     "Obedecieron la orden sin protestar.",
+     "Вони виконали наказ без заперечень."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте el або la.",
+     "items": [
+      {
+       "q": "___ capital de Chile es Santiago.",
+       "a": "La"
+      },
+      {
+       "q": "Necesitan ___ capital para abrir la tienda.",
+       "a": "el"
+      },
+      {
+       "q": "He perdido ___ pendiente de oro.",
+       "a": "el"
+      },
+      {
+       "q": "Los científicos buscan ___ cura de la enfermedad.",
+       "a": "la"
+      },
+      {
+       "q": "___ cura del pueblo celebró la boda.",
+       "a": "El"
+      },
+      {
+       "q": "Subimos por ___ pendiente.",
+       "a": "la"
+      },
+      {
+       "q": "Las palabras siguen ___ orden alfabético.",
+       "a": "el"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Особлива множина: menús, jerséis, crisis, sofás cama",
+   "level": "B2",
+   "summary": "Ви навчитеся утворювати множину запозичень, складних слів і винятків.",
+   "paragraphs": [
+    "Слова на наголошене -á, -é, -ó додають -s: sofás, cafés, dominós. На наголошене -í, -ú можливі дві форми: rubís та rubíes, tabús та tabúes. Національності на -í на письмі частіше мають -es: iraníes, marroquíes. Menú, champú мають лише -s.",
+    "Слова з кінцевою -y: старі додають -es (rey, reyes; ley, leyes), нові міняють y на i: jersey, jerséis; espray, espráis.",
+    "Не змінюються слова на -s, -x з ненаголошеним останнім складом: la crisis, las crisis; el tórax, los tórax; el lunes, los lunes. Три слова пересувають наголос: régimen, regímenes; carácter, caracteres; espécimen, especímenes.",
+    "Запозичення на приголосну -n, -l, -r, -d, -z, -j додають -es (líderes, másteres, píxeles), на інші -s: robots, blogs, récords, chats. Club має clubs і clubes.",
+    "У сполуках із двох іменників змінюється перший: sofás cama, horas punta, ciudades dormitorio. Складні слова на -s не змінюються: el paraguas, los paraguas. Лише у множині: gafas, tijeras, víveres."
+   ],
+   "table": {
+    "head": [
+     "Однина",
+     "Множина"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "el menú",
+      "los menús"
+     ],
+     [
+      "el jersey",
+      "los jerséis"
+     ],
+     [
+      "el análisis",
+      "los análisis"
+     ],
+     [
+      "el carácter",
+      "los caracteres"
+     ],
+     [
+      "el líder",
+      "los líderes"
+     ],
+     [
+      "el robot",
+      "los robots"
+     ],
+     [
+      "el coche cama",
+      "los coches cama"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Los análisis de sangre están bien.",
+     "Аналізи крові добрі."
+    ],
+    [
+     "Evita las horas punta.",
+     "Уникай годин пік."
+    ],
+    [
+     "Tiene tres jerséis iguales.",
+     "У нього три однакові светри."
+    ],
+    [
+     "Son dos caracteres opuestos.",
+     "Це два протилежні характери."
+    ],
+    [
+     "Los líderes de ambos clubes se reunieron.",
+     "Лідери обох клубів зустрілися."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте у множині.",
+     "items": [
+      {
+       "q": "la crisis",
+       "a": "las crisis"
+      },
+      {
+       "q": "el sofá",
+       "a": "los sofás"
+      },
+      {
+       "q": "el régimen",
+       "a": "los regímenes"
+      },
+      {
+       "q": "el espray",
+       "a": "los espráis"
+      },
+      {
+       "q": "la palabra clave",
+       "a": "las palabras clave"
+      },
+      {
+       "q": "el abrelatas",
+       "a": "los abrelatas"
+      },
+      {
+       "q": "la ley",
+       "a": "las leyes"
+      },
+      {
+       "q": "el máster",
+       "a": "los másteres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lo bueno, lo mío, lo de ayer: нейтральне lo",
+   "level": "B2",
+   "summary": "Ви навчитеся говорити про абстрактне за допомогою lo.",
+   "paragraphs": [
+    "Lo не вживається з іменниками. З прикметником чоловічого роду однини воно називає якість або частину справи: lo bueno, «добре в цьому»; lo importante; lo más difícil. Після нього дієслово стоїть в однині: Lo mejor es esperar.",
+    "Lo + присвійне слово: lo mío, «моє, моя справа»: Lo nuestro terminó. Cada uno a lo suyo.",
+    "Lo de відсилає до відомої теми: ¿Te has enterado de lo de Berta? Lo de ayer no me gustó.",
+    "Lo que означає «те, що»: Lo que dices es cierto. Сталі вирази: por lo menos, a lo lejos, a lo grande, por lo general, a lo mejor, lo antes posible, lo más pronto posible.",
+    "Займенник lo може заміняти ціле речення або присудок: ¿Es feliz? Sí, lo es. ¿Sabes que se casa? Sí, lo sé."
+   ],
+   "table": {
+    "head": [
+     "Будова",
+     "Зміст",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "lo + прикметник",
+      "якість",
+      "Lo raro es que no llamó."
+     ],
+     [
+      "lo + присвійне",
+      "справа, майно",
+      "Lo tuyo es la música."
+     ],
+     [
+      "lo de",
+      "відома тема",
+      "Olvida lo de anoche."
+     ],
+     [
+      "lo que",
+      "те, що",
+      "Lo que quiero es paz."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Lo peor ya ha pasado.",
+     "Найгірше вже минуло."
+    ],
+    [
+     "Lo mío no son los números.",
+     "Числа не моя стихія."
+    ],
+    [
+     "Siento lo de tu abuelo.",
+     "Співчуваю щодо твого дідуся."
+    ],
+    [
+     "Hazlo lo antes posible.",
+     "Зроби це якнайшвидше."
+    ],
+    [
+     "Parecen tranquilos, pero no lo son.",
+     "Вони здаються спокійними, але це не так."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте el, la, lo, lo de або lo que.",
+     "items": [
+      {
+       "q": "___ más divertido fue el viaje.",
+       "a": "Lo"
+      },
+      {
+       "q": "___ divertido de la clase es Raúl. (людина)",
+       "a": "El"
+      },
+      {
+       "q": "¿Qué opinas de ___ Marta? (та історія)",
+       "a": "lo de"
+      },
+      {
+       "q": "No entiendo ___ quieres.",
+       "a": "lo que"
+      },
+      {
+       "q": "___ esencial es invisible.",
+       "a": "Lo"
+      },
+      {
+       "q": "¿Están listos? Sí, ___ están.",
+       "a": "lo"
+      },
+      {
+       "q": "Prefiero la falda corta a ___ larga.",
+       "a": "la"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Condicional compuesto: habría dicho",
+   "level": "B2",
+   "summary": "Ви навчитеся говорити про те, що могло статися, але не сталося.",
+   "paragraphs": [
+    "Утворення: habría, habrías, habría, habríamos, habríais, habrían + незмінний дієприкметник: habría llamado.",
+    "Головне значення: дія, яка не здійснилася: Yo te habría ayudado, pero no me lo pediste. З порадою про минуле: Yo en tu lugar no lo habría firmado. Докір: Podrías haber avisado.",
+    "Припущення про час, раніший за інший минулий момент: Estaba pálido, no habría dormido, «мабуть, не спав».",
+    "Майбутнє, завершене з погляду минулого: Dijo que para las ocho habría terminado. Порівняйте: Dice que habrá terminado.",
+    "Простий condicional говорить про можливе тепер (Iría contigo), складений про втрачене (Habría ido contigo)."
+   ],
+   "table": {
+    "head": [
+     "Простий",
+     "Складений"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Me gustaría verlo.",
+      "Me habría gustado verlo."
+     ],
+     [
+      "Lo haría hoy.",
+      "Lo habría hecho ayer."
+     ],
+     [
+      "Deberías llamar.",
+      "Deberías haber llamado."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Me habría encantado conocerla.",
+     "Я був би дуже радий з нею познайомитися."
+    ],
+    [
+     "¿Tú qué habrías contestado?",
+     "А ти що б відповів?"
+    ],
+    [
+     "Sin tu ayuda no lo habríamos logrado.",
+     "Без твоєї допомоги ми б цього не досягли."
+    ],
+    [
+     "Prometió que a las seis habría vuelto.",
+     "Він пообіцяв, що до шостої вже повернеться."
+    ],
+    [
+     "Podrías habérmelo contado.",
+     "Ти міг би мені це розповісти."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в condicional compuesto.",
+     "items": [
+      {
+       "q": "Yo ___ antes, pero no había trenes. (llegar)",
+       "a": "habría llegado"
+      },
+      {
+       "q": "En tu lugar, nosotros ___ la verdad. (decir)",
+       "a": "habríamos dicho"
+      },
+      {
+       "q": "Creían que para mayo ___ la obra. (ellos, acabar)",
+       "a": "habrían acabado"
+      },
+      {
+       "q": "¿Qué ___ vosotros? (hacer)",
+       "a": "habríais hecho"
+      },
+      {
+       "q": "Te ___ la exposición. (gustar)",
+       "a": "habría gustado"
+      }
+     ]
+    },
+    {
+     "instruction": "Простий чи складений condicional?",
+     "items": [
+      {
+       "q": "Ayer yo no ___ la puerta a un desconocido. (abrir)",
+       "a": "habría abierto"
+      },
+      {
+       "q": "Ahora mismo me ___ un helado. (comer)",
+       "a": "comería"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hacía dos años que: тривалість у минулому",
+   "level": "B2",
+   "summary": "Ви навчитеся казати, як довго щось тривало до певного моменту в минулому.",
+   "paragraphs": [
+    "Коли точка відліку в минулому, hace стає hacía, а дієслово стоїть в imperfecto: Hacía dos años que vivíamos allí cuando nació Leo. Тобто на той момент ми ще там жили.",
+    "Те саме з llevar: Llevaba tres meses buscando trabajo. Заперечення: Llevaba días sin dormir. Llevar у цьому значенні не вживають в indefinido.",
+    "Якщо дія закінчилася ще до того моменту, потрібен pluscuamperfecto: Hacía un año que se habían separado.",
+    "Durante з indefinido називає замкнений відрізок: Trabajé allí durante diez años. Desde entonces означає «відтоді»."
+   ],
+   "table": {
+    "head": [
+     "Тепер",
+     "Тоді"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Hace un mes que no fumo.",
+      "Hacía un mes que no fumaba."
+     ],
+     [
+      "Llevo una hora esperando.",
+      "Llevaba una hora esperando."
+     ],
+     [
+      "Vive aquí desde hace años.",
+      "Vivía allí desde hacía años."
+     ],
+     [
+      "Hace un año que se fue.",
+      "Hacía un año que se había ido."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Hacía siglos que no te veía.",
+     "Я тебе сто років не бачив."
+    ],
+    [
+     "Llevábamos casados un año cuando compramos la casa.",
+     "Ми були одружені рік, коли купили дім."
+    ],
+    [
+     "Llevaba sin comer desde el día anterior.",
+     "Він не їв від попереднього дня."
+    ],
+    [
+     "Estudió allí durante cuatro cursos.",
+     "Він учився там чотири роки."
+    ],
+    [
+     "Se conocían desde hacía tiempo.",
+     "Вони були знайомі давно."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Перенесіть у минуле.",
+     "items": [
+      {
+       "q": "Hace dos horas que llueve.",
+       "a": "Hacía dos horas que llovía."
+      },
+      {
+       "q": "Llevo un año sin verla.",
+       "a": "Llevaba un año sin verla."
+      },
+      {
+       "q": "Trabaja aquí desde hace un mes. (aquí → allí)",
+       "a": "Trabajaba allí desde hacía un mes."
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "___ media hora que esperábamos cuando llegó el autobús. (hacer)",
+       "a": "Hacía"
+      },
+      {
+       "q": "___ dos días enfermo cuando llamó al médico. (él, llevar)",
+       "a": "Llevaba"
+      },
+      {
+       "q": "Hacía un mes que ___ de Cuba. (ellos, volver, дію завершено)",
+       "a": "habían vuelto"
+      },
+      {
+       "q": "___ en ese banco durante veinte años y luego se jubiló. (ella, trabajar)",
+       "a": "Trabajó"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Donde, como, según: місце і спосіб",
+   "level": "B2",
+   "summary": "Ви навчитеся будувати речення «там, де» та «так, як».",
+   "paragraphs": [
+    "Donde з індикативом вказує на відоме місце: Comemos donde trabaja Alicia. Із суб'юнктивом на невідоме або будь-яке: Aparca donde puedas. З прийменником: adonde, desde donde, por donde, hasta donde.",
+    "Como описує спосіб. Індикатив: відомий спосіб (Lo hice como me enseñaste), суб'юнктив: будь-який (Hazlo como quieras).",
+    "Según означає «згідно з тим, як» або «в міру того, як»: Actué según me indicaron. Según iban llegando, se sentaban.",
+    "Como si вимагає imperfecto або pluscuamperfecto de subjuntivo: Camina como si le doliera la pierna. Те саме з igual que si. Sin que означає «так, щоб не» і теж має суб'юнктив: Salió sin que nadie lo viera.",
+    "Tal y como та tal como підкреслюють точну відповідність: Está tal y como lo dejé."
+   ],
+   "examples": [
+    [
+     "Ponlo donde estaba.",
+     "Поклади там, де було."
+    ],
+    [
+     "Vístete como te apetezca.",
+     "Одягнися, як тобі хочеться."
+    ],
+    [
+     "Me mira como si no me conociera.",
+     "Він дивиться на мене, наче не знає."
+    ],
+    [
+     "Entró sin que lo oyéramos.",
+     "Він увійшов так, що ми не почули."
+    ],
+    [
+     "Todo salió tal y como habíamos planeado.",
+     "Усе вийшло саме так, як ми планували."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "Nos veremos donde tú ___. (decir, ще не знаю де)",
+       "a": "digas"
+      },
+      {
+       "q": "Dejé las llaves donde siempre las ___. (yo, dejar)",
+       "a": "dejo"
+      },
+      {
+       "q": "Habla como si ___ francés. (ser)",
+       "a": "fuera"
+      },
+      {
+       "q": "Lo preparé como me ___ mi abuela. (enseñar)",
+       "a": "enseñó"
+      },
+      {
+       "q": "Se marchó sin que yo ___ hablar con él. (poder)",
+       "a": "pudiera"
+      },
+      {
+       "q": "Decora la habitación como más te ___. (gustar, будь-як)",
+       "a": "guste"
+      },
+      {
+       "q": "Gritaban como si ___ un fantasma. (ver, раніше)",
+       "a": "hubieran visto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Apenas, a medida que, mientras: складніші речення часу",
+   "level": "B2",
+   "summary": "Ви навчитеся точно показувати, яка дія йде відразу, поступово чи щоразу.",
+   "paragraphs": [
+    "«Щойно»: en cuanto, tan pronto como, apenas, nada más + інфінітив: Apenas me senté, sonó el teléfono. Nada más sentarme, sonó el teléfono.",
+    "«У міру того, як»: a medida que, conforme: A medida que subíamos, hacía más frío. «Щоразу, коли»: cada vez que, siempre que.",
+    "«Відтоді, як»: desde que, з індикативом: Desde que se mudó, no lo veo. «Аж доки»: hasta que. «Після того, як»: después de que, про минуле в пресі трапляються обидва способи.",
+    "Спосіб вибирають так само, як після cuando: звичка й минуле мають індикатив, майбутнє суб'юнктив: En cuanto lo sepa, te aviso. Винятки: antes de que завжди із суб'юнктивом, desde que з індикативом.",
+    "Mientras tanto та entretanto означають «тим часом» і стоять окремо від дієслова: Yo cocino; mientras tanto, pon la mesa. Mientras que протиставляє: Él es alto, mientras que ella es baja."
+   ],
+   "table": {
+    "head": [
+     "Сполучник",
+     "Значення"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "tan pronto como",
+      "щойно, як тільки"
+     ],
+     [
+      "a medida que",
+      "у міру того, як"
+     ],
+     [
+      "cada vez que",
+      "щоразу, коли"
+     ],
+     [
+      "desde que",
+      "відтоді, як"
+     ],
+     [
+      "mientras que",
+      "тоді як"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Tan pronto como termine, voy para allá.",
+     "Щойно закінчу, іду туди."
+    ],
+    [
+     "Cada vez que estornuda, el perro se asusta.",
+     "Щоразу, коли він чхає, пес лякається."
+    ],
+    [
+     "Conforme pasaban los días, mejoraba.",
+     "З кожним днем йому ставало краще."
+    ],
+    [
+     "Desde que tengo coche, camino menos.",
+     "Відколи маю машину, я менше ходжу пішки."
+    ],
+    [
+     "A mí me gusta el campo, mientras que a ella le aburre.",
+     "Мені подобається природа, а їй там нудно."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "En cuanto ___ la respuesta, te la digo. (yo, saber)",
+       "a": "sepa"
+      },
+      {
+       "q": "Apenas ___ el sol, salimos de casa. (salir, минуле)",
+       "a": "salió"
+      },
+      {
+       "q": "A medida que ___ mayores, entenderéis más cosas. (vosotros, hacerse)",
+       "a": "os hagáis"
+      },
+      {
+       "q": "Desde que ___ aquí, dormimos mejor. (nosotros, vivir)",
+       "a": "vivimos"
+      },
+      {
+       "q": "Vámonos antes de que ___ el jefe. (llegar)",
+       "a": "llegue"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте mientras, mientras que або mientras tanto.",
+     "items": [
+      {
+       "q": "El norte es verde, ___ el sur es seco.",
+       "a": "mientras que"
+      },
+      {
+       "q": "El horno se calienta; ___, bate los huevos.",
+       "a": "mientras tanto"
+      },
+      {
+       "q": "No hables ___ comes.",
+       "a": "mientras"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Ставати: ponerse, volverse, hacerse, quedarse, llegar a ser",
    "level": "C1",
    "summary": "Ви навчитеся передавати українське «стати» тим дієсловом, якого вимагає тип зміни.",
@@ -7257,6 +10737,2419 @@
    ]
   },
   {
+   "title": "Un Picasso, el Madrid de mi infancia, ser una santa: відтінки артикля",
+   "level": "C1",
+   "summary": "Ви навчитеся вживати артикль там, де він додає значення.",
+   "paragraphs": [
+    "Un + прізвище митця називає твір: Han robado un Goya. Un + ім'я відомої людини порівнює: Se cree un Napoleón. Un tal вводить незнайомця: Ha llamado un tal Herrero.",
+    "Артикль перед містом, країною чи особою виділяє один із їхніх образів: el Madrid de los años veinte, el Lorca más íntimo.",
+    "Іменник після ser без артикля називає клас, з un оцінює: Es payaso, професія; Es un payaso, сміється з усього. Es una santa, un desastre, una joya.",
+    "Без артикля стоять додатки, які називають тип, а не предмет: buscar piso, llevar corbata, tener novia. Артикля немає і в багатьох сполуках із прийменниками: por escrito, a mano, en casa, con paciencia; у прикладках: Lima, capital del Perú; після обрання на посаду: La nombraron directora.",
+    "Артикль у множині включає мовця за допомогою дієслова: Los ucranianos somos tozudos, «ми, українці»."
+   ],
+   "table": {
+    "head": [
+     "Приклад",
+     "Зміст"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "Hay un Sorolla en la entrada.",
+      "картина Соройї"
+     ],
+     [
+      "Ha venido un tal Ortega.",
+      "якийсь Ортега"
+     ],
+     [
+      "Es la Barcelona de los turistas.",
+      "один з образів міста"
+     ],
+     [
+      "Tu hermano es un artista.",
+      "оцінка, а не професія"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Heredaron un Miró auténtico.",
+     "Вони успадкували справжнього Міро."
+    ],
+    [
+     "Los médicos trabajamos muchas noches.",
+     "Ми, лікарі, часто працюємо вночі."
+    ],
+    [
+     "Mi abuela era una santa.",
+     "Моя бабуся була святою людиною."
+    ],
+    [
+     "Aquel no era el Pedro que yo conocía.",
+     "То був не той Педро, якого я знав."
+    ],
+    [
+     "Quito, capital de Ecuador, está a 2850 metros.",
+     "Кіто, столиця Еквадору, лежить на висоті 2850 метрів."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте артикль, де він потрібен (якщо ні, –).",
+     "items": [
+      {
+       "q": "Lo eligieron ___ alcalde en 2019.",
+       "a": "–"
+      },
+      {
+       "q": "¡Eres ___ genio! Lo has arreglado.",
+       "a": "un"
+      },
+      {
+       "q": "Te busca ___ tal Morales.",
+       "a": "un"
+      },
+      {
+       "q": "Es ___ París que no sale en las guías.",
+       "a": "el"
+      },
+      {
+       "q": "Siempre lleva ___ sombrero. (тип одягу)",
+       "a": "–"
+      },
+      {
+       "q": "___ profesores estamos cansados.",
+       "a": "Los"
+      },
+      {
+       "q": "Subastaron ___ Velázquez.",
+       "a": "un"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "El tío este, esta Ana: вказівні слова з настроєм",
+   "level": "C1",
+   "summary": "Ви навчитеся розуміти ставлення, яке ховається у вказівному слові.",
+   "paragraphs": [
+    "Вказівне слово після іменника (з артиклем) звучить розмовно й часто зневажливо: el tipo ese, la canción esta. Перед іменем воно передає ніжне роздратування: ¡Esta Ana! Siempre olvida algo.",
+    "Aquel у тексті відсилає до першого з двох названих, este до останнього: Vinieron Rosa e Iván; este, cansado, y aquella, feliz. У розмові так не кажуть.",
+    "Eso de подає чужу думку з недовірою: Eso de madrugar no es para mí. Eso sí додає застереження: Ven, eso sí, sé puntual. Y eso que означає «хоча».",
+    "У розповіді este та ese оживлюють картину. Aquello додає давності: Aquello fue otra vida. En esto означає «аж тут»: En esto, se abrió la puerta.",
+    "Перед відносним реченням aquel означає «той, хто» в книжній мові: aquellos que lo deseen."
+   ],
+   "table": {
+    "head": [
+     "Вислів",
+     "Відтінок"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "el coche ese",
+      "розмовно, відсторонено"
+     ],
+     [
+      "eso de que",
+      "сумнів у чужих словах"
+     ],
+     [
+      "eso sí",
+      "застереження"
+     ],
+     [
+      "en esto",
+      "раптова подія"
+     ],
+     [
+      "a eso de las seis",
+      "приблизно о шостій"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Quién es el tío ese?",
+     "Хто цей тип?"
+    ],
+    [
+     "Eso de que no hay trabajo es mentira.",
+     "Оце, що роботи немає, це неправда."
+    ],
+    [
+     "Llegaron a eso de medianoche.",
+     "Вони приїхали десь опівночі."
+    ],
+    [
+     "Te lo presto; eso sí, devuélvemelo pronto.",
+     "Позичу, але тільки поверни скоріше."
+    ],
+    [
+     "Aquellos que tengan preguntas pueden quedarse.",
+     "Ті, хто має запитання, можуть лишитися."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть вислів одним словом.",
+     "items": [
+      {
+       "q": "Quedamos a ___ de las nueve.",
+       "a": "eso"
+      },
+      {
+       "q": "¡Este niño! El ruido ___ que hace me vuelve loco. (зневажливо, поруч)",
+       "a": "este"
+      },
+      {
+       "q": "Compramos pan y vino: ___ para la cena, aquel para el desayuno.",
+       "a": "este"
+      },
+      {
+       "q": "Estábamos cenando y, en ___, se fue la luz.",
+       "a": "esto"
+      },
+      {
+       "q": "___ de trabajar los domingos no me convence.",
+       "a": "Eso"
+      },
+      {
+       "q": "Puedes salir; eso ___, vuelve antes de las doce.",
+       "a": "sí"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vive tranquilo, parece antigua: прикметник при дієслові",
+   "level": "C1",
+   "summary": "Ви навчитеся описувати одночасно дію і того, хто її виконує.",
+   "paragraphs": [
+    "Прикметник може стояти після звичайного дієслова й стосуватися підмета: Viven tranquilos. Llegó enfadada. Він узгоджується, на відміну від прислівника: Respiraron tranquilos, були спокійні; Respiraron tranquilamente, спокійно дихали.",
+    "Parecer, resultar, seguir, andar, salir, acabar часто вимагають прикметника: La prueba resultó fácil. Sigue soltero. Anda preocupado. Salió ileso.",
+    "Прикметник може стосуватися додатка: Compré barata la mesa. Te veo cansado. Lo dejaron solo. Encuentro absurda esta norma. Замість додатка-займенника узгодження таке саме: La encuentro absurda.",
+    "Creer, considerar, encontrar, hacer, volver, dejar, poner з прикметником: La música me pone triste. Eso lo hace imposible. Lo considero injusto."
+   ],
+   "table": {
+    "head": [
+     "Прислівник про дію",
+     "Прикметник про людину"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Contestaron tranquilamente.",
+      "Contestaron tranquilos."
+     ],
+     [
+      "Viven cómodamente.",
+      "Viven cómodos."
+     ],
+     [
+      "Nos miró fijamente.",
+      "Nos miró sorprendido."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Los niños duermen tranquilos.",
+     "Діти сплять спокійно."
+    ],
+    [
+     "El viaje se nos hizo eterno.",
+     "Подорож здалася нам вічною."
+    ],
+    [
+     "Encontré vacía la nevera.",
+     "Я побачив, що холодильник порожній."
+    ],
+    [
+     "Todos resultaron heridos.",
+     "Усі дістали поранення."
+    ],
+    [
+     "Tus palabras la dejaron muda.",
+     "Від твоїх слів вона заніміла."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте прикметник у потрібній формі.",
+     "items": [
+      {
+       "q": "Las chicas volvieron ___ a casa. (contento)",
+       "a": "contentas"
+      },
+      {
+       "q": "Encuentro ___ esas ideas. (peligroso)",
+       "a": "peligrosas"
+      },
+      {
+       "q": "Mis tías siguen ___. (enfadado)",
+       "a": "enfadadas"
+      },
+      {
+       "q": "La espera se me hizo muy ___. (largo)",
+       "a": "larga"
+      }
+     ]
+    },
+    {
+     "instruction": "Оберіть прикметник чи прислівник.",
+     "items": [
+      {
+       "q": "Ana escuchaba ___ la noticia: no se lo creía. (atónito / atónitamente)",
+       "a": "atónita"
+      },
+      {
+       "q": "Cerró la puerta ___, para no despertarnos. (cuidadosa / cuidadosamente)",
+       "a": "cuidadosamente"
+      },
+      {
+       "q": "Las obras acabaron ___ tarde. (demasiado / demasiadas)",
+       "a": "demasiado"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nada tonto, todo mojada, mucha moto: тонке підсилення",
+   "level": "C1",
+   "summary": "Ви навчитеся посилювати й пом'якшувати ознаку, як це роблять носії мови.",
+   "paragraphs": [
+    "Nada перед прикметником означає «зовсім не»: No es nada tonto. Nada de + прикметник можливе з tener: No tiene nada de gracioso, «нічого смішного». Algo та un poco пом'якшують: algo cansada, un poco lento. Un tanto звучить книжно.",
+    "Todo в розмові підсилює прикметник: Llegó todo mojado. Узгодження: toda nerviosa, todos contentos. У чоловічому роді воно може підсилювати й іменник: Es todo un caballero, todo oídos.",
+    "Mucho + іменник в однині означає «надто великий, непосильний» або захват: Es mucha moto para ti. ¡Eres mucho Pablo! Muy перед іменником: muy hombre, muy de su pueblo.",
+    "Bien підсилює в розмові: un café bien cargado. Así de означає «отакий»: Es así de alto. De tan + прикметник показує причину: De tan cansado, no cenó.",
+    "Medio перед прикметником не змінюється: Está medio dormida. Самі прикметники крайньої ознаки не поєднують з muy: es enorme, absolutamente genial, а не muy enorme."
+   ],
+   "table": {
+    "head": [
+     "Засіб",
+     "Ефект"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "nada + прикметник",
+      "зовсім не"
+     ],
+     [
+      "un tanto",
+      "дещо, книжно"
+     ],
+     [
+      "medio dormida",
+      "напів"
+     ],
+     [
+      "todo un éxito",
+      "справжній"
+     ],
+     [
+      "de lo más normal",
+      "цілком"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "La broma no tuvo nada de graciosa.",
+     "У тому жарті не було нічого смішного."
+    ],
+    [
+     "Se quedó medio sorda.",
+     "Вона наполовину оглухла."
+    ],
+    [
+     "Este café está bien fuerte.",
+     "Ця кава добряче міцна."
+    ],
+    [
+     "Es toda una experta.",
+     "Вона справжня експертка."
+    ],
+    [
+     "Es mucha casa para dos personas.",
+     "Для двох це завеликий дім."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть одним словом.",
+     "items": [
+      {
+       "q": "La comida no estaba ___ mal. (зовсім)",
+       "a": "nada"
+      },
+      {
+       "q": "Las puertas estaban ___ abiertas. (напів)",
+       "a": "medio"
+      },
+      {
+       "q": "Mi hija volvió ___ sucia. (уся)",
+       "a": "toda"
+      },
+      {
+       "q": "La cena fue ___ un éxito. (справжній)",
+       "a": "todo"
+      },
+      {
+       "q": "No tiene ___ de raro.",
+       "a": "nada"
+      },
+      {
+       "q": "Es ___ coche para un principiante. (завеликий)",
+       "a": "mucho"
+      },
+      {
+       "q": "Tiene una caja ___ de grande. (отаку)",
+       "a": "así"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Todos, ambos, sendos, demás: точна кількість",
+   "level": "C1",
+   "summary": "Ви навчитеся вживати книжні слова кількості без типових помилок.",
+   "paragraphs": [
+    "Ambos, ambas означає «обидва» й уже містить артикль: ambas partes. Los dos те саме в розмові. Ambos a dos застаріле.",
+    "Sendos, sendas означає «по одному кожному», а не «обидва» й не «величезні»: Los tres hermanos recibieron sendas cartas, кожен отримав по листу.",
+    "Demás означає «решта»: los demás, lo demás, las demás casas. Resto вимагає de та однини: el resto de los invitados ha llegado, хоча множина дієслова теж трапляється.",
+    "Todo + іменник без артикля звучить узагальнено: Toda ayuda es poca. Todo aquel que означає «кожен, хто». Cada після прийменника показує розподіл: uno de cada tres.",
+    "Alguno після іменника в запереченні означає «жоден»: sin duda alguna, No hay solución alguna. Tal, semejante означають «такий»: Nunca dije tal cosa. Sinfín, montón, sinnúmero: un sinfín de problemas. Дієслово після la mayoría de los може стояти в множині: La mayoría de los alumnos aprobaron."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Правильно"
+    ],
+    "lang_columns": [
+     1
+    ],
+    "rows": [
+     [
+      "ambos",
+      "Ambos equipos ganaron."
+     ],
+     [
+      "sendos",
+      "Los dos ganadores recibieron sendos premios."
+     ],
+     [
+      "demás",
+      "Los demás se quedaron."
+     ],
+     [
+      "alguno",
+      "No tengo interés alguno."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Ambas propuestas tienen ventajas.",
+     "Обидві пропозиції мають переваги."
+    ],
+    [
+     "Uno de cada cinco jóvenes no trabaja.",
+     "Кожна п'ята молода людина не працює."
+    ],
+    [
+     "Todo aquel que quiera puede participar.",
+     "Кожен охочий може взяти участь."
+    ],
+    [
+     "Lo demás no importa.",
+     "Решта не має значення."
+    ],
+    [
+     "Las cuatro amigas llevaban sendos sombreros.",
+     "Усі чотири подруги були в капелюхах, кожна у своєму."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте ambos, sendos, demás, resto, alguno, cada у потрібній формі.",
+     "items": [
+      {
+       "q": "Los tres niños comían ___ bocadillos. (кожен свій)",
+       "a": "sendos"
+      },
+      {
+       "q": "Ana y Eva son médicas; ___ trabajan de noche.",
+       "a": "ambas"
+      },
+      {
+       "q": "Yo me voy; los ___ que hagan lo que quieran.",
+       "a": "demás"
+      },
+      {
+       "q": "El ___ del dinero está en el banco.",
+       "a": "resto"
+      },
+      {
+       "q": "Lo hizo sin ayuda ___.",
+       "a": "alguna"
+      },
+      {
+       "q": "Dos de ___ diez clientes repiten.",
+       "a": "cada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Él mismo, ello, para sí, consigo",
+   "level": "C1",
+   "summary": "Ви навчитеся вживати рідші займенники, без яких не обійтися в книжному тексті.",
+   "paragraphs": [
+    "Mismo після займенника або імені підсилює: Lo hizo ella misma. Me lo dijo el propio director. Після прислівників воно може не змінюватися: aquí mismo, ahora mismo.",
+    "Якщо дія повертається до підмета в третій особі, після прийменника вживають sí, а з con consigo: Solo piensa en sí mismo. Lo guardó para sí. Lleva siempre un cuaderno consigo. У розмові часто кажуть para él, con él.",
+    "Ello замінює ціле речення чи думку, здебільшого після прийменника: Perdió el tren; por ello no vino. No quiero hablar de ello. Підметом воно буває лише в дуже офіційному тексті.",
+    "Uno mismo говорить про людину взагалі: Hay que quererse a uno mismo. У реченнях із de mí, de sí є сталі вислови: fuera de sí, volver en sí, dar de sí, de por sí, entre sí."
+   ],
+   "table": {
+    "head": [
+     "Вислів",
+     "Значення"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "volver en sí",
+      "опритомніти"
+     ],
+     [
+      "estar fuera de sí",
+      "не тямити себе від гніву"
+     ],
+     [
+      "dar de sí",
+      "розтягнутися; вистачати"
+     ],
+     [
+      "de por sí",
+      "сам по собі"
+     ],
+     [
+      "entre sí",
+      "між собою"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Se quejaba para sí.",
+     "Він нарікав подумки."
+    ],
+    [
+     "Las piezas encajan entre sí.",
+     "Деталі пасують одна до одної."
+    ],
+    [
+     "Estos zapatos han dado de sí.",
+     "Ці туфлі розносилися."
+    ],
+    [
+     "Tenemos un plan, pero para ello hace falta dinero.",
+     "Ми маємо план, але для цього потрібні гроші."
+    ],
+    [
+     "Trajeron consigo a sus padres.",
+     "Вони привезли із собою батьків."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте sí, consigo, ello, mismo (у потрібній формі).",
+     "items": [
+      {
+       "q": "Está muy orgulloso de ___ mismo.",
+       "a": "sí"
+      },
+      {
+       "q": "La reina ___ abrió la puerta. (сама)",
+       "a": "misma"
+      },
+      {
+       "q": "Se llevó las fotos ___.",
+       "a": "consigo"
+      },
+      {
+       "q": "Hubo una huelga y por ___ cerraron.",
+       "a": "ello"
+      },
+      {
+       "q": "A los diez minutos volvió en ___.",
+       "a": "sí"
+      },
+      {
+       "q": "Nos vemos aquí ___.",
+       "a": "mismo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Leísmo, se le ve, se acusó a los detenidos",
+   "level": "C1",
+   "summary": "Ви навчитеся розпізнавати le замість lo та будувати безособові речення про людей.",
+   "paragraphs": [
+    "Leísmo це вживання le для прямого додатка. Для чоловіка в однині (A Luis le vi) норма його допускає, для жінки, предмета й у множині радить lo, la, los, las. Laísmo (La dije la verdad) та loísmo норма відкидає: «їй» завжди le.",
+    "Після ввічливого usted le поширене й прийнятне: Le esperamos, señor. Деякі дієслова справді мають непрямий додаток: preguntar, pegar, interesar, gustar: Le pegaron, Le preguntó.",
+    "Безособове se з людиною має a, а дієслово стоїть в однині: Se acusó a los detenidos. Замінюючи людину займенником, кажуть se le, se les або для жінки se la: Se le ve contento. Se la considera experta.",
+    "З предметами se узгоджує дієслово: Se vendieron las casas. З підрядним реченням однина: Se esperaba que lloviera. Se dice que se va."
+   ],
+   "table": {
+    "head": [
+     "Речення",
+     "Чому"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "La vi.",
+      "прямий додаток, жінка"
+     ],
+     [
+      "Le dije la verdad.",
+      "непрямий додаток, їй або йому"
+     ],
+     [
+      "Se detuvo a dos hombres.",
+      "людина з a, однина"
+     ],
+     [
+      "Se detuvieron las obras.",
+      "предмет, множина"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "A la abuela se la ve muy bien.",
+     "Бабуся має дуже добрий вигляд."
+    ],
+    [
+     "Se recibió a los atletas con aplausos.",
+     "Спортсменів зустріли оплесками."
+    ],
+    [
+     "Se prevé que suban los precios.",
+     "Очікують, що ціни зростуть."
+    ],
+    [
+     "A Eva le duele que no la llames.",
+     "Еві болить, що ти їй не дзвониш."
+    ],
+    [
+     "Se les informó del retraso.",
+     "Їх повідомили про затримку."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте lo, la, le, los, las або les за нормою.",
+     "items": [
+      {
+       "q": "A Carmen ___ dije que viniera.",
+       "a": "le"
+      },
+      {
+       "q": "A Carmen ___ vi en el mercado.",
+       "a": "la"
+      },
+      {
+       "q": "¿Las cartas? ___ quemó.",
+       "a": "Las"
+      },
+      {
+       "q": "A mis hijos ___ interesa la historia.",
+       "a": "les"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в indefinido з безособовим se.",
+     "items": [
+      {
+       "q": "___ a los heridos en helicóptero. (trasladar)",
+       "a": "Se trasladó"
+      },
+      {
+       "q": "___ muchos árboles. (plantar)",
+       "a": "Se plantaron"
+      },
+      {
+       "q": "___ a la nueva ministra. (criticar)",
+       "a": "Se criticó"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "¿Qué demonios? ¿Cómo es que? Запитання з емоцією",
+   "level": "C1",
+   "summary": "Ви навчитеся ставити здивовані, нетерплячі й риторичні запитання.",
+   "paragraphs": [
+    "¿Cómo es que? питає про причину з подивом: ¿Cómo es que no has ido? Спосіб тут індикатив. ¿Y eso? коротко означає «чого б це?».",
+    "Для роздратування після питального слова вставляють demonios, diablos, narices: ¿Qué demonios haces? ¿Dónde diablos está? Це розмовно й не дуже чемно.",
+    "¿Para qué va a ser? та ¿Quién va a ser? відповідають на запитання, відповідь на яке очевидна. ¿A que ...? запрошує погодитися або кидає виклик: ¿A que es bonito? ¿A que no te atreves?",
+    "Дві інші моделі: ¿Y si ...? пропонує (¿Y si vamos al cine?), ¿Acaso ...? заперечує (¿Acaso soy tu criado?). ¿Qué tal si ...? м'якша пропозиція. ¿No será que ...? обережне припущення.",
+    "Непряме запитання може мати інфінітив: No sé qué decir. Me pregunto si ... із futuro або condicional: Me pregunto si vendrá."
+   ],
+   "table": {
+    "head": [
+     "Запитання",
+     "Настрій"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "¿Cómo es que estás aquí?",
+      "подив"
+     ],
+     [
+      "¿Qué narices quieres?",
+      "роздратування"
+     ],
+     [
+      "¿A que tengo razón?",
+      "шукає згоди"
+     ],
+     [
+      "¿Acaso lo dudas?",
+      "риторичне"
+     ],
+     [
+      "¿Y si llueve?",
+      "побоювання або пропозиція"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Cómo es que hablas tan bien ucraniano?",
+     "Звідки ти так добре знаєш українську?"
+    ],
+    [
+     "¿Quién demonios ha dejado esto aquí?",
+     "Хто, в біса, це тут залишив?"
+    ],
+    [
+     "¿A que no sabes a quién he visto?",
+     "А вгадай, кого я бачив!"
+    ],
+    [
+     "¿Y si le pedimos ayuda?",
+     "А може, попросимо його допомогти?"
+    ],
+    [
+     "¿Qué querrá ahora?",
+     "Чого це він тепер хоче?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть запитання.",
+     "items": [
+      {
+       "q": "¿Cómo ___ que no me lo dijiste?",
+       "a": "es"
+      },
+      {
+       "q": "¿A ___ te gusta mi idea?",
+       "a": "que"
+      },
+      {
+       "q": "¿Y ___ salimos a cenar? (пропозиція)",
+       "a": "si"
+      },
+      {
+       "q": "¿Quién lo ha roto? ¿Quién ___ a ser? ¡El gato!",
+       "a": "va"
+      },
+      {
+       "q": "¿___ crees que soy tonto? (риторичне)",
+       "a": "Acaso"
+      },
+      {
+       "q": "¿No ___ que tienes miedo? (припущення)",
+       "a": "será"
+      },
+      {
+       "q": "No sabíamos ___ hacer.",
+       "a": "qué"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "¡Quién fuera joven! ¡Cómo come! Вигуки з бажанням і подивом",
+   "level": "C1",
+   "summary": "Ви навчитеся висловлювати неможливе бажання, захват і обурення.",
+   "paragraphs": [
+    "¡Quién + imperfecto de subjuntivo! означає «от би мені»: ¡Quién fuera pájaro! ¡Quién tuviera tu edad! Про минуле: ¡Quién hubiera estado allí! Дієслово завжди в однині, а мова про самого мовця.",
+    "Така сама мрія: Ojalá, Así, Si: ¡Si yo pudiera! ¡Qué más quisiera yo! «якби ж то». Прокльони та побажання: ¡Así te caigas! ¡Que te vaya bonito!",
+    "Прийменник стоїть перед вигуковим словом: ¡Con qué cariño lo dice! ¡Por dónde nos lleva! ¡A quién se le ocurre!",
+    "¡Mira que + індикатив або інфінітив! докоряє: ¡Mira que eres pesado! ¡Con lo que ...! шкодує: ¡Con lo que me gustaba ese bar! ¡Ni que + imperfecto de subjuntivo! відкидає: ¡Ni que fuera tu jefe! «наче я тобі начальник»."
+   ],
+   "table": {
+    "head": [
+     "Модель",
+     "Настрій"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "¡Quién pudiera!",
+      "нездійсненне бажання"
+     ],
+     [
+      "¡Mira que llegar tarde hoy!",
+      "докір"
+     ],
+     [
+      "¡Ni que fuera rico!",
+      "заперечення чужої думки"
+     ],
+     [
+      "¡Con lo feliz que era!",
+      "жаль"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¡Quién supiera cantar como ella!",
+     "От би вміти співати, як вона!"
+    ],
+    [
+     "¡A quién se le ocurre salir sin abrigo!",
+     "Кому це спало на думку вийти без пальта!"
+    ],
+    [
+     "¡Con qué facilidad miente!",
+     "Як легко він бреше!"
+    ],
+    [
+     "¡Mira que te lo advertí!",
+     "Я ж тебе попереджав!"
+    ],
+    [
+     "¡Ni que fuera la primera vez!",
+     "Наче це вперше!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "¡Quién ___ en la playa ahora! (estar)",
+       "a": "estuviera"
+      },
+      {
+       "q": "¡Quién ___ volar! (poder)",
+       "a": "pudiera"
+      },
+      {
+       "q": "¡Ni que ___ tontos! (nosotros, ser)",
+       "a": "fuéramos"
+      },
+      {
+       "q": "¡Mira que ___ cabezota! (tú, ser)",
+       "a": "eres"
+      },
+      {
+       "q": "¡Ojalá ___ a tiempo ayer! (yo, llegar)",
+       "a": "hubiera llegado"
+      }
+     ]
+    },
+    {
+     "instruction": "Доповніть вигук.",
+     "items": [
+      {
+       "q": "¡___ lo bien que lo pasábamos!",
+       "a": "Con"
+      },
+      {
+       "q": "¡Qué ___ quisiera yo!",
+       "a": "más"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Прислівники на -mente в стилі та в реченні",
+   "level": "C1",
+   "summary": "Ви навчитеся ставити прислівник на місце, де він каже саме те, що треба.",
+   "paragraphs": [
+    "Прислівник на початку, відділений комою, оцінює все речення: Naturalmente, aceptó, «звісно, він погодився». Після дієслова він описує спосіб: Habló naturalmente, «говорив природно».",
+    "Перед прикметником або дієприкметником він визначає міру чи царину: profundamente enamorados, políticamente incorrecto, ligeramente dulce. Є усталені пари: rotundamente falso, sumamente grave, terriblemente aburrido.",
+    "Не всі прикметники мають таку форму. Колір, походження та вигляд зазвичай ні: не кажуть azulmente. Замість важких прислівників краще con + іменник: con discreción, con frecuencia.",
+    "Кілька прислівників на -mente в одному реченні роблять текст незграбним. У ряді суфікс має лише останній: lenta, cuidadosa y pacientemente. Seguramente у більшості випадків означає «мабуть», а не «точно»: для певності кажуть con seguridad."
+   ],
+   "table": {
+    "head": [
+     "На початку: оцінка",
+     "При дієслові: спосіб"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Francamente, no me gusta.",
+      "Me habló francamente."
+     ],
+     [
+      "Curiosamente, nadie lo vio.",
+      "Nos miraba curiosamente."
+     ],
+     [
+      "Tristemente, murió ayer.",
+      "Sonrió tristemente."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Afortunadamente, no hubo heridos.",
+     "На щастя, постраждалих не було."
+    ],
+    [
+     "Es una medida económicamente viable.",
+     "Це економічно здійсненний захід."
+    ],
+    [
+     "Viven felizmente casados.",
+     "Вони живуть у щасливому шлюбі."
+    ],
+    [
+     "Lo negó rotundamente.",
+     "Він категорично це заперечив."
+    ],
+    [
+     "Seguramente llegará tarde.",
+     "Він, мабуть, запізниться."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Замініть прислівником або навпаки сполукою з con.",
+     "items": [
+      {
+       "q": "con elegancia",
+       "a": "elegantemente"
+      },
+      {
+       "q": "frecuentemente",
+       "a": "con frecuencia"
+      },
+      {
+       "q": "con claridad y brevedad",
+       "a": "clara y brevemente"
+      },
+      {
+       "q": "pacientemente",
+       "a": "con paciencia"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте прислівник від прикметника в дужках.",
+     "items": [
+      {
+       "q": "una ciudad ___ poblada (denso)",
+       "a": "densamente"
+      },
+      {
+       "q": "una persona ___ honrada (completo)",
+       "a": "completamente"
+      },
+      {
+       "q": "un país ___ dividido (político)",
+       "a": "políticamente"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Soy soltera, estoy soltera: тонкощі ser та estar",
+   "level": "C1",
+   "summary": "Ви навчитеся обирати дієслово там, де можливі обидва.",
+   "paragraphs": [
+    "Сімейний стан допускає обидва дієслова. Ser soltero, casado подає його як рису для анкети: Soy soltera. Estar як теперішню ситуацію: Todavía estoy soltera. Muerto та vivo мають estar; ser vivo означає «бути кмітливим».",
+    "Estar із прикметником характеру каже «поводиться так зараз»: Hoy estás muy generoso. Estás hecho un artista. Із віком і виглядом передає враження: Está muy joven para su edad.",
+    "З іменником майже завжди ser, але посаду чи тимчасову роботу передає estar de: Está de camarero. Настрій та обставини: estar de buen humor, de viaje, de pie, de moda.",
+    "Оцінки: es bueno que, але está bien, está mal, está claro. Події: La boda es en el jardín. Ціна загалом ser: ¿Cuánto es? Змінна estar a.",
+    "Estar por та estar para, ser de та ser para: Esto es de cristal. La cama está por hacer. No estoy para bromas, «мені не до жартів»."
+   ],
+   "table": {
+    "head": [
+     "ser",
+     "estar"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Es muy callado. (вдача)",
+      "Está muy callado. (сьогодні)"
+     ],
+     [
+      "Es ciego.",
+      "Está ciego de ira."
+     ],
+     [
+      "Es interesada. (корислива)",
+      "Está interesada. (зацікавлена)"
+     ],
+     [
+      "Es un vivo. (хитрун)",
+      "Está vivo. (живий)"
+     ],
+     [
+      "Es molesto. (докучливий)",
+      "Está molesto. (ображений)"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¡Qué guapo estás con ese traje!",
+     "Який ти гарний у цьому костюмі!"
+    ],
+    [
+     "Está de jefa mientras vuelve Sonia.",
+     "Вона виконує обов'язки начальниці, поки не повернеться Соня."
+    ],
+    [
+     "No está el horno para bollos.",
+     "Зараз не слушний момент."
+    ],
+    [
+     "Eres muy orgulloso, pero hoy estás amable.",
+     "Ти дуже гордий, але сьогодні люб'язний."
+    ],
+    [
+     "El piso está sin amueblar.",
+     "Квартира без меблів."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте ser або estar у теперішньому часі.",
+     "items": [
+      {
+       "q": "Mi primo ___ de cartero este verano.",
+       "a": "está"
+      },
+      {
+       "q": "Lucas ___ muy interesado: solo piensa en el dinero.",
+       "a": "es"
+      },
+      {
+       "q": "¿Por qué ___ hoy tan serios? (vosotros)",
+       "a": "estáis"
+      },
+      {
+       "q": "La reunión ___ en la sala azul.",
+       "a": "es"
+      },
+      {
+       "q": "El pescador ___ vivo, lo han rescatado.",
+       "a": "está"
+      },
+      {
+       "q": "Esta falda ya no ___ de moda.",
+       "a": "está"
+      },
+      {
+       "q": "No ___ para fiestas, me encuentro fatal. (yo)",
+       "a": "estoy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Усі минулі часи в одній розповіді",
+   "level": "C1",
+   "summary": "Ви навчитеся плавно переходити між чотирма минулими часами.",
+   "paragraphs": [
+    "Кістяк розповіді тримає indefinido: що сталося далі. Тло, стани й звички дає imperfecto. Усе, що було раніше, виносить pluscuamperfecto. Perfecto повертає до теперішнього: наслідок або коментар мовця.",
+    "Одна подія може мати три погляди: Cruzaba la calle, був у процесі; Cruzó la calle, перейшов; Había cruzado la calle, уже був на тому боці.",
+    "Стан в indefinido означає, що він закінчився або мав межі: Fue un día perfecto, підсумок; Era un día perfecto, опис на початку. La reunión fue aburrida: оцінка цілого.",
+    "Estuve a punto de + інфінітив: «мало не». Iba a + інфінітив: намір, якому завадили: Iba a llamarte, pero me dormí. Por poco звичайно має presente.",
+    "У новинах perfecto та indefinido можуть чергуватися: Ha muerto el escritor. Falleció ayer en su casa."
+   ],
+   "table": {
+    "head": [
+     "Час",
+     "Роль",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "indefinido",
+      "подія",
+      "Se levantó y salió."
+     ],
+     [
+      "imperfecto",
+      "тло",
+      "Llovía y no había nadie."
+     ],
+     [
+      "pluscuamperfecto",
+      "раніше",
+      "Había olvidado la cartera."
+     ],
+     [
+      "perfecto",
+      "зв'язок із тепер",
+      "Desde entonces no he vuelto."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Aquel verano fue el mejor de mi vida.",
+     "Те літо було найкращим у моєму житті."
+    ],
+    [
+     "Iba a salir cuando empezó a nevar.",
+     "Я вже збирався вийти, коли пішов сніг."
+    ],
+    [
+     "Estuvo a punto de desmayarse.",
+     "Вона мало не знепритомніла."
+    ],
+    [
+     "Cuando volvió, ya habían recogido la mesa.",
+     "Коли він повернувся, зі столу вже прибрали."
+    ],
+    [
+     "Nunca he olvidado lo que me dijiste.",
+     "Я ніколи не забував того, що ти мені сказав."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслова в потрібному минулому часі.",
+     "items": [
+      {
+       "q": "___ de noche y no ___ luz. (ser; haber)",
+       "a": "Era, había"
+      },
+      {
+       "q": "De pronto ___ un grito y todos ___. (oírse; callarse)",
+       "a": "se oyó, se callaron"
+      },
+      {
+       "q": "No encontré a Sara porque ya ___. (irse)",
+       "a": "se había ido"
+      },
+      {
+       "q": "___ a comprar pan, pero la tienda ___ cerrada. (yo, ir; estar)",
+       "a": "Iba, estaba"
+      },
+      {
+       "q": "La fiesta ___ un desastre. (ser, підсумок)",
+       "a": "fue"
+      },
+      {
+       "q": "Hasta hoy nadie me ___ ayuda. (pedir)",
+       "a": "ha pedido"
+      },
+      {
+       "q": "Todavía no ___ cuando ___ el despertador. (yo, dormirse; sonar)",
+       "a": "me había dormido, sonó"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Haz eso y verás: наказ, який не наказує",
+   "level": "C1",
+   "summary": "Ви навчитеся вживати імператив для умови, поступки й натовпу.",
+   "paragraphs": [
+    "Наказ + y + futuro чи presente передає умову: Pregúntale y te lo dirá, «якщо спитаєш, скаже». Погроза: Vuelve a hacerlo y verás. Наказ + o: «інакше»: Corre o perderás el tren.",
+    "Повторений наказ показує тривалу дію: Y él, venga a hablar. Anda que te anda. Que + суб'юнктив переказує наказ або звертається до третьої особи: Que pase el siguiente. Que lo haga Mario.",
+    "«Давайте»: Pensemos un momento. No nos precipitemos. У розмові Vamos a pensar. Безособовий наказ у книжках: Véase la página 30. Consérvese en frío.",
+    "Інфінітив дає інструкцію: Agitar antes de usar. A + інфінітив підганяє: ¡A dormir! Майбутній час та presente накази роблять суворими: No matarás. Te sientas y te callas.",
+    "Герундій означає «швидко»: ¡Andando! Imperfecto та минулий інфінітив докоряють: ¡Haberlo dicho antes!"
+   ],
+   "table": {
+    "head": [
+     "Форма",
+     "Зміст",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "наказ + y",
+      "умова",
+      "Llama y te abrirán."
+     ],
+     [
+      "наказ + o",
+      "погроза",
+      "Calla o me voy."
+     ],
+     [
+      "que + суб'юнктив",
+      "через іншу людину",
+      "Que entre Luis."
+     ],
+     [
+      "-se + суб'юнктив",
+      "інструкція",
+      "Tómese con agua."
+     ],
+     [
+      "haber + дієприкметник",
+      "докір",
+      "¡Haber estudiado!"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Dale la mano y te cogerá el brazo.",
+     "Дай йому палець, він і руку відкусить."
+    ],
+    [
+     "Que nadie se mueva.",
+     "Нехай ніхто не рухається."
+    ],
+    [
+     "¡A trabajar, que ya es hora!",
+     "До роботи, вже час!"
+    ],
+    [
+     "No nos engañemos: es difícil.",
+     "Не обманюймо себе: це складно."
+    ],
+    [
+     "¿Tienes frío? ¡Haberte abrigado!",
+     "Холодно? Треба було тепліше вдягнутися!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Перетворіть умову на наказ.",
+     "items": [
+      {
+       "q": "Si estudias, aprobarás.",
+       "a": "Estudia y aprobarás."
+      },
+      {
+       "q": "Si no te callas, me voy.",
+       "a": "Cállate o me voy."
+      },
+      {
+       "q": "Si lo pruebas, te gustará.",
+       "a": "Pruébalo y te gustará."
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "Que lo ___ tu hermano, yo estoy ocupada. (hacer)",
+       "a": "haga"
+      },
+      {
+       "q": "___ el capítulo dos. (verse, книжна вказівка)",
+       "a": "Véase"
+      },
+      {
+       "q": "¡A ___, niños! (comer)",
+       "a": "comer"
+      },
+      {
+       "q": "No nos ___ todavía. (rendir, «не здаваймося»)",
+       "a": "rindamos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Oye, anda, venga, toma, vaya: наказ як вигук",
+   "level": "C1",
+   "summary": "Ви навчитеся розуміти слова, без яких не обходиться жодна жива розмова.",
+   "paragraphs": [
+    "Oye, oiga привертають увагу, mira, mire вводять пояснення: Mira, no es tan fácil. Fíjate та imagínate кличуть співрозмовника подивуватися разом: Fíjate, tiene noventa años.",
+    "Anda має багато настроїв: подив (¡Anda, si está aquí!), прохання (Anda, ven), недовіра (¡Anda ya!). Venga підбадьорює (¡Venga, tú puedes!), погоджується (Venga, vale) або не вірить (¡Venga ya!).",
+    "Vamos підганяє або підсумовує: Vamos, que no quiere. Vaya передає подив чи жаль: ¡Vaya, se ha roto! Toma супроводжує передання речі або подив: ¡Toma! No lo sabía. Dale підганяє, в Аргентині означає ще й «гаразд».",
+    "Ці слова мають застиглу форму, але частина розрізняє tú та usted: oye, oiga; perdona, perdone; mira, mire. Це розмовний рівень, у листі їх не вживають."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Настрій",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "oye",
+      "звертання",
+      "Oye, ¿tienes hora?"
+     ],
+     [
+      "anda ya",
+      "недовіра",
+      "¡Anda ya, no me lo creo!"
+     ],
+     [
+      "venga",
+      "підбадьорення",
+      "¡Venga, date prisa!"
+     ],
+     [
+      "vaya",
+      "жаль, подив",
+      "¡Vaya, qué pena!"
+     ],
+     [
+      "vamos",
+      "підсумок",
+      "Es caro, vamos, un robo."
+     ],
+     [
+      "no me digas",
+      "подив",
+      "¡No me digas! ¿Se casan?"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Oiga, se le ha caído la cartera.",
+     "Перепрошую, у Вас упав гаманець."
+    ],
+    [
+     "¡Anda, no sabía que eras de aquí!",
+     "Ого, я й не знав, що ти тутешній!"
+    ],
+    [
+     "Venga, nos vemos mañana.",
+     "Ну, бувай, до завтра."
+    ],
+    [
+     "Imagínate: ¡treinta horas de viaje!",
+     "Уяви собі: тридцять годин дороги!"
+    ],
+    [
+     "Mire, le voy a ser sincero.",
+     "Послухайте, скажу Вам відверто."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте oye, oiga, venga, vaya, anda, mira, fíjate.",
+     "items": [
+      {
+       "q": "___, señora, ¿esta silla está libre?",
+       "a": "Oiga"
+      },
+      {
+       "q": "¡___, ánimo, ya falta poco!",
+       "a": "Venga"
+      },
+      {
+       "q": "¡___! Se me ha olvidado el paraguas. (жаль)",
+       "a": "Vaya"
+      },
+      {
+       "q": "___, Pablo, ¿me ayudas? (привертає увагу)",
+       "a": "Oye"
+      },
+      {
+       "q": "¡___ ya! Eso es imposible. (недовіра, на a)",
+       "a": "Anda"
+      },
+      {
+       "q": "___ si es listo, que lee con tres años.",
+       "a": "Fíjate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Decir que viene, decir que venga: одне дієслово, два способи",
+   "level": "C1",
+   "summary": "Ви навчитеся бачити, як спосіб змінює зміст головного дієслова.",
+   "paragraphs": [
+    "Низка дієслів має два значення. З індикативом вони повідомляють, із суб'юнктивом просять, оцінюють або радять: Dice que comes bien, повідомляє; Dice que comas bien, наказує.",
+    "Sentir: Siento que algo va mal, відчуваю; Siento que te vayas, мені шкода. Insistir en: Insiste en que es inocente, твердить; Insiste en que vayamos, наполягає. Pensar: He pensado que podemos ir; He pensado que vayamos juntos, пропоную.",
+    "Comprender, entender, admitir: Comprendo que tienes prisa, розумію факт; Comprendo que estés enfadado, можу зрозуміти, маю це за природне. El hecho de que часто має суб'юнктив, бо факт уже відомий.",
+    "Заперечення змінює спосіб після creer, decir, ver, recordar: No recuerdo que estuviera allí. Але заперечний наказ і запитання без сумніву лишають індикатив: No creas que es fácil. ¿No ves que estoy ocupado?"
+   ],
+   "table": {
+    "head": [
+     "Індикатив",
+     "Суб'юнктив"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Me dijo que venía. (повідомив)",
+      "Me dijo que viniera. (попросив)"
+     ],
+     [
+      "Siento que tiembla el suelo.",
+      "Siento que no te guste."
+     ],
+     [
+      "Insisto en que es tarde.",
+      "Insisto en que te quedes."
+     ],
+     [
+      "Parece que llueve.",
+      "No parece que llueva."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Escribe que te echa de menos.",
+     "Він пише, що сумує за тобою."
+    ],
+    [
+     "Escríbele que venga pronto.",
+     "Напиши йому, щоб скоріше приїздив."
+    ],
+    [
+     "Entiendo que te duela.",
+     "Я розумію, що тобі боляче."
+    ],
+    [
+     "No creas que me he olvidado.",
+     "Не думай, що я забув."
+    ],
+    [
+     "El hecho de que sea famoso no cambia nada.",
+     "Те, що він відомий, нічого не змінює."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібному способі.",
+     "items": [
+      {
+       "q": "El médico dice que ___ menos sal, es una orden. (tú, comer)",
+       "a": "comas"
+      },
+      {
+       "q": "La radio dice que ___ frío mañana. (hacer)",
+       "a": "hará"
+      },
+      {
+       "q": "Siento que no ___ quedarte más. (poder)",
+       "a": "puedas"
+      },
+      {
+       "q": "Insiste en que él no ___ nada, pero yo no le creo. (saber)",
+       "a": "sabe"
+      },
+      {
+       "q": "Comprendo que ___ miedo, es natural. (vosotros, tener)",
+       "a": "tengáis"
+      },
+      {
+       "q": "No creas que me ___ engañar. (tú, poder)",
+       "a": "puedes"
+      },
+      {
+       "q": "No recuerdo que ella me lo ___. (decir, imperfecto de subjuntivo)",
+       "a": "dijera"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Difícil de creer, sin haber dormido: інфінітив для досвідчених",
+   "level": "C1",
+   "summary": "Ви навчитеся вживати складений інфінітив та інфінітив після прикметників.",
+   "paragraphs": [
+    "Складений інфінітив haber + дієприкметник показує попередню дію: Siento haber llegado tarde. Se arrepiente de haberlo dicho. Після después de часто досить простого: después de comer.",
+    "Прикметник + de + інфінітив описує предмет: Es un texto difícil de leer. Без de, коли інфінітив сам є підметом: Es difícil leer este texto. Порівняйте: Este texto es fácil de entender, Es fácil entender este texto.",
+    "Іменник + por, sin, a + інфінітив: cosas por hacer (ще не зроблено), una camisa sin planchar (не випрасувана), temas a tratar (книжно, краще temas que tratar або temas por tratar). Nada que + інфінітив: No hay nada que hacer.",
+    "Інфінітив може мати власний підмет після себе: Lo hice sin saberlo ella. De + інфінітив умова, con + інфінітив засіб або поступка: Con ser tan rico, vive solo.",
+    "Пасивний інфінітив трапляється рідко: Quiere ser escuchado. Después de ser operado."
+   ],
+   "table": {
+    "head": [
+     "Будова",
+     "Зміст"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "sin haber dormido",
+      "не поспавши"
+     ],
+     [
+      "fácil de hacer",
+      "легкий у виконанні"
+     ],
+     [
+      "por hacer",
+      "ще треба зробити"
+     ],
+     [
+      "sin hacer",
+      "не зроблено"
+     ],
+     [
+      "nada que hacer",
+      "нічого вдіяти"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Lamento haberte hecho esperar.",
+     "Шкодую, що змусив тебе чекати."
+    ],
+    [
+     "Es una persona difícil de olvidar.",
+     "Це людина, яку важко забути."
+    ],
+    [
+     "Quedan muchas preguntas por responder.",
+     "Лишилося багато питань без відповіді."
+    ],
+    [
+     "Nos acusan de haber mentido.",
+     "Нас звинувачують у тому, що ми збрехали."
+    ],
+    [
+     "No tengo nada que ponerme.",
+     "Мені нічого вдягнути."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте de або нічого (–).",
+     "items": [
+      {
+       "q": "Es imposible ___ saberlo.",
+       "a": "–"
+      },
+      {
+       "q": "Es un nombre fácil ___ recordar.",
+       "a": "de"
+      },
+      {
+       "q": "Me resulta duro ___ admitirlo.",
+       "a": "–"
+      },
+      {
+       "q": "Un problema complicado ___ resolver.",
+       "a": "de"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в інфінітиві, простому або складеному.",
+     "items": [
+      {
+       "q": "Perdona por no ___ ayer. (yo, llamarte)",
+       "a": "haberte llamado"
+      },
+      {
+       "q": "Se fue sin ___ adiós. (decir)",
+       "a": "decir"
+      },
+      {
+       "q": "Está orgullosa de ___ la carrera el año pasado. (ganar)",
+       "a": "haber ganado"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Creo tener razón, se niega a que: інфінітив чи que",
+   "level": "C1",
+   "summary": "Ви навчитеся вибирати між інфінітивом, індикативом і суб'юнктивом після одного дієслова.",
+   "paragraphs": [
+    "Коли підмет спільний, дієслова думки допускають інфінітив у книжній мові: Creo tener razón, те саме, що Creo que tengo razón. Так само afirmar, reconocer, asegurar, decir: Asegura no saber nada.",
+    "Дієслова з прийменником зберігають його і перед інфінітивом, і перед que: Se niega a hablar. Se niega a que lo ayudemos. Me alegro de verte. Me alegro de que estés aquí. Insisto en pagar. Insisto en que pagues tú.",
+    "Дієслова впливу permitir, prohibir, ordenar, aconsejar, impedir, hacer дозволяють інфінітив і тоді, коли підмети різні: Me permitió salir або Me permitió que saliera. Dejar та hacer частіше мають інфінітив: Déjame pasar.",
+    "Merecer, evitar, lograr, conseguir: Merece ganar, Merece que lo escuchen. Lograron entrar, Lograron que los dejaran entrar.",
+    "Не кажіть Pienso de que: зайве de після pensar, decir, creer називають dequeísmo. Протилежна помилка це пропущене de: правильно Me alegro de que, Estoy seguro de que, Me di cuenta de que."
+   ],
+   "table": {
+    "head": [
+     "Той самий підмет",
+     "Різні підмети"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Espero verte pronto.",
+      "Espero que me veas pronto."
+     ],
+     [
+      "Temo equivocarme.",
+      "Temo que se equivoquen."
+     ],
+     [
+      "Me conformo con aprobar.",
+      "Me conformo con que apruebes."
+     ],
+     [
+      "Aspira a ganar.",
+      "Aspira a que su hija gane."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Reconoció haber robado el dinero.",
+     "Він визнав, що вкрав гроші."
+    ],
+    [
+     "Me acostumbré a que me despertaran las gaviotas.",
+     "Я звик, що мене будять чайки."
+    ],
+    [
+     "Consiguió que todos se rieran.",
+     "Йому вдалося всіх розсмішити."
+    ],
+    [
+     "Me di cuenta de que había perdido las llaves.",
+     "Я помітив, що загубив ключі."
+    ],
+    [
+     "Les prohibieron usar el móvil.",
+     "Їм заборонили користуватися телефоном."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте que, de que, a que, en que або con que.",
+     "items": [
+      {
+       "q": "Estoy segura ___ lo vi.",
+       "a": "de que"
+      },
+      {
+       "q": "Pienso ___ es tarde.",
+       "a": "que"
+      },
+      {
+       "q": "Se oponen ___ construyan aquí.",
+       "a": "a que"
+      },
+      {
+       "q": "Insistió ___ fuéramos todos.",
+       "a": "en que"
+      },
+      {
+       "q": "Sueño ___ me toque la lotería.",
+       "a": "con que"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "Merecéis que os ___ un premio. (ellos, dar)",
+       "a": "den"
+      },
+      {
+       "q": "El ruido nos impidió ___. (dormir)",
+       "a": "dormir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Romper a llorar, llegar a decir, haber de: рідші сполуки з інфінітивом",
+   "level": "C1",
+   "summary": "Ви навчитеся передавати відтінки початку, межі й припущення.",
+   "paragraphs": [
+    "Раптовий початок: romper a (llorar, reír, llover), echarse a, echar a (correr, andar, volar). Liarse a у розмові: Se lio a gritar.",
+    "Межа та досягнення: llegar a + інфінітив «навіть, зрештою»: Llegó a insultarme. No llegué a verlo, «так і не побачив». Alcanzar a: «встигнути, спромогтися». Pasar a: «перейти до»: Pasamos a votar. Venir a: «приблизно»: Viene a costar mil euros.",
+    "Haber de у книжній мові означає обов'язок або очікування: Has de saber que. Tener que теж може бути здогадом: Tiene que ser él.",
+    "Acabar por + інфінітив те саме, що acabar + герундій: Acabó por aceptar. Quedar en: «домовитися»: Quedamos en vernos a las seis. Darle a uno por: «захопитися, забаганка»: Le ha dado por pintar."
+   ],
+   "table": {
+    "head": [
+     "Сполука",
+     "Значення"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "romper a llorar",
+      "раптом заплакати"
+     ],
+     [
+      "llegar a creer",
+      "навіть повірити"
+     ],
+     [
+      "venir a decir",
+      "сказати приблизно таке"
+     ],
+     [
+      "quedar en llamar",
+      "домовитися подзвонити"
+     ],
+     [
+      "darle a uno por bailar",
+      "захопитися танцями"
+     ],
+     [
+      "haber de saber",
+      "мусити знати"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Al verlo, rompió a reír.",
+     "Побачивши його, вона розреготалася."
+    ],
+    [
+     "Nunca llegué a conocer a mi bisabuelo.",
+     "Я так і не познайомився з прадідом."
+    ],
+    [
+     "Ha de haber otra salida.",
+     "Має бути інший вихід."
+    ],
+    [
+     "A mi vecino le ha dado por tocar el tambor.",
+     "Моєму сусідові заманулося грати на барабані."
+    ],
+    [
+     "Quedamos en que tú traerías el postre.",
+     "Ми домовилися, що десерт принесеш ти."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть прийменником a, de, en або por.",
+     "items": [
+      {
+       "q": "El niño rompió ___ llorar.",
+       "a": "a"
+      },
+      {
+       "q": "Has ___ tener paciencia.",
+       "a": "de"
+      },
+      {
+       "q": "Quedaron ___ verse el martes.",
+       "a": "en"
+      },
+      {
+       "q": "Le ha dado ___ coleccionar sellos.",
+       "a": "por"
+      },
+      {
+       "q": "Acabaremos ___ perder la paciencia.",
+       "a": "por"
+      },
+      {
+       "q": "Los pájaros echaron ___ volar.",
+       "a": "a"
+      },
+      {
+       "q": "Llegó ___ ser insoportable.",
+       "a": "a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ir mejorando, llevar escrito, tener ahorrado: сполуки з герундієм і дієприкметником",
+   "level": "C1",
+   "summary": "Ви навчитеся показувати, чи дія наростає, тягнеться, або скільки вже зроблено.",
+   "paragraphs": [
+    "Ir + герундій: поступово: Vamos conociéndonos. Venir + герундій: від минулого дотепер: Viene quejándose desde enero. Andar + герундій: безладно, з осудом: Anda diciendo tonterías.",
+    "Seguir та continuar + герундій: і далі. Acabar, terminar + герундій: зрештою: Acabó pidiendo perdón. Quedarse + герундій: лишитися в дії: Me quedé leyendo.",
+    "Llevar + дієприкметник: скільки вже зроблено: Llevo escritas diez páginas. Tener + дієприкметник: готовий результат: Tengo ahorrados dos mil euros. Дієприкметник узгоджується з додатком, на відміну від форми з haber: He escrito diez páginas.",
+    "Dar por + дієприкметник: «вважати»: Dieron por terminada la reunión. Dejar + дієприкметник: результат, що лишається: Dejé preparada la cena. Quedar + дієприкметник: Quedó demostrado. Ir + дієприкметник: Ya van vendidas cien entradas."
+   ],
+   "table": {
+    "head": [
+     "Сполука",
+     "Відтінок",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "ir + герундій",
+      "поступово",
+      "El cielo se va aclarando."
+     ],
+     [
+      "andar + герундій",
+      "без пуття",
+      "Anda buscando pelea."
+     ],
+     [
+      "acabar + герундій",
+      "зрештою",
+      "Acabamos riéndonos."
+     ],
+     [
+      "llevar + дієприкметник",
+      "на цей час",
+      "Llevamos vistos tres pisos."
+     ],
+     [
+      "dar por + дієприкметник",
+      "вважати",
+      "Lo doy por hecho."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Poco a poco fui entendiendo el idioma.",
+     "Потроху я почав розуміти мову."
+    ],
+    [
+     "Ya tenemos reservado el hotel.",
+     "Готель у нас уже заброньовано."
+    ],
+    [
+     "Dejó dicho que lo llamaras.",
+     "Він переказав, щоб ти йому подзвонив."
+    ],
+    [
+     "Acabaron vendiendo la casa.",
+     "Зрештою вони продали дім."
+    ],
+    [
+     "Lleva leídas doscientas páginas.",
+     "Вона вже прочитала двісті сторінок."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієприкметник або герундій.",
+     "items": [
+      {
+       "q": "Tengo ___ las maletas. (preparar)",
+       "a": "preparadas"
+      },
+      {
+       "q": "La situación va ___. (mejorar)",
+       "a": "mejorando"
+      },
+      {
+       "q": "Llevamos ___ cinco kilómetros. (recorrer)",
+       "a": "recorridos"
+      },
+      {
+       "q": "Se quedó ___ la tele toda la noche. (ver)",
+       "a": "viendo"
+      },
+      {
+       "q": "Dieron por ___ a la niña. (perder)",
+       "a": "perdida"
+      },
+      {
+       "q": "Anda ___ que me voy. (decir)",
+       "a": "diciendo"
+      },
+      {
+       "q": "Acabó ___ la verdad. (confesar)",
+       "a": "confesando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Причина для досвідчених: de tanto, no porque, puesto que",
+   "level": "C1",
+   "summary": "Ви навчитеся точно подавати, відкидати й підсилювати причину.",
+   "paragraphs": [
+    "Відкинута причина має суб'юнктив, справжня індикатив: No vino, no porque estuviera enfermo, sino porque no quiso. Те саме: No es que sea caro, es que no me gusta.",
+    "De tanto + інфінітив, de tanto, -a, -os, -as + іменник: «від того, що так багато»: De tanto gritar, se quedó ronco. De lo + прикметник + que: Temblaba de lo nervioso que estaba.",
+    "Книжні сполучники: puesto que, dado que, ya que, visto que, habida cuenta de que, з індикативом. En vista de que підводить до рішення. Es que виправдовується в розмові.",
+    "Que після наказу або попередження пояснює: Date prisa, que perdemos el tren. Por + прикметник чи іменник: Le pasa por ingenuo. A fuerza de + інфінітив: «завдяки наполегливості»: Lo aprendió a fuerza de repetirlo."
+   ],
+   "table": {
+    "head": [
+     "Засіб",
+     "Відтінок"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "de tanto reír",
+      "від надміру"
+     ],
+     [
+      "a fuerza de insistir",
+      "завдяки зусиллям"
+     ],
+     [
+      "no porque",
+      "причину відкинуто"
+     ],
+     [
+      "en vista de que",
+      "побачивши, що"
+     ],
+     [
+      "por tonto",
+      "через свою рису"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "De tanto usarlo, se ha roto.",
+     "Від такого частого вжитку воно зламалося."
+    ],
+    [
+     "Dado que nadie se opone, seguimos.",
+     "Оскільки ніхто не проти, продовжуємо."
+    ],
+    [
+     "Lloraba de lo contenta que estaba.",
+     "Вона плакала від радості."
+    ],
+    [
+     "Abrígate, que hace frío.",
+     "Одягнися тепліше, бо холодно."
+    ],
+    [
+     "Lo despidieron por vago.",
+     "Його звільнили за лінощі."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібному способі.",
+     "items": [
+      {
+       "q": "No lo compré, no porque ___ caro, sino porque era feo. (ser)",
+       "a": "fuera"
+      },
+      {
+       "q": "Puesto que ya lo ___, no te lo repito. (tú, saber)",
+       "a": "sabes"
+      },
+      {
+       "q": "No es que no ___ ir, es que no puedo. (yo, querer)",
+       "a": "quiera"
+      }
+     ]
+    },
+    {
+     "instruction": "Доповніть речення.",
+     "items": [
+      {
+       "q": "De ___ correr, le dolían las piernas.",
+       "a": "tanto"
+      },
+      {
+       "q": "Lo consiguió a ___ de trabajar.",
+       "a": "fuerza"
+      },
+      {
+       "q": "Baja la voz, ___ el niño duerme.",
+       "a": "que"
+      },
+      {
+       "q": "Se reía de ___ absurdo que era todo.",
+       "a": "lo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Наслідок для досвідчених: tal, de ahí que, hasta el punto de",
+   "level": "C1",
+   "summary": "Ви навчитеся показувати силу причини через її наслідок.",
+   "paragraphs": [
+    "Tal, tales + іменник + que: «такий, що»: Dijo tales tonterías que nos fuimos. Tan, tanto вказують міру. Un, una без закінчення: Hace un frío que no se puede salir. De un + прикметник + que: Es de un orgulloso que asusta.",
+    "De tal modo que, de tal manera que, hasta el punto de que: Se enfadó hasta el punto de que rompió la carta. Зазвичай тут індикатив.",
+    "De ahí que завжди має суб'юнктив, бо наслідок уже відомий: Nació en Cádiz, de ahí que adore el mar.",
+    "Lo bastante, lo suficiente, demasiado + para (que): Es lo bastante mayor para decidir. Es demasiado tarde para que salgas sola. Після para que суб'юнктив.",
+    "Книжні: por consiguiente, por ende, en consecuencia, así pues; їх відділяють комами. Conque у розмові: Ya es tarde, conque a dormir. Не плутайте conque «отже» та con que «з яким»."
+   ],
+   "table": {
+    "head": [
+     "Засіб",
+     "Спосіб"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "tanto que, tal que",
+      "індикатив"
+     ],
+     [
+      "de ahí que",
+      "суб'юнктив"
+     ],
+     [
+      "lo bastante para que",
+      "суб'юнктив"
+     ],
+     [
+      "así que, conque",
+      "індикатив або наказ"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Fue tal el susto que se desmayó.",
+     "Переляк був такий, що він знепритомнів."
+    ],
+    [
+     "Tiene fiebre; de ahí que no haya venido.",
+     "У нього гарячка, тому він і не прийшов."
+    ],
+    [
+     "No hay dinero; por consiguiente, no hay obras.",
+     "Грошей немає, отже, немає й ремонту."
+    ],
+    [
+     "Es de un tacaño que da vergüenza.",
+     "Він такий скупий, що аж соромно."
+    ],
+    [
+     "Ya lo sabes, conque no preguntes.",
+     "Ти вже знаєш, тож не питай."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "Había tal ruido que nadie ___ nada. (oír)",
+       "a": "oía"
+      },
+      {
+       "q": "Trabaja de noche, de ahí que ___ cansado. (estar)",
+       "a": "esté"
+      },
+      {
+       "q": "Hablas demasiado bajo para que te ___. (nosotros, oír)",
+       "a": "oigamos"
+      },
+      {
+       "q": "Insistió tanto que al final ___. (yo, aceptar)",
+       "a": "acepté"
+      }
+     ]
+    },
+    {
+     "instruction": "Доповніть речення.",
+     "items": [
+      {
+       "q": "Hace ___ calor que se derrite el asfalto. (з недомовленням)",
+       "a": "un"
+      },
+      {
+       "q": "Dijo ___ mentiras que se delató.",
+       "a": "tales"
+      },
+      {
+       "q": "No es lo ___ alto para jugar.",
+       "a": "bastante"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Мета для досвідчених: con vistas a, no sea que",
+   "level": "C1",
+   "summary": "Ви навчитеся говорити про мету, намір і застереження.",
+   "paragraphs": [
+    "Книжні синоніми para: con el fin de, con objeto de, con vistas a, con la intención de. З інфінітивом підмет спільний, з que та суб'юнктивом різні: con el fin de que todos lo entiendan.",
+    "Застереження: no sea que, no vaya a ser que, «щоб часом не»: Llévate el paraguas, no sea que llueva. Для минулого: no fuera que.",
+    "Після дієслів руху мету вводить a, після наказу досить que: Vengo a que me lo expliques. Acércate, que te vea. Por + інфінітив підкреслює бажання й зусилля: Hizo todo por ayudarnos. Luchan por que los escuchen, книжно пишеться окремо.",
+    "Дієслова зусилля мають що ставити і без para: Procura que no se entere. Haz que se vaya. Asegúrate de que esté cerrado.",
+    "De manera que та de modo que з суб'юнктивом означають намір (Habló alto, de modo que lo oyeran), з індикативом наслідок (Habló alto, de modo que lo oyeron)."
+   ],
+   "table": {
+    "head": [
+     "Намір",
+     "Наслідок"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Lo colocó de modo que se viera.",
+      "Lo colocó de modo que se veía."
+     ],
+     [
+      "Explícalo de manera que lo entiendan.",
+      "Lo explicó de manera que lo entendieron."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Ahorra con vistas a comprar un piso.",
+     "Він заощаджує, щоб згодом купити квартиру."
+    ],
+    [
+     "Apúntalo, no vaya a ser que se te olvide.",
+     "Запиши, щоб часом не забути."
+    ],
+    [
+     "Se esfuerza por parecer amable.",
+     "Він намагається здаватися люб'язним."
+    ],
+    [
+     "Asegúrate de que todo esté apagado.",
+     "Переконайся, що все вимкнено."
+    ],
+    [
+     "Ven, que te enseñe una cosa.",
+     "Іди сюди, щось тобі покажу."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "Cierra bien, no sea que ___ el gato. (escaparse)",
+       "a": "se escape"
+      },
+      {
+       "q": "Cerré bien, no fuera que ___ el gato. (escaparse)",
+       "a": "se escapara"
+      },
+      {
+       "q": "Estudia con el fin de ___ una beca. (conseguir)",
+       "a": "conseguir"
+      },
+      {
+       "q": "Ha venido a que le ___ el ordenador. (tú, arreglar)",
+       "a": "arregles"
+      },
+      {
+       "q": "Procurad que nadie os ___. (ver)",
+       "a": "vea"
+      },
+      {
+       "q": "Lo escribió en letras grandes, de modo que todos lo ___. (leer, намір)",
+       "a": "leyeran"
+      },
+      {
+       "q": "Haz todo lo posible por ___ a tiempo. (llegar)",
+       "a": "llegar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Más de lo que creía, cuanto más, mejor: складне порівняння",
+   "level": "C1",
+   "summary": "Ви навчитеся порівнювати з очікуваним, із кількістю та будувати «що більше, то краще».",
+   "paragraphs": [
+    "Перед числом або кількістю стоїть de: más de mil. Перед реченням: de lo que, якщо порівнюють ступінь або дію: Es más lista de lo que parece. Trabaja más de lo que debe. Якщо порівнюють кількість названих предметів, de узгоджується: Tengo más libros de los que puedo leer. Gasté más agua de la que pensaba.",
+    "Дві якості однієї людини: más + прикметник + que: Es más vago que tonto.",
+    "«Що більше, то»: cuanto más ..., más ...: Cuanto más duermo, más cansado estoy. Cuanto antes, mejor. Про майбутнє суб'юнктив: Cuanto más practiques, mejor hablarás. З іменником cuanto узгоджується: cuantas más preguntas.",
+    "Рівність: tanto como, igual que, lo mismo que, tal como. No tanto ... como: No es tanto un problema como una oportunidad. Прикметники superior, inferior, anterior, posterior вимагають a: superior a la media.",
+    "Сталі образні порівняння: más viejo que Matusalén, más claro que el agua, dormir como un tronco."
+   ],
+   "table": {
+    "head": [
+     "Порівнюємо з",
+     "Засіб",
+     "Приклад"
+    ],
+    "lang_columns": [
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "числом",
+      "de",
+      "más de diez"
+     ],
+     [
+      "думкою, дією",
+      "de lo que",
+      "mejor de lo que esperaba"
+     ],
+     [
+      "предметами",
+      "del que, de la que, de los que, de las que",
+      "más sillas de las que caben"
+     ],
+     [
+      "іншою особою",
+      "que",
+      "más alto que ella"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "El examen fue más fácil de lo que pensábamos.",
+     "Іспит був легший, ніж ми думали."
+    ],
+    [
+     "Compraste más pan del que necesitamos.",
+     "Ти купив більше хліба, ніж нам треба."
+    ],
+    [
+     "Cuanto menos lo pienses, mejor.",
+     "Що менше ти про це думатимеш, то краще."
+    ],
+    [
+     "Es más simpático que guapo.",
+     "Він радше приємний, ніж гарний."
+    ],
+    [
+     "Este vino es inferior al otro.",
+     "Це вино гірше за те."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте que, de, de lo que, del que, de los que або de las que.",
+     "items": [
+      {
+       "q": "Es más caro ___ dijeron.",
+       "a": "de lo que"
+      },
+      {
+       "q": "Han venido más invitados ___ esperábamos.",
+       "a": "de los que"
+      },
+      {
+       "q": "Hay más ___ cien personas.",
+       "a": "de"
+      },
+      {
+       "q": "Es más tímido ___ antipático.",
+       "a": "que"
+      },
+      {
+       "q": "Traes más noticias ___ puedo leer.",
+       "a": "de las que"
+      },
+      {
+       "q": "Tienes más tiempo ___ crees.",
+       "a": "del que"
+      }
+     ]
+    },
+    {
+     "instruction": "Доповніть речення.",
+     "items": [
+      {
+       "q": "___ más estudias, más aprendes.",
+       "a": "Cuanto"
+      },
+      {
+       "q": "Cuanto más ___, menos entenderás. (tú, gritar)",
+       "a": "grites"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Непряма мова для досвідчених: ha dicho que recojamos",
+   "level": "C1",
+   "summary": "Ви навчитеся переказувати накази, поради, вагання й думати про вибір часу.",
+   "paragraphs": [
+    "Після perfecto (ha dicho) час часто не зсувається, бо слова ще чинні: Ha dicho que viene. Ha dicho que recojamos. Після indefinido зсув звичайний: Dijo que recogiéramos, але якщо зміст досі правдивий, можливий і теперішній час: Dijo que la Tierra gira.",
+    "Дієслово мовлення передає намір: advertir, aconsejar, ordenar, rogar, sugerir, proponer, reprochar, admitir, negar, soltar. Точне дієслово замінює пояснення: Me reprochó que no lo llamara. Sugirió que esperáramos.",
+    "Preguntarse, no saber, querer saber вводять непрямі запитання: Me gustaría saber cómo se hace. ¿Sabes en qué países ha vivido? У розмові можливе que перед питальним словом: Me preguntó que dónde vivía.",
+    "Не змінюються imperfecto, condicional та pluscuamperfecto: «Me gustaría ir», dijo que le gustaría ir. Вигуки перетворюють на дієслова: «¡Gracias!», me dio las gracias; «Hola», me saludó.",
+    "Вільна непряма мова в прозі обходиться без dijo que: Se sentó. ¿Qué iba a hacer ahora?"
+   ],
+   "table": {
+    "head": [
+     "Пряма мова",
+     "Переказ"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "«Espérame»",
+      "Me pidió que lo esperara."
+     ],
+     [
+      "«No fui yo»",
+      "Negó haber sido él."
+     ],
+     [
+      "«¿Y si cenamos fuera?»",
+      "Propuso cenar fuera."
+     ],
+     [
+      "«Ten cuidado»",
+      "Me advirtió que tuviera cuidado."
+     ],
+     [
+      "«Yo que tú, no iría»",
+      "Me aconsejó que no fuera."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Ha dicho que no lo esperemos.",
+     "Він сказав, щоб ми його не чекали."
+    ],
+    [
+     "Le rogó que no se marchara.",
+     "Вона благала його не йти."
+    ],
+    [
+     "Admitió que se había equivocado.",
+     "Він визнав, що помилився."
+    ],
+    [
+     "Me pregunto qué habrá pasado.",
+     "Цікаво, що сталося."
+    ],
+    [
+     "Nos sugirieron que cambiáramos de hotel.",
+     "Нам порадили змінити готель."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в потрібній формі.",
+     "items": [
+      {
+       "q": "«Callaos». La profesora nos ordenó que ___.",
+       "a": "nos calláramos"
+      },
+      {
+       "q": "«Callaos». La profesora ha dicho que ___.",
+       "a": "nos callemos"
+      },
+      {
+       "q": "«Lo haré». Prometió que lo ___.",
+       "a": "haría"
+      },
+      {
+       "q": "«Me gustaría verte». Dijo que le ___ verme.",
+       "a": "gustaría"
+      },
+      {
+       "q": "«¿Has cenado?» Me ha preguntado si ___.",
+       "a": "he cenado"
+      },
+      {
+       "q": "«No lo toques». Me advirtió que no lo ___.",
+       "a": "tocara"
+      },
+      {
+       "q": "«Lo siento, mentí». Reconoció que ___.",
+       "a": "había mentido"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Незвичні значення часів",
    "level": "C2",
    "summary": "Ви навчитеся розуміти часи, вжиті не за прямим призначенням, і передавати ними відтінки.",
@@ -7623,6 +13516,125 @@
    ]
   },
   {
+   "title": "Наголос і графічний знак (tilde)",
+   "level": "A1",
+   "summary": "Ви навчитеся правильно наголошувати слово, побачивши його, і ставити графічний наголос.",
+   "paragraphs": [
+    "Іспанське слово можна прочитати правильно з першого разу. Якщо воно закінчується на голосну, -n або -s, наголос падає на передостанній склад: casa, hablan, libros. Якщо на іншу приголосну, на останній: hotel, hablar, ciudad.",
+    "Коли слово порушує це правило, наголошену голосну позначають знаком ´: café, inglés, árbol, lápiz. Тому з написання завжди видно, де наголос.",
+    "Якщо наголос падає на третій склад від кінця або ще раніше, знак стоїть завжди: médico, sábado, dígamelo.",
+    "Слова з одного складу знака не мають: pan, sol, fue, dio. Форми одного слова можуть отримувати або втрачати знак, бо змінюється кількість складів: canción, canciones; joven, jóvenes; inglés, inglesa. На великих літерах знак теж пишуть."
+   ],
+   "table": {
+    "head": [
+     "Наголос",
+     "Закінчення",
+     "Знак",
+     "Приклади"
+    ],
+    "lang_columns": [
+     3
+    ],
+    "rows": [
+     [
+      "останній склад",
+      "голосна, -n, -s",
+      "є",
+      "sofá, jamón, francés"
+     ],
+     [
+      "останній склад",
+      "інша приголосна",
+      "немає",
+      "papel, feliz, comer"
+     ],
+     [
+      "передостанній",
+      "голосна, -n, -s",
+      "немає",
+      "mesa, joven, lunes"
+     ],
+     [
+      "передостанній",
+      "інша приголосна",
+      "є",
+      "fácil, azúcar, lápiz"
+     ],
+     [
+      "третій від кінця",
+      "будь-яке",
+      "є",
+      "teléfono, música"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "el árbol, los árboles",
+     "дерево, дерева"
+    ],
+    [
+     "la canción, las canciones",
+     "пісня, пісні"
+    ],
+    [
+     "el inglés, la inglesa",
+     "англієць, англійка"
+    ],
+    [
+     "hablo, habló",
+     "я говорю, він сказав"
+    ],
+    [
+     "papa, papá",
+     "картопля (в Америці), тато"
+    ],
+    [
+     "el sábado",
+     "субота"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте графічний наголос, якщо він потрібен.",
+     "items": [
+      {
+       "q": "telefono (наголос te-LE-fo-no)",
+       "a": "teléfono"
+      },
+      {
+       "q": "hotel (наголос ho-TEL)",
+       "a": "hotel"
+      },
+      {
+       "q": "jamon (наголос ja-MON)",
+       "a": "jamón"
+      },
+      {
+       "q": "facil (наголос FA-cil)",
+       "a": "fácil"
+      },
+      {
+       "q": "examen (наголос e-XA-men)",
+       "a": "examen"
+      },
+      {
+       "q": "examenes (наголос e-XA-me-nes)",
+       "a": "exámenes"
+      },
+      {
+       "q": "reloj (наголос re-LOJ)",
+       "a": "reloj"
+      },
+      {
+       "q": "azucar (наголос a-ZU-car)",
+       "a": "azúcar"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "R і RR",
    "level": "A2",
    "paragraphs": [
@@ -7637,6 +13649,135 @@
      "caro – carro",
      "дорогий – візок, авто"
     ]
+   ]
+  },
+  {
+   "title": "País, tú, sí: дифтонги та знак, що розрізняє слова",
+   "level": "A2",
+   "summary": "Ви навчитеся ділити голосні на склади й розрізняти однакові слова за знаком наголосу.",
+   "paragraphs": [
+    "Голосні i, u поруч з a, e, o творять один склад: bue-no, cau-sa, sie-te. Так само iu, ui: ciu-dad. Знак за загальними правилами тоді стоїть на a, e, o: canción, después, también.",
+    "Якщо наголошене саме i або u, голосні розходяться у два склади, і знак обов'язковий, хоч би яким було закінчення: pa-ís, dí-a, ba-úl, o-ír. Літера h цьому не заважає: búho, prohíbe. Дві голосні з a, e, o завжди в різних складах: te-a-tro, le-ón.",
+    "У кількох коротких слів знак розрізняє значення: tú (ти) та tu (твій), él та el, mí та mi, sí (так, себе) та si (якщо), té (чай) та te, sé (знаю, будь) та se, dé (дай) та de, más (більше) та mas (але, книжне).",
+    "Aún означає «ще, досі», aun «навіть». Питальні й вигукові слова мають знак і в непрямому запитанні: No sé dónde vive. Solo та вказівні este, ese за нинішніми порадами пишуть без знака. Прислівники на -mente зберігають знак прикметника: rápidamente."
+   ],
+   "table": {
+    "head": [
+     "Зі знаком",
+     "Без знака"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "Tú tienes razón.",
+      "Tu casa es bonita."
+     ],
+     [
+      "Él vive aquí.",
+      "El tren llega."
+     ],
+     [
+      "Dijo que sí.",
+      "Si quieres, ven."
+     ],
+     [
+      "Quiero té.",
+      "Te llamo luego."
+     ],
+     [
+      "No sé nada.",
+      "Se fue ayer."
+     ],
+     [
+      "Aún duerme.",
+      "Aun así, iré."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "el país, los países",
+     "країна, країни"
+    ],
+    [
+     "la policía",
+     "поліція"
+    ],
+    [
+     "oír, oído",
+     "чути, вухо"
+    ],
+    [
+     "el té para mí",
+     "чай для мене"
+    ],
+    [
+     "el león y el búho",
+     "лев і сова"
+    ],
+    [
+     "¿Qué quieres? Que vengas.",
+     "Чого ти хочеш? Щоб ти прийшов."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Оберіть правильне написання.",
+     "items": [
+      {
+       "q": "___ hermano es alto. (Tu / Tú)",
+       "a": "Tu"
+      },
+      {
+       "q": "¿Quieres ___ o café? (te / té)",
+       "a": "té"
+      },
+      {
+       "q": "No ___ cocinar. (se / sé)",
+       "a": "sé"
+      },
+      {
+       "q": "___ no estudias, suspenderás. (Si / Sí)",
+       "a": "Si"
+      },
+      {
+       "q": "Esto es para ___. (mi / mí)",
+       "a": "mí"
+      },
+      {
+       "q": "___ llegó tarde. (El / Él)",
+       "a": "Él"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте графічний наголос, якщо він потрібен.",
+     "items": [
+      {
+       "q": "rio (річка, наголос на i)",
+       "a": "río"
+      },
+      {
+       "q": "aula (наголос на a)",
+       "a": "aula"
+      },
+      {
+       "q": "raiz (наголос на i)",
+       "a": "raíz"
+      },
+      {
+       "q": "tambien (наголос на e)",
+       "a": "también"
+      },
+      {
+       "q": "teatro (наголос на a)",
+       "a": "teatro"
+      }
+     ]
+    }
    ]
   }
  ],
