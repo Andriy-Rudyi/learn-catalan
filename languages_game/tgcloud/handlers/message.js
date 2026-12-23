@@ -5,6 +5,10 @@ import { ADDRESS } from '../lib/address.js';
 import { readDuel } from '../lib/duel.js';
 import { textsFor } from '../lib/texts.js';
 
+// Telegram keeps a picture it once took from an address, so a new picture needs a
+// new name: the start of its SHA-256 (the tests check it).
+const PICTURE = `${ADDRESS}pictures/welcome-09658f14.jpg`;
+
 export default async function (message) {
   if (message.chat.type !== 'private') return;
   const texts = textsFor(message.from?.language_code);
@@ -20,7 +24,7 @@ export default async function (message) {
     return;
   }
   try {
-    await api.sendPhoto({ ...answer, photo: `${ADDRESS}pictures/welcome.jpg`, caption: texts.welcome });
+    await api.sendPhoto({ ...answer, photo: PICTURE, caption: texts.welcome });
   } catch (error) {
     if (!(error instanceof BotApiError) || error.code !== 400) throw error;
     // Telegram could not take the picture: the welcome matters more.
