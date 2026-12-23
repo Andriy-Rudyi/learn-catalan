@@ -153,6 +153,34 @@ class ModelTests(TranslatorTestCase):
             self.assertEqual(b'\0asm', handle.read(4))
         self.assertTrue(os.path.exists(os.path.join(folder, 'LICENSE')))
 
+    def test_no_tail_call_into_the_engine(self):
+        # Safari 27.2 passes NaN for 0 and 1 in such a call: empty translations.
+        with open(os.path.join(self.app.static_folder, 'translator-worker.js'), encoding='utf-8') as handle:
+            self.assertIn('try { return Module.asm[GEMM[name]].apply(null, arguments); } finally', handle.read())
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node.js')
+    def test_empty_translation_is_an_error(self):
+        script = """
+          globalThis.window = globalThis; globalThis.addEventListener = () => {};
+          globalThis.localStorage = {getItem() {}, setItem() {}, removeItem() {}};
+          Object.defineProperty(globalThis, 'navigator', {value: {}, configurable: true});
+          let made = '';
+          globalThis.Worker = class { postMessage(m) {
+            const result = m.name === 'translate' ? (m.args.text === 'Ok.' ? 'Ok.' : made) : true;
+            setTimeout(() => this.onmessage({data: {id: m.id, result}}));
+          } };
+          (0, eval)(require('fs').readFileSync(process.argv[1], 'utf8'));
+          const model = LangWaveModel({routes: {'es-uk': ['es-en', 'en-uk']}, files: {}, onProgress() {}});
+          (async () => {
+            const out = [await model.translate('es-uk', 'la puerta').catch(e => e.message)];
+            made = 'двері';
+            out.push(await model.translate('es-uk', 'la puerta'));
+            console.log(JSON.stringify(out));
+          })();"""
+        path = os.path.join(self.app.static_folder, 'translator-model.js')
+        made = subprocess.run(['node', '-e', script, path], capture_output=True, text=True, check=True, timeout=60).stdout
+        self.assertEqual(['empty translation', 'двері'], json.loads(made))
+
 
 class HintsTests(unittest.TestCase):
     """What the browser tells the model (translator/hints.py, translator-hints.js)."""

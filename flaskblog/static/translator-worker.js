@@ -111,7 +111,13 @@ function start(urls) {
       Module.instantiateWasm = function (info, accept) {
         var gemm = {};
         Object.keys(GEMM).forEach(function (name) {
-          gemm[name] = function () { return Module.asm[GEMM[name]].apply(null, arguments); };
+          // In "try" on purpose. As a plain "return f()" of strict code it is a
+          // tail call, and Safari 27.2 (every browser of an iPhone) then hands
+          // the engine NaN for the numbers 0 and 1 (WebKit bug 329421): the
+          // translations came out empty.
+          gemm[name] = function () {
+            try { return Module.asm[GEMM[name]].apply(null, arguments); } finally { /* no tail call */ }
+          };
         });
         fetch(urls.wasm)
           .then(function (response) {
