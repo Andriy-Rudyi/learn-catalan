@@ -2,6 +2,7 @@
 {% from "partials/forms.html" import field, password_toggle_script with context %}
 {% from "partials/icons.html" import icon %}
 {% from "partials/telegram_login.html" import telegram_login with context %}
+{% from "partials/google_login.html" import google_login with context %}
 {% block content %}
 <div class="auth">
   <div class="auth-card">
@@ -21,9 +22,11 @@
       </div>
       {{ form.submit(class="btn btn-outline-info w-100 auth-submit") }}
     </form>
-    {% if telegram %}
+    {% if telegram or google %}
     <div class="auth-or"><span>{{ _('або') }}</span></div>
     {{ telegram_login(telegram, _('Увійти через Telegram')) }}
+    {% if google %}<div class="auth-gap" data-google-or></div>{% endif %}
+    {{ google_login(google) }}
     {% endif %}
   </div>
   <p class="auth-switch">

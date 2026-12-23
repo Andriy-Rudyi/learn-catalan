@@ -997,7 +997,7 @@ look (same templates' markup and CSS classes, the same word panel,
   A lesson may have `exercises`, in the format of the Catalan grammar units
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish
-  grammar has them in every lesson: 67 lessons from A1 to C2, in Ukrainian.
+  grammar has them in every lesson: 124 lessons from A1 to C2, in Ukrainian.
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
@@ -1005,11 +1005,10 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English grammar goes from A1 to B2 (19 lessons); from "be going to and will"
-  on (A2: future, comparison, quantity; B1: Present Perfect, modals,
-  conditionals, passive; B2: reported speech, third conditional and "I wish")
-  each lesson has `ca` and `es` blocks, with the mistakes to watch for from
-  each of the three languages. The texts and examples are written for this site.
+  English grammar goes from A1 to B2 (19 lessons, up to reported speech, the
+  third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
+  point out the mistakes to watch for from each language. The texts and
+  examples are written for this site.
   English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
@@ -1447,6 +1446,21 @@ Telegram username or name, never an editor's or a taken one; one Telegram
 goes to one account (`user.telegram_id`). Telegram can be disconnected on the
 account page once the account has an email. Requests come only from the
 site's pages (`X-Requested-With: fetch`, which a cross-site form cannot set).
+
+**Log in with Google** (`flaskblog/users/google_login.py`, `POST
+/login/google`). Google's own Sign-In button (Google Identity Services,
+`accounts.google.com/gsi/client`) gives the page an ID token; the site checks
+it against Google's published keys, the OAuth client (`GOOGLE_CLIENT_ID`, of
+the Google Cloud project "langsite"; empty takes the buttons away) as its
+audience, the issuer, a one-time nonce and a verified email. It logs in the
+account connected to that Google account (`user.google_id`), else the account
+with the same email (connecting it), else a new one with that email. The
+account page connects or disconnects Google; a Telegram account that connects
+Google takes its address. In Google Cloud the site's two addresses are
+"Authorized JavaScript origins"; no redirect URI and no client secret are
+used. Inside Telegram's Mini App the Google button is not shown: Google does
+not sign in from an app's built-in browser. Both logins share
+`flaskblog/users/oidc.py` (the providers' keys, a free username).
 
 ## Languages Game
 

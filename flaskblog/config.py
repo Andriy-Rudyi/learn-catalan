@@ -99,6 +99,12 @@ class Config:
     # the bot's name; TELEGRAM_BOT_ID= (empty) takes the buttons away.
     TELEGRAM_BOT_ID = os.getenv('TELEGRAM_BOT_ID', '9262856540')
 
+    # Log in with Google (flaskblog/users/google_login.py): the OAuth client id
+    # of the Google Cloud project "langsite" (public: it is in the page);
+    # GOOGLE_CLIENT_ID= (empty) takes the buttons away.
+    GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID',
+                                 '555309864524-tii5p0ofjhsbi3jtj21be6in22ugjrc1.apps.googleusercontent.com')
+
     # FAQ is shown in the menu; set SHOW_FAQ=False to hide the page.
     SHOW_FAQ = os.getenv('SHOW_FAQ', 'True') == 'True'
 

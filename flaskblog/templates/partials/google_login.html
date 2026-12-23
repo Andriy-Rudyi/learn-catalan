@@ -1,0 +1,59 @@
+{#- "Sign in with Google" (flaskblog/users/google_login.py): Google's own
+    button (Google Identity Services) gives an ID token, sent to
+    users.google. Not inside Telegram's Mini App: Google refuses to sign in
+    from an app's built-in browser. `google` comes from users.routes._google(). -#}
+{% macro google_login(google, text='signin_with') %}
+{% if google %}
+<div class="google-login" data-google-login
+     data-client-id="{{ google.client_id }}" data-nonce="{{ google.nonce }}"
+     data-lang="{{ current_lang }}" data-url="{{ url_for('users.google') }}"
+     data-next="{{ request.args.get('next', '') }}" data-text="{{ text }}"
+     data-failed="{{ _('Не вдалося увійти через Google. Спробуйте ще раз.') }}">
+  <div class="google-login-button" data-google-button></div>
+  <p class="small text-danger mt-2 mb-0 d-none" data-google-error role="alert"></p>
+</div>
+<script>
+  (function () {
+    var box = document.querySelector('[data-google-login]');
+    if (/tgWebApp/.test(window.location.hash) || sessionStorage.getItem('in-telegram') === '1') {
+      box.remove();
+      var or = document.querySelector('[data-google-or]');
+      if (or) { or.remove(); }
+      return;
+    }
+    function show(text) {
+      var error = box.querySelector('[data-google-error]');
+      error.textContent = text || box.dataset.failed;
+      error.classList.remove('d-none');
+    }
+    function signedIn(response) {
+      fetch(box.dataset.url, {
+        method: 'POST', credentials: 'same-origin',
+        body: JSON.stringify({credential: response.credential, next: box.dataset.next}),
+        headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch'}
+      }).then(function (r) { return r.json(); }).then(function (answer) {
+        if (answer.ok) { window.location.href = answer.next; } else { show(answer.error); }
+      }).catch(function (error) { show(box.dataset.failed + ' (' + error + ')'); });
+    }
+    var script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.onload = function () {
+      google.accounts.id.initialize({
+        client_id: box.dataset.clientId, callback: signedIn, nonce: box.dataset.nonce,
+        ux_mode: 'popup', auto_select: false, itp_support: true
+      });
+      var place = box.querySelector('[data-google-button]');
+      var dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      google.accounts.id.renderButton(place, {
+        type: 'standard', size: 'large', shape: 'pill', text: box.dataset.text,
+        theme: dark ? 'filled_black' : 'outline', locale: box.dataset.lang,
+        width: Math.max(200, Math.min(400, place.offsetWidth || 320))
+      });
+    };
+    script.onerror = function () { show(box.dataset.failed + ' (gsi/client)'); };
+    document.head.appendChild(script);
+  })();
+</script>
+{% endif %}
+{% endmacro %}

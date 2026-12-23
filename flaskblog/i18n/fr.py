@@ -939,4 +939,13 @@ MESSAGES = {
     'Відключити Telegram': 'Dissocier Telegram',
     'Підключіть Telegram, щоб входити одним дотиком, без пароля.': 'Associez Telegram pour vous connecter d’un geste, sans mot de passe.',
     'Підключити Telegram': 'Associer Telegram',
+    # Log in with Google (flaskblog/users/google_login.py)
+    'Не вдалося увійти через Google. Спробуйте ще раз.': 'Impossible de se connecter avec Google. Veuillez réessayer.',
+    'Цей акаунт Google уже підключено до іншого акаунта.': 'Ce compte Google est déjà associé à un autre compte.',
+    'Google підключено.': 'Google associé.',
+    'Щоб відключити Google, спершу вкажіть email: інакше ви не зможете увійти.': 'Pour dissocier Google, ajoutez d’abord une adresse e-mail : sinon vous ne pourriez plus vous connecter.',
+    'Google відключено.': 'Google dissocié.',
+    'Google підключено до цього акаунта: можна входити через нього.': 'Google est associé à ce compte : vous pouvez vous connecter avec.',
+    'Відключити Google': 'Dissocier Google',
+    'Підключіть Google, щоб входити без пароля.': 'Associez Google pour vous connecter sans mot de passe.',
 }

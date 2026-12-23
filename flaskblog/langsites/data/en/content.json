@@ -27,7 +27,59 @@
      "The sun is hot.",
      "Сонце гаряче."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els articles a / an i the",
+    "paragraphs": [
+     "L'article indefinit a / an va amb noms comptables en singular, quan la cosa surt per primer cop o no importa quina és: a dog (un gos). A diferència del català, també cal amb les professions: She is an engineer (és enginyera).",
+     "La forma an va davant d'un so vocàlic, no d'una lletra: an apple, an hour (la h no sona), però a university (comença amb el so [j]), a house.",
+     "L'article definit the es fa servir quan se sap de quina cosa es parla: ja s'ha esmentat, és única o es concreta. No canvia mai: the dog, the dogs. Quan es parla en general no s'hi posa article: Dogs are friendly (els gossos són afectuosos)."
+    ],
+    "examples": [
+     [
+      "I have a dog.",
+      "Tinc un gos."
+     ],
+     [
+      "The dog is very friendly.",
+      "El gos és molt afectuós."
+     ],
+     [
+      "She is an engineer.",
+      "És enginyera."
+     ],
+     [
+      "The sun is hot.",
+      "El sol és calent."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los artículos a / an y the",
+    "paragraphs": [
+     "El artículo indefinido a / an va con nombres contables en singular, cuando la cosa aparece por primera vez o no importa cuál es: a dog (un perro). A diferencia del español, también hace falta con las profesiones: She is an engineer (es ingeniera).",
+     "La forma an va delante de un sonido vocálico, no de una letra: an apple, an hour (la h no suena), pero a university (empieza con el sonido [j]), a house.",
+     "El artículo definido the se usa cuando se sabe de qué cosa se habla: ya se ha mencionado, es única o se concreta. No cambia nunca: the dog, the dogs. Cuando se habla en general no se pone artículo: Dogs are friendly (los perros son cariñosos)."
+    ],
+    "examples": [
+     [
+      "I have a dog.",
+      "Tengo un perro."
+     ],
+     [
+      "The dog is very friendly.",
+      "El perro es muy cariñoso."
+     ],
+     [
+      "She is an engineer.",
+      "Es ingeniera."
+     ],
+     [
+      "The sun is hot.",
+      "El sol está caliente."
+     ]
+    ]
+   }
   },
   {
    "title": "Дієслово to be в теперішньому часі",
@@ -68,6 +120,11 @@
       "are",
       "they're"
      ]
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
     ]
    },
    "examples": [
@@ -83,7 +140,63 @@
      "Is it cold?",
      "Холодно?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El verb to be en present",
+    "paragraphs": [
+     "El verb to be equival tant a «ser» com a «estar»: I am a student (soc estudiant), I am tired (estic cansat). També es fa servir en alguns casos en què el català diu «tenir» o «fer»: I'm hungry (tinc gana), It's cold (fa fred).",
+     "El subjecte no es pot ometre: It is late (és tard), i no Is late. La negació es fa amb not, i la pregunta, canviant l'ordre: Are you ready?"
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Forma",
+      "Contracció"
+     ]
+    },
+    "examples": [
+     [
+      "I am tired.",
+      "Estic cansat."
+     ],
+     [
+      "They are not at home.",
+      "No són a casa."
+     ],
+     [
+      "Is it cold?",
+      "Fa fred?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El verbo to be en presente",
+    "paragraphs": [
+     "El verbo to be equivale tanto a «ser» como a «estar»: I am a student (soy estudiante), I am tired (estoy cansado). También se usa en algunos casos en los que el español dice «tener» o «hacer»: I'm hungry (tengo hambre), It's cold (hace frío).",
+     "El sujeto no se puede omitir: It is late (es tarde), y no Is late. La negación se hace con not, y la pregunta, cambiando el orden: Are you ready?"
+    ],
+    "table": {
+     "head": [
+      "Persona",
+      "Forma",
+      "Contracción"
+     ]
+    },
+    "examples": [
+     [
+      "I am tired.",
+      "Estoy cansado."
+     ],
+     [
+      "They are not at home.",
+      "No están en casa."
+     ],
+     [
+      "Is it cold?",
+      "¿Hace frío?"
+     ]
+    ]
+   }
   },
   {
    "title": "Множина іменників та винятки",
@@ -152,7 +265,135 @@
      "My teeth are white.",
      "Мої зуби білі."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El plural dels noms i les excepcions",
+    "summary": "Aprendràs a formar el plural dels noms i les excepcions més importants.",
+    "paragraphs": [
+     "La majoria de noms en anglès formen el plural afegint -s al singular: cat, cats; book, books. L'article the i els adjectius, en canvi, no canvien: the big cats.",
+     "Si la paraula acaba en -s, -ss, -sh, -ch, -x o -z, s'hi afegeix -es: box, boxes; watch, watches.",
+     "Alguns noms són excepcions i canvien de forma, de manera que cal aprendre'ls de memòria: man, men; woman, women; child, children; tooth, teeth."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "cat",
+       "cats",
+       "gat, gats"
+      ],
+      [
+       "box",
+       "boxes",
+       "capsa, capses"
+      ],
+      [
+       "man",
+       "men",
+       "home, homes"
+      ],
+      [
+       "child",
+       "children",
+       "nen, nens"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I have one cat, and my sister has two cats.",
+      "Tinc un gat, i la meva germana en té dos."
+     ],
+     [
+      "She reads a book every day.",
+      "Llegeix un llibre cada dia."
+     ],
+     [
+      "I see three big boxes on the floor.",
+      "Veig tres capses grosses a terra."
+     ],
+     [
+      "He has two watches.",
+      "Té dos rellotges."
+     ],
+     [
+      "There are many children in the park.",
+      "Hi ha molts nens al parc."
+     ],
+     [
+      "My teeth are white.",
+      "Tinc les dents blanques."
+     ]
+    ]
+   },
+   "es": {
+    "title": "El plural de los nombres y las excepciones",
+    "summary": "Aprenderás a formar el plural de los nombres y las excepciones más importantes.",
+    "paragraphs": [
+     "La mayoría de los nombres en inglés forman el plural añadiendo -s al singular: cat, cats; book, books. El artículo the y los adjetivos, en cambio, no cambian: the big cats.",
+     "Si la palabra acaba en -s, -ss, -sh, -ch, -x o -z, se añade -es: box, boxes; watch, watches.",
+     "Algunos nombres son excepciones y cambian de forma, así que hay que aprenderlos de memoria: man, men; woman, women; child, children; tooth, teeth."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "cat",
+       "cats",
+       "gato, gatos"
+      ],
+      [
+       "box",
+       "boxes",
+       "caja, cajas"
+      ],
+      [
+       "man",
+       "men",
+       "hombre, hombres"
+      ],
+      [
+       "child",
+       "children",
+       "niño, niños"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I have one cat, and my sister has two cats.",
+      "Tengo un gato, y mi hermana tiene dos."
+     ],
+     [
+      "She reads a book every day.",
+      "Lee un libro todos los días."
+     ],
+     [
+      "I see three big boxes on the floor.",
+      "Veo tres cajas grandes en el suelo."
+     ],
+     [
+      "He has two watches.",
+      "Tiene dos relojes."
+     ],
+     [
+      "There are many children in the park.",
+      "Hay muchos niños en el parque."
+     ],
+     [
+      "My teeth are white.",
+      "Tengo los dientes blancos."
+     ]
+    ]
+   }
   },
   {
    "title": "Конструкції There is та There are",
@@ -216,7 +457,125 @@
      "Are there any clean glasses?",
      "Чи є чисті склянки?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "There is i There are",
+    "summary": "Aprendràs a dir què hi ha i on és.",
+    "paragraphs": [
+     "There is i there are corresponen al català «hi ha». La diferència és que l'anglès distingeix singular i plural. L'ordre habitual és: there is o there are, després la cosa i al final el lloc: There is a table in the room (a l'habitació hi ha una taula).",
+     "There is va amb noms en singular i amb incomptables, com l'aigua o el te; en la conversa sovint es contrau en there's. There are va amb noms en plural, i per escrit normalment no es contrau. En una enumeració, el verb concorda amb el primer element: There is a pen and two books.",
+     "La negació es fa amb not: there isn't, there aren't. També es pot fer servir no: There is no time (no hi ha temps). Per preguntar, el verb passa al davant: Is there ...? Are there ...?"
+    ],
+    "table": {
+     "head": [
+      "Tipus de frase",
+      "Singular",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Afirmació",
+       "There is a park (There's a park)",
+       "There are parks"
+      ],
+      [
+       "Negació",
+       "There isn't a park / There is no park",
+       "There aren't any parks / There are no parks"
+      ],
+      [
+       "Pregunta",
+       "Is there a park?",
+       "Are there any parks?"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "There is a computer on the desk.",
+      "Hi ha un ordinador a l'escriptori."
+     ],
+     [
+      "There are two cats in the garden.",
+      "Hi ha dos gats al jardí."
+     ],
+     [
+      "There isn't any milk in the fridge.",
+      "No hi ha llet a la nevera."
+     ],
+     [
+      "There aren't many cars on the street today.",
+      "Avui no hi ha gaires cotxes al carrer."
+     ],
+     [
+      "Is there a bus stop near here?",
+      "Hi ha cap parada d'autobús a prop d'aquí?"
+     ],
+     [
+      "Are there any clean glasses?",
+      "Hi ha gots nets?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "There is y There are",
+    "summary": "Aprenderás a decir qué hay y dónde está.",
+    "paragraphs": [
+     "There is y there are corresponden al español «hay». La diferencia es que el inglés distingue singular y plural. El orden habitual es: there is o there are, después la cosa y al final el lugar: There is a table in the room (en la habitación hay una mesa).",
+     "There is va con nombres en singular y con incontables, como el agua o el té; en la conversación a menudo se contrae en there's. There are va con nombres en plural, y por escrito normalmente no se contrae. En una enumeración, el verbo concuerda con el primer elemento: There is a pen and two books.",
+     "La negación se hace con not: there isn't, there aren't. También se puede usar no: There is no time (no hay tiempo). Para preguntar, el verbo pasa delante: Is there ...? Are there ...?"
+    ],
+    "table": {
+     "head": [
+      "Tipo de frase",
+      "Singular",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "Afirmación",
+       "There is a park (There's a park)",
+       "There are parks"
+      ],
+      [
+       "Negación",
+       "There isn't a park / There is no park",
+       "There aren't any parks / There are no parks"
+      ],
+      [
+       "Pregunta",
+       "Is there a park?",
+       "Are there any parks?"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "There is a computer on the desk.",
+      "Hay un ordenador en el escritorio."
+     ],
+     [
+      "There are two cats in the garden.",
+      "Hay dos gatos en el jardín."
+     ],
+     [
+      "There isn't any milk in the fridge.",
+      "No hay leche en la nevera."
+     ],
+     [
+      "There aren't many cars on the street today.",
+      "Hoy no hay muchos coches en la calle."
+     ],
+     [
+      "Is there a bus stop near here?",
+      "¿Hay alguna parada de autobús cerca de aquí?"
+     ],
+     [
+      "Are there any clean glasses?",
+      "¿Hay vasos limpios?"
+     ]
+    ]
+   }
   },
   {
    "title": "Присвійні займенники і 's",
@@ -260,7 +619,93 @@
      "My brother's room is clean.",
      "Кімната мого брата чиста."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Els possessius i 's",
+    "summary": "Aprendràs a dir de qui és una cosa amb els possessius i amb 's.",
+    "paragraphs": [
+     "Cada pronom té el seu possessiu: I, my; you, your; he, his; she, her; it, its; we, our; they, their. Van davant del nom, sense article (my car, i no the my car), i no canvien en plural: my cars. Compte amb la tercera persona: es tria segons el posseïdor, no segons la cosa. «El seu cotxe» és his car si és d'ell, her car si és d'ella i their car si és d'ells.",
+     "Quan el posseïdor és un nom, s'hi afegeix un apòstrof i una s, i la cosa posseïda va després, a l'inrevés que en català: Anna's book (el llibre de l'Anna), my friend's car (el cotxe del meu amic).",
+     "Si el nom és un plural que ja acaba en s, només s'hi afegeix l'apòstrof: my parents' room (l'habitació dels meus pares)."
+    ],
+    "examples": [
+     [
+      "This is my pen.",
+      "Aquest és el meu bolígraf."
+     ],
+     [
+      "Your car is very fast.",
+      "El teu cotxe és molt ràpid."
+     ],
+     [
+      "His name is Tom.",
+      "Es diu Tom."
+     ],
+     [
+      "Her cat is black.",
+      "El seu gat és negre."
+     ],
+     [
+      "Our house is big.",
+      "La nostra casa és gran."
+     ],
+     [
+      "Their children are at school.",
+      "Els seus fills són a l'escola."
+     ],
+     [
+      "This is Anna's book.",
+      "Aquest és el llibre de l'Anna."
+     ],
+     [
+      "My brother's room is clean.",
+      "L'habitació del meu germà està neta."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Los posesivos y 's",
+    "summary": "Aprenderás a decir de quién es una cosa con los posesivos y con 's.",
+    "paragraphs": [
+     "Cada pronombre tiene su posesivo: I, my; you, your; he, his; she, her; it, its; we, our; they, their. Van delante del nombre y no cambian en plural: my car, my cars. Cuidado con la tercera persona: se elige según el poseedor, no según la cosa. «Su coche» es his car si es de él, her car si es de ella y their car si es de ellos.",
+     "Cuando el poseedor es un nombre, se le añade un apóstrofo y una s, y la cosa poseída va después, al revés que en español: Anna's book (el libro de Anna), my friend's car (el coche de mi amigo).",
+     "Si el nombre es un plural que ya acaba en s, solo se añade el apóstrofo: my parents' room (la habitación de mis padres)."
+    ],
+    "examples": [
+     [
+      "This is my pen.",
+      "Este es mi bolígrafo."
+     ],
+     [
+      "Your car is very fast.",
+      "Tu coche es muy rápido."
+     ],
+     [
+      "His name is Tom.",
+      "Se llama Tom."
+     ],
+     [
+      "Her cat is black.",
+      "Su gato es negro."
+     ],
+     [
+      "Our house is big.",
+      "Nuestra casa es grande."
+     ],
+     [
+      "Their children are at school.",
+      "Sus hijos están en la escuela."
+     ],
+     [
+      "This is Anna's book.",
+      "Este es el libro de Anna."
+     ],
+     [
+      "My brother's room is clean.",
+      "La habitación de mi hermano está limpia."
+     ]
+    ]
+   }
   },
   {
    "title": "Питання з do та does",
@@ -319,7 +764,91 @@
      "Does it rain often here?",
      "Тут часто йде дощ?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Les preguntes amb do i does",
+    "summary": "Aprendràs a fer preguntes de sí o no en present simple amb do i does.",
+    "paragraphs": [
+     "En català, per preguntar n'hi ha prou amb l'entonació. En anglès, en present simple, cal posar al davant el verb auxiliar do o does, que no es tradueix: Do you speak English? (parles anglès?). L'ordre és: do o does, subjecte i verb principal en la forma base.",
+     "Do va amb I, you, we, they i amb noms en plural. Does va amb la tercera persona del singular: he, she, it, o una sola persona o cosa. Com que la -s ja és a does, el verb principal la perd: Does she live here?, i no Does she lives here?",
+     "L'excepció és el verb to be, que no fa servir mai do ni does en les preguntes: només passa davant del subjecte (Is she at home?). Have got també pregunta sense do: Have you got a pen?, però Do you have a pen?"
+    ],
+    "table": {
+     "head": [
+      "Pronom",
+      "Auxiliar",
+      "Exemple de pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "Do you speak English?",
+      "Parles anglès?"
+     ],
+     [
+      "Does she live in Kyiv?",
+      "Viu a Kíiv?"
+     ],
+     [
+      "Do they like coffee?",
+      "Els agrada el cafè?"
+     ],
+     [
+      "Does he work on Mondays?",
+      "Treballa els dilluns?"
+     ],
+     [
+      "Do we need a map?",
+      "Necessitem un mapa?"
+     ],
+     [
+      "Does it rain often here?",
+      "Hi plou sovint, aquí?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Las preguntas con do y does",
+    "summary": "Aprenderás a hacer preguntas de sí o no en presente simple con do y does.",
+    "paragraphs": [
+     "En español, para preguntar basta con la entonación. En inglés, en presente simple, hay que poner delante el verbo auxiliar do o does, que no se traduce: Do you speak English? (¿hablas inglés?). El orden es: do o does, sujeto y verbo principal en la forma base.",
+     "Do va con I, you, we, they y con nombres en plural. Does va con la tercera persona del singular: he, she, it, o una sola persona o cosa. Como la -s ya está en does, el verbo principal la pierde: Does she live here?, y no Does she lives here?",
+     "La excepción es el verbo to be, que nunca usa do ni does en las preguntas: solo pasa delante del sujeto (Is she at home?). Have got también pregunta sin do: Have you got a pen?, pero Do you have a pen?"
+    ],
+    "table": {
+     "head": [
+      "Pronombre",
+      "Auxiliar",
+      "Ejemplo de pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "Do you speak English?",
+      "¿Hablas inglés?"
+     ],
+     [
+      "Does she live in Kyiv?",
+      "¿Vive en Kiev?"
+     ],
+     [
+      "Do they like coffee?",
+      "¿Les gusta el café?"
+     ],
+     [
+      "Does he work on Mondays?",
+      "¿Trabaja los lunes?"
+     ],
+     [
+      "Do we need a map?",
+      "¿Necesitamos un mapa?"
+     ],
+     [
+      "Does it rain often here?",
+      "¿Llueve a menudo aquí?"
+     ]
+    ]
+   }
   },
   {
    "title": "Present Simple і Present Continuous",
@@ -341,14 +870,56 @@
      "Water boils at 100 degrees.",
      "Вода кипить за 100 градусів."
     ]
-   ]
+   ],
+   "ca": {
+    "title": "Present Simple i Present Continuous",
+    "paragraphs": [
+     "El Present Simple descriu costums i fets generals. A la tercera persona del singular s'afegeix -s al verb: she works.",
+     "El Present Continuous (am / is / are + verb amb -ing) descriu una acció que passa ara mateix o que és temporal. En català podem dir «ara treballa» o «ara està treballant»; en anglès, si passa ara, cal la segona forma: He is working now."
+    ],
+    "examples": [
+     [
+      "He works in a bank.",
+      "Treballa en un banc (en general)."
+     ],
+     [
+      "He is working now.",
+      "Ara està treballant."
+     ],
+     [
+      "Water boils at 100 degrees.",
+      "L'aigua bull a 100 graus."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Present Simple y Present Continuous",
+    "paragraphs": [
+     "El Present Simple describe costumbres y hechos generales. En la tercera persona del singular se añade -s al verbo: she works.",
+     "El Present Continuous (am / is / are + verbo con -ing) describe una acción que ocurre ahora mismo o que es temporal. En español podemos decir «ahora trabaja» o «ahora está trabajando»; en inglés, si ocurre ahora, hace falta la segunda forma: He is working now."
+    ],
+    "examples": [
+     [
+      "He works in a bank.",
+      "Trabaja en un banco (en general)."
+     ],
+     [
+      "He is working now.",
+      "Ahora está trabajando."
+     ],
+     [
+      "Water boils at 100 degrees.",
+      "El agua hierve a 100 grados."
+     ]
+    ]
+   }
   },
   {
    "title": "Past Simple: правильні та неправильні дієслова",
    "level": "A2",
    "summary": "Ви навчитеся розповідати про події та дії у минулому, які вже повністю завершилися.",
    "paragraphs": [
-    "Час Past Simple використовують для опису дій, які відбулися та завершилися в минулому. Часто в реченні є вказівники часу, наприклад yesterday, last week або two days ago. Форма дієслова в цьому часі є однаковою для всіх осіб у стверджувальних реченнях.",
+    "Час Past Simple використовують для опису дій, які відбулися та завершилися в минулому. Часто в реченні є вказівники часу, наприклад yesterday, last week або two days ago. Форма дієслова в цьому часі є однаковою для всіх осіб у стверджувальних реченнях; лише be має дві форми, was і were.",
     "Правильні дієслова утворюють форму минулого часу за допомогою закінчення -ed. Наприклад, дієслово work перетворюється на worked, а listen на listened. Якщо дієслово закінчується на літеру -e, додають лише -d, як у слові live, яке стає lived. Якщо дієслово закінчується на приголосну з -y, то -y змінюється на -ied, як у слові study, що стає studied.",
     "Неправильні дієслова не підпорядковуються загальному правилу і мають власні форми, які потрібно запам'ятати. Наприклад, дієслово go змінюється на went, have на had, а buy на bought. У запереченнях і запитаннях використовують допоміжне дієслово did, а основне дієслово повертається до початкової форми."
    ],
@@ -427,7 +998,169 @@
      "Did you see this movie?",
      "Ти бачив цей фільм?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El Past Simple: verbs regulars i irregulars",
+    "summary": "Aprendràs a explicar fets i accions del passat que ja s'han acabat.",
+    "paragraphs": [
+     "El Past Simple es fa servir per a accions que van passar i es van acabar en el passat. Sovint va amb expressions de temps com yesterday, last week o two days ago. La forma és la mateixa per a totes les persones; només be en té dues, was i were.",
+     "Els verbs regulars afegeixen -ed: work, worked; listen, listened. Si el verb acaba en -e, només s'hi afegeix -d: live, lived. Si acaba en consonant i -y, la -y es converteix en -ied: study, studied.",
+     "Els verbs irregulars tenen formes pròpies que cal aprendre: go, went; have, had; buy, bought. En les negacions i les preguntes es fa servir l'auxiliar did, i el verb principal torna a la forma base: He did not watch, i no He did not watched."
+    ],
+    "table": {
+     "head": [
+      "Forma base",
+      "Past Simple",
+      "Tipus de verb",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "work",
+       "worked",
+       "regular",
+       "treballar"
+      ],
+      [
+       "live",
+       "lived",
+       "regular",
+       "viure"
+      ],
+      [
+       "study",
+       "studied",
+       "regular",
+       "estudiar"
+      ],
+      [
+       "go",
+       "went",
+       "irregular",
+       "anar"
+      ],
+      [
+       "have",
+       "had",
+       "irregular",
+       "tenir"
+      ],
+      [
+       "buy",
+       "bought",
+       "irregular",
+       "comprar"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I visited my grandparents yesterday.",
+      "Ahir vaig visitar els meus avis."
+     ],
+     [
+      "She lived in London three years ago.",
+      "Fa tres anys vivia a Londres."
+     ],
+     [
+      "We bought a new car last month.",
+      "El mes passat vam comprar un cotxe nou."
+     ],
+     [
+      "They went to the cinema on Sunday.",
+      "Diumenge van anar al cinema."
+     ],
+     [
+      "He did not watch TV last night.",
+      "Ahir a la nit no va mirar la tele."
+     ],
+     [
+      "Did you see this movie?",
+      "Has vist aquesta pel·lícula?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El Past Simple: verbos regulares e irregulares",
+    "summary": "Aprenderás a contar hechos y acciones del pasado que ya han terminado.",
+    "paragraphs": [
+     "El Past Simple se usa para acciones que ocurrieron y terminaron en el pasado. A menudo va con expresiones de tiempo como yesterday, last week o two days ago. La forma es la misma para todas las personas; solo be tiene dos, was y were.",
+     "Los verbos regulares añaden -ed: work, worked; listen, listened. Si el verbo acaba en -e, solo se añade -d: live, lived. Si acaba en consonante y -y, la -y se convierte en -ied: study, studied.",
+     "Los verbos irregulares tienen formas propias que hay que aprender: go, went; have, had; buy, bought. En las negaciones y las preguntas se usa el auxiliar did, y el verbo principal vuelve a la forma base: He did not watch, y no He did not watched."
+    ],
+    "table": {
+     "head": [
+      "Forma base",
+      "Past Simple",
+      "Tipo de verbo",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "work",
+       "worked",
+       "regular",
+       "trabajar"
+      ],
+      [
+       "live",
+       "lived",
+       "regular",
+       "vivir"
+      ],
+      [
+       "study",
+       "studied",
+       "regular",
+       "estudiar"
+      ],
+      [
+       "go",
+       "went",
+       "irregular",
+       "ir"
+      ],
+      [
+       "have",
+       "had",
+       "irregular",
+       "tener"
+      ],
+      [
+       "buy",
+       "bought",
+       "irregular",
+       "comprar"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I visited my grandparents yesterday.",
+      "Ayer visité a mis abuelos."
+     ],
+     [
+      "She lived in London three years ago.",
+      "Hace tres años vivía en Londres."
+     ],
+     [
+      "We bought a new car last month.",
+      "El mes pasado compramos un coche nuevo."
+     ],
+     [
+      "They went to the cinema on Sunday.",
+      "El domingo fueron al cine."
+     ],
+     [
+      "He did not watch TV last night.",
+      "Anoche no vio la tele."
+     ],
+     [
+      "Did you see this movie?",
+      "¿Has visto esta película?"
+     ]
+    ]
+   }
   },
   {
    "title": "Past Continuous: тривала дія в минулому",
@@ -490,7 +1223,93 @@
      "What were you doing at midnight?",
      "Що ви робили опівночі?"
     ]
-   ]
+   ],
+   "ca": {
+    "title": "El Past Continuous: una acció en curs en el passat",
+    "summary": "Aprendràs a descriure accions que estaven en curs en un moment del passat.",
+    "paragraphs": [
+     "El Past Continuous descriu una acció que estava en curs en un moment del passat, per exemple què fèiem ahir a les cinc de la tarda. Correspon a «estava fent» i sovint al simple imperfet: I was reading (llegia, estava llegint).",
+     "Es forma amb el passat de to be i el verb amb -ing. Was va amb I, he, she, it; were va amb we, you, they.",
+     "En la negació s'afegeix not després de was o were, i en la pregunta was o were passa davant del subjecte. Si una acció curta n'interromp una de llarga, la curta va en Past Simple: They were playing when it started to rain."
+    ],
+    "table": {
+     "head": [
+      "Subjecte",
+      "Afirmació",
+      "Negació",
+      "Pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "I was reading a book at five o'clock yesterday.",
+      "Ahir a les cinc estava llegint un llibre."
+     ],
+     [
+      "They were playing football when it started to rain.",
+      "Jugaven a futbol quan es va posar a ploure."
+     ],
+     [
+      "She was not sleeping at that moment.",
+      "En aquell moment no dormia."
+     ],
+     [
+      "Were you working all evening?",
+      "Vas estar treballant tot el vespre?"
+     ],
+     [
+      "He was cooking dinner while I was cleaning the room.",
+      "Ell feia el sopar mentre jo netejava l'habitació."
+     ],
+     [
+      "What were you doing at midnight?",
+      "Què fèieu a mitjanit?"
+     ]
+    ]
+   },
+   "es": {
+    "title": "El Past Continuous: una acción en curso en el pasado",
+    "summary": "Aprenderás a describir acciones que estaban en curso en un momento del pasado.",
+    "paragraphs": [
+     "El Past Continuous describe una acción que estaba en curso en un momento del pasado, por ejemplo qué hacíamos ayer a las cinco de la tarde. Corresponde a «estaba haciendo» y a menudo al simple imperfecto: I was reading (leía, estaba leyendo).",
+     "Se forma con el pasado de to be y el verbo con -ing. Was va con I, he, she, it; were va con we, you, they.",
+     "En la negación se añade not detrás de was o were, y en la pregunta was o were pasa delante del sujeto. Si una acción corta interrumpe una larga, la corta va en Past Simple: They were playing when it started to rain."
+    ],
+    "table": {
+     "head": [
+      "Sujeto",
+      "Afirmación",
+      "Negación",
+      "Pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "I was reading a book at five o'clock yesterday.",
+      "Ayer a las cinco estaba leyendo un libro."
+     ],
+     [
+      "They were playing football when it started to rain.",
+      "Estaban jugando al fútbol cuando empezó a llover."
+     ],
+     [
+      "She was not sleeping at that moment.",
+      "En ese momento no estaba durmiendo."
+     ],
+     [
+      "Were you working all evening?",
+      "¿Estuviste trabajando toda la tarde?"
+     ],
+     [
+      "He was cooking dinner while I was cleaning the room.",
+      "Él preparaba la cena mientras yo limpiaba la habitación."
+     ],
+     [
+      "What were you doing at midnight?",
+      "¿Qué hacíais a medianoche?"
+     ]
+    ]
+   }
   },
   {
    "title": "Майбутнє: be going to і will",
