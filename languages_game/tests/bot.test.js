@@ -25,10 +25,10 @@ beforeEach(() => {
 
 test('progress is kept for each player and grows from every phone', async () => {
   const today = dayNumber(new Date());
-  await sync({ progress: { days: [today - 1], best: { gender1: 9 } } }, as(1));
-  const second = await sync({ progress: { days: [today], best: { gender1: 4 } } }, as(1));
+  await sync({ progress: { days: [today - 1], best: { 'ca-gender1': 9 } } }, as(1));
+  const second = await sync({ progress: { days: [today], best: { 'ca-gender1': 4 } } }, as(1));
   assert.deepEqual(second.days, [today - 1, today]);
-  assert.deepEqual(second.best, { gender1: 9 });
+  assert.deepEqual(second.best, { 'ca-gender1': 9 });
   assert.deepEqual((await sync({}, as(2))).days, []);
 });
 

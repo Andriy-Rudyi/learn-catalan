@@ -1,6 +1,6 @@
 // The player's progress: at once in localStorage, and through the endpoint
 // "sync" on the server when the page is open inside Telegram.
-import { clean, dayNumber, merge } from './progress.js';
+import { LEARNED, clean, dayNumber, merge } from './progress.js';
 
 const app = window.Telegram?.WebApp;
 export const telegram = app?.initData ? app : null;
@@ -47,17 +47,29 @@ export function choose(settings) {
   change({ settings: { ...progress.settings, ...settings, at: Date.now() } });
 }
 
-export function saveDaily(daily, over) {
-  change({ daily, days: over ? [...progress.days, daily.day] : progress.days });
+// The language the player learns: Catalan until another is chosen, and never
+// the one the page is in.
+export function learned(language) {
+  const chosen = progress.settings.learn;
+  return chosen && chosen !== language ? chosen : LEARNED[0];
 }
 
+export function saveDaily(code, daily, over) {
+  change({
+    daily: { ...progress.daily, [code]: daily },
+    days: over ? [...progress.days, daily.day] : progress.days,
+  });
+}
+
+export const level = () => progress.settings.level || 1;
+export const best = (code, game) => progress.best[`${code}-${game}${level()}`] || 0;
+
 // The end of a round: true when it is a new record.
-export function finish(game, score) {
-  const key = game + (progress.settings.level || 1);
-  const record = score > (progress.best[key] || 0);
+export function finish(code, game, score) {
+  const record = score > best(code, game);
   change({
     days: [...progress.days, today()],
-    best: record ? { ...progress.best, [key]: score } : progress.best,
+    best: record ? { ...progress.best, [`${code}-${game}${level()}`]: score } : progress.best,
   });
   return record;
 }

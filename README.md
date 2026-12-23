@@ -1489,37 +1489,50 @@ not sign in from an app's built-in browser. Both logins share
 
 ## Languages Game
 
-A second bot, @languages_game, is a Mini App of short Catalan games
-(`languages_game/`). It does not run on this site: its pages, its small
-server part and the players' progress live on
+A second bot, @languages_game, is a Mini App of short language games
+(`languages_game/`): Catalan, Spanish, French, German and English to learn, the
+page in Ukrainian, English, Spanish or French (by the player's Telegram, as in
+the Mini App above). It does not run on this site: its pages, its small server
+part and the players' progress live on
 [Telegram Serverless](https://core.telegram.org/bots/serverless), so it works
 whatever happens to the site or the laptop.
 
 The menu puts the **word of the day** first (five letters, six tries, the same
 word for everyone, accents aside, a translation as a hint, a result to share
-as coloured squares); under it are **El or la?** (the gender of nouns, 60
-seconds) and **Build the sentence** (five sentences, the first word given),
-both at the level the player chooses. Any game counts for the days in a row.
-The page is in Ukrainian, English, Spanish and French, by the player's
-Telegram as in the Mini App above.
+as coloured squares); under it are the **articles** (el or la, le or la, der,
+die or das, 60 seconds; not in English) and **Build the sentence** (five
+sentences, the first word given), both at the level the player chooses. Any
+game counts for the days in a row. The look is plain on purpose: neutral
+backgrounds, the system font, one accent colour, all from the player's
+Telegram theme.
 
 - `app/` is the page, plain JavaScript modules without a framework: `logic.js`
-  has the rules, `strings.js` every text, one file for each game.
+  has the rules, `languages.js` what differs between the languages to learn
+  (keyboard, articles), `strings.js` every text, one file for each game.
 - `tgcloud/` runs on Telegram: `handlers/message.js` answers /start,
   `endpoints/sync.js` keeps each player's progress, `tasks/profile.js` sets the
   bot's profile (texts in `lib/texts.js`). `lib/progress.js` says what
   progress is and how two copies of it (two phones) go together; the build
   copies it next to the page, which uses it too.
-- `scripts/build_languages_game.py` makes `dist/`: the page and the words, taken
-  from the site's dictionary. `data/daily_words.txt` is the order of the daily
-  words: **add new ones at the end only**, or everyone's words change.
-  `data/nouns_left_out.txt` lists the nouns not asked (both genders right,
-  plurals). Sentences are chosen by rules that leave out words that could stand
-  elsewhere; now and then another order may still be right, so the game says
-  that its example differs, not that the player is wrong.
-- Spanish comes from Apertium (GPL-2.0, credited on the menu) and
-  `data/spanish_extra.csv`; there are no Spanish examples, so in Spanish the
-  sentences have no translation.
+- `scripts/build_languages_game.py` makes `dist/`: the page and one file of
+  words for each pair of languages. Everything goes through the site's Catalan
+  dictionary: a Spanish or German word is kept with its Catalan entry, whose
+  Ukrainian, English and French translations and examples it takes.
+- `data/<language>/daily.tsv` is the order of the daily words: **add new ones
+  at the end only**, or everyone's words change (German, the shortest, starts
+  again after 114 days). `data/<language>/nouns.tsv` are the Spanish, French
+  and German nouns with their genders, chosen once from the dictionaries of
+  the language sections (Wiktionary) and looked through by hand;
+  `data/ca/nouns_left_out.txt` lists the Catalan nouns not asked (both genders
+  right, plurals).
+- Catalan, French and English sentences are the dictionary's examples, chosen
+  by rules that leave out words that could stand elsewhere. The dictionary has
+  no Spanish or German examples: `data/sentences.tsv` has 130, written for the
+  game, so a player whose page is in Spanish gets only these sentences. Now and
+  then another order may still be right, so the game says that its example
+  differs, not that the player is wrong.
+- Spanish words come from Apertium (GPL-2.0) and `data/spanish_extra.csv`; the
+  menu credits the sources of the words it uses.
 
 Try it on a computer: `cd languages_game && npm ci && npm run build`, then
 `python3 -m http.server -d dist`; outside Telegram the progress stays in the

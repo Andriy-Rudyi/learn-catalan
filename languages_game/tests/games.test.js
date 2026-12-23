@@ -1,40 +1,66 @@
 // The rules of the games and the player's progress. Run: npm test (builds first).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares,
 } from '../dist/logic.js';
-import { STRINGS } from '../dist/strings.js';
-import { clean, dayNumber, merge, streak } from '../tgcloud/lib/progress.js';
+import { LEARNED } from '../dist/languages.js';
+import { LEARNED_NAMES, STRINGS } from '../dist/strings.js';
+import { LEARNED as KEPT, clean, dayNumber, merge, streak } from '../tgcloud/lib/progress.js';
 import { CODES, TEXTS, textsFor } from '../tgcloud/lib/texts.js';
 
-const read = (name) => JSON.parse(readFileSync(new URL(`../dist/data/${name}.json`, import.meta.url)));
-const words = read('words');
+const folder = new URL('../dist/data/', import.meta.url);
+// { 'de-uk': { daily, nouns, sentences, credit } }
+const data = Object.fromEntries(readdirSync(folder).map((name) =>
+  [name.replace('.json', ''), JSON.parse(readFileSync(new URL(name, folder)))]));
+const rows = (code) => LEARNED[code].rows;
 
-test('accents do not count and ç is a letter of its own', () => {
-  assert.equal(plain('Àngel'), 'angel');
-  assert.equal(plain('LLIÇÓ'), 'lliço');
-  assert.equal(plain('mòbil'), 'mobil');
+test('accents do not count, but a letter with a key of its own does', () => {
+  assert.equal(plain('Àngel', rows('ca')), 'angel');
+  assert.equal(plain('LLIÇÓ', rows('ca')), 'lliço');
+  assert.equal(plain('Sueño', rows('es')), 'sueño');
+  assert.equal(plain('leçon', rows('fr')), 'lecon');
+  assert.equal(plain('Küche', rows('de')), 'küche');
+  assert.equal(plain('Ku\u0308che', rows('de')), 'küche');
+});
+
+test('the page and the server know the same languages', () => {
+  assert.deepEqual(Object.keys(LEARNED), KEPT);
+  assert.deepEqual(Object.keys(LEARNED_NAMES), Object.keys(STRINGS));
+  for (const names of Object.values(LEARNED_NAMES)) assert.deepEqual(Object.keys(names), KEPT);
+  for (const code of KEPT) {
+    for (const lang of Object.keys(STRINGS)) assert.equal(`${code}-${lang}` in data, code !== lang);
+  }
 });
 
 test('letters are marked, and repeated ones only as often as the word has them', () => {
-  assert.deepEqual(judge('angel', 'àngel'), Array(5).fill('right'));
+  assert.deepEqual(judge('angel', 'angel'), Array(5).fill('right'));
   assert.deepEqual(judge('llull', 'pelar'), ['none', 'none', 'none', 'none', 'none'].with(0, 'near'));
   assert.deepEqual(judge('casar', 'cosir'), ['right', 'none', 'right', 'none', 'right']);
   assert.deepEqual(judge('arrel', 'marro'), ['near', 'near', 'right', 'none', 'none']);
 });
 
 test('the game ends with the word or after six tries', () => {
-  assert.equal(isOver(['angel'], 'àngel'), true);
-  assert.equal(isOver(Array(5).fill('casar'), 'àngel'), false);
-  assert.equal(isOver(Array(6).fill('casar'), 'àngel'), true);
+  assert.equal(isOver(['angel'], 'angel'), true);
+  assert.equal(isOver(Array(5).fill('casar'), 'angel'), false);
+  assert.equal(isOver(Array(6).fill('casar'), 'angel'), true);
   assert.equal(squares(['casar', 'cosir'], 'cosir'), '🟩⬜🟩⬜🟩\n🟩🟩🟩🟩🟩');
 });
 
 test('every daily word can be typed, and each day has the next one', () => {
-  for (const [word] of words.daily) assert.match(plain(word), /^[a-zç]{5}$/, word);
-  assert.equal(new Set(words.daily.map(([word]) => plain(word))).size, words.daily.length);
+  for (const [pair, { daily }] of Object.entries(data)) {
+    const code = pair.slice(0, 2);
+    const answers = daily.map(([word]) => plain(word, rows(code)));
+    for (const answer of answers) {
+      assert.equal(answer.length, 5, answer);
+      assert.ok([...answer].every((letter) => rows(code).join('').includes(letter)), answer);
+      // The server keeps it as it was typed.
+      const saved = { [code]: { day: 1, guesses: [answer], hint: false } };
+      assert.deepEqual(clean({ daily: saved }).daily, saved);
+    }
+    assert.equal(new Set(answers).size, daily.length, pair);
+  }
   assert.equal(dayNumber(new Date(2026, 11, 23, 0, 5)), FIRST_DAY);
   assert.equal(dayNumber(new Date(2026, 11, 23, 23, 55)), FIRST_DAY);
   assert.equal(dailyIndex(FIRST_DAY, 324), 0);
@@ -42,14 +68,23 @@ test('every daily word can be typed, and each day has the next one', () => {
   assert.equal(dailyIndex(FIRST_DAY - 1, 324), 323);
 });
 
+test('every noun has one of the articles of its language', () => {
+  for (const [pair, { nouns }] of Object.entries(data)) {
+    const kinds = Object.keys(LEARNED[pair.slice(0, 2)].articles || {});
+    assert.deepEqual(new Set(nouns.map(([_word, kind]) => kind)), new Set(kinds), pair);
+  }
+});
+
 test('every sentence comes apart and together again, and is never given in order', () => {
-  for (const [text] of words.sentences) {
+  for (const [text] of Object.values(data).flatMap(({ sentences }) => sentences)) {
     const { first, rest, end } = splitSentence(text);
     assert.equal(`${[first, ...rest].join(' ')}${end}`, text);
     const tiles = mixed(rest);
     assert.deepEqual([...tiles].sort(), [...rest].sort());
+    assert.ok(rest.every(Boolean), text);
     if (new Set(rest).size > 1) assert.notDeepEqual(tiles, rest, text);
   }
+  assert.equal(splitSentence('Où est le chat\u00a0?').end, '\u00a0?');
 });
 
 test('days in a row', () => {
@@ -62,34 +97,35 @@ test('days in a row', () => {
 
 test('two copies of the progress go together without losing anything', () => {
   const phone = {
-    settings: { lang: 'uk', level: 1, at: 100 }, days: [1, 2], best: { gender1: 20 },
-    daily: { day: 2, guesses: ['casar', 'cosir'], hint: false },
+    settings: { lang: 'uk', learn: 'ca', level: 1, at: 100 }, days: [1, 2], best: { 'ca-gender1': 20 },
+    daily: { ca: { day: 2, guesses: ['casar', 'cosir'], hint: false } },
   };
   const tablet = {
-    settings: { lang: 'fr', level: 2, at: 200 }, days: [2, 3], best: { gender1: 12, order2: 4 },
-    daily: { day: 2, guesses: ['casar'], hint: true },
+    settings: { lang: 'fr', learn: 'de', level: 2, at: 200 }, days: [2, 3], best: { 'ca-gender1': 12, 'de-order2': 4 },
+    daily: { ca: { day: 2, guesses: ['casar'], hint: true }, de: { day: 1, guesses: ['küche'], hint: false } },
   };
   const both = merge(phone, tablet);
   assert.deepEqual(both, {
-    settings: { lang: 'fr', level: 2, at: 200 }, days: [1, 2, 3], best: { gender1: 20, order2: 4 },
-    daily: { day: 2, guesses: ['casar', 'cosir'], hint: true },
+    settings: { lang: 'fr', learn: 'de', level: 2, at: 200 }, days: [1, 2, 3], best: { 'ca-gender1': 20, 'de-order2': 4 },
+    daily: { ca: { day: 2, guesses: ['casar', 'cosir'], hint: true }, de: { day: 1, guesses: ['küche'], hint: false } },
   });
   assert.deepEqual(merge(tablet, phone), both);
   assert.deepEqual(merge(both, null), both);
-  assert.equal(merge({ daily: { day: 3, guesses: [] } }, phone).daily.day, 3);
+  assert.equal(merge({ daily: { ca: { day: 3, guesses: [] } } }, phone).daily.ca.day, 3);
 });
 
 test('what is not progress is thrown away', () => {
-  const empty = { settings: { lang: null, level: null, at: 0 }, days: [], best: {}, daily: null };
+  const empty = { settings: { lang: null, learn: null, level: null, at: 0 }, days: [], best: {}, daily: {} };
   for (const raw of [null, undefined, 'x', 7, [], { days: 'x', best: 7, daily: 1, settings: 1 }]) {
     assert.deepEqual(clean(raw), empty);
   }
   const odd = clean({
-    settings: { lang: 'xx', level: 9, at: -1 }, days: [5, -1, 2.5, '3', 99, 5],
-    best: { gender1: 1e9, order1: 3, x: 1 }, daily: { day: 5, guesses: ['<b>', 'casar', 7] },
+    settings: { lang: 'xx', learn: 'uk', level: 9, at: -1 }, days: [5, -1, 2.5, '3', 99, 5],
+    best: { 'ca-gender1': 1e9, 'es-order1': 3, x: 1 },
+    daily: { ca: { day: 5, guesses: ['<b>', 'casar', 7] }, es: { day: 51 }, xx: { day: 5 } },
   }, 50);
   assert.deepEqual(odd, {
-    ...empty, days: [5], best: { order1: 3 }, daily: { day: 5, guesses: ['casar'], hint: false },
+    ...empty, days: [5], best: { 'es-order1': 3 }, daily: { ca: { day: 5, guesses: ['casar'], hint: false } },
   });
 });
 

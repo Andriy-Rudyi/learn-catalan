@@ -31,38 +31,48 @@ class LanguagesGameTests(unittest.TestCase):
             for name in os.listdir(os.path.join(cls.target, 'data')):
                 with open(os.path.join(cls.target, 'data', name), encoding='utf-8') as handle:
                     cls.data[name[:-len('.json')]] = json.load(handle)
-        cls.words = cls.data['words']
 
-    def test_everything_the_page_loads_is_built(self):
+    def test_every_language_to_learn_is_explained_in_the_others(self):
         self.assertLessEqual({'index.html', 'main.js', 'style.css', 'progress.js'}, self.files)
-        self.assertEqual(set(self.data), {'words', 'uk', 'en', 'es', 'fr'})
+        self.assertEqual(set(self.data), {
+            learned + '-' + other for learned in ('ca', 'es', 'fr', 'de', 'en')
+            for other in ('uk', 'en', 'es', 'fr') if learned != other})
 
-    def test_translations_go_with_their_words(self):
-        for code in ('uk', 'en', 'es', 'fr'):
-            for part in ('daily', 'nouns', 'sentences'):
-                self.assertEqual(len(self.data[code][part]), len(self.words[part]), (code, part))
-        nouns = {word: i for i, (word, _gender, _group) in enumerate(self.words['nouns'])}
-        self.assertEqual(self.data['uk']['nouns'][nouns['gat']], 'кіт')
-        self.assertEqual(self.data['es']['nouns'][nouns['taula']].split(',')[0], 'mesa')
+    def test_words_go_with_their_translations(self):
+        nouns = {(pair, noun[0]): noun for pair, parts in self.data.items() for noun in parts['nouns']}
+        self.assertEqual(nouns['ca-uk', 'gat'], ['gat', 'm', 1, 'кіт'])
+        self.assertEqual(nouns['ca-es', 'taula'][3].split(',')[0], 'mesa')
+        self.assertEqual(nouns['es-uk', 'mano'][1:], ['f', 1, 'рука (кисть)'])
+        self.assertEqual(nouns['fr-en', 'maison'][1:], ['f', 1, 'house, home'])
+        self.assertEqual(nouns['de-uk', 'Apfel'][1:], ['m', 1, 'яблуко'])
+        self.assertEqual(nouns['de-es', 'Fenster'][1:], ['n', 1, 'ventana'])
+
+    def test_the_word_of_the_day_is_the_same_in_every_language_of_the_page(self):
+        for learned in self.script.LEARNED:
+            lists = [[line[0] for line in parts['daily']]
+                     for pair, parts in self.data.items() if pair.startswith(learned)]
+            self.assertTrue(all(words == lists[0] for words in lists), learned)
+            self.assertGreater(len(lists[0]), 100)
 
     def test_nothing_is_left_untranslated(self):
-        for code in ('uk', 'en', 'fr'):
-            self.assertTrue(all(self.data[code]['nouns']), code)
-            self.assertTrue(all(self.data[code]['sentences']), code)
-        for code in ('uk', 'en', 'es', 'fr'):
-            self.assertTrue(all(word for word, _example in self.data[code]['daily']), code)
+        for pair, parts in self.data.items():
+            self.assertTrue(all(line[2] for line in parts['daily']), pair)
+            self.assertTrue(all(line[3] for line in parts['nouns']), pair)
+            self.assertTrue(all(line[0] and line[2] for line in parts['sentences']), pair)
 
-    def test_nouns_take_el_or_la_in_full(self):
-        left_out = set(self.script.read_list('nouns_left_out.txt'))
-        for word, gender, _group in self.words['nouns']:
+    def test_catalan_nouns_take_el_or_la_in_full(self):
+        left_out = {line[0] for line in self.script.read_list('ca', 'nouns_left_out.txt')}
+        for word, gender, _group, _translation in self.data['ca-uk']['nouns']:
             self.assertIn(gender, ('m', 'f'))
             self.assertNotRegex(word.lower(), '^[aeiouhàèéíòóú]')
             self.assertNotIn(word, left_out)
 
     def test_every_level_has_enough_to_play(self):
-        for group in (1, 2, 3):
-            self.assertGreater(sum(noun[2] == group for noun in self.words['nouns']), 100)
-            self.assertGreater(sum(sentence[1] == group for sentence in self.words['sentences']), 100)
+        for pair, parts in self.data.items():
+            for group in (1, 2, 3):
+                self.assertGreaterEqual(sum(line[1] == group for line in parts['sentences']), 30, pair)
+                if not pair.startswith('en'):
+                    self.assertGreater(sum(noun[2] == group for noun in parts['nouns']), 70, pair)
 
     def test_a_sentence_with_words_that_can_move_is_not_asked(self):
         fits = self.script.is_sentence_to_order
@@ -70,10 +80,22 @@ class LanguagesGameTests(unittest.TestCase):
         for text in ('Avui el gat dorm.', 'Compro pa i vi blanc.', 'El gat, el gos, tots dormen.',
                      'Visc amb ells a Reus.', 'Dorm molt.', 'Ve. No ve pas ella.'):
             self.assertFalse(fits(text), text)
+        self.assertTrue(fits('Le chat est sous la table.', 'fr'))
+        self.assertFalse(fits('Il parle lentement au chat.', 'fr'))
+        self.assertTrue(fits('The dog is sleeping on the sofa.', 'en'))
+        self.assertFalse(fits('He really likes this song.', 'en'))
 
-    def test_only_ukrainian_has_cyrillic(self):
-        for code in ('en', 'es', 'fr', 'words'):
-            self.assertIsNone(re.search('[а-яіїєґ]', json.dumps(self.data[code], ensure_ascii=False), re.I), code)
+    def test_only_what_is_ukrainian_has_cyrillic(self):
+        for pair, parts in self.data.items():
+            text = json.dumps(parts, ensure_ascii=False) if not pair.endswith('uk') else json.dumps(
+                [line[:2] for part in ('daily', 'nouns', 'sentences') for line in parts[part]], ensure_ascii=False)
+            self.assertIsNone(re.search('[а-яіїєґ]', text, re.I), pair)
+
+    def test_sources_are_credited(self):
+        self.assertIn('Apertium', self.data['es-uk']['credit'])
+        self.assertIn('Apertium', self.data['de-es']['credit'])
+        self.assertIn('Wiktionary', self.data['de-uk']['credit'])
+        self.assertEqual(self.data['ca-uk']['credit'], '')
 
 
 if __name__ == '__main__':
