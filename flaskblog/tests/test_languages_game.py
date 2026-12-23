@@ -32,11 +32,11 @@ class LanguagesGameTests(unittest.TestCase):
                 with open(os.path.join(cls.target, 'data', name), encoding='utf-8') as handle:
                     cls.data[name[:-len('.json')]] = json.load(handle)
 
-    def test_every_language_to_learn_is_explained_in_the_others(self):
+    def test_every_language_can_be_played_on_every_page(self):
         self.assertLessEqual({'index.html', 'main.js', 'style.css', 'progress.js'}, self.files)
         self.assertEqual(set(self.data), {
             learned + '-' + other for learned in ('ca', 'es', 'fr', 'de', 'en', 'uk')
-            for other in ('uk', 'en', 'es', 'fr', 'ca') if learned != other})
+            for other in ('uk', 'en', 'es', 'fr', 'ca')})
 
     def test_words_go_with_their_translations(self):
         nouns = {(pair, noun[0]): noun for pair, parts in self.data.items() for noun in parts['nouns']}
@@ -57,9 +57,16 @@ class LanguagesGameTests(unittest.TestCase):
 
     def test_nothing_is_left_untranslated(self):
         for pair, parts in self.data.items():
-            self.assertTrue(all(line[2] for line in parts['daily']), pair)
-            self.assertTrue(all(line[3] for line in parts['nouns']), pair)
-            self.assertTrue(all(line[0] and line[2] for line in parts['sentences']), pair)
+            learned, other = pair.split('-')
+            # In one's own language there is nothing to translate.
+            check = self.assertFalse if learned == other else self.assertTrue
+            for line in parts['daily']:
+                check(line[2], (pair, line))
+            for line in parts['nouns']:
+                check(line[3], (pair, line))
+            for line in parts['sentences']:
+                self.assertTrue(line[0], pair)
+                check(line[2], (pair, line))
 
     def test_catalan_nouns_take_el_or_la_in_full(self):
         left_out = {line[0] for line in self.script.read_list('ca', 'nouns_left_out.txt')}
@@ -110,7 +117,7 @@ class LanguagesGameTests(unittest.TestCase):
             learned, other = pair.split('-')
             # A line has the learned language first and the translation last.
             lines = [line for part in ('daily', 'nouns', 'sentences') for line in parts[part]]
-            for code, place in ((learned, 0), (other, 2)):
+            for code, place in ((learned, 0), (other, 2))[:1 if learned == other else 2]:
                 text = json.dumps([line[place:][:1] if code == learned else line[2:] for line in lines],
                                   ensure_ascii=False)
                 self.assertEqual(bool(re.search('[а-яіїєґ]', text, re.I)), code == 'uk', (pair, code))

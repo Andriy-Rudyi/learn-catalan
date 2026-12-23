@@ -47,11 +47,10 @@ export function choose(settings) {
   change({ settings: { ...progress.settings, ...settings, at: Date.now() } });
 }
 
-// The language the player learns: until one is chosen, the first that is not
-// the one the page is in.
+// The language of the words: until one is chosen, the first that is not the one
+// the page is in. Playing in one's own language is fine too, if chosen.
 export function learned(language) {
-  const chosen = progress.settings.learn;
-  return chosen && chosen !== language ? chosen : LEARNED.find((code) => code !== language);
+  return progress.settings.learn || LEARNED.find((code) => code !== language);
 }
 
 export function saveDaily(code, daily, over) {

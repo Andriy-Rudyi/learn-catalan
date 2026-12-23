@@ -1020,7 +1020,7 @@ look (same templates' markup and CSS classes, the same word panel,
   A lesson may have `exercises`, in the format of the Catalan grammar units
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish
-  grammar has them in every lesson: 298 lessons from A1 to C2, in
+  grammar has them in every lesson: 378 lessons from A1 to C2, in
   Ukrainian, one topic to a lesson.
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
@@ -1036,11 +1036,13 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English grammar goes from A1 to B2 (61 lessons, 24 of them A1 and 30 A2, up
-  to reported speech, the third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
-  point out the mistakes to watch for from each language. Every lesson has
-  two or three exercises, the same in the three languages but for their
-  instructions. The texts, examples and exercises are written for this site.
+  English grammar goes from A1 to C1 (148 lessons: 24 A1, 38 A2, 38 B1, 31 B2
+  and 17 C1, one topic to a lesson; a lesson on two topics, such as "Past
+  Simple or Present Perfect", only compares them), in Ukrainian with `ca` and
+  `es` blocks that point out the mistakes to watch for from each language.
+  Every lesson has one to three exercises, the same in the three languages but
+  for their instructions. The texts, examples and exercises are written for
+  this site.
   English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
@@ -1522,9 +1524,12 @@ coloured squares); under it are the **articles** (el or la, le or la, der, die
 or das, in Ukrainian мій, моя or моє; 60 seconds), in English the **irregular
 verbs** instead (the past simple or the participle, 60 seconds), and **Build
 the sentence** (five sentences, the first word given), all at the level the
-player chooses. Any game counts for the days in a row. The look is plain on
-purpose: neutral backgrounds, the system font, one accent colour, all from the
-player's Telegram theme.
+player chooses. Any game counts for the days in a row. One may also play in the
+language of the page itself: there are no translations then, and the hint of
+the word of the day is its example with a gap (or its first letter, as most
+Spanish words have no example). The look is plain on purpose: neutral
+backgrounds, the system font, one accent colour, all from the player's Telegram
+theme.
 
 - `app/` is the page, plain JavaScript modules without a framework: `logic.js`
   has the rules, `languages.js` what differs between the languages to learn

@@ -1,6 +1,6 @@
 // The word of the day: six tries at a word of five letters.
 import { LEARNED } from './languages.js';
-import { FIRST_DAY, LENGTH, TRIES, dailyIndex, isOver, judge, plain, squares } from './logic.js';
+import { FIRST_DAY, LENGTH, TRIES, clue, dailyIndex, isOver, judge, plain, squares } from './logic.js';
 import { buzz, el, languageName, say, show, t, top } from './page.js';
 import { progress, saveDaily, telegram, today } from './store.js';
 
@@ -105,7 +105,7 @@ export function daily(data, home) {
     return el('section', { class: 'answer' },
       el('p', { class: 'note' }, won ? t('won') : t('lost')),
       el('p', { class: 'word', lang: code }, state.word),
-      el('p', {}, state.translation),
+      state.translation && el('p', {}, state.translation),
       state.example && el('p', { class: 'example', lang: code }, state.example),
       state.exampleTranslation && el('p', { class: 'note' }, state.exampleTranslation),
       el('div', { class: 'actions' },
@@ -115,7 +115,7 @@ export function daily(data, home) {
 
   function draw(revealed = false) {
     const hint = state.hint
-      ? el('p', { class: 'hint' }, state.translation)
+      ? el('p', { class: 'hint' }, state.translation || clue(state.example, state.answer, rows))
       : el('button', { class: 'link', onclick: () => { save(state.guesses, true); draw(); } }, t('showHint'));
     show([
       top(t('daily'), home),
