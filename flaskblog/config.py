@@ -88,6 +88,11 @@ class Config:
     # password. ADMIN_PANEL=True turns it on elsewhere (a developer's machine).
     ADMIN_PANEL = os.getenv('ADMIN_PANEL', BETA_DEFAULT) == 'True'
 
+    # The editors' private shelf (/admin/shelf/, test site only): books and
+    # recordings under copyright. Next to the code, never inside it.
+    PRIVATE_FILES_DIR = os.getenv('PRIVATE_FILES_DIR') or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'private-files')
+
     # Log in with Telegram (flaskblog/users/telegram_login.py): the id of the
     # bot @langs_app, which is also its Telegram Login client id. Public, like
     # the bot's name; TELEGRAM_BOT_ID= (empty) takes the buttons away.

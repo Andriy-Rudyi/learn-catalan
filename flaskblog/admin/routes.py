@@ -44,5 +44,9 @@ def init_admin(app):
     admin.add_view(TranslatorView(Translator, db.session, endpoint='translator_admin', url='translator'))
     from flaskblog.admin.features_view import FeaturesView
     admin.add_view(FeaturesView(name='Перемикачі', endpoint='features', url='features'))
+    if app.config.get('TEST_SITE'):
+        # Never on the main site, whatever ADMIN_PANEL says.
+        from flaskblog.admin.shelf_view import ShelfView
+        admin.add_view(ShelfView(name='Закрита полиця', endpoint='shelf', url='shelf'))
     admin.init_app(app)
     return admin

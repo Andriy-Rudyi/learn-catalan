@@ -57,3 +57,10 @@ a { color: var(--admin-brand-strong); }
 html[data-theme="dark"] .feature-state.on { color: #6fd1a8; }
 html[data-theme="dark"] .feature-state.off { color: #f08a82; }
 .feature-actions form { display: inline; }
+
+/* /admin/shelf/ */
+.shelf-upload { max-width: 34rem; margin-bottom: 1.5rem; }
+.shelf-upload label { display: block; }
+.shelf-folder { margin-bottom: 1rem; }
+.shelf-folder summary { cursor: pointer; padding: .4rem 0; }
+.shelf-folder audio { display: block; margin-top: .3rem; width: 100%; max-width: 24rem; height: 2.2rem; }
