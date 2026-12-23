@@ -53,6 +53,7 @@ def index():
         has_review=current_user.is_authenticated and bool(_review_languages()),
         panel_strings=panel_strings(),
         action_form=ActionForm(),
+        phrases=engine.phrase_rows(),
         models=models.page_config([pair for code in TARGETS for pair in ((SOURCE, code), (code, SOURCE))]),
     )
 

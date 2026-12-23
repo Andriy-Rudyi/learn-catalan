@@ -292,13 +292,21 @@ def memory(source, target):
     return _cached('memory:%s:%s' % (source, target), MEMORY_SECONDS, build)
 
 
+def phrase_rows():
+    """The set phrases as data/phrases.json has them. The page gets them too
+    (translator.js, setPhrase): a server that has just started needs seconds
+    for its first answer, and the model would call "Bon profit!" a profit."""
+    def read():
+        with open(PHRASES, encoding='utf-8') as handle:
+            return json.load(handle)
+    return _cached('phrase rows', CACHE_SECONDS, read)
+
+
 def _set_phrases():
     """{(source, target): {key: translation}} of data/phrases.json: the
     first wording of each language is the one given."""
-    with open(PHRASES, encoding='utf-8') as handle:
-        rows = json.load(handle)
     phrases = defaultdict(dict)
-    for row in rows:
+    for row in phrase_rows():
         for other in row:
             if other != SOURCE:
                 for source, target in ((SOURCE, other), (other, SOURCE)):
