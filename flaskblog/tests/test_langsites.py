@@ -197,9 +197,9 @@ class SectionTests(AppTestCase):
         self.assertGreater(count, 50)
 
     def test_english_grammar_in_detail(self):
-        """The English grammar of A1 and A2 is explained in detail, in Ukrainian
+        """The English grammar is explained in detail, in Ukrainian
         for now: the other languages do not show the Ukrainian parts."""
-        lessons = [item for item in content_of('en')['grammar'] if item['level'] in ('A1', 'A2')]
+        lessons = content_of('en')['grammar']
         for item in lessons:
             self.assertIn('picture', item, item['title'])
             self.assertGreaterEqual(len(item['more']), 2, item['title'])
