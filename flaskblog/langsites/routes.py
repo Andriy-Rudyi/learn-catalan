@@ -12,8 +12,9 @@ from flaskblog import audiobooks, db, features, sites
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
-                                 reading)
+                                 phrases, reading)
 from flaskblog.models import UserWord
+from flaskblog.reader.phrases import around
 from flaskblog.vocabulary import review as vocabulary_review, service as vocabulary_service
 from flaskblog.vocabulary.constants import part_of_speech_label, topic_label
 from flaskblog.vocabulary.forms import ActionForm, UserWordForm, UserWordNoteForm
@@ -426,6 +427,32 @@ def _names():
             'ca': _('Каталанська'), 'fr': _('Французька'), 'de': _('Німецька')}
 
 
+def _panel_card(site, entry):
+    """An entry in the word panel: its translations into every language."""
+    names, parts = _names(), []
+    for lang in _languages(site):
+        texts = dictionary.translations(entry, lang)
+        if texts:
+            parts.append('{}: {}'.format(names[lang], '; '.join(texts[:5])))
+    return {'lemma': entry['w'], 'form': '', 'part_of_speech': part_of_speech_label(entry['pos']),
+            'translation': ' · '.join(parts),
+            'url': url_for('langsites.word', slug=site.slug, word=entry['k'])}
+
+
+def _phrase_cards(site, found):
+    """The panel's cards for the expressions *found* [(start, end, key)]:
+    of the entries of one, that with a translation into the first language."""
+    def entry(key):
+        entries = dictionary.lookup(site.code, key)
+        for lang in _languages(site):
+            for item in entries:
+                if dictionary.translations(item, lang):
+                    return item
+        return entries[0]
+
+    return [dict(_panel_card(site, entry(key)), start=start, length=end - start) for start, end, key in found]
+
+
 @langsites.route(_PREFIX + '/word')
 def word_panel(slug):
     """A word as it stands in a text, for the word panel of the reading and
@@ -435,30 +462,38 @@ def word_panel(slug):
     clean = (reading.WORD.search(surface) or None)
     clean = clean.group() if clean else ''
     entries, form = dictionary.find(site.code, clean)
-    names = _names()
     readings = []
     for entry in entries:
-        parts = []
-        for lang in _languages(site):
-            texts = dictionary.translations(entry, lang)
-            if texts:
-                parts.append('{}: {}'.format(names[lang], '; '.join(texts[:5])))
-        readings.append({
-            'lemma': entry['w'],
-            'part_of_speech': part_of_speech_label(entry['pos']),
-            'form': _('від «{lemma}»', lemma=entry['w']) if form and form != clean.lower() and
-                    form != clean else '',
-            'translation': ' · '.join(parts),
-            'url': url_for('langsites.word', slug=site.slug, word=entry['k']),
-        })
-    return jsonify({'word': clean, 'transcription': None, 'readings': readings, 'groups': []})
+        readings.append(dict(_panel_card(site, entry), form=_('від «{lemma}»', lemma=entry['w'])
+                             if form and form != clean.lower() and form != clean else ''))
+    chunks, focus = around(request.args)
+    return jsonify({'word': clean, 'transcription': None, 'readings': readings, 'groups': [],
+                    'focus': focus, 'phrases': _phrase_cards(site, phrases.find(site.code, chunks, focus))})
+
+
+@langsites.route(_PREFIX + '/phrase')
+def phrase_panel(slug):
+    """A few words selected in a text, as reader.phrase for the Catalan ones."""
+    from flaskblog.reader import routes as reader
+
+    site = _section(slug)
+    text = reader.selected_text()
+    chunks = text.split()
+    cards = _phrase_cards(site, phrases.find(site.code, chunks))
+    if len(cards) == 1 and cards[0]['length'] == len(chunks):
+        return jsonify({'text': text, 'translation': None, 'method': 'dictionary', 'phrases': cards})
+    lang, line = phrases.gloss(site.code, chunks, _languages(site))
+    if lang not in (None, _languages(site)[0]):
+        line = '{}: {}'.format(_names()[lang], line)
+    return jsonify({'text': text, 'translation': line, 'method': 'words', 'phrases': cards})
 
 
 def _panel_config(site, mode=None):
     from flaskblog.reader.routes import panel_strings
     strings = panel_strings()
     strings['nothing'] = _('Цього слова в словнику поки немає.')
-    config = {'wordUrl': url_for('langsites.word_panel', slug=site.slug), 'loggedIn': False,
+    config = {'wordUrl': url_for('langsites.word_panel', slug=site.slug),
+              'phraseUrl': url_for('langsites.phrase_panel', slug=site.slug), 'loggedIn': False,
               'strings': strings, 'synonyms': False, 'speechLang': site.code,
               'store': 'langwave:{}:text:v1'.format(site.code)}
     if mode:

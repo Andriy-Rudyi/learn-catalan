@@ -1,4 +1,5 @@
-"""/text: paste a Catalan text, click any word (flaskblog/reader/morphology.py)."""
+"""/text: paste a Catalan text, click any word (flaskblog/reader/morphology.py)
+or select a few (flaskblog/reader/phrases.py)."""
 
 import threading
 import time
@@ -7,18 +8,24 @@ from flask import Blueprint, abort, current_app, jsonify, render_template, reque
 from flask_login import current_user
 
 from flaskblog import db, features
+from flaskblog.api.routes import RateLimiter, client_ip
 from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
 from flaskblog.i18n import get_locale, gettext as _
-from flaskblog.models import UserWord, Word
-from flaskblog.reader import morphology, works
-from flaskblog.vocabulary import apertium, transcription
+from flaskblog.models import TranslationMemory, UserWord, Word
+from flaskblog.reader import morphology, phrases, works
+from flaskblog.translator import engine
+from flaskblog.vocabulary import apertium, service as vocabulary, transcription
 from flaskblog.vocabulary.constants import part_of_speech_label
 from flaskblog.vocabulary.forms import ActionForm
 
 reader = Blueprint('reader', __name__)
 
 MAX_TEXT = 20000      # characters the page accepts
+MAX_PHRASE = 300      # characters of a selection to translate
+PHRASES_PER_MINUTE = 60
 TERMS_SECONDS = 300   # how long the list of dictionary words is reused
+
+_limiter = RateLimiter()
 
 
 @reader.app_template_global('work_published')
@@ -28,7 +35,7 @@ def work_published(work):
 
 
 # The word panel's answers serve the /text page, the reading section and the translator.
-_PANEL_ENDPOINTS = ('reader.word',)
+_PANEL_ENDPOINTS = ('reader.word', 'reader.phrase')
 
 
 @reader.before_request
@@ -69,6 +76,7 @@ def warm_up():
             apertium.has('casa')
             with app.app_context():
                 _dictionary_terms()
+                _expressions()
                 db.session.remove()
         except Exception:  # the click builds whatever is missing
             app.logger.exception('reader warm-up failed')
@@ -85,6 +93,19 @@ def _dictionary_terms():
         cache['terms'] = {term.lower() for (term,) in db.session.query(Word.term)}
         cache['until'] = now + TERMS_SECONDS
     return cache['terms']
+
+
+def _expressions():
+    """The dictionary's multi-word terms, ready to be found in a text."""
+    cache = current_app.extensions.setdefault('reader_expressions', {})
+    now = time.monotonic()
+    if cache.get('until', 0) < now:
+        terms = sorted(term for (term,) in vocabulary.shown(
+            db.session.query(Word.term).filter(Word.term.contains(' '))))
+        if cache.get('terms') != terms:
+            cache['found'], cache['terms'] = phrases.Catalan(terms), terms
+        cache['until'] = now + TERMS_SECONDS
+    return cache['found']
 
 
 # How a word is built from the one shown (morphology.derived_readings).
@@ -157,6 +178,13 @@ def panel_strings():
         'listen': _('Прослухати'),
         'approximate': _('Приблизна вимова: правила не знають, відкрите чи закрите e/o, і чи вимовляється кінцеве -r.'),
         'verb': _('дієслово'),
+        'phrase': _('Вираз у тексті'),
+        'phrases': _('Вирази у виділеному'),
+        'memory': _('Переклад людини'),
+        'words': _('Слово за словом – приблизно'),
+        'phraseNothing': _('Не вдалося перекласти цей уривок.'),
+        'phraseMax': MAX_PHRASE,
+        'phraseTooLong': _('Виділіть коротший уривок: до {count} знаків.', count=MAX_PHRASE),
         'restore': _('Повернутися сюди'),
         'original': _('Початковий текст'),
         'copied': _('Скопійовано'),
@@ -267,6 +295,90 @@ def chapter(slug, number):
     )
 
 
+def _saved(entries):
+    """Ids of the words of *entries* the visitor has in "My dictionary"."""
+    if not current_user.is_authenticated or not entries:
+        return set()
+    return {word_id for (word_id,) in db.session.query(UserWord.word_id).filter(
+        UserWord.user_id == current_user.id, UserWord.word_id.in_([entry.id for entry in entries]))}
+
+
+def _phrase_cards(found):
+    """The panel's cards for the expressions *found* [(start, end, term)] in
+    a text, in the format of the readings, with their place in it."""
+    if not found:
+        return []
+    entries = {entry.term: entry for entry in Word.query.filter(Word.term.in_({term for _s, _e, term in found}))}
+    saved = _saved(entries.values())
+    return [{
+        'lemma': term,
+        'form': '',
+        'part_of_speech': part_of_speech_label(entries[term].part_of_speech or 'phrase'),
+        'translation': entries[term].t_translation(),
+        'url': url_for('vocabulary.word', slug=entries[term].slug),
+        'save_url': (url_for('vocabulary.save_word', slug=entries[term].slug)
+                     if current_user.is_authenticated else None),
+        'saved': entries[term].id in saved,
+        'start': start,
+        'length': end - start,
+    } for start, end, term in found if term in entries]
+
+
+def _remembered(text, target):
+    """How people translated exactly this text on /translator, or None."""
+    row = TranslationMemory.query.filter_by(
+        source_lang='ca', target_lang=target, source_key=engine.key_of(text),
+        status=TranslationMemory.APPROVED).order_by(TranslationMemory.id.desc()).first()
+    return row.target_text if row is not None else None
+
+
+def _gloss(text, target, chunks, found):
+    """*text* word by word in *target*, or None when no word is known."""
+    terms = _dictionary_terms()
+    lemmas = engine.gloss_lemmas(text, lambda lemma: lemma.lower() in terms) & terms
+    lemmas.update(term.lower() for _start, _end, term in found)
+    translations = {}
+    if lemmas:
+        for entry in vocabulary.shown(Word.query.filter(db.func.lower(Word.term).in_(lemmas))):
+            # An expression in another language still says more than its words apart.
+            translation = entry.translation_in(target, fallback=' ' in entry.term)
+            if translation is not None:
+                translations.setdefault(entry.term.lower(), translation.translation)
+    line, done = engine.gloss(text, target, translations,
+                              [(phrases.cut(chunks, *place)[1], place[2]) for place in found])
+    return line if done else None
+
+
+def selected_text():
+    """The words selected on the page (?q=), on one line; also for the
+    language sections."""
+    text = ' '.join((request.args.get('q') or '').split())
+    if not text or len(text) > MAX_PHRASE:
+        abort(400)
+    allowed, _wait = _limiter.allow(client_ip(), PHRASES_PER_MINUTE)
+    if not allowed:
+        abort(429)
+    return text
+
+
+@reader.route('/text/phrase')
+def phrase():
+    """A few words selected in a text: the whole of it translated, and the
+    dictionary's expressions in it."""
+    text = selected_text()
+    chunks = text.split()
+    found = _expressions().find(chunks)
+    cards = _phrase_cards(found)
+    # The selection is an expression of the dictionary: its card says it all.
+    if len(cards) == 1 and cards[0]['length'] == len(chunks) and cards[0]['translation']:
+        return jsonify({'text': text, 'translation': None, 'method': 'dictionary', 'phrases': cards})
+    target = get_locale() if get_locale() in engine.GLOSS_LANGUAGES else 'en'
+    translation, method = _remembered(text, target), 'memory'
+    if translation is None:
+        translation, method = _gloss(text, target, chunks, found), 'words'
+    return jsonify({'text': text, 'translation': translation, 'method': method, 'phrases': cards})
+
+
 @reader.route('/text/word')
 def word():
     surface = (request.args.get('w') or '')[:80]
@@ -294,13 +406,7 @@ def word():
     if lemmas:
         for entry in Word.query.filter(db.func.lower(Word.term).in_(lemmas)):
             found.setdefault(entry.term.lower(), entry)
-    saved = set()
-    if current_user.is_authenticated and found:
-        saved = {
-            word_id for (word_id,) in db.session.query(UserWord.word_id).filter(
-                UserWord.user_id == current_user.id,
-                UserWord.word_id.in_([entry.id for entry in found.values()]))
-        }
+    saved = _saved(found.values())
 
     readings, seen = [], set()
     for reading in result['readings']:
@@ -357,5 +463,7 @@ def word():
             transcription.transcribe(result['word'], 'verb' if infinitive else None))
         if sound and get_locale() != 'uk':
             sound['cyrillic'] = None                   # Ukrainian letters for Ukrainian readers
-    return jsonify({'word': result['word'], 'transcription': sound,
+    chunks, focus = phrases.around(request.args)
+    return jsonify({'word': result['word'], 'transcription': sound, 'focus': focus,
+                    'phrases': _phrase_cards(_expressions().find(chunks, focus)),
                     'readings': readings, 'groups': groups})

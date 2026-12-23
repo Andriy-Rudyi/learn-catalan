@@ -35,6 +35,7 @@ MAX_TEXT = 2000           # characters per request
 CACHE_SECONDS = 300       # dictionary and bundled memory
 MEMORY_SECONDS = 60       # approved sentences from the database
 SIMILAR_RATIO = 0.6       # how close a memory sentence must be to be offered
+MAX_PHRASE = 12           # tokens of a fixed expression
 LEVEL_RANK = {'A1': 0, 'A2': 1, 'B1': 2, 'B2': 3, 'C1': 4}
 
 Pair = namedtuple('Pair', 'source target origin')
@@ -54,17 +55,19 @@ ARTICLES = {
            'un': 'a', 'una': 'a', 'uns': 'some', 'unes': 'some'},
     'fr': {'el': 'le', 'la': 'la', 'els': 'les', 'les': 'les', "l'": "l'", 'lo': 'le',
            'un': 'un', 'una': 'une', 'uns': 'des', 'unes': 'des'},
+    'es': {'el': 'el', 'la': 'la', 'els': 'los', 'les': 'las', "l'": 'el', 'lo': 'lo',
+           'un': 'un', 'una': 'una', 'uns': 'unos', 'unes': 'unas'},
 }
 CONTRACTIONS = {
-    'al': {'uk': 'до', 'en': 'to the', 'fr': 'au'},
-    'als': {'uk': 'до', 'en': 'to the', 'fr': 'aux'},
-    'del': {'uk': 'з', 'en': 'of the', 'fr': 'du'},
-    'dels': {'uk': 'з', 'en': 'of the', 'fr': 'des'},
-    'pel': {'uk': 'через', 'en': 'through the', 'fr': 'par le'},
-    'pels': {'uk': 'через', 'en': 'through the', 'fr': 'par les'},
-    "d'": {'uk': 'з', 'en': 'of', 'fr': "d'"},
-    'de': {'uk': 'з', 'en': 'of', 'fr': 'de'},
-    'a': {'uk': 'до', 'en': 'to', 'fr': 'à'},
+    'al': {'uk': 'до', 'en': 'to the', 'fr': 'au', 'es': 'al'},
+    'als': {'uk': 'до', 'en': 'to the', 'fr': 'aux', 'es': 'a los'},
+    'del': {'uk': 'з', 'en': 'of the', 'fr': 'du', 'es': 'del'},
+    'dels': {'uk': 'з', 'en': 'of the', 'fr': 'des', 'es': 'de los'},
+    'pel': {'uk': 'через', 'en': 'through the', 'fr': 'par le', 'es': 'por el'},
+    'pels': {'uk': 'через', 'en': 'through the', 'fr': 'par les', 'es': 'por los'},
+    "d'": {'uk': 'з', 'en': 'of', 'fr': "d'", 'es': 'de'},
+    'de': {'uk': 'з', 'en': 'of', 'fr': 'de', 'es': 'de'},
+    'a': {'uk': 'до', 'en': 'to', 'fr': 'à', 'es': 'a'},
 }
 # "va obrir", "ha obert": the auxiliary goes, the verb says what tense it is.
 PAST_AUXILIARIES = {'vaig', 'vas', 'vares', 'va', 'vam', 'vàrem', 'vau', 'vàreu', 'van', 'varen'}
@@ -346,7 +349,7 @@ def _from_catalan(sentence, target, known):
             continue
         # The longest fixed expression of the dictionary starting here.
         matched = None
-        for length in range(min(5, len(tokens) - i), 1, -1):
+        for length in range(min(MAX_PHRASE, len(tokens) - i), 1, -1):
             span = tokens[i:i + length]
             if any(t['punct'] for t in span):
                 continue
@@ -575,6 +578,46 @@ def translate(text, source, target):
                 item['similar'] = {'source': close.source, 'target': close.target}
         result.append(item)
     return {'source': source, 'target': target, 'sentences': result}
+
+
+GLOSS_LANGUAGES = tuple(sorted(ARTICLES))
+
+
+def gloss_lemmas(text, known):
+    """The dictionary words a gloss of the Catalan *text* may need, in lower
+    case; *known* tells whether a lemma is a word of the dictionary."""
+    from flaskblog.reader import morphology
+    lemmas, previous = set(), ''
+    for token in _tokens(text):
+        if token['punct']:
+            continue
+        low = token['text'].lower().replace('’', "'")
+        lemmas.add(CLITICS.get(low, low))
+        if low not in ARTICLES['fr'] and low not in CONTRACTIONS:
+            lemmas.update(lemma.lower() for lemma, _kind, _slot
+                          in morphology.readings(token['text'], previous, known=known))
+        previous = token['text']
+    return lemmas
+
+
+def _expression_key(text):
+    """The words of an expression as _from_catalan cuts them; it may end in
+    the "d'" of the next word ("arran d'")."""
+    text, last = text.rsplit(' ', 1) if text.endswith(tuple(APOSTROPHES)) else (text, '')
+    return tuple(normalise(token['text']) for token in _tokens(text)) + tuple(normalise(last).split())
+
+
+def gloss(text, target, translations, expressions=()):
+    """The Catalan *text* word by word in *target*, for a few words of a
+    book, without the whole dictionary in memory: *translations* is {term in
+    lower case: its translation}, *expressions* [(as in the text, term)].
+    Returns (the line, how many words got a translation)."""
+    words = {term: (_first_meaning(full, target), full, None) for term, full in translations.items()}
+    known = {target: {'words': words},
+             'phrases': {_expression_key(found): term.lower() for found, term in expressions}}
+    tokens = _from_catalan(text, target, known)
+    done = sum(1 for token in tokens if 'full' in token and token['gloss'])
+    return _capitalise(text, _join(tokens)), done
 
 
 def propose(source, target, source_text, target_text, user, approved):
