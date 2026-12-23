@@ -587,11 +587,19 @@ dictionary when the selection is an expression, from the translator's
 memory when people have translated exactly that text, otherwise word by
 word with the translator's engine, with the expressions kept whole and
 listed below. Word by word is marked as approximate: verbs stay in the
-infinitive. Nothing is sent to an outside service. The reading section, the
+infinitive. None of this is sent to an outside service. The reading section, the
 translator and the `/text` and reading pages of the other languages do the
 same; those languages use their section's dictionary
 (`flaskblog/langsites/phrases.py`), in the interface language when it has at
 least 60% of the words, otherwise in the language that has the most.
+
+Under a word-by-word translation there is a button for a better one by an AI
+model (`/text/phrase/ai`, `flaskblog/reader/ai.py`), for people who have
+added an AI key of their own (`/account/ai-keys`): their keys are tried in
+turn, at most 10 requests a minute, and the selection goes out with up to 8
+words on each side, only when the button is pressed. The site's own
+`GEMINI_API_KEY` is never used for it. Without a login or a key the panel
+links to where to get one.
 
 The text and its history stay in the visitor's browser. The page asks the
 server one word at a time (`/text/word?w=&prev=&before=&after=`; the last
@@ -973,7 +981,9 @@ add them again), and shown only by its last 4 characters. Photos are then
 read with the person's keys first, in the order added, up to
 `OWN_KEY_PHOTOS_PER_DAY` (200) a day; when they all fail (refused, out of
 credit, busy), the site's key reads it if the person is within its daily
-limit, and the page says what went wrong with their key. Only the listed
+limit, and the page says what went wrong with their key. The same keys translate
+passages selected while reading (see “Text page”); there the site's key is
+not used. Only the listed
 providers at their own addresses can be called: no address comes from the
 user.
 

@@ -645,7 +645,8 @@ class UserNote(db.Model):
 
 class UserAIKey(db.Model):
     """Someone's own API key for an AI provider (flaskblog/ai_keys): their
-    photos of notes are read with it, before the site's own key. The key is
+    photos of notes are read with it, before the site's own key, and the
+    passages they select in a text translated. The key is
     kept encrypted (``providers.seal``); only its last characters are shown."""
 
     id = db.Column(db.Integer, primary_key=True)

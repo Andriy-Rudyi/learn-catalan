@@ -12,7 +12,7 @@ from flaskblog.api.routes import RateLimiter, client_ip
 from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.models import TranslationMemory, UserWord, Word
-from flaskblog.reader import morphology, phrases, works
+from flaskblog.reader import ai, morphology, phrases, works
 from flaskblog.translator import engine
 from flaskblog.vocabulary import apertium, service as vocabulary, transcription
 from flaskblog.vocabulary.constants import part_of_speech_label
@@ -23,9 +23,12 @@ reader = Blueprint('reader', __name__)
 MAX_TEXT = 20000      # characters the page accepts
 MAX_PHRASE = 300      # characters of a selection to translate
 PHRASES_PER_MINUTE = 60
+AI_PER_MINUTE = 10
+_AI_SOURCES = ('ca', 'uk', 'en', 'es', 'fr', 'de')
 TERMS_SECONDS = 300   # how long the list of dictionary words is reused
 
 _limiter = RateLimiter()
+_ai_limiter = RateLimiter()
 
 
 @reader.app_template_global('work_published')
@@ -35,7 +38,7 @@ def work_published(work):
 
 
 # The word panel's answers serve the /text page, the reading section and the translator.
-_PANEL_ENDPOINTS = ('reader.word', 'reader.phrase')
+_PANEL_ENDPOINTS = ('reader.word', 'reader.phrase', 'reader.phrase_ai')
 
 
 @reader.before_request
@@ -183,6 +186,10 @@ def panel_strings():
         'memory': _('Переклад людини'),
         'words': _('Слово за словом – приблизно'),
         'phraseNothing': _('Не вдалося перекласти цей уривок.'),
+        'aiAsk': _('Точніший переклад (ШІ)'),
+        'aiWait': _('Перекладаю…'),
+        'aiBy': _('Переклад ШІ: {name}. Можливі помилки.'),
+        'aiError': _('Не вдалося отримати переклад. Спробуйте ще раз.'),
         'phraseMax': MAX_PHRASE,
         'phraseTooLong': _('Виділіть коротший уривок: до {count} знаків.', count=MAX_PHRASE),
         'restore': _('Повернутися сюди'),
@@ -377,6 +384,60 @@ def phrase():
     if translation is None:
         translation, method = _gloss(text, target, chunks, found), 'words'
     return jsonify({'text': text, 'translation': translation, 'method': method, 'phrases': cards})
+
+
+@reader.app_template_global('ai_translation')
+def ai_translation(source='ca'):
+    """What the panel needs to offer a selection's translation by AI: the
+    address to ask, or where to get what is missing (a login, a key)."""
+    if not current_user.is_authenticated:
+        return {'link': url_for('users.login', next=request.path),
+                'linkText': _('Увійдіть, щоб перекладати точніше за допомогою ШІ')}
+    if not current_user.ai_keys:
+        return {'link': url_for('ai_keys.settings', next=request.path),
+                'linkText': _('Додайте свій ключ ШІ, щоб перекладати точніше')}
+    return {'url': url_for('reader.phrase_ai'), 'source': source,
+            'note': _('Виділене і слова поруч надсилаються вашим ключем: {names}.',
+                      names=', '.join(ai.providers.PROVIDERS.get(key.provider, {}).get('name', key.provider)
+                                      for key in current_user.ai_keys))}
+
+
+@reader.route('/text/phrase/ai', methods=['POST'])
+def phrase_ai():
+    """A selection translated with the visitor's own AI key (reader/ai.py),
+    for every language's texts.
+
+    JSON only: another site cannot send it with the visitor's cookie, and a
+    page left open for a chapter has no form token to grow old."""
+    from flaskblog.ai_keys.routes import problem_text
+
+    if not request.is_json:
+        abort(415)
+    if not current_user.is_authenticated:
+        abort(401)
+    data = request.get_json(silent=True)
+    data = data if isinstance(data, dict) else {}
+    text, before, after = (' '.join(str(data.get(name) or '').split()) for name in ('text', 'before', 'after'))
+    source = data.get('source')
+    if not text or len(text) > MAX_PHRASE or source not in _AI_SOURCES:
+        abort(400)
+    keys = list(current_user.ai_keys)
+    if not keys:
+        return jsonify({'error': _('Додайте свій ключ ШІ, щоб перекладати точніше')}), 403
+    allowed, _wait = _ai_limiter.allow(current_user.id, AI_PER_MINUTE)
+    if not allowed:
+        return jsonify({'error': _('Забагато запитів. Зачекайте хвилину.')}), 429
+    target = get_locale()
+    if target == source:
+        target = 'en' if source in ('ca', 'uk') else 'uk'
+    translation, key, failures = ai.translate(text, before, after, source, target, keys)
+    # Before the commit: it would read the keys anew for their names.
+    problems = ' '.join(problem_text(reason, failed) for failed, reason in failures)
+    name = ai.providers.PROVIDERS[key.provider]['name'] if key is not None else None
+    db.session.commit()
+    if translation is None:
+        return jsonify({'error': problems or _('Не вдалося отримати переклад. Спробуйте ще раз.')}), 502
+    return jsonify({'translation': translation, 'name': name})
 
 
 @reader.route('/text/word')
