@@ -1,0 +1,5 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // The Mini App, made by scripts/build_languages_game.py.
+  "static": { "source": "dist" }
+}

@@ -1,0 +1,43 @@
+# Publish the games of the bot @languages_game on Telegram Serverless, run by
+# hand (languages_game/, described in README.md).
+#
+# Needs the repository secret LANGUAGES_GAME_TOKEN (Settings → Secrets and
+# variables → Actions): in @BotFather → the bot → Serverless → CLI Access →
+# Access token. It is not the bot's API token.
+name: Languages Game
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: languages-game
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: languages_game
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build and test
+        run: npm test
+      - name: Publish
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.LANGUAGES_GAME_TOKEN }}
+        run: |
+          if [ -z "$TGCLOUD_TOKEN" ]; then
+            echo "::error::The secret LANGUAGES_GAME_TOKEN is not set (see the top of this workflow)."
+            exit 1
+          fi
+          mkdir -p .tgcloud
+          npx tgcloud fetch         # a fresh checkout does not know what is published
+          npx tgcloud push
+          npx tgcloud webhook sync  # messages to the bot come to handlers/
+          npx tgcloud run tasks/profile

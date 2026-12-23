@@ -161,6 +161,7 @@ learn-catalan/
 │   ├── tests/             # Test suite
 │   ├── templates/         # Jinja templates
 │   └── static/            # CSS and assets
+├── languages_game/         # The bot @languages_game, on Telegram Serverless (see below)
 ├── migrations/             # Database migrations
 ├── run.py                 # Application entry point
 ├── requirements.txt       # Python dependencies
@@ -1006,8 +1007,9 @@ look (same templates' markup and CSS classes, the same word panel,
   with tips, phrases and examples written for this site.
   English grammar goes from A1 to B2 (19 lessons, up to reported speech, the
   third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
-  point out the mistakes to watch for from each language. The texts and
-  examples are written for this site.
+  point out the mistakes to watch for from each language. Every lesson has
+  two or three exercises, the same in the three languages but for their
+  instructions. The texts, examples and exercises are written for this site.
   English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
@@ -1460,6 +1462,52 @@ Google takes its address. In Google Cloud the site's two addresses are
 used. Inside Telegram's Mini App the Google button is not shown: Google does
 not sign in from an app's built-in browser. Both logins share
 `flaskblog/users/oidc.py` (the providers' keys, a free username).
+
+## Languages Game
+
+A second bot, @languages_game, is a Mini App of short Catalan games
+(`languages_game/`). It does not run on this site: its pages, its small
+server part and the players' progress live on
+[Telegram Serverless](https://core.telegram.org/bots/serverless), so it works
+whatever happens to the site or the laptop.
+
+The menu puts the **word of the day** first (five letters, six tries, the same
+word for everyone, accents aside, a translation as a hint, a result to share
+as coloured squares); under it are **El or la?** (the gender of nouns, 60
+seconds) and **Build the sentence** (five sentences, the first word given),
+both at the level the player chooses. Any game counts for the days in a row.
+The page is in Ukrainian, English, Spanish and French, by the player's
+Telegram as in the Mini App above.
+
+- `app/` is the page, plain JavaScript modules without a framework: `logic.js`
+  has the rules, `strings.js` every text, one file for each game.
+- `tgcloud/` runs on Telegram: `handlers/message.js` answers /start,
+  `endpoints/sync.js` keeps each player's progress, `tasks/profile.js` sets the
+  bot's descriptions (texts in `lib/texts.js`). `lib/progress.js` says what
+  progress is and how two copies of it (two phones) go together; the build
+  copies it next to the page, which uses it too.
+- `scripts/build_languages_game.py` makes `dist/`: the page and the words, taken
+  from the site's dictionary. `data/daily_words.txt` is the order of the daily
+  words: **add new ones at the end only**, or everyone's words change.
+  `data/nouns_left_out.txt` lists the nouns not asked (both genders right,
+  plurals). Sentences are chosen by rules that leave out words that could stand
+  elsewhere; now and then another order may still be right, so the game says
+  that its example differs, not that the player is wrong.
+- Spanish comes from Apertium (GPL-2.0, credited on the menu) and
+  `data/spanish_extra.csv`; there are no Spanish examples, so in Spanish the
+  sentences have no translation.
+
+Try it on a computer: `cd languages_game && npm ci && npm run build`, then
+`python3 -m http.server -d dist`; outside Telegram the progress stays in the
+browser. `npm test` builds it and runs the tests of the rules and of the
+server part.
+
+**Publishing.** Once: in @BotFather → the bot → Serverless, turn it on, and put
+CLI Access → Access token into the repository secret `LANGUAGES_GAME_TOKEN`.
+Then Actions → "Languages Game" → Run workflow, after every change. The first
+run prints the address (`Static: https://app….tgcloud.ai/`): set it in
+@BotFather as the bot's Main Mini App, which the Play button opens. What is in
+the repository replaces changes made in @BotFather's own editor.
 
 ## Security
 

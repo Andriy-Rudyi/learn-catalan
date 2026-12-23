@@ -1,0 +1,39 @@
+# Nouns the game "El or la?" does not ask, one per line.
+# Both genders are right, or the other gender is another common word:
+mar
+son
+fi
+clau
+llum
+pols
+vall
+còlera
+terra
+part
+pudor
+cava
+capital
+policia
+guàrdia
+# Plural (els, les):
+deures
+diners
+panellets
+pantalons
+postres
+rebaixes
+tisores
+vacances
+noces
+modals
+# Holidays and periods, not everyday nouns with an article:
+Diada
+Nadal
+Renaixença
+# Not for a game:
+puta
+meuca
+bagassa
+moro
+lascívia
+luxúria
