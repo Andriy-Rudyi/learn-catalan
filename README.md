@@ -1024,7 +1024,7 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English grammar goes from A1 to B2 (19 lessons, up to reported speech, the
+  English grammar goes from A1 to B2 (37 lessons, 24 of them A1, up to reported speech, the
   third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
   point out the mistakes to watch for from each language. Every lesson has
   two or three exercises, the same in the three languages but for their
