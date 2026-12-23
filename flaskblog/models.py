@@ -21,6 +21,10 @@ class MyAdminIndexView(AdminIndexView):
     def is_accessible(self):
         return is_admin()
 
+# The confirmation date of the accounts made before email confirmation:
+# their address was accepted as typed (the migration that added the column).
+EMAIL_ACCEPTED = datetime(1970, 1, 1)
+
 # An account made with Telegram has no email: it gets tg<id>@ this reserved
 # domain (RFC 2606) until its owner gives one.
 TELEGRAM_EMAIL_DOMAIN = 'telegram.invalid'
@@ -36,6 +40,11 @@ class User(db.Model, UserMixin):
     telegram_id = db.Column(db.BigInteger, unique=True, index=True)
     # Set when the account logs in with Google (flaskblog/users/google_login.py).
     google_id = db.Column(db.String(255), unique=True, index=True)
+    # When the email was confirmed by the link in a letter (EMAIL_CONFIRMATION);
+    # accounts older than that get EMAIL_ACCEPTED. An address typed on the
+    # account page waits in email_pending until its link is opened.
+    email_confirmed_at = db.Column(db.DateTime, nullable=True)
+    email_pending = db.Column(db.String(120), nullable=True)
     posts = db.relationship('Post', backref='author', lazy=True, cascade="all, delete-orphan")
     comments = db.relationship('Comment', backref='author', lazy=True, cascade="all, delete-orphan")
     saved_words = db.relationship('UserWord', backref='owner', lazy=True, cascade="all, delete-orphan")

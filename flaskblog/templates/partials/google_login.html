@@ -53,12 +53,21 @@
         ux_mode: 'popup', auto_select: false, itp_support: true
       });
       var place = box.querySelector('[data-google-button]');
-      // White on both themes: the black one was hard to see on the dark card.
-      google.accounts.id.renderButton(place, {
-        type: 'standard', size: 'large', shape: 'pill', text: box.dataset.text,
-        theme: 'outline', locale: box.dataset.lang,
-        width: Math.max(200, Math.min(400, place.offsetWidth || 320))
-      });
+      // The contrary of the page: dark on the light theme, white on the
+      // dark one (a white button was hard to see on white, a dark one on
+      // the dark card), drawn again when the theme changes.
+      function draw() {
+        var dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        place.innerHTML = '';
+        google.accounts.id.renderButton(place, {
+          type: 'standard', size: 'large', shape: 'pill', text: box.dataset.text,
+          theme: dark ? 'outline' : 'filled_black', locale: box.dataset.lang,
+          width: Math.max(200, Math.min(400, place.offsetWidth || 320))
+        });
+      }
+      draw();
+      new MutationObserver(draw).observe(document.documentElement,
+                                         {attributes: true, attributeFilter: ['data-bs-theme']});
     };
     script.onerror = function () { show(box.dataset.failed + ' (gsi/client)'); };
     document.head.appendChild(script);
