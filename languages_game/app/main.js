@@ -104,7 +104,7 @@ function home() {
       select('language', Object.keys(LANGUAGE_NAMES), data.language, (code) => LANGUAGE_NAMES[code], 'lang')),
     telegram ? '' : streakLine(),
     el('label', { class: 'list learn' }, el('span', {}, t('learn')),
-      select('learn', Object.keys(LEARNED).filter((code) => code !== data.language), data.code, languageName, 'learn')),
+      select('learn', Object.keys(LEARNED), data.code, languageName, 'learn')),
     dailyCard(),
     el('div', { class: 'levels', role: 'group', 'aria-label': t('level') }, ...Object.entries(LEVELS).map(([number, range]) =>
       el('button', {
