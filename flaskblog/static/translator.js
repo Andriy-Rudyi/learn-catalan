@@ -187,6 +187,43 @@
     }).then(function (found) { return found.sentences; });
   }
 
+  // -- set phrases: engine.py's normalise, _set_phrases and _dressed, for an answer at once ------
+  var phrases = null;
+
+  function phraseKey(text) {
+    return text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}_\s'·-]/gu, ' ')
+      .trim().replace(/\s+/g, ' ');
+  }
+
+  function phraseBook(source, target) {
+    var name = source + '-' + target;
+    phrases = phrases || {};
+    if (!phrases[name]) {
+      phrases[name] = new Map();
+      config.phrases.forEach(function (row) {
+        row[source].forEach(function (wording) {
+          var key = phraseKey(wording);
+          if (!phrases[name].has(key)) { phrases[name].set(key, row[target][0]); }
+        });
+      });
+    }
+    return phrases[name];
+  }
+
+  function setPhrase(sentence, source, target) {
+    var text = phraseBook(source, target).get(phraseKey(sentence));
+    if (!text) { return null; }
+    var ending = /\s*([.!?…]*)\s*$/.exec(sentence)[1];
+    if (target === 'fr' && /^[!?]/.test(ending)) { ending = '\u00a0' + ending; }
+    var first = sentence.replace(/^[«"(¡¿ ]+/, '').charAt(0);
+    if (/\p{Lu}/u.test(first)) {
+      text = text.charAt(0).toUpperCase() + text.slice(1);
+    } else if (/\p{Ll}/u.test(first) && !/^I\b/.test(text)) {
+      text = text.charAt(0).toLowerCase() + text.slice(1);
+    }
+    return { source: sentence, target: text + ending, method: 'memory', origin: 'phrases' };
+  }
+
   function run(text, source, target, remember) {
     text = (text || '').trim();
     if (!text) {
@@ -203,11 +240,14 @@
       target: target,
       other: source === 'ca' ? target : source,
       breaks: parts.breaks,
-      sentences: parts.map(function (part) { return { source: part, target: '', method: null }; })
+      sentences: parts.map(function (part) {
+        return setPhrase(part, source, target) || { source: part, target: '', method: null };
+      })
     };
     last = data;
     els.result.hidden = false;
     show(data);
+    finish(data);          // nothing but set phrases: done
 
     var usable = model.supported && !failed[name];
     var here = usable && model.ready(name);
@@ -240,7 +280,7 @@
       finish(data);
     }).catch(function (error) {
       // With the model at work the page can do without the server.
-      if (job !== current || !words) { return; }
+      if (job !== current || !words || data.sentences.every(function (s) { return s.method; })) { return; }
       els.sentences.textContent = '';
       els.sentences.appendChild(el('p', 'text-danger mb-0', error.message === '429' ? S.tooMany : S.error));
     });
