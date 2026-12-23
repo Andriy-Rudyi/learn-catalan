@@ -1,10 +1,15 @@
 /* /translator: Catalan <-> Ukrainian, English, French (flaskblog/translator).
  *
+ * Every sentence is asked for twice at once: the server knows the ones people
+ * have translated, the set phrases and the dictionary; the neural model
+ * (translator-model.js) translates the others here, in the browser. Until the
+ * model is there, or where it cannot run, the server gives them word by word.
+ *
  * The Catalan side (the text or its translation) is put in #reader-text,
- * where reader.js makes every word clickable. A sentence that came out word
- * by word can be corrected; the correction goes to the translation memory.
- * Everything from the server goes on the page with textContent, never as
- * HTML. The last translations stay in this browser (localStorage).
+ * where reader.js makes every word clickable. A sentence nobody has
+ * translated can be corrected; the correction goes to the translation memory.
+ * Everything goes on the page with textContent, never as HTML. The last
+ * translations stay in this browser (localStorage).
  */
 (function () {
   'use strict';
@@ -29,11 +34,15 @@
     catalan: document.getElementById('reader-text'),
     copy: document.getElementById('translator-copy'),
     sayResult: document.getElementById('translator-say-result'),
+    model: document.getElementById('translator-model'),
     historyBox: document.getElementById('translator-history-box'),
     history: document.getElementById('translator-history'),
     historyClear: document.getElementById('translator-history-clear')
   };
   var last = null;
+  var current = 0;       // the translation being shown: older ones stop
+  var failed = {};       // pair -> its model could not be loaded
+  var model = window.LangWaveModel(Object.assign({ onProgress: showProgress }, config.model));
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -54,6 +63,7 @@
       }
     }
     updateSay();
+    prepare();
   }
 
   function updateSay() {
@@ -72,13 +82,110 @@
     els.target.value = source;
     if (last && last.translation) { els.text.value = last.translation; }
     updateSay();
+    prepare();
   });
+
+  // -- the model ----------------------------------------------------------------------------------
+  function pair() { return els.source.value + '-' + els.target.value; }
+
+  function megabytes(name) { return Math.round(model.bytes(name) / 1e6); }
+
+  function box(name, text, button, act) {
+    els.model.textContent = '';
+    els.model.hidden = false;
+    els.model.setAttribute('data-pair', name);
+    els.model.appendChild(el('p', 'mb-2', text));
+    if (button) {
+      var node = el('button', 'btn btn-sm btn-info', button);
+      node.type = 'button';
+      node.addEventListener('click', act);
+      els.model.appendChild(node);
+    }
+  }
+
+  function showProgress(name, progress) {
+    if (name !== pair() || els.model.hidden) { return; }
+    var bar = els.model.querySelector('progress');
+    if (!bar) {
+      box(name, S.modelLoading.replace('{size}', megabytes(name)));
+      bar = el('progress', 'translator-progress');
+      bar.setAttribute('aria-label', S.modelLoading.replace('{size}', megabytes(name)));
+      els.model.appendChild(bar);
+    }
+    bar.max = progress.total;
+    bar.value = progress.loaded;
+  }
+
+  function startModel(name) {
+    delete failed[name];
+    if (els.model.getAttribute('data-pair') !== name || !els.model.querySelector('progress')) {
+      els.model.textContent = '';
+      els.model.hidden = false;
+      showProgress(name, { loaded: 0, total: model.bytes(name) });
+    }
+    return model.load(name).then(function () {
+      if (name === pair()) { els.model.hidden = true; }
+    }, function (error) {
+      failed[name] = true;
+      if (name === pair()) {
+        box(name, S.modelFailed, S.modelRetry, function () { startModel(name).then(again, function () {}); });
+      }
+      throw error;
+    });
+  }
+
+  // The text on the page once more, with the model that has just come.
+  function again() {
+    if (last && last.source + '-' + last.target === pair()) { translateHere(last, current); }
+  }
+
+  function offer(name) {
+    box(name, S.modelOffer.replace('{size}', megabytes(name)), S.modelStart, function () {
+      startModel(name).then(again, function () {});
+    });
+  }
+
+  // For the pair just chosen: a model already downloaded is made ready
+  // before it is needed; where it is better to ask first, the offer is shown.
+  function prepare() {
+    var name = pair();
+    els.model.hidden = true;
+    if (!model.supported || failed[name] || model.ready(name)) { return; }
+    model.kept(name).then(function (kept) {
+      if (name !== pair() || model.ready(name)) { return; }
+      if (kept && !model.crashed) {
+        model.load(name).catch(function () { failed[name] = true; });
+      } else if (model.shy) {
+        offer(name);
+      }
+    });
+  }
 
   // -- translating -------------------------------------------------------------------------------
   els.form.addEventListener('submit', function (event) {
     event.preventDefault();
     run(els.text.value, els.source.value, els.target.value, true);
   });
+  els.text.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      run(els.text.value, els.source.value, els.target.value, true);
+    }
+  });
+
+  // What the server knows about these sentences; *words*: the rest word by word.
+  function ask(sentences, data, words) {
+    return fetch(config.runUrl, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ text: sentences.join('\n'), sentences: sentences, source: data.source,
+                             target: data.target, words: words })
+    }).then(function (response) {
+      if (!response.ok) { throw new Error(String(response.status)); }
+      return response.json();
+    }).then(function (found) { return found.sentences; });
+  }
 
   function run(text, source, target, remember) {
     text = (text || '').trim();
@@ -86,52 +193,115 @@
       els.text.focus();
       return;
     }
+    var name = source + '-' + target;
+    var job = ++current;
+    var parts = window.LangWaveModel.sentences(text);
+    var data = {
+      text: text,
+      remember: remember,
+      source: source,
+      target: target,
+      other: source === 'ca' ? target : source,
+      breaks: parts.breaks,
+      sentences: parts.map(function (part) { return { source: part, target: '', method: null }; })
+    };
+    last = data;
     els.result.hidden = false;
-    els.sentences.textContent = '';
-    els.catalan.hidden = true;
-    els.sentences.appendChild(el('p', 'text-muted mb-0', '…'));
-    fetch(config.runUrl, {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ text: text, source: source, target: target })
-    })
-      .then(function (response) {
-        if (response.status === 429) { throw new Error('429'); }
-        if (!response.ok) { throw new Error(String(response.status)); }
-        return response.json();
-      })
-      .then(function (data) {
-        show(data);
-        if (remember) { remember_(text, data); }
-      })
-      .catch(function (error) {
-        els.sentences.textContent = '';
-        els.sentences.appendChild(el('p', 'text-danger mb-0', error.message === '429' ? S.tooMany : S.error));
+    show(data);
+
+    var usable = model.supported && !failed[name];
+    var here = usable && model.ready(name);
+    if (usable && !here) {
+      model.kept(name).then(function (kept) {
+        if (job !== current) { return; }
+        if (kept ? !model.crashed : !model.shy) {
+          startModel(name).then(function () { translateHere(data, job); }, function () {});
+        } else {
+          offer(name);
+        }
       });
+    }
+    server(data, job, !here);
+    if (here) { translateHere(data, job); }
+  }
+
+  function server(data, job, words) {
+    return ask(data.sentences.map(function (s) { return s.source; }), data, words).then(function (found) {
+      if (job !== current) { return; }
+      found.forEach(function (sentence, index) {
+        var mine = data.sentences[index];
+        if (mine.method === 'model' && sentence.method !== 'memory' && sentence.method !== 'dictionary') {
+          mine.similar = sentence.similar;
+        } else if (sentence.method || !mine.method) {
+          data.sentences[index] = sentence;
+        }
+        redraw(data, index);
+      });
+      finish(data);
+    }).catch(function (error) {
+      // With the model at work the page can do without the server.
+      if (job !== current || !words) { return; }
+      els.sentences.textContent = '';
+      els.sentences.appendChild(el('p', 'text-danger mb-0', error.message === '429' ? S.tooMany : S.error));
+    });
+  }
+
+  // The sentences nobody has translated, one after another, each shown at once.
+  function translateHere(data, job) {
+    var name = data.source + '-' + data.target;
+    var index = -1;
+    function next() {
+      index += 1;
+      if (job !== current) { return null; }
+      if (index >= data.sentences.length) {
+        finish(data);
+        return null;
+      }
+      var sentence = data.sentences[index];
+      if (sentence.method === 'memory' || sentence.method === 'dictionary') { return next(); }
+      return model.translate(name, sentence.source).then(function (text) {
+        var now = data.sentences[index];
+        if (job !== current || now.method === 'memory' || now.method === 'dictionary') { return next(); }
+        data.sentences[index] = { source: now.source, target: text, method: 'model', similar: now.similar };
+        redraw(data, index);
+        return next();
+      });
+    }
+    return Promise.resolve(next()).catch(function () {
+      failed[name] = true;
+      return job === current ? server(data, job, true) : null;
+    });
+  }
+
+  function redraw(data, index) {
+    if (els.sentences.children.length !== data.sentences.length) {
+      show(data);          // the message of a failed request stood there
+      return;
+    }
+    els.sentences.replaceChild(sentenceCard(data.sentences[index], data), els.sentences.children[index]);
   }
 
   function translationOf(data) {
-    return data.sentences.map(function (s) { return s.target; }).join(' ');
+    return data.sentences.map(function (s, index) {
+      return s.target + (data.breaks[index] ? '\n' : ' ');
+    }).join('').trim();
   }
 
   function show(data) {
-    var translation = translationOf(data);
-    last = {
-      source: data.source,
-      target: data.target,
-      other: data.source === 'ca' ? data.target : data.source,
-      translation: translation
-    };
     els.sentences.textContent = '';
     data.sentences.forEach(function (sentence) { els.sentences.appendChild(sentenceCard(sentence, data)); });
+    els.catalan.hidden = true;
+    els.sayResult.hidden = true;
+  }
 
-    // The Catalan side, clickable word by word.
-    var catalan = data.source === 'ca'
-      ? data.sentences.map(function (s) { return s.source; })
-      : data.sentences.map(function (s) { return s.target; });
+  // What needs the whole translation: the Catalan side, clickable word by
+  // word, and the buttons.
+  function finish(data) {
+    if (!data.sentences.every(function (s) { return s.method; })) { return; }
+    data.translation = translationOf(data);
+    var lines = data.sentences.map(function (s) { return data.source === 'ca' ? s.source : s.target; });
     els.catalan.textContent = '';
-    catalan.forEach(function (line) {
+    lines.forEach(function (line) {
       var p = el('p', 'translator-catalan-line');
       p.setAttribute('data-words', '');
       p.textContent = line;
@@ -142,51 +312,91 @@
 
     var targetCatalan = data.target === 'ca';
     els.sayResult.hidden = !targetCatalan;
-    els.sayResult.setAttribute('data-say', targetCatalan ? translation : '');
+    els.sayResult.setAttribute('data-say', targetCatalan ? data.translation : '');
+    if (data.remember) { remember_(data.text, data); }
+  }
+
+  function badge(sentence) {
+    if (!sentence.method) { return null; }
+    if (sentence.method === 'memory') {
+      return el('span', 'translator-badge is-memory', sentence.origin === 'phrases' ? S.phrases : S.memory);
+    }
+    if (sentence.method === 'dictionary') { return el('span', 'translator-badge is-memory', S.dictionary); }
+    if (sentence.method === 'model') { return el('span', 'translator-badge is-model', S.model); }
+    return el('span', 'translator-badge is-words', S.words);
+  }
+
+  // Word by word: unknown words marked, each gloss with its dictionary meaning.
+  function glossLine(sentence, data, className) {
+    var line = el('div', className);
+    line.setAttribute('lang', data.target);
+    sentence.tokens.forEach(function (token, index) {
+      if (token.gloss === '') { return; }
+      if (index > 0 && line.childNodes.length && !token.punct) { line.appendChild(document.createTextNode(' ')); }
+      var text = token.gloss !== null && token.gloss !== undefined ? token.gloss : token.text;
+      var piece;
+      if (token.url) {
+        piece = el('a', 'translator-gloss', text);
+        piece.href = token.url;
+      } else {
+        piece = el('span', 'translator-gloss', text);
+      }
+      if (token.gloss === null || token.gloss === undefined) {
+        piece.classList.add('is-unknown');
+        piece.title = S.unknown;
+      } else if (token.full || token.form) {
+        piece.title = [token.lemma, token.form, token.full].filter(Boolean).join(' · ');
+      }
+      if (token.guess) { piece.classList.add('is-guess'); }
+      line.appendChild(piece);
+    });
+    // Capital letter as the sentence has it.
+    var first = line.firstChild;
+    if (first && sentence.target) {
+      first.textContent = sentence.target.charAt(0) + first.textContent.slice(1);
+    }
+    return line;
+  }
+
+  // Under the model's translation: how the sentence is made, on request.
+  function wordsButton(sentence, data) {
+    var button = el('button', 'btn btn-link btn-sm p-0 me-3', S.wordsShow);
+    button.type = 'button';
+    button.addEventListener('click', function () {
+      button.disabled = true;
+      ask([sentence.source], data, true).then(function (found) {
+        if (!found[0] || !found[0].tokens) { return; }
+        var line = glossLine(found[0], data, 'translator-words');
+        line.setAttribute('aria-label', S.words);
+        button.parentNode.parentNode.insertBefore(line, button.parentNode);
+        button.remove();
+      }).catch(function () { button.disabled = false; });
+    });
+    return button;
   }
 
   function sentenceCard(sentence, data) {
     var card = el('div', 'translator-sentence');
     var head = el('div', 'translator-sentence-head');
     head.appendChild(el('span', 'translator-source-text', sentence.source));
-    var badge = el('span', 'translator-badge ' + (sentence.method === 'memory' ? 'is-memory' : 'is-words'),
-                   sentence.method === 'memory' ? S.memory : S.words);
-    head.appendChild(badge);
+    var mark = badge(sentence);
+    if (mark) { head.appendChild(mark); }
     card.appendChild(head);
 
-    var line = el('div', 'translator-target-text');
-    line.setAttribute('lang', data.target);
     if (sentence.tokens) {
-      // Word by word: unknown words marked, each gloss with its dictionary meaning.
-      sentence.tokens.forEach(function (token, index) {
-        if (token.gloss === '') { return; }
-        if (index > 0 && line.childNodes.length && !token.punct) { line.appendChild(document.createTextNode(' ')); }
-        var text = token.gloss !== null && token.gloss !== undefined ? token.gloss : token.text;
-        var piece;
-        if (token.url) {
-          piece = el('a', 'translator-gloss', text);
-          piece.href = token.url;
-        } else {
-          piece = el('span', 'translator-gloss', text);
-        }
-        if (token.gloss === null || token.gloss === undefined) {
-          piece.classList.add('is-unknown');
-          piece.title = S.unknown;
-        } else if (token.full || token.form) {
-          piece.title = [token.lemma, token.form, token.full].filter(Boolean).join(' · ');
-        }
-        if (token.guess) { piece.classList.add('is-guess'); }
-        line.appendChild(piece);
-      });
-      // Capital letter as the sentence has it.
-      var first = line.firstChild;
-      if (first && sentence.target) {
-        first.textContent = sentence.target.charAt(0) + first.textContent.slice(1);
-      }
+      card.appendChild(glossLine(sentence, data, 'translator-target-text'));
     } else {
-      line.textContent = sentence.target;
+      var line = el('div', 'translator-target-text', sentence.method ? null : '…');
+      line.setAttribute('lang', data.target);
+      if (sentence.url) {
+        var word = el('a', 'translator-gloss', sentence.target);
+        word.href = sentence.url;
+        line.appendChild(word);
+      } else if (sentence.method) {
+        line.textContent = sentence.target;
+      }
+      card.appendChild(line);
     }
-    card.appendChild(line);
 
     if (sentence.similar) {
       var similar = el('div', 'translator-similar');
@@ -196,8 +406,10 @@
       similar.appendChild(el('em', null, sentence.similar.target));
       card.appendChild(similar);
     }
-    if (sentence.method !== 'memory' || sentence.origin === 'course') {
-      card.appendChild(improveBox(sentence, data));
+    if (sentence.method && sentence.origin !== 'people') {
+      var actions = improveBox(sentence, data);
+      if (sentence.method === 'model') { actions.insertBefore(wordsButton(sentence, data), actions.firstChild); }
+      card.appendChild(actions);
     }
     return card;
   }
@@ -259,7 +471,7 @@
   }
 
   els.copy.addEventListener('click', function () {
-    if (!last || !navigator.clipboard) { return; }
+    if (!last || !last.translation || !navigator.clipboard) { return; }
     navigator.clipboard.writeText(last.translation).then(function () {
       var old = els.copy.textContent;
       els.copy.textContent = S.copied;
@@ -308,6 +520,7 @@
         els.target.value = item.target;
         els.text.value = item.text;
         updateSay();
+        prepare();
         run(item.text, item.source, item.target, false);
       });
       li.appendChild(button);
@@ -322,4 +535,5 @@
 
   renderHistory();
   updateSay();
+  prepare();
 })();

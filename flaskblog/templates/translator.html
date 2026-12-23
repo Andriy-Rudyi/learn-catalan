@@ -5,7 +5,7 @@
   <div class="page-head">
     <div>
       <h1 class="mb-1">{{ _('Перекладач') }} <span class="beta-badge beta-badge-lg" title="{{ _('Нова функція: можливі неточності') }}">Beta</span></h1>
-      <p class="text-muted mb-0">{{ _('Речення, які вже переклали люди, перекладаються точно. Решта – слово за словом, як підрядник. Кожне виправлення робить перекладач кращим.') }}</p>
+      <p class="text-muted mb-0">{{ _('Перекладає речення цілком. Те, що вже переклали люди, береться з пам’яті, сталі вислови – з розмовника, решту перекладає нейромодель просто у вашому браузері. Кожне виправлення робить перекладач кращим.') }}</p>
     </div>
   </div>
 
@@ -33,6 +33,8 @@
           <span class="small text-muted ms-auto" id="translator-count">0 / {{ max_text }}</span>
         </div>
       </form>
+
+      <div id="translator-model" class="alert alert-info mt-3 mb-0" role="status" hidden></div>
 
       <div id="translator-result" class="translator-result" hidden>
         <div class="reader-actions reader-toolbar">
@@ -81,9 +83,22 @@
   'loginUrl': url_for('users.login', next=url_for('translator.index')),
   'loggedIn': current_user.is_authenticated,
   'max': max_text,
+  'model': dict(models,
+                worker=url_for('static', filename='translator-worker.js'),
+                glue=url_for('static', filename='vendor/bergamot-0.4.9/bergamot-translator-worker.js'),
+                wasm=url_for('static', filename='vendor/bergamot-0.4.9/bergamot-translator-worker.wasm.gz')),
   'strings': {
     'memory': _('Переклад людини'),
     'words': _('Слово за словом – приблизно'),
+    'phrases': _('Сталий вислів'),
+    'dictionary': _('Зі словника'),
+    'model': _('Машинний переклад'),
+    'wordsShow': _('Слово за словом'),
+    'modelOffer': _('Для точного перекладу браузер має один раз завантажити модель ({size} МБ). Далі вона працює на вашому пристрої; краще вмикати через Wi-Fi.'),
+    'modelStart': _('Увімкнути точний переклад'),
+    'modelLoading': _('Готую точний переклад. Перший раз завантажується модель ({size} МБ), потім усе буде одразу.'),
+    'modelFailed': _('Не вдалося завантажити модель точного перекладу. Поки що перекладаю слово за словом.'),
+    'modelRetry': _('Спробувати ще раз'),
     'similar': _('Схоже речення в пам’яті:'),
     'unknown': _('Цього слова немає в словнику'),
     'improve': _('Запропонувати кращий переклад'),
@@ -101,5 +116,6 @@
 {% endblock content %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
+<script src="{{ url_for('static', filename='translator-model.js') }}"></script>
 <script src="{{ url_for('static', filename='translator.js') }}"></script>
 {% endblock %}
