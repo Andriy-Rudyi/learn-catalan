@@ -72,10 +72,10 @@ function dailyCard() {
     el('button', { class: 'main', onclick: () => open(daily) }, label));
 }
 
-function card(key, icon, game) {
+function card(key, tiles, game) {
   const best = progress.best[key + (progress.settings.level || 1)];
   return el('button', { class: 'card small', onclick: () => open(game) },
-    el('span', { class: `icon ${key}`, 'aria-hidden': 'true' }, icon),
+    el('span', { class: `icon ${key}`, 'aria-hidden': 'true' }, ...tiles.map((tile) => el('i', {}, tile))),
     el('span', { class: 'text' }, el('b', {}, t(key)), el('small', {}, t(`${key}About`)),
       best ? el('small', { class: 'best' }, t('best', { n: best })) : null));
 }
@@ -86,6 +86,7 @@ function home() {
   const level = progress.settings.level || 1;
   show([
     el('header', { class: 'title' },
+      el('img', { src: 'pictures/logo.png', alt: '', width: 52, height: 52 }),
       el('div', {}, el('h1', {}, 'Languages Game'), el('p', { class: 'note' }, t('tagline'))),
       el('select', {
         'aria-label': t('language'),
@@ -99,8 +100,8 @@ function home() {
         'aria-pressed': String(Number(number) === level),
         onclick: () => { choose({ level: Number(number) }); home(); },
       }, el('b', {}, range), el('small', {}, t(`level${number}`))))),
-    card('gender', 'el/la', gender),
-    card('order', '1 2 3', order),
+    card('gender', ['el', 'la'], gender),
+    card('order', ['1', '2', '3'], order),
     el('a', {
       class: 'more',
       href: 'https://t.me/langs_app',

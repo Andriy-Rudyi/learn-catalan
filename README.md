@@ -1501,7 +1501,7 @@ Telegram as in the Mini App above.
   has the rules, `strings.js` every text, one file for each game.
 - `tgcloud/` runs on Telegram: `handlers/message.js` answers /start,
   `endpoints/sync.js` keeps each player's progress, `tasks/profile.js` sets the
-  bot's descriptions (texts in `lib/texts.js`). `lib/progress.js` says what
+  bot's profile (texts in `lib/texts.js`). `lib/progress.js` says what
   progress is and how two copies of it (two phones) go together; the build
   copies it next to the page, which uses it too.
 - `scripts/build_languages_game.py` makes `dist/`: the page and the words, taken
@@ -1522,10 +1522,13 @@ server part.
 
 **Publishing.** Once: in @BotFather → the bot → Serverless, turn it on, and put
 CLI Access → Access token into the repository secret `LANGUAGES_GAME_TOKEN`.
-Then Actions → "Languages Game" → Run workflow, after every change. The first
-run prints the address (`Static: https://app….tgcloud.ai/`): set it in
-@BotFather as the bot's Main Mini App, which the Play button opens. What is in
-the repository replaces changes made in @BotFather's own editor.
+Then Actions → "Languages Game" → Run workflow, after every change. It also
+sets the avatar (`deploy/telegram/games-avatar.jpg`), the descriptions and the
+menu button. Only the picture above the description
+(`deploy/telegram/games-welcome.png`) and the Main Mini App (the "Open" button
+of the profile, the address in `tgcloud/lib/address.js`) are set by hand in
+@BotFather: the Bot API cannot. What is in the repository replaces changes made
+in @BotFather's own editor.
 
 ## Security
 
