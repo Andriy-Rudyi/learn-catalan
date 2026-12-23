@@ -51,7 +51,8 @@ page may be turned sideways or upside down in the photo: read it the right way u
      yellow"> (or green, blue, pink, orange).
    - Ticks and crosses are written as the characters ✓ and ✗; arrows as → or ←.
    - No other tags, no attributes but style, colspan and rowspan, no CSS but
-     color and background-color.
+     color and background-color. Write the HTML compactly: no indentation and
+     no line breaks between tags.
 2. "words": if the notes hold vocabulary (words or short phrases being learnt),
    list each item once, in the order of the notes: "word" as written in the
    first column (or the language being learnt), "lang" its ISO 639-1 code, and
@@ -138,6 +139,7 @@ def shrink(data):
 FALLBACK_MODELS = ('gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest',
                    'gemini-3.1-flash-lite')
 TOTAL_SECONDS = 100
+OUTPUT_TOKENS = 16000
 MODEL_SECONDS = 45
 
 
@@ -147,9 +149,13 @@ def _ask(key, model, jpeg, seconds):
     api_key = providers.unseal(key.sealed_key)
     if api_key is None:
         raise providers.ProviderError('key', 'cannot be decrypted')
-    gemini = providers.PROVIDERS[key.provider]['kind'] == providers.GEMINI
+    kind = providers.PROVIDERS[key.provider]['kind']
+    gemini = kind == providers.GEMINI
+    # A page of tables as HTML is long: Claude gets more room than its usual
+    # 8,000 tokens (the others answer up to their own limit).
     return providers.ask_json(key.provider, api_key, model, PROMPT if gemini else PROMPT + JSON_SHAPE,
-                              jpeg, SCHEMA if gemini else None, seconds)
+                              jpeg, SCHEMA if gemini else None, seconds,
+                              max_tokens=OUTPUT_TOKENS if kind == providers.ANTHROPIC else None)
 
 
 def _answer(jpeg, keys):

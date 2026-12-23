@@ -27,7 +27,10 @@
     statusbar: false,
     askBeforePasteHTML: false,
     askBeforePasteFromWord: false,
-    defaultActionOnPaste: 'insert_clear_html',
+    // Pasted from Word or a page: kept as it is, colours and tables included;
+    // the server keeps of it what a note may hold when it is saved.
+    defaultActionOnPaste: 'insert_as_html',
+    defaultActionOnPasteFromWord: 'insert_as_html',
     showCharsCounter: false,
     showWordsCounter: false,
     showXPathInStatusbar: false,
@@ -38,7 +41,10 @@
     controls: {
       paragraph: {
         list: window.Jodit.atom({p: 'Normal', h2: 'Heading 2', h3: 'Heading 3', blockquote: 'Quote'})
-      }
+      },
+      // Plain lists: the server keeps no list styles (a, i, circles).
+      ul: {list: null},
+      ol: {list: null}
     },
     colors: {text: config.colours, background: config.highlights},
     colorPickerDefaultTab: 'color',

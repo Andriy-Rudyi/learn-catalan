@@ -1035,4 +1035,5 @@ MESSAGES = {
     'Рядок заголовків': 'Fila de capçalera',
     'Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.': 'Escriu aquí. Taules, colors i títols són a la barra de dalt.',
     'Утримуйте Alt, щоб змінити розмір вільно': 'Mantén Alt per canviar la mida lliurement',
+    'Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.': 'La pàgina era massa llarga per a una sola resposta de {name}: fotografia-la per parts.',
 }

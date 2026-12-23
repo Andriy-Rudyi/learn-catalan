@@ -1039,4 +1039,5 @@ MESSAGES = {
     'Рядок заголовків': "Ligne d'en-tête",
     'Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.': 'Écrivez ici. Tableaux, couleurs et titres sont dans la barre ci-dessus.',
     'Утримуйте Alt, щоб змінити розмір вільно': 'Maintenez Alt pour redimensionner librement',
+    'Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.': 'La page était trop longue pour une seule réponse de {name} : photographiez-la en plusieurs parties.',
 }

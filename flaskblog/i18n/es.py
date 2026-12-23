@@ -1036,4 +1036,5 @@ MESSAGES = {
     'Рядок заголовків': 'Fila de encabezado',
     'Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.': 'Escribe aquí. Tablas, colores y títulos están en la barra de arriba.',
     'Утримуйте Alt, щоб змінити розмір вільно': 'Mantén Alt para cambiar el tamaño libremente',
+    'Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.': 'La página era demasiado larga para una sola respuesta de {name}: fotografíala por partes.',
 }

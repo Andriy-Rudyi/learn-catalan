@@ -1005,10 +1005,16 @@ The note is kept as HTML in `user_note.body_html` and its plain text in
 search and the list. The server never trusts that HTML:
 `flaskblog/notes/rich.py` cleans it with nh3 (the Rust sanitiser "ammonia"),
 keeping only those tags, `colspan`/`rowspan` and, of the styles, a colour,
-a highlight and the alignment; every colour moves to the nearest of six text
+a highlight, the alignment and, in tables, the widths of columns and the
+vertical alignment of cells; every colour moves to the nearest of six text
 colours and five highlights that read well on both themes, and black or
 white ink becomes no colour (the theme's own). Notes written before have
-only `body`: they open with their "a | b" rows as a table.
+only `body`: they open with their "a | b" rows as a table. Text pasted
+from Word or a web page is kept as it is in the editor and cleaned the same
+way when the note is saved, so its colours move to the palette then. The
+colour popups offer only the palette (no colour of one's own, no border
+colour), and list styles (a, i, circles) are not offered: the server would
+drop them.
 
 A note can be made from a photo (`.../my-notes/photo`, the "From a photo"
 button; on a phone it opens the camera): handwritten or printed notes or a
@@ -1018,7 +1024,9 @@ sends it with the person's own AI key (below; the site has no key for this),
 asking for the text exactly as written, as HTML that keeps its look (a table
 for anything laid out in columns, merged cells, headings, lists, coloured
 ink and highlighter, crossed-out and underlined words, ✓ and ✗; a page
-photographed sideways read the right way up), and the vocabulary items in it (word,
+photographed sideways read the right way up; Claude gets 16,000 tokens
+for the answer instead of 8,000, and an answer cut at the length limit asks
+the person to photograph the page in parts), and the vocabulary items in it (word,
 language, every translation the notes give; "gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the

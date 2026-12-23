@@ -1171,4 +1171,5 @@ MESSAGES = {
     'Рядок заголовків': 'Header row',
     'Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.': 'Write here. Tables, colours and headings are on the bar above.',
     'Утримуйте Alt, щоб змінити розмір вільно': 'Hold Alt to resize freely',
+    'Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.': 'The page was too long for one answer from {name}: photograph it in parts.',
 }

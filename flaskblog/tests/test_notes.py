@@ -154,6 +154,20 @@ class RichTests(AppTestCase):
         self.assertEqual('<p>k</p>', rich.clean('<p style="color: #111">k</p>'))
         self.assertEqual('', rich.clean('<p> </p><table><tr><td></td></tr></table>'))
 
+    def test_table_widths_and_cells(self):
+        """What the editor's table buttons set is kept, within bounds."""
+        from flaskblog.notes import rich
+        html = ('<table style="border-collapse:collapse;width: 100%;"><tbody><tr>'
+                '<td style="width: 15.4031%; vertical-align: middle">a</td>'
+                '<td style="width: 999%; vertical-align: baseline">b</td>'
+                '<td style="width: 120px">c</td></tr></tbody></table>'
+                '<p style="width: 10px; vertical-align: top">d</p><div>e</div><div>f</div>')
+        self.assertEqual('<table style="width: 100%"><tbody><tr>'
+                         '<td style="width: 15.4%; vertical-align: middle">a</td><td>b</td>'
+                         '<td style="width: 120px">c</td></tr></tbody></table><p>d</p><div>e</div><div>f</div>',
+                         rich.clean(html))
+        self.assertEqual('a | b | c\nd\ne\nf', rich.plain(rich.clean(html)))
+
     def test_plain_and_back(self):
         from flaskblog.notes import rich
         html = rich.from_text('Title\na | b | c\nd | e\n\nend')
@@ -255,6 +269,27 @@ class PhotoNotesTests(AppTestCase):
                          'sóc</span></td></tr><tr><td>tu</td><td><mark style="background-color: #a5d6a7">'
                          'ets</mark></td></tr></tbody></table><p>✓ <s>soc</s></p>', note.body_html)
         self.assertEqual('Present\njo | sóc\ntu | ets\n✓ soc', note.body)
+
+    def test_page_too_long(self):
+        """An answer cut at the length limit: the person is told to photograph
+        the page in parts; Claude is given room for a long page."""
+        from io import BytesIO
+        from unittest import mock
+        from flaskblog.ai_keys import providers as keys
+        from flaskblog.notes import scan
+        with mock.patch.object(keys, 'ask_json', side_effect=keys.ProviderError('long', 'cut')) as asked:
+            response = self.client.post('/my-notes/photo', data={'photo': (BytesIO(_photo_bytes()), 'n.jpg')},
+                                        content_type='multipart/form-data', follow_redirects=True)
+        self.assertIn('сфотографуйте її частинами', response.get_data(as_text=True))
+        self.assertIsNone(asked.call_args.kwargs['max_tokens'])  # Gemini: up to its own limit
+        self.assertEqual(0, UserNote.query.count())
+        key = UserAIKey.query.one()
+        key.provider, key.model = 'anthropic', 'claude-haiku-5-5'
+        db.session.commit()
+        with mock.patch.object(keys, 'ask_json', return_value=self.ANSWER) as asked:
+            self.client.post('/my-notes/photo', data={'photo': (BytesIO(_photo_bytes()), 'n.jpg')},
+                             content_type='multipart/form-data')
+        self.assertEqual(scan.OUTPUT_TOKENS, asked.call_args.kwargs['max_tokens'])
 
     def test_old_notes_with_endings(self):
         from flaskblog.notes import words

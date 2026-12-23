@@ -94,6 +94,25 @@ class ProviderTests(AppTestCase):
         self.assertEqual('key-12345678', gemini[1]['x-goog-api-key'])
         self.assertIn('inline_data', gemini[2]['contents'][0]['parts'][0])
 
+    def test_answer_cut_at_the_limit(self):
+        """A long page whose answer stopped halfway says so, not "busy"."""
+        half = json.dumps(ANSWER)[:20]
+        cut = {'gemini': {'candidates': [{'content': {'parts': [{'text': half}]}, 'finishReason': 'MAX_TOKENS'}]},
+               'anthropic': {'content': [{'type': 'text', 'text': half}], 'stop_reason': 'max_tokens'},
+               'groq': {'choices': [{'message': {'content': half}, 'finish_reason': 'length'}]}}
+        for provider, answer in cut.items():
+            with mock.patch.object(providers, '_post', return_value=answer) as posted:
+                with self.assertRaises(providers.ProviderError) as caught:
+                    providers.ask_json(provider, 'key-12345678', 'm', 'read', b'jpeg', None, 30, max_tokens=16000)
+            self.assertEqual('long', caught.exception.reason, provider)
+            if provider == 'anthropic':
+                self.assertEqual(16000, posted.call_args.args[2]['max_tokens'])
+        answer = {'choices': [{'message': {'content': half}, 'finish_reason': 'stop'}]}
+        with mock.patch.object(providers, '_post', return_value=answer):
+            with self.assertRaises(providers.ProviderError) as caught:
+                providers.ask_json('groq', 'key-12345678', 'm', 'read', b'jpeg', None, 30)
+        self.assertEqual('busy', caught.exception.reason)
+
 
 class KeySettingsTests(AppTestCase):
 

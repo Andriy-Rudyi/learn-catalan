@@ -49,6 +49,8 @@ def problem_text(reason, key):
         return _('{name} не прийняв ваш ключ. Перевірте його або додайте новий.', name=name)
     if reason == 'credit':
         return _('На вашому ключі {name} закінчився ліміт або кошти.', name=name)
+    if reason == 'long':
+        return _('Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.', name=name)
     if reason == 'model':
         return _('Модель {model} ({name}) не впоралася: перевірте її назву і чи приймає вона зображення (для фото).',
                  model=key.model, name=name)
