@@ -1097,7 +1097,7 @@ look (same templates' markup and CSS classes, the same word panel,
   534 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English), one
   topic to a lesson, a table of words with listen buttons, examples and
-  exercises, in Ukrainian for now. The 421 lessons from A1 to B2 are explained in
+  exercises, in Ukrainian for now. All of them are explained in
   detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2,
   in Ukrainian. A section
   without this part in its content.json does not show it.
