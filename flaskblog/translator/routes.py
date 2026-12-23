@@ -54,6 +54,7 @@ def index():
         panel_strings=panel_strings(),
         action_form=ActionForm(),
         phrases=engine.phrase_rows(),
+        model_strings=models.strings(),
         models=models.page_config([pair for code in TARGETS for pair in ((SOURCE, code), (code, SOURCE))]),
     )
 

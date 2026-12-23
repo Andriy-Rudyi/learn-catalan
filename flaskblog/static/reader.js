@@ -248,15 +248,87 @@
     els.body.textContent = '';
     els.body.appendChild(head(data.text, 'reader-panel-word is-long'));
     if (data.translation) {
-      els.body.appendChild(el('div', 'reader-phrase-translation', data.translation));
-      els.body.appendChild(el('div', 'reader-reading-form', data.method === 'memory' ? S.memory : S.words));
+      var line = el('div', 'reader-phrase-translation', data.translation);
+      var made = el('div', 'reader-reading-form', data.method === 'memory' ? S.memory : S.words);
+      els.body.appendChild(line);
+      els.body.appendChild(made);
+      if (neural && data.method === 'words') { neuralBox(data, line, made); }
     } else if (!data.phrases.length) {
       els.body.appendChild(el('p', 'text-muted mb-0', S.phraseNothing));
     }
-    if (config.ai && data.method === 'words') { els.body.appendChild(aiBox(data, near)); }
+    if (config.ai && (config.ai.url || !neural) && data.method === 'words') { els.body.appendChild(aiBox(data, near)); }
     if (!data.phrases.length) { return; }
     if (data.method !== 'dictionary') { els.body.appendChild(heading(S.phrases)); }
     data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase)); });
+  }
+
+  // -- the neural model in the browser (translator-model.js) ------------------------------------
+  // The selection word by word is there at once; the model's sentence takes its
+  // place. The model is downloaded only when the reader asks for it.
+  var neural = null;
+  var neuralNote = null;     // where the download now shows how it goes
+  if (config.model && window.LangWaveModel) {
+    neural = window.LangWaveModel(Object.assign({
+      onProgress: function (pair, progress) {
+        var bar = neuralNote && neuralNote.querySelector('progress');
+        if (bar) {
+          bar.max = progress.total;
+          bar.value = progress.loaded;
+        }
+      }
+    }, config.model));
+    if (!neural.supported) { neural = null; }
+  }
+
+  function neuralBox(data, line, made) {
+    var M = config.model.strings;
+    var pair = config.model.pair;
+    var box = el('div', 'reader-neural');
+    made.parentNode.insertBefore(box, made.nextSibling);
+
+    function translate() {
+      return Promise.all(window.LangWaveModel.sentences(data.text).map(function (part) {
+        return neural.translate(pair, part);
+      })).then(function (parts) {
+        data.neural = parts.join(' ');
+        done();
+      });
+    }
+    function done() {
+      line.textContent = data.neural;
+      made.textContent = M.model;
+      box.textContent = '';
+      box.appendChild(el('div', 'small text-muted', M.wordsShow + ': ' + data.translation));
+    }
+    function size(text) { return text.replace('{size}', Math.round(neural.bytes(pair) / 1e6)); }
+    function offer(text, label) {
+      box.textContent = '';
+      box.appendChild(el('p', 'small text-muted mb-1', text));
+      var button = el('button', 'btn btn-sm btn-info', label);
+      button.type = 'button';
+      button.addEventListener('click', function () {
+        box.textContent = '';
+        box.appendChild(el('p', 'small text-muted mb-1', size(M.modelLoading)));
+        var bar = el('progress', 'translator-progress');
+        bar.setAttribute('aria-label', size(M.modelLoading));
+        box.appendChild(bar);
+        neuralNote = box;
+        translate().catch(function () { offer(M.modelFailed, M.modelRetry); });
+      });
+      box.appendChild(button);
+    }
+
+    if (data.neural) {
+      done();
+      return;
+    }
+    (neural.ready(pair) ? Promise.resolve(true) : neural.kept(pair)).then(function (kept) {
+      if (kept && !neural.crashed) {
+        translate().catch(function () { offer(M.modelFailed, M.modelRetry); });
+      } else {
+        offer(size(M.modelOffer), M.modelStart);
+      }
+    });
   }
 
   // A real translation instead of word by word, with the visitor's own AI key:

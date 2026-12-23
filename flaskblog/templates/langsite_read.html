@@ -71,5 +71,6 @@
 <script type="application/json" id="reader-config">{{ panel_config | tojson }}</script>
 {% endblock content %}
 {% block scripts %}
+{% if panel_config.model %}{% include 'partials/neural_model.html' %}{% endif %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
 {% endblock %}

@@ -154,10 +154,12 @@ def create_app(config_class=Config):
     from flaskblog.vocabulary.cli import vocabulary_cli
     from flaskblog.translate.cli import translations_cli
     from flaskblog.langsites.cli import langsites_cli
+    from flaskblog.translator.cli import translator_cli
     app.cli.add_command(conjugation_cli)
     app.cli.add_command(grammar_cli)
     app.cli.add_command(vocabulary_cli)
     app.cli.add_command(translations_cli)
     app.cli.add_command(langsites_cli)
+    app.cli.add_command(translator_cli)
 
     return app

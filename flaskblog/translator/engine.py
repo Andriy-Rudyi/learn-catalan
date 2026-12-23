@@ -328,14 +328,20 @@ def _dressed(sentence, text, target):
     return text + ending
 
 
+def set_phrase(sentence, source, target):
+    """What data/phrases.json has for exactly this sentence, or None."""
+    phrase = _cached('set phrases', CACHE_SECONDS, _set_phrases).get((source, target), {}).get(normalise(sentence))
+    return _dressed(sentence, phrase, target) if phrase else None
+
+
 def _whole(sentence, source, target, known, mem):
     """The sentence as people, the set phrases or the dictionary translate
     it, or None: what no model does better."""
     pair = mem.find(sentence)
     if pair is None or pair.origin != 'people':
-        phrase = _cached('set phrases', CACHE_SECONDS, _set_phrases).get((source, target), {}).get(normalise(sentence))
+        phrase = set_phrase(sentence, source, target)
         if phrase:
-            return {'target': _dressed(sentence, phrase, target), 'method': 'memory', 'origin': 'phrases'}
+            return {'target': phrase, 'method': 'memory', 'origin': 'phrases'}
     if pair is not None:
         return {'target': pair.target, 'method': 'memory', 'origin': pair.origin}
     # A word or an expression looked up, not a sentence of one word.

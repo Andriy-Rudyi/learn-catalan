@@ -63,10 +63,12 @@
   'wordUrl': url_for('reader.word'),
   'phraseUrl': url_for('reader.phrase'),
   'ai': ai_translation(),
+  'model': neural_model(),
   'loggedIn': current_user.is_authenticated,
   'strings': panel_strings,
 } | tojson }}</script>
 {% endblock content %}
 {% block scripts %}
+{% include 'partials/neural_model.html' %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
 {% endblock %}

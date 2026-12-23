@@ -6,7 +6,8 @@
  *   model.bytes(pair)          what is downloaded for a pair ("ca-uk")
  *   model.kept(pair)           a promise: already in the browser's cache?
  *   model.load(pair), model.ready(pair); config.onProgress(pair, {loaded, total})
- *   model.translate(pair, text)  a promise of the translation
+ *   model.translate(pair, text)  a promise of the translation, with the
+ *                              site's own hints (translator-hints.js)
  *   model.shy                  better ask before starting (a phone, a
  *                              data-saving connection, a crash last time)
  */
@@ -20,8 +21,13 @@
                              65, 0, 253, 15, 253, 98, 11]);
 
   // The engine ends a sentence at the full stop of these ("Містере. Пуч живе"):
-  // it gets them without it.
-  var TITLES = /(^|[\s(«"“'’])(Sr|Sra|Srta|Srs|Dr|Dra|Mr|Mrs|Ms|núm|pàg|вул|просп)\.(?=\s+\S)/g;
+  // it gets them without it, in the text and in its English.
+  var TITLES = /(^|[\s(«"“'’])(Sr|Sra|Srta|Srs|Dr|Dra|Mr|Mrs|Ms|St|núm|pàg|вул|просп)\.(?=\s+\S)/g;
+  var INITIALS = /(?<!\p{L})(?:\p{Lu}\.){2,}(?=\s+\S)/gu;
+
+  function undotted(text) {
+    return text.replace(TITLES, '$1$2').replace(INITIALS, function (letters) { return letters.replace(/\./g, ''); });
+  }
 
   function supported() {
     try {
@@ -91,9 +97,54 @@
       return config.routes[pair].reduce(function (all, direction) { return all.concat(config.files[direction]); }, []);
     }
 
+    // What the site knows and the model does not. Without it the model still works.
+    var hints = null;
+    function loadHints() {
+      if (!hints) {
+        hints = window.LangWaveHints && config.hints
+          ? fetch(config.hints).then(function (response) {
+            if (!response.ok) { throw new Error('HTTP ' + response.status); }
+            return response.json();
+          }).then(window.LangWaveHints).catch(function () { return null; })
+          : Promise.resolve(null);
+      }
+      return hints;
+    }
+
+    function step(from, to, text) {
+      return call('translate', { route: [from + '-' + to], text: undotted(text) });
+    }
+
+    // From English on, with the words that keep the person and the gender.
+    function fromEnglish(known, text, english, from, to) {
+      if (to === 'en') { return Promise.resolve(english); }
+      var address = known && known.address(text, from, to, english);
+      if (!address) { return step('en', to, english); }
+      return step('en', to, known.addressed(address, english, text)).then(function (made) {
+        return known.strip(address, made, text) || step('en', to, english);
+      });
+    }
+
+    function throughEnglish(known, text, from, to) {
+      if (from === 'en') { return step('en', to, text); }
+      return step(from, 'en', text).then(function (english) {
+        return fromEnglish(known, text, english, from, to).then(function (made) {
+          if (!known || from !== 'ca') { return made; }
+          var results = { en: english };
+          results[to] = made;
+          var better = known.words(text, results);
+          if (!better) { return made; }
+          return step('ca', 'en', better.text).then(function (again) {
+            return known.taken(better, again, text) ? fromEnglish(known, text, again, from, to) : made;
+          });
+        });
+      });
+    }
+
     function load(pair) {
       if (ready === pair) { return Promise.resolve(true); }
       if (!loading[pair]) {
+        loadHints();
         loading[pair] = queue.then(function () {
           ready = null;
           // Taken away when all went well or the page is left: still there
@@ -139,8 +190,9 @@
       ready: function (pair) { return ready === pair; },
       load: load,
       translate: function (pair, text) {
-        return load(pair).then(function () {
-          return call('translate', { route: config.routes[pair], text: text.replace(TITLES, '$1$2') });
+        return load(pair).then(loadHints).then(function (known) {
+          var languages = pair.split('-');
+          return throughEnglish(known, text, languages[0], languages[1]);
         });
       }
     };

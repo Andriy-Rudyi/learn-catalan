@@ -84,22 +84,12 @@
   'loggedIn': current_user.is_authenticated,
   'max': max_text,
   'phrases': phrases,
-  'model': dict(models,
-                worker=url_for('static', filename='translator-worker.js'),
-                glue=url_for('static', filename='vendor/bergamot-0.4.9/bergamot-translator-worker.js'),
-                wasm=url_for('static', filename='vendor/bergamot-0.4.9/bergamot-translator-worker.wasm.gz')),
-  'strings': {
+  'model': models,
+  'strings': dict(model_strings, **{
     'memory': _('Переклад людини'),
     'words': _('Слово за словом – приблизно'),
     'phrases': _('Сталий вислів'),
     'dictionary': _('Зі словника'),
-    'model': _('Машинний переклад'),
-    'wordsShow': _('Слово за словом'),
-    'modelOffer': _('Для точного перекладу браузер має один раз завантажити модель ({size} МБ). Далі вона працює на вашому пристрої; краще вмикати через Wi-Fi.'),
-    'modelStart': _('Увімкнути точний переклад'),
-    'modelLoading': _('Готую точний переклад. Перший раз завантажується модель ({size} МБ), потім усе буде одразу.'),
-    'modelFailed': _('Не вдалося завантажити модель точного перекладу. Поки що перекладаю слово за словом.'),
-    'modelRetry': _('Спробувати ще раз'),
     'similar': _('Схоже речення в пам’яті:'),
     'unknown': _('Цього слова немає в словнику'),
     'improve': _('Запропонувати кращий переклад'),
@@ -112,11 +102,12 @@
     'tooMany': _('Забагато запитів. Зачекайте хвилину.'),
     'copied': _('Скопійовано'),
     'empty': _('Введіть текст.'),
-  },
+  }),
 } | tojson }}</script>
 {% endblock content %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
+<script src="{{ url_for('static', filename='translator-hints.js') }}"></script>
 <script src="{{ url_for('static', filename='translator-model.js') }}"></script>
 <script src="{{ url_for('static', filename='translator.js') }}"></script>
 {% endblock %}
