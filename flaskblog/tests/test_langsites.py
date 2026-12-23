@@ -338,15 +338,18 @@ class SectionTests(AppTestCase):
         self.assertIn('Дієслово être у теперішньому часі', lesson)
         self.assertIn('id="toggle-answers"', lesson)
 
-    def test_english_grammar_from_a1_to_b2(self):
-        """Every English grammar lesson, A1 to B2, is explained in Ukrainian,
+    def test_english_grammar_from_a1_to_c1(self):
+        """Every English grammar lesson, A1 to C1, is explained in Ukrainian,
         Catalan and Spanish with the same examples and exercises."""
         from flaskblog.langsites import content
         from flaskblog.tests.test_i18n import cyrillic_snippets
         raw = content_of('en')['grammar']
         levels = [item['level'] for item in raw]
         self.assertEqual(sorted(levels), levels)
-        self.assertLessEqual({'A1', 'A2', 'B1', 'B2'}, set(levels))
+        self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1'}, set(levels))
+        for lang in (None, 'ca', 'es'):  # one topic, one lesson
+            titles = [(item[lang] if lang else item)['title'] for item in raw]
+            self.assertEqual(len(titles), len(set(titles)))
         shown = {lang: content.load('en', lang)['grammar'] for lang in ('uk', 'ca', 'es')}
         for n in range(len(raw)):
             name = raw[n]['title']
