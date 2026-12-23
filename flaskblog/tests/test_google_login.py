@@ -36,7 +36,7 @@ class GoogleLoginTests(AppTestCase):
         now = int(time.time())
         body = dict({'iss': 'https://accounts.google.com', 'aud': CLIENT, 'sub': sub, 'iat': now,
                      'exp': now + 3600, 'email': email, 'email_verified': True,
-                     'name': 'Martí Puig', 'nonce': nonce}, **claims)
+                     'name': 'Martí Puig', 'given_name': 'Martí', 'nonce': nonce}, **claims)
         return jwt.encode(body, RSA_KEY, algorithm='RS256')
 
     def post(self, credential, header=True):
@@ -47,16 +47,36 @@ class GoogleLoginTests(AppTestCase):
     def test_a_new_account_with_the_google_email(self):
         self.assertEqual({'ok': True, 'next': '/grammar'}, self.post(self.token(self.nonce())).get_json())
         user = User.query.one()
-        self.assertEqual(('MartíPuig', 'marti@gmail.com', '1098765432109876543'),
+        self.assertEqual(('Martí', 'marti@gmail.com', '1098765432109876543'),  # the first name only
                          (user.username, user.email, user.google_id))
         self.assertEqual(200, self.client.get('/account').status_code)
 
-    def test_the_account_with_that_email_is_connected(self):
+    def test_an_account_with_that_email_is_not_taken_over(self):
+        # Registration does not prove the address: whoever registered it with
+        # a password of their own must not get the Google login.
         anna = self.create_user(username='anna', email='Anna@Gmail.com')
-        self.post(self.token(self.nonce(), email='anna@gmail.com'))
+        answer = self.post(self.token(self.nonce(), email='anna@gmail.com'))
+        self.assertEqual(409, answer.status_code)
+        self.assertIn('Забули пароль', answer.get_json()['error'])
+        self.assertIsNone(db.session.get(User, anna.id).google_id)
         self.assertEqual(1, User.query.count())
+        self.assertEqual(302, self.client.get('/account').status_code)  # not logged in
+        # Its owner logs in with the password and connects Google there.
+        self.login_as(anna)
+        self.assertTrue(self.post(self.token(self.nonce('/account'), email='anna@gmail.com')).get_json()['ok'])
         self.assertEqual('1098765432109876543', db.session.get(User, anna.id).google_id)
-        self.assertIn('Відключити Google', self.client.get('/account').get_data(as_text=True))
+
+    def test_editors_log_in_only_with_their_password(self):
+        editor = self.create_admin()
+        self.login_as(editor)
+        self.assertEqual(403, self.post(self.token(self.nonce('/account'))).status_code)
+        self.assertIsNone(db.session.get(User, editor.id).google_id)
+        editor = db.session.get(User, editor.id)
+        editor.google_id = '1098765432109876543'
+        db.session.commit()
+        self.client.get('/logout')
+        self.assertEqual(403, self.post(self.token(self.nonce())).status_code)
+        self.assertEqual(302, self.client.get('/account').status_code)
 
     def test_bad_tokens(self):
         nonce = self.nonce()
@@ -80,7 +100,7 @@ class GoogleLoginTests(AppTestCase):
         self.assertEqual(400, self.post(self.token(nonce)).status_code)
 
     def test_no_editor_name(self):
-        self.post(self.token(self.nonce(), name='Andriy', email='someone@gmail.com'))
+        self.post(self.token(self.nonce(), given_name='Andriy', email='someone@gmail.com'))
         self.assertNotEqual('andriy', User.query.one().username.lower())
 
     def test_connect_one_google_one_account_and_disconnect(self):
@@ -125,3 +145,12 @@ class GoogleLoginTests(AppTestCase):
         self.app.config['GOOGLE_CLIENT_ID'] = ''
         self.assertNotIn('data-google-login', self.client.get('/login').get_data(as_text=True))
         self.assertEqual(404, self.post('x').status_code)
+
+    def test_no_email_in_a_username(self):
+        self.client.post('/register', data={'username': 'me@example.com', 'email': 'me@example.com',
+                                            'password': 'x', 'confirm_password': 'x'})
+        self.assertIsNone(User.query.filter_by(username='me@example.com').first())
+        anna = self.create_user(username='anna')
+        self.login_as(anna)
+        self.client.post('/account', data={'username': 'anna@x.com', 'email': anna.email})
+        self.assertEqual('anna', db.session.get(User, anna.id).username)

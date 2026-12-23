@@ -10,7 +10,7 @@ import urllib.request
 
 from flaskblog import bcrypt, db
 from flaskblog.models import User
-from flaskblog.permissions import is_editor_name
+from flaskblog.permissions import is_admin, is_editor_name
 
 
 class UnknownKey(Exception):
@@ -75,3 +75,22 @@ def unknown_password():
     """Nobody knows it: such an account logs in with Telegram or Google until
     its owner sets one ("Forgot password", once it has an email)."""
     return bcrypt.generate_password_hash(secrets.token_urlsafe(32)).decode('utf-8')
+
+
+def has_own_data(user):
+    """Whether anything on the site belongs to *user*: a row of any table
+    that points at the account (words, notes, posts, suggestions...)."""
+    for table in db.metadata.sorted_tables:
+        for column in table.columns:
+            if any(key.column.table.name == 'user' for key in column.foreign_keys):
+                count = db.session.execute(
+                    db.select(db.func.count()).select_from(table).where(column == user.id)).scalar()
+                if count:
+                    return True
+    return False
+
+
+def editor(user):
+    """Editors log in only with their password: a stolen Telegram or Google
+    account must not carry the editor's rights."""
+    return bool(user is not None and is_admin(user))
