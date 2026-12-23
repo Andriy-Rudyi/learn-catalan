@@ -1033,6 +1033,19 @@ look (same templates' markup and CSS classes, the same word panel,
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
+  A lesson can explain in detail: `more` (parts of the explanation, each with a
+  title, paragraphs, a table, examples), `mistakes` (the wrong sentence, the
+  right one, why) and a `picture`. A picture is described in content.json, not
+  drawn as a file: seven kinds (`PICTURES` in `langsites/content.py`: cards with
+  icons, two choices side by side, a sentence piece by piece, a timeline, a
+  scale, places of a ball and a box, clocks), which
+  `templates/partials/lesson_picture.html` draws in the site's colours, so they
+  look alike everywhere and on both themes. The icons are line icons of Tabler
+  (and a few of Lucide) kept in `langsites/data/icons.json`; to add some:
+  `npm pack @tabler/icons`, unpack it, then
+  `flask langsites icons package/icons/outline apple bread`. A translation
+  (`ca`, `es`... block) brings its own three; those of another language are not
+  shown in it.
   French grammar goes from A1 to B2: 411 lessons, one topic to a lesson, in
   Catalan and Spanish (18 of them in Ukrainian too), each with examples and
   exercises, the same in every language but for their instructions. The same
@@ -1904,6 +1917,7 @@ them. Third-party material:
 | Spanish translations of dictionary words (`vocabulary/data/sources/apertium/ca-es.jsonl`) | Apertium spa-cat bilingual dictionary ([apertium/apertium-spa-cat](https://github.com/apertium/apertium-spa-cat)), converted with `flask vocabulary apertium-convert` | GPL-2.0 | Credit Apertium; the pairs and the Spanish translations made from them stay under the GPL |
 | Ukrainian-English and Ukrainian-Spanish dictionaries (`vocabulary/data/sources/wiktionary/`), and the Ukrainian drafts and `data/derived/uk-ca.jsonl` derived with them | Wiktionary, English and Spanish editions, as extracted by wiktextract ([kaikki.org](https://kaikki.org)), converted with `flask vocabulary wiktionary-convert` | CC BY-SA 4.0 | Credit Wiktionary; the files and what is derived from them stay under CC BY-SA |
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
+| Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |
 
 The same list is on `/developers` and in the API index (`/api/v1/`,
