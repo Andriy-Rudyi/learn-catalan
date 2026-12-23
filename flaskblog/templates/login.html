@@ -24,9 +24,9 @@
     </form>
     {% if telegram or google %}
     <div class="auth-or"><span>{{ _('або') }}</span></div>
-    {{ telegram_login(telegram, _('Увійти через Telegram')) }}
-    {% if google %}<div class="auth-gap" data-google-or></div>{% endif %}
     {{ google_login(google) }}
+    {% if google and telegram %}<div class="auth-gap" data-google-or></div>{% endif %}
+    {{ telegram_login(telegram, _('Увійти через Telegram')) }}
     {% endif %}
   </div>
   <p class="auth-switch">
