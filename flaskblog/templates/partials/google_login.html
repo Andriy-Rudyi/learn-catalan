@@ -44,10 +44,10 @@
         ux_mode: 'popup', auto_select: false, itp_support: true
       });
       var place = box.querySelector('[data-google-button]');
-      var dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      // White on both themes: the black one was hard to see on the dark card.
       google.accounts.id.renderButton(place, {
         type: 'standard', size: 'large', shape: 'pill', text: box.dataset.text,
-        theme: dark ? 'filled_black' : 'outline', locale: box.dataset.lang,
+        theme: 'outline', locale: box.dataset.lang,
         width: Math.max(200, Math.min(400, place.offsetWidth || 320))
       });
     };
