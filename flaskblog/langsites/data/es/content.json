@@ -68647,6 +68647,14 @@
     [
      "No cabe duda alguna.",
      "Немає жодного сумніву."
+    ],
+    [
+     "El resto de la clase está de acuerdo.",
+     "Решта класу згодна."
+    ],
+    [
+     "Me lo dijo un sinfín de veces.",
+     "Він казав мені це безліч разів."
     ]
    ],
    "exercises": [
@@ -68679,7 +68687,74 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Demás чи resto",
+     "paragraphs": [
+      "Demás не змінюється й любить артикль: los demás alumnos. Resto іменник, тому потребує de: el resto de los alumnos. Українською обидва «решта»."
+     ]
+    },
+    {
+     "title": "Alguno після іменника",
+     "paragraphs": [
+      "Стрибок місця змінює зміст: alguna duda «якийсь сумнів», duda alguna «жодного сумніву». Друге працює лише в заперечному реченні або після sin."
+     ],
+     "examples": [
+      [
+       "No tengo interés alguno.",
+       "Я не маю жодного інтересу."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "el resto los invitados",
+     "el resto de los invitados",
+     "Потрібне de."
+    ],
+    [
+     "Todos aquellos que quiere",
+     "Todo aquel que quiera",
+     "Однина й суб'юнктив."
+    ],
+    [
+     "los demases casos",
+     "los demás casos",
+     "Не змінюється."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "users",
+      "text": "los demás",
+      "note": "решта, інші"
+     },
+     {
+      "icon": "chart-pie",
+      "text": "el resto de",
+      "note": "решта чогось"
+     },
+     {
+      "icon": "user",
+      "text": "todo aquel que",
+      "note": "кожен, хто"
+     },
+     {
+      "icon": "infinity",
+      "text": "un sinfín de",
+      "note": "безліч"
+     },
+     {
+      "icon": "ban",
+      "text": "sin duda alguna",
+      "note": "без жодного сумніву"
+     }
+    ]
+   }
   },
   {
    "title": "Los hay que nunca ayudan: «є такі, що»",
@@ -68725,6 +68800,14 @@
     [
      "Hay quien prefiere el invierno.",
      "Дехто любить зиму більше."
+    ],
+    [
+     "Los hay que madrugan sin despertador.",
+     "Є такі, що встають рано без будильника."
+    ],
+    [
+     "Hay quien duerme cuatro horas.",
+     "Дехто спить чотири години."
     ]
    ],
    "exercises": [
@@ -68753,7 +68836,56 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Звідки los",
+     "paragraphs": [
+      "Це займенник: він нагадує про іменник, який уже звучав. ¿Tomates? Los hay rojos y verdes. Українською «є такі, що» або «є й червоні, і зелені»."
+     ]
+    },
+    {
+     "title": "Дієслово",
+     "paragraphs": [
+      "Після los hay que множина: Los hay que trabajan. Після hay quien однина: Hay quien trabaja."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Hay los que no trabajan",
+     "Los hay que no trabajan",
+     "Займенник перед hay."
+    ],
+    [
+     "Hay quien piensan",
+     "Hay quien piensa",
+     "Однина."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "users",
+      "title": "los hay que, las hay que",
+      "note": "узгоджується з людьми",
+      "items": [
+       "Los hay que no saludan.",
+       "Las hay que nunca se quejan."
+      ]
+     },
+     {
+      "icon": "user",
+      "title": "hay quien",
+      "note": "однина, не змінюється",
+      "items": [
+       "Hay quien prefiere el frío.",
+       "Hay quien no lo cree."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Él mismo, aquí mismo: слово mismo",
@@ -68780,6 +68912,14 @@
     [
      "Quedamos aquí mismo.",
      "Зустрінемося просто тут."
+    ],
+    [
+     "Siempre pide el mismo plato.",
+     "Він завжди замовляє ту саму страву."
+    ],
+    [
+     "¿Quién lo hizo? Yo misma.",
+     "Хто це зробив? Я сама."
     ]
    ],
    "exercises": [
@@ -68843,6 +68983,62 @@
       "сам, людина взагалі"
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Propio",
+     "paragraphs": [
+      "El propio médico «сам лікар», mi propio coche «моя власна машина». Після ser: Es propio de él «це на нього схоже»."
+     ]
+    },
+    {
+     "title": "Самого себе",
+     "paragraphs": [
+      "Me conozco a mí mismo, Se quiere a sí misma. Без mismo речення теж правильне, але слабше."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Lo hizo ella mismo",
+     "Lo hizo ella misma",
+     "Узгоджуємо."
+    ],
+    [
+     "el médico mismo (той самий)",
+     "el mismo médico",
+     "Перед іменником: «той самий»."
+    ],
+    [
+     "Es la misma llave como la mía",
+     "Es la misma llave que la mía",
+     "Після mismo стоїть que."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "equal",
+      "title": "перед іменником",
+      "note": "той самий",
+      "items": [
+       "el mismo médico",
+       "la misma llave",
+       "los mismos zapatos"
+      ]
+     },
+     {
+      "icon": "user-star",
+      "title": "після імені чи займенника",
+      "note": "сам",
+      "items": [
+       "la directora misma",
+       "yo mismo",
+       "aquí mismo «просто тут»"
+      ]
+     }
+    ]
    }
   },
   {
@@ -68893,6 +69089,14 @@
     [
      "Dicen que vas a ganar. ¡Qué más quisiera yo!",
      "Кажуть, ти виграєш. Якби ж то!"
+    ],
+    [
+     "No me ayudes, puedo yo sola.",
+     "Не допомагай, я сама впораюся."
+    ],
+    [
+     "¿Que lo pague yo? ¡Que lo pague él!",
+     "Щоб платив я? Хай платить він!"
     ]
    ],
    "exercises": [
@@ -68921,7 +69125,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Навіщо займенник, якщо є закінчення",
+     "paragraphs": [
+      "Іспанська його пропускає, коли він нічого не додає. Коли він звучить, у ньому щось є: наголос, протиставлення або вдача. Українською те саме робить інтонація."
+     ]
+    },
+    {
+     "title": "Solo і solo",
+     "paragraphs": [
+      "Yo solo «я сам, без допомоги». Solo yo «лише я». Місце вирішує."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Que ella vaya (відмова)",
+     "¡Que vaya ella!",
+     "Займенник у кінці, він наголошений."
+    ],
+    [
+     "Lo ha hecho ella solo",
+     "Lo ha hecho ella sola",
+     "Узгоджуємо."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "user",
+      "text": "yo solo",
+      "note": "сам, без допомоги"
+     },
+     {
+      "icon": "arrow-forward",
+      "text": "que vaya ella",
+      "note": "хай іде вона"
+     },
+     {
+      "icon": "mood-sad",
+      "text": "¡qué más quisiera yo!",
+      "note": "якби ж то"
+     },
+     {
+      "icon": "arrows-left-right",
+      "text": "yo sí, él no",
+      "note": "щоб розрізнити"
+     }
+    ]
+   }
   },
   {
    "title": "Para sí, consigo: «для себе», «із собою»",
@@ -68983,6 +69238,14 @@
     [
      "Cada uno mira por sí mismo.",
      "Кожен дбає про себе."
+    ],
+    [
+     "Habla consigo misma.",
+     "Вона розмовляє сама із собою."
+    ],
+    [
+     "Guardó el secreto para sí.",
+     "Він зберіг таємницю для себе."
     ]
    ],
    "exercises": [
@@ -69015,7 +69278,104 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Собі» й «йому»",
+     "paragraphs": [
+      "Українське «для себе» і «для нього» розрізняє людей. Іспанське para sí і para él так само. У розмові другим часто заміняють перше, і зміст стає неясним."
+     ]
+    },
+    {
+     "title": "Лише третя особа",
+     "paragraphs": [
+      "Me lo guardo para mí, Te lo guardas para ti, Se lo guarda para sí. Conmigo, contigo, consigo."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Lo quiere todo para se",
+     "Lo quiere todo para sí",
+     "Після прийменника sí."
+    ],
+    [
+     "con sí mismo",
+     "consigo mismo",
+     "Одне слово."
+    ],
+    [
+     "Hablo consigo mismo",
+     "Hablo conmigo mismo",
+     "Для yo: conmigo."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "para",
+        ""
+       ],
+       [
+        "mí",
+        "я",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "para",
+        ""
+       ],
+       [
+        "ti",
+        "ти",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "para",
+        ""
+       ],
+       [
+        "sí",
+        "він, вона, Ви, вони: собі",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "con +",
+        ""
+       ],
+       [
+        "sigo",
+        "",
+        true
+       ],
+       [
+        "=",
+        ""
+       ],
+       [
+        "consigo",
+        "із собою",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Salirse con la suya, hacer de las suyas",
@@ -69073,6 +69433,14 @@
     [
      "Esa mudanza nos costó lo suyo.",
      "Той переїзд нам дорого дався."
+    ],
+    [
+     "No le hagas caso, él va a lo suyo.",
+     "Не зважай, він дбає лише про своє."
+    ],
+    [
+     "Los míos viven lejos.",
+     "Мої (рідні) живуть далеко."
     ]
    ],
    "exercises": [
@@ -69101,7 +69469,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Особа змінюється",
+     "paragraphs": [
+      "Me salgo con la mía, te sales con la tuya, se sale con la suya. Вислів сталий, а присвійне слово ні."
+     ]
+    },
+    {
+     "title": "Los míos",
+     "paragraphs": [
+      "Без іменника los míos означає рідних або своїх: ¿Cómo están los tuyos? «Як твої?». Українською так само."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me salgo con la suya",
+     "Me salgo con la mía",
+     "Своя особа."
+    ],
+    [
+     "Hizo de los suyos",
+     "Hizo de las suyas",
+     "Застигле las."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "trophy",
+      "text": "salirse con la suya",
+      "note": "домогтися свого"
+     },
+     {
+      "icon": "mood-wink",
+      "text": "hacer de las suyas",
+      "note": "знову щось утнути"
+     },
+     {
+      "icon": "user",
+      "text": "ir a lo suyo",
+      "note": "дбати лише про своє"
+     },
+     {
+      "icon": "diamond",
+      "text": "ser muy suyo",
+      "note": "мати свою вдачу"
+     }
+    ]
+   }
   },
   {
    "title": "Arreglárselas, tomarla con alguien: застигле la, las",
@@ -69155,6 +69574,14 @@
     [
      "No hay entradas. ¡Qué le vamos a hacer!",
      "Квитків немає. Що вдієш!"
+    ],
+    [
+     "¿Cómo te las arreglas con tres hijos?",
+     "Як ти даєш собі раду з трьома дітьми?"
+    ],
+    [
+     "Lo pasamos genial en la fiesta.",
+     "Ми чудово провели час на святі."
     ]
    ],
    "exercises": [
@@ -69183,7 +69610,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Не шукайте, що означає las",
+     "paragraphs": [
+      "Колись за ним стояв іменник, та його забули. Тепер las просто частина дієслова, як «собі» в «давати собі раду»."
+     ]
+    },
+    {
+     "title": "Ще кілька",
+     "paragraphs": [
+      "Tenérselas con alguien «сваритися», vérselas con «мати справу з», dárselas de listo «вдавати розумника», dársela a alguien «обдурити»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me lo arreglo solo (даю собі раду)",
+     "Me las arreglo solo",
+     "Застигле las."
+    ],
+    [
+     "Lo pasamos buenos",
+     "Lo pasamos bien",
+     "Прислівник."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "tool",
+      "text": "arreglárselas",
+      "note": "давати собі раду"
+     },
+     {
+      "icon": "target",
+      "text": "tomarla con alguien",
+      "note": "напосістися"
+     },
+     {
+      "icon": "bomb",
+      "text": "fastidiarla",
+      "note": "усе зіпсувати"
+     },
+     {
+      "icon": "cash",
+      "text": "pagarlas",
+      "note": "поплатитися"
+     },
+     {
+      "icon": "confetti",
+      "text": "pasarlo bien",
+      "note": "гарно провести час"
+     }
+    ]
+   }
   },
   {
    "title": "Por ello, a pesar de ello: слово ello",
@@ -69206,6 +69689,14 @@
     [
      "Los vecinos protestaron y con ello lograron un parque.",
      "Сусіди протестували й цим домоглися парку."
+    ],
+    [
+     "No quiero pensar en ello.",
+     "Я не хочу про це думати."
+    ],
+    [
+     "Llueve mucho; por ello, se ha cancelado el acto.",
+     "Сильно дощить, тому захід скасовано."
     ]
    ],
    "exercises": [
@@ -69261,6 +69752,57 @@
       "hablar de eso",
       "hablar de ello"
      ]
+    ]
+   },
+   "more": [
+    {
+     "title": "Ello не річ",
+     "paragraphs": [
+      "Ello заміняє думку, а не предмет: ні чоловічий, ні жіночий рід. Українське «це»: «попри це», «для цього»."
+     ]
+    },
+    {
+     "title": "Коли ним користуватися",
+     "paragraphs": [
+      "У листі, рефераті, статті. За столом кажіть eso, інакше прозвучите як газета."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "No me gusta ello",
+     "No me gusta eso",
+     "У розмові й після gustar: eso."
+    ],
+    [
+     "por él no vino (через цю подію)",
+     "por ello no vino",
+     "Думка: ello."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "message",
+      "title": "розмова",
+      "note": "eso",
+      "items": [
+       "por eso",
+       "para eso",
+       "a pesar de eso"
+      ]
+     },
+     {
+      "icon": "pencil",
+      "title": "письмо",
+      "note": "ello",
+      "items": [
+       "por ello",
+       "para ello",
+       "a pesar de ello"
+      ]
+     }
     ]
    }
   },
@@ -69323,6 +69865,14 @@
     [
      "Cuando volví en mí, estaba en el hospital.",
      "Коли я опритомнів, я був у лікарні."
+    ],
+    [
+     "Tardó diez minutos en volver en sí.",
+     "Він опритомнів аж за десять хвилин."
+    ],
+    [
+     "Los hermanos no se hablan entre sí.",
+     "Брати не розмовляють між собою."
     ]
    ],
    "exercises": [
@@ -69355,7 +69905,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Що змінюється, а що ні",
+     "paragraphs": [
+      "Людина: vuelvo en mí, vuelves en ti, vuelve en sí. Річ: лише третя особа: El jersey ha dado de sí."
+     ]
+    },
+    {
+     "title": "Dar más de sí",
+     "paragraphs": [
+      "No doy más de mí «я вже не можу більше». La jornada no da más de sí «в добі більше годин немає»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Volví en sí",
+     "Volví en mí",
+     "Своя особа."
+    ],
+    [
+     "Está fuera de él",
+     "Está fuera de sí",
+     "Сталий вислів."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "eye",
+      "text": "volver en sí",
+      "note": "опритомніти"
+     },
+     {
+      "icon": "flame",
+      "text": "estar fuera de sí",
+      "note": "не тямити себе"
+     },
+     {
+      "icon": "arrows-maximize",
+      "text": "dar de sí",
+      "note": "розтягтися"
+     },
+     {
+      "icon": "link",
+      "text": "entre sí",
+      "note": "між собою"
+     },
+     {
+      "icon": "circle",
+      "text": "de por sí",
+      "note": "сам по собі"
+     }
+    ]
+   }
   },
   {
    "title": "Leísmo, laísmo, loísmo: le чи lo",
@@ -69378,6 +69984,14 @@
     [
      "¿La atienden, señora?",
      "Вас обслуговують, пані?"
+    ],
+    [
+     "A mis padres los veo los domingos.",
+     "Батьків я бачу по неділях."
+    ],
+    [
+     "A mi madre le regalé flores.",
+     "Мамі я подарувала квіти."
     ]
    ],
    "exercises": [
@@ -69437,6 +70051,110 @@
       "помилка, laísmo"
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Простий порадник",
+     "paragraphs": [
+      "«Кого? що?» дає lo, la, los, las. «Кому?» дає le, les. Українські відмінки розрізняють це точно, тож у вас перевага над багатьма іспанцями."
+     ]
+    },
+    {
+     "title": "Що ви почуєте в Мадриді",
+     "paragraphs": [
+      "Le vi про чоловіка: дозволено. La dije: регіональна помилка, не повторюйте. У решті країн кажуть lo vi."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "La dije la verdad",
+     "Le dije la verdad",
+     "«Їй»: le."
+    ],
+    [
+     "Los di un libro",
+     "Les di un libro",
+     "«Їм»: les."
+    ],
+    [
+     "La llave le perdí",
+     "La llave la perdí",
+     "Річ: la."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "A Luis",
+        ""
+       ],
+       [
+        "lo",
+        "прямий додаток",
+        true
+       ],
+       [
+        "vi",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "A Eva",
+        ""
+       ],
+       [
+        "la",
+        "прямий",
+        true
+       ],
+       [
+        "vi",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "A Eva",
+        ""
+       ],
+       [
+        "le",
+        "непрямий: їй",
+        true
+       ],
+       [
+        "dije la verdad",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "A Luis",
+        ""
+       ],
+       [
+        "le",
+        "допускають",
+        true
+       ],
+       [
+        "vi",
+        ""
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -69460,6 +70178,14 @@
     [
      "Se les informó del retraso.",
      "Їх повідомили про затримку."
+    ],
+    [
+     "Se invitó a todos los vecinos.",
+     "Запросили всіх сусідів."
+    ],
+    [
+     "Se le considera un genio.",
+     "Його вважають генієм."
     ]
    ],
    "exercises": [
@@ -69511,6 +70237,89 @@
       "Los médicos la consideran curada.",
       "Se la considera curada."
      ]
+    ]
+   },
+   "more": [
+    {
+     "title": "A змінює все",
+     "paragraphs": [
+      "Se ayudan los vecinos «сусіди допомагають одне одному». Se ayuda a los vecinos «сусідам допомагають». Одна літера відділяє взаємність від безособовості."
+     ]
+    },
+    {
+     "title": "Українською",
+     "paragraphs": [
+      "«Затримали двох чоловіків»: наша форма множини без підмета. Іспанська Detuvieron a dos hombres теж можлива й живіша."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Se detuvieron a dos hombres",
+     "Se detuvo a dos hombres",
+     "Перед a однина."
+    ],
+    [
+     "Se considera ella experta",
+     "Se la considera experta",
+     "Займенник la."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Se",
+        ""
+       ],
+       [
+        "vende",
+        "",
+        true
+       ],
+       [
+        "un piso",
+        "річ: однина"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Se",
+        ""
+       ],
+       [
+        "venden",
+        "",
+        true
+       ],
+       [
+        "pisos",
+        "речі: множина"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Se",
+        ""
+       ],
+       [
+        "detuvo",
+        "",
+        true
+       ],
+       [
+        "a dos hombres",
+        "люди з a: однина",
+        true
+       ]
+      ]
+     }
     ]
    }
   },
@@ -69573,6 +70382,14 @@
     [
      "Se supone que tú tienes las llaves.",
      "За ідеєю, ключі в тебе."
+    ],
+    [
+     "Se dice que esa casa está encantada.",
+     "Кажуть, що в тому будинку є привиди."
+    ],
+    [
+     "Se recomienda que no salgan de casa.",
+     "Радять не виходити з дому."
     ]
    ],
    "exercises": [
@@ -69605,7 +70422,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Кажуть, що»",
+     "paragraphs": [
+      "Dicen que і se dice que українською «кажуть» і «подейкують». Dicen que живіше, se dice que офіційніше."
+     ]
+    },
+    {
+     "title": "Se supone que",
+     "paragraphs": [
+      "«Вважається, що», але частіше докір: Se supone que ibas a ayudarme «ти ж начебто мав мені допомогти»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Se espera que llegan hoy",
+     "Se espera que lleguen hoy",
+     "Очікування: суб'юнктив."
+    ],
+    [
+     "Se dicen que se va",
+     "Se dice que se va",
+     "Однина."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "news",
+      "title": "повідомляємо",
+      "note": "індикатив",
+      "items": [
+       "Se dice que se va.",
+       "Se sabe que mintió.",
+       "Se rumorea que cierran."
+      ]
+     },
+     {
+      "icon": "hand-stop",
+      "title": "чекаємо, просимо",
+      "note": "суб'юнктив",
+      "items": [
+       "Se espera que lleguen.",
+       "Se ruega que esperen.",
+       "Se recomienda que beban agua."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "La puerta se cerró, el hielo se derrite: дія стається сама",
@@ -69662,6 +70530,14 @@
     [
      "El caldo se está enfriando.",
      "Бульйон холоне."
+    ],
+    [
+     "El ascensor se ha parado.",
+     "Ліфт зупинився."
+    ],
+    [
+     "Se me ha secado la planta.",
+     "У мене засохла рослина."
     ]
    ],
    "exercises": [
@@ -69694,7 +70570,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Наше «-ся»",
+     "paragraphs": [
+      "«Відчинилися», «зламався», «зупинився»: майже завжди «-ся» відповідає se. А там, де ми кажемо «розтанув», «засох» без «-ся», іспанська все одно вимагає se."
+     ]
+    },
+    {
+     "title": "Без se",
+     "paragraphs": [
+      "Hervir, subir, bajar, aumentar, empeorar, mejorar, crecer: El agua hierve, Los precios suben."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "La ventana abrió",
+     "La ventana se abrió",
+     "Потрібне se."
+    ],
+    [
+     "La nieve ha derretido",
+     "La nieve se ha derretido",
+     "Українською без «-ся», іспанською із se."
+    ],
+    [
+     "Se ha aumentado el precio solo",
+     "El precio ha aumentado",
+     "Aumentar без se."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "user",
+      "title": "хтось робить",
+      "note": "без se",
+      "items": [
+       "Abro la puerta.",
+       "El sol derrite la nieve.",
+       "Apagué la vela."
+      ]
+     },
+     {
+      "icon": "sparkles",
+      "title": "стається саме",
+      "note": "із se",
+      "items": [
+       "La puerta se abre.",
+       "La nieve se derrite.",
+       "La vela se apagó."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¿Cómo es que...?, ¿qué demonios...?, ¿quién va a ser?",
@@ -69740,6 +70672,14 @@
     [
      "¿Dónde diablos habré puesto las gafas?",
      "Куди ж я, в біса, поклав окуляри?"
+    ],
+    [
+     "¿Cómo es que no me avisaste?",
+     "Як це ти мене не попередив?"
+    ],
+    [
+     "¿Y esos zapatos? ¿Y eso?",
+     "А ці черевики? Звідки це?"
     ]
    ],
    "exercises": [
@@ -69768,7 +70708,53 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «якого біса»",
+     "paragraphs": [
+      "Demonios, diablos, narices грубуваті, але не лайка. З незнайомими краще ¿Cómo es que...?"
+     ]
+    },
+    {
+     "title": "Очевидна відповідь",
+     "paragraphs": [
+      "¿Quién va a ser? «а хто ж іще?». ¿Qué voy a hacer? «а що мені робити?». Ir a тут означає не майбутнє, а «хіба може бути інакше»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Cómo es que no hayas ido?",
+     "¿Cómo es que no has ido?",
+     "Індикатив."
+    ],
+    [
+     "¿Demonios qué haces?",
+     "¿Qué demonios haces?",
+     "Після питального слова."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "¿Por qué no vienes?",
+      "note": "нейтрально",
+      "percent": 28
+     },
+     {
+      "text": "¿Cómo es que no vienes?",
+      "note": "з подивом",
+      "percent": 58
+     },
+     {
+      "text": "¿Por qué demonios no vienes?",
+      "note": "сердито",
+      "percent": 96
+     }
+    ]
+   }
   },
   {
    "title": "¿Cómo que no?: не погоджуємося зі сказаним",
@@ -69815,6 +70801,14 @@
     [
      "¿Con quién voy? ¿Cómo que con quién? ¡Conmigo!",
      "З ким я піду? Як це з ким? Зі мною!"
+    ],
+    [
+     "¿Cómo que no sabes? ¡Si te lo dije ayer!",
+     "Як це не знаєш? Я ж тобі вчора казала!"
+    ],
+    [
+     "¿Cómo no voy a estar contenta?",
+     "Як же мені не радіти?"
     ]
    ],
    "exercises": [
@@ -69843,7 +70837,80 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «як це»",
+     "paragraphs": [
+      "¿Cómo que...? точно відповідає «як це?», «що значить?»: «Як це немає?» Після нього повторюємо почуте."
+     ]
+    },
+    {
+     "title": "Si на початку відповіді",
+     "paragraphs": [
+      "¡Si compré ayer!: це не «якщо», а «та я ж»: заперечуємо співрозмовникові."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿Cómo que no hay de café?",
+     "¿Cómo que no hay café?",
+     "Повторюємо почуте без змін."
+    ],
+    [
+     "¿Cómo va a que tenga cien años?",
+     "¿Cómo va a tener cien años?",
+     "Ir a + інфінітив."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "No hay café.",
+        "почуте"
+       ],
+       [
+        "→",
+        ""
+       ],
+       [
+        "¿Cómo que",
+        "",
+        true
+       ],
+       [
+        "no hay café?",
+        "як це немає"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Tiene cien años.",
+        ""
+       ],
+       [
+        "→",
+        ""
+       ],
+       [
+        "¿Cómo va a",
+        "",
+        true
+       ],
+       [
+        "tener cien años?",
+        "не може бути"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Qué va a ser encantador!: рішуче «де там!»",
@@ -69889,6 +70956,14 @@
     [
      "¿Te ha dolido? ¡Qué va!",
      "Тобі боліло? Де там!"
+    ],
+    [
+     "¿Que si me gustó? ¡Qué va!",
+     "Чи мені сподобалося? Де там!"
+    ],
+    [
+     "¿Rico yo? ¡Qué voy a ser rico!",
+     "Я багатий? Та який я багатий!"
     ]
    ],
    "exercises": [
@@ -69917,7 +70992,76 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «та який»",
+     "paragraphs": [
+      "«Та який він розумний!», «де там!», «куди там!»: ми теж заперечуємо вигуком. Іспанська бере ir a в потрібній особі: qué voy, qué vas, qué va."
+     ]
+    },
+    {
+     "title": "Один раз чи цілим реченням",
+     "paragraphs": [
+      "¡Qué va! годиться завжди. Повна форма повторює слово, з яким не згодні, і звучить емоційніше."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Qué va simpático!",
+     "¡Qué va a ser simpático!",
+     "Повна форма має ser."
+    ],
+    [
+     "¡Qué va ser caro!",
+     "¡Qué va a ser caro!",
+     "Ir завжди з a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Es simpático.",
+        "почуте"
+       ],
+       [
+        "→",
+        ""
+       ],
+       [
+        "¡Qué va a ser",
+        "",
+        true
+       ],
+       [
+        "simpático!",
+        "де там"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¿Estás cansada?",
+        ""
+       ],
+       [
+        "→",
+        ""
+       ],
+       [
+        "¡Qué va!",
+        "анітрохи",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¿Y si...?, ¿acaso...?, ¿a que...?",
@@ -69963,6 +71107,14 @@
     [
      "¿Qué querrá ahora?",
      "Чого це він тепер хоче?"
+    ],
+    [
+     "¿Y si no viene nadie?",
+     "А якщо ніхто не прийде?"
+    ],
+    [
+     "¿A que no me pillas?",
+     "А от і не впіймаєш!"
     ]
    ],
    "exercises": [
@@ -69991,7 +71143,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Запитання, які не питають",
+     "paragraphs": [
+      "¿Acaso...? відповідає нашому «хіба»: відповідь уже зрозуміла. ¿A que...? це «правда ж?» або «закладаюся, що»."
+     ]
+    },
+    {
+     "title": "Me pregunto si",
+     "paragraphs": [
+      "«Цікаво, чи»: Me pregunto si lo sabrá. Українською теперішній або майбутній час, іспанською часто futuro здогаду."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿A qué es bonito?",
+     "¿A que es bonito?",
+     "Без знака наголосу."
+    ],
+    [
+     "¿Y si iremos al cine?",
+     "¿Y si vamos al cine?",
+     "Після si presente."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "bulb",
+      "text": "¿Y si vamos al cine?",
+      "note": "пропозиція"
+     },
+     {
+      "icon": "thumb-up",
+      "text": "¿A que es bonito?",
+      "note": "правда ж?"
+     },
+     {
+      "icon": "mood-angry",
+      "text": "¿Acaso soy tu criado?",
+      "note": "хіба я..."
+     },
+     {
+      "icon": "help",
+      "text": "¿No será que tiene miedo?",
+      "note": "може, він боїться?"
+     }
+    ]
+   }
   },
   {
    "title": "¡Quién fuera joven!: «от би мені»",
@@ -70032,6 +71235,14 @@
     [
      "¡Quién tuviera un jardín así!",
      "От би мені такий сад!"
+    ],
+    [
+     "¡Quién pudiera dormir hasta tarde!",
+     "От би мені поспати довше!"
+    ],
+    [
+     "¡Quién hubiera nacido en esa época!",
+     "От би мені було народитися в ту епоху!"
     ]
    ],
    "exercises": [
@@ -70060,7 +71271,93 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «от би мені»",
+     "paragraphs": [
+      "Ми називаємо себе прямо, іспанська питає «хто?» і зітхає. Дієслово при цьому завжди в третій особі однини."
+     ]
+    },
+    {
+     "title": "Про інших",
+     "paragraphs": [
+      "Ojalá fueras pájaro, Ojalá tuviera él tu edad: про «тебе» чи «нього» quién не годиться."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Quién soy pájaro!",
+     "¡Quién fuera pájaro!",
+     "Імперфект суб'юнктива."
+    ],
+    [
+     "¡Quién fueras joven!",
+     "¡Ojalá fueras joven!",
+     "Про іншу особу: ojalá."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "¡Quién",
+        "",
+        true
+       ],
+       [
+        "fuera",
+        "був би",
+        true
+       ],
+       [
+        "pájaro!",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Quién",
+        "",
+        true
+       ],
+       [
+        "tuviera",
+        "мав би",
+        true
+       ],
+       [
+        "tu edad!",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Quién",
+        "",
+        true
+       ],
+       [
+        "hubiera estado",
+        "був би тоді",
+        true
+       ],
+       [
+        "allí!",
+        ""
+       ]
+      ]
+     }
+    ],
+    "caption": "Кажу «хто», а думаю про себе."
+   }
   },
   {
    "title": "¡Qué más quisiera! ¡Así se cayera!: нездійсненне та зле бажання",
@@ -70114,6 +71411,14 @@
     [
      "¡Si me hubieras avisado!",
      "Якби ж ти мене попередив!"
+    ],
+    [
+     "¡Si tuviéramos una casa así!",
+     "От якби ми мали такий дім!"
+    ],
+    [
+     "¿Que si hablo japonés? ¡Qué más quisiera yo!",
+     "Чи говорю я японською? Якби ж то!"
     ]
    ],
    "exercises": [
@@ -70155,7 +71460,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Обірвана умова",
+     "paragraphs": [
+      "¡Si yo pudiera...!: наслідок не називають. Українською «якби я міг...» теж може обірватися."
+     ]
+    },
+    {
+     "title": "Добре й зле",
+     "paragraphs": [
+      "Que + суб'юнктив бажає добра або зла залежно від змісту. Así + суб'юнктив лише зла, наше «а щоб»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Si yo podría!",
+     "¡Si yo pudiera!",
+     "Після si без condicional."
+    ],
+    [
+     "¡Así te caes! (прокльон)",
+     "¡Así te caigas!",
+     "Суб'юнктив."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "cloud",
+      "text": "¡Si yo pudiera!",
+      "note": "от якби я міг"
+     },
+     {
+      "icon": "mood-sad",
+      "text": "¡Qué más quisiera!",
+      "note": "якби ж то"
+     },
+     {
+      "icon": "bolt",
+      "text": "¡Así te caigas!",
+      "note": "а щоб ти впав"
+     },
+     {
+      "icon": "heart",
+      "text": "¡Que te vaya bien!",
+      "note": "хай щастить"
+     }
+    ]
+   }
   },
   {
    "title": "¡Quién iba a pensar que...!: подив заднім числом",
@@ -70202,6 +71558,14 @@
     [
      "Tiene ochenta años. ¡Quién lo diría!",
      "Їй вісімдесят. Хто б сказав!"
+    ],
+    [
+     "¡Quién iba a decir que nevaría en mayo!",
+     "Хто б міг подумати, що в травні випаде сніг!"
+    ],
+    [
+     "¡Quién podía imaginarlo!",
+     "Хто ж міг це уявити!"
     ]
    ],
    "exercises": [
@@ -70234,7 +71598,70 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українською майже дослівно",
+     "paragraphs": [
+      "«Хто б міг подумати», «хто б сказав». Іспанська ставить imperfecto: iba a, podía."
+     ]
+    },
+    {
+     "title": "¡Quién lo diría!",
+     "paragraphs": [
+      "Коли вигляд не відповідає правді: Tiene ochenta años. ¡Quién lo diría! «І не скажеш»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Quién va a pensar que ganaste! (подив)",
+     "¡Quién iba a pensar que ganarías!",
+     "Imperfecto."
+    ],
+    [
+     "¿Quién iba a pensarlo? (подив)",
+     "¡Quién iba a pensarlo!",
+     "Знак оклику."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "¡Quién iba a pensar",
+        "хто б міг подумати",
+        true
+       ],
+       [
+        "que",
+        ""
+       ],
+       [
+        "ganarías!",
+        "майбутнє в минулому",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Quién",
+        "",
+        true
+       ],
+       [
+        "lo diría!",
+        "і не скажеш",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Qué día tan largo! ¡Qué suerte la tuya!: вигуки з qué",
@@ -70288,6 +71715,14 @@
     [
      "¡Qué memoria la de mi abuela!",
      "Яка ж пам'ять у моєї бабусі!"
+    ],
+    [
+     "¡Qué ojos más bonitos!",
+     "Які гарні очі!"
+    ],
+    [
+     "¡Qué paciencia la vuestra!",
+     "Ну й терпіння у вас!"
     ]
    ],
    "exercises": [
@@ -70320,7 +71755,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Tan і más",
+     "paragraphs": [
+      "Прикметник після іменника не може стояти сам: ¡Qué casa bonita! звучить неповно, потрібне tan або más. Українською «який довгий день!» прикметник попереду, тому це легко забути."
+     ]
+    },
+    {
+     "title": "La tuya, la de Clara",
+     "paragraphs": [
+      "Наголос на власнику: ¡Qué cara la suya! «Ну й нахабство в нього!»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Qué día largo!",
+     "¡Qué día tan largo!",
+     "Потрібне tan або más."
+    ],
+    [
+     "¡Qué una suerte!",
+     "¡Qué suerte!",
+     "Без артикля."
+    ],
+    [
+     "¡Qué suerte tuya!",
+     "¡Qué suerte la tuya!",
+     "З артиклем."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "¡Qué",
+        ""
+       ],
+       [
+        "día",
+        ""
+       ],
+       [
+        "tan largo!",
+        "",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Qué",
+        ""
+       ],
+       [
+        "día",
+        ""
+       ],
+       [
+        "más largo!",
+        "",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Qué",
+        ""
+       ],
+       [
+        "mala",
+        "",
+        true
+       ],
+       [
+        "suerte!",
+        "прикметник попереду"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Qué",
+        ""
+       ],
+       [
+        "suerte",
+        ""
+       ],
+       [
+        "la tuya!",
+        "чия",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Mira que eres pesado! ¡Ni que fuera rico!",
@@ -70369,6 +71908,14 @@
     [
      "¡Ni que fuera la primera vez!",
      "Наче це вперше!"
+    ],
+    [
+     "¡Mira que olvidarte de su cumpleaños!",
+     "Це ж треба, забути про її день народження!"
+    ],
+    [
+     "¡Ni que hubiera matado a alguien!",
+     "Наче я когось убив!"
     ]
    ],
    "exercises": [
@@ -70402,7 +71949,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Ni que",
+     "paragraphs": [
+      "Відповідь на перебільшення: ¡Cien euros! ¡Ni que fuera de oro! «Наче воно золоте!». Завжди минулий суб'юнктив, бо порівняння уявне."
+     ]
+    },
+    {
+     "title": "Con lo que",
+     "paragraphs": [
+      "Жаль за втраченим: ¡Con lo que me costó! «А я ж стільки поклав на це сил!»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Ni que soy tu jefe!",
+     "¡Ni que fuera tu jefe!",
+     "Минулий суб'юнктив."
+    ],
+    [
+     "¡Quién se le ocurre!",
+     "¡A quién se le ocurre!",
+     "Прийменник a."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "alert-triangle",
+      "text": "¡Mira que eres pesado!",
+      "note": "ну й нудний же ти"
+     },
+     {
+      "icon": "mask",
+      "text": "¡Ni que fuera rico!",
+      "note": "наче я багатий"
+     },
+     {
+      "icon": "heart-broken",
+      "text": "¡Con lo feliz que era!",
+      "note": "а я ж був такий щасливий"
+     },
+     {
+      "icon": "help",
+      "text": "¡A quién se le ocurre!",
+      "note": "кому таке спаде на думку"
+     }
+    ]
+   }
   },
   {
    "title": "¡Por dónde nos llevas! ¡A quién se lo dices!: вигук із прийменником",
@@ -70427,6 +72025,14 @@
     [
      "¡Cómo come este niño!",
      "Як же їсть ця дитина!"
+    ],
+    [
+     "¡Con qué ganas canta!",
+     "З яким завзяттям він співає!"
+    ],
+    [
+     "¡Cómo ha crecido tu hijo!",
+     "Як виріс твій син!"
     ]
    ],
    "exercises": [
@@ -70455,7 +72061,77 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Запитання чи вигук",
+     "paragraphs": [
+      "Слова ті самі, знаки різні: ¿Dónde vives? питає, ¡Dónde vives! дивується: «ну й далеко ж ти живеш!»."
+     ]
+    },
+    {
+     "title": "¡A mí me lo vas a decir!",
+     "paragraphs": [
+      "Згода людини, яка й сама це пережила: El alquiler está carísimo. ¡A mí me lo vas a decir! «Кому ти це кажеш!»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Quién se lo dices!",
+     "¡A quién se lo dices!",
+     "Прийменник попереду."
+    ],
+    [
+     "¡Como come!",
+     "¡Cómo come!",
+     "Знак наголосу."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "¡Por dónde",
+        "",
+        true
+       ],
+       [
+        "nos llevas!",
+        "куди ж ти нас ведеш"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡A quién",
+        "",
+        true
+       ],
+       [
+        "se lo dices!",
+        "кому ти кажеш"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡Cómo",
+        "",
+        true
+       ],
+       [
+        "come!",
+        "ну й їсть"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Francamente, no me gusta: -mente для речення і для дієслова",
@@ -70507,6 +72183,14 @@
     [
      "Francamente, no me gusta.",
      "Щиро кажучи, мені не подобається."
+    ],
+    [
+     "Sinceramente, esperaba más.",
+     "Щиро кажучи, я чекала більшого."
+    ],
+    [
+     "Políticamente hablando, fue un acierto.",
+     "З політичного погляду це був удалий крок."
     ]
    ],
    "exercises": [
@@ -70535,7 +72219,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Кома вирішує",
+     "paragraphs": [
+      "Curiosamente, nos miraba: «цікаво, що він дивився». Nos miraba curiosamente: «дивився з цікавістю». Українською це різні слова, іспанською одне."
+     ]
+    },
+    {
+     "title": "Менше -mente",
+     "paragraphs": [
+      "Два прислівники поруч важкі: con cuidado замість cuidadosamente, de repente замість repentinamente."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "lentamente y cuidadosamente",
+     "lenta y cuidadosamente",
+     "Суфікс лише в останнього."
+    ],
+    [
+     "Seguramente vendrá, es cien por cien seguro",
+     "Seguro que vendrá",
+     "Seguramente: «мабуть»."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "message",
+      "title": "на початку, з комою",
+      "note": "оцінка мовця",
+      "items": [
+       "Naturalmente, aceptó. Звісно.",
+       "Tristemente, murió.",
+       "Francamente, no."
+      ]
+     },
+     {
+      "icon": "tool",
+      "title": "після дієслова",
+      "note": "спосіб дії",
+      "items": [
+       "Habló naturalmente. Природно.",
+       "Sonrió tristemente.",
+       "Me habló francamente."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Locamente enamorados, económicamente viable: -mente перед прикметником",
@@ -70581,6 +72316,14 @@
     [
      "Es una caja cuidadosamente tallada.",
      "Це старанно різьблена скринька."
+    ],
+    [
+     "Está gravemente enfermo.",
+     "Він тяжко хворий."
+    ],
+    [
+     "Es legalmente imposible.",
+     "З юридичного погляду це неможливо."
     ]
    ],
    "exercises": [
@@ -70613,7 +72356,79 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Готові пари",
+     "table": {
+      "head": [
+       "Іспанською",
+       "Українською"
+      ],
+      "rows": [
+       [
+        "rotundamente falso",
+        "цілковита неправда"
+       ],
+       [
+        "locamente enamorado",
+        "до нестями закоханий"
+       ],
+       [
+        "gravemente herido",
+        "тяжко поранений"
+       ],
+       [
+        "estrechamente ligado",
+        "тісно пов'язаний"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Узгодження",
+     "paragraphs": [
+      "Прислівник стоїть як камінь, прикметник за іменником: medidas económicamente viables."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "económica viable",
+     "económicamente viable",
+     "Перед прикметником прислівник."
+    ],
+    [
+     "enamorado locamente está",
+     "está locamente enamorado",
+     "Прислівник перед дієприкметником."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "gauge",
+      "title": "наскільки",
+      "note": "міра",
+      "items": [
+       "completamente vacía",
+       "ligeramente dulce",
+       "profundamente triste"
+      ]
+     },
+     {
+      "icon": "world",
+      "title": "з якого погляду",
+      "note": "царина",
+      "items": [
+       "económicamente viable",
+       "técnicamente imposible",
+       "políticamente correcto"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Soy soltera, estoy soltera: тонкощі ser та estar",
@@ -70669,6 +72484,14 @@
     [
      "Está muy joven para su edad.",
      "Він має дуже молодий вигляд як на свої роки."
+    ],
+    [
+     "Está muy simpático hoy, ¿qué querrá?",
+     "Він сьогодні такий милий, цікаво, чого хоче?"
+    ],
+    [
+     "Mi abuelo está muy joven.",
+     "Дідусь виглядає дуже молодо."
     ]
    ],
    "exercises": [
@@ -70697,7 +72520,60 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Те саме слово, інший погляд",
+     "paragraphs": [
+      "Es guapa: такою її знають усі. Está guapa: такою я її бачу зараз. Тому estar часто звучить як комплімент або сюрприз."
+     ]
+    },
+    {
+     "title": "Bueno і bien",
+     "paragraphs": [
+      "Es bueno que vengas «добре, що ти прийдеш». Está bien que vengas «гаразд, приходь». Está bueno про людину означає «гарний на вроду», обережно."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es vivo todavía (живий)",
+     "Está vivo todavía",
+     "Живий: estar."
+    ],
+    [
+     "Es enfadado hoy",
+     "Está enfadado hoy",
+     "Настрій: estar."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "id",
+      "title": "ser",
+      "note": "риса, вдача",
+      "items": [
+       "ser callado мовчазна вдача",
+       "ser vivo кмітливий",
+       "ser molesto докучливий",
+       "ser interesado корисливий"
+      ]
+     },
+     {
+      "icon": "clock",
+      "title": "estar",
+      "note": "зараз, враження",
+      "items": [
+       "estar callado мовчить",
+       "estar vivo живий",
+       "estar molesto ображений",
+       "estar interesado зацікавлений"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Estar de camarero, estar por hacer, estar hecho",
@@ -70758,6 +72634,14 @@
     [
      "El piso está sin amueblar.",
      "Квартира без меблів."
+    ],
+    [
+     "Estamos de obras en casa.",
+     "У нас удома ремонт."
+    ],
+    [
+     "Está a punto de llover.",
+     "От-от піде дощ."
     ]
    ],
    "exercises": [
@@ -70786,7 +72670,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Estar de",
+     "paragraphs": [
+      "Тимчасова роль або обставина: de viaje, de vacaciones, de compras, de guardia, de luto. Артикля немає."
+     ]
+    },
+    {
+     "title": "Ser de, ser para",
+     "paragraphs": [
+      "Ser de: матеріал, походження, власник: Es de madera, Es de Ana. Ser para: призначення: Es para cortar."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es de vacaciones",
+     "Está de vacaciones",
+     "Обставина: estar."
+    ],
+    [
+     "Está de un camarero",
+     "Está de camarero",
+     "Без артикля."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "tools-kitchen-2",
+      "text": "estar de camarero",
+      "note": "тимчасово працює офіціантом"
+     },
+     {
+      "icon": "mood-smile",
+      "text": "estar de buen humor",
+      "note": "у гарному настрої"
+     },
+     {
+      "icon": "hourglass",
+      "text": "estar por hacer",
+      "note": "ще не зроблено"
+     },
+     {
+      "icon": "x",
+      "text": "estar sin hacer",
+      "note": "не зроблено"
+     },
+     {
+      "icon": "palette",
+      "text": "estar hecho un artista",
+      "note": "справжній митець"
+     }
+    ]
+   }
   },
   {
    "title": "No estoy para fiestas, está para comérselo",
@@ -70836,6 +72776,14 @@
     [
      "Estoy por coger un taxi, llego tarde.",
      "Мабуть, візьму таксі, я спізнююся."
+    ],
+    [
+     "Hoy no estoy para nadie.",
+     "Сьогодні мене ні для кого немає."
+    ],
+    [
+     "Estuve por decírselo.",
+     "Я мало йому не сказав."
     ]
    ],
    "exercises": [
@@ -70864,7 +72812,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «не до»",
+     "paragraphs": [
+      "No estoy para fiestas точно відповідає «мені не до свят». Людина в іспанській підмет, а в нас стоїть у давальному відмінку."
+     ]
+    },
+    {
+     "title": "Para і por",
+     "paragraphs": [
+      "Estoy para salir: уже виходжу. Estoy por salir: думаю, чи не вийти. В Америці estar por означає «от-от»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "No soy para bromas",
+     "No estoy para bromas",
+     "Estar."
+    ],
+    [
+     "Estoy para irme, pero dudo",
+     "Estoy por irme",
+     "Вагання: por."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-sad",
+      "text": "No estoy para bromas.",
+      "note": "мені не до жартів"
+     },
+     {
+      "icon": "heart",
+      "text": "Está para comérselo.",
+      "note": "такий гарненький"
+     },
+     {
+      "icon": "trash",
+      "text": "Está para tirarlo.",
+      "note": "час викинути"
+     },
+     {
+      "icon": "arrow-right",
+      "text": "Estoy por irme.",
+      "note": "мабуть, піду"
+     },
+     {
+      "icon": "flag",
+      "text": "Estoy por la paz.",
+      "note": "я за мир"
+     }
+    ]
+   }
   },
   {
    "title": "Усі минулі часи в одній розповіді",
@@ -70930,6 +72934,14 @@
     [
      "Nunca he olvidado lo que me dijiste.",
      "Я ніколи не забував того, що ти мені сказав."
+    ],
+    [
+     "Eran las tres y todavía no había comido.",
+     "Була третя, а я ще не обідала."
+    ],
+    [
+     "Estuve a punto de llamarte.",
+     "Я мало тобі не подзвонив."
     ]
    ],
    "exercises": [
@@ -70966,7 +72978,97 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Історія за чотири кроки",
+     "examples": [
+      [
+       "Era de noche y hacía viento.",
+       "Була ніч, віяв вітер. (тло)"
+      ],
+      [
+       "Oí un golpe y bajé.",
+       "Я почув удар і зійшов униз. (події)"
+      ],
+      [
+       "Alguien había dejado la ventana abierta.",
+       "Хтось залишив вікно відчиненим. (раніше)"
+      ],
+      [
+       "Desde ese día la cierro siempre.",
+       "Відтоді я завжди його зачиняю. (тепер)"
+      ]
+     ]
+    },
+    {
+     "title": "Fue чи era",
+     "paragraphs": [
+      "Fue un día perfecto завершує розповідь оцінкою. Era un día perfecto її починає: далі щось станеться."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Cuando era niño, una vez iba a París",
+     "Cuando era niño, una vez fui a París",
+     "Один раз: indefinido."
+    ],
+    [
+     "Se dio cuenta de que olvidó la cartera (за правилом)",
+     "Se dio cuenta de que había olvidado la cartera",
+     "Раніше: pluscuamperfecto."
+    ]
+   ],
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "Había olvidado la cartera.",
+      "note": "раніше: pluscuamperfecto",
+      "marks": [
+       [
+        "point",
+        8
+       ]
+      ]
+     },
+     {
+      "text": "Llovía.",
+      "note": "тло: imperfecto",
+      "marks": [
+       [
+        "span",
+        14,
+        34
+       ]
+      ]
+     },
+     {
+      "text": "Se levantó y salió.",
+      "note": "події: indefinido",
+      "marks": [
+       [
+        "point",
+        20,
+        26
+       ]
+      ]
+     },
+     {
+      "text": "Desde entonces no he vuelto.",
+      "note": "аж до тепер: perfecto",
+      "marks": [
+       [
+        "span",
+        30,
+        49
+       ]
+      ]
+     }
+    ],
+    "caption": "Чотири часи на одній лінії."
+   }
   },
   {
    "title": "Perdona, no sabía que eras tú: вибачення й подив",
@@ -71020,6 +73122,14 @@
     [
      "¿Lavarlo a mano? Eso ponía en la etiqueta.",
      "Чому вручну? Так було написано на етикетці."
+    ],
+    [
+     "¡Ah, estabas aquí!",
+     "А, ти тут!"
+    ],
+    [
+     "¿Cómo se llamaba tu perro?",
+     "Як там звати твого собаку?"
     ]
    ],
    "exercises": [
@@ -71048,7 +73158,57 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому минулий",
+     "paragraphs": [
+      "Минуло не те, що правда, а моя думка: до цієї миті я вважав інакше. Українською теж: «а я думала, що ти вдома»."
+     ]
+    },
+    {
+     "title": "Eso ponía",
+     "paragraphs": [
+      "«Так там було написано»: мовець перекладає відповідальність на етикетку, вивіску, лист."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "No sé que eras tú (вибачення)",
+     "No sabía que eras tú",
+     "Imperfecto."
+    ],
+    [
+     "¿No vives en Roma? (був певен, що так)",
+     "¿No vivías en Roma?",
+     "Перевіряємо попередню думку."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "mood-surprised",
+      "title": "я думав інакше",
+      "note": "imperfecto",
+      "items": [
+       "No sabía que eras tú.",
+       "Creía que estabas en casa."
+      ]
+     },
+     {
+      "icon": "help",
+      "title": "перевіряю",
+      "note": "imperfecto",
+      "items": [
+       "¿No vivías en Roma?",
+       "¿No trabajabas hoy?"
+      ]
+     }
+    ],
+    "caption": "Час минулий, а йдеться про «зараз»."
+   }
   },
   {
    "title": "¿Me habías llamado? ¿No te había dicho que no?",
@@ -71090,6 +73250,14 @@
     [
      "¿No habíamos quedado a las ocho?",
      "Хіба ми не домовлялися на восьму?"
+    ],
+    [
+     "¿Habían reservado mesa?",
+     "Ви бронювали столик?"
+    ],
+    [
+     "¿No me habías dicho que venías solo?",
+     "Хіба ти не казав мені, що прийдеш сам?"
     ]
    ],
    "exercises": [
@@ -71118,7 +73286,53 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Крок назад як ввічливість",
+     "paragraphs": [
+      "Іспанська відсуває прохання в минуле, щоб воно не тисло: quería замість quiero, había llamado замість ha llamado. Українською цю роботу робить «Ви часом не...»."
+     ]
+    },
+    {
+     "title": "Докір",
+     "paragraphs": [
+      "¿No te había dicho que...? «хіба я тобі не казала?». Далі суб'юнктив у минулому, якщо це було прохання."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿No te había dicho que no lo toques?",
+     "¿No te había dicho que no lo tocaras?",
+     "Головне в минулому."
+    ],
+    [
+     "¿No te habías ya marchado?",
+     "¿No te habías marchado ya?",
+     "Між haber і дієприкметником слів не ставлять."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "¿Me has llamado?",
+      "note": "звичайно",
+      "percent": 45
+     },
+     {
+      "text": "¿Me llamaba?",
+      "note": "чемно",
+      "percent": 72
+     },
+     {
+      "text": "¿Me había llamado?",
+      "note": "дуже чемно",
+      "percent": 95
+     }
+    ]
+   }
   },
   {
    "title": "¿No me habré dejado el gas abierto?: futuro perfecto з почуттям",
@@ -71168,6 +73382,14 @@
     [
      "¡Si se lo habré dicho veces!",
      "Та скільки разів я йому це казав!"
+    ],
+    [
+     "¿No se habrán perdido?",
+     "Чи не заблукали вони?"
+    ],
+    [
+     "Habrás comido algo, supongo.",
+     "Ти, мабуть, щось їв, сподіваюся."
     ]
    ],
    "exercises": [
@@ -71196,7 +73418,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «чи не»",
+     "paragraphs": [
+      "«Чи не забув я ключі?», «чи не ти це?»: наше «чи не» точно передає ¿No habré...?"
+     ]
+    },
+    {
+     "title": "Поступка",
+     "paragraphs": [
+      "Habrá estudiado mucho, pero...: «може, він і багато вчився, але». Перша половина погоджується, друга заперечує."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿No me he dejado el gas? (острах)",
+     "¿No me habré dejado el gas?",
+     "Здогад: futuro perfecto."
+    ],
+    [
+     "¿No serás tú el que llamó antes?",
+     "¿No habrás sido tú el que llamó antes?",
+     "Уже сталося: futuro perfecto."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "flame",
+      "text": "¿No me habré dejado el gas?",
+      "note": "тривога"
+     },
+     {
+      "icon": "eye",
+      "text": "¿No habrás sido tú?",
+      "note": "підозра"
+     },
+     {
+      "icon": "checklist",
+      "text": "Habrás cerrado, ¿no?",
+      "note": "перевірка"
+     },
+     {
+      "icon": "repeat",
+      "text": "¡Se lo habré dicho veces!",
+      "note": "скільки ж разів казав"
+     }
+    ]
+   }
   },
   {
    "title": "Haz eso y verás: наказ як умова",
@@ -71242,6 +73515,14 @@
     [
      "Ven o me enfado.",
      "Іди сюди, бо розсерджуся."
+    ],
+    [
+     "Dame tu número y te llamo.",
+     "Дай свій номер, і я подзвоню."
+    ],
+    [
+     "Estudia o suspenderás.",
+     "Учися, бо провалишся."
     ]
    ],
    "exercises": [
@@ -71270,7 +73551,74 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Y обіцяє, o погрожує",
+     "paragraphs": [
+      "Після y іде те, що станеться, якщо послухати. Після o те, що станеться, якщо ні. Українською «і» та «бо, інакше»."
+     ]
+    },
+    {
+     "title": "Приказки",
+     "paragraphs": [
+      "Dime con quién andas y te diré quién eres «скажи, хто твій друг, і я скажу, хто ти»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Llamas y te abrirán (порада)",
+     "Llama y te abrirán",
+     "Наказ."
+    ],
+    [
+     "Corre y perderás el tren",
+     "Corre o perderás el tren",
+     "Погроза: o."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Llama",
+        "якщо подзвониш",
+        true
+       ],
+       [
+        "y",
+        "",
+        true
+       ],
+       [
+        "te abrirán",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Calla",
+        "якщо не замовкнеш",
+        true
+       ],
+       [
+        "o",
+        "",
+        true
+       ],
+       [
+        "me voy",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Que pase, véase, ¡a dormir!: наказ без наказової форми",
@@ -71322,6 +73670,14 @@
     [
      "¿Tienes frío? ¡Haberte abrigado!",
      "Холодно? Треба було тепліше вдягнутися!"
+    ],
+    [
+     "Que espere un momento.",
+     "Хай зачекає хвилинку."
+    ],
+    [
+     "¡Haber venido antes!",
+     "Треба було прийти раніше!"
     ]
    ],
    "exercises": [
@@ -71350,7 +73706,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «хай»",
+     "paragraphs": [
+      "«Хай зайде» дорівнює Que pase. Дієслово в суб'юнктиві, як завжди після такого que."
+     ]
+    },
+    {
+     "title": "Наказ у підручниках",
+     "paragraphs": [
+      "Véase, compárese, tradúzcase: форма usted з -se. Українською «дивіться», «див.», «перекладіть»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Que pasa el siguiente",
+     "Que pase el siguiente",
+     "Суб'юнктив."
+    ],
+    [
+     "Se véase la página 30",
+     "Véase la página 30",
+     "Se приєднане в кінці."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "users",
+      "text": "Que pase el siguiente.",
+      "note": "хай зайде"
+     },
+     {
+      "icon": "book",
+      "text": "Véase la página 30.",
+      "note": "див. с. 30"
+     },
+     {
+      "icon": "flask",
+      "text": "Agítese antes de usar.",
+      "note": "інструкція"
+     },
+     {
+      "icon": "bed",
+      "text": "¡A dormir!",
+      "note": "спати!"
+     },
+     {
+      "icon": "mood-angry",
+      "text": "¡Haberlo dicho!",
+      "note": "треба було сказати"
+     }
+    ]
+   }
   },
   {
    "title": "Oye, mira: привертаємо увагу й пояснюємо",
@@ -71377,6 +73789,14 @@
     [
      "Mira que si perdemos el vuelo...",
      "А що, як ми спізнимося на літак..."
+    ],
+    [
+     "Mira, hagamos una cosa.",
+     "Слухай, зробімо так."
+    ],
+    [
+     "Oye, ¿y si pedimos una pizza?",
+     "Слухай, а може, замовимо піцу?"
     ]
    ],
    "exercises": [
@@ -71451,6 +73871,57 @@
       "уявити малоймовірне"
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "«Слухай» чи «дивись»",
+     "paragraphs": [
+      "Українською ми починаємо пояснення словом «слухай», а іспанці частіше mira. Oye привертає увагу, mira готує до пояснення."
+     ]
+    },
+    {
+     "title": "З ким як",
+     "paragraphs": [
+      "Друг: oye, mira. Незнайомий: oiga, mire. З кількома: oíd, mirad; oigan, miren."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Oiga, tío",
+     "Oye, tío",
+     "Друг: форма tú."
+    ],
+    [
+     "¡Mira que seas terco!",
+     "¡Mira que eres terco!",
+     "Індикатив."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "ear",
+      "text": "Oye, oiga",
+      "note": "слухай, перепрошую: кличемо"
+     },
+     {
+      "icon": "eye",
+      "text": "Mira, mire",
+      "note": "розумієш: пояснюємо"
+     },
+     {
+      "icon": "mood-angry",
+      "text": "¡Mira que eres terco!",
+      "note": "ну й упертий"
+     },
+     {
+      "icon": "cloud",
+      "text": "Mira que si nos toca...",
+      "note": "а раптом виграємо"
+     }
+    ]
    }
   },
   {
@@ -71502,6 +73973,14 @@
     [
      "Daos cuenta de lo que habéis hecho.",
      "Усвідомте, що ви накоїли."
+    ],
+    [
+     "Fíjate en ese edificio.",
+     "Зверни увагу на той будинок."
+    ],
+    [
+     "Imagínate la cara que puso.",
+     "Уяви собі, яке в нього було обличчя."
     ]
    ],
    "exercises": [
@@ -71534,7 +74013,53 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Fijarse en",
+     "paragraphs": [
+      "Коли є на що дивитися, потрібне en: Fíjate en los detalles. Без нього це вигук: Fíjate, ya son las doce."
+     ]
+    },
+    {
+     "title": "Darse cuenta de",
+     "paragraphs": [
+      "«Помітити, усвідомити»: Me di cuenta de mi error. Не плутайте з realizar «здійснювати»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Fíjate los detalles",
+     "Fíjate en los detalles",
+     "Прийменник en."
+    ],
+    [
+     "Date cuenta que es tarde",
+     "Date cuenta de que es tarde",
+     "Прийменник de."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "bulb",
+      "text": "Fíjate",
+      "note": "зверни увагу"
+     },
+     {
+      "icon": "palette",
+      "text": "Imagínate",
+      "note": "уяви собі"
+     },
+     {
+      "icon": "alert-circle",
+      "text": "Date cuenta",
+      "note": "зрозумій, усвідом"
+     }
+    ]
+   }
   },
   {
    "title": "¡Anda!: подив, прохання, недовіра",
@@ -71557,6 +74082,14 @@
     [
      "¡Anda que no te he llamado veces!",
      "Скільки ж разів я тобі дзвонив!"
+    ],
+    [
+     "Anda, no te enfades.",
+     "Ну, не сердься."
+    ],
+    [
+     "¡Anda, qué casualidad!",
+     "Ого, який збіг!"
     ]
    ],
    "exercises": [
@@ -71618,6 +74151,57 @@
       "¡Anda que no hace frío!"
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Одне слово, чотири тони",
+     "paragraphs": [
+      "Прочитайте вголос: здивовано, лагідно, недовірливо, з притиском. Зміст дає голос, на письмі допомагають знаки."
+     ]
+    },
+    {
+     "title": "Anda que no",
+     "paragraphs": [
+      "Заперечення в ньому ствердне: Anda que no es caro «ще й який дорогий»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Andad, ayudadme (м'яке прохання до друзів)",
+     "Anda, ayudadme",
+     "Anda не змінюється."
+    ],
+    [
+     "¡Ya anda! (не вірю)",
+     "¡Anda ya!",
+     "Порядок."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-surprised",
+      "text": "¡Anda, si eres tú!",
+      "note": "ой, та це ти!"
+     },
+     {
+      "icon": "hand-finger",
+      "text": "Anda, ayúdame.",
+      "note": "ну допоможи"
+     },
+     {
+      "icon": "x",
+      "text": "¡Anda ya!",
+      "note": "та ну, не вірю"
+     },
+     {
+      "icon": "trending-up",
+      "text": "¡Anda que no hace frío!",
+      "note": "ще й як холодно"
+     }
+    ]
    }
   },
   {
@@ -71678,6 +74262,14 @@
     [
      "¡Vamos, un último esfuerzo!",
      "Нумо, останнє зусилля!"
+    ],
+    [
+     "Venga, os invito yo.",
+     "Гаразд, я пригощаю."
+    ],
+    [
+     "Es antipático; vamos, que no me cae bien.",
+     "Він неприємний, словом, він мені не до душі."
     ]
    ],
    "exercises": [
@@ -71706,7 +74298,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «давай»",
+     "paragraphs": [
+      "Одним «давай» ми підганяємо, погоджуємося і прощаємося. Venga робить те саме."
+     ]
+    },
+    {
+     "title": "Vamos, que",
+     "paragraphs": [
+      "Підсумок: «словом», «тобто». Після que повне речення: No contesta; vamos, que no quiere."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Venid, daos prisa (підбадьорення)",
+     "Venga, daos prisa",
+     "Venga не змінюється."
+    ],
+    [
+     "¡Ya venga!",
+     "¡Venga ya!",
+     "Порядок."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "thumb-up",
+      "text": "¡Venga, tú puedes!",
+      "note": "давай!"
+     },
+     {
+      "icon": "circle-check",
+      "text": "Venga, vale.",
+      "note": "гаразд"
+     },
+     {
+      "icon": "phone",
+      "text": "Venga, hasta luego.",
+      "note": "ну, бувай"
+     },
+     {
+      "icon": "x",
+      "text": "¡Venga ya!",
+      "note": "та годі!"
+     },
+     {
+      "icon": "equal",
+      "text": "vamos, un robo",
+      "note": "словом, грабунок"
+     }
+    ]
+   }
   },
   {
    "title": "¡Vaya! Vaya si lo sé: подив, жаль, підсилення",
@@ -71756,6 +74404,14 @@
     [
      "¡Vaya con la abuela, qué bien baila!",
      "Оце так бабуся, як гарно танцює!"
+    ],
+    [
+     "¡Vaya, no me lo esperaba!",
+     "Оце так, я цього не чекала!"
+    ],
+    [
+     "¿Que si llovió? ¡Vaya si llovió!",
+     "Чи йшов дощ? Ще й який!"
     ]
    ],
    "exercises": [
@@ -71784,7 +74440,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «ще й як»",
+     "paragraphs": [
+      "¡Vaya si...! повторює дієслово із запитання: ¿Comes mucho? ¡Vaya si como! Після si індикатив."
+     ]
+    },
+    {
+     "title": "Знак оцінки",
+     "paragraphs": [
+      "¡Vaya coche! може бути захватом і глузуванням. Без інтонації не розрізнити, тому додають: ¡Vaya coche más bonito!"
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Vaya un hotel!",
+     "¡Vaya hotel!",
+     "Звичайно без артикля."
+    ],
+    [
+     "¡Vaya si lo sepa!",
+     "¡Vaya si lo sé!",
+     "Індикатив."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-sad",
+      "text": "¡Vaya, se ha roto!",
+      "note": "от халепа"
+     },
+     {
+      "icon": "thumb-down",
+      "text": "¡Vaya hotel!",
+      "note": "ну й готель"
+     },
+     {
+      "icon": "mood-surprised",
+      "text": "¡Vaya con el niño!",
+      "note": "ну й хлопчик"
+     },
+     {
+      "icon": "trending-up",
+      "text": "¡Vaya si lo sé!",
+      "note": "ще й як знаю"
+     }
+    ]
+   }
   },
   {
    "title": "¡Toma! ¡Dale! ¡Y dale con!: подив, радість, роздратування",
@@ -71840,6 +74547,14 @@
     [
      "¡Toma ya, tres puntos más!",
      "Ого, ще три очки!"
+    ],
+    [
+     "¡Toma ya, hemos ganado!",
+     "Є! Ми виграли!"
+    ],
+    [
+     "¡Y dale con lo mismo!",
+     "І знову те саме!"
     ]
    ],
    "exercises": [
@@ -71868,7 +74583,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Toma і tome",
+     "paragraphs": [
+      "До друга toma, до незнайомого tome: Tome, su cambio «ось Ваша решта». Вигук ¡Toma! не змінюється."
+     ]
+    },
+    {
+     "title": "Dale в Аргентині",
+     "paragraphs": [
+      "Там це найзвичніша згода, як vale в Іспанії: ¿Vamos? ¡Dale!"
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Dale y con la moto!",
+     "¡Y dale con la moto!",
+     "Порядок сталий."
+    ],
+    [
+     "¡Y dale con que no te escuche!",
+     "¡Y dale con que no te escucho!",
+     "Індикатив."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "hand-grab",
+      "text": "Toma, tu abrigo.",
+      "note": "на, тримай"
+     },
+     {
+      "icon": "mood-surprised",
+      "text": "¡Toma, no lo sabía!",
+      "note": "ого!"
+     },
+     {
+      "icon": "ball-football",
+      "text": "¡Toma ya!",
+      "note": "є! ура!"
+     },
+     {
+      "icon": "mood-angry",
+      "text": "¡Y dale con la moto!",
+      "note": "знову він за своє"
+     }
+    ]
+   }
   },
   {
    "title": "Decir que viene, decir que venga: одне дієслово, два способи",
@@ -71915,6 +74681,14 @@
     [
      "Entiendo que te duela.",
      "Я розумію, що тобі боляче."
+    ],
+    [
+     "Me escribió que había llegado.",
+     "Він написав мені, що приїхав."
+    ],
+    [
+     "Me escribió que fuera a verlo.",
+     "Він написав мені, щоб я приїхав його побачити."
     ]
    ],
    "exercises": [
@@ -71947,7 +74721,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Що» і «щоб»",
+     "paragraphs": [
+      "Українською різниця чітка: «каже, що прийде», «каже, щоб прийшов». Де в нас «щоб», там суб'юнктив."
+     ]
+    },
+    {
+     "title": "Sentir",
+     "paragraphs": [
+      "Відчувати: Siento que me miran. Шкодувати: Siento que estés enfermo. Українською два різні дієслова."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Dile que viene (хай прийде)",
+     "Dile que venga",
+     "«Щоб»."
+    ],
+    [
+     "Siento que te vas (шкода)",
+     "Siento que te vayas",
+     "Жаль: суб'юнктив."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "info-circle",
+      "title": "індикатив",
+      "note": "повідомляю, відчуваю",
+      "items": [
+       "Dice que viene.",
+       "Siento que tiembla.",
+       "Insiste en que es cierto."
+      ]
+     },
+     {
+      "icon": "hand-finger",
+      "title": "суб'юнктив",
+      "note": "прошу, оцінюю",
+      "items": [
+       "Dice que venga.",
+       "Siento que te vayas.",
+       "Insiste en que vayamos."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "No recuerdo que estuviera, no creas que es fácil",
@@ -71993,6 +74818,14 @@
     [
      "No digo que sea mentira.",
      "Я не кажу, що це брехня."
+    ],
+    [
+     "No pienses que me olvidé.",
+     "Не думай, що я забув."
+    ],
+    [
+     "El hecho de que llueva no me importa.",
+     "Те, що йде дощ, мене не обходить."
     ]
    ],
    "exercises": [
@@ -72021,7 +74854,56 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому заборона інша",
+     "paragraphs": [
+      "No creo que sea fácil: сумніваюся. No creas que es fácil: знаю, що ні, і тебе застерігаю. Сумніву немає, тож і суб'юнктива теж."
+     ]
+    },
+    {
+     "title": "El hecho de que",
+     "paragraphs": [
+      "Факт відомий, і ми його оцінюємо. Тому суб'юнктив, хоч слово hecho означає «факт»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "No creas que sea fácil (застереження)",
+     "No creas que es fácil",
+     "Індикатив."
+    ],
+    [
+     "El hecho que sea joven",
+     "El hecho de que sea joven",
+     "Потрібне de."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle-x",
+      "title": "звичайне заперечення",
+      "note": "суб'юнктив",
+      "items": [
+       "No recuerdo que estuviera.",
+       "No parece que llueva."
+      ]
+     },
+     {
+      "icon": "hand-stop",
+      "title": "заборона або заперечне запитання",
+      "note": "індикатив",
+      "items": [
+       "No creas que es fácil.",
+       "¿No ves que estoy ocupado?"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Siento haber llegado tarde: складений інфінітив",
@@ -72044,6 +74926,14 @@
     [
      "Me alegro de haber venido.",
      "Я радий, що прийшов."
+    ],
+    [
+     "Perdona por no haber llamado.",
+     "Вибач, що не подзвонила."
+    ],
+    [
+     "Recuerdo haberlo visto antes.",
+     "Пам'ятаю, що вже бачив це."
     ]
    ],
    "exercises": [
@@ -72096,6 +74986,55 @@
       "Lo acusan de haber mentido."
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Коли досить простого",
+     "paragraphs": [
+      "Після прийменників часу порядок і так ясний: después de comer. Складений там зайвий, хоч і не помилковий."
+     ]
+    },
+    {
+     "title": "Займенник",
+     "paragraphs": [
+      "Приєднується до haber: haberte visto, haberlo dicho, haberse ido."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Siento llegar tarde ayer",
+     "Siento haber llegado tarde ayer",
+     "Раніша дія."
+    ],
+    [
+     "Siento haber molestadote",
+     "Siento haberte molestado",
+     "До haber."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "arrow-right",
+      "title": "простий",
+      "note": "водночас або потім",
+      "items": [
+       "Siento molestarte.",
+       "Lo acusan de mentir."
+      ]
+     },
+     {
+      "icon": "arrow-back",
+      "title": "складений",
+      "note": "раніше",
+      "items": [
+       "Siento haberte molestado.",
+       "Lo acusan de haber mentido."
+      ]
+     }
+    ]
    }
   },
   {
@@ -72147,6 +75086,14 @@
     [
      "Toda la mañana hubo un ir y venir de clientes.",
      "Цілий ранок клієнти приходили й виходили."
+    ],
+    [
+     "El buen comer es un placer.",
+     "Смачно попоїсти це насолода."
+    ],
+    [
+     "Tiene un andar elegante.",
+     "У нього елегантна хода."
     ]
    ],
    "exercises": [
@@ -72175,7 +75122,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Інфінітив став іменником",
+     "paragraphs": [
+      "El deber «обов'язок», el ser «істота», el saber «знання», el atardecer «надвечір'я»: у словнику вони вже окремі слова."
+     ]
+    },
+    {
+     "title": "Рід завжди чоловічий",
+     "paragraphs": [
+      "El mucho hablar cansa. Прикметник теж чоловічого роду."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "la poder",
+     "el poder",
+     "Чоловічий рід."
+    ],
+    [
+     "a mí entender",
+     "a mi entender",
+     "Присвійне mi без знака."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "eye",
+      "text": "en un abrir y cerrar de ojos",
+      "note": "в одну мить"
+     },
+     {
+      "icon": "bulb",
+      "text": "a mi entender",
+      "note": "на мою думку"
+     },
+     {
+      "icon": "users",
+      "text": "un ir y venir",
+      "note": "метушня"
+     },
+     {
+      "icon": "crown",
+      "text": "el poder",
+      "note": "влада"
+     },
+     {
+      "icon": "sunrise",
+      "text": "el amanecer",
+      "note": "світанок"
+     }
+    ]
+   }
   },
   {
    "title": "Cocinar, lo que se dice cocinar, no cocina",
@@ -72222,6 +75225,14 @@
     [
      "¿Bailar yo? Ni loca.",
      "Щоб я танцювала? Нізащо."
+    ],
+    [
+     "Gustar, me gusta, pero es caro.",
+     "Подобатися подобається, але дорого."
+    ],
+    [
+     "¿Madrugar yo? ¡Jamás!",
+     "Щоб я рано вставала? Ніколи!"
     ]
    ],
    "exercises": [
@@ -72250,7 +75261,87 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українською той самий хід",
+     "paragraphs": [
+      "«Спати то сплю, але погано»: ми теж повторюємо дієслово. Відмінність у комі та в тому, що «то» іспанською не перекладають."
+     ]
+    },
+    {
+     "title": "Lo que se dice",
+     "paragraphs": [
+      "«У повному сенсі слова»: Rico, lo que se dice rico, no es. Працює і з прикметником."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Durmiendo, duermo, pero mal",
+     "Dormir, duermo, pero mal",
+     "Інфінітив."
+    ],
+    [
+     "¿Tú cocinas? (не вірю)",
+     "¿Cocinar tú?",
+     "Підмет після інфінітива."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Dormir,",
+        "",
+        true
+       ],
+       [
+        "dormir,",
+        "",
+        true
+       ],
+       [
+        "no duermo.",
+        "власне, не сплю"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Llover,",
+        "",
+        true
+       ],
+       [
+        "llueve,",
+        ""
+       ],
+       [
+        "pero poco.",
+        "дощ то йде, але"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¿Cocinar",
+        "",
+        true
+       ],
+       [
+        "tú?",
+        "ти й готувати?",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Difícil de creer, por hacer, sin planchar",
@@ -72299,6 +75390,14 @@
     [
      "No tengo nada que ponerme.",
      "Мені нічого вдягнути."
+    ],
+    [
+     "Este nombre es fácil de recordar.",
+     "Це ім'я легко запам'ятати."
+    ],
+    [
+     "No hay tiempo que perder.",
+     "Немає часу зволікати."
     ]
    ],
    "exercises": [
@@ -72327,7 +75426,90 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Де de, а де ні",
+     "paragraphs": [
+      "Перевірте підмет. Este texto es difícil de leer: підмет текст. Es difícil leer: підмет «читати». Українською обидва «важко читати»."
+     ]
+    },
+    {
+     "title": "Por і sin",
+     "paragraphs": [
+      "La cama está por hacer: ще зроблю. La cama está sin hacer: просто не застелена."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es difícil de encontrar piso",
+     "Es difícil encontrar piso",
+     "Підмет інфінітив: без de."
+    ],
+    [
+     "Este piso es difícil encontrar",
+     "Este piso es difícil de encontrar",
+     "Підмет річ: з de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Es un texto",
+        ""
+       ],
+       [
+        "difícil de leer",
+        "про річ: de",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Es difícil",
+        "",
+        true
+       ],
+       [
+        "leer este texto",
+        "без de"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "una camisa",
+        ""
+       ],
+       [
+        "sin planchar",
+        "не випрасувана",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "cosas",
+        ""
+       ],
+       [
+        "por hacer",
+        "ще треба",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Creo tener razón, creo que tengo razón",
@@ -72349,6 +75531,14 @@
     [
      "Dice no recordar nada.",
      "Він каже, що нічого не пам'ятає."
+    ],
+    [
+     "Asegura haber pagado.",
+     "Він запевняє, що заплатив."
+    ],
+    [
+     "Creo recordar su cara.",
+     "Здається, я пам'ятаю його обличчя."
     ]
    ],
    "exercises": [
@@ -72406,6 +75596,57 @@
       "Afirma que la conoce."
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Коли це неможливо",
+     "paragraphs": [
+      "Якщо люди різні, інфінітив не годиться: Creo que tienes razón. Українською такої будови немає, ми завжди кажемо «що»."
+     ]
+    },
+    {
+     "title": "Creer + інфінітив у житті",
+     "paragraphs": [
+      "Створює легку невпевненість: Creo haberte visto antes «здається, я тебе вже десь бачив»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Creo tienes razón",
+     "Creo que tienes razón",
+     "Різні люди: que."
+    ],
+    [
+     "Creo a tener razón",
+     "Creo tener razón",
+     "Без прийменника."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "pencil",
+      "title": "письмо",
+      "note": "інфінітив, той самий підмет",
+      "items": [
+       "Creo tener razón.",
+       "Dice no saberlo.",
+       "Afirma conocerla."
+      ]
+     },
+     {
+      "icon": "message",
+      "title": "розмова",
+      "note": "que + особова форма",
+      "items": [
+       "Creo que tengo razón.",
+       "Dice que no lo sabe.",
+       "Afirma que la conoce."
+      ]
+     }
+    ]
    }
   },
   {
@@ -72452,6 +75693,14 @@
     [
      "No creas que va a ser tan sencillo.",
      "Не думай, що це буде так просто."
+    ],
+    [
+     "¿No te parece que está enfadado?",
+     "Тобі не здається, що він сердитий?"
+    ],
+    [
+     "No te creas que no me di cuenta.",
+     "Не думай, що я не помітила."
     ]
    ],
    "exercises": [
@@ -72480,7 +75729,50 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Хто сумнівається",
+     "paragraphs": [
+      "No creo: сумніваюся я. ¿No crees que exagera?: я певен, питаю твоєї згоди. Українське «чи не здається тобі, що»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¿No crees que exagere?",
+     "¿No crees que exagera?",
+     "Чекаємо згоди: індикатив."
+    ],
+    [
+     "No digas que no te avisara",
+     "No digas que no te avisé",
+     "Індикатив."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "help",
+      "title": "No creo que...",
+      "note": "я сумніваюся: суб'юнктив",
+      "items": [
+       "No creo que tenga razón.",
+       "No digo que sea fácil."
+      ]
+     },
+     {
+      "icon": "hand-stop",
+      "title": "No creas que..., ¿No crees que...?",
+      "note": "індикатив",
+      "items": [
+       "No digas que no te avisé.",
+       "¿No crees que exagera?"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Me permitió salir, me permitió que saliera",
@@ -72527,6 +75819,14 @@
     [
      "Mi jefa me recomendó que descansara.",
      "Моя начальниця порадила мені відпочити."
+    ],
+    [
+     "Mi padre no me dejó ir.",
+     "Батько не дозволив мені піти."
+    ],
+    [
+     "Nos mandaron esperar fuera.",
+     "Нам наказали чекати надворі."
     ]
    ],
    "exercises": [
@@ -72555,7 +75855,91 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дозволити кому? що?",
+     "paragraphs": [
+      "Українське «дозволив мені піти» будується так само, тому інфінітив тут природніший. З que речення важче, зате точніше називає людину: Permitió que los niños entraran."
+     ]
+    },
+    {
+     "title": "Hacer",
+     "paragraphs": [
+      "Me hizo reír «розсмішив мене», Nos hizo esperar «змусив чекати». Після hacer зазвичай інфінітив."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me permitió que salgo",
+     "Me permitió que saliera",
+     "Після que суб'юнктив."
+    ],
+    [
+     "Les prohibieron de usar el móvil",
+     "Les prohibieron usar el móvil",
+     "Без de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Me",
+        "мені",
+        true
+       ],
+       [
+        "permitió",
+        ""
+       ],
+       [
+        "salir",
+        "інфінітив",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Permitió",
+        ""
+       ],
+       [
+        "que",
+        ""
+       ],
+       [
+        "saliera",
+        "суб'юнктив",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Les",
+        "",
+        true
+       ],
+       [
+        "prohíben",
+        ""
+       ],
+       [
+        "fumar",
+        "",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Ojalá hayan llegado! ¡Qué raro que no haya escrito!",
@@ -72606,6 +75990,14 @@
     [
      "Tal vez lo haya olvidado en el taxi.",
      "Може, вона забула його в таксі."
+    ],
+    [
+     "¡Ojalá no me haya equivocado!",
+     "Хоч би я не помилився!"
+    ],
+    [
+     "¡Qué bien que hayas encontrado trabajo!",
+     "Як добре, що ти знайшов роботу!"
     ]
    ],
    "exercises": [
@@ -72638,7 +76030,68 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українською",
+     "paragraphs": [
+      "«Хоч би приїхали» двозначне: ще не приїхали чи вже мали. Іспанська розрізняє це формою."
+     ]
+    },
+    {
+     "title": "Quizá + haya",
+     "paragraphs": [
+      "Tal vez se haya dormido: «може, заснув». Індикатив теж можливий: Tal vez se ha dormido."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Ojalá han llegado!",
+     "¡Ojalá hayan llegado!",
+     "Суб'юнктив."
+    ],
+    [
+     "¡Qué pena que no has venido!",
+     "¡Qué pena que no hayas venido!",
+     "Оцінка: суб'юнктив."
+    ]
+   ],
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "¡Ojalá lleguen bien!",
+      "note": "ще в дорозі",
+      "marks": [
+       [
+        "point",
+        70
+       ]
+      ]
+     },
+     {
+      "text": "¡Ojalá hayan llegado!",
+      "note": "мали вже доїхати",
+      "marks": [
+       [
+        "point",
+        42
+       ]
+      ]
+     },
+     {
+      "text": "¡Ojalá hubieran llegado!",
+      "note": "не доїхали, шкода",
+      "marks": [
+       [
+        "point",
+        24
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Nos complace invitarlos, es fácil perderse",
@@ -72694,6 +76147,14 @@
     [
      "Resultó imposible reparar el motor.",
      "Відремонтувати двигун виявилося неможливо."
+    ],
+    [
+     "Me cuesta madrugar.",
+     "Мені важко рано вставати."
+    ],
+    [
+     "¿Os apetece que salgamos?",
+     "Хочете, вийдемо кудись?"
     ]
    ],
    "exercises": [
@@ -72726,7 +76187,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Fácil: легко чи ймовірно",
+     "paragraphs": [
+      "Es fácil perderse «легко заблукати». Es fácil que se pierdan «вони, мабуть, заблукають». Друге говорить про ймовірність."
+     ]
+    },
+    {
+     "title": "Українською",
+     "paragraphs": [
+      "«Мені подобається готувати», «мені подобається, що ти готуєш»: та сама межа проходить там, де з'являється друга особа."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me encanta que cocinar",
+     "Me encanta cocinar",
+     "Без que."
+    ],
+    [
+     "¿Le importa abro la ventana?",
+     "¿Le importa que abra la ventana?",
+     "Que + суб'юнктив."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "user",
+      "title": "одна людина або всі",
+      "note": "інфінітив",
+      "items": [
+       "Me encanta cocinar.",
+       "Es fácil perderse.",
+       "¿Te importa esperar?"
+      ]
+     },
+     {
+      "icon": "users",
+      "title": "двоє",
+      "note": "que + суб'юнктив",
+      "items": [
+       "Me encanta que cocines.",
+       "Es fácil que os perdáis.",
+       "¿Te importa que fume?"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Me saca de quicio que griten: сильні почуття",
@@ -72780,6 +76292,14 @@
     [
      "Me hace mucha ilusión que vengas a mi boda.",
      "Я дуже радий, що ти прийдеш на моє весілля."
+    ],
+    [
+     "Me pone de los nervios que lleguen tarde.",
+     "Мене дратує, коли вони запізнюються."
+    ],
+    [
+     "Me da mucha rabia perder.",
+     "Мене злить програвати."
     ]
    ],
    "exercises": [
@@ -72808,7 +76328,53 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Мене бісить, коли»",
+     "paragraphs": [
+      "Українське «коли» тут не cuando, а que з суб'юнктивом: Me saca de quicio que griten."
+     ]
+    },
+    {
+     "title": "Підмет ціла дія",
+     "paragraphs": [
+      "Дієслово завжди в однині: Me saca de quicio que griten todos. Змінюється займенник: me, te, le, nos, os, les."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me saca de quicio cuando griten",
+     "Me saca de quicio que griten",
+     "Que + суб'юнктив."
+    ],
+    [
+     "Me sacan de quicio que griten",
+     "Me saca de quicio que griten",
+     "Однина."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "me molesta",
+      "note": "трохи заважає",
+      "percent": 35
+     },
+     {
+      "text": "me pone de mal humor",
+      "note": "псує настрій",
+      "percent": 62
+     },
+     {
+      "text": "me saca de quicio",
+      "note": "доводить до сказу",
+      "percent": 97
+     }
+    ]
+   }
   },
   {
    "title": "Merece ganar, merece que la escuchen",
@@ -72855,6 +76421,14 @@
     [
      "Cerré la puerta para evitar que entrara el gato.",
      "Я зачинив двері, щоб не впустити кота."
+    ],
+    [
+     "Procura llegar a tiempo.",
+     "Постарайся прийти вчасно."
+    ],
+    [
+     "Procura que nadie se entere.",
+     "Подбай, щоб ніхто не дізнався."
     ]
    ],
    "exercises": [
@@ -72883,7 +76457,98 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Без прийменника",
+     "paragraphs": [
+      "Intentar, conseguir, lograr, evitar, merecer приєднують інфінітив прямо. Tratar і llegar вимагають прийменника: tratar de, llegar a."
+     ]
+    },
+    {
+     "title": "Українське «щоб»",
+     "paragraphs": [
+      "«Домігся, щоб його впустили»: Consiguió que lo dejaran entrar."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Consiguió de entrar",
+     "Consiguió entrar",
+     "Без de."
+    ],
+    [
+     "Logró que vinieron",
+     "Logró que vinieran",
+     "Суб'юнктив."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Merece",
+        ""
+       ],
+       [
+        "ganar",
+        "він сам",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Merece",
+        ""
+       ],
+       [
+        "que",
+        ""
+       ],
+       [
+        "le den el premio",
+        "інші",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Evitó",
+        ""
+       ],
+       [
+        "mirarme",
+        "",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Evitó",
+        ""
+       ],
+       [
+        "que",
+        ""
+       ],
+       [
+        "la miraran",
+        "",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Me alegro de que, pienso que: коли потрібне de",
@@ -72938,6 +76603,14 @@
     [
      "Estoy segura de que vendrán.",
      "Я певна, що вони прийдуть."
+    ],
+    [
+     "Tengo ganas de que llegue el verano.",
+     "Я дуже хочу, щоб настало літо."
+    ],
+    [
+     "Creo que tienes fiebre.",
+     "Мені здається, у тебе гарячка."
     ]
    ],
    "exercises": [
@@ -72966,7 +76639,94 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Перевірка словом eso",
+     "paragraphs": [
+      "Estoy seguro de eso, отже Estoy seguro de que. Digo eso, отже Digo que. Перевірка займає секунду й не підводить."
+     ]
+    },
+    {
+     "title": "Me alegro de que і me alegra que",
+     "paragraphs": [
+      "Me alegro de que, але Me alegra que. Різниця в тому, чи є підмет yo."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Creo de que tienes razón",
+     "Creo que tienes razón",
+     "Creo eso."
+    ],
+    [
+     "Me di cuenta que era tarde",
+     "Me di cuenta de que era tarde",
+     "Cuenta de eso."
+    ],
+    [
+     "No hay duda que",
+     "No hay duda de que",
+     "Duda de eso."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Me alegro",
+        ""
+       ],
+       [
+        "de",
+        "¿de qué te alegras?",
+        true
+       ],
+       [
+        "que vengas",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Pienso",
+        ""
+       ],
+       [
+        "que",
+        "¿qué piensas?"
+       ],
+       [
+        "vienes",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Insisto",
+        ""
+       ],
+       [
+        "en",
+        "¿en qué insistes?",
+        true
+       ],
+       [
+        "que vengas",
+        ""
+       ]
+      ]
+     }
+    ],
+    "caption": "Прийменник є в запитанні, буде й перед que."
+   }
   },
   {
    "title": "Дієслова з a: atreverse a, renunciar a, oponerse a",
@@ -73056,6 +76816,14 @@
     [
      "Nadie se opuso a que abrieran la ventana.",
      "Ніхто не був проти, щоб відчинили вікно."
+    ],
+    [
+     "Me acostumbré a su silencio.",
+     "Я звикла до його мовчання."
+    ],
+    [
+     "¿A qué se dedica usted?",
+     "Чим Ви займаєтеся?"
     ]
    ],
    "exercises": [
@@ -73088,7 +76856,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Рух до мети",
+     "paragraphs": [
+      "Уявіть стрілку: до звички, до справи, до мети. Українські прийменники різні («до», «від», «проти»), а іспанський один."
+     ]
+    },
+    {
+     "title": "A з артиклем",
+     "paragraphs": [
+      "A + el зливається: Se opuso al plan, Renunció al cargo."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Renunció del cargo",
+     "Renunció al cargo",
+     "Renunciar a."
+    ],
+    [
+     "Me opongo contra el plan",
+     "Me opongo al plan",
+     "Oponerse a."
+    ],
+    [
+     "Asistí en la boda",
+     "Asistí a la boda",
+     "Asistir a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "atreverse",
+        ""
+       ],
+       [
+        "a",
+        "наважитися",
+        true
+       ],
+       [
+        "saltar",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "oponerse",
+        ""
+       ],
+       [
+        "a",
+        "бути проти",
+        true
+       ],
+       [
+        "la venta",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "renunciar",
+        ""
+       ],
+       [
+        "a",
+        "відмовитися від",
+        true
+       ],
+       [
+        "la herencia",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "dedicarse",
+        ""
+       ],
+       [
+        "a",
+        "займатися",
+        true
+       ],
+       [
+        "la pesca",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Someterse a, atenerse a, exponerse a: скоритися або наразитися",
@@ -73165,6 +77037,14 @@
     [
      "Una vecina se brindó a cuidar al gato.",
      "Одна сусідка зголосилася доглянути кота."
+    ],
+    [
+     "Me ofrecí a llevarla al hospital.",
+     "Я зголосився відвезти її в лікарню."
+    ],
+    [
+     "Hay que atenerse a las consecuencias.",
+     "Доводиться нести наслідки."
     ]
    ],
    "exercises": [
@@ -73193,7 +77073,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дві групи за змістом",
+     "paragraphs": [
+      "Скоритися або прийняти: someterse, atenerse, ajustarse, acogerse. Виявити готовність: ofrecerse, prestarse, brindarse, disponerse. Resistirse a стоїть окремо: опиратися."
+     ]
+    },
+    {
+     "title": "Зворотні слова",
+     "paragraphs": [
+      "Усі ці дієслова мають me, te, se. Без займенника зміст інший: ofrecer ayuda «пропонувати допомогу», ofrecerse a ayudar «зголоситися допомогти»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Se sometió una operación",
+     "Se sometió a una operación",
+     "A обов'язкове."
+    ],
+    [
+     "Me ofrecí de ayudar",
+     "Me ofrecí a ayudar",
+     "Прийменник a."
+    ],
+    [
+     "Atente con las normas",
+     "Atente a las normas",
+     "Atenerse a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "someterse",
+        ""
+       ],
+       [
+        "a",
+        "піддатися",
+        true
+       ],
+       [
+        "una prueba",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "atenerse",
+        ""
+       ],
+       [
+        "a",
+        "дотримуватися",
+        true
+       ],
+       [
+        "las normas",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "exponerse",
+        ""
+       ],
+       [
+        "a",
+        "наражатися на",
+        true
+       ],
+       [
+        "un peligro",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "ofrecerse",
+        ""
+       ],
+       [
+        "a",
+        "зголоситися",
+        true
+       ],
+       [
+        "ayudar",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Contribuir a, tender a, apelar a, ceder a",
@@ -73264,6 +77248,14 @@
     [
      "El alcalde cedió a las protestas.",
      "Мер поступився перед протестами."
+    ],
+    [
+     "Aspiro a vivir tranquilo.",
+     "Я прагну жити спокійно."
+    ],
+    [
+     "No quiso recurrir a la violencia.",
+     "Він не хотів удаватися до насильства."
     ]
    ],
    "exercises": [
@@ -73292,7 +77284,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Мова новин",
+     "paragraphs": [
+      "Ці дієслова часто трапляються в статтях: Los precios tienden a subir, El Gobierno cedió a la presión. У розмові замість recurrir a кажуть pedir ayuda a."
+     ]
+    },
+    {
+     "title": "Дві пари, які плутають",
+     "paragraphs": [
+      "Acceder a «погодитися» або «отримати доступ»: acceder a internet. Tender la ropa «розвішувати білизну»: без прийменника це інше дієслово."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Tiendo exagerar",
+     "Tiendo a exagerar",
+     "A обов'язкове."
+    ],
+    [
+     "Contribuyó en el éxito",
+     "Contribuyó al éxito",
+     "Contribuir a."
+    ],
+    [
+     "Apeló nuestra paciencia",
+     "Apeló a nuestra paciencia",
+     "Apelar a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "tender",
+        ""
+       ],
+       [
+        "a",
+        "мати схильність",
+        true
+       ],
+       [
+        "exagerar",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "contribuir",
+        ""
+       ],
+       [
+        "a",
+        "сприяти",
+        true
+       ],
+       [
+        "la paz",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "recurrir",
+        ""
+       ],
+       [
+        "a",
+        "вдаватися до",
+        true
+       ],
+       [
+        "un abogado",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "ceder",
+        ""
+       ],
+       [
+        "a",
+        "поступитися",
+        true
+       ],
+       [
+        "la presión",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Дієслова з de: arrepentirse de, carecer de, tratarse de",
@@ -73383,6 +77479,14 @@
     [
      "Se trata de un malentendido.",
      "Ідеться про непорозуміння."
+    ],
+    [
+     "Me despedí de mis compañeros.",
+     "Я попрощалася з колегами."
+    ],
+    [
+     "¿De qué trata la película?",
+     "Про що фільм?"
     ]
    ],
    "exercises": [
@@ -73423,7 +77527,132 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Tratar de і tratarse de",
+     "table": {
+      "head": [
+       "Вислів",
+       "Приклад",
+       "Зміст"
+      ],
+      "rows": [
+       [
+        "tratar de + інфінітив",
+        "Trato de dormir.",
+        "намагатися"
+       ],
+       [
+        "tratar de + тема",
+        "El libro trata del amor.",
+        "бути про"
+       ],
+       [
+        "tratarse de",
+        "Se trata de tu salud.",
+        "ітися про"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Українські прийменники не підкажуть",
+     "paragraphs": [
+      "Прощатися «з», шкодувати «про», віддалятися «від»: іспанською скрізь de."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "La película se trata de un robo",
+     "La película trata de un robo",
+     "З підметом: tratar de."
+    ],
+    [
+     "Me despedí con la abuela",
+     "Me despedí de la abuela",
+     "Прийменник de."
+    ],
+    [
+     "Carece experiencia",
+     "Carece de experiencia",
+     "De обов'язкове."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "arrepentirse",
+        ""
+       ],
+       [
+        "de",
+        "шкодувати про",
+        true
+       ],
+       [
+        "algo",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "despedirse",
+        ""
+       ],
+       [
+        "de",
+        "прощатися з",
+        true
+       ],
+       [
+        "alguien",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "carecer",
+        ""
+       ],
+       [
+        "de",
+        "не мати",
+        true
+       ],
+       [
+        "agua",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "encargarse",
+        ""
+       ],
+       [
+        "de",
+        "узяти на себе",
+        true
+       ],
+       [
+        "la música",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Abstenerse de, cesar de, retractarse de: утриматися або припинити",
@@ -73489,6 +77718,14 @@
     [
      "Logré disuadirlo de dejar los estudios.",
      "Мені вдалося відмовити його від думки кинути навчання."
+    ],
+    [
+     "¡Para de hacer ruido!",
+     "Перестань шуміти!"
+    ],
+    [
+     "Nadie pudo disuadirla de marcharse.",
+     "Ніхто не зміг відмовити її від від'їзду."
     ]
    ],
    "exercises": [
@@ -73517,7 +77754,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Відмовити: два різні дієслова",
+     "paragraphs": [
+      "Відмовити когось від задуму: disuadir de. Відмовити комусь у проханні: negar algo a alguien. Відмовитися самому: negarse a, renunciar a."
+     ]
+    },
+    {
+     "title": "Від розмови до книжки",
+     "paragraphs": [
+      "Dejar de, parar de, cesar de: зміст один, стиль дедалі вищий."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Para a llorar",
+     "Para de llorar",
+     "Прийменник de."
+    ],
+    [
+     "La disuadí irse",
+     "La disuadí de irse",
+     "De обов'язкове."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "player-stop",
+      "text": "parar de",
+      "note": "перестати (розмова)"
+     },
+     {
+      "icon": "pencil",
+      "text": "cesar de",
+      "note": "припиняти (письмо)"
+     },
+     {
+      "icon": "shield",
+      "text": "guardarse de",
+      "note": "остерігатися"
+     },
+     {
+      "icon": "arrow-back-up",
+      "text": "retractarse de",
+      "note": "зректися слів"
+     },
+     {
+      "icon": "hand-stop",
+      "text": "disuadir de",
+      "note": "відмовити від"
+     }
+    ]
+   }
   },
   {
    "title": "Asombrarse de, hartarse de, jactarse de: почуття з de",
@@ -73584,6 +77877,14 @@
     [
      "Los turistas se maravillaron de la catedral.",
      "Туристи були в захваті від собору."
+    ],
+    [
+     "Presume de tener muchos amigos.",
+     "Він вихваляється, що має багато друзів."
+    ],
+    [
+     "Me asusto de cualquier ruido.",
+     "Я лякаюся будь-якого шуму."
     ]
    ],
    "exercises": [
@@ -73612,7 +77913,68 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "De називає джерело",
+     "paragraphs": [
+      "Почуття йде «від» чогось: від шуму, від краси, від чекання. Тому майже скрізь de."
+     ]
+    },
+    {
+     "title": "Хвалитися по-різному",
+     "paragraphs": [
+      "Presumir de звичайне слово, jactarse і ufanarse книжні. Presume de listo «вдає розумника»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Me asusto por mi sombra",
+     "Me asusto de mi sombra",
+     "Прийменник de."
+    ],
+    [
+     "Presume con su coche",
+     "Presume de coche",
+     "Прийменник de, без su."
+    ],
+    [
+     "Se jacta de que lo conozca todo el mundo",
+     "Se jacta de que lo conoce todo el mundo",
+     "Твердження: індикатив."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-surprised",
+      "text": "asombrarse de",
+      "note": "дивуватися"
+     },
+     {
+      "icon": "mood-nervous",
+      "text": "asustarse de",
+      "note": "лякатися"
+     },
+     {
+      "icon": "mood-angry",
+      "text": "hartarse de",
+      "note": "мати досить"
+     },
+     {
+      "icon": "trophy",
+      "text": "jactarse de",
+      "note": "хвалитися"
+     },
+     {
+      "icon": "star",
+      "text": "maravillarse de",
+      "note": "захоплюватися"
+     }
+    ]
+   }
   },
   {
    "title": "Дієслова з en: empeñarse en, consistir en, convertirse en",
@@ -73702,6 +78064,14 @@
     [
      "El sueño influye en la memoria.",
      "Сон впливає на пам'ять."
+    ],
+    [
+     "Confía en mí.",
+     "Довірся мені."
+    ],
+    [
+     "Tardaron tres días en contestar.",
+     "Вони відповідали три дні."
     ]
    ],
    "exercises": [
@@ -73734,7 +78104,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Consistir en чи constar de",
+     "paragraphs": [
+      "Consistir en пояснює, у чому суть: El examen consiste en leer un texto. Constar de перелічує частини: El examen consta de tres partes."
+     ]
+    },
+    {
+     "title": "Quedar en",
+     "paragraphs": [
+      "Домовитися про дію: Quedamos en vernos. Про місце зустрічі: Quedamos en el bar. Про час: Quedamos a las seis."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Confío a mi equipo",
+     "Confío en mi equipo",
+     "Confiar en."
+    ],
+    [
+     "Se convirtió a hielo",
+     "Se convirtió en hielo",
+     "Convertirse en."
+    ],
+    [
+     "El piso consiste en tres habitaciones",
+     "El piso consta de tres habitaciones",
+     "Складатися: constar de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "consistir",
+        ""
+       ],
+       [
+        "en",
+        "полягати в",
+        true
+       ],
+       [
+        "adivinar",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "convertirse",
+        ""
+       ],
+       [
+        "en",
+        "перетворитися на",
+        true
+       ],
+       [
+        "hielo",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "confiar",
+        ""
+       ],
+       [
+        "en",
+        "довіряти",
+        true
+       ],
+       [
+        "alguien",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "insistir",
+        ""
+       ],
+       [
+        "en",
+        "наполягати на",
+        true
+       ],
+       [
+        "pagar",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Dudar en, consentir en, molestarse en",
@@ -73795,6 +78269,14 @@
     [
      "Las dos familias convinieron en vender la finca.",
      "Обидві родини погодилися продати маєток."
+    ],
+    [
+     "No dudó en ayudarnos.",
+     "Він не вагаючись нам допоміг."
+    ],
+    [
+     "No te molestes en cocinar.",
+     "Не клопочися з готуванням."
     ]
    ],
    "exercises": [
@@ -73823,7 +78305,89 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Dudar de і dudar en",
+     "paragraphs": [
+      "Dudar de «сумніватися в»: Dudo de su palabra. Dudar en «вагатися зробити»: No dudes en preguntar. Dudar que + суб'юнктив: Dudo que venga."
+     ]
+    },
+    {
+     "title": "У листах",
+     "paragraphs": [
+      "No dude en ponerse en contacto con nosotros «звертайтеся без вагань»: ця формула стоїть наприкінці сотень листів."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "No dudes de llamarme",
+     "No dudes en llamarme",
+     "Вагатися: en."
+    ],
+    [
+     "No te molestes de venir",
+     "No te molestes en venir",
+     "Прийменник en."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "no dudes",
+        ""
+       ],
+       [
+        "en",
+        "не вагайся",
+        true
+       ],
+       [
+        "llamarme",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "ni se molestó",
+        ""
+       ],
+       [
+        "en",
+        "навіть не завдав собі клопоту",
+        true
+       ],
+       [
+        "contestar",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "convinieron",
+        ""
+       ],
+       [
+        "en",
+        "домовилися",
+        true
+       ],
+       [
+        "vender",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Дієслова з con: conformarse con, encapricharse con",
@@ -73913,6 +78477,14 @@
     [
      "¿Podemos contar contigo?",
      "Ми можемо на тебе розраховувати?"
+    ],
+    [
+     "Me encontré con Eva en el metro.",
+     "Я зустрів Еву в метро."
+    ],
+    [
+     "¿Te conformas con eso?",
+     "Тебе це влаштовує?"
     ]
    ],
    "exercises": [
@@ -73945,7 +78517,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Contar і contar con",
+     "paragraphs": [
+      "Contar una historia «розповідати». Contar hasta diez «рахувати». Contar con alguien «розраховувати на когось» або «мати»: El hotel cuenta con piscina."
+     ]
+    },
+    {
+     "title": "«З» не завжди con",
+     "paragraphs": [
+      "Попрощатися з: despedirse de. Сміятися з: reírse de. Одружитися з: casarse con. Їх варто вчити трійкою."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Sueño de un barco",
+     "Sueño con un barco",
+     "Soñar con."
+    ],
+    [
+     "Cuento en ti",
+     "Cuento contigo",
+     "Contar con."
+    ],
+    [
+     "Me encontré Eva (випадково)",
+     "Me encontré con Eva",
+     "Encontrarse con."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "contar",
+        ""
+       ],
+       [
+        "con",
+        "розраховувати на",
+        true
+       ],
+       [
+        "tu apoyo",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "soñar",
+        ""
+       ],
+       [
+        "con",
+        "мріяти про",
+        true
+       ],
+       [
+        "un barco",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "amenazar",
+        ""
+       ],
+       [
+        "con",
+        "погрожувати",
+        true
+       ],
+       [
+        "irse",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "conformarse",
+        ""
+       ],
+       [
+        "con",
+        "задовольнитися",
+        true
+       ],
+       [
+        "poco",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Дієслова з por: optar por, luchar por, esforzarse por",
@@ -74035,6 +78711,14 @@
     [
      "Dan por hecho que ganarán.",
      "Вони вважають перемогу справою вирішеною."
+    ],
+    [
+     "Brindo por vosotros.",
+     "П'ю за вас."
+    ],
+    [
+     "Acabé por darle la razón.",
+     "Зрештою я з ним погодилася."
     ]
    ],
    "exercises": [
@@ -74067,7 +78751,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «за»",
+     "paragraphs": [
+      "Боротися за, вибачитися за, пити за, вітати за: «за» тут часто por. Але «за столом» a la mesa, «за годину» en una hora."
+     ]
+    },
+    {
+     "title": "Dar por, tomar por",
+     "paragraphs": [
+      "Lo di por perdido «я вважав його втраченим». ¿Me tomas por tonto? «ти маєш мене за дурня?»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Optaron el tren",
+     "Optaron por el tren",
+     "Por обов'язкове."
+    ],
+    [
+     "Te felicito para el premio",
+     "Te felicito por el premio",
+     "Прийменник por."
+    ],
+    [
+     "Preguntan de ti",
+     "Preguntan por ti",
+     "Питати про людину: por."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "optar",
+        ""
+       ],
+       [
+        "por",
+        "обрати",
+        true
+       ],
+       [
+        "el tren",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "luchar",
+        ""
+       ],
+       [
+        "por",
+        "боротися за",
+        true
+       ],
+       [
+        "la libertad",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "disculparse",
+        ""
+       ],
+       [
+        "por",
+        "вибачитися за",
+        true
+       ],
+       [
+        "el retraso",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "preguntar",
+        ""
+       ],
+       [
+        "por",
+        "питати про",
+        true
+       ],
+       [
+        "ti",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Acabar con, acabar de, acabar por: прийменник змінює значення",
@@ -74133,6 +78921,14 @@
     [
      "Los ratones acabaron con el queso.",
      "Миші прикінчили сир."
+    ],
+    [
+     "Acabo de hablar con él.",
+     "Я щойно з ним говорив."
+    ],
+    [
+     "Por fin di con sus gafas.",
+     "Нарешті я знайшла його окуляри."
     ]
    ],
    "exercises": [
@@ -74165,7 +78961,150 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Ще одне дієслово: quedar",
+     "table": {
+      "head": [
+       "Вислів",
+       "Зміст"
+      ],
+      "rows": [
+       [
+        "quedar con Ana",
+        "мати зустріч з Аною"
+       ],
+       [
+        "quedar en llamar",
+        "домовитися подзвонити"
+       ],
+       [
+        "quedar por hacer",
+        "лишатися незробленим"
+       ],
+       [
+        "quedar bien",
+        "справити добре враження"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Як не заплутатися",
+     "paragraphs": [
+      "Вчіть кожну сполуку як окреме слово: acabar de «щойно» не має нічого спільного з acabar con «знищити»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Acabo por llegar ahora mismo",
+     "Acabo de llegar ahora mismo",
+     "Щойно: de."
+    ],
+    [
+     "Di en la solución",
+     "Di con la solución",
+     "Dar con."
+    ],
+    [
+     "Mi cuarto da en el patio",
+     "Mi cuarto da al patio",
+     "Dar a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "acabar",
+        ""
+       ],
+       [
+        "con",
+        "покінчити з",
+        true
+       ],
+       [
+        "el ruido",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "acabar",
+        ""
+       ],
+       [
+        "de",
+        "щойно",
+        true
+       ],
+       [
+        "llegar",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "acabar",
+        ""
+       ],
+       [
+        "por",
+        "зрештою",
+        true
+       ],
+       [
+        "aceptar",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "dar",
+        ""
+       ],
+       [
+        "con",
+        "натрапити на",
+        true
+       ],
+       [
+        "la calle",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "dar",
+        ""
+       ],
+       [
+        "a",
+        "виходити на",
+        true
+       ],
+       [
+        "el mar",
+        ""
+       ]
+      ]
+     }
+    ],
+    "caption": "Дієслово те саме, прийменник міняє все."
+   }
   },
   {
    "title": "Se niega a ir, se niega a que vayamos: прийменник + інфінітив або que",
@@ -74215,6 +79154,14 @@
     [
      "Me conformo con que me escuchéis.",
      "Мені досить, щоб ви мене вислухали."
+    ],
+    [
+     "Me acostumbré a que me llamaran jefa.",
+     "Я звикла, що мене називають начальницею."
+    ],
+    [
+     "Está harta de que la interrumpan.",
+     "Їй набридло, що її перебивають."
     ]
    ],
    "exercises": [
@@ -74247,7 +79194,116 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дві перевірки",
+     "paragraphs": [
+      "Перша: який прийменник у дієслова? Друга: хто діє? Прийменник лишається завжди, а далі інфінітив або que."
+     ]
+    },
+    {
+     "title": "Час",
+     "paragraphs": [
+      "Se niega a que vayamos. Se negó a que fuéramos. Другий суб'юнктив іде за часом першого дієслова."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Se niega que vayamos",
+     "Se niega a que vayamos",
+     "Прийменник лишається."
+    ],
+    [
+     "Se opuso a que lo vendan",
+     "Se opuso a que lo vendieran",
+     "Головне в минулому."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Se niega",
+        ""
+       ],
+       [
+        "a",
+        "",
+        true
+       ],
+       [
+        "ir",
+        "він сам"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Se niega",
+        ""
+       ],
+       [
+        "a",
+        "",
+        true
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "vayamos",
+        "ми"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Me conformo",
+        ""
+       ],
+       [
+        "con",
+        "",
+        true
+       ],
+       [
+        "aprobar",
+        "я"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Me conformo",
+        ""
+       ],
+       [
+        "con",
+        "",
+        true
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "apruebes",
+        "ти"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Romper a llorar, llegar a creer, pasar a",
@@ -74300,6 +79356,14 @@
     [
      "Llegué a pensar que me mentías.",
      "Я навіть подумав, що ти мені брешеш."
+    ],
+    [
+     "El público rompió a aplaudir.",
+     "Публіка вибухнула оплесками."
+    ],
+    [
+     "Llegó a tener cinco coches.",
+     "Дійшло до того, що він мав п'ять машин."
     ]
    ],
    "exercises": [
@@ -74328,7 +79392,88 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Llegar a",
+     "paragraphs": [
+      "Показує вершину або межу: Llegué a odiarlo «я навіть зненавидів його». Із no: No llegué a conocerla «мені так і не довелося її зустріти»."
+     ]
+    },
+    {
+     "title": "Romper a, echarse a",
+     "paragraphs": [
+      "Romper a лише з кількома дієсловами: llorar, reír, llover, hablar, aplaudir. Echarse a: llorar, reír, correr, temblar."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Rompió llorar",
+     "Rompió a llorar",
+     "Потрібне a."
+    ],
+    [
+     "Rompió a trabajar",
+     "Se puso a trabajar",
+     "Узятися: ponerse a."
+    ],
+    [
+     "Llegué conocerlo",
+     "Llegué a conocerlo",
+     "Потрібне a."
+    ]
+   ],
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "Rompió a llorar.",
+      "note": "раптовий початок",
+      "marks": [
+       [
+        "point",
+        24
+       ],
+       [
+        "span",
+        24,
+        42
+       ]
+      ]
+     },
+     {
+      "text": "Llegó a ser famoso.",
+      "note": "після довгого шляху",
+      "marks": [
+       [
+        "span",
+        8,
+        34
+       ],
+       [
+        "point",
+        34
+       ]
+      ]
+     },
+     {
+      "text": "Pasamos a votar.",
+      "note": "наступний крок",
+      "marks": [
+       [
+        "point",
+        50
+       ],
+       [
+        "span",
+        50,
+        66
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Haber de, venir a, quedar en, darle a uno por",
@@ -74379,6 +79524,14 @@
     [
      "Quedamos en que tú traerías el postre.",
      "Ми домовилися, що десерт принесеш ти."
+    ],
+    [
+     "Hemos de tener paciencia.",
+     "Ми маємо бути терплячими."
+    ],
+    [
+     "Ahora le ha dado por cantar ópera.",
+     "Тепер йому захотілося співати оперу."
     ]
    ],
    "exercises": [
@@ -74407,7 +79560,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Darle a uno por",
+     "paragraphs": [
+      "Підмета немає, а людина в давальному: me da por, te da por, le da por. Українське «йому стукнуло в голову», «на нього найшло»."
+     ]
+    },
+    {
+     "title": "Venir a",
+     "paragraphs": [
+      "Viene a costar lo mismo «коштує приблизно стільки ж». Vino a decir que no «по суті, сказав \"ні\"»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "He de que estudiar",
+     "He de estudiar",
+     "Haber de + інфінітив."
+    ],
+    [
+     "Se da por pintar",
+     "Le da por pintar",
+     "Займенник le."
+    ],
+    [
+     "Quedamos de vernos (в Іспанії)",
+     "Quedamos en vernos",
+     "Прийменник en."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "book",
+      "text": "haber de",
+      "note": "мусити, мати (книжно)"
+     },
+     {
+      "icon": "tilde",
+      "text": "venir a",
+      "note": "приблизно; зрештою"
+     },
+     {
+      "icon": "calendar-event",
+      "text": "quedar en",
+      "note": "домовитися"
+     },
+     {
+      "icon": "mood-crazy-happy",
+      "text": "darle a uno por",
+      "note": "забаганка"
+     }
+    ]
+   }
   },
   {
    "title": "Ir mejorando, andar diciendo, acabar pidiendo",
@@ -74457,6 +79666,14 @@
     [
      "Anda contando mentiras.",
      "Він ходить і розповідає побрехеньки."
+    ],
+    [
+     "El niño va aprendiendo a leer.",
+     "Дитина потроху вчиться читати."
+    ],
+    [
+     "Terminamos cenando en casa.",
+     "Урешті ми повечеряли вдома."
     ]
    ],
    "exercises": [
@@ -74489,7 +79706,78 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Стрілки часу",
+     "paragraphs": [
+      "Ir веде вперед, venir приходить із минулого, seguir тягнеться далі, acabar ставить крапку, andar блукає без мети."
+     ]
+    },
+    {
+     "title": "Andar з осудом",
+     "paragraphs": [
+      "Anda diciendo que soy tacaño «ходить і розказує, що я скупий»: українське «ходить і» точно передає тон."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Va a mejorando",
+     "Va mejorando",
+     "Без a."
+    ],
+    [
+     "Acabó a pedir perdón",
+     "Acabó pidiendo perdón",
+     "Герундій."
+    ]
+   ],
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "Va mejorando.",
+      "note": "крок за кроком уперед",
+      "marks": [
+       [
+        "dots",
+        30,
+        38,
+        46,
+        54,
+        62
+       ]
+      ]
+     },
+     {
+      "text": "Viene quejándose desde enero.",
+      "note": "від минулого дотепер",
+      "marks": [
+       [
+        "span",
+        14,
+        50
+       ]
+      ]
+     },
+     {
+      "text": "Acabó pidiendo perdón.",
+      "note": "зрештою",
+      "marks": [
+       [
+        "span",
+        10,
+        30
+       ],
+       [
+        "point",
+        32
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Siempre quejándose!: герундій без особового дієслова",
@@ -74513,6 +79801,14 @@
     [
      "Mi abuela cosiendo, 1950.",
      "Моя бабуся шиє, 1950 рік."
+    ],
+    [
+     "¿Qué tal el trabajo? Tirando.",
+     "Як робота? Та так, помалу."
+    ],
+    [
+     "¡Tú siempre pensando en lo mismo!",
+     "Ти вічно думаєш про одне!"
     ]
    ],
    "exercises": [
@@ -74541,7 +79837,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Що пропущено",
+     "paragraphs": [
+      "Estás siempre quejándote. Estoy aquí descansando. Дієслово estar зрозуміле, тож його не кажуть."
+     ]
+    },
+    {
+     "title": "Українською",
+     "paragraphs": [
+      "Ми беремо звичайне дієслово: «вічно скаржиться». Дієприслівник самостійно не вживаємо, іспанський герундій може."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Siempre se quejando!",
+     "¡Siempre quejándose!",
+     "Займенник у кінці."
+    ],
+    [
+     "¿Yo bailar ayer? (перепитую про побачене)",
+     "¿Yo bailando?",
+     "Дію застали в розпалі."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-angry",
+      "text": "¡Siempre quejándose!",
+      "note": "вічно скаржиться"
+     },
+     {
+      "icon": "message",
+      "text": "Aquí, descansando.",
+      "note": "та ось, відпочиваю"
+     },
+     {
+      "icon": "photo",
+      "text": "La reina saludando.",
+      "note": "підпис під фото"
+     },
+     {
+      "icon": "help",
+      "text": "¿Yo bailando?",
+      "note": "я танцював?"
+     }
+    ]
+   }
   },
   {
    "title": "¿Cansada? Siempre ocupado: дієприкметник без дієслова",
@@ -74564,6 +79911,14 @@
     [
      "Prohibido pisar la hierba.",
      "Ходити по траві заборонено."
+    ],
+    [
+     "¿Enfadado? ¡Qué va!",
+     "Сердитий? Де там!"
+    ],
+    [
+     "Cerrado por vacaciones.",
+     "Зачинено на час відпустки."
     ]
    ],
    "exercises": [
@@ -74592,7 +79947,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Рід каже, до кого звертаються",
+     "paragraphs": [
+      "¿Cansada? жінці, ¿Cansados? кільком. Українською «втомилася?», «втомилися?» працює так само."
+     ]
+    },
+    {
+     "title": "Перед іменником",
+     "paragraphs": [
+      "У заголовках дієприкметник стоїть спереду й узгоджується: Suspendidas las clases, Agotadas las entradas."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Agotado las entradas",
+     "Agotadas las entradas",
+     "Узгоджуємо."
+    ],
+    [
+     "Prohibida fumar",
+     "Prohibido fumar",
+     "Інфінітив чоловічого роду."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-sad",
+      "text": "¿Cansada?",
+      "note": "втомилася?"
+     },
+     {
+      "icon": "circle-check",
+      "text": "¡Hecho!",
+      "note": "домовились"
+     },
+     {
+      "icon": "ban",
+      "text": "Prohibido fumar",
+      "note": "курити заборонено"
+     },
+     {
+      "icon": "news",
+      "text": "Detenidos dos ladrones",
+      "note": "заголовок"
+     }
+    ]
+   }
   },
   {
    "title": "Tengo ahorrados dos mil euros: сполуки з дієприкметником",
@@ -74648,6 +80054,14 @@
     [
      "Lleva leídas doscientas páginas.",
      "Вона вже прочитала двісті сторінок."
+    ],
+    [
+     "Ya tengo compradas las entradas.",
+     "Квитки в мене вже куплені."
+    ],
+    [
+     "Llevamos recorridos cien kilómetros.",
+     "Ми вже проїхали сто кілометрів."
     ]
    ],
    "exercises": [
@@ -74676,7 +80090,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дія чи результат",
+     "paragraphs": [
+      "He comprado las entradas: я зробив це. Tengo compradas las entradas: вони в мене є, можна не хвилюватися. Українською «я купив» і «в мене куплено»."
+     ]
+    },
+    {
+     "title": "Llevar + кількість",
+     "paragraphs": [
+      "Llevar потребує числа: diez páginas, tres pisos. Воно показує проміжний підсумок."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Tengo hecho las maletas",
+     "Tengo hechas las maletas",
+     "Узгоджуємо."
+    ],
+    [
+     "Llevo escritas páginas",
+     "Llevo escritas diez páginas",
+     "Потрібне число."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle-check",
+      "title": "tener, llevar, dejar + дієприкметник",
+      "note": "узгоджується",
+      "items": [
+       "Tengo hechas las maletas.",
+       "Llevo escritas diez páginas.",
+       "Dejé cerrada la puerta."
+      ]
+     },
+     {
+      "icon": "clock",
+      "title": "haber + дієприкметник",
+      "note": "не змінюється",
+      "items": [
+       "He hecho las maletas.",
+       "He escrito diez páginas.",
+       "He cerrado la puerta."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "De tanto gritar, a fuerza de, por tonto",
@@ -74721,6 +80186,14 @@
     [
      "Lo despidieron por vago.",
      "Його звільнили за лінощі."
+    ],
+    [
+     "De tanto esperar, se durmió.",
+     "Він так довго чекав, що заснув."
+    ],
+    [
+     "Me ha pasado por confiado.",
+     "Це сталося зі мною через довірливість."
     ]
    ],
    "exercises": [
@@ -74749,7 +80222,94 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Надмір чи зусилля",
+     "paragraphs": [
+      "De tanto частіше про шкоду: від крику охрип. A fuerza de про досягнення: завдяки впертості навчився."
+     ]
+    },
+    {
+     "title": "De lo contenta que estaba",
+     "paragraphs": [
+      "Lloraba de lo contenta que estaba «плакала, така була рада». Прикметник узгоджується, lo ні."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "De tan gritar",
+     "De tanto gritar",
+     "Перед дієсловом tanto."
+    ],
+    [
+     "De tanto cosas que tengo",
+     "De tantas cosas que tengo",
+     "Узгоджуємо."
+    ],
+    [
+     "A fuerza repetirlo",
+     "A fuerza de repetirlo",
+     "Потрібне de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "De tanto",
+        "",
+        true
+       ],
+       [
+        "gritar,",
+        "від крику"
+       ],
+       [
+        "se quedó ronco",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "A fuerza de",
+        "",
+        true
+       ],
+       [
+        "repetir,",
+        "завдяки повторенню"
+       ],
+       [
+        "lo aprendió",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Por",
+        "",
+        true
+       ],
+       [
+        "tonto",
+        "через дурість"
+       ],
+       [
+        "le pasa",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "De tanta gente como había, de tan cansada que está",
@@ -74795,6 +80355,14 @@
     [
      "De tanto que lo he leído, me lo sé de memoria.",
      "Я стільки це читав, що знаю напам'ять."
+    ],
+    [
+     "Me duelen los pies de tanto como hemos andado.",
+     "У мене болять ноги, стільки ми пройшли."
+    ],
+    [
+     "No se ve nada de tan oscuro que está.",
+     "Так темно, що нічого не видно."
     ]
    ],
    "exercises": [
@@ -74823,7 +80391,101 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Перевернуте речення",
+     "paragraphs": [
+      "Звичайно: Había tanta gente que no vi nada. Тут причина з de може стояти в кінці, як пояснення: No vi nada de tanta gente como había."
+     ]
+    },
+    {
+     "title": "Українською",
+     "paragraphs": [
+      "«Стільки було людей, що...»: наслідок лишається другим. Іспанська дозволяє почати з нього."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "De tanto gente",
+     "De tanta gente",
+     "Узгоджуємо."
+    ],
+    [
+     "De tanto cansada que está",
+     "De tan cansada que está",
+     "Перед прикметником tan."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "De",
+        ""
+       ],
+       [
+        "tanta gente",
+        "стільки людей",
+        true
+       ],
+       [
+        "como había,",
+        ""
+       ],
+       [
+        "no vi nada",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "De",
+        ""
+       ],
+       [
+        "tan cansada",
+        "така втомлена",
+        true
+       ],
+       [
+        "que está,",
+        ""
+       ],
+       [
+        "no cena",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "De",
+        ""
+       ],
+       [
+        "tanto",
+        "стільки",
+        true
+       ],
+       [
+        "que ríe,",
+        ""
+       ],
+       [
+        "llora",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Date prisa, que perdemos el tren: que з поясненням",
@@ -74846,6 +80508,14 @@
     [
      "Acércate, que te oiga mejor.",
      "Підійди, щоб я тебе краще чув."
+    ],
+    [
+     "Come, que se enfría.",
+     "Їж, бо холоне."
+    ],
+    [
+     "No llores, que no es nada.",
+     "Не плач, це дрібниці."
     ]
    ],
    "exercises": [
@@ -74878,7 +80548,72 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «бо»",
+     "paragraphs": [
+      "Коротке «бо» після наказу дорівнює цьому que. Porque звучало б як пояснення на уроці."
+     ]
+    },
+    {
+     "title": "Два que, два способи",
+     "paragraphs": [
+      "Que + індикатив: причина: Corre, que llueve. Que + суб'юнктив: мета: Acércate, que te oiga."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Que perdemos el tren, date prisa",
+     "Date prisa, que perdemos el tren",
+     "Que не стоїть на початку."
+    ],
+    [
+     "Date prisa que perdemos el tren",
+     "Date prisa, que perdemos el tren",
+     "Потрібна кома."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Date prisa,",
+        "наказ"
+       ],
+       [
+        "que",
+        "бо",
+        true
+       ],
+       [
+        "perdemos el tren",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Ven,",
+        ""
+       ],
+       [
+        "que",
+        "щоб",
+        true
+       ],
+       [
+        "te vea",
+        "суб'юнктив"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "No porque, puesto que, en vista de que",
@@ -74923,6 +80658,14 @@
     [
      "En vista de que nadie venía, cerramos.",
      "Побачивши, що ніхто не йде, ми зачинилися."
+    ],
+    [
+     "Me voy, no porque esté enfadada, sino porque es tarde.",
+     "Я йду не тому, що серджуся, а тому, що пізно."
+    ],
+    [
+     "Visto que no hay interés, lo dejamos.",
+     "Оскільки інтересу немає, облишмо це."
     ]
    ],
    "exercises": [
@@ -74951,7 +80694,81 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українською спосіб не змінюється",
+     "paragraphs": [
+      "«Не тому, що хворий, а тому, що не хоче»: у нас обидві частини однакові. Іспанська позначає неправдиву причину суб'юнктивом."
+     ]
+    },
+    {
+     "title": "Книжні «оскільки»",
+     "table": {
+      "head": [
+       "Слово",
+       "Відтінок"
+      ],
+      "rows": [
+       [
+        "dado que, puesto que",
+        "факт відомий"
+       ],
+       [
+        "visto que, en vista de que",
+        "ми щойно переконалися"
+       ],
+       [
+        "habida cuenta de que",
+        "дуже офіційно"
+       ]
+      ]
+     }
+    }
+   ],
+   "mistakes": [
+    [
+     "no porque está enfermo, sino",
+     "no porque esté enfermo, sino",
+     "Відкинута причина."
+    ],
+    [
+     "dado de que",
+     "dado que",
+     "Без de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "No vino",
+        ""
+       ],
+       [
+        "no porque",
+        "не тому, що: суб'юнктив",
+        true
+       ],
+       [
+        "estuviera enfermo,",
+        ""
+       ],
+       [
+        "sino porque",
+        "а тому, що: індикатив",
+        true
+       ],
+       [
+        "no quiso",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Tal susto que, cada cosa que: tal і cada з наслідком",
@@ -74973,6 +80790,14 @@
     [
      "Tiene tal dolor de espalda que no puede sentarse.",
      "У неї так болить спина, що вона не може сісти."
+    ],
+    [
+     "Había tal confusión que nadie se entendía.",
+     "Була така плутанина, що ніхто нікого не розумів."
+    ],
+    [
+     "Se pone cada sombrero que da miedo.",
+     "Він часом одягає такі капелюхи, що аж страшно."
     ]
    ],
    "exercises": [
@@ -75030,6 +80855,89 @@
       "Dice cada cosa que te ríes."
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Tal чи tan, tanto",
+     "paragraphs": [
+      "Tal перед іменником говорить про якість: tal susto «такий переляк». Tanto про кількість: tanto miedo «стільки страху». Tan перед прикметником."
+     ]
+    },
+    {
+     "title": "Cada з емоцією",
+     "paragraphs": [
+      "Дослівно «кожна», а насправді «бува така, що»: Oyes cada cosa... «чого лише не почуєш»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "un tal susto que",
+     "tal susto que",
+     "Без артикля."
+    ],
+    [
+     "Fue tal el susto que se desmayara",
+     "Fue tal el susto que se desmayó",
+     "Індикатив."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Fue",
+        ""
+       ],
+       [
+        "tal",
+        "такий",
+        true
+       ],
+       [
+        "el susto",
+        ""
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "se desmayó",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Dice",
+        ""
+       ],
+       [
+        "cada",
+        "бува",
+        true
+       ],
+       [
+        "cosa",
+        ""
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "te ríes",
+        ""
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -75081,6 +80989,14 @@
     [
      "Vestía de una manera que llamaba la atención.",
      "Вона вдягалася так, що привертала увагу."
+    ],
+    [
+     "Cambió de tal modo que no la reconocí.",
+     "Вона так змінилася, що я її не впізнав."
+    ],
+    [
+     "Canta de una forma que emociona.",
+     "Вона співає так, що зворушує."
     ]
    ],
    "exercises": [
@@ -75118,7 +81034,72 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Одна мала різниця",
+     "paragraphs": [
+      "De tal modo que «так, що». De modo que без tal «отже»: Es tarde, de modo que me voy. Із суб'юнктивом «так, щоб»: Hazlo de modo que se vea."
+     ]
+    },
+    {
+     "title": "Hasta el punto de que, hasta tal punto que",
+     "paragraphs": [
+      "У першому de є, у другому немає. Обидва показують крайню межу."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "hasta el punto que llegó (на письмі)",
+     "hasta el punto de que llegó",
+     "Потрібне de."
+    ],
+    [
+     "de tal manera de que",
+     "de tal manera que",
+     "Без de."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Lo explicó",
+        ""
+       ],
+       [
+        "de tal manera que",
+        "так, що",
+        true
+       ],
+       [
+        "lo entendimos",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Gritó",
+        ""
+       ],
+       [
+        "hasta el punto de que",
+        "аж до того, що",
+        true
+       ],
+       [
+        "vino la policía",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Hace un frío que no se puede salir: un, una de з наслідком",
@@ -75165,6 +81146,14 @@
     [
      "Hace unas croquetas que te chupas los dedos.",
      "Він робить такі крокети, що пальчики оближеш."
+    ],
+    [
+     "Tienen una casa que no te la acabas.",
+     "У них такий дім, що кінця-краю не видно."
+    ],
+    [
+     "Hace un calor que no hay quien duerma.",
+     "Така спека, що не заснеш."
     ]
    ],
    "exercises": [
@@ -75197,7 +81186,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «такий, що аж»",
+     "paragraphs": [
+      "Наше «аж» добре передає цю будову: un frío que pela «холодно, аж пече»."
+     ]
+    },
+    {
+     "title": "Una de",
+     "paragraphs": [
+      "Una не узгоджується й іменник без артикля: una de libros, una de gente, una de mosquitos."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Hace frío que no se puede salir",
+     "Hace un frío que no se puede salir",
+     "Потрібне un."
+    ],
+    [
+     "Hay unos de libros que",
+     "Hay una de libros que",
+     "Una не змінюється."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "snowflake",
+      "text": "Hace un frío que pela.",
+      "note": "мороз аж шкіру дере"
+     },
+     {
+      "icon": "zzz",
+      "text": "Tengo un sueño que me caigo.",
+      "note": "падаю від сну"
+     },
+     {
+      "icon": "tools-kitchen-2",
+      "text": "un hambre que no veo",
+      "note": "голодний, аж в очах темно"
+     },
+     {
+      "icon": "users",
+      "text": "una de gente que asusta",
+      "note": "людей, аж страшно"
+     }
+    ]
+   }
   },
   {
    "title": "Es de un lento que desespera, si será lento que",
@@ -75240,6 +81280,14 @@
     [
      "Si será listo que resolvió el problema en un minuto.",
      "Він такий розумний, що розв'язав задачу за хвилину."
+    ],
+    [
+     "Son de un generoso que asusta.",
+     "Вони такі щедрі, аж страшно."
+    ],
+    [
+     "Si será tarde que ya cierran.",
+     "Уже так пізно, що зачиняють."
     ]
    ],
    "exercises": [
@@ -75277,7 +81325,78 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дивний чоловічий рід",
+     "paragraphs": [
+      "Un tímido тут не людина, а сама риса: «з такою сором'язливістю». Тому рід не змінюється."
+     ]
+    },
+    {
+     "title": "Недомовлене",
+     "paragraphs": [
+      "¡Es de un pesado...! Кінець додумує слухач, голос лишається вгорі."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Laura es de una tímida que",
+     "Laura es de un tímido que",
+     "Не змінюється."
+    ],
+    [
+     "Si será tímido Laura",
+     "Si será tímida Laura",
+     "Після será узгоджуємо."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Laura es",
+        ""
+       ],
+       [
+        "de un",
+        "страшенно",
+        true
+       ],
+       [
+        "tímido",
+        "завжди чоловічий рід",
+        true
+       ],
+       [
+        "que no habla",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Si será",
+        "така вже",
+        true
+       ],
+       [
+        "tímida",
+        "узгоджується",
+        true
+       ],
+       [
+        "que no habla",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "No es tan difícil como para rendirse: tan... como para",
@@ -75320,6 +81439,14 @@
     [
      "¿Eres tan valiente como para saltar?",
      "Ти такий сміливий, що стрибнеш?"
+    ],
+    [
+     "No tengo tanta hambre como para comer dos platos.",
+     "Я не такий голодний, щоб з'їсти дві страви."
+    ],
+    [
+     "No fue tan grave como para que llamaras a la policía.",
+     "Це було не так серйозно, щоб викликати поліцію."
     ]
    ],
    "exercises": [
@@ -75357,7 +81484,90 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «не такий, щоб»",
+     "paragraphs": [
+      "Наше «щоб» покриває обидва випадки. Іспанською дивимося, чи діяч той самий."
+     ]
+    },
+    {
+     "title": "Не плутайте з tan... como",
+     "paragraphs": [
+      "Tan alto como yo порівнює. Tan alto como para tocar el techo каже, чи досить."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "tan difícil para rendirse",
+     "tan difícil como para rendirse",
+     "Потрібне como."
+    ],
+    [
+     "No es tan tarde como para te vayas",
+     "No es tan tarde como para que te vayas",
+     "Потрібне que."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "No es",
+        ""
+       ],
+       [
+        "tan",
+        "",
+        true
+       ],
+       [
+        "difícil",
+        ""
+       ],
+       [
+        "como para",
+        "",
+        true
+       ],
+       [
+        "rendirse",
+        "ми самі"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "No es",
+        ""
+       ],
+       [
+        "tan",
+        "",
+        true
+       ],
+       [
+        "tarde",
+        ""
+       ],
+       [
+        "como para que",
+        "",
+        true
+       ],
+       [
+        "te vayas",
+        "інша людина"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "De ahí que, lo bastante para, por consiguiente",
@@ -75381,6 +81591,14 @@
     [
      "Ya lo sabes, conque no preguntes.",
      "Ти вже знаєш, тож не питай."
+    ],
+    [
+     "Es demasiado pequeño para entenderlo.",
+     "Він замалий, щоб це зрозуміти."
+    ],
+    [
+     "No estudió, de ahí el suspenso.",
+     "Він не вчився, звідси й двійка."
     ]
    ],
    "exercises": [
@@ -75422,7 +81640,64 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому de ahí que особливе",
+     "paragraphs": [
+      "Наслідок співрозмовник уже знає: ми лише пояснюємо, звідки він. Нової інформації немає, тож суб'юнктив."
+     ]
+    },
+    {
+     "title": "Lo bastante, demasiado",
+     "table": {
+      "head": [
+       "Досить",
+       "Занадто"
+      ],
+      "rows": [
+       [
+        "Es lo bastante alto para llegar.",
+        "Es demasiado bajo para llegar."
+       ]
+      ]
+     }
+    }
+   ],
+   "mistakes": [
+    [
+     "de ahí que adora el mar",
+     "de ahí que adore el mar",
+     "Суб'юнктив."
+    ],
+    [
+     "Ya es tarde, con que a dormir",
+     "Ya es tarde, conque a dormir",
+     "«Отже»: одним словом."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "link",
+      "title": "de ahí que",
+      "note": "суб'юнктив завжди",
+      "items": [
+       "Nació en Cádiz, de ahí que adore el mar."
+      ]
+     },
+     {
+      "icon": "arrow-right",
+      "title": "por consiguiente, así que, luego",
+      "note": "індикатив",
+      "items": [
+       "No hay dinero; por consiguiente, no hay obras.",
+       "Hay luz, luego están en casa."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Con vistas a, con el fin de, no sea que",
@@ -75444,6 +81719,14 @@
     [
      "Se reunieron con objeto de firmar la paz.",
      "Вони зібралися, щоб укласти мир."
+    ],
+    [
+     "Trabaja mucho con vistas a un ascenso.",
+     "Він багато працює, розраховуючи на підвищення."
+    ],
+    [
+     "Cierra bien, no sea que entre alguien.",
+     "Зачини добре, щоб часом хтось не зайшов."
     ]
    ],
    "exercises": [
@@ -75472,7 +81755,53 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «щоб часом не»",
+     "paragraphs": [
+      "No sea que, no vaya a ser que: побоювання, через яке ми щось робимо наперед. Завжди суб'юнктив."
+     ]
+    },
+    {
+     "title": "Прості й книжні",
+     "paragraphs": [
+      "У розмові para. У проєкті, статуті, заяві: con el fin de, con objeto de. Зміст той самий."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "con el fin que todos lo entiendan",
+     "con el fin de que todos lo entiendan",
+     "De лишається."
+    ],
+    [
+     "no sea que llueve",
+     "no sea que llueva",
+     "Суб'юнктив."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "target-arrow",
+      "text": "con el fin de",
+      "note": "з метою (офіційно)"
+     },
+     {
+      "icon": "calendar-event",
+      "text": "con vistas a",
+      "note": "з думкою про майбутнє"
+     },
+     {
+      "icon": "umbrella",
+      "text": "no sea que llueva",
+      "note": "щоб часом не дощ"
+     }
+    ]
+   }
   },
   {
    "title": "A que me lo expliques, haz que, de modo que",
@@ -75515,6 +81844,14 @@
     [
      "Ven, que te enseñe una cosa.",
      "Іди сюди, щось тобі покажу."
+    ],
+    [
+     "Procura que no te vean.",
+     "Постарайся, щоб тебе не побачили."
+    ],
+    [
+     "Hizo lo posible por venir.",
+     "Він зробив усе можливе, щоб прийти."
     ]
    ],
    "exercises": [
@@ -75543,7 +81880,56 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "«Що» і «щоб» утретє",
+     "paragraphs": [
+      "Українські сполучники знову точні: «так, щоб почули» оцінює намір, «так, що почули» повідомляє результат."
+     ]
+    },
+    {
+     "title": "Hacer que",
+     "paragraphs": [
+      "Змусити: Haz que se calle. Досягти: Hizo que todos rieran. Після hacer que завжди суб'юнктив."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Haz que se va",
+     "Haz que se vaya",
+     "Суб'юнктив."
+    ],
+    [
+     "Asegúrate que esté cerrado",
+     "Asegúrate de que esté cerrado",
+     "Прийменник de."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "target-arrow",
+      "title": "намір: суб'юнктив",
+      "note": "«так, щоб»",
+      "items": [
+       "Habló alto, de modo que lo oyeran.",
+       "Haz que se vaya.",
+       "Vengo a que me lo expliques."
+      ]
+     },
+     {
+      "icon": "arrow-right",
+      "title": "наслідок: індикатив",
+      "note": "«так, що»",
+      "items": [
+       "Habló alto, de modo que lo oyeron."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Para que lo sepas, para que te enteres: мета як докір",
@@ -75592,6 +81978,14 @@
     [
      "Te he traído flores. ¡Para que luego digas!",
      "Я приніс тобі квіти. А ти ще щось кажеш!"
+    ],
+    [
+     "Para serte franco, no me gustó.",
+     "Якщо чесно, мені не сподобалося."
+    ],
+    [
+     "Para que veas que no soy rencoroso, te invito.",
+     "Щоб ти бачив, що я не злопам'ятний, пригощаю."
     ]
    ],
    "exercises": [
@@ -75620,7 +82014,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Мета не дії, а слів",
+     "paragraphs": [
+      "Мовець пояснює, навіщо він це каже. Українською так само: «щоб ти знала, посуд помила я»."
+     ]
+    },
+    {
+     "title": "Тон",
+     "paragraphs": [
+      "Para que te enteres і para que lo sepas звучать задерикувато. Нейтрально: para que te hagas una idea."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Para que lo sabes",
+     "Para que lo sepas",
+     "Суб'юнктив."
+    ],
+    [
+     "Para sincero",
+     "Para ser sincero",
+     "Потрібне ser."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "mood-angry",
+      "text": "para que lo sepas",
+      "note": "щоб ти знав"
+     },
+     {
+      "icon": "bulb",
+      "text": "para que te hagas una idea",
+      "note": "щоб ти уявив"
+     },
+     {
+      "icon": "arrows-left-right",
+      "text": "para que luego digas",
+      "note": "а ти ще кажеш"
+     },
+     {
+      "icon": "heart",
+      "text": "para ser sincero",
+      "note": "якщо чесно"
+     }
+    ]
+   }
   },
   {
    "title": "Más de lo que creía: порівняння з думкою або дією",
@@ -75643,6 +82088,14 @@
     [
      "Hace menos frío de lo que pensaba.",
      "Не так холодно, як я думав."
+    ],
+    [
+     "Es más tarde de lo que creía.",
+     "Уже пізніше, ніж я думав."
+    ],
+    [
+     "Me costó menos de lo previsto.",
+     "Це коштувало мені менше, ніж передбачалося."
     ]
    ],
    "exercises": [
@@ -75697,6 +82150,55 @@
       "дією",
       "come más de lo que necesita"
      ]
+    ]
+   },
+   "more": [
+    {
+     "title": "Чи є після «ніж» дієслово",
+     "paragraphs": [
+      "«Вищий, ніж вона»: que. «Вищий, ніж я думала»: de lo que. Українське «ніж» покриває обидва."
+     ]
+    },
+    {
+     "title": "Короткі форми",
+     "paragraphs": [
+      "Más de lo normal, mejor de lo esperado, antes de lo previsto: замість цілого речення прикметник."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "más alto que pensaba",
+     "más alto de lo que pensaba",
+     "Перед дієсловом de lo que."
+    ],
+    [
+     "más alto de ella",
+     "más alto que ella",
+     "Перед особою que."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "user",
+      "title": "порівняння з кимось",
+      "note": "que",
+      "items": [
+       "más alto que ella",
+       "come más que yo"
+      ]
+     },
+     {
+      "icon": "bulb",
+      "title": "порівняння з думкою чи дією",
+      "note": "de lo que",
+      "items": [
+       "más alto de lo que pensaba",
+       "come más de lo que necesita"
+      ]
+     }
     ]
    }
   },
@@ -75754,6 +82256,14 @@
     [
      "Tiene más años de los que dice.",
      "Їй більше років, ніж вона каже."
+    ],
+    [
+     "Has hecho más comida de la que podemos comer.",
+     "Ти наготувала більше їжі, ніж ми можемо з'їсти."
+    ],
+    [
+     "Hay menos problemas de los que imaginas.",
+     "Проблем менше, ніж ти уявляєш."
     ]
    ],
    "exercises": [
@@ -75786,7 +82296,100 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Артикль дивиться на іменник",
+     "paragraphs": [
+      "Книжок: los. Води: la. Часу: el, отже del. Якщо порівнюємо не річ, а дію чи якість, лишається lo."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "más libros de lo que puedo leer",
+     "más libros de los que puedo leer",
+     "Узгоджуємо."
+    ],
+    [
+     "menos gente de los que esperaban",
+     "menos gente de la que esperaban",
+     "Gente: жіночий рід."
+    ],
+    [
+     "más tiempo de el que crees",
+     "más tiempo del que crees",
+     "De + el = del."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "más",
+        ""
+       ],
+       [
+        "libros",
+        ""
+       ],
+       [
+        "de los que",
+        "чол. рід, множина",
+        true
+       ],
+       [
+        "puedo leer",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "más",
+        ""
+       ],
+       [
+        "agua",
+        ""
+       ],
+       [
+        "de la que",
+        "жін. рід, однина",
+        true
+       ],
+       [
+        "pensaba",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "más",
+        ""
+       ],
+       [
+        "tiempo",
+        ""
+       ],
+       [
+        "del que",
+        "чол. рід, однина",
+        true
+       ],
+       [
+        "crees",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Más guapo que inteligente: порівнюємо дві якості",
@@ -75810,6 +82413,14 @@
     [
      "Lo hizo más por miedo que por amor.",
      "Він зробив це радше зі страху, ніж із любові."
+    ],
+    [
+     "Estoy más cansado que enfermo.",
+     "Я радше втомлений, ніж хворий."
+    ],
+    [
+     "Más que un perro, parece un oso.",
+     "Він схожий не на собаку, а на ведмедя."
     ]
    ],
    "exercises": [
@@ -75838,7 +82449,81 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «радше»",
+     "paragraphs": [
+      "«Радше ледачий, ніж дурний»: дві риси однієї людини. Обидва прикметники узгоджуються: ellas son más vagas que tontas."
+     ]
+    },
+    {
+     "title": "Más bueno, а не mejor",
+     "paragraphs": [
+      "Es mejor que порівнює двох людей. Es más bueno que listo порівнює дві риси."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es mejor que listo",
+     "Es más bueno que listo",
+     "Дві риси."
+    ],
+    [
+     "Es más vago como tonto",
+     "Es más vago que tonto",
+     "Після más стоїть que."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Es",
+        ""
+       ],
+       [
+        "más",
+        "",
+        true
+       ],
+       [
+        "vago",
+        "ледачий"
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "tonto",
+        "ніж дурний"
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Más que",
+        "",
+        true
+       ],
+       [
+        "hablar,",
+        ""
+       ],
+       [
+        "grita",
+        "не говорить, а кричить"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Superior a, anterior a, preferir a: порівняння без que",
@@ -75861,6 +82546,14 @@
     [
      "Prefiero leer a ver la tele.",
      "Я волію читати, ніж дивитися телевізор."
+    ],
+    [
+     "El resultado fue inferior a lo esperado.",
+     "Результат був нижчий за очікуваний."
+    ],
+    [
+     "Prefiero andar a coger el coche.",
+     "Я волію йти пішки, ніж їхати машиною."
     ]
    ],
    "exercises": [
@@ -75893,7 +82586,111 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Чому без más",
+     "paragraphs": [
+      "Superior уже означає «вищий». Más superior було б «більш вищий»."
+     ]
+    },
+    {
+     "title": "Superior і más alto",
+     "paragraphs": [
+      "Про зріст: más alto que. Про рівень, якість, число: superior a: una temperatura superior a treinta grados."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "superior que la media",
+     "superior a la media",
+     "Прийменник a."
+    ],
+    [
+     "más anterior",
+     "anterior",
+     "Без más."
+    ],
+    [
+     "Prefiero el té que el café",
+     "Prefiero el té al café",
+     "Preferir a."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "superior",
+        ""
+       ],
+       [
+        "a",
+        "вищий за",
+        true
+       ],
+       [
+        "la media",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "anterior",
+        ""
+       ],
+       [
+        "a",
+        "раніший за",
+        true
+       ],
+       [
+        "la guerra",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "prefiero el té",
+        ""
+       ],
+       [
+        "al",
+        "чай, а не",
+        true
+       ],
+       [
+        "café",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "igual",
+        ""
+       ],
+       [
+        "a",
+        "такий самий, як",
+        true
+       ],
+       [
+        "este",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Cuanto más, mejor; no tanto como: пропорція та протиставлення",
@@ -75918,6 +82715,14 @@
     [
      "No es tanto caro como inútil.",
      "Це не так дорого, як марно."
+    ],
+    [
+     "Cuanto más lo conozco, más me gusta.",
+     "Що краще я його знаю, то більше він мені подобається."
+    ],
+    [
+     "Cuanto menos hables, mejor.",
+     "Що менше говоритимеш, то краще."
     ]
    ],
    "exercises": [
@@ -75946,7 +82751,85 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «що... то»",
+     "paragraphs": [
+      "Відповідність майже повна. Лише про майбутнє іспанська бере суб'юнктив: Cuanto más practiques, mejor hablarás."
+     ]
+    },
+    {
+     "title": "Перед іменником",
+     "paragraphs": [
+      "Cuanto узгоджується: cuantos más libros, cuanta más agua, cuantas más preguntas."
+     ]
+    },
+    {
+     "title": "No tanto... como",
+     "paragraphs": [
+      "No es tanto caro como inútil «він не стільки дорогий, скільки непотрібний»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Cuánto más duermo",
+     "Cuanto más duermo",
+     "Без знака наголосу."
+    ],
+    [
+     "Cuanto más estudias, más sabrás (про майбутнє)",
+     "Cuanto más estudies, más sabrás",
+     "Суб'юнктив."
+    ],
+    [
+     "Cuanto más libros",
+     "Cuantos más libros",
+     "Узгоджуємо."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Cuanto más",
+        "що більше",
+        true
+       ],
+       [
+        "duermo,",
+        ""
+       ],
+       [
+        "más",
+        "то більше",
+        true
+       ],
+       [
+        "cansado estoy",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Cuanto antes,",
+        "що раніше",
+        true
+       ],
+       [
+        "mejor",
+        "то краще",
+        true
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Ha dicho que viene, dijo que venía: час у непрямій мові",
@@ -75970,6 +82853,14 @@
     [
      "Me ha dicho que mañana no trabaja.",
      "Він сказав мені, що завтра не працює."
+    ],
+    [
+     "Me ha preguntado si estoy casada.",
+     "Він запитав мене, чи я заміжня."
+    ],
+    [
+     "Quería saber por qué no la habías llamado.",
+     "Вона хотіла знати, чому ти їй не подзвонив."
     ]
    ],
    "exercises": [
@@ -76002,7 +82893,56 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Коли можна не зсувати",
+     "paragraphs": [
+      "Після dijo теперішній час лишають, якщо це правда й тепер: Dijo que tiene dos hijos. Про вчорашній стан, який минув, лише imperfecto: Dijo que tenía hambre."
+     ]
+    },
+    {
+     "title": "Не зсуваються",
+     "paragraphs": [
+      "Imperfecto, pluscuamperfecto, condicional уже досить далеко: «Era tarde» і Dijo que era tarde."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Dijo que viene ayer",
+     "Dijo que venía ayer",
+     "Минуло: imperfecto."
+    ],
+    [
+     "Dijo que recojamos (учора)",
+     "Dijo que recogiéramos",
+     "Прохання в минулому."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "clock",
+      "title": "Ha dicho que viene.",
+      "note": "слова ще чинні",
+      "items": [
+       "Ha dicho que recojamos.",
+       "Dice que está bien."
+      ]
+     },
+     {
+      "icon": "history",
+      "title": "Dijo que venía.",
+      "note": "крок назад",
+      "items": [
+       "Dijo que recogiéramos.",
+       "Dijo que estaba bien."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Rogar, advertir, reprochar: дієслова мовлення",
@@ -76057,6 +82997,14 @@
     [
      "Nos sugirieron que cambiáramos de hotel.",
      "Нам порадили змінити готель."
+    ],
+    [
+     "Me advirtió que la calle era peligrosa.",
+     "Він застеріг мене, що вулиця небезпечна."
+    ],
+    [
+     "Nos propuso que fuéramos juntos.",
+     "Вона запропонувала нам піти разом."
     ]
    ],
    "exercises": [
@@ -76085,7 +83033,73 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Одне слово замість пояснення",
+     "paragraphs": [
+      "Dijo que por favor no se fuera: довго. Le rogó que no se fuera: точно. Українською теж: «благав», «дорікнув», «застеріг»."
+     ]
+    },
+    {
+     "title": "Advertir: два способи",
+     "paragraphs": [
+      "Me advirtió que era peligroso «попередив, що небезпечно»: факт. Me advirtió que tuviera cuidado «щоб був обережний»: порада."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Sugirió que esperamos",
+     "Sugirió que esperáramos",
+     "Вплив: суб'юнктив."
+    ],
+    [
+     "Negó que era suyo (за правилом)",
+     "Negó que fuera suyo",
+     "Заперечення."
+    ],
+    [
+     "Me dio las gracias que vine",
+     "Me dio las gracias por venir",
+     "Дякують por."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "hand-finger",
+      "text": "rogar",
+      "note": "благати"
+     },
+     {
+      "icon": "bulb",
+      "text": "sugerir",
+      "note": "запропонувати"
+     },
+     {
+      "icon": "alert-triangle",
+      "text": "advertir",
+      "note": "застерегти"
+     },
+     {
+      "icon": "mood-sad",
+      "text": "reprochar",
+      "note": "дорікнути"
+     },
+     {
+      "icon": "circle-check",
+      "text": "admitir",
+      "note": "визнати"
+     },
+     {
+      "icon": "circle-x",
+      "text": "negar",
+      "note": "заперечити"
+     }
+    ]
+   }
   },
   {
    "title": "Casi me caigo, tú te callas: presente з відтінком",
@@ -76108,6 +83122,14 @@
     [
      "Es bonito, me lo llevo.",
      "Гарне, беру."
+    ],
+    [
+     "Por poco pierdo el avión.",
+     "Я мало не спізнився на літак."
+    ],
+    [
+     "Lo hacemos así y ya está.",
+     "Робимо так, і край."
     ]
    ],
    "exercises": [
@@ -76159,6 +83181,52 @@
       "Vale, me lo quedo."
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Українське «мало не»",
+     "paragraphs": [
+      "«Мало не впав» має минулий час і «не». Іспанською ні того, ні другого: casi me caigo."
+     ]
+    },
+    {
+     "title": "У крамниці",
+     "paragraphs": [
+      "Me lo llevo, Me quedo con este: рішення саме цієї миті. Voy a llevármelo звучало б як план."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Casi me caí ayer (розмова)",
+     "Ayer casi me caigo",
+     "Звичайно presente."
+    ],
+    [
+     "Casi no me caigo (мало не впав)",
+     "Casi me caigo",
+     "Без no."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "alert-triangle",
+      "text": "Casi me caigo.",
+      "note": "мало не впав: минуле"
+     },
+     {
+      "icon": "hand-stop",
+      "text": "Tú te callas.",
+      "note": "мовчи: наказ"
+     },
+     {
+      "icon": "circle-check",
+      "text": "Me lo llevo.",
+      "note": "беру: рішення"
+     }
+    ]
    }
   },
   {
@@ -76209,6 +83277,14 @@
     [
      "¿Cómo te llamabas?",
      "То як, кажеш, тебе звати?"
+    ],
+    [
+     "¿Qué deseaba?",
+     "Чого бажаєте?"
+    ],
+    [
+     "Soñé que vivíamos en un barco.",
+     "Мені снилося, що ми живемо на кораблі."
     ]
    ],
    "exercises": [
@@ -76237,7 +83313,63 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Спільна нитка",
+     "paragraphs": [
+      "Imperfecto малює те, що не відбувається «насправді зараз»: бажання, задум, сон, гру. Тому він такий м'який."
+     ]
+    },
+    {
+     "title": "Зірваний план",
+     "paragraphs": [
+      "Salía ahora mismo «я саме виходив»: дія майже почалася, але дзвінок її зупинив."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Quise pedirle un favor (чемно)",
+     "Quería pedirle un favor",
+     "Imperfecto."
+    ],
+    [
+     "Yo soy la reina y tú el dragón (домовляються діти)",
+     "Yo era la reina y tú el dragón",
+     "Гра: imperfecto."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "message",
+      "text": "Quería preguntarle algo.",
+      "note": "чемне прохання"
+     },
+     {
+      "icon": "door-exit",
+      "text": "Ya me iba.",
+      "note": "саме збирався"
+     },
+     {
+      "icon": "crown",
+      "text": "Yo era la reina.",
+      "note": "гра дітей"
+     },
+     {
+      "icon": "cloud",
+      "text": "En el sueño volaba.",
+      "note": "сон"
+     },
+     {
+      "icon": "help",
+      "text": "¿No tenías examen?",
+      "note": "перевірка"
+     }
+    ]
+   }
   },
   {
    "title": "Será muy listo, pero...: futuro з відтінком",
@@ -76265,6 +83397,14 @@
     [
      "Si no quieres venir, tú verás.",
      "Не хочеш іти, справа твоя."
+    ],
+    [
+     "Tendrá mucho dinero, pero es un tacaño.",
+     "Може, грошей у нього й багато, але він скнара."
+    ],
+    [
+     "¡Será posible! Otra vez tarde.",
+     "Та що ж це таке! Знову запізнився."
     ]
    ],
    "exercises": [
@@ -76316,6 +83456,62 @@
       "Haz lo que quieras, tú verás."
      ]
     ]
+   },
+   "more": [
+    {
+     "title": "Жодного майбутнього",
+     "paragraphs": [
+      "Форма майбутня, а мова про «зараз» і про почуття. Українською ми беремо слова «може», «ну й», «хіба»."
+     ]
+    },
+    {
+     "title": "Tú sabrás, tú verás",
+     "paragraphs": [
+      "«Тобі видніше», «дивись сам»: мовець не згоден, але не сперечається."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Es muy listo, pero no lo parece (поступка)",
+     "Será muy listo, pero no lo parece",
+     "«Може, й»: futuro."
+    ],
+    [
+     "¡Es egoísta! (обурення новиною)",
+     "¡Será egoísta!",
+     "Живіше обурення."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "scale",
+      "text": "Será listo, pero...",
+      "note": "може, і розумний, але"
+     },
+     {
+      "icon": "mood-angry",
+      "text": "¡Será egoísta!",
+      "note": "ну й егоїст"
+     },
+     {
+      "icon": "user",
+      "text": "Tú verás.",
+      "note": "справа твоя"
+     },
+     {
+      "icon": "bulb",
+      "text": "¡Si lo sabré yo!",
+      "note": "кому, як не мені, знати"
+     },
+     {
+      "icon": "x",
+      "text": "¡No lo dirás en serio!",
+      "note": "ти ж не серйозно"
+     }
+    ]
    }
   },
   {
@@ -76358,6 +83554,14 @@
     [
      "Al parecer, no hay heridos.",
      "Схоже, поранених немає."
+    ],
+    [
+     "El incendio habría empezado en la cocina.",
+     "За попередніми даними, пожежа почалася на кухні."
+    ],
+    [
+     "Según testigos, el coche iba muy rápido.",
+     "За словами свідків, машина їхала дуже швидко."
     ]
    ],
    "exercises": [
@@ -76386,7 +83590,56 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Навіщо це знати",
+     "paragraphs": [
+      "Якщо в газеті стоїть habría, редакція не ручається за новину. Українською: «за чутками», «нібито», «як повідомляють»."
+     ]
+    },
+    {
+     "title": "Краще так",
+     "paragraphs": [
+      "У власному тексті пишіть al parecer, según fuentes de..., presuntamente. Це ясніше й правильніше."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Al parecer habría dimitido",
+     "Al parecer, ha dimitido",
+     "Досить одного сигналу."
+    ],
+    [
+     "Habrían tres detenidos",
+     "Habría tres detenidos",
+     "Hay лише в однині."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "news",
+      "title": "газета, чутки",
+      "note": "condicional",
+      "items": [
+       "El ministro habría dimitido.",
+       "Habría tres detenidos."
+      ]
+     },
+     {
+      "icon": "shield-check",
+      "title": "перевірено або з джерелом",
+      "note": "індикатив",
+      "items": [
+       "El ministro ha dimitido.",
+       "Según la policía, hay tres detenidos."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "El pueblo que lo viera nacer: -ra замість давноминулого",
@@ -76408,6 +83661,14 @@
     [
      "Fue el rey que mandara levantar la torre.",
      "Це був король, який наказав звести вежу."
+    ],
+    [
+     "Visitó la escuela donde estudiara de niño.",
+     "Він відвідав школу, де колись учився."
+    ],
+    [
+     "Como dijera el poeta, todo pasa.",
+     "Як сказав поет, усе минає."
     ]
    ],
    "exercises": [
@@ -76436,7 +83697,59 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Звідки це",
+     "paragraphs": [
+      "У латині ця форма й означала давноминуле. Стара література так писала завжди, а журналісти позичають її для урочистості."
+     ]
+    },
+    {
+     "title": "Що робити вам",
+     "paragraphs": [
+      "Розуміти, але не писати. У вашому тексті: que había visto, donde había estudiado."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Ayer comiera con Ana",
+     "Ayer comí con Ana",
+     "Лише в книжному відносному реченні."
+    ],
+    [
+     "Cuando llegué, ya saliera",
+     "Cuando llegué, ya había salido",
+     "Звичайний час."
+    ]
+   ],
+   "picture": {
+    "type": "timeline",
+    "items": [
+     {
+      "text": "el pueblo que lo viera nacer",
+      "note": "= que lo había visto nacer",
+      "marks": [
+       [
+        "point",
+        10
+       ]
+      ]
+     },
+     {
+      "text": "donde murió",
+      "note": "пізніша подія",
+      "marks": [
+       [
+        "point",
+        32
+       ]
+      ]
+     }
+    ],
+    "caption": "Форма суб'юнктива, а зміст давноминулого часу."
+   }
   },
   {
    "title": "Sea cual fuere, adonde fueres: futuro de subjuntivo",
@@ -76483,6 +83796,14 @@
     [
      "El que causare daño está obligado a repararlo.",
      "Хто завдасть шкоди, зобов'язаний її відшкодувати."
+    ],
+    [
+     "Si así no lo hiciere, perderá la fianza.",
+     "Якщо він цього не зробить, утратить заставу. (договір)"
+    ],
+    [
+     "Venga quien viniere, no abras.",
+     "Хоч би хто прийшов, не відчиняй. (старовинно)"
     ]
    ],
    "exercises": [
@@ -76511,7 +83832,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Як упізнати",
+     "paragraphs": [
+      "Форма на -ra, де останнє a змінилося на e: hablara, hablare; fuera, fuere; tuviera, tuviere."
+     ]
+    },
+    {
+     "title": "Прислів'я варто знати",
+     "paragraphs": [
+      "Adonde fueres, haz lo que vieres: «у чужий монастир зі своїм статутом не ходять»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Cuando viniere, te llamo (у розмові)",
+     "Cuando venga, te llamo",
+     "Жива форма."
+    ],
+    [
+     "Si tuviere tiempo, iré",
+     "Si tengo tiempo, iré",
+     "У розмові presente."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "gavel",
+      "title": "закон, прислів'я",
+      "note": "futuro de subjuntivo",
+      "items": [
+       "quien tuviere derecho",
+       "sea cual fuere",
+       "Adonde fueres..."
+      ]
+     },
+     {
+      "icon": "message",
+      "title": "жива мова",
+      "note": "presente de subjuntivo",
+      "items": [
+       "quien tenga derecho",
+       "sea cual sea",
+       "Adonde vayas..."
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Lo bien que canta! ¡Lo guapas que estáis!",
@@ -76533,6 +83905,14 @@
     [
      "Me asusta lo rápido que conduces.",
      "Мене лякає, як швидко ти водиш."
+    ],
+    [
+     "No te imaginas lo contenta que estoy.",
+     "Ти не уявляєш, яка я рада."
+    ],
+    [
+     "Me encanta lo bien que huele aquí.",
+     "Мені так подобається, як тут пахне."
     ]
    ],
    "exercises": [
@@ -76561,7 +83941,123 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «який», «як»",
+     "paragraphs": [
+      "«Ти не уявляєш, яка вона розумна», «як гарно він співає»: lo + слово + que відповідає обом."
+     ]
+    },
+    {
+     "title": "Чи можна cómo і qué",
+     "paragraphs": [
+      "No sabes qué guapa está. No sabes cómo canta. Теж правильно, але lo... que виразніше міряє ступінь."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "La guapa que estás",
+     "Lo guapa que estás",
+     "Лише lo."
+    ],
+    [
+     "No sabes lo cansado que está Ana",
+     "No sabes lo cansada que está Ana",
+     "Прикметник узгоджується."
+    ],
+    [
+     "Lo frío que hacía",
+     "El frío que hacía",
+     "Перед іменником його артикль."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "¡",
+        ""
+       ],
+       [
+        "Lo",
+        "не змінюється",
+        true
+       ],
+       [
+        "guapas",
+        "узгоджується",
+        true
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "estáis!",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "No sabes",
+        ""
+       ],
+       [
+        "lo",
+        "",
+        true
+       ],
+       [
+        "bien",
+        "",
+        true
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "canta",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡",
+        ""
+       ],
+       [
+        "El",
+        "",
+        true
+       ],
+       [
+        "frío",
+        "іменник"
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "hacía!",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Vaya coche! ¡Menudo lío!: оцінка одним словом",
@@ -76584,6 +84080,14 @@
     [
      "¡Vaya zapatos más raros!",
      "Ну й дивні ж туфлі!"
+    ],
+    [
+     "¡Menudo susto me has dado!",
+     "Ну й налякав ти мене!"
+    ],
+    [
+     "¡Vaya frío que hace hoy!",
+     "Ну й холод сьогодні!"
     ]
    ],
    "exercises": [
@@ -76638,6 +84142,62 @@
       "¡Vaya vistas más bonitas!",
       "Які чудові краєвиди!"
      ]
+    ]
+   },
+   "more": [
+    {
+     "title": "Українське «ну й»",
+     "paragraphs": [
+      "Наше «ну й» так само двозначне: «ну й машина!» може хвалити й сміятися. Усе вирішує голос."
+     ]
+    },
+    {
+     "title": "Menudo у звичайному житті",
+     "paragraphs": [
+      "Окремо menudo означає «дрібний, тендітний»: una mujer menuda. A menudo «часто»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Menudo casa!",
+     "¡Menuda casa!",
+     "Узгоджуємо."
+    ],
+    [
+     "¡Vayas vistas!",
+     "¡Vaya vistas!",
+     "Vaya не змінюється."
+    ],
+    [
+     "¡Menudo un lío!",
+     "¡Menudo lío!",
+     "Без артикля."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "equal",
+      "title": "vaya",
+      "note": "не змінюється",
+      "items": [
+       "¡Vaya coche!",
+       "¡Vaya casa!",
+       "¡Vaya amigos!"
+      ]
+     },
+     {
+      "icon": "arrows-left-right",
+      "title": "menudo",
+      "note": "узгоджується",
+      "items": [
+       "¡Menudo coche!",
+       "¡Menuda casa!",
+       "¡Menudos amigos!"
+      ]
+     }
     ]
    }
   },
@@ -76694,6 +84254,14 @@
     [
      "¡Qué pocas ganas tengo de ir!",
      "Як же мені не хочеться йти!"
+    ],
+    [
+     "¡La de veces que he visto esa película!",
+     "Скільки разів я бачила цей фільм!"
+    ],
+    [
+     "¡Qué pocos hemos venido!",
+     "Як мало нас прийшло!"
     ]
    ],
    "exercises": [
@@ -76726,7 +84294,58 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "La de",
+     "paragraphs": [
+      "La застигло, іменник без артикля: la de coches, la de libros. Після нього que з дієсловом."
+     ]
+    },
+    {
+     "title": "Cuánto з образою",
+     "paragraphs": [
+      "¡Cuánto listo hay! «скільки ж розумників!»: однина й чоловічий рід, докір, як у mucho listo."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Los de coches que había!",
+     "¡La de coches que había!",
+     "La не змінюється."
+    ],
+    [
+     "¡La de los coches que había!",
+     "¡La de coches que había!",
+     "Без артикля."
+    ],
+    [
+     "¡Cuanta gente!",
+     "¡Cuánta gente!",
+     "Знак наголосу."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "¡Cuánta gente!",
+      "note": "нейтральний вигук",
+      "percent": 55
+     },
+     {
+      "text": "¡Qué de gente!",
+      "note": "розмовно",
+      "percent": 75
+     },
+     {
+      "text": "¡La de gente que había!",
+      "note": "захоплено",
+      "percent": 96
+     }
+    ]
+   }
   },
   {
    "title": "El bobo de Juan, pobre de mí: оцінка через de",
@@ -76776,6 +84395,14 @@
     [
      "¡Ay de ti si se lo cuentas a alguien!",
      "Горе тобі, якщо ти комусь розкажеш!"
+    ],
+    [
+     "El gracioso de tu hermano me ha escondido las llaves.",
+     "Твій дотепник брат сховав мої ключі."
+    ],
+    [
+     "¡Pobre de ti como lo rompas!",
+     "Горе тобі, якщо розіб'єш!"
     ]
    ],
    "exercises": [
@@ -76804,7 +84431,109 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Pobre: два різні «бідний»",
+     "paragraphs": [
+      "El pobre Juan «бідолашний Хуан»: співчуття. ¡Pobre de Juan si llega tarde!: погроза. Un hombre pobre: без грошей."
+     ]
+    },
+    {
+     "title": "Похвала навпаки",
+     "paragraphs": [
+      "La lista de Marta майже завжди з усмішкою: «ця наша розумниця». Щиро хвалять інакше: Marta es muy lista."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "el bobo Juan de",
+     "el bobo de Juan",
+     "De перед іменем."
+    ],
+    [
+     "la bobo de María",
+     "la boba de María",
+     "Узгоджуємо."
+    ],
+    [
+     "¡Pobre de yo!",
+     "¡Pobre de mí!",
+     "Після de: mí."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "el",
+        ""
+       ],
+       [
+        "bobo",
+        "дурненький",
+        true
+       ],
+       [
+        "de",
+        "",
+        true
+       ],
+       [
+        "Juan",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "la",
+        ""
+       ],
+       [
+        "lista",
+        "хитрунка",
+        true
+       ],
+       [
+        "de",
+        "",
+        true
+       ],
+       [
+        "Marta",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡",
+        ""
+       ],
+       [
+        "Pobre",
+        "",
+        true
+       ],
+       [
+        "de",
+        "",
+        true
+       ],
+       [
+        "mí!",
+        "горе мені"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "¡Lo tarde que sería que no había nadie!: вигук із наслідком",
@@ -76847,6 +84576,14 @@
     [
      "¡Lo enfadado que estará que no me coge el teléfono!",
      "Він такий сердитий, що не бере слухавку!"
+    ],
+    [
+     "¡Lo mal que lo pasaría que no quiere ni recordarlo!",
+     "Йому було так зле, що він навіть згадувати не хоче!"
+    ],
+    [
+     "¡Lo contento que estará que hasta canta!",
+     "Він, мабуть, такий радий, що аж співає!"
     ]
    ],
    "exercises": [
@@ -76884,7 +84621,92 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дві будови в одній",
+     "paragraphs": [
+      "Перша половина: вигук з lo... que. Друга: наслідок із que. Між ними здогад: estará, sería."
+     ]
+    },
+    {
+     "title": "Простіше",
+     "paragraphs": [
+      "Те саме спокійно: Era tan tarde que no había nadie. Вигук додає здивування й висновок."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "¡Lo tarde que sería como no había nadie!",
+     "¡Lo tarde que sería que no había nadie!",
+     "Наслідок: que."
+    ],
+    [
+     "¡Lo hambre que tendría!",
+     "¡El hambre que tendría!",
+     "Іменник має свій артикль."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "¡",
+        ""
+       ],
+       [
+        "Lo tarde que",
+        "так пізно",
+        true
+       ],
+       [
+        "sería",
+        "мабуть, було",
+        true
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "no había nadie!",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "¡",
+        ""
+       ],
+       [
+        "El hambre que",
+        "такий голод",
+        true
+       ],
+       [
+        "tendría",
+        "",
+        true
+       ],
+       [
+        "que",
+        "",
+        true
+       ],
+       [
+        "se comió las migas!",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Superfácil, de lo más, café café: розмовне підсилення",
@@ -76933,6 +84755,14 @@
     [
      "No quiero una casa rural, quiero una casa casa.",
      "Я хочу не дачу, а справжній дім."
+    ],
+    [
+     "Fue una boda de lo más divertida.",
+     "Весілля було надзвичайно веселе."
+    ],
+    [
+     "Eso no es café café, es descafeinado.",
+     "Це не справжня кава, а без кофеїну."
     ]
    ],
    "exercises": [
@@ -76965,7 +84795,80 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Повтор",
+     "paragraphs": [
+      "Café café, amigo amigo, trabajar trabajar: друге слово означає «справжній, у повному сенсі». Українською ми додаємо «справжній»."
+     ]
+    },
+    {
+     "title": "Приказки-порівняння",
+     "table": {
+      "head": [
+       "Іспанською",
+       "Зміст"
+      ],
+      "rows": [
+       [
+        "más bueno que el pan",
+        "золота людина"
+       ],
+       [
+        "más fresco que una lechuga",
+        "свіжий як огірок"
+       ],
+       [
+        "más largo que un día sin pan",
+        "нескінченно довгий"
+       ]
+      ]
+     }
+    }
+   ],
+   "mistakes": [
+    [
+     "muy superfácil",
+     "superfácil",
+     "Одного підсилення досить."
+    ],
+    [
+     "super fácil",
+     "superfácil",
+     "Пишуть разом."
+    ],
+    [
+     "de lo más divertidas la boda",
+     "una boda de lo más divertida",
+     "Узгоджуємо з іменником."
+    ]
+   ],
+   "picture": {
+    "type": "scale",
+    "items": [
+     {
+      "text": "fácil",
+      "note": "легкий",
+      "percent": 40
+     },
+     {
+      "text": "muy fácil",
+      "note": "дуже",
+      "percent": 65
+     },
+     {
+      "text": "superfácil",
+      "note": "супер",
+      "percent": 85
+     },
+     {
+      "text": "de lo más fácil",
+      "note": "легше не буває",
+      "percent": 98
+     }
+    ]
+   }
   },
   {
    "title": "Al llegar, por no estudiar, nada más entrar: інфінітив замість підрядного",
@@ -77015,6 +84918,14 @@
     [
      "Al entrar el juez, todos se levantaron.",
      "Коли увійшов суддя, усі встали."
+    ],
+    [
+     "Al no recibir respuesta, volví a escribir.",
+     "Не отримавши відповіді, я написав знову."
+    ],
+    [
+     "Lo rompí sin darme cuenta.",
+     "Я розбив це, не помітивши."
     ]
    ],
    "exercises": [
@@ -77047,7 +84958,68 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "П'ять підрядних в одній будові",
+     "paragraphs": [
+      "Прийменник каже, який зв'язок: час, причина, умова, спосіб. Решту робить інфінітив. Українською часто дієприслівник."
+     ]
+    },
+    {
+     "title": "Коли підмет інший",
+     "paragraphs": [
+      "Він стоїть після інфінітива: al entrar el juez, por llegar tú tarde. Із займенниками yo, tú так само після."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "al el juez entrar",
+     "al entrar el juez",
+     "Підмет після інфінітива."
+    ],
+    [
+     "¡Callaros! (на письмі)",
+     "¡Callaos!",
+     "Наказ для vosotros."
+    ],
+    [
+     "nada más que entrar",
+     "nada más entrar",
+     "Без que."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "clock",
+      "text": "al llegar",
+      "note": "коли прийшов"
+     },
+     {
+      "icon": "help",
+      "text": "por no estudiar",
+      "note": "бо не вчився"
+     },
+     {
+      "icon": "bulb",
+      "text": "de saberlo",
+      "note": "якби знав"
+     },
+     {
+      "icon": "bolt",
+      "text": "nada más entrar",
+      "note": "щойно ввійшов"
+     },
+     {
+      "icon": "mood-sad",
+      "text": "sin querer",
+      "note": "ненароком"
+     }
+    ]
+   }
   },
   {
    "title": "Conociéndolo, no me extraña: герундій у стислому стилі",
@@ -77070,6 +85042,14 @@
     [
      "Habiendo agua, lo demás se arregla.",
      "Якщо є вода, решта владнається."
+    ],
+    [
+     "Se despidió sonriendo.",
+     "Вона попрощалася усміхаючись."
+    ],
+    [
+     "Habiendo cenado, salieron a pasear.",
+     "Повечерявши, вони вийшли прогулятися."
     ]
    ],
    "exercises": [
@@ -77103,7 +85083,57 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Дві перевірки",
+     "paragraphs": [
+      "Чи відбувається герундій водночас або раніше? Чи відповідає він на «як?», «коли?», «чому?». Якщо ні, перебудуйте речення через y або que."
+     ]
+    },
+    {
+     "title": "У чужих текстах",
+     "paragraphs": [
+      "Un decreto regulando... трапляється в документах, але мовознавці радять un decreto que regula."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "una carta diciendo que venía",
+     "una carta que decía que venía",
+     "Опис предмета: que."
+    ],
+    [
+     "Se fue a Roma, casándose allí un año después",
+     "Se fue a Roma y se casó allí un año después",
+     "Пізніша подія: y."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle-check",
+      "title": "правильно",
+      "note": "герундій: як, коли, чому",
+      "items": [
+       "Entró cantando.",
+       "Conociéndolo, vendrá tarde.",
+       "agua hirviendo"
+      ]
+     },
+     {
+      "icon": "circle-x",
+      "title": "помилка",
+      "note": "наслідок або опис предмета",
+      "items": [
+       "Se cayó, muriendo al día siguiente.",
+       "una caja conteniendo libros"
+      ]
+     }
+    ]
+   }
   },
   {
    "title": "Terminada la cena, dicho esto: дієприкметниковий зворот",
@@ -77126,6 +85156,14 @@
     [
      "Una vez pagada la cuenta, nos fuimos.",
      "Оплативши рахунок, ми пішли."
+    ],
+    [
+     "Llegado el momento, lo sabrás.",
+     "Коли настане час, ти знатимеш."
+    ],
+    [
+     "Una vez superado el miedo, todo fue fácil.",
+     "Коли страх минув, усе стало легко."
     ]
    ],
    "exercises": [
@@ -77154,7 +85192,98 @@
       }
      ]
     }
-   ]
+   ],
+   "more": [
+    {
+     "title": "Українське «після того як»",
+     "paragraphs": [
+      "Або дієприслівник: «закінчивши вечерю». Іспанський дієприкметник узгоджується з іменником, а не з людьми, які вечеряли."
+     ]
+    },
+    {
+     "title": "Готові формули",
+     "paragraphs": [
+      "Dicho esto «сказавши це», visto lo visto «судячи з побаченого», dicho y hecho «сказано, зроблено», bien mirado «якщо подумати»."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Terminado la cena",
+     "Terminada la cena",
+     "Узгоджуємо."
+    ],
+    [
+     "La cena terminada, nos despedimos (звичайний порядок)",
+     "Terminada la cena, nos despedimos",
+     "Дієприкметник спереду."
+    ],
+    [
+     "Una vez que firmados",
+     "Una vez firmados",
+     "Без que."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Terminada",
+        "закінчивши: жін. рід",
+        true
+       ],
+       [
+        "la cena,",
+        ""
+       ],
+       [
+        "nos despedimos",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Leídos",
+        "прочитавши: множина",
+        true
+       ],
+       [
+        "los papeles,",
+        ""
+       ],
+       [
+        "los firmó",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "Una vez",
+        ""
+       ],
+       [
+        "pagada",
+        "",
+        true
+       ],
+       [
+        "la cuenta,",
+        ""
+       ],
+       [
+        "nos fuimos",
+        ""
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "vocabulary": [
