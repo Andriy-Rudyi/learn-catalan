@@ -1025,7 +1025,7 @@ look (same templates' markup and CSS classes, the same word panel,
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
-  French grammar goes from A1 to B2: 289 lessons, one topic to a lesson, in
+  French grammar goes from A1 to B2: 367 lessons, one topic to a lesson, in
   Catalan and Spanish (18 of them in Ukrainian too), each with examples and
   exercises, the same in every language but for their instructions. The same
   rule holds: only the choice of topics was checked against published grammars.
