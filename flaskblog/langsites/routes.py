@@ -35,6 +35,7 @@ _TRANSLATIONS = dictionary.LANGS
 # material is being prepared until it is written.
 PAGES = (
     ('grammar', 'Граматика', 'grammar'),
+    ('vocabulary', 'Лексика', 'vocabulary'),
     ('dictionary', 'Словник', 'dictionary'),
     ('conjugator', 'Дієвідміна', 'conjugator'),
     ('phonetics', 'Фонетика', 'phonetics'),
@@ -45,6 +46,8 @@ PAGES = (
 )
 # Parts that still show "being prepared" (the others have their own pages).
 _EMPTY = ('translator',)
+# Parts that only the sections with material for them have.
+_OPTIONAL = ('vocabulary',)
 
 _GENDERS = {'m': 'чоловічий рід', 'f': 'жіночий рід', 'n': 'середній рід'}
 _ASPECTS = {'pf': 'доконаний вид', 'ipf': 'недоконаний вид'}
@@ -120,7 +123,7 @@ def _common(site):
         return url_for('langsites.content_page', slug=site.slug, page=key)
 
     pages = [{'key': key, 'name': _(name), 'icon': icon, 'ready': _ready(site, key), 'url': url(key)}
-             for key, name, icon in PAGES]
+             for key, name, icon in PAGES if key not in _OPTIONAL or _ready(site, key)]
     sections = {s.code: s.slug for s in sites.SECTIONS if sites.shown(s) or is_admin()}
 
     def word_url(lang, word):
@@ -612,7 +615,7 @@ def conjugator_page(slug):
                            **_common(site))
 
 
-_LESSON_PAGES = 'grammar,phonetics,course'
+_LESSON_PAGES = 'grammar,vocabulary,phonetics,course'
 
 
 def _summary(item):
@@ -651,6 +654,8 @@ def trainer_page(slug):
 @langsites.route(_PREFIX + '/<any({}):page>'.format(_LESSON_PAGES))
 def content_page(slug, page):
     site = _section(slug)
+    if page in _OPTIONAL and not _ready(site, page):
+        abort(404)
     content = sections_content.load(site.code, get_locale())
     name = next(_(label) for key, label, _icon in PAGES if key == page)
     items = [dict(item, summary=_summary(item)) for item in content.get(page, ())]
@@ -661,7 +666,7 @@ def content_page(slug, page):
 
 @langsites.route(_PREFIX + '/<any({}):page>/<int:number>'.format(_LESSON_PAGES))
 def lesson(slug, page, number):
-    """One lesson of the grammar, phonetics or course of a section."""
+    """One lesson of the grammar, vocabulary, phonetics or course of a section."""
     site = _section(slug)
     content = sections_content.load(site.code, get_locale())
     items = content.get(page, ())

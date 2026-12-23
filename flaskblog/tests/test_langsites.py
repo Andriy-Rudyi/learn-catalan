@@ -419,6 +419,52 @@ class SectionTests(AppTestCase):
         self.assertIn('<td lang="en">have finished</td>', lesson)
         self.assertIn('data-lang="en-US"', lesson)
 
+    def test_vocabulary_by_topic(self):
+        """Only a section with vocabulary lessons has that part: English, whose
+        words have listen buttons; the lessons are in Ukrainian for now."""
+        raw = content_of('en')['vocabulary']
+        levels = [item['level'] for item in raw]
+        self.assertEqual(sorted(levels), levels)
+        self.assertEqual(len(raw), len({item['title'] for item in raw}))
+        for item in raw:
+            self.assertTrue(item['summary'] and item['paragraphs'], item['title'])
+            rows = item['table']['rows']
+            self.assertGreaterEqual(len(rows), 8, item['title'])
+            self.assertEqual({len(item['table']['head'])}, {len(row) for row in rows}, item['title'])
+            self.assertEqual(len(rows), len({row[0] for row in rows}), item['title'])
+            self.assertGreaterEqual(len(item['examples']), 4, item['title'])
+            self.check_exercises(item)
+        for number in range(1, len(raw) + 1):
+            self.assertEqual(200, self.client.get('/english/vocabulary/{}'.format(number)).status_code, number)
+        self.assertEqual(404, self.client.get('/english/vocabulary/{}'.format(len(raw) + 1)).status_code)
+        home = self.client.get('/english/?lang=uk').get_data(as_text=True)
+        self.assertIn('href="/english/vocabulary"', home)
+        self.assertIn('Лексика', home)
+        listing = self.client.get('/english/vocabulary').get_data(as_text=True)
+        self.assertIn('Вітання і знайомство', listing)
+        lesson = self.client.get('/english/vocabulary/1').get_data(as_text=True)
+        self.assertIn('data-say="good morning" data-lang="en-US"', lesson)
+        self.assertNotIn('ще немає вашою мовою', lesson)
+        catalan = self.client.get('/english/vocabulary/1?lang=ca').get_data(as_text=True)
+        self.assertIn('encara no està disponible', catalan)
+        self.assertNotIn('href="/german/vocabulary"', self.client.get('/german/?lang=uk').get_data(as_text=True))
+        self.assertEqual(404, self.client.get('/german/vocabulary').status_code)
+        self.assertEqual(404, self.client.get('/german/vocabulary/1').status_code)
+
+    def test_english_pronunciation_lessons(self):
+        """One sound or rule to a lesson, in order of level; the newer lessons
+        have exercises."""
+        raw = content_of('en')['phonetics']
+        levels = [item['level'] for item in raw]
+        self.assertEqual(sorted(levels), levels)
+        self.assertEqual(len(raw), len({item['title'] for item in raw}))
+        practised = [item for item in raw if item.get('exercises')]
+        self.assertGreaterEqual(len(practised), 41)
+        for item in practised:
+            self.check_exercises(item)
+        for number in range(1, len(raw) + 1):
+            self.assertEqual(200, self.client.get('/english/phonetics/{}?lang=uk'.format(number)).status_code, number)
+
     def test_text_page(self):
         body = self.client.get('/spanish/text').get_data(as_text=True)
         self.assertIn('id="reader-source"', body)

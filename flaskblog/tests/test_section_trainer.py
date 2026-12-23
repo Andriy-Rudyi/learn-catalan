@@ -35,7 +35,8 @@ class EnglishTrainerDataTests(unittest.TestCase):
         self.syllables = syllables
 
     def test_a_unit_for_every_lesson(self):
-        lessons = content._read('en')['phonetics']
+        # The lessons with a slug; the newer ones have exercises on their own page.
+        lessons = [item for item in content._read('en')['phonetics'] if item.get('slug')]
         self.assertEqual([item['slug'] for item in lessons], list(self.data['units']))
         for unit in section_trainer.units('en', 'uk'):
             self.assertGreaterEqual(len(unit['tasks']), section_trainer.QUESTIONS_PER_ROUND, unit['slug'])
@@ -103,7 +104,8 @@ class EnglishTrainerPageTests(AppTestCase):
         self.assertIn('a', config['keys'][0])          # plain letters too
         self.assertIn('ˌ', config['keys'][2])
         self.assertEqual('кіт', self.meaning(config, 'vowels', 'cat'))
-        self.assertIn('/english/phonetics/7', config['lessonUrls']['r-vowels'])
+        slugs = [item.get('slug') for item in content._read('en')['phonetics']]
+        self.assertIn('/english/phonetics/{}'.format(slugs.index('r-vowels') + 1), config['lessonUrls']['r-vowels'])
 
     def test_in_every_language(self):
         for lang in ('en', 'es', 'fr', 'ca'):
@@ -142,12 +144,21 @@ class EnglishTrainerPageTests(AppTestCase):
 
 
 class EnglishPhoneticsLessonTests(AppTestCase):
-    """The English phonetics lessons: Ukrainian and Catalan explanations, in
-    General American with the Merriam-Webster symbols."""
+    """The English phonetics lessons of the trainer (those with a slug):
+    Ukrainian, Catalan and Spanish explanations, in General American with the
+    Merriam-Webster symbols. The other lessons are in Ukrainian for now."""
+
+    def translated(self):
+        """{slug: number on the site}"""
+        found = {item['slug']: number for number, item in enumerate(content._read('en')['phonetics'], 1)
+                 if item.get('slug')}
+        self.assertEqual(12, len(found))
+        return found
 
     def test_catalan_and_spanish_blocks(self):
         for item in content._read('en')['phonetics']:
-            self.assertTrue(item.get('slug'), item['title'])
+            if not item.get('slug'):
+                continue
             for lang in ('ca', 'es'):
                 block = item.get(lang, {})
                 self.assertTrue(block.get('title'), (item['title'], lang))
@@ -158,26 +169,27 @@ class EnglishPhoneticsLessonTests(AppTestCase):
                     self.assertEqual(len(item['table']['rows']), len(block['table']['rows']), (item['title'], lang))
 
     def test_pages(self):
-        count = len(content._read('en')['phonetics'])
-        for number in range(1, count + 1):
+        numbers = self.translated()
+        for number in numbers.values():
             url = '/english/phonetics/{}'.format(number)
             catalan = self.client.get(url + '?lang=ca').data.decode()
-            self.assertEqual([], cyrillic_snippets(catalan), url)
+            # The links to the lessons beside it may lead to one not translated yet.
+            self.assertEqual([], cyrillic_snippets(re.sub(r'(?s)<nav class="d-flex justify-content-between.*?</nav>', '', catalan)), url)
             self.assertNotIn('encara no està disponible', catalan, url)
             self.assertIn('lang="ca"', catalan, url)
             self.assertIn('lang="uk"', self.client.get(url + '?lang=uk').data.decode(), url)
-        vowels = self.client.get('/english/phonetics/3?lang=ca').data.decode()
+        vowels = self.client.get('/english/phonetics/{}?lang=ca'.format(numbers['vowels'])).data.decode()
         self.assertIn('\\ȯ\\', vowels)
         self.assertIn('Com es pronuncia', vowels)
         self.assertIn('la vocal neutra de casa', vowels)
-        spanish = self.client.get('/english/phonetics/5?lang=es').data.decode()
+        spanish = self.client.get('/english/phonetics/{}?lang=es'.format(numbers['a-sounds'])).data.decode()
         self.assertIn('Los sonidos de la «a»', spanish)
         self.assertNotIn('todavía no está disponible', spanish)
-        self.assertEqual([], cyrillic_snippets(spanish))
+        self.assertEqual([], cyrillic_snippets(re.sub(r'(?s)<nav class="d-flex justify-content-between.*?</nav>', '', spanish)))
         # French visitors read Spanish, with the note.
-        french = self.client.get('/english/phonetics/5?lang=fr').data.decode()
+        french = self.client.get('/english/phonetics/{}?lang=fr'.format(numbers['a-sounds'])).data.decode()
         self.assertIn('Los sonidos de la «a»', french)
         self.assertIn('pas encore disponible dans votre langue', french)
-        ukrainian = self.client.get('/english/phonetics/3?lang=uk').data.decode()
+        ukrainian = self.client.get('/english/phonetics/{}?lang=uk'.format(numbers['vowels'])).data.decode()
         self.assertIn('Як вимовляти', ukrainian)
         self.assertIn('data-lang="en-US"', self.client.get('/english/phonetics/2').data.decode())

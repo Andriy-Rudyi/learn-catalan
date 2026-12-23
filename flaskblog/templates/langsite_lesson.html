@@ -1,8 +1,9 @@
 {% extends "layout.html" %}
-{#- One lesson of a language section's grammar, phonetics or course
+{#- One lesson of a language section's grammar, vocabulary, phonetics or course
     (langsites/data/<code>/content.json), laid out like a Catalan grammar unit. -#}
 {% block content %}
 {% include "partials/langsite_header.html" %}
+{% set say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}
 <div class="grammar-unit">
   <p class="small"><a href="{{ url_for('langsites.content_page', slug=lang_site.slug, page=page_key) }}">← {{ _('До списку уроків') }}</a></p>
 
@@ -22,7 +23,10 @@
         {% if item.table.head %}<thead><tr>{% for cell in item.table.head %}<th>{{ cell }}</th>{% endfor %}</tr></thead>{% endif %}
         <tbody>
           {% for row in item.table.rows %}
-          <tr>{% for cell in row %}<td{% if loop.first or item.table.lang_columns and loop.index0 in item.table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+          <tr>{% for cell in row %}<td{% if loop.first or item.table.lang_columns and loop.index0 in item.table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>
+            {%- if page_key == 'vocabulary' and loop.first -%}
+            <button class="btn-speak btn-speak-sm" type="button" data-say="{{ cell }}" data-lang="{{ say_lang }}" aria-label="{{ _('Прослухати') }}">🔊</button> {% endif -%}
+            {{ cell }}</td>{% endfor %}</tr>
           {% endfor %}
         </tbody>
       </table>
@@ -38,7 +42,7 @@
           <tr>
             <td class="ca-cell">
               <div class="d-flex align-items-start gap-2">
-                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ 'en-US' if lang_site.code == 'en' else lang_site.code }}"
+                <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
                         aria-label="{{ _('Прослухати') }}">🔊</button>
                 <span lang="{{ lang_site.code }}">{{ original }}</span>
               </div>
