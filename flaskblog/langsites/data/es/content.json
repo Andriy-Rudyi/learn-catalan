@@ -123,7 +123,8 @@
     "Деякі слова мають один рід для будь-якої людини: la persona, la víctima, el bebé. Кажуть Pablo es una buena persona.",
     "Кілька слів допускають дві жіночі форми: la médica або la médico, la jefa або la jefe. Слова el paciente, el joven, el modelo, el piloto спільні для обох: la paciente, la piloto. Але el dependiente, la dependienta.",
     "Не змінюються також el guía, la guía; el colega, la colega; el testigo, la testigo; un policía, una policía. Ще кілька пар: el alcalde, la alcaldesa; el héroe, la heroína; el juez, la juez або la jueza.",
-    "Один рід для всіх мають і el personaje, la estrella (зірка кіно), el genio: Marie Curie fue un genio."
+    "Один рід для всіх мають і el personaje, la estrella (зірка кіно), el genio: Marie Curie fue un genio.",
+    "Один рід мають і el ángel, el ser, el fantasma, la visita «гість»: Mi abuela es un ángel. Ще кілька пар: el monje, la monja; el dios, la diosa; el padre, la madre. Не змінюються el soldado, la soldado; el atleta, la atleta; el modisto має пару la modista."
    ],
    "examples": [
     [
@@ -294,7 +295,8 @@
    "summary": "Ви навчитеся називати тварин чоловічої та жіночої статі.",
    "paragraphs": [
     "Свійські й добре знайомі тварини часто мають дві форми: el gato, la gata; el perro, la perra; el león, la leona. Деякі пари зовсім різні: el toro, la vaca; el caballo, la yegua; el gallo, la gallina.",
-    "Більшість назв має лише один рід для самця й самиці: el pez, el ratón, el pájaro; la jirafa, la rana, la serpiente. Щоб уточнити стать, додають macho або hembra: una jirafa macho, un ratón hembra. Самі ці слова не змінюються."
+    "Більшість назв має лише один рід для самця й самиці: el pez, el ratón, el pájaro; la jirafa, la rana, la serpiente. Щоб уточнити стать, додають macho або hembra: una jirafa macho, un ratón hembra. Самі ці слова не змінюються.",
+    "Ще кілька пар: el oso, la osa; el lobo, la loba; el mono, la mona; el tigre, la tigresa; el elefante, la elefanta; el carnero «баран», la oveja «вівця». Лише один рід мають el avestruz, el gorila, el caracol, el pingüino; la ardilla, la liebre, la tortuga."
    ],
    "table": {
     "head": [
@@ -379,6 +381,18 @@
       {
        "q": "el ratón",
        "a": "el ratón hembra"
+      },
+      {
+       "q": "el lobo",
+       "a": "la loba"
+      },
+      {
+       "q": "el tigre",
+       "a": "la tigresa"
+      },
+      {
+       "q": "el avestruz",
+       "a": "el avestruz hembra"
       }
      ]
     }
@@ -2162,7 +2176,8 @@
    "paragraphs": [
     "Назви на -o змінюються звичайно: ucraniano, ucraniana. Назви на приголосний додають -a і гублять графічний наголос: español, española; inglés, inglesa; alemán, alemana.",
     "Назви на -a, -e, -í спільні для обох родів: belga, canadiense, marroquí.",
-    "Мова має ту саму форму, що й чоловічий рід національності: Hablo francés. І мови, і національності пишуть з малої літери. Країна пишеться з великої."
+    "Мова має ту саму форму, що й чоловічий рід національності: Hablo francés. І мови, і національності пишуть з малої літери. Країна пишеться з великої.",
+    "Не змінюються за родом також pakistaní, iraní, hindú, costarricense, estadounidense: un médico pakistaní, una médica pakistaní."
    ],
    "table": {
     "head": [
@@ -2270,6 +2285,10 @@
       {
        "q": "un turista belga",
        "a": "unos turistas belgas"
+      },
+      {
+       "q": "una médica pakistaní",
+       "a": "unas médicas pakistaníes"
       }
      ]
     }
@@ -6377,7 +6396,8 @@
    "summary": "Ви навчитеся вживати дієприкметники, які не утворюються за правилом.",
    "paragraphs": [
     "Більшість дієприкметників правильні: hablado, comido, vivido. Після a, e, o закінчення -ido має наголос: leído, traído, oído.",
-    "Неправильних небагато, але це дуже вживані дієслова. Їхні похідні змінюються так само: poner, puesto, тому suponer, supuesto; volver, vuelto, тому devolver, devuelto; escribir, escrito, тому describir, descrito."
+    "Неправильних небагато, але це дуже вживані дієслова. Їхні похідні змінюються так само: poner, puesto, тому suponer, supuesto; volver, vuelto, тому devolver, devuelto; escribir, escrito, тому describir, descrito.",
+    "Так само inscribir, inscrito; suscribir, suscrito; prescribir, prescrito. Suscribirse означає «підписатися»: Me he suscrito a tu canal."
    ],
    "table": {
     "head": [
@@ -6480,6 +6500,10 @@
       {
        "q": "Ellos ___ el problema. (resolver)",
        "a": "han resuelto"
+      },
+      {
+       "q": "¿Tú ___ a la revista? (suscribirse)",
+       "a": "te has suscrito"
       }
      ]
     }
@@ -7688,6 +7712,99 @@
    ]
   },
   {
+   "title": "La condesa, la poetisa, la emperatriz: особливі жіночі форми",
+   "level": "A2",
+   "summary": "Ви навчитеся утворювати жіночі форми на -esa, -isa, -ina та -triz.",
+   "paragraphs": [
+    "Деякі назви людей утворюють жіночий рід не через -a, а через довше закінчення. Найчастіше це -esa: el conde, la condesa; el duque, la duquesa; el barón, la baronesa; el alcalde, la alcaldesa.",
+    "Закінчення -isa мають la poetisa, la sacerdotisa; -ina має la heroína; -triz мають la actriz, la emperatriz. Їх небагато, тож їх запам'ятовують.",
+    "Про жінку, яка пише вірші, кажуть і la poeta, і la poetisa. Перше тепер звучить частіше."
+   ],
+   "table": {
+    "head": [
+     "Він",
+     "Вона",
+     "Переклад"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "el conde",
+      "la condesa",
+      "граф, графиня"
+     ],
+     [
+      "el duque",
+      "la duquesa",
+      "герцог, герцогиня"
+     ],
+     [
+      "el emperador",
+      "la emperatriz",
+      "імператор, імператриця"
+     ],
+     [
+      "el héroe",
+      "la heroína",
+      "герой, героїня"
+     ],
+     [
+      "el sacerdote",
+      "la sacerdotisa",
+      "жрець, жриця"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "La emperatriz vivía en este palacio.",
+     "Імператриця жила в цьому палаці."
+    ],
+    [
+     "La heroína de la novela es una niña de diez años.",
+     "Героїня роману десятирічна дівчинка."
+    ],
+    [
+     "La condesa regaló el jardín a la ciudad.",
+     "Графиня подарувала сад місту."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Напишіть форму жіночого роду.",
+     "items": [
+      {
+       "q": "el duque",
+       "a": "la duquesa"
+      },
+      {
+       "q": "el emperador",
+       "a": "la emperatriz"
+      },
+      {
+       "q": "el héroe",
+       "a": "la heroína"
+      },
+      {
+       "q": "el barón",
+       "a": "la baronesa"
+      },
+      {
+       "q": "el actor",
+       "a": "la actriz"
+      },
+      {
+       "q": "el conde",
+       "a": "la condesa"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Множина: зведена таблиця",
    "level": "A2",
    "summary": "Довідка: як утворити множину будь-якого іменника чи прикметника.",
@@ -7796,7 +7913,8 @@
    "summary": "Ви навчитеся казати «дві ес», «три а».",
    "paragraphs": [
     "Назви літер жіночого роду. Голосні в множині: aes, es, íes, oes, úes. Приголосні мають звичайне -s: be, bes; ce, ces; jota, jotas; ese, eses.",
-    "Літери диктують так: ¿«Vaca» se escribe con be o con uve? Con uve."
+    "Літери диктують так: ¿«Vaca» se escribe con be o con uve? Con uve.",
+    "Слова no та sí теж мають множину: un no, dos noes; un sí, dos síes. Hubo diez síes y tres noes."
    ],
    "table": {
     "head": [
@@ -7873,6 +7991,10 @@
       {
        "q": "una erre",
        "a": "dos erres"
+      },
+      {
+       "q": "un no",
+       "a": "dos noes"
       }
      ]
     }
@@ -8134,6 +8256,89 @@
       {
        "q": "unos pantalones ___ (gris)",
        "a": "grises"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Paredes rosa, guantes beige: кольори, узяті від речей",
+   "level": "A2",
+   "summary": "Ви дізнаєтеся, які назви кольорів можна не змінювати.",
+   "paragraphs": [
+    "Rosa, naranja, violeta, lila, malva походять від назв квітів і плодів. За родом вони не змінюються: un vestido rosa, un bolso naranja. У множині можливі дві форми: paredes rosa або paredes rosas.",
+    "Beige теж однаковий для обох родів: un abrigo beige, una falda beige. У множині кажуть guantes beige або guantes beiges.",
+    "Коли після кольору стоїть уточнення, обидва слова зазвичай лишаються без змін: calcetines azul marino, cortinas gris perla, blusas rosa pálido."
+   ],
+   "table": {
+    "head": [
+     "Одна річ",
+     "Кілька речей"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "la pared rosa",
+      "las paredes rosa, las paredes rosas"
+     ],
+     [
+      "el guante beige",
+      "los guantes beige, los guantes beiges"
+     ],
+     [
+      "la cortina gris perla",
+      "las cortinas gris perla"
+     ],
+     [
+      "la camisa roja",
+      "las camisas rojas"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "He pintado el baño de color lila.",
+     "Я пофарбувала ванну в бузковий колір."
+    ],
+    [
+     "Lleva unos guantes beige y un gorro naranja.",
+     "На ньому бежеві рукавиці й помаранчева шапка."
+    ],
+    [
+     "Necesito dos corbatas azul marino.",
+     "Мені потрібні дві темно-сині краватки."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте колір у потрібній формі.",
+     "items": [
+      {
+       "q": "un paraguas ___ (violeta)",
+       "a": "violeta"
+      },
+      {
+       "q": "unas toallas ___ (azul marino)",
+       "a": "azul marino"
+      },
+      {
+       "q": "unas sillas ___ (blanco)",
+       "a": "blancas"
+      },
+      {
+       "q": "un sombrero ___ (rosa)",
+       "a": "rosa"
+      },
+      {
+       "q": "unas cortinas ___ (gris perla)",
+       "a": "gris perla"
+      },
+      {
+       "q": "unos zapatos ___ (negro)",
+       "a": "negros"
       }
      ]
     }
@@ -17545,6 +17750,268 @@
    ]
   },
   {
+   "title": "Invitar a, animar a, obligar a: спонукати когось",
+   "level": "B1",
+   "summary": "Ви навчитеся казати, хто кого до чого заохочує, запрошує чи змушує.",
+   "paragraphs": [
+    "Дієслова, якими одна людина впливає на іншу, мають a перед інфінітивом: invitar a, animar a «заохочувати», obligar a «змушувати», autorizar a «дозволяти», enseñar a.",
+    "Людина стоїть як прямий додаток: La invité a cenar. Nos obligan a llevar casco. Інфінітив називає дію саме цієї людини: вечеряє вона, шолом носимо ми.",
+    "Сильніші слова: forzar a «примушувати», incitar a «підбурювати», desafiar a «кидати виклик», condenar a «засуджувати». Можливий і a que з суб'юнктивом: Me animó a que lo intentara."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "animar a",
+      "заохочувати",
+      "Me animan a escribir."
+     ],
+     [
+      "autorizar a",
+      "дозволяти офіційно",
+      "Nos autorizaron a entrar."
+     ],
+     [
+      "invitar a",
+      "запрошувати",
+      "Los invité a merendar."
+     ],
+     [
+      "obligar a",
+      "змушувати",
+      "Te obligan a firmar."
+     ],
+     [
+      "forzar a",
+      "примушувати",
+      "La lluvia nos forzó a parar."
+     ],
+     [
+      "desafiar a",
+      "кидати виклик",
+      "Me desafió a una partida."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Mi profesora me animó a presentarme al concurso.",
+     "Моя вчителька заохотила мене взяти участь у конкурсі."
+    ],
+    [
+     "Nadie te obliga a contestar.",
+     "Ніхто не змушує тебе відповідати."
+    ],
+    [
+     "Os invito a tomar algo.",
+     "Запрошую вас чогось випити."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в indefinido з прийменником a.",
+     "items": [
+      {
+       "q": "Mis suegros nos ___ pasar la Navidad con ellos. (invitar)",
+       "a": "invitaron a"
+      },
+      {
+       "q": "La avería nos ___ dormir en el coche. (obligar)",
+       "a": "obligó a"
+      },
+      {
+       "q": "El médico me ___ hacer deporte. (animar)",
+       "a": "animó a"
+      },
+      {
+       "q": "El director los ___ salir antes. (autorizar)",
+       "a": "autorizó a"
+      },
+      {
+       "q": "El juez lo ___ pagar una multa. (condenar)",
+       "a": "condenó a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sabe a limón, huele a pan, suena a excusa",
+   "level": "B1",
+   "summary": "Ви навчитеся описувати смак, запах і враження.",
+   "paragraphs": [
+    "Saber a каже, який на смак: Este helado sabe a limón. Тут saber означає «мати смак», а не «знати». Oler a каже, чим пахне: La casa huele a pan.",
+    "Sonar a означає «звучати як, скидатися на»: Eso me suena a excusa «як на мене, це відмовка». Без a sonar каже, що щось знайоме: Me suena tu cara.",
+    "Іменник після a зазвичай без артикля. Оцінку дають без прийменника: Huele bien, sabe fatal, suena raro. Запитання починають з a: ¿A qué sabe?"
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Приклад",
+     "Переклад"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "saber a",
+      "Sabe a menta.",
+      "На смак як м'ята."
+     ],
+     [
+      "oler a",
+      "Huele a gas.",
+      "Пахне газом."
+     ],
+     [
+      "sonar a",
+      "Suena a broma.",
+      "Скидається на жарт."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Esta agua sabe a cloro.",
+     "Ця вода має присмак хлору."
+    ],
+    [
+     "Tu bufanda huele a humo.",
+     "Твій шарф пахне димом."
+    ],
+    [
+     "Su historia me sonó a mentira.",
+     "Його історія здалася мені брехнею."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть формою saber a, oler a або sonar a в теперішньому часі.",
+     "items": [
+      {
+       "q": "Este yogur ___ fresa. (смак)",
+       "a": "sabe a"
+      },
+      {
+       "q": "El armario ___ humedad. (запах)",
+       "a": "huele a"
+      },
+      {
+       "q": "Eso ___ publicidad. (враження)",
+       "a": "suena a"
+      },
+      {
+       "q": "Estos caramelos ___ café. (смак)",
+       "a": "saben a"
+      },
+      {
+       "q": "Tus manos ___ jabón. (запах)",
+       "a": "huelen a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Salgo a correr, me quedo a cenar, prueba a llamar",
+   "level": "B1",
+   "summary": "Ви навчитеся додавати мету після дієслів руху та перебування.",
+   "paragraphs": [
+    "Після дієслів руху мету називає a + інфінітив: salir a pasear, venir a ver, bajar a comprar, subir a dormir, correr a abrir. Para теж можливе, але a звучить природніше.",
+    "Quedarse a «лишитися, щоб»: Quédate a comer. Mandar a, llevar a кажуть про іншу людину: Mandé al niño a comprar pan. Me llevó a ver el mar.",
+    "Probar a «спробувати»: Prueba a apagarlo y encenderlo. Decidirse a «зважитися»: Por fin se decidió a hablar."
+   ],
+   "table": {
+    "head": [
+     "Сполука",
+     "Приклад",
+     "Переклад"
+    ],
+    "lang_columns": [
+     0,
+     1
+    ],
+    "rows": [
+     [
+      "salir a",
+      "Salgo a correr.",
+      "Виходжу бігати."
+     ],
+     [
+      "quedarse a",
+      "Se queda a dormir.",
+      "Він лишається ночувати."
+     ],
+     [
+      "mandar a",
+      "Lo mandé a descansar.",
+      "Я відправила його відпочивати."
+     ],
+     [
+      "probar a",
+      "Prueba a girarlo.",
+      "Спробуй його повернути."
+     ],
+     [
+      "decidirse a",
+      "Me decidí a preguntar.",
+      "Я зважився запитати."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "¿Te quedas a merendar?",
+     "Лишишся пополуднувати?"
+    ],
+    [
+     "Bajo un momento a tirar la basura.",
+     "Я на хвилинку вниз, винести сміття."
+    ],
+    [
+     "Si no se abre, prueba a empujar.",
+     "Якщо не відчиняється, спробуй штовхнути."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть дієсловом у теперішньому часі з прийменником a.",
+     "items": [
+      {
+       "q": "Los domingos nosotros ___ andar por el campo. (salir)",
+       "a": "salimos a"
+      },
+      {
+       "q": "Mis nietos ___ verme cada verano. (venir)",
+       "a": "vienen a"
+      },
+      {
+       "q": "Hoy yo ___ dormir en casa de Eva. (quedarse)",
+       "a": "me quedo a"
+      },
+      {
+       "q": "La maestra ___ los niños a lavarse las manos. (mandar)",
+       "a": "manda a"
+      },
+      {
+       "q": "¿Por qué tú no te ___ pedírselo? (decidir)",
+       "a": "decides a"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Empezar a, volver a, dejar de, acabar de + інфінітив",
    "level": "B1",
    "summary": "Ви навчитеся казати, що дія почалася, припинилася, повторилася або щойно відбулася.",
@@ -24225,6 +24692,92 @@
    ]
   },
   {
+   "title": "Las afueras, los víveres: слова лише в множині",
+   "level": "B2",
+   "summary": "Ви вивчите іменники, які не мають однини або майже не вживаються в ній.",
+   "paragraphs": [
+    "Деякі іменники вживають тільки в множині: las afueras «околиці міста», los alrededores «довколишні місця», los víveres «харчі», los enseres «домашні речі». Так само los modales «манери», las cosquillas «лоскіт». Дієслово теж у множині: Los víveres se acaban.",
+    "В інших множина має своє значення: la esposa «дружина», las esposas «наручники»; el celo «старанність», los celos «ревнощі».",
+    "Інструменти з двох половин зазвичай теж у множині: los alicates «плоскогубці», las tenazas «кліщі», los prismáticos «бінокль». Один предмет: unos alicates."
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Переклад"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "las afueras",
+      "околиці"
+     ],
+     [
+      "los víveres",
+      "запаси їжі"
+     ],
+     [
+      "los modales",
+      "манери"
+     ],
+     [
+      "los celos",
+      "ревнощі"
+     ],
+     [
+      "las cosquillas",
+      "лоскіт"
+     ],
+     [
+      "los prismáticos",
+      "бінокль"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Vivimos en las afueras de Valencia.",
+     "Ми живемо на околиці Валенсії."
+    ],
+    [
+     "Ese niño tiene muy buenos modales.",
+     "У цього хлопчика дуже добрі манери."
+    ],
+    [
+     "El policía le puso las esposas.",
+     "Поліцейський надів йому наручники."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть: las afueras, los víveres, los modales, los celos, las cosquillas.",
+     "items": [
+      {
+       "q": "Los montañeros se quedaron sin comida: se acabaron ___.",
+       "a": "los víveres"
+      },
+      {
+       "q": "No vive en el centro, sino en ___.",
+       "a": "las afueras"
+      },
+      {
+       "q": "Come con la boca abierta, tiene que cuidar ___.",
+       "a": "los modales"
+      },
+      {
+       "q": "No quiere que hable con otros: ___ no lo dejan dormir.",
+       "a": "los celos"
+      },
+      {
+       "q": "¡No me toques los pies, no soporto ___!",
+       "a": "las cosquillas"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Sofás cama, horas punta: множина сполук",
    "level": "B2",
    "summary": "Ви навчитеся ставити у множині слова, що складаються з двох іменників.",
@@ -26690,6 +27243,100 @@
    ]
   },
   {
+   "title": "Comienzo, comencé; friego, fregué: e → ie і зміна літери",
+   "level": "B2",
+   "summary": "Ви навчитеся відмінювати дієслова, де змінюється і голосна, і літера.",
+   "paragraphs": [
+    "Comenzar, empezar, tropezar мають дві зміни: під наголосом e дає ie, а перед e літера z стає c. Тому comienzo, але comencé; у суб'юнктиві обидві зміни разом: comience.",
+    "Fregar, regar, negar, despegar пишуться з gu перед e. Перші три ще й змінюють голосну: friego, fregué, friegue; riego, regué, riegue. Despegar голосну не змінює: despego, despegué, despegue.",
+    "У nosotros та vosotros голосна не змінюється, а літера так: comencemos, freguéis."
+   ],
+   "table": {
+    "head": [
+     "Час",
+     "comenzar",
+     "fregar"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "presente, yo",
+      "comienzo",
+      "friego"
+     ],
+     [
+      "presente, nosotros",
+      "comenzamos",
+      "fregamos"
+     ],
+     [
+      "indefinido, yo",
+      "comencé",
+      "fregué"
+     ],
+     [
+      "subjuntivo, yo",
+      "comience",
+      "friegue"
+     ],
+     [
+      "subjuntivo, nosotros",
+      "comencemos",
+      "freguemos"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Comencé a trabajar a los veinte años.",
+     "Я почав працювати у двадцять років."
+    ],
+    [
+     "Quiero que riegues las plantas.",
+     "Хочу, щоб ти полила рослини."
+    ],
+    [
+     "Es mejor que comencemos ya.",
+     "Краще нам уже починати."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово у вказаному часі.",
+     "items": [
+      {
+       "q": "Ayer yo ___ toda la vajilla. (fregar, indefinido)",
+       "a": "fregué"
+      },
+      {
+       "q": "Ojalá la función ___ puntual. (comenzar, presente de subjuntivo)",
+       "a": "comience"
+      },
+      {
+       "q": "Yo ___ el jardín por la noche. (regar, presente)",
+       "a": "riego"
+      },
+      {
+       "q": "No creo que él lo ___. (negar, presente de subjuntivo)",
+       "a": "niegue"
+      },
+      {
+       "q": "Yo ___ con un escalón. (tropezar, indefinido)",
+       "a": "tropecé"
+      },
+      {
+       "q": "Quieren que nosotros ___ el suelo. (fregar, presente de subjuntivo)",
+       "a": "freguemos"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Contar, volver, oler: o → ue в усіх часах",
    "level": "B2",
    "summary": "Довідка: де саме в дієвідміні з'являється ue.",
@@ -26842,6 +27489,195 @@
       {
        "q": "yo (cocer, presente)",
        "a": "cuezo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cuelgo, colgué; almuerzo, almorcé: o → ue і зміна літери",
+   "level": "B2",
+   "summary": "Ви навчитеся поєднувати зміну o → ue з правописом gu та c.",
+   "paragraphs": [
+    "Colgar «вішати», rogar «просити», almorzar «обідати», forzar «примушувати» під наголосом мають ue. Крім того, перед e літера g стає gu, а z стає c.",
+    "Тому в indefinido змінюється лише літера: colgué, almorcé. У суб'юнктиві змінюється і голосна, і літера: cuelgue, almuerce. У nosotros та vosotros лише літера: colguemos, almorcéis.",
+    "Esforzarse та reforzar «підсилювати» відмінюють як forzar, descolgar «знімати» як colgar."
+   ],
+   "table": {
+    "head": [
+     "Час",
+     "colgar",
+     "almorzar"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "presente, yo",
+      "cuelgo",
+      "almuerzo"
+     ],
+     [
+      "presente, nosotros",
+      "colgamos",
+      "almorzamos"
+     ],
+     [
+      "indefinido, yo",
+      "colgué",
+      "almorcé"
+     ],
+     [
+      "subjuntivo, yo",
+      "cuelgue",
+      "almuerce"
+     ],
+     [
+      "subjuntivo, nosotros",
+      "colguemos",
+      "almorcemos"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "No cuelgues, que te paso con ella.",
+     "Не клади слухавку, зараз передам їй."
+    ],
+    [
+     "Ayer almorcé en el trabajo.",
+     "Учора я обідав на роботі."
+    ],
+    [
+     "Es importante que te esfuerces.",
+     "Важливо, щоб ти старався."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово у вказаному часі.",
+     "items": [
+      {
+       "q": "Yo ___ el abrigo en la entrada. (colgar, indefinido)",
+       "a": "colgué"
+      },
+      {
+       "q": "¿Dónde quieres que nosotros ___ hoy? (almorzar, presente de subjuntivo)",
+       "a": "almorcemos"
+      },
+      {
+       "q": "Le ___ que no fume aquí. (yo, rogar, presente)",
+       "a": "ruego"
+      },
+      {
+       "q": "No ___ la puerta, que se rompe. (tú, forzar, imperativo)",
+       "a": "fuerces"
+      },
+      {
+       "q": "Espero que ellos ___ el cuadro recto. (colgar, presente de subjuntivo)",
+       "a": "cuelguen"
+      },
+      {
+       "q": "El curso pasado yo ___ mucho. (esforzarse, indefinido)",
+       "a": "me esforcé"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cuezo, tuerzo: o → ue і z перед a та o",
+   "level": "B2",
+   "summary": "Ви навчитеся відмінювати cocer, torcer та їхні похідні.",
+   "paragraphs": [
+    "Cocer «варити» й torcer «крутити, повертати» під наголосом мають ue, а перед a та o пишуться з z: cuezo, tuerzo. Перед e та i лишається c: cueces, tuerce, cocí.",
+    "У суб'юнктиві z стоїть у всіх особах: cueza, cuezas, cozamos, cuezan. Наказ: cuece tú, cueza usted, no cuezas.",
+    "Так само retorcer «викручувати». Torcerse el tobillo означає «підвернути ногу»: Me he torcido el tobillo."
+   ],
+   "table": {
+    "head": [
+     "Особа",
+     "presente",
+     "presente de subjuntivo"
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2
+    ],
+    "rows": [
+     [
+      "yo",
+      "cuezo",
+      "cueza"
+     ],
+     [
+      "tú",
+      "cueces",
+      "cuezas"
+     ],
+     [
+      "él, ella, usted",
+      "cuece",
+      "cueza"
+     ],
+     [
+      "nosotros",
+      "cocemos",
+      "cozamos"
+     ],
+     [
+      "vosotros",
+      "cocéis",
+      "cozáis"
+     ],
+     [
+      "ellos, ustedes",
+      "cuecen",
+      "cuezan"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Cuezo los huevos diez minutos.",
+     "Я варю яйця десять хвилин."
+    ],
+    [
+     "Tuerza a la derecha en el semáforo.",
+     "Поверніть праворуч на світлофорі."
+    ],
+    [
+     "No cuezas tanto la pasta.",
+     "Не вари макарони так довго."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово у вказаному часі.",
+     "items": [
+      {
+       "q": "Yo ___ las patatas con piel. (cocer, presente)",
+       "a": "cuezo"
+      },
+      {
+       "q": "El camino ___ a la izquierda. (torcer, presente)",
+       "a": "tuerce"
+      },
+      {
+       "q": "Deja que la verdura ___ despacio. (cocer, presente de subjuntivo)",
+       "a": "cueza"
+      },
+      {
+       "q": "No ___ el cable. (tú, torcer, imperativo)",
+       "a": "tuerzas"
+      },
+      {
+       "q": "Nosotros ___ el arroz con laurel. (cocer, presente)",
+       "a": "cocemos"
       }
      ]
     }
@@ -38698,13 +39534,218 @@
    ]
   },
   {
+   "title": "Someterse a, atenerse a, exponerse a: скоритися або наразитися",
+   "level": "C1",
+   "summary": "Ви вивчите зворотні дієслова з a для офіційної мови.",
+   "paragraphs": [
+    "Someterse a означає «піддатися, пройти»: Se sometió a una operación. Atenerse a «дотримуватися, зважати на»: Aténgase a las normas. Atenerse a las consecuencias «нести наслідки».",
+    "Exponerse a «наражатися на»: Te expones a una multa. Ajustarse a «відповідати»: El precio se ajusta a lo acordado. Acogerse a «скористатися правом»: Se acogió a la nueva ley.",
+    "Prestarse a, brindarse a, ofrecerse a кажуть про готовність: Se ofreció a llevarnos. Resistirse a навпаки: Se resiste a creerlo. Disponerse a «збиратися»: Se disponía a salir.",
+    "Ще кілька: sumarse a «приєднатися», habituarse a «звикнути», remitirse a «посилатися на», imponerse a «взяти гору над», consagrarse a «присвятити себе»."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "acogerse a",
+      "скористатися правом",
+      "Se acogieron a la ayuda."
+     ],
+     [
+      "ajustarse a",
+      "відповідати",
+      "No se ajusta a la realidad."
+     ],
+     [
+      "atenerse a",
+      "дотримуватися",
+      "Me atengo a los hechos."
+     ],
+     [
+      "disponerse a",
+      "збиратися",
+      "Me dispongo a empezar."
+     ],
+     [
+      "exponerse a",
+      "наражатися на",
+      "Se expuso al peligro."
+     ],
+     [
+      "ofrecerse a",
+      "зголоситися",
+      "Me ofrecí a ayudar."
+     ],
+     [
+      "resistirse a",
+      "опиратися",
+      "Se resiste a cambiar."
+     ],
+     [
+      "someterse a",
+      "піддатися",
+      "Se sometió a un examen."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Me atengo a lo que dice el contrato.",
+     "Я дотримуюся того, що написано в договорі."
+    ],
+    [
+     "Si sales sin abrigo, te expones a un buen resfriado.",
+     "Якщо вийдеш без пальта, ризикуєш добряче застудитися."
+    ],
+    [
+     "Una vecina se brindó a cuidar al gato.",
+     "Одна сусідка зголосилася доглянути кота."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в indefinido з прийменником a.",
+     "items": [
+      {
+       "q": "Mi hermano ___ pintar la valla. (ofrecerse)",
+       "a": "se ofreció a"
+      },
+      {
+       "q": "Los trabajadores ___ la jubilación anticipada. (acogerse)",
+       "a": "se acogieron a"
+      },
+      {
+       "q": "La actriz ___ un largo tratamiento. (someterse)",
+       "a": "se sometió a"
+      },
+      {
+       "q": "El abuelo ___ vender la finca. (resistirse)",
+       "a": "se resistió a"
+      },
+      {
+       "q": "Los bomberos ___ un gran riesgo. (exponerse)",
+       "a": "se expusieron a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contribuir a, tender a, apelar a, ceder a",
+   "level": "C1",
+   "summary": "Ви вивчите книжні дієслова з a, які не мають se.",
+   "paragraphs": [
+    "Contribuir a «сприяти»: El deporte contribuye a dormir mejor. Tender a «мати схильність»: Tiendo a exagerar. Aspirar a «прагнути»: Aspira a un puesto mejor.",
+    "Apelar a, recurrir a «звертатися до, вдаватися до»: Apeló a nuestra paciencia. Ceder a «поступитися»: Cedió a la presión. Acceder a «погодитися»: Accedió a hablar con la prensa.",
+    "Contribuir відмінюють як construir: contribuyo, contribuyó. Tender як perder: tiendo, tendemos."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "acceder a",
+      "погодитися",
+      "Accedió a recibirnos."
+     ],
+     [
+      "apelar a",
+      "апелювати до",
+      "Apeló al sentido común."
+     ],
+     [
+      "aspirar a",
+      "прагнути",
+      "Aspiran a ganar."
+     ],
+     [
+      "ceder a",
+      "поступитися",
+      "No cedas a la tentación."
+     ],
+     [
+      "contribuir a",
+      "сприяти",
+      "Contribuyó al éxito."
+     ],
+     [
+      "recurrir a",
+      "вдаватися до",
+      "Recurrimos a un abogado."
+     ],
+     [
+      "tender a",
+      "мати схильність",
+      "Los precios tienden a subir."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "El ruido contribuye a aumentar el estrés.",
+     "Шум сприяє посиленню стресу."
+    ],
+    [
+     "Tendemos a recordar solo lo bueno.",
+     "Ми схильні пам'ятати лише добре."
+    ],
+    [
+     "El alcalde cedió a las protestas.",
+     "Мер поступився перед протестами."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в теперішньому часі з прийменником a.",
+     "items": [
+      {
+       "q": "La música ___ crear un buen ambiente. (contribuir)",
+       "a": "contribuye a"
+      },
+      {
+       "q": "Yo ___ dejarlo todo para el final. (tender)",
+       "a": "tiendo a"
+      },
+      {
+       "q": "El equipo ___ la medalla de oro. (aspirar)",
+       "a": "aspira a"
+      },
+      {
+       "q": "El abogado ___ la compasión del jurado. (apelar)",
+       "a": "apela a"
+      },
+      {
+       "q": "Nosotros solo ___ un préstamo en casos graves. (recurrir)",
+       "a": "recurrimos a"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Дієслова з de: arrepentirse de, carecer de, tratarse de",
    "level": "C1",
    "summary": "Довідка: дієслова, які вимагають прийменника de.",
    "paragraphs": [
     "Прийменник de часто вказує на причину, відокремлення або тему: avergonzarse de, despedirse de, hablar de.",
     "Зверніть увагу на пари: acordarse de, але recordar без прийменника; olvidarse de, але olvidar; tratar de «намагатися», tratarse de «ітися про».",
-    "Tratarse de не має підмета й стоїть лише в третій особі однини: Se trata de un error. Не кажуть El libro se trata de..., а El libro trata de..."
+    "Tratarse de не має підмета й стоїть лише в третій особі однини: Se trata de un error. Не кажуть El libro se trata de..., а El libro trata de...",
+    "Ще кілька: beneficiarse de «мати користь з», acusar a alguien de «звинувачувати когось у», preocuparse de «подбати про» (а preocuparse por «турбуватися»), pasar de «не звертати уваги на» (розмовне): Paso de discutir."
    ],
    "table": {
     "head": [
@@ -38814,6 +39855,203 @@
       {
        "q": "Yo ___ la gente que nunca duda. (desconfiar)",
        "a": "desconfío de"
+      },
+      {
+       "q": "Los vecinos ___ la nueva línea de metro. (beneficiarse)",
+       "a": "se benefician de"
+      },
+      {
+       "q": "El fiscal lo ___ robo. (acusar)",
+       "a": "acusa de"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Abstenerse de, cesar de, retractarse de: утриматися або припинити",
+   "level": "C1",
+   "summary": "Ви навчитеся казати, що хтось утримався, припинив або відмовив іншого.",
+   "paragraphs": [
+    "Cesar de «припиняти» звучить книжно: No cesa de llover. У розмові кажуть parar de або dejar de: No para de hablar.",
+    "Guardarse de «остерігатися»: Guárdate de contarlo. Inhibirse de «ухилятися, стояти осторонь»: El juez se inhibió del caso. Retractarse de «зректися своїх слів»: Se retractó de sus palabras.",
+    "Disuadir de «відмовити від»: Me disuadieron de comprarlo. Cuidar de «дбати про», cuidarse de «пильнувати, щоб»."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "cesar de",
+      "припиняти",
+      "No cesa de quejarse."
+     ],
+     [
+      "parar de",
+      "переставати",
+      "¡Para de correr!"
+     ],
+     [
+      "guardarse de",
+      "остерігатися",
+      "Guárdate de mentir."
+     ],
+     [
+      "disuadir de",
+      "відмовити від",
+      "La disuadí de irse."
+     ],
+     [
+      "retractarse de",
+      "зректися сказаного",
+      "No se retracta de nada."
+     ],
+     [
+      "inhibirse de",
+      "ухилятися",
+      "Se inhibe de opinar."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "El testigo se retractó de su declaración.",
+     "Свідок відмовився від своїх показів."
+    ],
+    [
+     "El bebé no ha parado de llorar en toda la noche.",
+     "Немовля плакало всю ніч без упину."
+    ],
+    [
+     "Logré disuadirlo de dejar los estudios.",
+     "Мені вдалося відмовити його від думки кинути навчання."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в indefinido з прийменником de.",
+     "items": [
+      {
+       "q": "El político ___ lo que había dicho. (retractarse)",
+       "a": "se retractó de"
+      },
+      {
+       "q": "Sus amigos la ___ viajar sola. (disuadir)",
+       "a": "disuadieron de"
+      },
+      {
+       "q": "Los teléfonos no ___ sonar. (cesar)",
+       "a": "cesaron de"
+      },
+      {
+       "q": "El ministro ___ comentar la noticia. (guardarse)",
+       "a": "se guardó de"
+      },
+      {
+       "q": "En la votación yo ___ participar. (abstenerse)",
+       "a": "me abstuve de"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Asombrarse de, hartarse de, jactarse de: почуття з de",
+   "level": "C1",
+   "summary": "Ви вивчите дієслова почуттів і вихваляння, що вимагають de.",
+   "paragraphs": [
+    "Причину почуття часто називає de: asombrarse de, sorprenderse de, maravillarse de, asustarse de, hartarse de «мати досить». Me asombro de su paciencia.",
+    "Jactarse de, ufanarse de «хвалитися» та presumir de «вихвалятися»: Se jacta de no haber perdido nunca. Presume de coche.",
+    "Після de можливе й que з суб'юнктивом: Me sorprendo de que no lo sepas. Але jactarse de que має індикатив, бо це твердження: Se jacta de que lo conoce todo el mundo.",
+    "Так само з de: lamentarse de «нарікати на», enojarse de «гніватися через» (частіше por), desesperar de «втратити надію на»."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "asombrarse de",
+      "дивуватися",
+      "Se asombra de todo."
+     ],
+     [
+      "asustarse de",
+      "лякатися",
+      "Se asusta de su sombra."
+     ],
+     [
+      "hartarse de",
+      "мати досить",
+      "Me harté de esperar."
+     ],
+     [
+      "jactarse de",
+      "хвалитися",
+      "Se jacta de sus notas."
+     ],
+     [
+      "maravillarse de",
+      "захоплюватися",
+      "Se maravilló del paisaje."
+     ],
+     [
+      "presumir de",
+      "вихвалятися",
+      "Presume de listo."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Me he hartado de repetir lo mismo.",
+     "Мені набридло повторювати те саме."
+    ],
+    [
+     "Se jacta de hablar siete lenguas.",
+     "Він хвалиться, що говорить сімома мовами."
+    ],
+    [
+     "Los turistas se maravillaron de la catedral.",
+     "Туристи були в захваті від собору."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в теперішньому часі з прийменником de.",
+     "items": [
+      {
+       "q": "Mi primo siempre ___ su sueldo. (jactarse)",
+       "a": "se jacta de"
+      },
+      {
+       "q": "Los niños ___ los truenos. (asustarse)",
+       "a": "se asustan de"
+      },
+      {
+       "q": "Yo ___ tu memoria. (asombrarse)",
+       "a": "me asombro de"
+      },
+      {
+       "q": "¿Tú nunca ___ comer pasta? (hartarse)",
+       "a": "te hartas de"
+      },
+      {
+       "q": "El dueño ___ no haber pagado nunca una multa. (presumir)",
+       "a": "presume de"
       }
      ]
     }
@@ -38936,6 +40174,95 @@
       {
        "q": "En invierno el lago ___ una pista de patinaje. (convertirse)",
        "a": "se convierte en"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dudar en, consentir en, molestarse en",
+   "level": "C1",
+   "summary": "Ви вивчите дієслова з en, після яких стоїть рішення або зусилля.",
+   "paragraphs": [
+    "Dudar en, vacilar en «вагатися»: No dudes en llamarme. Convenir en, consentir en «погодитися»: Convinieron en repartir los gastos. Consintió en recibirlos.",
+    "Molestarse en «завдати собі клопоту»: Ni se molestó en contestar. Interesarse en або interesarse por «цікавитися»: Se interesa en el proyecto.",
+    "Adentrarse en «заглибитися» має після себе місце або тему: Nos adentramos en el bosque. З que після convenir en стоїть індикатив: Convinimos en que era tarde."
+   ],
+   "table": {
+    "head": [
+     "Дієслово",
+     "Переклад",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "adentrarse en",
+      "заглибитися",
+      "Se adentró en la cueva."
+     ],
+     [
+      "consentir en",
+      "погодитися",
+      "Consintió en venir."
+     ],
+     [
+      "convenir en",
+      "домовитися, зійтися",
+      "Convinieron en el precio."
+     ],
+     [
+      "dudar en",
+      "вагатися",
+      "No dudó en saltar."
+     ],
+     [
+      "molestarse en",
+      "завдати собі клопоту",
+      "No te molestes en venir."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Si necesitas algo, no dudes en pedírmelo.",
+     "Якщо тобі щось потрібно, не вагайся попросити мене."
+    ],
+    [
+     "Nadie se molestó en avisarnos.",
+     "Ніхто не завдав собі клопоту нас попередити."
+    ],
+    [
+     "Las dos familias convinieron en vender la finca.",
+     "Обидві родини погодилися продати маєток."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в indefinido з прийменником en.",
+     "items": [
+      {
+       "q": "El perro no ___ lanzarse al agua. (dudar)",
+       "a": "dudó en"
+      },
+      {
+       "q": "Ella ni ___ mirarme. (molestarse)",
+       "a": "se molestó en"
+      },
+      {
+       "q": "Los vecinos ___ instalar un ascensor. (convenir)",
+       "a": "convinieron en"
+      },
+      {
+       "q": "Los exploradores ___ la selva. (adentrarse)",
+       "a": "se adentraron en"
+      },
+      {
+       "q": "Al final el pintor ___ vender el retrato. (consentir)",
+       "a": "consintió en"
       }
      ]
     }
@@ -39180,6 +40507,104 @@
       {
        "q": "Un señor ___ ti esta mañana. (preguntar)",
        "a": "preguntó por"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Acabar con, acabar de, acabar por: прийменник змінює значення",
+   "level": "C1",
+   "summary": "Ви побачите, як прийменник змінює значення того самого дієслова.",
+   "paragraphs": [
+    "Acabar con «покінчити з, знищити»: La lluvia acabó con la fiesta. Acabar de + інфінітив «щойно»: Acabo de verla. Acabar por + інфінітив «зрештою»: Acabé por reírme.",
+    "Dar con «знайти, натрапити»: Di con la solución. Dar por + прикметник «вважати»: Lo doy por hecho. Dar a «виходити вікнами на»: Mi cuarto da al mar.",
+    "Destacar por називає якість, destacar en галузь: Destaca por su calma. Destaca en matemáticas. Entusiasmarse con має річ, enfadarse con людину, enfadarse por причину."
+   ],
+   "table": {
+    "head": [
+     "Сполука",
+     "Значення",
+     "Приклад"
+    ],
+    "lang_columns": [
+     0,
+     2
+    ],
+    "rows": [
+     [
+      "acabar con",
+      "покінчити з",
+      "Acaba con las bromas."
+     ],
+     [
+      "acabar de",
+      "щойно",
+      "Acaban de cenar."
+     ],
+     [
+      "acabar por",
+      "зрештою",
+      "Acabó por irse."
+     ],
+     [
+      "dar con",
+      "натрапити на",
+      "No doy con la calle."
+     ],
+     [
+      "dar por",
+      "вважати",
+      "Lo dieron por muerto."
+     ],
+     [
+      "dar a",
+      "виходити на",
+      "El balcón da al patio."
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Después de mucho buscar, dimos con la dirección.",
+     "Після довгих пошуків ми знайшли адресу."
+    ],
+    [
+     "Si insistes, acabará por aceptar.",
+     "Якщо наполягатимеш, він зрештою погодиться."
+    ],
+    [
+     "Los ratones acabaron con el queso.",
+     "Миші прикінчили сир."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Доповніть прийменником a, con, de, en або por.",
+     "items": [
+      {
+       "q": "No tengo sueño, acabo ___ levantarme.",
+       "a": "de"
+      },
+      {
+       "q": "Hay que acabar ___ el ruido en esta calle.",
+       "a": "con"
+      },
+      {
+       "q": "La cocina da ___ un jardín.",
+       "a": "a"
+      },
+      {
+       "q": "Tardé una semana en dar ___ su teléfono.",
+       "a": "con"
+      },
+      {
+       "q": "Dio la discusión ___ terminada y salió.",
+       "a": "por"
+      },
+      {
+       "q": "Aquel alumno destacaba ___ dibujo.",
+       "a": "en"
       }
      ]
     }
