@@ -1,0 +1,5 @@
+{# The neural model of the translator, for the panel of a text (reader.js). #}
+{% if feature('translator') %}
+<script src="{{ url_for('static', filename='translator-hints.js') }}"></script>
+<script src="{{ url_for('static', filename='translator-model.js') }}"></script>
+{% endif %}

@@ -1,5 +1,7 @@
 # flaskblog/tests/test_phrases.py
 
+import json
+import re
 import unittest
 from unittest import mock
 
@@ -124,6 +126,10 @@ class CatalanPanelTests(AppTestCase):
         data = self.phrase('el veí riu')
         self.assertEqual(('memory', 'Сусід сміється.'), (data['method'], data['translation']))
 
+    def test_selection_is_a_set_phrase(self):
+        data = self.phrase('Tinc gana.')
+        self.assertEqual(('memory', 'Я хочу їсти.'), (data['method'], data['translation']))
+
     def test_selection_nobody_knows(self):
         data = self.phrase('qwxzt zzkwq')
         self.assertIsNone(data['translation'])
@@ -189,6 +195,31 @@ class SectionTests(AppTestCase):
     def test_pages_have_the_address(self):
         for url in ('/english/text', '/english/reading/othello/1'):
             self.assertIn('"phraseUrl": "/english/phrase"', self.client.get(url).get_data(as_text=True), url)
+
+
+class NeuralModelTests(AppTestCase):
+    """A selection translated by the model in the browser, without any key."""
+
+    def config(self, url):
+        page = self.client.get(url).get_data(as_text=True)
+        found = json.loads(re.search(r'id="reader-config"[^>]*>(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(bool(found['model']), 'translator-model.js' in page, url)
+        return found['model']
+
+    def test_pair_of_the_page(self):
+        for url, pair in (('/text', 'ca-uk'), ('/reading/othello/1/1?lang=es', 'ca-es'),
+                          ('/reading/martin-eden/1?lang=ca', 'ca-en'), ('/english/text?lang=uk', 'en-uk'),
+                          ('/english/reading/othello/1?lang=fr', 'en-fr')):
+            model = self.config(url)
+            self.assertEqual(pair, model['pair'], url)
+            for direction in model['routes'][pair]:
+                self.assertIn(direction, model['files'])
+        self.assertIn('MB', self.config('/text?lang=en')['strings']['modelOffer'])
+
+    def test_no_model_no_scripts(self):
+        self.assertNotIn('translator-model.js', self.client.get('/german/text').get_data(as_text=True))
+        self.app.config['TRANSLATOR'] = False
+        self.assertIsNone(self.config('/text'))
 
 
 class CsrfConfig(TestConfig):

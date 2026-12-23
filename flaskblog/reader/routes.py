@@ -13,7 +13,7 @@ from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.models import TranslationMemory, UserWord, Word
 from flaskblog.reader import ai, morphology, phrases, works
-from flaskblog.translator import engine
+from flaskblog.translator import engine, models
 from flaskblog.vocabulary import apertium, service as vocabulary, transcription
 from flaskblog.vocabulary.constants import part_of_speech_label
 from flaskblog.vocabulary.forms import ActionForm
@@ -332,11 +332,12 @@ def _phrase_cards(found):
 
 
 def _remembered(text, target):
-    """How people translated exactly this text on /translator, or None."""
+    """How people translated exactly this text on /translator, or the set
+    phrase it is ("Bon profit!"), or None."""
     row = TranslationMemory.query.filter_by(
         source_lang='ca', target_lang=target, source_key=engine.key_of(text),
         status=TranslationMemory.APPROVED).order_by(TranslationMemory.id.desc()).first()
-    return row.target_text if row is not None else None
+    return row.target_text if row is not None else engine.set_phrase(text, 'ca', target)
 
 
 def _gloss(text, target, chunks, found):
@@ -386,6 +387,9 @@ def phrase():
     return jsonify({'text': text, 'translation': translation, 'method': method, 'phrases': cards})
 
 
+reader.add_app_template_global(models.reader_config, 'neural_model')
+
+
 @reader.app_template_global('ai_translation')
 def ai_translation(source='ca'):
     """What the panel needs to offer a selection's translation by AI: the
@@ -427,9 +431,7 @@ def phrase_ai():
     allowed, _wait = _ai_limiter.allow(current_user.id, AI_PER_MINUTE)
     if not allowed:
         return jsonify({'error': _('Забагато запитів. Зачекайте хвилину.')}), 429
-    target = get_locale()
-    if target == source:
-        target = 'en' if source in ('ca', 'uk') else 'uk'
+    target = models.target_language(source)
     translation, key, failures = ai.translate(text, before, after, source, target, keys)
     # Before the commit: it would read the keys anew for their names.
     problems = ' '.join(problem_text(reason, failed) for failed, reason in failures)

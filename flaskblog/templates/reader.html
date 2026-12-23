@@ -57,11 +57,13 @@
   'wordUrl': url_for('reader.word'),
   'phraseUrl': url_for('reader.phrase'),
   'ai': ai_translation(),
+  'model': neural_model(),
   'example': 'Ahir els meus amics decidiren anar a la platja. Les cases del poble eren boniques i el mar estava tranquil. Vam menjar pa amb tomàquet i vam parlar fins tard.',
   'loggedIn': current_user.is_authenticated,
   'strings': panel_strings,
 } | tojson }}</script>
 {% endblock content %}
 {% block scripts %}
+{% include 'partials/neural_model.html' %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
 {% endblock %}

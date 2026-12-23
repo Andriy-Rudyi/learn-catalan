@@ -695,15 +695,35 @@ better as it is used:
    Bergamot, compiled to WebAssembly (`static/vendor/bergamot-0.4.9/`,
    `static/translator-worker.js`, `static/translator-model.js`): the server
    has neither the memory nor the processor for it. Catalan and Ukrainian or
-   French go through English. The models are listed in
+   French (in a text also Spanish) go through English. The models are listed in
    `translator/models.py`; a pair is 25-52 MB, downloaded once from copies on
    Hugging Face, used only if the SHA-256 is that of Mozilla's file, and kept
    in the browser. A computer downloads them at the first translation; a
    phone or a data-saving connection asks first. On 200 FLORES sentences
    (chrF, before -> now): ca-uk 27 -> 53, uk-ca 20 -> 55, ca-en 47 -> 69,
-   en-ca 37 -> 67. Known limits: the speaker's gender is lost through
-   English ("Estic cansada" is a set phrase for that reason), and so are some
-   idioms.
+   en-ca 37 -> 67. Known limit: some idioms are lost through English.
+
+   The model gets two hints from the site (`static/translator-hints.js`,
+   data `static/translator-hints.json.gz`). *Whom the sentence speaks to*:
+   English has one "you", so the English in the middle gets a call before it
+   ("Hey buddy, ", "Mom, ", "Friends, "), taken off the result: "Què vols?"
+   is "Що ти хочеш?", "Estic cansada" has a woman speaking. *Less common
+   words*: when neither the English nor the result has any of the
+   dictionary's meanings of a B2-C2 word, the sentence is translated once
+   more with its English in place ("Vaig slept deu hores"); common words are
+   left to the model. The person costs no time, a word one or two passes
+   more. On 600 example sentences not used to tune this (chrF, % exactly as
+   the person translated): ca-uk 60.0 -> 60.9, 16 -> 18 %; ca-fr (260 of
+   them) 70.3 -> 71.4, 23 -> 26 %; uk-ca and long news sentences (FLORES)
+   the same. After a change of the dictionary or the conjugator run `flask
+   translator hints` (a test fails until then).
+
+   The same model translates **what is selected in a text** (`/text`, the
+   reading pages, and the English, Spanish, French and Ukrainian sections)
+   for everyone, without a key: `models.reader_config()`, `neuralBox` in
+   `static/reader.js`. Word by word is there at once; the model's sentence
+   takes its place, and the model is downloaded only after the reader has
+   pressed the button once. German has no model here yet.
 3. **Word by word.** Until the model is there, in a browser that cannot run
    it, or on request under a sentence, it is glossed: the dictionary's fixed
    expressions, contractions (del, al), articles as the target language uses

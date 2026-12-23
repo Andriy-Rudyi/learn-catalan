@@ -3121,6 +3121,10 @@ button.course-chip:hover {
   font-size: 1.1rem;
 }
 
+.reader-neural {
+  margin-top: .35rem;
+}
+
 .reader-ai {
   margin-top: .75rem;
 }

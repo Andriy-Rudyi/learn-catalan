@@ -4,11 +4,14 @@ import gzip
 import json
 import os
 import re
+import shutil
+import subprocess
+import unittest
 
 from flaskblog import db
 from flaskblog.models import Translator, TranslationMemory, Word
 from flaskblog.tests.helpers import AppTestCase
-from flaskblog.translator import engine, models
+from flaskblog.translator import engine, hints, models
 from flaskblog.translator.routes import TARGETS
 
 
@@ -125,7 +128,7 @@ class ModelTests(TranslatorTestCase):
     def test_every_pair_has_its_files(self):
         self.assertEqual(['ca-en', 'en-uk'], models.route('ca', 'uk'))
         self.assertEqual(['en-ca'], models.route('en', 'ca'))
-        for code in TARGETS:
+        for code in TARGETS + ('es',):
             for direction in models.route('ca', code) + models.route(code, 'ca'):
                 self.assertEqual(2, len(models.FILES[direction]))
                 for name, size, digest in models.FILES[direction]:
@@ -138,16 +141,69 @@ class ModelTests(TranslatorTestCase):
         self.assertIn(['Смачного'], [row['uk'] for row in config['phrases']])   # known before the server answers
         config = config['model']
         self.assertEqual({'ca-uk', 'uk-ca', 'ca-en', 'en-ca', 'ca-fr', 'fr-ca'}, set(config['routes']))
-        for key in ('worker', 'glue', 'wasm'):
+        for key in ('worker', 'glue', 'wasm', 'hints'):
             with self.client.get(config[key]) as response:
                 self.assertEqual(200, response.status_code, key)
         self.assertIn('translator-model.js', page)
+        self.assertIn('translator-hints.js', page)
 
     def test_engine_is_whole(self):
         folder = os.path.join(self.app.static_folder, 'vendor', 'bergamot-0.4.9')
         with gzip.open(os.path.join(folder, 'bergamot-translator-worker.wasm.gz')) as handle:
             self.assertEqual(b'\0asm', handle.read(4))
         self.assertTrue(os.path.exists(os.path.join(folder, 'LICENSE')))
+
+
+class HintsTests(unittest.TestCase):
+    """What the browser tells the model (translator/hints.py, translator-hints.js)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = hints.build()
+
+    def forms(self, meaning):
+        return next(row for row in self.data['rare'] if row['en'][0] == meaning)['forms']
+
+    def test_file_is_the_one_the_dictionary_makes(self):
+        # Fails after a change of the dictionary or the conjugator: `flask translator hints`.
+        with gzip.open(hints.OUTPUT) as handle:
+            self.assertEqual(json.loads(json.dumps(self.data)), json.load(handle))
+
+    def test_english_forms(self):
+        self.assertEqual(['sleep', 'sleeps', 'slept', 'slept', 'sleeping'], hints.verb_forms('sleep'))
+        self.assertEqual(['tie up', 'ties up', 'tied up', 'tied up', 'tying up'], hints.verb_forms('tie up'))
+        self.assertEqual(('grey hairs', 'cherries', 'wolves'), tuple(map(hints.plural, ('grey hair', 'cherry', 'wolf'))))
+
+    def test_words(self):
+        rare = {form for row in self.data['rare'] for some in row['forms'].values() for form in some.split()}
+        self.assertLessEqual({'clapar', 'clapava', 'canes'}, rare)
+        # Common words, and forms that are words of their own, stay with the model.
+        self.assertFalse({'casa', 'molta', 'molts', 'bastant', 'bomba', 'través'} & rare)
+        tu, vos = self.data['tu'].split(), self.data['vos'].split()
+        self.assertIn('parles', tu)
+        self.assertNotIn('cases', tu)
+        self.assertLessEqual({'parleu', 'digueu'}, set(vos))
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node.js')
+    def test_in_javascript(self):
+        script = """
+          const fs = require('fs'), zlib = require('zlib');
+          (0, eval)(fs.readFileSync(process.argv[1] + '/translator-hints.js', 'utf8'));
+          const h = LangWaveHints(JSON.parse(zlib.gunzipSync(fs.readFileSync(process.argv[1] + '/translator-hints.json.gz'))));
+          const call = (text, english) => (h.address(text, 'ca', 'uk', english) || {}).before || null;
+          const words = (text, english) => (h.words(text, {en: english}) || {}).text || null;
+          console.log(JSON.stringify([
+            call('Què vols?', 'What do you want?'), call('Què voleu?', 'What do you want?'),
+            call('Vostè parla català?', 'Do you speak Catalan?'), call('El gat dorm.', 'The cat sleeps.'),
+            call('Estic cansada.', 'I am tired.'), call('Les obres són cares.', 'The works are expensive.'),
+            words('Vaig clapar deu hores.', 'I clapped for ten hours.'), words('Vaig clapar.', 'I slept.'),
+            words('Molts dels manifestats.', 'Many of the protesters.'),
+            h.strip({to: 'uk'}, 'Гей, друже, що ти хочеш?', 'Què vols?'), h.strip({to: 'uk'}, 'Що ти хочеш?', 'Què vols?')
+          ]));"""
+        made = subprocess.run(['node', '-e', script, os.path.dirname(hints.OUTPUT)],
+                              capture_output=True, text=True, check=True, timeout=60).stdout
+        self.assertEqual(['Hey buddy, ', 'Friends, ', 'Friends, ', None, 'Girls, ', None,
+                          'Vaig slept deu hores.', None, None, 'Що ти хочеш?', None], json.loads(made))
 
 
 class PageTests(TranslatorTestCase):

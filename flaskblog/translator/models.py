@@ -14,6 +14,13 @@ disappear but not change. To update a model: its new name, size and hash
 here, and a revision of the copies that has it.
 """
 
+from flask import url_for
+
+from flaskblog import features
+from flaskblog.i18n import get_locale, gettext as _
+
+_ENGINE = 'vendor/bergamot-0.4.9/bergamot-translator-worker'
+
 # {direction: ((file, bytes to download, SHA-256 of the file unpacked), ...)},
 # the model first, then its vocabulary. The "lexical shortlist" that comes
 # with each is left out on purpose: it is faster, but short sentences came
@@ -55,6 +62,18 @@ FILES = {
         ('vocab.enfr.spm', 409706,
          '783abf3abe075afdf8d85d233994bef2c3a064e935ab1bed946820aff6ac002a'),
     ),
+    'en-es': (
+        ('model.enes.intgemm.alphas.bin', 22698792,
+         '3b1c399511c01c84c36fae5c0524df44096288efdc8236e182b5c97d7ad2244c'),
+        ('vocab.enes.spm', 409312,
+         '5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad'),
+    ),
+    'es-en': (
+        ('model.esen.intgemm.alphas.bin', 23288494,
+         '4aed7734152ae0045d1a69ae49c86cfda18f53c61f90e95e1d1de1c7c7c3b033'),
+        ('vocab.esen.spm', 409312,
+         '5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad'),
+    ),
 }
 
 # Tried in turn; the first has the files gzipped.
@@ -73,6 +92,10 @@ def route(source, target):
     return [source + '-en', 'en-' + target]
 
 
+def can(source, target):
+    return source != target and all(direction in FILES for direction in route(source, target))
+
+
 def page_config(pairs):
     """What static/translator-model.js needs for these (source, target) pairs."""
     return {
@@ -80,4 +103,38 @@ def page_config(pairs):
         'files': {direction: [{'name': name, 'size': size, 'sha256': digest} for name, size, digest in files]
                   for direction, files in FILES.items()},
         'mirrors': list(MIRRORS),
+        'worker': url_for('static', filename='translator-worker.js'),
+        'glue': url_for('static', filename=_ENGINE + '.js'),
+        'wasm': url_for('static', filename=_ENGINE + '.wasm.gz'),
+        'hints': url_for('static', filename='translator-hints.json.gz'),
+    }
+
+
+def reader_config(source='ca'):
+    """The same for the panel of a text in *source*, where a selection is
+    translated into the page's language; None when there is no such model or
+    the translator is switched off."""
+    target = target_language(source)
+    if not features.enabled('translator') or not can(source, target):
+        return None
+    return dict(page_config([(source, target)]), pair='{}-{}'.format(source, target), strings=strings())
+
+
+def target_language(source):
+    """The language a text in *source* is translated into on this page."""
+    target = get_locale()
+    if target == source:
+        return 'en' if source in ('ca', 'uk') else 'uk'
+    return target
+
+
+def strings():
+    return {
+        'model': _('Машинний переклад'),
+        'wordsShow': _('Слово за словом'),
+        'modelOffer': _('Для точного перекладу браузер має один раз завантажити модель ({size} МБ). Далі вона працює на вашому пристрої; краще вмикати через Wi-Fi.'),
+        'modelStart': _('Увімкнути точний переклад'),
+        'modelLoading': _('Готую точний переклад. Перший раз завантажується модель ({size} МБ), потім усе буде одразу.'),
+        'modelFailed': _('Не вдалося завантажити модель точного перекладу. Поки що перекладаю слово за словом.'),
+        'modelRetry': _('Спробувати ще раз'),
     }
