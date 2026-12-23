@@ -21,9 +21,15 @@
         <a class="btn btn-info" href="{{ trainer_url }}">{{ _('Тренуватися') }}</a>
       </div>
     {% endif %}
+    {% set levels = items|map(attribute='level', default='')|select|unique|list %}
+    {% if levels|length > 1 %}
+      <nav class="mb-3" aria-label="{{ _('Рівень') }}">
+        {% for level in levels %}<a class="btn btn-sm btn-outline-info me-1" href="#{{ level }}">{{ level }}</a>{% endfor %}
+      </nav>
+    {% endif %}
     <div class="list-group">
       {% for item in items %}
-      <a class="list-group-item list-group-item-action"
+      <a class="list-group-item list-group-item-action"{% if item.level and loop.changed(item.level) %} id="{{ item.level }}"{% endif %}
          href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=loop.index) }}">
         <div class="d-flex justify-content-between align-items-start">
           <div lang="{{ item.explained_in or explained_in }}">

@@ -538,6 +538,9 @@ class SectionTests(AppTestCase):
         self.assertIn('Лексика', home)
         listing = self.client.get('/english/vocabulary').get_data(as_text=True)
         self.assertIn('Вітання і знайомство', listing)
+        for level in ('A1', 'A2', 'B1', 'B2', 'C1'):  # jump to a level in the long list
+            self.assertIn('href="#{}"'.format(level), listing)
+            self.assertEqual(1, listing.count(' id="{}"'.format(level)), level)
         lesson = self.client.get('/english/vocabulary/1').get_data(as_text=True)
         self.assertIn('data-say="good morning" data-lang="en-US"', lesson)
         self.assertNotIn('ще немає вашою мовою', lesson)

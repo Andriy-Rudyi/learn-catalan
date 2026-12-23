@@ -1841,7 +1841,8 @@ button.course-chip:hover {
 }
 
 .faq-section,
-.faq-question {
+.faq-question,
+.grammar .list-group-item[id] {
   scroll-margin-top: 70px;  /* clear the fixed header after a #link */
 }
 
