@@ -5,6 +5,14 @@ through Ukrainian, English, Spanish and French. README.md describes every
 part; read the section of the part you change. The people who work on it
 speak Ukrainian: answer them in Ukrainian, plainly, without jargon.
 
+## Lessons: one topic, one lesson
+
+**Never join topics into one lesson** (the owner: «не треба уроки
+об'єднувати»). Every grammar or phonetics topic gets a lesson of its own,
+with its own explanation, examples and exercises, in every language section.
+If a lesson would cover two topics, even close ones, write two lessons; a
+comparison of the two (por / para) is one more lesson, not a replacement.
+
 ## Where things run
 
 | Branch | Where | How it gets there |
