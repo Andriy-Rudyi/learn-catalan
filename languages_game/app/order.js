@@ -1,19 +1,21 @@
 // Build the sentence: its words are mixed, the first one is given. A sentence
 // counts when the first full try is right.
-import { mixed, shuffle, splitSentence } from './logic.js';
+import { challengeButton, verdict } from './duel.js';
+import { mixed, seeded, splitSentence } from './logic.js';
 import { buzz, el, show, t, top } from './page.js';
-import { finish, level } from './store.js';
+import { finish } from './store.js';
 
 const ROUND = 5;
 
-export function order(data, home) {
+export function order(data, round, home, again) {
   const { code } = data;
-  const round = shuffle(data.sentences.filter(([_text, group]) => group === level())).slice(0, ROUND)
+  const sentences = seeded(data.sentences.filter(([_text, group]) => group === round.level), round.seed, ([text]) => text)
+    .slice(0, ROUND)
     .map(([text, _group, translation]) => ({ text, translation }));
   let score = 0;
 
   function over() {
-    const record = finish(code, 'order', score);
+    const record = finish(code, 'order', round.level, score);
     buzz('success');
     show([
       top(t('order'), home),
@@ -21,16 +23,18 @@ export function order(data, home) {
         record && el('p', { class: 'note' }, t('newBest')),
         el('p', { class: 'score' }, `${score}/${ROUND}`),
         el('p', {}, t('orderDone', { n: score })),
+        verdict(score, round.rival),
         el('div', { class: 'actions' },
-          el('button', { class: 'main', onclick: () => order(data, home) }, t('again')),
-          el('button', { onclick: home }, t('home')))),
-      el('ul', { class: 'words' }, ...round.map((sentence) => el('li', {},
+          el('button', { class: 'main', onclick: again }, t('again')),
+          el('button', { onclick: home }, t('home')),
+          challengeButton({ code, game: 'order', title: t('order'), round, score }))),
+      el('ul', { class: 'words' }, ...sentences.map((sentence) => el('li', {},
         el('b', { lang: code }, sentence.text), sentence.translation && el('span', {}, sentence.translation)))),
     ]);
   }
 
   function play(number) {
-    const { text, translation } = round[number];
+    const { text, translation } = sentences[number];
     const { first, rest, end } = splitSentence(text);
     const tiles = mixed(rest);
     let placed = []; // indexes of tiles, in the order chosen

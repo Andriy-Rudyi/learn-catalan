@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, clue,
+  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, clue, newSeed, seeded,
 } from '../dist/logic.js';
 import { LEARNED } from '../dist/languages.js';
 import { LEARNED_NAMES, STRINGS } from '../dist/strings.js';
+import { readDuel, writeDuel } from '../dist/duel_link.js';
 import { LEARNED as KEPT, clean, dayNumber, merge, streak } from '../tgcloud/lib/progress.js';
 import { CODES, TEXTS, textsFor } from '../tgcloud/lib/texts.js';
 
@@ -75,6 +76,24 @@ test('every noun has one of the articles of its language', () => {
     const kinds = Object.keys(LEARNED[pair.slice(0, 2)].articles || {});
     assert.deepEqual(new Set(nouns.map(([_word, kind]) => kind)), new Set(kinds), pair);
   }
+});
+
+test('a duel goes to a friend in a link', () => {
+  const duel = { code: 'de', game: 'gender', level: 2, seed: newSeed(), score: 17 };
+  const link = writeDuel(duel);
+  assert.match(link, /^[\w-]{1,64}$/); // what Telegram takes after ?start=
+  assert.deepEqual(readDuel(link), { code: 'de', game: 'gender', level: 2, seed: duel.seed, rival: 17 });
+  for (const wrong of [null, '', 'hello', 'en-gender1-abcdef-1', 'es-verbs1-abcdef-1', 'de-gender4-abcdef-1',
+    'de-gender1-abcdef-1<b>', 'xx-order1-abcdef-1', 'de-gender1-abc-1']) assert.equal(readDuel(wrong), null, wrong);
+});
+
+test('the same seed asks the same questions, on pages with fewer words too', () => {
+  const words = (pair, seed) => seeded(data[pair].nouns, seed, ([word]) => word).map(([word]) => word);
+  const mine = words('ca-uk', 'abc123');
+  assert.deepEqual(words('ca-uk', 'abc123'), mine);
+  assert.notDeepEqual(words('ca-uk', 'abc124').slice(0, 10), mine.slice(0, 10));
+  const fewer = words('ca-es', 'abc123');
+  assert.deepEqual(fewer, mine.filter((word) => fewer.includes(word)));
 });
 
 test('the hint in one\'s own language hides the word in every form', () => {
