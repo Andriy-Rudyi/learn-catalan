@@ -10,6 +10,7 @@
  *   hints.address(source, from, to, english)  words put before the English
  *     sentence ("Hey buddy, ") that make the next model say "ти"
  *   hints.addressed(call, english, source), hints.strip(call, text, source)
+ *   hints.again(call, text)  another call to try when the first one did not work
  *
  * No page and no network here, so the tests can run it anywhere.
  */
@@ -30,8 +31,10 @@
     voste: { uk: 'Friends, ', fr: 'Sir, ', es: 'Sir, ' },
     vos: { uk: 'Friends, ', fr: 'Friends, ', es: 'Friends, ' }
   };
+  // "Friends, what do you want?" is still "чого ти хочеш" now and then.
+  var SECOND = 'You two, ';
   var CALLED = {
-    uk: /^(?:(?:Гей|Агов|Привіт|Ей),? друже|(?:Мій )?[Дд]руже|Мам[оа]|Дівчата|Друзі)[,!] /,
+    uk: /^(?:Ви двоє|(?:Гей|Агов|Привіт|Ей),? друже|(?:Мій )?[Дд]руже|Мам[оа]|Дівчата|Друзі)[,!] /,
     fr: /^(?:(?:Hé|Hey|Salut|Eh),? mon pote|Maman|Les filles|(?:Mes a|A)mis|Monsieur),? /,
     ca: /^(?:Fill(?: meu)?|Mama|Mare|Noi(?:a|es)|Amics)[,!] /,
     es: /^(?:Hijo(?: mío)?|Mam[áa]|Chicas|Amigos|Señor)[,!] /
@@ -212,6 +215,11 @@
       return rest;
     }
 
-    return { words: words, taken: taken, address: address, addressed: addressed, strip: strip };
+    function again(call, text) {
+      return call.to === 'uk' && call.before === CALLS.vos.uk && UK_TU.test(text) && !UK_YOU.test(text)
+        ? { before: SECOND, to: call.to } : null;
+    }
+
+    return { words: words, taken: taken, address: address, addressed: addressed, strip: strip, again: again };
   };
 })(typeof window === 'undefined' ? globalThis : window);

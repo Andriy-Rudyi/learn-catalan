@@ -706,16 +706,17 @@ better as it is used:
    The model gets two hints from the site (`static/translator-hints.js`,
    data `static/translator-hints.json.gz`). *Whom the sentence speaks to*:
    English has one "you", so the English in the middle gets a call before it
-   ("Hey buddy, ", "Mom, ", "Friends, "), taken off the result: "Què vols?"
-   is "Що ти хочеш?", "Estic cansada" has a woman speaking. *Less common
-   words*: when neither the English nor the result has any of the
-   dictionary's meanings of a B2-C2 word, the sentence is translated once
-   more with its English in place ("Vaig slept deu hores"); common words are
-   left to the model. The person costs no time, a word one or two passes
-   more. On 600 example sentences not used to tune this (chrF, % exactly as
-   the person translated): ca-uk 60.0 -> 60.9, 16 -> 18 %; ca-fr (260 of
-   them) 70.3 -> 71.4, 23 -> 26 %; uk-ca and long news sentences (FLORES)
-   the same. After a change of the dictionary or the conjugator run `flask
+   ("Hey buddy, ", "Mom, ", "Friends, "), taken off the result: "Què vols
+   fer?" has "ти", "Què voleu fer?" has "ви", "Estic cansada" a woman
+   speaking. *Less common words*: when neither the English nor the result
+   has any of the dictionary's meanings of a B2-C2 word, the sentence is
+   translated once more with its English in place ("Vaig slept deu hores
+   seguides"), and that is kept if the model used the word; common words are
+   left to it. The person costs no time, a word one or two passes more. On
+   600 example sentences not used to tune this (chrF, % exactly as the
+   person translated): ca-uk 60.0 -> 60.9, 16 -> 18 %; ca-fr (260 of them)
+   70.3 -> 71.4, 23 -> 26 %; uk-ca and long news sentences (FLORES) the
+   same. After a change of the dictionary or the conjugator run `flask
    translator hints` (a test fails until then).
 
    The same model translates **what is selected in a text** (`/text`, the
