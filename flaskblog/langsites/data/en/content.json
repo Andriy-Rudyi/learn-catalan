@@ -595,6 +595,416 @@
    }
   },
   {
+   "title": "Займенники: I чи me, he чи him",
+   "level": "A1",
+   "summary": "Ви навчитеся правильно вибирати форму займенника до і після дієслова.",
+   "paragraphs": [
+    "Перед дієсловом, на місці того, хто виконує дію, стоять I, you, he, she, it, we, they. I завжди пишуть з великої літери. You означає і «ти», і «ви».",
+    "Після дієслова та після прийменника форма інша: me, you, him, her, it, us, them. She knows me. Come with us. Українською таких форм багато (мене, мені, мною), а в англійській одна.",
+    "He кажуть про чоловіка, she про жінку, it про речі, явища й зазвичай тварин. Стіл, книга чи місто англійською завжди it, а в множині they."
+   ],
+   "table": {
+    "head": [
+     "Перед дієсловом",
+     "Після дієслова",
+     "Переклад"
+    ],
+    "rows": [
+     [
+      "I",
+      "me",
+      "я, мене"
+     ],
+     [
+      "you",
+      "you",
+      "ти / ви, тебе / вас"
+     ],
+     [
+      "he",
+      "him",
+      "він, його"
+     ],
+     [
+      "she",
+      "her",
+      "вона, її"
+     ],
+     [
+      "it",
+      "it",
+      "воно, його"
+     ],
+     [
+      "we",
+      "us",
+      "ми, нас"
+     ],
+     [
+      "they",
+      "them",
+      "вони, їх"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1
+    ]
+   },
+   "examples": [
+    [
+     "I love her.",
+     "Я її кохаю."
+    ],
+    [
+     "They live near us.",
+     "Вони живуть біля нас."
+    ],
+    [
+     "Can you help me?",
+     "Можеш мені допомогти?"
+    ],
+    [
+     "Where are my keys? I can't find them.",
+     "Де мої ключі? Я не можу їх знайти."
+    ],
+    [
+     "This letter is for him.",
+     "Цей лист для нього."
+    ],
+    [
+     "The soup is cold. I don't want it.",
+     "Суп холодний. Я його не хочу."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Замініть слова в дужках займенником.",
+     "items": [
+      {
+       "q": "___ is a doctor. (Anna)",
+       "a": "She"
+      },
+      {
+       "q": "I see ___ every day. (Peter)",
+       "a": "him"
+      },
+      {
+       "q": "___ are in the kitchen. (the plates)",
+       "a": "They"
+      },
+      {
+       "q": "Do you know ___? (my parents)",
+       "a": "them"
+      },
+      {
+       "q": "___ is very old. (this house)",
+       "a": "It"
+      },
+      {
+       "q": "Give the book to ___. (Maria)",
+       "a": "her"
+      },
+      {
+       "q": "___ like music. (my sister and I)",
+       "a": "We"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "Me am tired.",
+       "a": "I am tired."
+      },
+      {
+       "q": "She loves he.",
+       "a": "She loves him."
+      },
+      {
+       "q": "Come with we.",
+       "a": "Come with us."
+      },
+      {
+       "q": "Is raining.",
+       "a": "It is raining."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Els pronoms: I o me, he o him",
+    "summary": "Aprendràs a triar la forma del pronom abans i després del verb.",
+    "paragraphs": [
+     "Davant del verb, com a subjecte, hi van I, you, he, she, it, we, they. I s'escriu sempre amb majúscula. You vol dir «tu», «vostè» i «vosaltres». El subjecte no es pot ometre: She works here (treballa aquí).",
+     "Després del verb o d'una preposició la forma canvia: me, you, him, her, it, us, them. En anglès el pronom sempre va darrere del verb: I know him (el conec), i no I him know.",
+     "He es diu d'un home, she d'una dona, i it de les coses, els fets i, normalment, els animals. Una taula o una ciutat són sempre it, i en plural, they."
+    ],
+    "table": {
+     "head": [
+      "Abans del verb",
+      "Després del verb",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "I",
+       "me",
+       "jo, em"
+      ],
+      [
+       "you",
+       "you",
+       "tu / vosaltres, et / us"
+      ],
+      [
+       "he",
+       "him",
+       "ell, el"
+      ],
+      [
+       "she",
+       "her",
+       "ella, la"
+      ],
+      [
+       "it",
+       "it",
+       "això, el / la / ho"
+      ],
+      [
+       "we",
+       "us",
+       "nosaltres, ens"
+      ],
+      [
+       "they",
+       "them",
+       "ells, els"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I love her.",
+      "L'estimo."
+     ],
+     [
+      "They live near us.",
+      "Viuen a prop nostre."
+     ],
+     [
+      "Can you help me?",
+      "Em pots ajudar?"
+     ],
+     [
+      "Where are my keys? I can't find them.",
+      "On són les meves claus? No les trobo."
+     ],
+     [
+      "This letter is for him.",
+      "Aquesta carta és per a ell."
+     ],
+     [
+      "The soup is cold. I don't want it.",
+      "La sopa és freda. No la vull."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Substitueix les paraules entre parèntesis per un pronom.",
+      "items": [
+       {
+        "q": "___ is a doctor. (Anna)",
+        "a": "She"
+       },
+       {
+        "q": "I see ___ every day. (Peter)",
+        "a": "him"
+       },
+       {
+        "q": "___ are in the kitchen. (the plates)",
+        "a": "They"
+       },
+       {
+        "q": "Do you know ___? (my parents)",
+        "a": "them"
+       },
+       {
+        "q": "___ is very old. (this house)",
+        "a": "It"
+       },
+       {
+        "q": "Give the book to ___. (Maria)",
+        "a": "her"
+       },
+       {
+        "q": "___ like music. (my sister and I)",
+        "a": "We"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "Me am tired.",
+        "a": "I am tired."
+       },
+       {
+        "q": "She loves he.",
+        "a": "She loves him."
+       },
+       {
+        "q": "Come with we.",
+        "a": "Come with us."
+       },
+       {
+        "q": "Is raining.",
+        "a": "It is raining."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Los pronombres: I o me, he o him",
+    "summary": "Aprenderás a elegir la forma del pronombre antes y después del verbo.",
+    "paragraphs": [
+     "Delante del verbo, como sujeto, van I, you, he, she, it, we, they. I se escribe siempre con mayúscula. You quiere decir «tú», «usted» y «vosotros». El sujeto no se puede omitir: She works here (trabaja aquí).",
+     "Detrás del verbo o de una preposición la forma cambia: me, you, him, her, it, us, them. En inglés el pronombre siempre va detrás del verbo: I know him (lo conozco), y no I him know.",
+     "He se dice de un hombre, she de una mujer, e it de las cosas, los hechos y, normalmente, los animales. Una mesa o una ciudad son siempre it, y en plural, they."
+    ],
+    "table": {
+     "head": [
+      "Antes del verbo",
+      "Después del verbo",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "I",
+       "me",
+       "yo, me"
+      ],
+      [
+       "you",
+       "you",
+       "tú / vosotros, te / os"
+      ],
+      [
+       "he",
+       "him",
+       "él, lo"
+      ],
+      [
+       "she",
+       "her",
+       "ella, la"
+      ],
+      [
+       "it",
+       "it",
+       "ello, lo / la"
+      ],
+      [
+       "we",
+       "us",
+       "nosotros, nos"
+      ],
+      [
+       "they",
+       "them",
+       "ellos, los"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I love her.",
+      "La quiero."
+     ],
+     [
+      "They live near us.",
+      "Viven cerca de nosotros."
+     ],
+     [
+      "Can you help me?",
+      "¿Me puedes ayudar?"
+     ],
+     [
+      "Where are my keys? I can't find them.",
+      "¿Dónde están mis llaves? No las encuentro."
+     ],
+     [
+      "This letter is for him.",
+      "Esta carta es para él."
+     ],
+     [
+      "The soup is cold. I don't want it.",
+      "La sopa está fría. No la quiero."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Sustituye las palabras entre paréntesis por un pronombre.",
+      "items": [
+       {
+        "q": "___ is a doctor. (Anna)",
+        "a": "She"
+       },
+       {
+        "q": "I see ___ every day. (Peter)",
+        "a": "him"
+       },
+       {
+        "q": "___ are in the kitchen. (the plates)",
+        "a": "They"
+       },
+       {
+        "q": "Do you know ___? (my parents)",
+        "a": "them"
+       },
+       {
+        "q": "___ is very old. (this house)",
+        "a": "It"
+       },
+       {
+        "q": "Give the book to ___. (Maria)",
+        "a": "her"
+       },
+       {
+        "q": "___ like music. (my sister and I)",
+        "a": "We"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "Me am tired.",
+        "a": "I am tired."
+       },
+       {
+        "q": "She loves he.",
+        "a": "She loves him."
+       },
+       {
+        "q": "Come with we.",
+        "a": "Come with us."
+       },
+       {
+        "q": "Is raining.",
+        "a": "It is raining."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "title": "Множина іменників та винятки",
    "level": "A1",
    "summary": "Після цього уроку ви зможете утворювати множину стандартних іменників та запам'ятаєте найважливіші винятки.",
@@ -984,6 +1394,1247 @@
    }
   },
   {
+   "title": "Вказівні слова: this, that, these, those",
+   "level": "A1",
+   "summary": "Ви навчитеся показувати на речі поруч і далі.",
+   "paragraphs": [
+    "This (цей, ця, це) кажуть про щось одне поруч, that (той, та, те) про щось одне далі. У множині this стає these, а that стає those. Роду немає: this man, this woman.",
+    "Ці слова стоять перед іменником (this chair) або самі (This is my chair). Коли когось знайомлять, кажуть This is ...: This is my brother.",
+    "Телефоном теж кажуть this про себе: Hello, this is Olena. That часто вживають про щойно сказане: That's a good idea!"
+   ],
+   "table": {
+    "head": [
+     "Однина",
+     "Множина",
+     "Де"
+    ],
+    "rows": [
+     [
+      "this cup",
+      "these cups",
+      "тут, поруч"
+     ],
+     [
+      "that cup",
+      "those cups",
+      "там, далі"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1
+    ]
+   },
+   "examples": [
+    [
+     "This is my husband, Mark.",
+     "Це мій чоловік, Марк."
+    ],
+    [
+     "These shoes are too small.",
+     "Ці черевики замалі."
+    ],
+    [
+     "Who is that man over there?",
+     "Хто той чоловік там?"
+    ],
+    [
+     "How much are those flowers?",
+     "Скільки коштують ті квіти?"
+    ],
+    [
+     "Is this seat free?",
+     "Це місце вільне?"
+    ],
+    [
+     "That was a great film!",
+     "Це був чудовий фільм!"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте в множині.",
+     "items": [
+      {
+       "q": "this book",
+       "a": "these books"
+      },
+      {
+       "q": "that window",
+       "a": "those windows"
+      },
+      {
+       "q": "this child",
+       "a": "these children"
+      },
+      {
+       "q": "that box",
+       "a": "those boxes"
+      },
+      {
+       "q": "This is my friend.",
+       "a": "These are my friends."
+      },
+      {
+       "q": "That car is new.",
+       "a": "Those cars are new."
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте this, that, these або those.",
+     "items": [
+      {
+       "q": "Look at ___ birds up in the sky!",
+       "a": "those"
+      },
+      {
+       "q": "Try ___ cake here, it's delicious.",
+       "a": "this"
+      },
+      {
+       "q": "Can you see ___ house on the hill?",
+       "a": "that"
+      },
+      {
+       "q": "Are ___ your gloves here on my chair?",
+       "a": "these"
+      },
+      {
+       "q": "Hello, ___ is Mark speaking.",
+       "a": "this"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Els demostratius: this, that, these, those",
+    "summary": "Aprendràs a assenyalar coses de prop i de lluny.",
+    "paragraphs": [
+     "This (aquest, aquesta) es diu d'una cosa a prop, i that (aquell, aquella, i també aquest quan no és a tocar), d'una cosa més lluny. En plural, this passa a these i that passa a those. No hi ha gènere: this man, this woman.",
+     "Aquestes paraules van davant del nom (this chair) o soles (This is my chair). Per presentar algú es diu This is ...: This is my brother.",
+     "Per telèfon també es diu this per presentar-se: Hello, this is Olena. That s'usa sovint per al que s'acaba de dir: That's a good idea! (és una bona idea)."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "On"
+     ],
+     "rows": [
+      [
+       "this cup",
+       "these cups",
+       "aquí, a prop"
+      ],
+      [
+       "that cup",
+       "those cups",
+       "allà, lluny"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "This is my husband, Mark.",
+      "Aquest és el meu marit, en Mark."
+     ],
+     [
+      "These shoes are too small.",
+      "Aquestes sabates són massa petites."
+     ],
+     [
+      "Who is that man over there?",
+      "Qui és aquell home d'allà?"
+     ],
+     [
+      "How much are those flowers?",
+      "Quant valen aquelles flors?"
+     ],
+     [
+      "Is this seat free?",
+      "És lliure, aquest seient?"
+     ],
+     [
+      "That was a great film!",
+      "Ha estat una pel·lícula fantàstica!"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Posa-ho en plural.",
+      "items": [
+       {
+        "q": "this book",
+        "a": "these books"
+       },
+       {
+        "q": "that window",
+        "a": "those windows"
+       },
+       {
+        "q": "this child",
+        "a": "these children"
+       },
+       {
+        "q": "that box",
+        "a": "those boxes"
+       },
+       {
+        "q": "This is my friend.",
+        "a": "These are my friends."
+       },
+       {
+        "q": "That car is new.",
+        "a": "Those cars are new."
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi this, that, these o those.",
+      "items": [
+       {
+        "q": "Look at ___ birds up in the sky!",
+        "a": "those"
+       },
+       {
+        "q": "Try ___ cake here, it's delicious.",
+        "a": "this"
+       },
+       {
+        "q": "Can you see ___ house on the hill?",
+        "a": "that"
+       },
+       {
+        "q": "Are ___ your gloves here on my chair?",
+        "a": "these"
+       },
+       {
+        "q": "Hello, ___ is Mark speaking.",
+        "a": "this"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Los demostrativos: this, that, these, those",
+    "summary": "Aprenderás a señalar cosas de cerca y de lejos.",
+    "paragraphs": [
+     "This (este, esta) se dice de una cosa cercana, y that (ese, aquel), de una cosa más lejana: el inglés no distingue «ese» y «aquel». En plural, this pasa a these y that pasa a those. No hay género: this man, this woman.",
+     "Estas palabras van delante del nombre (this chair) o solas (This is my chair). Para presentar a alguien se dice This is ...: This is my brother.",
+     "Por teléfono también se dice this para presentarse: Hello, this is Olena. That se usa a menudo para lo que se acaba de decir: That's a good idea! (es una buena idea)."
+    ],
+    "table": {
+     "head": [
+      "Singular",
+      "Plural",
+      "Dónde"
+     ],
+     "rows": [
+      [
+       "this cup",
+       "these cups",
+       "aquí, cerca"
+      ],
+      [
+       "that cup",
+       "those cups",
+       "allí, lejos"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "This is my husband, Mark.",
+      "Este es mi marido, Mark."
+     ],
+     [
+      "These shoes are too small.",
+      "Estos zapatos son demasiado pequeños."
+     ],
+     [
+      "Who is that man over there?",
+      "¿Quién es aquel hombre de allí?"
+     ],
+     [
+      "How much are those flowers?",
+      "¿Cuánto cuestan aquellas flores?"
+     ],
+     [
+      "Is this seat free?",
+      "¿Está libre este asiento?"
+     ],
+     [
+      "That was a great film!",
+      "¡Ha sido una película estupenda!"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Ponlo en plural.",
+      "items": [
+       {
+        "q": "this book",
+        "a": "these books"
+       },
+       {
+        "q": "that window",
+        "a": "those windows"
+       },
+       {
+        "q": "this child",
+        "a": "these children"
+       },
+       {
+        "q": "that box",
+        "a": "those boxes"
+       },
+       {
+        "q": "This is my friend.",
+        "a": "These are my friends."
+       },
+       {
+        "q": "That car is new.",
+        "a": "Those cars are new."
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe this, that, these o those.",
+      "items": [
+       {
+        "q": "Look at ___ birds up in the sky!",
+        "a": "those"
+       },
+       {
+        "q": "Try ___ cake here, it's delicious.",
+        "a": "this"
+       },
+       {
+        "q": "Can you see ___ house on the hill?",
+        "a": "that"
+       },
+       {
+        "q": "Are ___ your gloves here on my chair?",
+        "a": "these"
+       },
+       {
+        "q": "Hello, ___ is Mark speaking.",
+        "a": "this"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Прикметник: місце і форма",
+   "level": "A1",
+   "summary": "Ви навчитеся описувати людей і речі.",
+   "paragraphs": [
+    "Англійський прикметник ніколи не змінюється: ні за родом, ні за числом. A red car, red cars, a tall man, a tall woman.",
+    "Прикметник стоїть перед іменником: a small room. Артикль ставлять ще раніше, і він залежить від наступного слова: an old car, a new car.",
+    "Також прикметник може стояти після be, look, feel, get: The room is small. You look tired. I feel happy. Якщо прикметників кілька, думку зазвичай ставлять перед розміром і кольором: a beautiful big white house."
+   ],
+   "examples": [
+    [
+     "She has long dark hair.",
+     "У неї довге темне волосся."
+    ],
+    [
+     "They are good friends.",
+     "Вони добрі друзі."
+    ],
+    [
+     "It's an interesting book.",
+     "Це цікава книжка."
+    ],
+    [
+     "The streets are narrow here.",
+     "Вулиці тут вузькі."
+    ],
+    [
+     "You look great today!",
+     "Ти сьогодні чудово виглядаєш!"
+    ],
+    [
+     "I want a cheap red umbrella.",
+     "Я хочу дешеву червону парасольку."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Складіть слова в правильному порядку.",
+     "items": [
+      {
+       "q": "a / house / big",
+       "a": "a big house"
+      },
+      {
+       "q": "shoes / black / new",
+       "a": "new black shoes"
+      },
+      {
+       "q": "an / apple / green / old",
+       "a": "an old green apple"
+      },
+      {
+       "q": "is / the / cold / water",
+       "a": "The water is cold."
+      },
+      {
+       "q": "lovely / a / day / it's",
+       "a": "It's a lovely day."
+      },
+      {
+       "q": "looks / he / sad",
+       "a": "He looks sad."
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I have two cats blacks.",
+       "a": "I have two black cats."
+      },
+      {
+       "q": "It's a car expensive.",
+       "a": "It's an expensive car."
+      },
+      {
+       "q": "These are differents books.",
+       "a": "These are different books."
+      },
+      {
+       "q": "She is a old woman.",
+       "a": "She is an old woman."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "L'adjectiu: posició i forma",
+    "summary": "Aprendràs a descriure persones i coses.",
+    "paragraphs": [
+     "L'adjectiu anglès no canvia mai: ni de gènere ni de nombre. A red car, red cars, a tall man, a tall woman. No s'hi posa mai una -s: red cars, i no reds cars.",
+     "L'adjectiu va davant del nom, al contrari del que és habitual en català: a small room (una habitació petita). L'article va encara abans i depèn de la paraula següent: an old car, a new car.",
+     "També pot anar darrere de be, look, feel o get: The room is small. You look tired (fas cara de cansat). I feel happy. Si n'hi ha més d'un, l'opinió sol anar abans de la mida i del color: a beautiful big white house."
+    ],
+    "examples": [
+     [
+      "She has long dark hair.",
+      "Té els cabells llargs i foscos."
+     ],
+     [
+      "They are good friends.",
+      "Són bons amics."
+     ],
+     [
+      "It's an interesting book.",
+      "És un llibre interessant."
+     ],
+     [
+      "The streets are narrow here.",
+      "Aquí els carrers són estrets."
+     ],
+     [
+      "You look great today!",
+      "Avui estàs guapíssim!"
+     ],
+     [
+      "I want a cheap red umbrella.",
+      "Vull un paraigua vermell barat."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Ordena les paraules.",
+      "items": [
+       {
+        "q": "a / house / big",
+        "a": "a big house"
+       },
+       {
+        "q": "shoes / black / new",
+        "a": "new black shoes"
+       },
+       {
+        "q": "an / apple / green / old",
+        "a": "an old green apple"
+       },
+       {
+        "q": "is / the / cold / water",
+        "a": "The water is cold."
+       },
+       {
+        "q": "lovely / a / day / it's",
+        "a": "It's a lovely day."
+       },
+       {
+        "q": "looks / he / sad",
+        "a": "He looks sad."
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I have two cats blacks.",
+        "a": "I have two black cats."
+       },
+       {
+        "q": "It's a car expensive.",
+        "a": "It's an expensive car."
+       },
+       {
+        "q": "These are differents books.",
+        "a": "These are different books."
+       },
+       {
+        "q": "She is a old woman.",
+        "a": "She is an old woman."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "El adjetivo: posición y forma",
+    "summary": "Aprenderás a describir personas y cosas.",
+    "paragraphs": [
+     "El adjetivo inglés no cambia nunca: ni de género ni de número. A red car, red cars, a tall man, a tall woman. No lleva nunca una -s: red cars, y no reds cars.",
+     "El adjetivo va delante del nombre, al contrario de lo habitual en español: a small room (una habitación pequeña). El artículo va todavía antes y depende de la palabra siguiente: an old car, a new car.",
+     "También puede ir detrás de be, look, feel o get: The room is small. You look tired (tienes cara de cansado). I feel happy. Si hay más de uno, la opinión suele ir antes del tamaño y del color: a beautiful big white house."
+    ],
+    "examples": [
+     [
+      "She has long dark hair.",
+      "Tiene el pelo largo y oscuro."
+     ],
+     [
+      "They are good friends.",
+      "Son buenos amigos."
+     ],
+     [
+      "It's an interesting book.",
+      "Es un libro interesante."
+     ],
+     [
+      "The streets are narrow here.",
+      "Aquí las calles son estrechas."
+     ],
+     [
+      "You look great today!",
+      "¡Hoy estás guapísimo!"
+     ],
+     [
+      "I want a cheap red umbrella.",
+      "Quiero un paraguas rojo barato."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Ordena las palabras.",
+      "items": [
+       {
+        "q": "a / house / big",
+        "a": "a big house"
+       },
+       {
+        "q": "shoes / black / new",
+        "a": "new black shoes"
+       },
+       {
+        "q": "an / apple / green / old",
+        "a": "an old green apple"
+       },
+       {
+        "q": "is / the / cold / water",
+        "a": "The water is cold."
+       },
+       {
+        "q": "lovely / a / day / it's",
+        "a": "It's a lovely day."
+       },
+       {
+        "q": "looks / he / sad",
+        "a": "He looks sad."
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I have two cats blacks.",
+        "a": "I have two black cats."
+       },
+       {
+        "q": "It's a car expensive.",
+        "a": "It's an expensive car."
+       },
+       {
+        "q": "These are differents books.",
+        "a": "These are different books."
+       },
+       {
+        "q": "She is a old woman.",
+        "a": "She is an old woman."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Присвійні займенники і 's",
+   "level": "A1",
+   "summary": "Ви навчитеся виражати належність за допомогою привласнювальних займенників та апострофа з літерою s.",
+   "paragraphs": [
+    "Для вираження того, кому щось належить, в англійській мові ми використовуємо привласнювальні займенники. Кожен займенник відповідає особовому займеннику: I змінюється на my, you на your, he на his, she на her, it на its, we на our та they на their. Ці слова завжди стають перед іменником і не змінюються за числами чи родами.",
+    "Коли ми хочемо назвати власника предмета через ім'я чи іменник, ми додаємо апостроф та літеру s до слова, яке позначає власника. Наприклад, книга Анни буде Anna's book, а машина мого друга буде my friend's car.",
+    "Якщо іменник у множині вже закінчується на літеру s, ми ставимо лише апостроф в кінці слова без додаткової літери s. Наприклад, кімната моїх батьків буде my parents' room."
+   ],
+   "examples": [
+    [
+     "This is my pen.",
+     "Це моя ручка."
+    ],
+    [
+     "Your car is very fast.",
+     "Ваша машина дуже швидка."
+    ],
+    [
+     "His name is Tom.",
+     "Його ім'я Том."
+    ],
+    [
+     "Her cat is black.",
+     "Її кіт чорний."
+    ],
+    [
+     "Our house is big.",
+     "Наш будинок великий."
+    ],
+    [
+     "Their children are at school.",
+     "Їхні діти в школі."
+    ],
+    [
+     "This is Anna's book.",
+     "Це книга Анни."
+    ],
+    [
+     "My brother's room is clean.",
+     "Кімната мого брата чиста."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте потрібний присвійний займенник.",
+     "items": [
+      {
+       "q": "I have a sister. ___ name is Daria.",
+       "a": "Her"
+      },
+      {
+       "q": "We live here. This is ___ house.",
+       "a": "our"
+      },
+      {
+       "q": "Mark has a dog. ___ dog is old.",
+       "a": "His"
+      },
+      {
+       "q": "They have two children. ___ children are small.",
+       "a": "Their"
+      },
+      {
+       "q": "The cat is eating ___ food.",
+       "a": "its"
+      },
+      {
+       "q": "Do you like ___ new job?",
+       "a": "your"
+      },
+      {
+       "q": "I can't find ___ keys.",
+       "a": "my"
+      }
+     ]
+    },
+    {
+     "instruction": "Скажіть те саме з 's або лише з апострофом.",
+     "items": [
+      {
+       "q": "the bike of my sister",
+       "a": "my sister's bike"
+      },
+      {
+       "q": "the car of my parents",
+       "a": "my parents' car"
+      },
+      {
+       "q": "the phone of Peter",
+       "a": "Peter's phone"
+      },
+      {
+       "q": "the toys of the children",
+       "a": "the children's toys"
+      },
+      {
+       "q": "the room of the boys",
+       "a": "the boys' room"
+      },
+      {
+       "q": "the name of the teacher",
+       "a": "the teacher's name"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Els possessius i 's",
+    "summary": "Aprendràs a dir de qui és una cosa amb els possessius i amb 's.",
+    "paragraphs": [
+     "Cada pronom té el seu possessiu: I, my; you, your; he, his; she, her; it, its; we, our; they, their. Van davant del nom, sense article (my car, i no the my car), i no canvien en plural: my cars. Compte amb la tercera persona: es tria segons el posseïdor, no segons la cosa. «El seu cotxe» és his car si és d'ell, her car si és d'ella i their car si és d'ells.",
+     "Quan el posseïdor és un nom, s'hi afegeix un apòstrof i una s, i la cosa posseïda va després, a l'inrevés que en català: Anna's book (el llibre de l'Anna), my friend's car (el cotxe del meu amic).",
+     "Si el nom és un plural que ja acaba en s, només s'hi afegeix l'apòstrof: my parents' room (l'habitació dels meus pares)."
+    ],
+    "examples": [
+     [
+      "This is my pen.",
+      "Aquest és el meu bolígraf."
+     ],
+     [
+      "Your car is very fast.",
+      "El teu cotxe és molt ràpid."
+     ],
+     [
+      "His name is Tom.",
+      "Es diu Tom."
+     ],
+     [
+      "Her cat is black.",
+      "El seu gat és negre."
+     ],
+     [
+      "Our house is big.",
+      "La nostra casa és gran."
+     ],
+     [
+      "Their children are at school.",
+      "Els seus fills són a l'escola."
+     ],
+     [
+      "This is Anna's book.",
+      "Aquest és el llibre de l'Anna."
+     ],
+     [
+      "My brother's room is clean.",
+      "L'habitació del meu germà està neta."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi el possessiu que calgui.",
+      "items": [
+       {
+        "q": "I have a sister. ___ name is Daria.",
+        "a": "Her"
+       },
+       {
+        "q": "We live here. This is ___ house.",
+        "a": "our"
+       },
+       {
+        "q": "Mark has a dog. ___ dog is old.",
+        "a": "His"
+       },
+       {
+        "q": "They have two children. ___ children are small.",
+        "a": "Their"
+       },
+       {
+        "q": "The cat is eating ___ food.",
+        "a": "its"
+       },
+       {
+        "q": "Do you like ___ new job?",
+        "a": "your"
+       },
+       {
+        "q": "I can't find ___ keys.",
+        "a": "my"
+       }
+      ]
+     },
+     {
+      "instruction": "Digues el mateix amb 's o només amb l'apòstrof.",
+      "items": [
+       {
+        "q": "the bike of my sister",
+        "a": "my sister's bike"
+       },
+       {
+        "q": "the car of my parents",
+        "a": "my parents' car"
+       },
+       {
+        "q": "the phone of Peter",
+        "a": "Peter's phone"
+       },
+       {
+        "q": "the toys of the children",
+        "a": "the children's toys"
+       },
+       {
+        "q": "the room of the boys",
+        "a": "the boys' room"
+       },
+       {
+        "q": "the name of the teacher",
+        "a": "the teacher's name"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Los posesivos y 's",
+    "summary": "Aprenderás a decir de quién es una cosa con los posesivos y con 's.",
+    "paragraphs": [
+     "Cada pronombre tiene su posesivo: I, my; you, your; he, his; she, her; it, its; we, our; they, their. Van delante del nombre y no cambian en plural: my car, my cars. Cuidado con la tercera persona: se elige según el poseedor, no según la cosa. «Su coche» es his car si es de él, her car si es de ella y their car si es de ellos.",
+     "Cuando el poseedor es un nombre, se le añade un apóstrofo y una s, y la cosa poseída va después, al revés que en español: Anna's book (el libro de Anna), my friend's car (el coche de mi amigo).",
+     "Si el nombre es un plural que ya acaba en s, solo se añade el apóstrofo: my parents' room (la habitación de mis padres)."
+    ],
+    "examples": [
+     [
+      "This is my pen.",
+      "Este es mi bolígrafo."
+     ],
+     [
+      "Your car is very fast.",
+      "Tu coche es muy rápido."
+     ],
+     [
+      "His name is Tom.",
+      "Se llama Tom."
+     ],
+     [
+      "Her cat is black.",
+      "Su gato es negro."
+     ],
+     [
+      "Our house is big.",
+      "Nuestra casa es grande."
+     ],
+     [
+      "Their children are at school.",
+      "Sus hijos están en la escuela."
+     ],
+     [
+      "This is Anna's book.",
+      "Este es el libro de Anna."
+     ],
+     [
+      "My brother's room is clean.",
+      "La habitación de mi hermano está limpia."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el posesivo que corresponda.",
+      "items": [
+       {
+        "q": "I have a sister. ___ name is Daria.",
+        "a": "Her"
+       },
+       {
+        "q": "We live here. This is ___ house.",
+        "a": "our"
+       },
+       {
+        "q": "Mark has a dog. ___ dog is old.",
+        "a": "His"
+       },
+       {
+        "q": "They have two children. ___ children are small.",
+        "a": "Their"
+       },
+       {
+        "q": "The cat is eating ___ food.",
+        "a": "its"
+       },
+       {
+        "q": "Do you like ___ new job?",
+        "a": "your"
+       },
+       {
+        "q": "I can't find ___ keys.",
+        "a": "my"
+       }
+      ]
+     },
+     {
+      "instruction": "Di lo mismo con 's o solo con el apóstrofo.",
+      "items": [
+       {
+        "q": "the bike of my sister",
+        "a": "my sister's bike"
+       },
+       {
+        "q": "the car of my parents",
+        "a": "my parents' car"
+       },
+       {
+        "q": "the phone of Peter",
+        "a": "Peter's phone"
+       },
+       {
+        "q": "the toys of the children",
+        "a": "the children's toys"
+       },
+       {
+        "q": "the room of the boys",
+        "a": "the boys' room"
+       },
+       {
+        "q": "the name of the teacher",
+        "a": "the teacher's name"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Чиє це? Mine, yours, hers",
+   "level": "A1",
+   "summary": "Ви навчитеся казати «моє», «твоє», не повторюючи назву речі.",
+   "paragraphs": [
+    "My, your, her стоять лише перед іменником: my phone. Якщо іменника немає, потрібна інша форма: This phone is mine. Українською обидва рази «мій», тому їх легко сплутати.",
+    "Форми такі: mine, yours, his, hers, ours, theirs. Артикля перед ними не буває. Апострофа в них теж немає: hers, а не her's.",
+    "Запитують про власника словом whose (чий): Whose is this bag? або Whose bag is this? Відповідають: It's hers. It's Anna's. Не плутайте whose і who's (who is)."
+   ],
+   "table": {
+    "head": [
+     "З іменником",
+     "Без іменника"
+    ],
+    "rows": [
+     [
+      "my bag",
+      "mine"
+     ],
+     [
+      "your bag",
+      "yours"
+     ],
+     [
+      "his bag",
+      "his"
+     ],
+     [
+      "her bag",
+      "hers"
+     ],
+     [
+      "our bag",
+      "ours"
+     ],
+     [
+      "their bag",
+      "theirs"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1
+    ]
+   },
+   "examples": [
+    [
+     "Is this pen yours?",
+     "Це твоя ручка?"
+    ],
+    [
+     "My room is small, but hers is huge.",
+     "Моя кімната мала, а її величезна."
+    ],
+    [
+     "Whose coat is this?",
+     "Чиє це пальто?"
+    ],
+    [
+     "The blue car is ours.",
+     "Синя машина наша."
+    ],
+    [
+     "That idea was mine, not his.",
+     "Та ідея була моя, а не його."
+    ],
+    [
+     "Their garden is bigger than ours.",
+     "Їхній сад більший за наш."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Скажіть коротше, без іменника.",
+     "items": [
+      {
+       "q": "It's my ticket.",
+       "a": "It's mine."
+      },
+      {
+       "q": "They're our seats.",
+       "a": "They're ours."
+      },
+      {
+       "q": "Is it your dog?",
+       "a": "Is it yours?"
+      },
+      {
+       "q": "It's her umbrella.",
+       "a": "It's hers."
+      },
+      {
+       "q": "They're his socks.",
+       "a": "They're his."
+      },
+      {
+       "q": "It's their problem.",
+       "a": "It's theirs."
+      }
+     ]
+    },
+    {
+     "instruction": "Виберіть слово в дужках.",
+     "items": [
+      {
+       "q": "This is ___ house. (our / ours)",
+       "a": "our"
+      },
+      {
+       "q": "These keys are ___. (my / mine)",
+       "a": "mine"
+      },
+      {
+       "q": "___ jacket is this? (Whose / Who's)",
+       "a": "Whose"
+      },
+      {
+       "q": "Is that ___ sister? (your / yours)",
+       "a": "your"
+      },
+      {
+       "q": "My phone is old. ___ is new. (Her / Hers)",
+       "a": "Hers"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "De qui és? Mine, yours, hers",
+    "summary": "Aprendràs a dir «el meu», «el teu» sense repetir el nom de la cosa.",
+    "paragraphs": [
+     "My, your o her només van davant d'un nom: my phone. Si no hi ha nom, cal una altra forma: This phone is mine (aquest mòbil és meu).",
+     "Les formes són mine, yours, his, hers, ours, theirs. No porten mai article: mine tant vol dir «meu» com «el meu», «la meva» o «els meus». Tampoc no porten apòstrof: hers, i no her's.",
+     "Per preguntar de qui és una cosa es diu whose: Whose is this bag? o Whose bag is this? I es respon: It's hers. It's Anna's. No confonguis whose amb who's (who is)."
+    ],
+    "table": {
+     "head": [
+      "Amb nom",
+      "Sense nom"
+     ]
+    },
+    "examples": [
+     [
+      "Is this pen yours?",
+      "És teu, aquest bolígraf?"
+     ],
+     [
+      "My room is small, but hers is huge.",
+      "La meva habitació és petita, però la seva és enorme."
+     ],
+     [
+      "Whose coat is this?",
+      "De qui és aquest abric?"
+     ],
+     [
+      "The blue car is ours.",
+      "El cotxe blau és nostre."
+     ],
+     [
+      "That idea was mine, not his.",
+      "Aquella idea era meva, no seva."
+     ],
+     [
+      "Their garden is bigger than ours.",
+      "El seu jardí és més gran que el nostre."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Digues-ho més curt, sense el nom.",
+      "items": [
+       {
+        "q": "It's my ticket.",
+        "a": "It's mine."
+       },
+       {
+        "q": "They're our seats.",
+        "a": "They're ours."
+       },
+       {
+        "q": "Is it your dog?",
+        "a": "Is it yours?"
+       },
+       {
+        "q": "It's her umbrella.",
+        "a": "It's hers."
+       },
+       {
+        "q": "They're his socks.",
+        "a": "They're his."
+       },
+       {
+        "q": "It's their problem.",
+        "a": "It's theirs."
+       }
+      ]
+     },
+     {
+      "instruction": "Tria la paraula entre parèntesis.",
+      "items": [
+       {
+        "q": "This is ___ house. (our / ours)",
+        "a": "our"
+       },
+       {
+        "q": "These keys are ___. (my / mine)",
+        "a": "mine"
+       },
+       {
+        "q": "___ jacket is this? (Whose / Who's)",
+        "a": "Whose"
+       },
+       {
+        "q": "Is that ___ sister? (your / yours)",
+        "a": "your"
+       },
+       {
+        "q": "My phone is old. ___ is new. (Her / Hers)",
+        "a": "Hers"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "¿De quién es? Mine, yours, hers",
+    "summary": "Aprenderás a decir «el mío», «el tuyo» sin repetir el nombre de la cosa.",
+    "paragraphs": [
+     "My, your o her solo van delante de un nombre: my phone. Si no hay nombre, hace falta otra forma: This phone is mine (este móvil es mío).",
+     "Las formas son mine, yours, his, hers, ours, theirs. No llevan nunca artículo: mine tanto quiere decir «mío» como «el mío», «la mía» o «los míos». Tampoco llevan apóstrofo: hers, y no her's.",
+     "Para preguntar de quién es una cosa se dice whose: Whose is this bag? o Whose bag is this? Y se responde: It's hers. It's Anna's. No confundas whose con who's (who is)."
+    ],
+    "table": {
+     "head": [
+      "Con nombre",
+      "Sin nombre"
+     ]
+    },
+    "examples": [
+     [
+      "Is this pen yours?",
+      "¿Es tuyo este bolígrafo?"
+     ],
+     [
+      "My room is small, but hers is huge.",
+      "Mi habitación es pequeña, pero la suya es enorme."
+     ],
+     [
+      "Whose coat is this?",
+      "¿De quién es este abrigo?"
+     ],
+     [
+      "The blue car is ours.",
+      "El coche azul es nuestro."
+     ],
+     [
+      "That idea was mine, not his.",
+      "Aquella idea era mía, no suya."
+     ],
+     [
+      "Their garden is bigger than ours.",
+      "Su jardín es más grande que el nuestro."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Dilo más corto, sin el nombre.",
+      "items": [
+       {
+        "q": "It's my ticket.",
+        "a": "It's mine."
+       },
+       {
+        "q": "They're our seats.",
+        "a": "They're ours."
+       },
+       {
+        "q": "Is it your dog?",
+        "a": "Is it yours?"
+       },
+       {
+        "q": "It's her umbrella.",
+        "a": "It's hers."
+       },
+       {
+        "q": "They're his socks.",
+        "a": "They're his."
+       },
+       {
+        "q": "It's their problem.",
+        "a": "It's theirs."
+       }
+      ]
+     },
+     {
+      "instruction": "Elige la palabra entre paréntesis.",
+      "items": [
+       {
+        "q": "This is ___ house. (our / ours)",
+        "a": "our"
+       },
+       {
+        "q": "These keys are ___. (my / mine)",
+        "a": "mine"
+       },
+       {
+        "q": "___ jacket is this? (Whose / Who's)",
+        "a": "Whose"
+       },
+       {
+        "q": "Is that ___ sister? (your / yours)",
+        "a": "your"
+       },
+       {
+        "q": "My phone is old. ___ is new. (Her / Hers)",
+        "a": "Hers"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "title": "Конструкції There is та There are",
    "level": "A1",
    "summary": "Ви навчитеся повідомляти про наявність або розташування предметів чи людей.",
@@ -1346,321 +2997,974 @@
    }
   },
   {
-   "title": "Присвійні займенники і 's",
+   "title": "It is cold, it is late: речення з it",
    "level": "A1",
-   "summary": "Ви навчитеся виражати належність за допомогою привласнювальних займенників та апострофа з літерою s.",
+   "summary": "Ви навчитеся говорити про погоду, час і відстань.",
    "paragraphs": [
-    "Для вираження того, кому щось належить, в англійській мові ми використовуємо привласнювальні займенники. Кожен займенник відповідає особовому займеннику: I змінюється на my, you на your, he на his, she на her, it на its, we на our та they на their. Ці слова завжди стають перед іменником і не змінюються за числами чи родами.",
-    "Коли ми хочемо назвати власника предмета через ім'я чи іменник, ми додаємо апостроф та літеру s до слова, яке позначає власника. Наприклад, книга Анни буде Anna's book, а машина мого друга буде my friend's car.",
-    "Якщо іменник у множині вже закінчується на літеру s, ми ставимо лише апостроф в кінці слова без додаткової літери s. Наприклад, кімната моїх батьків буде my parents' room."
+    "Українське «Холодно» чи «Пізно» обходиться без підмета й дієслова. Англійське речення мусить мати і те, і те, тому кажуть It is cold, It is late. It тут нічого не означає, воно лише заповнює місце підмета.",
+    "Так говорять про погоду (It's sunny. It's raining), час і дату (It's five o'clock. It's Monday), відстань (It's two miles to the beach).",
+    "Так само будують оцінку дії: It's easy to forget. It's nice to see you. Не плутайте it is і there is: It's cold, але There is a lot of snow."
    ],
    "examples": [
     [
-     "This is my pen.",
-     "Це моя ручка."
+     "It's very windy today.",
+     "Сьогодні дуже вітряно."
     ],
     [
-     "Your car is very fast.",
-     "Ваша машина дуже швидка."
+     "Hurry, it's already half past six!",
+     "Швидше, вже пів на сьому!"
     ],
     [
-     "His name is Tom.",
-     "Його ім'я Том."
+     "It's my birthday tomorrow.",
+     "Завтра мій день народження."
     ],
     [
-     "Her cat is black.",
-     "Її кіт чорний."
+     "How far is it to your village?",
+     "Як далеко до твого села?"
     ],
     [
-     "Our house is big.",
-     "Наш будинок великий."
+     "It's hard to choose.",
+     "Важко вибрати."
     ],
     [
-     "Their children are at school.",
-     "Їхні діти в школі."
-    ],
-    [
-     "This is Anna's book.",
-     "Це книга Анни."
-    ],
-    [
-     "My brother's room is clean.",
-     "Кімната мого брата чиста."
+     "Is it going to be hot in July?",
+     "У липні буде спекотно?"
     ]
    ],
    "exercises": [
     {
-     "instruction": "Поставте потрібний присвійний займенник.",
+     "instruction": "Поставте It is або There is.",
      "items": [
       {
-       "q": "I have a sister. ___ name is Daria.",
-       "a": "Her"
+       "q": "___ Friday today.",
+       "a": "It is"
       },
       {
-       "q": "We live here. This is ___ house.",
-       "a": "our"
+       "q": "___ a café on the corner.",
+       "a": "There is"
       },
       {
-       "q": "Mark has a dog. ___ dog is old.",
-       "a": "His"
+       "q": "___ dark outside.",
+       "a": "It is"
       },
       {
-       "q": "They have two children. ___ children are small.",
-       "a": "Their"
+       "q": "___ ten kilometers to the airport.",
+       "a": "It is"
       },
       {
-       "q": "The cat is eating ___ food.",
-       "a": "its"
+       "q": "___ a message for you.",
+       "a": "There is"
       },
       {
-       "q": "Do you like ___ new job?",
-       "a": "your"
-      },
-      {
-       "q": "I can't find ___ keys.",
-       "a": "my"
+       "q": "___ dangerous to swim here.",
+       "a": "It is"
       }
      ]
     },
     {
-     "instruction": "Скажіть те саме з 's або лише з апострофом.",
+     "instruction": "Виправте помилку.",
      "items": [
       {
-       "q": "the bike of my sister",
-       "a": "my sister's bike"
+       "q": "Is very cold today.",
+       "a": "It is very cold today."
       },
       {
-       "q": "the car of my parents",
-       "a": "my parents' car"
+       "q": "Are three o'clock.",
+       "a": "It is three o'clock."
       },
       {
-       "q": "the phone of Peter",
-       "a": "Peter's phone"
+       "q": "Is important to sleep well.",
+       "a": "It is important to sleep well."
       },
       {
-       "q": "the toys of the children",
-       "a": "the children's toys"
-      },
-      {
-       "q": "the room of the boys",
-       "a": "the boys' room"
-      },
-      {
-       "q": "the name of the teacher",
-       "a": "the teacher's name"
+       "q": "It is a park near my house.",
+       "a": "There is a park near my house."
       }
      ]
     }
    ],
    "ca": {
-    "title": "Els possessius i 's",
-    "summary": "Aprendràs a dir de qui és una cosa amb els possessius i amb 's.",
+    "title": "It is cold, it is late: frases amb it",
+    "summary": "Aprendràs a parlar del temps, de l'hora i de les distàncies.",
     "paragraphs": [
-     "Cada pronom té el seu possessiu: I, my; you, your; he, his; she, her; it, its; we, our; they, their. Van davant del nom, sense article (my car, i no the my car), i no canvien en plural: my cars. Compte amb la tercera persona: es tria segons el posseïdor, no segons la cosa. «El seu cotxe» és his car si és d'ell, her car si és d'ella i their car si és d'ells.",
-     "Quan el posseïdor és un nom, s'hi afegeix un apòstrof i una s, i la cosa posseïda va després, a l'inrevés que en català: Anna's book (el llibre de l'Anna), my friend's car (el cotxe del meu amic).",
-     "Si el nom és un plural que ja acaba en s, només s'hi afegeix l'apòstrof: my parents' room (l'habitació dels meus pares)."
+     "En català «Fa fred» o «És tard» no tenen subjecte. En anglès la frase sempre n'ha de tenir, i per això es diu It is cold, It is late. Aquí it no vol dir res: només ocupa el lloc del subjecte.",
+     "Es fa servir per parlar del temps (It's sunny. It's raining), de l'hora i la data (It's five o'clock. It's Monday) i de les distàncies (It's two miles to the beach). Fixa-t'hi: per a l'hora sempre és it is, també quan en català diem «són les cinc».",
+     "També serveix per valorar una acció: It's easy to forget (és fàcil oblidar-se'n). It's nice to see you. No confonguis it is amb there is: It's cold (fa fred), però There is a lot of snow (hi ha molta neu)."
     ],
     "examples": [
      [
-      "This is my pen.",
-      "Aquest és el meu bolígraf."
+      "It's very windy today.",
+      "Avui fa molt de vent."
      ],
      [
-      "Your car is very fast.",
-      "El teu cotxe és molt ràpid."
+      "Hurry, it's already half past six!",
+      "Afanya't, ja són dos quarts de set!"
      ],
      [
-      "His name is Tom.",
-      "Es diu Tom."
+      "It's my birthday tomorrow.",
+      "Demà és el meu aniversari."
      ],
      [
-      "Her cat is black.",
-      "El seu gat és negre."
+      "How far is it to your village?",
+      "A quina distància és el teu poble?"
      ],
      [
-      "Our house is big.",
-      "La nostra casa és gran."
+      "It's hard to choose.",
+      "És difícil triar."
      ],
      [
-      "Their children are at school.",
-      "Els seus fills són a l'escola."
-     ],
-     [
-      "This is Anna's book.",
-      "Aquest és el llibre de l'Anna."
-     ],
-     [
-      "My brother's room is clean.",
-      "L'habitació del meu germà està neta."
+      "Is it going to be hot in July?",
+      "Farà calor, al juliol?"
      ]
     ],
     "exercises": [
      {
-      "instruction": "Escriu-hi el possessiu que calgui.",
+      "instruction": "Escriu-hi It is o There is.",
       "items": [
        {
-        "q": "I have a sister. ___ name is Daria.",
-        "a": "Her"
+        "q": "___ Friday today.",
+        "a": "It is"
        },
        {
-        "q": "We live here. This is ___ house.",
-        "a": "our"
+        "q": "___ a café on the corner.",
+        "a": "There is"
        },
        {
-        "q": "Mark has a dog. ___ dog is old.",
-        "a": "His"
+        "q": "___ dark outside.",
+        "a": "It is"
        },
        {
-        "q": "They have two children. ___ children are small.",
-        "a": "Their"
+        "q": "___ ten kilometers to the airport.",
+        "a": "It is"
        },
        {
-        "q": "The cat is eating ___ food.",
-        "a": "its"
+        "q": "___ a message for you.",
+        "a": "There is"
        },
        {
-        "q": "Do you like ___ new job?",
-        "a": "your"
-       },
-       {
-        "q": "I can't find ___ keys.",
-        "a": "my"
+        "q": "___ dangerous to swim here.",
+        "a": "It is"
        }
       ]
      },
      {
-      "instruction": "Digues el mateix amb 's o només amb l'apòstrof.",
+      "instruction": "Corregeix l'error.",
       "items": [
        {
-        "q": "the bike of my sister",
-        "a": "my sister's bike"
+        "q": "Is very cold today.",
+        "a": "It is very cold today."
        },
        {
-        "q": "the car of my parents",
-        "a": "my parents' car"
+        "q": "Are three o'clock.",
+        "a": "It is three o'clock."
        },
        {
-        "q": "the phone of Peter",
-        "a": "Peter's phone"
+        "q": "Is important to sleep well.",
+        "a": "It is important to sleep well."
        },
        {
-        "q": "the toys of the children",
-        "a": "the children's toys"
-       },
-       {
-        "q": "the room of the boys",
-        "a": "the boys' room"
-       },
-       {
-        "q": "the name of the teacher",
-        "a": "the teacher's name"
+        "q": "It is a park near my house.",
+        "a": "There is a park near my house."
        }
       ]
      }
     ]
    },
    "es": {
-    "title": "Los posesivos y 's",
-    "summary": "Aprenderás a decir de quién es una cosa con los posesivos y con 's.",
+    "title": "It is cold, it is late: frases con it",
+    "summary": "Aprenderás a hablar del tiempo, de la hora y de las distancias.",
     "paragraphs": [
-     "Cada pronombre tiene su posesivo: I, my; you, your; he, his; she, her; it, its; we, our; they, their. Van delante del nombre y no cambian en plural: my car, my cars. Cuidado con la tercera persona: se elige según el poseedor, no según la cosa. «Su coche» es his car si es de él, her car si es de ella y their car si es de ellos.",
-     "Cuando el poseedor es un nombre, se le añade un apóstrofo y una s, y la cosa poseída va después, al revés que en español: Anna's book (el libro de Anna), my friend's car (el coche de mi amigo).",
-     "Si el nombre es un plural que ya acaba en s, solo se añade el apóstrofo: my parents' room (la habitación de mis padres)."
+     "En español «Hace frío» o «Es tarde» no tienen sujeto. En inglés la frase siempre debe tenerlo, y por eso se dice It is cold, It is late. Aquí it no quiere decir nada: solo ocupa el lugar del sujeto.",
+     "Se usa para hablar del tiempo (It's sunny. It's raining), de la hora y la fecha (It's five o'clock. It's Monday) y de las distancias (It's two miles to the beach). Fíjate: para la hora siempre es it is, también cuando en español decimos «son las cinco».",
+     "También sirve para valorar una acción: It's easy to forget (es fácil olvidarse). It's nice to see you. No confundas it is con there is: It's cold (hace frío), pero There is a lot of snow (hay mucha nieve)."
     ],
     "examples": [
      [
-      "This is my pen.",
-      "Este es mi bolígrafo."
+      "It's very windy today.",
+      "Hoy hace mucho viento."
      ],
      [
-      "Your car is very fast.",
-      "Tu coche es muy rápido."
+      "Hurry, it's already half past six!",
+      "¡Date prisa, ya son las seis y media!"
      ],
      [
-      "His name is Tom.",
-      "Se llama Tom."
+      "It's my birthday tomorrow.",
+      "Mañana es mi cumpleaños."
      ],
      [
-      "Her cat is black.",
-      "Su gato es negro."
+      "How far is it to your village?",
+      "¿A qué distancia está tu pueblo?"
      ],
      [
-      "Our house is big.",
-      "Nuestra casa es grande."
+      "It's hard to choose.",
+      "Es difícil elegir."
      ],
      [
-      "Their children are at school.",
-      "Sus hijos están en la escuela."
-     ],
-     [
-      "This is Anna's book.",
-      "Este es el libro de Anna."
-     ],
-     [
-      "My brother's room is clean.",
-      "La habitación de mi hermano está limpia."
+      "Is it going to be hot in July?",
+      "¿Hará calor en julio?"
      ]
     ],
     "exercises": [
      {
-      "instruction": "Escribe el posesivo que corresponda.",
+      "instruction": "Escribe It is o There is.",
       "items": [
        {
-        "q": "I have a sister. ___ name is Daria.",
-        "a": "Her"
+        "q": "___ Friday today.",
+        "a": "It is"
        },
        {
-        "q": "We live here. This is ___ house.",
-        "a": "our"
+        "q": "___ a café on the corner.",
+        "a": "There is"
        },
        {
-        "q": "Mark has a dog. ___ dog is old.",
-        "a": "His"
+        "q": "___ dark outside.",
+        "a": "It is"
        },
        {
-        "q": "They have two children. ___ children are small.",
-        "a": "Their"
+        "q": "___ ten kilometers to the airport.",
+        "a": "It is"
        },
        {
-        "q": "The cat is eating ___ food.",
-        "a": "its"
+        "q": "___ a message for you.",
+        "a": "There is"
        },
        {
-        "q": "Do you like ___ new job?",
-        "a": "your"
-       },
-       {
-        "q": "I can't find ___ keys.",
-        "a": "my"
+        "q": "___ dangerous to swim here.",
+        "a": "It is"
        }
       ]
      },
      {
-      "instruction": "Di lo mismo con 's o solo con el apóstrofo.",
+      "instruction": "Corrige el error.",
       "items": [
        {
-        "q": "the bike of my sister",
-        "a": "my sister's bike"
+        "q": "Is very cold today.",
+        "a": "It is very cold today."
        },
        {
-        "q": "the car of my parents",
-        "a": "my parents' car"
+        "q": "Are three o'clock.",
+        "a": "It is three o'clock."
        },
        {
-        "q": "the phone of Peter",
-        "a": "Peter's phone"
+        "q": "Is important to sleep well.",
+        "a": "It is important to sleep well."
        },
        {
-        "q": "the toys of the children",
-        "a": "the children's toys"
+        "q": "It is a park near my house.",
+        "a": "There is a park near my house."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Present Simple: I work, she works",
+   "level": "A1",
+   "summary": "Ви навчитеся розповідати про звички та факти.",
+   "paragraphs": [
+    "Present Simple описує те, що буває регулярно або правдиве загалом: I work in a hospital. We live in Odesa. Для I, you, we, they беруть дієслово без змін.",
+    "Після he, she, it або однієї особи чи речі додають -s: She works, Tom lives, the bus stops. Це закінчення легко забути, але воно обов'язкове.",
+    "Після -s, -sh, -ch, -x, -o пишуть -es: watches, goes, does. Приголосна з -y дає -ies: study, studies. Окрема форма в have: he has."
+   ],
+   "table": {
+    "head": [
+     "I / you / we / they",
+     "he / she / it",
+     "Переклад"
+    ],
+    "rows": [
+     [
+      "work",
+      "works",
+      "працювати"
+     ],
+     [
+      "watch",
+      "watches",
+      "дивитися"
+     ],
+     [
+      "go",
+      "goes",
+      "іти, їхати"
+     ],
+     [
+      "study",
+      "studies",
+      "навчатися"
+     ],
+     [
+      "play",
+      "plays",
+      "грати"
+     ],
+     [
+      "have",
+      "has",
+      "мати"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1
+    ]
+   },
+   "examples": [
+    [
+     "I get up at seven.",
+     "Я встаю о сьомій."
+    ],
+    [
+     "My brother speaks three languages.",
+     "Мій брат говорить трьома мовами."
+    ],
+    [
+     "We eat lunch at work.",
+     "Ми обідаємо на роботі."
+    ],
+    [
+     "She has two jobs.",
+     "У неї дві роботи."
+    ],
+    [
+     "The shop closes at eight.",
+     "Магазин зачиняється о восьмій."
+    ],
+    [
+     "Cats sleep a lot.",
+     "Коти багато сплять."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в Present Simple.",
+     "items": [
+      {
+       "q": "He ___ in a bank. (work)",
+       "a": "works"
+      },
+      {
+       "q": "They ___ near the river. (live)",
+       "a": "live"
+      },
+      {
+       "q": "Kate ___ her teeth twice a day. (brush)",
+       "a": "brushes"
+      },
+      {
+       "q": "My son ___ chemistry. (study)",
+       "a": "studies"
+      },
+      {
+       "q": "I ___ coffee every morning. (drink)",
+       "a": "drink"
+      },
+      {
+       "q": "Our cat ___ on my bed. (sleep)",
+       "a": "sleeps"
+      },
+      {
+       "q": "She ___ to school by bus. (go)",
+       "a": "goes"
+      },
+      {
+       "q": "Dad ___ a big car. (have)",
+       "a": "has"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "She like tea.",
+       "a": "She likes tea."
+      },
+      {
+       "q": "My parents lives in Lviv.",
+       "a": "My parents live in Lviv."
+      },
+      {
+       "q": "He haves a dog.",
+       "a": "He has a dog."
+      },
+      {
+       "q": "Tom watchs TV every night.",
+       "a": "Tom watches TV every night."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "El Present Simple: I work, she works",
+    "summary": "Aprendràs a parlar de costums i de fets.",
+    "paragraphs": [
+     "El Present Simple descriu el que passa regularment o el que és cert en general: I work in a hospital. We live in Odesa. Amb I, you, we, they el verb no canvia, i per això el subjecte és imprescindible.",
+     "Després de he, she, it o d'una sola persona o cosa s'hi afegeix -s: She works, Tom lives, the bus stops. És una terminació fàcil d'oblidar, però obligatòria.",
+     "Després de -s, -sh, -ch, -x, -o s'escriu -es: watches, goes, does. Una consonant amb -y fa -ies: study, studies. Have té una forma pròpia: he has."
+    ],
+    "table": {
+     "head": [
+      "I / you / we / they",
+      "he / she / it",
+      "Traducció"
+     ],
+     "rows": [
+      [
+       "work",
+       "works",
+       "treballar"
+      ],
+      [
+       "watch",
+       "watches",
+       "mirar"
+      ],
+      [
+       "go",
+       "goes",
+       "anar"
+      ],
+      [
+       "study",
+       "studies",
+       "estudiar"
+      ],
+      [
+       "play",
+       "plays",
+       "jugar"
+      ],
+      [
+       "have",
+       "has",
+       "tenir"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I get up at seven.",
+      "Em llevo a les set."
+     ],
+     [
+      "My brother speaks three languages.",
+      "El meu germà parla tres llengües."
+     ],
+     [
+      "We eat lunch at work.",
+      "Dinem a la feina."
+     ],
+     [
+      "She has two jobs.",
+      "Té dues feines."
+     ],
+     [
+      "The shop closes at eight.",
+      "La botiga tanca a les vuit."
+     ],
+     [
+      "Cats sleep a lot.",
+      "Els gats dormen molt."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb en Present Simple.",
+      "items": [
+       {
+        "q": "He ___ in a bank. (work)",
+        "a": "works"
        },
        {
-        "q": "the room of the boys",
-        "a": "the boys' room"
+        "q": "They ___ near the river. (live)",
+        "a": "live"
        },
        {
-        "q": "the name of the teacher",
-        "a": "the teacher's name"
+        "q": "Kate ___ her teeth twice a day. (brush)",
+        "a": "brushes"
+       },
+       {
+        "q": "My son ___ chemistry. (study)",
+        "a": "studies"
+       },
+       {
+        "q": "I ___ coffee every morning. (drink)",
+        "a": "drink"
+       },
+       {
+        "q": "Our cat ___ on my bed. (sleep)",
+        "a": "sleeps"
+       },
+       {
+        "q": "She ___ to school by bus. (go)",
+        "a": "goes"
+       },
+       {
+        "q": "Dad ___ a big car. (have)",
+        "a": "has"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "She like tea.",
+        "a": "She likes tea."
+       },
+       {
+        "q": "My parents lives in Lviv.",
+        "a": "My parents live in Lviv."
+       },
+       {
+        "q": "He haves a dog.",
+        "a": "He has a dog."
+       },
+       {
+        "q": "Tom watchs TV every night.",
+        "a": "Tom watches TV every night."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "El Present Simple: I work, she works",
+    "summary": "Aprenderás a hablar de costumbres y de hechos.",
+    "paragraphs": [
+     "El Present Simple describe lo que ocurre con regularidad o lo que es cierto en general: I work in a hospital. We live in Odesa. Con I, you, we, they el verbo no cambia, y por eso el sujeto es imprescindible.",
+     "Detrás de he, she, it o de una sola persona o cosa se añade -s: She works, Tom lives, the bus stops. Es una terminación fácil de olvidar, pero obligatoria.",
+     "Detrás de -s, -sh, -ch, -x, -o se escribe -es: watches, goes, does. Una consonante con -y da -ies: study, studies. Have tiene una forma propia: he has."
+    ],
+    "table": {
+     "head": [
+      "I / you / we / they",
+      "he / she / it",
+      "Traducción"
+     ],
+     "rows": [
+      [
+       "work",
+       "works",
+       "trabajar"
+      ],
+      [
+       "watch",
+       "watches",
+       "mirar, ver"
+      ],
+      [
+       "go",
+       "goes",
+       "ir"
+      ],
+      [
+       "study",
+       "studies",
+       "estudiar"
+      ],
+      [
+       "play",
+       "plays",
+       "jugar"
+      ],
+      [
+       "have",
+       "has",
+       "tener"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I get up at seven.",
+      "Me levanto a las siete."
+     ],
+     [
+      "My brother speaks three languages.",
+      "Mi hermano habla tres idiomas."
+     ],
+     [
+      "We eat lunch at work.",
+      "Comemos en el trabajo."
+     ],
+     [
+      "She has two jobs.",
+      "Tiene dos trabajos."
+     ],
+     [
+      "The shop closes at eight.",
+      "La tienda cierra a las ocho."
+     ],
+     [
+      "Cats sleep a lot.",
+      "Los gatos duermen mucho."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo en Present Simple.",
+      "items": [
+       {
+        "q": "He ___ in a bank. (work)",
+        "a": "works"
+       },
+       {
+        "q": "They ___ near the river. (live)",
+        "a": "live"
+       },
+       {
+        "q": "Kate ___ her teeth twice a day. (brush)",
+        "a": "brushes"
+       },
+       {
+        "q": "My son ___ chemistry. (study)",
+        "a": "studies"
+       },
+       {
+        "q": "I ___ coffee every morning. (drink)",
+        "a": "drink"
+       },
+       {
+        "q": "Our cat ___ on my bed. (sleep)",
+        "a": "sleeps"
+       },
+       {
+        "q": "She ___ to school by bus. (go)",
+        "a": "goes"
+       },
+       {
+        "q": "Dad ___ a big car. (have)",
+        "a": "has"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "She like tea.",
+        "a": "She likes tea."
+       },
+       {
+        "q": "My parents lives in Lviv.",
+        "a": "My parents live in Lviv."
+       },
+       {
+        "q": "He haves a dog.",
+        "a": "He has a dog."
+       },
+       {
+        "q": "Tom watchs TV every night.",
+        "a": "Tom watches TV every night."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Заперечення: don't і doesn't",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, чого ви не робите або не любите.",
+   "paragraphs": [
+    "Українською досить «не» перед дієсловом. Англійською в Present Simple потрібне ще й допоміжне do: I do not smoke, зазвичай скорочено I don't smoke.",
+    "Після he, she, it беруть does: She doesn't smoke. Закінчення -s переходить до does, тому основне дієслово лишається без нього: He doesn't work, а не He doesn't works.",
+    "Be обходиться без do: I'm not ready. В одному реченні заперечення лише одне: I don't know anything або I know nothing, хоча українською їх два (я нічого не знаю)."
+   ],
+   "table": {
+    "head": [
+     "Підмет",
+     "Заперечення"
+    ],
+    "rows": [
+     [
+      "I / you / we / they",
+      "don't eat meat"
+     ],
+     [
+      "he / she / it",
+      "doesn't eat meat"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1
+    ]
+   },
+   "examples": [
+    [
+     "I don't like onions.",
+     "Я не люблю цибулю."
+    ],
+    [
+     "He doesn't drive.",
+     "Він не водить машину."
+    ],
+    [
+     "We don't have a TV.",
+     "У нас немає телевізора."
+    ],
+    [
+     "This key doesn't work.",
+     "Цей ключ не підходить."
+    ],
+    [
+     "They don't eat breakfast.",
+     "Вони не снідають."
+    ],
+    [
+     "It doesn't matter.",
+     "Це неважливо."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Зробіть заперечення.",
+     "items": [
+      {
+       "q": "I play golf.",
+       "a": "I don't play golf."
+      },
+      {
+       "q": "She eats fish.",
+       "a": "She doesn't eat fish."
+      },
+      {
+       "q": "They live here.",
+       "a": "They don't live here."
+      },
+      {
+       "q": "He has a bike.",
+       "a": "He doesn't have a bike."
+      },
+      {
+       "q": "We know him.",
+       "a": "We don't know him."
+      },
+      {
+       "q": "It works.",
+       "a": "It doesn't work."
+      },
+      {
+       "q": "I am hungry.",
+       "a": "I'm not hungry."
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I not like milk.",
+       "a": "I don't like milk."
+      },
+      {
+       "q": "She doesn't speaks English.",
+       "a": "She doesn't speak English."
+      },
+      {
+       "q": "He don't work here.",
+       "a": "He doesn't work here."
+      },
+      {
+       "q": "I don't know nothing.",
+       "a": "I don't know anything. / I know nothing."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "La negació: don't i doesn't",
+    "summary": "Aprendràs a dir què no fas o què no t'agrada.",
+    "paragraphs": [
+     "En català n'hi ha prou amb «no» davant del verb. En anglès, en Present Simple, cal a més l'auxiliar do: I do not smoke, normalment contret, I don't smoke.",
+     "Amb he, she, it es fa servir does: She doesn't smoke. La -s passa a does, i per això el verb principal queda sense: He doesn't work, i no He doesn't works.",
+     "Be no necessita do: I'm not ready. A la frase només hi ha una negació: I don't know anything o bé I know nothing, encara que en català en posem dues (no sé res, no ve ningú)."
+    ],
+    "table": {
+     "head": [
+      "Subjecte",
+      "Negació"
+     ]
+    },
+    "examples": [
+     [
+      "I don't like onions.",
+      "No m'agrada la ceba."
+     ],
+     [
+      "He doesn't drive.",
+      "No condueix."
+     ],
+     [
+      "We don't have a TV.",
+      "No tenim televisor."
+     ],
+     [
+      "This key doesn't work.",
+      "Aquesta clau no funciona."
+     ],
+     [
+      "They don't eat breakfast.",
+      "No esmorzen."
+     ],
+     [
+      "It doesn't matter.",
+      "No té importància."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Fes la negació.",
+      "items": [
+       {
+        "q": "I play golf.",
+        "a": "I don't play golf."
+       },
+       {
+        "q": "She eats fish.",
+        "a": "She doesn't eat fish."
+       },
+       {
+        "q": "They live here.",
+        "a": "They don't live here."
+       },
+       {
+        "q": "He has a bike.",
+        "a": "He doesn't have a bike."
+       },
+       {
+        "q": "We know him.",
+        "a": "We don't know him."
+       },
+       {
+        "q": "It works.",
+        "a": "It doesn't work."
+       },
+       {
+        "q": "I am hungry.",
+        "a": "I'm not hungry."
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I not like milk.",
+        "a": "I don't like milk."
+       },
+       {
+        "q": "She doesn't speaks English.",
+        "a": "She doesn't speak English."
+       },
+       {
+        "q": "He don't work here.",
+        "a": "He doesn't work here."
+       },
+       {
+        "q": "I don't know nothing.",
+        "a": "I don't know anything. / I know nothing."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "La negación: don't y doesn't",
+    "summary": "Aprenderás a decir qué no haces o qué no te gusta.",
+    "paragraphs": [
+     "En español basta con «no» delante del verbo. En inglés, en Present Simple, hace falta además el auxiliar do: I do not smoke, normalmente contraído, I don't smoke.",
+     "Con he, she, it se usa does: She doesn't smoke. La -s pasa a does, y por eso el verbo principal queda sin ella: He doesn't work, y no He doesn't works.",
+     "Be no necesita do: I'm not ready. En la frase solo hay una negación: I don't know anything o bien I know nothing, aunque en español pongamos dos (no sé nada, no viene nadie)."
+    ],
+    "table": {
+     "head": [
+      "Sujeto",
+      "Negación"
+     ]
+    },
+    "examples": [
+     [
+      "I don't like onions.",
+      "No me gusta la cebolla."
+     ],
+     [
+      "He doesn't drive.",
+      "No conduce."
+     ],
+     [
+      "We don't have a TV.",
+      "No tenemos televisor."
+     ],
+     [
+      "This key doesn't work.",
+      "Esta llave no funciona."
+     ],
+     [
+      "They don't eat breakfast.",
+      "No desayunan."
+     ],
+     [
+      "It doesn't matter.",
+      "No tiene importancia."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Haz la negación.",
+      "items": [
+       {
+        "q": "I play golf.",
+        "a": "I don't play golf."
+       },
+       {
+        "q": "She eats fish.",
+        "a": "She doesn't eat fish."
+       },
+       {
+        "q": "They live here.",
+        "a": "They don't live here."
+       },
+       {
+        "q": "He has a bike.",
+        "a": "He doesn't have a bike."
+       },
+       {
+        "q": "We know him.",
+        "a": "We don't know him."
+       },
+       {
+        "q": "It works.",
+        "a": "It doesn't work."
+       },
+       {
+        "q": "I am hungry.",
+        "a": "I'm not hungry."
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I not like milk.",
+        "a": "I don't like milk."
+       },
+       {
+        "q": "She doesn't speaks English.",
+        "a": "She doesn't speak English."
+       },
+       {
+        "q": "He don't work here.",
+        "a": "He doesn't work here."
+       },
+       {
+        "q": "I don't know nothing.",
+        "a": "I don't know anything. / I know nothing."
        }
       ]
      }
@@ -1984,6 +4288,3469 @@
        {
         "q": "He is at home.",
         "a": "Is he at home?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Питальні слова: who, what, where, when, why, how",
+   "level": "A1",
+   "summary": "Ви навчитеся ставити запитання з питальним словом.",
+   "paragraphs": [
+    "Питальне слово стоїть на самому початку, а далі порядок такий, як у звичайному запитанні: Where do you live? When does it start? Why are you sad?",
+    "What означає «що» і «який»: What is this? What color is it? Which кажуть, коли вибір обмежений: Which bus goes to the center, the 5 or the 7? Whose означає «чий».",
+    "How поєднується з іншими словами: how old (скільки років), how much і how many (скільки), how often (як часто), how long (як довго). Прийменник зазвичай іде в кінець: Where are you from? Who are you talking to?"
+   ],
+   "table": {
+    "head": [
+     "Слово",
+     "Переклад",
+     "Приклад"
+    ],
+    "rows": [
+     [
+      "who",
+      "хто",
+      "Who is that girl?"
+     ],
+     [
+      "what",
+      "що, який",
+      "What do you want?"
+     ],
+     [
+      "where",
+      "де, куди",
+      "Where are my glasses?"
+     ],
+     [
+      "when",
+      "коли",
+      "When do you finish?"
+     ],
+     [
+      "why",
+      "чому",
+      "Why is she angry?"
+     ],
+     [
+      "how",
+      "як",
+      "How do you spell it?"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "Where does your sister work?",
+     "Де працює твоя сестра?"
+    ],
+    [
+     "What does this word mean?",
+     "Що означає це слово?"
+    ],
+    [
+     "How old is your son?",
+     "Скільки років твоєму синові?"
+    ],
+    [
+     "Why do you study English?",
+     "Чому ти вивчаєш англійську?"
+    ],
+    [
+     "Which jacket do you prefer, the green or the gray?",
+     "Яка куртка тобі більше подобається, зелена чи сіра?"
+    ],
+    [
+     "Where are you from?",
+     "Звідки ви?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте питальне слово.",
+     "items": [
+      {
+       "q": "___ is your name? My name is Sofia.",
+       "a": "What"
+      },
+      {
+       "q": "___ do you live? In Madrid.",
+       "a": "Where"
+      },
+      {
+       "q": "___ is that man? He's my boss.",
+       "a": "Who"
+      },
+      {
+       "q": "___ does the film start? At nine.",
+       "a": "When"
+      },
+      {
+       "q": "___ are you late? Because the bus didn't come.",
+       "a": "Why"
+      },
+      {
+       "q": "___ are you? I'm fine, thanks.",
+       "a": "How"
+      },
+      {
+       "q": "___ old are you? I'm thirty.",
+       "a": "How"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте запитання до слів у дужках.",
+     "items": [
+      {
+       "q": "They live (in Rome).",
+       "a": "Where do they live?"
+      },
+      {
+       "q": "She gets up (at six).",
+       "a": "When does she get up? / What time does she get up?"
+      },
+      {
+       "q": "He is (at home).",
+       "a": "Where is he?"
+      },
+      {
+       "q": "You need (a pen).",
+       "a": "What do you need?"
+      },
+      {
+       "q": "The tickets cost (20 euros).",
+       "a": "How much do the tickets cost?"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Els interrogatius: who, what, where, when, why, how",
+    "summary": "Aprendràs a fer preguntes amb un interrogatiu.",
+    "paragraphs": [
+     "L'interrogatiu va al principi, i després l'ordre és el d'una pregunta normal: Where do you live? When does it start? Why are you sad? No t'oblidis de do o does: Where do you live?, i no Where you live?",
+     "What vol dir «què» i «quin»: What is this? What color is it? Which es fa servir quan hi ha poques opcions: Which bus goes to the center, the 5 or the 7? Whose vol dir «de qui».",
+     "How es combina amb altres paraules: how old (quants anys), how much i how many (quant, quants), how often (cada quan), how long (quant de temps). La preposició sol anar al final, no al principi com en català: Where are you from? (d'on ets?). Who are you talking to? (amb qui parles?)."
+    ],
+    "table": {
+     "head": [
+      "Paraula",
+      "Traducció",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "who",
+       "qui",
+       "Who is that girl?"
+      ],
+      [
+       "what",
+       "què, quin",
+       "What do you want?"
+      ],
+      [
+       "where",
+       "on",
+       "Where are my glasses?"
+      ],
+      [
+       "when",
+       "quan",
+       "When do you finish?"
+      ],
+      [
+       "why",
+       "per què",
+       "Why is she angry?"
+      ],
+      [
+       "how",
+       "com",
+       "How do you spell it?"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Where does your sister work?",
+      "On treballa la teva germana?"
+     ],
+     [
+      "What does this word mean?",
+      "Què vol dir aquesta paraula?"
+     ],
+     [
+      "How old is your son?",
+      "Quants anys té el teu fill?"
+     ],
+     [
+      "Why do you study English?",
+      "Per què estudies anglès?"
+     ],
+     [
+      "Which jacket do you prefer, the green or the gray?",
+      "Quina jaqueta prefereixes, la verda o la grisa?"
+     ],
+     [
+      "Where are you from?",
+      "D'on ets?"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi l'interrogatiu.",
+      "items": [
+       {
+        "q": "___ is your name? My name is Sofia.",
+        "a": "What"
+       },
+       {
+        "q": "___ do you live? In Madrid.",
+        "a": "Where"
+       },
+       {
+        "q": "___ is that man? He's my boss.",
+        "a": "Who"
+       },
+       {
+        "q": "___ does the film start? At nine.",
+        "a": "When"
+       },
+       {
+        "q": "___ are you late? Because the bus didn't come.",
+        "a": "Why"
+       },
+       {
+        "q": "___ are you? I'm fine, thanks.",
+        "a": "How"
+       },
+       {
+        "q": "___ old are you? I'm thirty.",
+        "a": "How"
+       }
+      ]
+     },
+     {
+      "instruction": "Fes la pregunta que correspon a les paraules entre parèntesis.",
+      "items": [
+       {
+        "q": "They live (in Rome).",
+        "a": "Where do they live?"
+       },
+       {
+        "q": "She gets up (at six).",
+        "a": "When does she get up? / What time does she get up?"
+       },
+       {
+        "q": "He is (at home).",
+        "a": "Where is he?"
+       },
+       {
+        "q": "You need (a pen).",
+        "a": "What do you need?"
+       },
+       {
+        "q": "The tickets cost (20 euros).",
+        "a": "How much do the tickets cost?"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Los interrogativos: who, what, where, when, why, how",
+    "summary": "Aprenderás a hacer preguntas con un interrogativo.",
+    "paragraphs": [
+     "El interrogativo va al principio, y después el orden es el de una pregunta normal: Where do you live? When does it start? Why are you sad? No te olvides de do o does: Where do you live?, y no Where you live?",
+     "What quiere decir «qué» y «cuál»: What is this? What color is it? Which se usa cuando hay pocas opciones: Which bus goes to the center, the 5 or the 7? Whose quiere decir «de quién».",
+     "How se combina con otras palabras: how old (cuántos años), how much y how many (cuánto, cuántos), how often (cada cuánto), how long (cuánto tiempo). La preposición suele ir al final, no al principio como en español: Where are you from? (¿de dónde eres?). Who are you talking to? (¿con quién hablas?)."
+    ],
+    "table": {
+     "head": [
+      "Palabra",
+      "Traducción",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "who",
+       "quién",
+       "Who is that girl?"
+      ],
+      [
+       "what",
+       "qué, cuál",
+       "What do you want?"
+      ],
+      [
+       "where",
+       "dónde, adónde",
+       "Where are my glasses?"
+      ],
+      [
+       "when",
+       "cuándo",
+       "When do you finish?"
+      ],
+      [
+       "why",
+       "por qué",
+       "Why is she angry?"
+      ],
+      [
+       "how",
+       "cómo",
+       "How do you spell it?"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Where does your sister work?",
+      "¿Dónde trabaja tu hermana?"
+     ],
+     [
+      "What does this word mean?",
+      "¿Qué significa esta palabra?"
+     ],
+     [
+      "How old is your son?",
+      "¿Cuántos años tiene tu hijo?"
+     ],
+     [
+      "Why do you study English?",
+      "¿Por qué estudias inglés?"
+     ],
+     [
+      "Which jacket do you prefer, the green or the gray?",
+      "¿Qué chaqueta prefieres, la verde o la gris?"
+     ],
+     [
+      "Where are you from?",
+      "¿De dónde eres?"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el interrogativo.",
+      "items": [
+       {
+        "q": "___ is your name? My name is Sofia.",
+        "a": "What"
+       },
+       {
+        "q": "___ do you live? In Madrid.",
+        "a": "Where"
+       },
+       {
+        "q": "___ is that man? He's my boss.",
+        "a": "Who"
+       },
+       {
+        "q": "___ does the film start? At nine.",
+        "a": "When"
+       },
+       {
+        "q": "___ are you late? Because the bus didn't come.",
+        "a": "Why"
+       },
+       {
+        "q": "___ are you? I'm fine, thanks.",
+        "a": "How"
+       },
+       {
+        "q": "___ old are you? I'm thirty.",
+        "a": "How"
+       }
+      ]
+     },
+     {
+      "instruction": "Haz la pregunta que corresponde a las palabras entre paréntesis.",
+      "items": [
+       {
+        "q": "They live (in Rome).",
+        "a": "Where do they live?"
+       },
+       {
+        "q": "She gets up (at six).",
+        "a": "When does she get up? / What time does she get up?"
+       },
+       {
+        "q": "He is (at home).",
+        "a": "Where is he?"
+       },
+       {
+        "q": "You need (a pen).",
+        "a": "What do you need?"
+       },
+       {
+        "q": "The tickets cost (20 euros).",
+        "a": "How much do the tickets cost?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Як часто: always, usually, often, never",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, як часто щось буває, і ставити ці слова на місце.",
+   "paragraphs": [
+    "Always (завжди), usually (зазвичай), often (часто), sometimes (іноді), rarely (рідко), never (ніколи) стоять перед основним дієсловом: I always walk to work. Після he, she дієслово все одно має -s: She often reads.",
+    "Після be ці слова стоять за дієсловом: He is never late. У запитанні вони йдуть після підмета: Do you often cook?",
+    "Never вже містить заперечення, тому не додавайте don't: I never drink coffee. А вислови з кількома словами ставлять у кінці: once a week (раз на тиждень), twice a year (двічі на рік), every day (щодня)."
+   ],
+   "examples": [
+    [
+     "I usually have tea in the evening.",
+     "Увечері я зазвичай п'ю чай."
+    ],
+    [
+     "She is always busy on Mondays.",
+     "По понеділках вона завжди зайнята."
+    ],
+    [
+     "We never eat in front of the TV.",
+     "Ми ніколи не їмо перед телевізором."
+    ],
+    [
+     "Do you often work at home?",
+     "Ти часто працюєш удома?"
+    ],
+    [
+     "He sometimes forgets my name.",
+     "Він іноді забуває моє ім'я."
+    ],
+    [
+     "I call my grandmother twice a week.",
+     "Я телефоную бабусі двічі на тиждень."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Вставте слово з дужок на місце.",
+     "items": [
+      {
+       "q": "I go to bed late. (often)",
+       "a": "I often go to bed late."
+      },
+      {
+       "q": "He is tired. (always)",
+       "a": "He is always tired."
+      },
+      {
+       "q": "They eat meat. (never)",
+       "a": "They never eat meat."
+      },
+      {
+       "q": "Do you work on Sundays? (usually)",
+       "a": "Do you usually work on Sundays?"
+      },
+      {
+       "q": "The bus is full. (sometimes)",
+       "a": "The bus is sometimes full."
+      },
+      {
+       "q": "My aunt visits us. (rarely)",
+       "a": "My aunt rarely visits us."
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I don't never smoke.",
+       "a": "I never smoke."
+      },
+      {
+       "q": "She always is late.",
+       "a": "She is always late."
+      },
+      {
+       "q": "He goes always home by bus.",
+       "a": "He always goes home by bus."
+      },
+      {
+       "q": "I every day read.",
+       "a": "I read every day."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Amb quina freqüència: always, usually, often, never",
+    "summary": "Aprendràs a dir cada quan passa una cosa i on van aquestes paraules.",
+    "paragraphs": [
+     "Always (sempre), usually (normalment), often (sovint), sometimes (de vegades), rarely (poques vegades), never (mai) van davant del verb principal: I always walk to work. Amb he i she el verb manté la -s: She often reads.",
+     "Amb be, en canvi, van darrere: He is never late. En una pregunta van després del subjecte: Do you often cook?",
+     "Never ja és negatiu, de manera que no s'hi afegeix don't: I never drink coffee (no prenc mai cafè). Les expressions de més d'una paraula van al final: once a week (un cop per setmana), twice a year (dues vegades l'any), every day (cada dia)."
+    ],
+    "examples": [
+     [
+      "I usually have tea in the evening.",
+      "Al vespre normalment prenc te."
+     ],
+     [
+      "She is always busy on Mondays.",
+      "Els dilluns sempre està ocupada."
+     ],
+     [
+      "We never eat in front of the TV.",
+      "No mengem mai davant de la tele."
+     ],
+     [
+      "Do you often work at home?",
+      "Treballes sovint a casa?"
+     ],
+     [
+      "He sometimes forgets my name.",
+      "De vegades s'oblida del meu nom."
+     ],
+     [
+      "I call my grandmother twice a week.",
+      "Truco a la meva àvia dues vegades per setmana."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Posa la paraula entre parèntesis al seu lloc.",
+      "items": [
+       {
+        "q": "I go to bed late. (often)",
+        "a": "I often go to bed late."
+       },
+       {
+        "q": "He is tired. (always)",
+        "a": "He is always tired."
+       },
+       {
+        "q": "They eat meat. (never)",
+        "a": "They never eat meat."
+       },
+       {
+        "q": "Do you work on Sundays? (usually)",
+        "a": "Do you usually work on Sundays?"
+       },
+       {
+        "q": "The bus is full. (sometimes)",
+        "a": "The bus is sometimes full."
+       },
+       {
+        "q": "My aunt visits us. (rarely)",
+        "a": "My aunt rarely visits us."
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I don't never smoke.",
+        "a": "I never smoke."
+       },
+       {
+        "q": "She always is late.",
+        "a": "She is always late."
+       },
+       {
+        "q": "He goes always home by bus.",
+        "a": "He always goes home by bus."
+       },
+       {
+        "q": "I every day read.",
+        "a": "I read every day."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Con qué frecuencia: always, usually, often, never",
+    "summary": "Aprenderás a decir cada cuánto ocurre algo y dónde van estas palabras.",
+    "paragraphs": [
+     "Always (siempre), usually (normalmente), often (a menudo), sometimes (a veces), rarely (pocas veces), never (nunca) van delante del verbo principal: I always walk to work. Con he y she el verbo mantiene la -s: She often reads.",
+     "Con be, en cambio, van detrás: He is never late. En una pregunta van después del sujeto: Do you often cook?",
+     "Never ya es negativo, así que no se añade don't: I never drink coffee (no tomo nunca café). Las expresiones de más de una palabra van al final: once a week (una vez por semana), twice a year (dos veces al año), every day (todos los días)."
+    ],
+    "examples": [
+     [
+      "I usually have tea in the evening.",
+      "Por la noche normalmente tomo té."
+     ],
+     [
+      "She is always busy on Mondays.",
+      "Los lunes siempre está ocupada."
+     ],
+     [
+      "We never eat in front of the TV.",
+      "Nunca comemos delante de la tele."
+     ],
+     [
+      "Do you often work at home?",
+      "¿Trabajas a menudo en casa?"
+     ],
+     [
+      "He sometimes forgets my name.",
+      "A veces se olvida de mi nombre."
+     ],
+     [
+      "I call my grandmother twice a week.",
+      "Llamo a mi abuela dos veces por semana."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Pon la palabra entre paréntesis en su sitio.",
+      "items": [
+       {
+        "q": "I go to bed late. (often)",
+        "a": "I often go to bed late."
+       },
+       {
+        "q": "He is tired. (always)",
+        "a": "He is always tired."
+       },
+       {
+        "q": "They eat meat. (never)",
+        "a": "They never eat meat."
+       },
+       {
+        "q": "Do you work on Sundays? (usually)",
+        "a": "Do you usually work on Sundays?"
+       },
+       {
+        "q": "The bus is full. (sometimes)",
+        "a": "The bus is sometimes full."
+       },
+       {
+        "q": "My aunt visits us. (rarely)",
+        "a": "My aunt rarely visits us."
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I don't never smoke.",
+        "a": "I never smoke."
+       },
+       {
+        "q": "She always is late.",
+        "a": "She is always late."
+       },
+       {
+        "q": "He goes always home by bus.",
+        "a": "He always goes home by bus."
+       },
+       {
+        "q": "I every day read.",
+        "a": "I read every day."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Have і have got: у мене є",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, що у вас є, а чого немає.",
+   "paragraphs": [
+    "Українське «у мене є» англійською будують інакше: I have a car, дослівно «я маю машину». Після he, she, it форма has: She has a car.",
+    "Заперечення й запитання роблять з do: I don't have a car. Does she have a car? Після does стоїть have, а не has.",
+    "У розмові, особливо британській, кажуть також have got з тим самим значенням: I've got a cat. Тут do не потрібне: I haven't got a cat. Have you got a cat? У минулому кажуть просто had.",
+    "Have входить у сталі вислови: have breakfast (снідати), have a shower (приймати душ), have a good time (гарно проводити час). У них have got не вживають."
+   ],
+   "table": {
+    "head": [
+     "Тип речення",
+     "have",
+     "have got"
+    ],
+    "rows": [
+     [
+      "Ствердження",
+      "She has a key.",
+      "She's got a key."
+     ],
+     [
+      "Заперечення",
+      "She doesn't have a key.",
+      "She hasn't got a key."
+     ],
+     [
+      "Питання",
+      "Does she have a key?",
+      "Has she got a key?"
+     ]
+    ],
+    "lang_columns": [
+     1,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "I have two sisters.",
+     "У мене дві сестри."
+    ],
+    [
+     "He has blue eyes.",
+     "У нього блакитні очі."
+    ],
+    [
+     "Do you have a minute?",
+     "Маєш хвилинку?"
+    ],
+    [
+     "We haven't got any bread.",
+     "У нас немає хліба."
+    ],
+    [
+     "My flat doesn't have a balcony.",
+     "У моїй квартирі немає балкона."
+    ],
+    [
+     "They have dinner at eight.",
+     "Вони вечеряють о восьмій."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте have, has, don't have або doesn't have.",
+     "items": [
+      {
+       "q": "My house ___ three bedrooms.",
+       "a": "has"
+      },
+      {
+       "q": "I can't call you. I ___ your number.",
+       "a": "don't have"
+      },
+      {
+       "q": "We ___ two children, a boy and a girl.",
+       "a": "have"
+      },
+      {
+       "q": "She can't open the door. She ___ a key.",
+       "a": "doesn't have"
+      },
+      {
+       "q": "A week ___ seven days.",
+       "a": "has"
+      }
+     ]
+    },
+    {
+     "instruction": "Скажіть те саме з have got.",
+     "items": [
+      {
+       "q": "I have a cold.",
+       "a": "I've got a cold."
+      },
+      {
+       "q": "He has a new bike.",
+       "a": "He's got a new bike."
+      },
+      {
+       "q": "Do you have a pen?",
+       "a": "Have you got a pen?"
+      },
+      {
+       "q": "We don't have a garden.",
+       "a": "We haven't got a garden."
+      },
+      {
+       "q": "Does she have a job?",
+       "a": "Has she got a job?"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Have i have got: tinc",
+    "summary": "Aprendràs a dir què tens i què no tens.",
+    "paragraphs": [
+     "Have vol dir «tenir» quan parlem de possessió: I have a car. Amb he, she, it la forma és has: She has a car.",
+     "La negació i la pregunta es fan amb do: I don't have a car. Does she have a car? Després de does hi va have, i no has.",
+     "En la conversa, sobretot la britànica, també es diu have got amb el mateix significat: I've got a cat. Aquí no cal do: I haven't got a cat. Have you got a cat? En passat es diu simplement had.",
+     "Have forma part de moltes expressions: have breakfast (esmorzar), have a shower (dutxar-se), have a good time (passar-ho bé). En aquestes no es fa servir have got. I compte: l'edat, la gana i el fred van amb be, no amb have: I'm twenty, I'm hungry, I'm cold."
+    ],
+    "table": {
+     "head": [
+      "Tipus de frase",
+      "have",
+      "have got"
+     ],
+     "rows": [
+      [
+       "Afirmació",
+       "She has a key.",
+       "She's got a key."
+      ],
+      [
+       "Negació",
+       "She doesn't have a key.",
+       "She hasn't got a key."
+      ],
+      [
+       "Pregunta",
+       "Does she have a key?",
+       "Has she got a key?"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I have two sisters.",
+      "Tinc dues germanes."
+     ],
+     [
+      "He has blue eyes.",
+      "Té els ulls blaus."
+     ],
+     [
+      "Do you have a minute?",
+      "Tens un minut?"
+     ],
+     [
+      "We haven't got any bread.",
+      "No tenim pa."
+     ],
+     [
+      "My flat doesn't have a balcony.",
+      "El meu pis no té balcó."
+     ],
+     [
+      "They have dinner at eight.",
+      "Sopen a les vuit."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi have, has, don't have o doesn't have.",
+      "items": [
+       {
+        "q": "My house ___ three bedrooms.",
+        "a": "has"
+       },
+       {
+        "q": "I can't call you. I ___ your number.",
+        "a": "don't have"
+       },
+       {
+        "q": "We ___ two children, a boy and a girl.",
+        "a": "have"
+       },
+       {
+        "q": "She can't open the door. She ___ a key.",
+        "a": "doesn't have"
+       },
+       {
+        "q": "A week ___ seven days.",
+        "a": "has"
+       }
+      ]
+     },
+     {
+      "instruction": "Digues el mateix amb have got.",
+      "items": [
+       {
+        "q": "I have a cold.",
+        "a": "I've got a cold."
+       },
+       {
+        "q": "He has a new bike.",
+        "a": "He's got a new bike."
+       },
+       {
+        "q": "Do you have a pen?",
+        "a": "Have you got a pen?"
+       },
+       {
+        "q": "We don't have a garden.",
+        "a": "We haven't got a garden."
+       },
+       {
+        "q": "Does she have a job?",
+        "a": "Has she got a job?"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Have y have got: tengo",
+    "summary": "Aprenderás a decir qué tienes y qué no tienes.",
+    "paragraphs": [
+     "Have quiere decir «tener» cuando hablamos de posesión: I have a car. Con he, she, it la forma es has: She has a car.",
+     "La negación y la pregunta se hacen con do: I don't have a car. Does she have a car? Detrás de does va have, y no has.",
+     "En la conversación, sobre todo la británica, también se dice have got con el mismo significado: I've got a cat. Aquí no hace falta do: I haven't got a cat. Have you got a cat? En pasado se dice simplemente had.",
+     "Have forma parte de muchas expresiones: have breakfast (desayunar), have a shower (ducharse), have a good time (pasarlo bien). En estas no se usa have got. Y cuidado: la edad, el hambre y el frío van con be, no con have: I'm twenty, I'm hungry, I'm cold."
+    ],
+    "table": {
+     "head": [
+      "Tipo de frase",
+      "have",
+      "have got"
+     ],
+     "rows": [
+      [
+       "Afirmación",
+       "She has a key.",
+       "She's got a key."
+      ],
+      [
+       "Negación",
+       "She doesn't have a key.",
+       "She hasn't got a key."
+      ],
+      [
+       "Pregunta",
+       "Does she have a key?",
+       "Has she got a key?"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "I have two sisters.",
+      "Tengo dos hermanas."
+     ],
+     [
+      "He has blue eyes.",
+      "Tiene los ojos azules."
+     ],
+     [
+      "Do you have a minute?",
+      "¿Tienes un minuto?"
+     ],
+     [
+      "We haven't got any bread.",
+      "No tenemos pan."
+     ],
+     [
+      "My flat doesn't have a balcony.",
+      "Mi piso no tiene balcón."
+     ],
+     [
+      "They have dinner at eight.",
+      "Cenan a las ocho."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe have, has, don't have o doesn't have.",
+      "items": [
+       {
+        "q": "My house ___ three bedrooms.",
+        "a": "has"
+       },
+       {
+        "q": "I can't call you. I ___ your number.",
+        "a": "don't have"
+       },
+       {
+        "q": "We ___ two children, a boy and a girl.",
+        "a": "have"
+       },
+       {
+        "q": "She can't open the door. She ___ a key.",
+        "a": "doesn't have"
+       },
+       {
+        "q": "A week ___ seven days.",
+        "a": "has"
+       }
+      ]
+     },
+     {
+      "instruction": "Di lo mismo con have got.",
+      "items": [
+       {
+        "q": "I have a cold.",
+        "a": "I've got a cold."
+       },
+       {
+        "q": "He has a new bike.",
+        "a": "He's got a new bike."
+       },
+       {
+        "q": "Do you have a pen?",
+        "a": "Have you got a pen?"
+       },
+       {
+        "q": "We don't have a garden.",
+        "a": "We haven't got a garden."
+       },
+       {
+        "q": "Does she have a job?",
+        "a": "Has she got a job?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Present Continuous: що відбувається зараз",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, що хтось робить просто зараз.",
+   "paragraphs": [
+    "Щоб сказати, що дія триває зараз, беруть am, is або are та дієслово з -ing: I'm reading. She's sleeping. They're waiting.",
+    "Заперечення роблять через not: He isn't listening. У запитанні am, is, are виходить наперед: Are you working? What is she doing?",
+    "На письмі німе -e зникає: make, making; write, writing. У коротких дієсловах приголосна подвоюється: sit, sitting; run, running. Але study, studying та play, playing без змін.",
+    "Деякі дієслова в цьому часі зазвичай не вживають, навіть коли йдеться про зараз: know, want, like, need, understand. Кажуть I want some water, а не I'm wanting."
+   ],
+   "table": {
+    "head": [
+     "Підмет",
+     "Ствердження",
+     "Заперечення",
+     "Питання"
+    ],
+    "rows": [
+     [
+      "I",
+      "I'm eating",
+      "I'm not eating",
+      "Am I eating?"
+     ],
+     [
+      "he / she / it",
+      "she's eating",
+      "she isn't eating",
+      "Is she eating?"
+     ],
+     [
+      "you / we / they",
+      "they're eating",
+      "they aren't eating",
+      "Are they eating?"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "examples": [
+    [
+     "Shh! The children are sleeping.",
+     "Тихо! Діти сплять."
+    ],
+    [
+     "What are you looking for?",
+     "Що ти шукаєш?"
+    ],
+    [
+     "It isn't raining now.",
+     "Зараз немає дощу."
+    ],
+    [
+     "I'm cooking. Can you answer the door?",
+     "Я готую. Можеш відчинити двері?"
+    ],
+    [
+     "Why is he laughing?",
+     "Чому він сміється?"
+    ],
+    [
+     "They're sitting in the garden.",
+     "Вони сидять у саду."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Напишіть форму з -ing.",
+     "items": [
+      {
+       "q": "dance",
+       "a": "dancing"
+      },
+      {
+       "q": "swim",
+       "a": "swimming"
+      },
+      {
+       "q": "eat",
+       "a": "eating"
+      },
+      {
+       "q": "drive",
+       "a": "driving"
+      },
+      {
+       "q": "stop",
+       "a": "stopping"
+      },
+      {
+       "q": "carry",
+       "a": "carrying"
+      },
+      {
+       "q": "read",
+       "a": "reading"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в Present Continuous.",
+     "items": [
+      {
+       "q": "She ___ a letter. (write)",
+       "a": "is writing"
+      },
+      {
+       "q": "We ___ for a taxi. (wait)",
+       "a": "are waiting"
+      },
+      {
+       "q": "I ___ TV, you can turn it off. (not watch)",
+       "a": "'m not watching"
+      },
+      {
+       "q": "___ you ___ to me? (listen)",
+       "a": "Are, listening"
+      },
+      {
+       "q": "What ___ he ___? (do)",
+       "a": "is, doing"
+      },
+      {
+       "q": "The cat ___ after a bird. (run)",
+       "a": "is running"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "El Present Continuous: què passa ara",
+    "summary": "Aprendràs a dir què fa algú ara mateix.",
+    "paragraphs": [
+     "Per dir que una acció passa ara, es fa servir am, is o are i el verb amb -ing: I'm reading. She's sleeping. They're waiting. Correspon a «estic llegint», però en anglès és obligatori quan parlem d'ara mateix.",
+     "La negació es fa amb not: He isn't listening. En la pregunta, am, is, are passen al davant: Are you working? What is she doing?",
+     "En escriure, la -e muda desapareix: make, making; write, writing. En els verbs curts es dobla la consonant: sit, sitting; run, running. Però study, studying i play, playing no canvien.",
+     "Alguns verbs normalment no es fan servir en aquest temps, encara que parlem d'ara: know, want, like, need, understand. Es diu I want some water, i no I'm wanting."
+    ],
+    "table": {
+     "head": [
+      "Subjecte",
+      "Afirmació",
+      "Negació",
+      "Pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "Shh! The children are sleeping.",
+      "Xst! Els nens dormen."
+     ],
+     [
+      "What are you looking for?",
+      "Què busques?"
+     ],
+     [
+      "It isn't raining now.",
+      "Ara no plou."
+     ],
+     [
+      "I'm cooking. Can you answer the door?",
+      "Estic cuinant. Pots obrir la porta?"
+     ],
+     [
+      "Why is he laughing?",
+      "Per què riu?"
+     ],
+     [
+      "They're sitting in the garden.",
+      "Són asseguts al jardí."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu la forma amb -ing.",
+      "items": [
+       {
+        "q": "dance",
+        "a": "dancing"
+       },
+       {
+        "q": "swim",
+        "a": "swimming"
+       },
+       {
+        "q": "eat",
+        "a": "eating"
+       },
+       {
+        "q": "drive",
+        "a": "driving"
+       },
+       {
+        "q": "stop",
+        "a": "stopping"
+       },
+       {
+        "q": "carry",
+        "a": "carrying"
+       },
+       {
+        "q": "read",
+        "a": "reading"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu el verb en Present Continuous.",
+      "items": [
+       {
+        "q": "She ___ a letter. (write)",
+        "a": "is writing"
+       },
+       {
+        "q": "We ___ for a taxi. (wait)",
+        "a": "are waiting"
+       },
+       {
+        "q": "I ___ TV, you can turn it off. (not watch)",
+        "a": "'m not watching"
+       },
+       {
+        "q": "___ you ___ to me? (listen)",
+        "a": "Are, listening"
+       },
+       {
+        "q": "What ___ he ___? (do)",
+        "a": "is, doing"
+       },
+       {
+        "q": "The cat ___ after a bird. (run)",
+        "a": "is running"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "El Present Continuous: qué ocurre ahora",
+    "summary": "Aprenderás a decir qué hace alguien ahora mismo.",
+    "paragraphs": [
+     "Para decir que una acción ocurre ahora, se usa am, is o are y el verbo con -ing: I'm reading. She's sleeping. They're waiting. Corresponde a «estoy leyendo», pero en inglés es obligatorio cuando hablamos de ahora mismo.",
+     "La negación se hace con not: He isn't listening. En la pregunta, am, is, are pasan delante: Are you working? What is she doing?",
+     "Al escribir, la -e muda desaparece: make, making; write, writing. En los verbos cortos se dobla la consonante: sit, sitting; run, running. Pero study, studying y play, playing no cambian.",
+     "Algunos verbos normalmente no se usan en este tiempo, aunque hablemos de ahora: know, want, like, need, understand. Se dice I want some water, y no I'm wanting."
+    ],
+    "table": {
+     "head": [
+      "Sujeto",
+      "Afirmación",
+      "Negación",
+      "Pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "Shh! The children are sleeping.",
+      "¡Chis! Los niños están durmiendo."
+     ],
+     [
+      "What are you looking for?",
+      "¿Qué estás buscando?"
+     ],
+     [
+      "It isn't raining now.",
+      "Ahora no llueve."
+     ],
+     [
+      "I'm cooking. Can you answer the door?",
+      "Estoy cocinando. ¿Puedes abrir la puerta?"
+     ],
+     [
+      "Why is he laughing?",
+      "¿Por qué se ríe?"
+     ],
+     [
+      "They're sitting in the garden.",
+      "Están sentados en el jardín."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe la forma con -ing.",
+      "items": [
+       {
+        "q": "dance",
+        "a": "dancing"
+       },
+       {
+        "q": "swim",
+        "a": "swimming"
+       },
+       {
+        "q": "eat",
+        "a": "eating"
+       },
+       {
+        "q": "drive",
+        "a": "driving"
+       },
+       {
+        "q": "stop",
+        "a": "stopping"
+       },
+       {
+        "q": "carry",
+        "a": "carrying"
+       },
+       {
+        "q": "read",
+        "a": "reading"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe el verbo en Present Continuous.",
+      "items": [
+       {
+        "q": "She ___ a letter. (write)",
+        "a": "is writing"
+       },
+       {
+        "q": "We ___ for a taxi. (wait)",
+        "a": "are waiting"
+       },
+       {
+        "q": "I ___ TV, you can turn it off. (not watch)",
+        "a": "'m not watching"
+       },
+       {
+        "q": "___ you ___ to me? (listen)",
+        "a": "Are, listening"
+       },
+       {
+        "q": "What ___ he ___? (do)",
+        "a": "is, doing"
+       },
+       {
+        "q": "The cat ___ after a bird. (run)",
+        "a": "is running"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Can і can't: уміння та можливість",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, що ви вмієте, і просити дозволу.",
+   "paragraphs": [
+    "Can означає і «вміти», і «могти»: I can swim (я вмію плавати), I can come tomorrow (я можу прийти завтра). Форма однакова для всіх: he can, а не he cans.",
+    "Після can дієслово стоїть без to: She can drive. Заперечення can't (повна форма cannot, одним словом): I can't hear you.",
+    "Запитання роблять без do: Can you cook? Коротко відповідають Yes, I can або No, I can't. Так само просять і питають дозволу: Can you help me? Can I sit here?"
+   ],
+   "examples": [
+    [
+     "My grandfather can play the piano.",
+     "Мій дідусь уміє грати на піаніно."
+    ],
+    [
+     "I can't open this jar.",
+     "Я не можу відкрити цю банку."
+    ],
+    [
+     "Can you speak more slowly, please?",
+     "Можете говорити повільніше, будь ласка?"
+    ],
+    [
+     "Can I pay by card?",
+     "Можна заплатити карткою?"
+    ],
+    [
+     "Penguins can't fly.",
+     "Пінгвіни не вміють літати."
+    ],
+    [
+     "We can meet on Thursday.",
+     "Ми можемо зустрітися в четвер."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте can або can't.",
+     "items": [
+      {
+       "q": "Birds ___ fly, but dogs ___.",
+       "a": "can, can't"
+      },
+      {
+       "q": "I'm sorry, I ___ come tonight. I'm busy.",
+       "a": "can't"
+      },
+      {
+       "q": "It's dark. I ___ see anything.",
+       "a": "can't"
+      },
+      {
+       "q": "She's from Lisbon, so she ___ speak Portuguese.",
+       "a": "can"
+      },
+      {
+       "q": "___ I use your bathroom, please?",
+       "a": "Can"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "She can to dance.",
+       "a": "She can dance."
+      },
+      {
+       "q": "He cans cook.",
+       "a": "He can cook."
+      },
+      {
+       "q": "Do you can swim?",
+       "a": "Can you swim?"
+      },
+      {
+       "q": "I don't can sleep.",
+       "a": "I can't sleep."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Can i can't: saber i poder",
+    "summary": "Aprendràs a dir què saps fer i a demanar permís.",
+    "paragraphs": [
+     "Can vol dir tant «saber fer» com «poder»: I can swim (sé nedar), I can come tomorrow (puc venir demà). La forma és igual per a tothom: he can, i no he cans.",
+     "Després de can el verb va sense to: She can drive. La negació és can't (sencera, cannot, en una sola paraula): I can't hear you (no et sento).",
+     "La pregunta es fa sense do: Can you cook? La resposta curta és Yes, I can o No, I can't. També serveix per demanar un favor o permís: Can you help me? Can I sit here?"
+    ],
+    "examples": [
+     [
+      "My grandfather can play the piano.",
+      "El meu avi sap tocar el piano."
+     ],
+     [
+      "I can't open this jar.",
+      "No puc obrir aquest pot."
+     ],
+     [
+      "Can you speak more slowly, please?",
+      "Pot parlar més a poc a poc, si us plau?"
+     ],
+     [
+      "Can I pay by card?",
+      "Puc pagar amb targeta?"
+     ],
+     [
+      "Penguins can't fly.",
+      "Els pingüins no poden volar."
+     ],
+     [
+      "We can meet on Thursday.",
+      "Ens podem veure dijous."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi can o can't.",
+      "items": [
+       {
+        "q": "Birds ___ fly, but dogs ___.",
+        "a": "can, can't"
+       },
+       {
+        "q": "I'm sorry, I ___ come tonight. I'm busy.",
+        "a": "can't"
+       },
+       {
+        "q": "It's dark. I ___ see anything.",
+        "a": "can't"
+       },
+       {
+        "q": "She's from Lisbon, so she ___ speak Portuguese.",
+        "a": "can"
+       },
+       {
+        "q": "___ I use your bathroom, please?",
+        "a": "Can"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "She can to dance.",
+        "a": "She can dance."
+       },
+       {
+        "q": "He cans cook.",
+        "a": "He can cook."
+       },
+       {
+        "q": "Do you can swim?",
+        "a": "Can you swim?"
+       },
+       {
+        "q": "I don't can sleep.",
+        "a": "I can't sleep."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Can y can't: saber y poder",
+    "summary": "Aprenderás a decir qué sabes hacer y a pedir permiso.",
+    "paragraphs": [
+     "Can quiere decir tanto «saber hacer» como «poder»: I can swim (sé nadar), I can come tomorrow (puedo venir mañana). La forma es igual para todos: he can, y no he cans.",
+     "Detrás de can el verbo va sin to: She can drive. La negación es can't (entera, cannot, en una sola palabra): I can't hear you (no te oigo).",
+     "La pregunta se hace sin do: Can you cook? La respuesta corta es Yes, I can o No, I can't. También sirve para pedir un favor o permiso: Can you help me? Can I sit here?"
+    ],
+    "examples": [
+     [
+      "My grandfather can play the piano.",
+      "Mi abuelo sabe tocar el piano."
+     ],
+     [
+      "I can't open this jar.",
+      "No puedo abrir este tarro."
+     ],
+     [
+      "Can you speak more slowly, please?",
+      "¿Puede hablar más despacio, por favor?"
+     ],
+     [
+      "Can I pay by card?",
+      "¿Puedo pagar con tarjeta?"
+     ],
+     [
+      "Penguins can't fly.",
+      "Los pingüinos no pueden volar."
+     ],
+     [
+      "We can meet on Thursday.",
+      "Podemos vernos el jueves."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe can o can't.",
+      "items": [
+       {
+        "q": "Birds ___ fly, but dogs ___.",
+        "a": "can, can't"
+       },
+       {
+        "q": "I'm sorry, I ___ come tonight. I'm busy.",
+        "a": "can't"
+       },
+       {
+        "q": "It's dark. I ___ see anything.",
+        "a": "can't"
+       },
+       {
+        "q": "She's from Lisbon, so she ___ speak Portuguese.",
+        "a": "can"
+       },
+       {
+        "q": "___ I use your bathroom, please?",
+        "a": "Can"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "She can to dance.",
+        "a": "She can dance."
+       },
+       {
+        "q": "He cans cook.",
+        "a": "He can cook."
+       },
+       {
+        "q": "Do you can swim?",
+        "a": "Can you swim?"
+       },
+       {
+        "q": "I don't can sleep.",
+        "a": "I can't sleep."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Накази та прохання: Open the window, Don't run, Let's go",
+   "level": "A1",
+   "summary": "Ви навчитеся давати вказівки та пропонувати зробити щось разом.",
+   "paragraphs": [
+    "Щоб сказати «відчини», «зачекай», «сідайте», беруть дієслово без змін і без підмета: Open the window. Wait. Форма та сама для «ти» і «ви».",
+    "Заборону починають з don't: Don't run. Don't be late. Щоб прозвучати ввічливо, додають please: Please sit down. Sit down, please.",
+    "Let's (let us) означає «давай, давайте»: Let's go. Let's have a break. Заперечення: Let's not talk about it."
+   ],
+   "examples": [
+    [
+     "Turn left after the pharmacy.",
+     "Поверніть ліворуч після аптеки."
+    ],
+    [
+     "Don't touch that, it's hot!",
+     "Не чіпай, гаряче!"
+    ],
+    [
+     "Please write your name here.",
+     "Напишіть, будь ласка, тут своє ім'я."
+    ],
+    [
+     "Have a nice weekend!",
+     "Гарних вихідних!"
+    ],
+    [
+     "Let's order a pizza.",
+     "Давайте замовимо піцу."
+    ],
+    [
+     "Don't worry about it.",
+     "Не хвилюйся через це."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово: be, close, forget, take, turn. Де треба, додайте don't.",
+     "items": [
+      {
+       "q": "It's cold. ___ the door, please.",
+       "a": "Close"
+      },
+      {
+       "q": "___ your umbrella. It's raining.",
+       "a": "Take"
+      },
+      {
+       "q": "___ your keys! You always leave them at home.",
+       "a": "Don't forget"
+      },
+      {
+       "q": "___ right after the bank.",
+       "a": "Turn"
+      },
+      {
+       "q": "___ afraid. The dog is friendly.",
+       "a": "Don't be"
+      }
+     ]
+    },
+    {
+     "instruction": "Запропонуйте з let's.",
+     "items": [
+      {
+       "q": "We are hungry. (eat something)",
+       "a": "Let's eat something."
+      },
+      {
+       "q": "It's a beautiful day. (go to the beach)",
+       "a": "Let's go to the beach."
+      },
+      {
+       "q": "We're tired. (not cook tonight)",
+       "a": "Let's not cook tonight."
+      },
+      {
+       "q": "The bus is late. (walk)",
+       "a": "Let's walk."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Ordres i propostes: Open the window, Don't run, Let's go",
+    "summary": "Aprendràs a donar instruccions i a proposar de fer una cosa junts.",
+    "paragraphs": [
+     "Per dir «obre», «espera't» o «seieu» es fa servir el verb sense canvis i sense subjecte: Open the window. Wait. La forma és la mateixa per a «tu», «vostè» i «vosaltres».",
+     "Les prohibicions comencen amb don't: Don't run (no corris). Don't be late. Per ser més educat s'hi afegeix please: Please sit down. Sit down, please.",
+     "Let's (let us) serveix per proposar alguna cosa a tots plegats: Let's go (anem). Let's have a break (fem una pausa). La negació és Let's not talk about it."
+    ],
+    "examples": [
+     [
+      "Turn left after the pharmacy.",
+      "Gireu a l'esquerra després de la farmàcia."
+     ],
+     [
+      "Don't touch that, it's hot!",
+      "No ho toquis, que crema!"
+     ],
+     [
+      "Please write your name here.",
+      "Escrigui aquí el seu nom, si us plau."
+     ],
+     [
+      "Have a nice weekend!",
+      "Bon cap de setmana!"
+     ],
+     [
+      "Let's order a pizza.",
+      "Demanem una pizza."
+     ],
+     [
+      "Don't worry about it.",
+      "No t'hi amoïnis."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi el verb: be, close, forget, take, turn. Si cal, afegeix-hi don't.",
+      "items": [
+       {
+        "q": "It's cold. ___ the door, please.",
+        "a": "Close"
+       },
+       {
+        "q": "___ your umbrella. It's raining.",
+        "a": "Take"
+       },
+       {
+        "q": "___ your keys! You always leave them at home.",
+        "a": "Don't forget"
+       },
+       {
+        "q": "___ right after the bank.",
+        "a": "Turn"
+       },
+       {
+        "q": "___ afraid. The dog is friendly.",
+        "a": "Don't be"
+       }
+      ]
+     },
+     {
+      "instruction": "Proposa-ho amb let's.",
+      "items": [
+       {
+        "q": "We are hungry. (eat something)",
+        "a": "Let's eat something."
+       },
+       {
+        "q": "It's a beautiful day. (go to the beach)",
+        "a": "Let's go to the beach."
+       },
+       {
+        "q": "We're tired. (not cook tonight)",
+        "a": "Let's not cook tonight."
+       },
+       {
+        "q": "The bus is late. (walk)",
+        "a": "Let's walk."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Órdenes y propuestas: Open the window, Don't run, Let's go",
+    "summary": "Aprenderás a dar instrucciones y a proponer hacer algo juntos.",
+    "paragraphs": [
+     "Para decir «abre», «espera» o «siéntense» se usa el verbo sin cambios y sin sujeto: Open the window. Wait. La forma es la misma para «tú», «usted» y «vosotros».",
+     "Las prohibiciones empiezan con don't: Don't run (no corras). Don't be late. Para ser más educado se añade please: Please sit down. Sit down, please.",
+     "Let's (let us) sirve para proponer algo a todos juntos: Let's go (vamos). Let's have a break (hagamos una pausa). La negación es Let's not talk about it."
+    ],
+    "examples": [
+     [
+      "Turn left after the pharmacy.",
+      "Gira a la izquierda después de la farmacia."
+     ],
+     [
+      "Don't touch that, it's hot!",
+      "¡No toques eso, que quema!"
+     ],
+     [
+      "Please write your name here.",
+      "Escriba aquí su nombre, por favor."
+     ],
+     [
+      "Have a nice weekend!",
+      "¡Buen fin de semana!"
+     ],
+     [
+      "Let's order a pizza.",
+      "Pidamos una pizza."
+     ],
+     [
+      "Don't worry about it.",
+      "No te preocupes por eso."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo: be, close, forget, take, turn. Si hace falta, añade don't.",
+      "items": [
+       {
+        "q": "It's cold. ___ the door, please.",
+        "a": "Close"
+       },
+       {
+        "q": "___ your umbrella. It's raining.",
+        "a": "Take"
+       },
+       {
+        "q": "___ your keys! You always leave them at home.",
+        "a": "Don't forget"
+       },
+       {
+        "q": "___ right after the bank.",
+        "a": "Turn"
+       },
+       {
+        "q": "___ afraid. The dog is friendly.",
+        "a": "Don't be"
+       }
+      ]
+     },
+     {
+      "instruction": "Proponlo con let's.",
+      "items": [
+       {
+        "q": "We are hungry. (eat something)",
+        "a": "Let's eat something."
+       },
+       {
+        "q": "It's a beautiful day. (go to the beach)",
+        "a": "Let's go to the beach."
+       },
+       {
+        "q": "We're tired. (not cook tonight)",
+        "a": "Let's not cook tonight."
+       },
+       {
+        "q": "The bus is late. (walk)",
+        "a": "Let's walk."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Would like: ввічливе «я хотів би»",
+   "level": "A1",
+   "summary": "Ви навчитеся ввічливо просити, замовляти та запрошувати.",
+   "paragraphs": [
+    "I want звучить різко, тому в кафе чи магазині кажуть I would like, скорочено I'd like: I'd like a coffee, please. Форма однакова для всіх осіб.",
+    "Якщо далі йде дія, перед дієсловом ставлять to: I'd like to pay. She'd like to talk to you.",
+    "Would you like ...? пропонує або запрошує: Would you like some tea? Would you like to come with us? Відповідають Yes, please або No, thank you.",
+    "Не плутайте з like: I like coffee означає, що кава мені загалом подобається, а I'd like a coffee, що я хочу її зараз."
+   ],
+   "examples": [
+    [
+     "I'd like a table for two, please.",
+     "Столик на двох, будь ласка."
+    ],
+    [
+     "Would you like some cake?",
+     "Хочете торта?"
+    ],
+    [
+     "We'd like to see the menu.",
+     "Ми хотіли б побачити меню."
+    ],
+    [
+     "Would you like to dance?",
+     "Хочеш потанцювати?"
+    ],
+    [
+     "He'd like to be a pilot.",
+     "Він хотів би стати пілотом."
+    ],
+    [
+     "What would you like for dessert?",
+     "Що ви хотіли б на десерт?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте like або 'd like.",
+     "items": [
+      {
+       "q": "I ___ to buy this hat, please.",
+       "a": "'d like"
+      },
+      {
+       "q": "I ___ winter, but I don't like rain.",
+       "a": "like"
+      },
+      {
+       "q": "We're thirsty. We ___ some water, please.",
+       "a": "'d like"
+      },
+      {
+       "q": "My parents ___ classical music.",
+       "a": "like"
+      },
+      {
+       "q": "I ___ to book a room, please.",
+       "a": "'d like"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I would like pay.",
+       "a": "I would like to pay."
+      },
+      {
+       "q": "Do you like some soup now?",
+       "a": "Would you like some soup now?"
+      },
+      {
+       "q": "She would likes a salad.",
+       "a": "She would like a salad."
+      },
+      {
+       "q": "Would you like eat with us?",
+       "a": "Would you like to eat with us?"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Would like: voldria, m'agradaria",
+    "summary": "Aprendràs a demanar, a convidar i a oferir amb cortesia.",
+    "paragraphs": [
+     "I want sona una mica brusc; per això en un bar o una botiga es diu I would like, contret I'd like: I'd like a coffee, please (voldria un cafè). La forma és igual per a totes les persones.",
+     "Si darrere hi ha una acció, el verb porta to: I'd like to pay. She'd like to talk to you.",
+     "Would you like ...? serveix per oferir o convidar: Would you like some tea? (vols te?). Would you like to come with us? Es respon Yes, please o No, thank you.",
+     "No ho confonguis amb like: I like coffee vol dir que el cafè m'agrada en general; I'd like a coffee, que en vull un ara."
+    ],
+    "examples": [
+     [
+      "I'd like a table for two, please.",
+      "Voldria una taula per a dos, si us plau."
+     ],
+     [
+      "Would you like some cake?",
+      "Vol una mica de pastís?"
+     ],
+     [
+      "We'd like to see the menu.",
+      "Voldríem veure la carta."
+     ],
+     [
+      "Would you like to dance?",
+      "Vols ballar?"
+     ],
+     [
+      "He'd like to be a pilot.",
+      "Li agradaria ser pilot."
+     ],
+     [
+      "What would you like for dessert?",
+      "Què vol per postres?"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi like o 'd like.",
+      "items": [
+       {
+        "q": "I ___ to buy this hat, please.",
+        "a": "'d like"
+       },
+       {
+        "q": "I ___ winter, but I don't like rain.",
+        "a": "like"
+       },
+       {
+        "q": "We're thirsty. We ___ some water, please.",
+        "a": "'d like"
+       },
+       {
+        "q": "My parents ___ classical music.",
+        "a": "like"
+       },
+       {
+        "q": "I ___ to book a room, please.",
+        "a": "'d like"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I would like pay.",
+        "a": "I would like to pay."
+       },
+       {
+        "q": "Do you like some soup now?",
+        "a": "Would you like some soup now?"
+       },
+       {
+        "q": "She would likes a salad.",
+        "a": "She would like a salad."
+       },
+       {
+        "q": "Would you like eat with us?",
+        "a": "Would you like to eat with us?"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Would like: querría, me gustaría",
+    "summary": "Aprenderás a pedir, a invitar y a ofrecer con cortesía.",
+    "paragraphs": [
+     "I want suena un poco brusco; por eso en un bar o una tienda se dice I would like, contraído I'd like: I'd like a coffee, please (querría un café). La forma es igual para todas las personas.",
+     "Si detrás hay una acción, el verbo lleva to: I'd like to pay. She'd like to talk to you.",
+     "Would you like ...? sirve para ofrecer o invitar: Would you like some tea? (¿quieres té?). Would you like to come with us? Se responde Yes, please o No, thank you.",
+     "No lo confundas con like: I like coffee quiere decir que el café me gusta en general; I'd like a coffee, que quiero uno ahora."
+    ],
+    "examples": [
+     [
+      "I'd like a table for two, please.",
+      "Querría una mesa para dos, por favor."
+     ],
+     [
+      "Would you like some cake?",
+      "¿Quiere un poco de tarta?"
+     ],
+     [
+      "We'd like to see the menu.",
+      "Querríamos ver la carta."
+     ],
+     [
+      "Would you like to dance?",
+      "¿Quieres bailar?"
+     ],
+     [
+      "He'd like to be a pilot.",
+      "Le gustaría ser piloto."
+     ],
+     [
+      "What would you like for dessert?",
+      "¿Qué quiere de postre?"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe like o 'd like.",
+      "items": [
+       {
+        "q": "I ___ to buy this hat, please.",
+        "a": "'d like"
+       },
+       {
+        "q": "I ___ winter, but I don't like rain.",
+        "a": "like"
+       },
+       {
+        "q": "We're thirsty. We ___ some water, please.",
+        "a": "'d like"
+       },
+       {
+        "q": "My parents ___ classical music.",
+        "a": "like"
+       },
+       {
+        "q": "I ___ to book a room, please.",
+        "a": "'d like"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I would like pay.",
+        "a": "I would like to pay."
+       },
+       {
+        "q": "Do you like some soup now?",
+        "a": "Would you like some soup now?"
+       },
+       {
+        "q": "She would likes a salad.",
+        "a": "She would like a salad."
+       },
+       {
+        "q": "Would you like eat with us?",
+        "a": "Would you like to eat with us?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Прийменники часу: at, on, in",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, коли щось відбувається.",
+   "paragraphs": [
+    "At вживають з точним часом: at six o'clock, at noon, at midnight. On з днями та датами: on Friday, on May 5. In з довшими періодами: in June, in 2030, in winter.",
+    "Частини дня: in the morning, in the afternoon, in the evening, але at night. Якщо названо день, беруть on: on Monday morning.",
+    "Перед this, next, last, every, today, tomorrow прийменника немає: this evening, next week, every day. Українською теж «цього тижня», без прийменника. In означає ще й «через»: in ten minutes (через десять хвилин)."
+   ],
+   "table": {
+    "head": [
+     "Прийменник",
+     "З чим",
+     "Приклад"
+    ],
+    "rows": [
+     [
+      "at",
+      "година",
+      "at 7:30, at lunchtime"
+     ],
+     [
+      "on",
+      "день, дата",
+      "on Sunday, on July 14"
+     ],
+     [
+      "in",
+      "місяць, пора року, рік",
+      "in March, in summer, in 1999"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "The class starts at nine.",
+     "Урок починається о дев'ятій."
+    ],
+    [
+     "I was born in April.",
+     "Я народився у квітні."
+    ],
+    [
+     "We play football on Saturdays.",
+     "По суботах ми граємо у футбол."
+    ],
+    [
+     "She studies at night.",
+     "Вона навчається вночі."
+    ],
+    [
+     "See you on Tuesday afternoon.",
+     "До зустрічі у вівторок пополудні."
+    ],
+    [
+     "Lunch will be ready in five minutes.",
+     "Обід буде готовий через п'ять хвилин."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте at, on або in.",
+     "items": [
+      {
+       "q": "___ Wednesday",
+       "a": "on"
+      },
+      {
+       "q": "___ 8 o'clock",
+       "a": "at"
+      },
+      {
+       "q": "___ October",
+       "a": "in"
+      },
+      {
+       "q": "___ night",
+       "a": "at"
+      },
+      {
+       "q": "___ the morning",
+       "a": "in"
+      },
+      {
+       "q": "___ December 31",
+       "a": "on"
+      },
+      {
+       "q": "___ 2015",
+       "a": "in"
+      },
+      {
+       "q": "___ Sunday evening",
+       "a": "on"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I'll see you in Friday.",
+       "a": "I'll see you on Friday."
+      },
+      {
+       "q": "She was born on 1998.",
+       "a": "She was born in 1998."
+      },
+      {
+       "q": "We're going there on next week.",
+       "a": "We're going there next week."
+      },
+      {
+       "q": "The film starts in ten o'clock.",
+       "a": "The film starts at ten o'clock."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Les preposicions de temps: at, on, in",
+    "summary": "Aprendràs a dir quan passa una cosa.",
+    "paragraphs": [
+     "At va amb l'hora exacta: at six o'clock, at noon, at midnight. On, amb els dies i les dates: on Friday, on May 5. In, amb períodes més llargs: in June, in 2030, in winter.",
+     "Les parts del dia: in the morning, in the afternoon, in the evening, però at night. Si es diu el dia, cal on: on Monday morning (dilluns al matí). En català els dies no porten preposició, però en anglès sí: on Friday (divendres).",
+     "Davant de this, next, last, every, today, tomorrow no hi ha preposició: this evening, next week, every day. In també vol dir «d'aquí a»: in ten minutes (d'aquí a deu minuts)."
+    ],
+    "table": {
+     "head": [
+      "Preposició",
+      "Amb què",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "at",
+       "hora",
+       "at 7:30, at lunchtime"
+      ],
+      [
+       "on",
+       "dia, data",
+       "on Sunday, on July 14"
+      ],
+      [
+       "in",
+       "mes, estació, any",
+       "in March, in summer, in 1999"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "The class starts at nine.",
+      "La classe comença a les nou."
+     ],
+     [
+      "I was born in April.",
+      "Vaig néixer a l'abril."
+     ],
+     [
+      "We play football on Saturdays.",
+      "Els dissabtes juguem a futbol."
+     ],
+     [
+      "She studies at night.",
+      "Estudia de nit."
+     ],
+     [
+      "See you on Tuesday afternoon.",
+      "Fins dimarts a la tarda."
+     ],
+     [
+      "Lunch will be ready in five minutes.",
+      "El dinar serà a punt d'aquí a cinc minuts."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi at, on o in.",
+      "items": [
+       {
+        "q": "___ Wednesday",
+        "a": "on"
+       },
+       {
+        "q": "___ 8 o'clock",
+        "a": "at"
+       },
+       {
+        "q": "___ October",
+        "a": "in"
+       },
+       {
+        "q": "___ night",
+        "a": "at"
+       },
+       {
+        "q": "___ the morning",
+        "a": "in"
+       },
+       {
+        "q": "___ December 31",
+        "a": "on"
+       },
+       {
+        "q": "___ 2015",
+        "a": "in"
+       },
+       {
+        "q": "___ Sunday evening",
+        "a": "on"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I'll see you in Friday.",
+        "a": "I'll see you on Friday."
+       },
+       {
+        "q": "She was born on 1998.",
+        "a": "She was born in 1998."
+       },
+       {
+        "q": "We're going there on next week.",
+        "a": "We're going there next week."
+       },
+       {
+        "q": "The film starts in ten o'clock.",
+        "a": "The film starts at ten o'clock."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Las preposiciones de tiempo: at, on, in",
+    "summary": "Aprenderás a decir cuándo ocurre algo.",
+    "paragraphs": [
+     "At va con la hora exacta: at six o'clock, at noon, at midnight. On, con los días y las fechas: on Friday, on May 5. In, con períodos más largos: in June, in 2030, in winter.",
+     "Las partes del día: in the morning, in the afternoon, in the evening, pero at night. Si se dice el día, hace falta on: on Monday morning (el lunes por la mañana). En español los días llevan artículo; en inglés, on: on Friday (el viernes).",
+     "Delante de this, next, last, every, today, tomorrow no hay preposición: this evening, next week, every day. In también quiere decir «dentro de»: in ten minutes (dentro de diez minutos)."
+    ],
+    "table": {
+     "head": [
+      "Preposición",
+      "Con qué",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "at",
+       "hora",
+       "at 7:30, at lunchtime"
+      ],
+      [
+       "on",
+       "día, fecha",
+       "on Sunday, on July 14"
+      ],
+      [
+       "in",
+       "mes, estación, año",
+       "in March, in summer, in 1999"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "The class starts at nine.",
+      "La clase empieza a las nueve."
+     ],
+     [
+      "I was born in April.",
+      "Nací en abril."
+     ],
+     [
+      "We play football on Saturdays.",
+      "Los sábados jugamos al fútbol."
+     ],
+     [
+      "She studies at night.",
+      "Estudia de noche."
+     ],
+     [
+      "See you on Tuesday afternoon.",
+      "Hasta el martes por la tarde."
+     ],
+     [
+      "Lunch will be ready in five minutes.",
+      "La comida estará lista dentro de cinco minutos."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe at, on o in.",
+      "items": [
+       {
+        "q": "___ Wednesday",
+        "a": "on"
+       },
+       {
+        "q": "___ 8 o'clock",
+        "a": "at"
+       },
+       {
+        "q": "___ October",
+        "a": "in"
+       },
+       {
+        "q": "___ night",
+        "a": "at"
+       },
+       {
+        "q": "___ the morning",
+        "a": "in"
+       },
+       {
+        "q": "___ December 31",
+        "a": "on"
+       },
+       {
+        "q": "___ 2015",
+        "a": "in"
+       },
+       {
+        "q": "___ Sunday evening",
+        "a": "on"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I'll see you in Friday.",
+        "a": "I'll see you on Friday."
+       },
+       {
+        "q": "She was born on 1998.",
+        "a": "She was born in 1998."
+       },
+       {
+        "q": "We're going there on next week.",
+        "a": "We're going there next week."
+       },
+       {
+        "q": "The film starts in ten o'clock.",
+        "a": "The film starts at ten o'clock."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Прийменники місця: in, on, at, under, next to",
+   "level": "A1",
+   "summary": "Ви навчитеся пояснювати, де що лежить і де хто є.",
+   "paragraphs": [
+    "In означає «всередині»: in the box, in the kitchen, in Spain. On означає «на поверхні»: on the table, on the wall, on the floor.",
+    "At називає місце як точку, де щось відбувається: at the door, at the bus stop, at work, at school, at home. Українською тут то «на», то «в», то «біля», тому такі вислови краще вчити цілими.",
+    "Інші корисні слова: under (під), next to (поруч із), between (між), behind (за), in front of (перед), opposite (навпроти), near (біля). Після них прийменник of не потрібен, крім in front of."
+   ],
+   "table": {
+    "head": [
+     "Прийменник",
+     "Значення",
+     "Приклад"
+    ],
+    "rows": [
+     [
+      "in",
+      "у, всередині",
+      "in the bag"
+     ],
+     [
+      "on",
+      "на поверхні",
+      "on the shelf"
+     ],
+     [
+      "at",
+      "точка, місце події",
+      "at the airport"
+     ],
+     [
+      "under",
+      "під",
+      "under the bed"
+     ],
+     [
+      "between",
+      "між",
+      "between the two houses"
+     ],
+     [
+      "behind",
+      "за",
+      "behind the door"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     2
+    ]
+   },
+   "examples": [
+    [
+     "Your glasses are on the piano.",
+     "Твої окуляри на піаніно."
+    ],
+    [
+     "There's a spider in the bath!",
+     "У ванні павук!"
+    ],
+    [
+     "Let's meet at the main gate.",
+     "Зустріньмося біля головних воріт."
+    ],
+    [
+     "The dog is hiding under the table.",
+     "Собака ховається під столом."
+    ],
+    [
+     "The bank is next to the post office.",
+     "Банк поруч із поштою."
+    ],
+    [
+     "Who is standing behind you?",
+     "Хто стоїть за тобою?"
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте in, on або at.",
+     "items": [
+      {
+       "q": "The milk is ___ the fridge.",
+       "a": "in"
+      },
+      {
+       "q": "There's a picture ___ the wall.",
+       "a": "on"
+      },
+      {
+       "q": "Someone is ___ the door.",
+       "a": "at"
+      },
+      {
+       "q": "My aunt lives ___ Canada.",
+       "a": "in"
+      },
+      {
+       "q": "Don't sit ___ the floor.",
+       "a": "on"
+      },
+      {
+       "q": "The kids are ___ school now.",
+       "a": "at"
+      },
+      {
+       "q": "I have some coins ___ my pocket.",
+       "a": "in"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "The café is near of the station.",
+       "a": "The café is near the station."
+      },
+      {
+       "q": "He is in home.",
+       "a": "He is at home."
+      },
+      {
+       "q": "The plates are in the table.",
+       "a": "The plates are on the table."
+      },
+      {
+       "q": "I live in front the park.",
+       "a": "I live in front of the park."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Les preposicions de lloc: in, on, at, under, next to",
+    "summary": "Aprendràs a explicar on són les coses i les persones.",
+    "paragraphs": [
+     "In vol dir «a dins»: in the box, in the kitchen, in Spain. On vol dir «a sobre, tocant la superfície»: on the table, on the wall, on the floor. En català sovint diem «a» en tots dos casos.",
+     "At presenta el lloc com un punt on passa alguna cosa: at the door, at the bus stop, at work, at school, at home. És millor aprendre aquestes expressions senceres.",
+     "Altres paraules útils: under (sota), next to (al costat de), between (entre), behind (darrere), in front of (davant de), opposite (a l'altre costat, de cara), near (a prop de). No porten of, excepte in front of: near the park, i no near of the park."
+    ],
+    "table": {
+     "head": [
+      "Preposició",
+      "Significat",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "in",
+       "a dins",
+       "in the bag"
+      ],
+      [
+       "on",
+       "a sobre",
+       "on the shelf"
+      ],
+      [
+       "at",
+       "un punt, un lloc",
+       "at the airport"
+      ],
+      [
+       "under",
+       "sota",
+       "under the bed"
+      ],
+      [
+       "between",
+       "entre",
+       "between the two houses"
+      ],
+      [
+       "behind",
+       "darrere",
+       "behind the door"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Your glasses are on the piano.",
+      "Les teves ulleres són sobre el piano."
+     ],
+     [
+      "There's a spider in the bath!",
+      "Hi ha una aranya a la banyera!"
+     ],
+     [
+      "Let's meet at the main gate.",
+      "Trobem-nos a la porta principal."
+     ],
+     [
+      "The dog is hiding under the table.",
+      "El gos s'amaga sota la taula."
+     ],
+     [
+      "The bank is next to the post office.",
+      "El banc és al costat de correus."
+     ],
+     [
+      "Who is standing behind you?",
+      "Qui hi ha darrere teu?"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi in, on o at.",
+      "items": [
+       {
+        "q": "The milk is ___ the fridge.",
+        "a": "in"
+       },
+       {
+        "q": "There's a picture ___ the wall.",
+        "a": "on"
+       },
+       {
+        "q": "Someone is ___ the door.",
+        "a": "at"
+       },
+       {
+        "q": "My aunt lives ___ Canada.",
+        "a": "in"
+       },
+       {
+        "q": "Don't sit ___ the floor.",
+        "a": "on"
+       },
+       {
+        "q": "The kids are ___ school now.",
+        "a": "at"
+       },
+       {
+        "q": "I have some coins ___ my pocket.",
+        "a": "in"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "The café is near of the station.",
+        "a": "The café is near the station."
+       },
+       {
+        "q": "He is in home.",
+        "a": "He is at home."
+       },
+       {
+        "q": "The plates are in the table.",
+        "a": "The plates are on the table."
+       },
+       {
+        "q": "I live in front the park.",
+        "a": "I live in front of the park."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Las preposiciones de lugar: in, on, at, under, next to",
+    "summary": "Aprenderás a explicar dónde están las cosas y las personas.",
+    "paragraphs": [
+     "In quiere decir «dentro»: in the box, in the kitchen, in Spain. On quiere decir «encima, tocando la superficie»: on the table, on the wall, on the floor. En español a menudo decimos «en» en los dos casos.",
+     "At presenta el lugar como un punto donde pasa algo: at the door, at the bus stop, at work, at school, at home. Es mejor aprender estas expresiones enteras.",
+     "Otras palabras útiles: under (debajo de), next to (al lado de), between (entre), behind (detrás de), in front of (delante de), opposite (enfrente de), near (cerca de). No llevan of, excepto in front of: near the park, y no near of the park."
+    ],
+    "table": {
+     "head": [
+      "Preposición",
+      "Significado",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "in",
+       "dentro",
+       "in the bag"
+      ],
+      [
+       "on",
+       "encima",
+       "on the shelf"
+      ],
+      [
+       "at",
+       "un punto, un lugar",
+       "at the airport"
+      ],
+      [
+       "under",
+       "debajo de",
+       "under the bed"
+      ],
+      [
+       "between",
+       "entre",
+       "between the two houses"
+      ],
+      [
+       "behind",
+       "detrás de",
+       "behind the door"
+      ]
+     ]
+    },
+    "examples": [
+     [
+      "Your glasses are on the piano.",
+      "Tus gafas están encima del piano."
+     ],
+     [
+      "There's a spider in the bath!",
+      "¡Hay una araña en la bañera!"
+     ],
+     [
+      "Let's meet at the main gate.",
+      "Quedemos en la puerta principal."
+     ],
+     [
+      "The dog is hiding under the table.",
+      "El perro se esconde debajo de la mesa."
+     ],
+     [
+      "The bank is next to the post office.",
+      "El banco está al lado de correos."
+     ],
+     [
+      "Who is standing behind you?",
+      "¿Quién está detrás de ti?"
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe in, on o at.",
+      "items": [
+       {
+        "q": "The milk is ___ the fridge.",
+        "a": "in"
+       },
+       {
+        "q": "There's a picture ___ the wall.",
+        "a": "on"
+       },
+       {
+        "q": "Someone is ___ the door.",
+        "a": "at"
+       },
+       {
+        "q": "My aunt lives ___ Canada.",
+        "a": "in"
+       },
+       {
+        "q": "Don't sit ___ the floor.",
+        "a": "on"
+       },
+       {
+        "q": "The kids are ___ school now.",
+        "a": "at"
+       },
+       {
+        "q": "I have some coins ___ my pocket.",
+        "a": "in"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "The café is near of the station.",
+        "a": "The café is near the station."
+       },
+       {
+        "q": "He is in home.",
+        "a": "He is at home."
+       },
+       {
+        "q": "The plates are in the table.",
+        "a": "The plates are on the table."
+       },
+       {
+        "q": "I live in front the park.",
+        "a": "I live in front of the park."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Сполучники: and, but, or, so, because",
+   "level": "A1",
+   "summary": "Ви навчитеся з'єднувати короткі речення.",
+   "paragraphs": [
+    "And (і, та) додає, but (але) протиставляє, or (або, чи) дає вибір: I like tea and coffee. It's small but comfortable. Tea or coffee?",
+    "Because (бо, тому що) називає причину, so (тому) наслідок. Порівняйте: I'm tired because I worked late. I worked late, so I'm tired.",
+    "Перед but і so, коли вони з'єднують два речення, ставлять кому, а перед because зазвичай ні. На початку запитання «чому» стоїть why, у відповіді because: Why are you here? Because I need help."
+   ],
+   "examples": [
+    [
+     "I have a brother and two sisters.",
+     "У мене брат і дві сестри."
+    ],
+    [
+     "The hotel is old but very clean.",
+     "Готель старий, але дуже чистий."
+    ],
+    [
+     "Do you want to walk or take a taxi?",
+     "Хочеш пройтися чи взяти таксі?"
+    ],
+    [
+     "It was late, so we went home.",
+     "Було пізно, тому ми пішли додому."
+    ],
+    [
+     "She's happy because she has a new job.",
+     "Вона щаслива, бо має нову роботу."
+    ],
+    [
+     "I called him, but he didn't answer.",
+     "Я йому телефонував, але він не відповів."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте and, but, or, so або because.",
+     "items": [
+      {
+       "q": "I'm staying home ___ I feel sick.",
+       "a": "because"
+      },
+      {
+       "q": "The shop was closed, ___ we didn't buy anything.",
+       "a": "so"
+      },
+      {
+       "q": "Is your baby a boy ___ a girl?",
+       "a": "or"
+      },
+      {
+       "q": "He's rich, ___ he isn't happy.",
+       "a": "but"
+      },
+      {
+       "q": "She bought apples ___ pears.",
+       "a": "and"
+      },
+      {
+       "q": "Take a coat ___ it's cold outside.",
+       "a": "because"
+      }
+     ]
+    },
+    {
+     "instruction": "Замініть because на so.",
+     "items": [
+      {
+       "q": "I took off my coat because it was hot.",
+       "a": "It was hot, so I took off my coat."
+      },
+      {
+       "q": "We took a taxi because it was late.",
+       "a": "It was late, so we took a taxi."
+      },
+      {
+       "q": "She drank some water because she was thirsty.",
+       "a": "She was thirsty, so she drank some water."
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Les conjuncions: and, but, or, so, because",
+    "summary": "Aprendràs a unir frases curtes.",
+    "paragraphs": [
+     "And (i) afegeix, but (però) contrasta i or (o) dona a triar: I like tea and coffee. It's small but comfortable. Tea or coffee?",
+     "Because (perquè) diu la causa i so (per això, així que), la conseqüència. Compara: I'm tired because I worked late. I worked late, so I'm tired.",
+     "Davant de but i so, quan uneixen dues frases, es posa coma; davant de because, normalment no. En la pregunta «per què» és why, i en la resposta, because: Why are you here? Because I need help. La finalitat, en canvi, no va amb because, sinó amb to: I came to help (he vingut per ajudar)."
+    ],
+    "examples": [
+     [
+      "I have a brother and two sisters.",
+      "Tinc un germà i dues germanes."
+     ],
+     [
+      "The hotel is old but very clean.",
+      "L'hotel és vell però molt net."
+     ],
+     [
+      "Do you want to walk or take a taxi?",
+      "Vols anar a peu o agafar un taxi?"
+     ],
+     [
+      "It was late, so we went home.",
+      "Era tard, així que vam anar cap a casa."
+     ],
+     [
+      "She's happy because she has a new job.",
+      "Està contenta perquè té una feina nova."
+     ],
+     [
+      "I called him, but he didn't answer.",
+      "Li vaig trucar, però no va contestar."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi and, but, or, so o because.",
+      "items": [
+       {
+        "q": "I'm staying home ___ I feel sick.",
+        "a": "because"
+       },
+       {
+        "q": "The shop was closed, ___ we didn't buy anything.",
+        "a": "so"
+       },
+       {
+        "q": "Is your baby a boy ___ a girl?",
+        "a": "or"
+       },
+       {
+        "q": "He's rich, ___ he isn't happy.",
+        "a": "but"
+       },
+       {
+        "q": "She bought apples ___ pears.",
+        "a": "and"
+       },
+       {
+        "q": "Take a coat ___ it's cold outside.",
+        "a": "because"
+       }
+      ]
+     },
+     {
+      "instruction": "Canvia because per so.",
+      "items": [
+       {
+        "q": "I took off my coat because it was hot.",
+        "a": "It was hot, so I took off my coat."
+       },
+       {
+        "q": "We took a taxi because it was late.",
+        "a": "It was late, so we took a taxi."
+       },
+       {
+        "q": "She drank some water because she was thirsty.",
+        "a": "She was thirsty, so she drank some water."
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Las conjunciones: and, but, or, so, because",
+    "summary": "Aprenderás a unir frases cortas.",
+    "paragraphs": [
+     "And (y) añade, but (pero) contrasta y or (o) da a elegir: I like tea and coffee. It's small but comfortable. Tea or coffee?",
+     "Because (porque) dice la causa y so (por eso, así que), la consecuencia. Compara: I'm tired because I worked late. I worked late, so I'm tired.",
+     "Delante de but y so, cuando unen dos frases, se pone coma; delante de because, normalmente no. En la pregunta «por qué» es why, y en la respuesta, because: Why are you here? Because I need help. La finalidad, en cambio, no va con because, sino con to: I came to help (he venido para ayudar)."
+    ],
+    "examples": [
+     [
+      "I have a brother and two sisters.",
+      "Tengo un hermano y dos hermanas."
+     ],
+     [
+      "The hotel is old but very clean.",
+      "El hotel es viejo pero muy limpio."
+     ],
+     [
+      "Do you want to walk or take a taxi?",
+      "¿Quieres ir a pie o coger un taxi?"
+     ],
+     [
+      "It was late, so we went home.",
+      "Era tarde, así que nos fuimos a casa."
+     ],
+     [
+      "She's happy because she has a new job.",
+      "Está contenta porque tiene un trabajo nuevo."
+     ],
+     [
+      "I called him, but he didn't answer.",
+      "Lo llamé, pero no contestó."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe and, but, or, so o because.",
+      "items": [
+       {
+        "q": "I'm staying home ___ I feel sick.",
+        "a": "because"
+       },
+       {
+        "q": "The shop was closed, ___ we didn't buy anything.",
+        "a": "so"
+       },
+       {
+        "q": "Is your baby a boy ___ a girl?",
+        "a": "or"
+       },
+       {
+        "q": "He's rich, ___ he isn't happy.",
+        "a": "but"
+       },
+       {
+        "q": "She bought apples ___ pears.",
+        "a": "and"
+       },
+       {
+        "q": "Take a coat ___ it's cold outside.",
+        "a": "because"
+       }
+      ]
+     },
+     {
+      "instruction": "Cambia because por so.",
+      "items": [
+       {
+        "q": "I took off my coat because it was hot.",
+        "a": "It was hot, so I took off my coat."
+       },
+       {
+        "q": "We took a taxi because it was late.",
+        "a": "It was late, so we took a taxi."
+       },
+       {
+        "q": "She drank some water because she was thirsty.",
+        "a": "She was thirsty, so she drank some water."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Was і were: минуле дієслова be",
+   "level": "A1",
+   "summary": "Ви навчитеся казати, де ви були і яким усе було.",
+   "paragraphs": [
+    "У минулому be має дві форми: was для I, he, she, it та were для you, we, they. I was at home. They were tired.",
+    "Заперечення: wasn't, weren't. У запитанні was або were стоїть першим: Were you at school? Where was he? Допоміжне did тут не потрібне.",
+    "Так само в минулому будують there is: There was a problem. There were many questions. І I was born означає «я народився»: I was born in Kyiv."
+   ],
+   "table": {
+    "head": [
+     "Підмет",
+     "Ствердження",
+     "Заперечення",
+     "Питання"
+    ],
+    "rows": [
+     [
+      "I / he / she / it",
+      "was late",
+      "wasn't late",
+      "Was she late?"
+     ],
+     [
+      "you / we / they",
+      "were late",
+      "weren't late",
+      "Were they late?"
+     ]
+    ],
+    "lang_columns": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "examples": [
+    [
+     "It was cold last night.",
+     "Учора ввечері було холодно."
+    ],
+    [
+     "Where were you at ten?",
+     "Де ти був о десятій?"
+    ],
+    [
+     "The tickets weren't expensive.",
+     "Квитки були недорогі."
+    ],
+    [
+     "Was the exam difficult?",
+     "Іспит був важкий?"
+    ],
+    [
+     "There were three letters on the table.",
+     "На столі було три листи."
+    ],
+    [
+     "My grandmother was a nurse.",
+     "Моя бабуся була медсестрою."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте was або were.",
+     "items": [
+      {
+       "q": "We ___ in Paris in May.",
+       "a": "were"
+      },
+      {
+       "q": "The food ___ great.",
+       "a": "was"
+      },
+      {
+       "q": "My parents ___ worried.",
+       "a": "were"
+      },
+      {
+       "q": "___ you at the concert?",
+       "a": "Were"
+      },
+      {
+       "q": "I ___ very shy as a child.",
+       "a": "was"
+      },
+      {
+       "q": "There ___ two chairs in the hall.",
+       "a": "were"
+      },
+      {
+       "q": "Where ___ your phone?",
+       "a": "was"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте речення в минулому.",
+     "items": [
+      {
+       "q": "I am at work.",
+       "a": "I was at work."
+      },
+      {
+       "q": "They aren't happy.",
+       "a": "They weren't happy."
+      },
+      {
+       "q": "Is it easy?",
+       "a": "Was it easy?"
+      },
+      {
+       "q": "She is my teacher.",
+       "a": "She was my teacher."
+      },
+      {
+       "q": "There is a queue.",
+       "a": "There was a queue."
+      },
+      {
+       "q": "Are you busy?",
+       "a": "Were you busy?"
+      }
+     ]
+    }
+   ],
+   "ca": {
+    "title": "Was i were: el passat de be",
+    "summary": "Aprendràs a dir on eres i com eren les coses.",
+    "paragraphs": [
+     "En passat, be té dues formes: was per a I, he, she, it i were per a you, we, they. I was at home. They were tired. Serveix tant per a «era» i «estava» com per a «vaig ser» i «vaig estar».",
+     "La negació és wasn't, weren't. En la pregunta, was o were va al davant: Were you at school? Where was he? Aquí no cal did.",
+     "There is també fa el passat així: There was a problem (hi havia un problema). There were many questions. I per dir «vaig néixer» es diu I was born: I was born in Kyiv."
+    ],
+    "table": {
+     "head": [
+      "Subjecte",
+      "Afirmació",
+      "Negació",
+      "Pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "It was cold last night.",
+      "Ahir a la nit feia fred."
+     ],
+     [
+      "Where were you at ten?",
+      "On eres a les deu?"
+     ],
+     [
+      "The tickets weren't expensive.",
+      "Les entrades no eren cares."
+     ],
+     [
+      "Was the exam difficult?",
+      "Era difícil, l'examen?"
+     ],
+     [
+      "There were three letters on the table.",
+      "Hi havia tres cartes sobre la taula."
+     ],
+     [
+      "My grandmother was a nurse.",
+      "La meva àvia era infermera."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi was o were.",
+      "items": [
+       {
+        "q": "We ___ in Paris in May.",
+        "a": "were"
+       },
+       {
+        "q": "The food ___ great.",
+        "a": "was"
+       },
+       {
+        "q": "My parents ___ worried.",
+        "a": "were"
+       },
+       {
+        "q": "___ you at the concert?",
+        "a": "Were"
+       },
+       {
+        "q": "I ___ very shy as a child.",
+        "a": "was"
+       },
+       {
+        "q": "There ___ two chairs in the hall.",
+        "a": "were"
+       },
+       {
+        "q": "Where ___ your phone?",
+        "a": "was"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa la frase en passat.",
+      "items": [
+       {
+        "q": "I am at work.",
+        "a": "I was at work."
+       },
+       {
+        "q": "They aren't happy.",
+        "a": "They weren't happy."
+       },
+       {
+        "q": "Is it easy?",
+        "a": "Was it easy?"
+       },
+       {
+        "q": "She is my teacher.",
+        "a": "She was my teacher."
+       },
+       {
+        "q": "There is a queue.",
+        "a": "There was a queue."
+       },
+       {
+        "q": "Are you busy?",
+        "a": "Were you busy?"
+       }
+      ]
+     }
+    ]
+   },
+   "es": {
+    "title": "Was y were: el pasado de be",
+    "summary": "Aprenderás a decir dónde estabas y cómo eran las cosas.",
+    "paragraphs": [
+     "En pasado, be tiene dos formas: was para I, he, she, it y were para you, we, they. I was at home. They were tired. Sirve tanto para «era» y «estaba» como para «fui» y «estuve».",
+     "La negación es wasn't, weren't. En la pregunta, was o were va delante: Were you at school? Where was he? Aquí no hace falta did.",
+     "There is también hace el pasado así: There was a problem (había un problema). There were many questions. Y para decir «nací» se dice I was born: I was born in Kyiv."
+    ],
+    "table": {
+     "head": [
+      "Sujeto",
+      "Afirmación",
+      "Negación",
+      "Pregunta"
+     ]
+    },
+    "examples": [
+     [
+      "It was cold last night.",
+      "Anoche hacía frío."
+     ],
+     [
+      "Where were you at ten?",
+      "¿Dónde estabas a las diez?"
+     ],
+     [
+      "The tickets weren't expensive.",
+      "Las entradas no eran caras."
+     ],
+     [
+      "Was the exam difficult?",
+      "¿Era difícil el examen?"
+     ],
+     [
+      "There were three letters on the table.",
+      "Había tres cartas en la mesa."
+     ],
+     [
+      "My grandmother was a nurse.",
+      "Mi abuela era enfermera."
+     ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe was o were.",
+      "items": [
+       {
+        "q": "We ___ in Paris in May.",
+        "a": "were"
+       },
+       {
+        "q": "The food ___ great.",
+        "a": "was"
+       },
+       {
+        "q": "My parents ___ worried.",
+        "a": "were"
+       },
+       {
+        "q": "___ you at the concert?",
+        "a": "Were"
+       },
+       {
+        "q": "I ___ very shy as a child.",
+        "a": "was"
+       },
+       {
+        "q": "There ___ two chairs in the hall.",
+        "a": "were"
+       },
+       {
+        "q": "Where ___ your phone?",
+        "a": "was"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon la frase en pasado.",
+      "items": [
+       {
+        "q": "I am at work.",
+        "a": "I was at work."
+       },
+       {
+        "q": "They aren't happy.",
+        "a": "They weren't happy."
+       },
+       {
+        "q": "Is it easy?",
+        "a": "Was it easy?"
+       },
+       {
+        "q": "She is my teacher.",
+        "a": "She was my teacher."
+       },
+       {
+        "q": "There is a queue.",
+        "a": "There was a queue."
+       },
+       {
+        "q": "Are you busy?",
+        "a": "Were you busy?"
        }
       ]
      }

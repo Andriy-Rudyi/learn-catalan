@@ -1025,7 +1025,8 @@ look (same templates' markup and CSS classes, the same word panel,
   A lesson may have `exercises`, in the format of the Catalan grammar units
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish
-  grammar has them in every lesson: 124 lessons from A1 to C2, in Ukrainian.
+  grammar has them in every lesson: 242 lessons from A1 to C2, in
+  Ukrainian, one topic to a lesson.
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
@@ -1033,7 +1034,7 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English grammar goes from A1 to B2 (19 lessons, up to reported speech, the
+  English grammar goes from A1 to B2 (37 lessons, 24 of them A1, up to reported speech, the
   third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
   point out the mistakes to watch for from each language. Every lesson has
   two or three exercises, the same in the three languages but for their
@@ -1511,7 +1512,7 @@ Telegram as in the Mini App above.
   has the rules, `strings.js` every text, one file for each game.
 - `tgcloud/` runs on Telegram: `handlers/message.js` answers /start,
   `endpoints/sync.js` keeps each player's progress, `tasks/profile.js` sets the
-  bot's descriptions (texts in `lib/texts.js`). `lib/progress.js` says what
+  bot's profile (texts in `lib/texts.js`). `lib/progress.js` says what
   progress is and how two copies of it (two phones) go together; the build
   copies it next to the page, which uses it too.
 - `scripts/build_languages_game.py` makes `dist/`: the page and the words, taken
@@ -1532,10 +1533,13 @@ server part.
 
 **Publishing.** Once: in @BotFather → the bot → Serverless, turn it on, and put
 CLI Access → Access token into the repository secret `LANGUAGES_GAME_TOKEN`.
-Then Actions → "Languages Game" → Run workflow, after every change. The first
-run prints the address (`Static: https://app….tgcloud.ai/`): set it in
-@BotFather as the bot's Main Mini App, which the Play button opens. What is in
-the repository replaces changes made in @BotFather's own editor.
+Then Actions → "Languages Game" → Run workflow, after every change. It also
+sets the avatar (`deploy/telegram/games-avatar.jpg`), the descriptions and the
+menu button. Only the picture above the description
+(`deploy/telegram/games-welcome.png`) and the Main Mini App (the "Open" button
+of the profile, the address in `tgcloud/lib/address.js`) are set by hand in
+@BotFather: the Bot API cannot. What is in the repository replaces changes made
+in @BotFather's own editor.
 
 ## Security
 

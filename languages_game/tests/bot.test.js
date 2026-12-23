@@ -1,8 +1,9 @@
 // The server part, with a stand-in for the platform's "sdk".
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { beforeEach, test } from 'node:test';
-import { answers, calls, store } from './fake_sdk/index.js';
+import { answers, BotApiError, calls, store } from './fake_sdk/index.js';
 
 const fake = new URL('./fake_sdk/index.js', import.meta.url).href;
 registerHooks({
@@ -11,6 +12,7 @@ registerHooks({
 const { default: sync } = await import('../tgcloud/endpoints/sync.js');
 const { default: message } = await import('../tgcloud/handlers/message.js');
 const { default: profile } = await import('../tgcloud/tasks/profile.js');
+const { bytes } = await import('../tgcloud/lib/base64.js');
 const { dayNumber } = await import('../tgcloud/lib/progress.js');
 
 const as = (id) => ({ initData: { user: { id } } });
@@ -18,6 +20,7 @@ const as = (id) => ({ initData: { user: { id } } });
 beforeEach(() => {
   store.clear();
   calls.length = 0;
+  for (const method of Object.keys(answers)) delete answers[method];
 });
 
 test('progress is kept for each player and grows from every phone', async () => {
@@ -37,10 +40,23 @@ test('days that have not come yet are not counted', async () => {
 test('a private message gets a welcome in the language of the sender', async () => {
   await message({ chat: { id: 5, type: 'private' }, from: { language_code: 'uk' }, text: '/start' });
   const [method, params] = calls[0];
-  assert.equal(method, 'sendMessage');
+  assert.equal(method, 'sendPhoto');
   assert.equal(params.chat_id, 5);
-  assert.match(params.text, /^Привіт!/);
-  assert.equal(params.reply_markup.inline_keyboard[0][0].text, 'Грати');
+  assert.match(params.caption, /^Привіт!/);
+  const [[button]] = params.reply_markup.inline_keyboard;
+  assert.equal(button.text, 'Грати');
+  assert.match(button.web_app.url, /^https:\/\/app\d+\.tgcloud\.ai\/$/);
+  const picture = new URL(params.photo).pathname;
+  assert.ok(readFileSync(new URL(`../dist${picture}`, import.meta.url)).length, 'the picture is published');
+});
+
+test('without the picture the welcome comes as text', async () => {
+  answers.sendPhoto = () => { throw new BotApiError(400); };
+  await message({ chat: { id: 5, type: 'private' }, from: { language_code: 'fr' } });
+  assert.equal(calls[1][0], 'sendMessage');
+  assert.match(calls[1][1].text, /^Bonjour/);
+  answers.sendPhoto = () => { throw new BotApiError(403); };
+  await assert.rejects(message({ chat: { id: 5, type: 'private' }, from: {} }), BotApiError);
 });
 
 test('the bot is quiet in groups', async () => {
@@ -48,13 +64,30 @@ test('the bot is quiet in groups', async () => {
   assert.equal(calls.length, 0);
 });
 
-test('only the descriptions that changed are sent', async () => {
-  assert.deepEqual(await profile(), { changed: 12 });
-  const sent = Object.fromEntries(calls.filter(([method]) => method === 'setMyDescription')
-    .map(([, params]) => [params.language_code, params.description]));
-  answers.getMyDescription = ({ language_code: code }) => ({ description: sent[code] });
-  const about = Object.fromEntries(calls.filter(([method]) => method === 'setMyShortDescription')
-    .map(([, params]) => [params.language_code, params.short_description]));
-  answers.getMyShortDescription = ({ language_code: code }) => ({ short_description: about[code] });
-  assert.deepEqual(await profile(), { changed: 0 });
+test('the profile is set once, and then only what changed', async () => {
+  const avatar = readFileSync(new URL('../../deploy/telegram/games-avatar.jpg', import.meta.url));
+  const input = { avatar: avatar.toString('base64') };
+  assert.ok(input.avatar.length < 60000, 'kv keeps up to 64 KB');
+  assert.equal((await profile(input)).changed.length, 14);
+
+  const sent = (method) => calls.filter(([name]) => name === method).map(([, params]) => params);
+  const [{ photo }] = sent('setMyProfilePhoto');
+  assert.equal(photo.type, 'static');
+  assert.ok(Buffer.from(photo.photo.content).equals(avatar));
+
+  const texts = (method) => Object.fromEntries(sent(method).map((params) => [params.language_code, params]));
+  const [descriptions, abouts, [menu]] = [
+    texts('setMyDescription'), texts('setMyShortDescription'), sent('setChatMenuButton')];
+  answers.getMyDescription = ({ language_code: code }) => descriptions[code];
+  answers.getMyShortDescription = ({ language_code: code }) => abouts[code];
+  answers.getChatMenuButton = () => menu.menu_button;
+  assert.deepEqual(await profile(input), { changed: [] });
+  assert.deepEqual(await profile(), { changed: [] });
+});
+
+test('base64 of any length', () => {
+  for (let length = 0; length < 9; length += 1) {
+    const content = Buffer.from([255, 0, 128, 7, 90, 201, 33, 64, 1].slice(0, length));
+    assert.deepEqual(Buffer.from(bytes(content.toString('base64'))), content);
+  }
 });
