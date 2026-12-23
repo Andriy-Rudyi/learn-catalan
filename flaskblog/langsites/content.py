@@ -60,6 +60,7 @@ PICTURES = {
     'compare': ('icon', 'title', 'note', 'items'),  # two or three choices side by side
     'scheme': ('pieces',),                          # a sentence piece by piece: [text, role(, key)]
     'timeline': ('text', 'note', 'marks'),          # ['point', 30], ['span', 10, 50], ['dots', 10, 20]; 50 is now
+    'steps': ('text', 'note'),                      # one after another: check in, security, gate
     'scale': ('text', 'note', 'percent'),           # from always to never, from all to nothing
     'place': ('where', 'text', 'note'),             # a ball and a box: PLACES
     'clock': ('time', 'text', 'note'),              # "3:15"

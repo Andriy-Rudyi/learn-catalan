@@ -198,20 +198,40 @@ class SectionTests(AppTestCase):
         self.assertGreater(count, 50)
 
     def test_english_lessons_in_detail(self):
-        """The English grammar and phonetics are explained in detail, in Ukrainian
-        for now: the other languages do not show the Ukrainian parts."""
-        for part in ('grammar', 'phonetics'):
+        """The English grammar and phonetics, and the vocabulary up to B1, are
+        explained in detail, in Ukrainian for now: the other languages do not
+        show the Ukrainian parts."""
+        for part in ('grammar', 'phonetics', 'vocabulary'):
             lessons = content_of('en')[part]
             for item in lessons:
+                if part == 'vocabulary' and item['level'] > 'B1':
+                    continue
                 self.assertIn('picture', item, item['title'])
                 self.assertGreaterEqual(len(item['more']), 2, item['title'])
                 self.assertGreaterEqual(len(item['mistakes']), 2, item['title'])
             page = self.client.get(f'/english/{part}/1?lang=uk').get_data(as_text=True)
             self.assertIn('lesson-picture', page)
             self.assertIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
+            if 'es' not in lessons[0]:  # not translated yet: shown in Ukrainian, whole
+                continue
             page = self.client.get(f'/english/{part}/1?lang=es').get_data(as_text=True)
             self.assertNotIn('lesson-picture', page)
             self.assertNotIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
+
+    def test_vocabulary_speaks_the_column_of_the_language(self):
+        """The speaker stands at the English words of a vocabulary table, also
+        when its first column is Ukrainian; steps are numbered."""
+        lessons = content_of('en')['vocabulary']
+        for number, item in enumerate(lessons, 1):
+            for table in (part.get('table') for part in item.get('more', ())):
+                column = (table.get('lang_columns') or [0])[0] if table else 0
+                for row in table['rows'] if table else ():
+                    self.assertNotRegex(row[column], '[а-яіїєґ]', (number, row))
+        page = self.client.get('/english/vocabulary/97?lang=uk').get_data(as_text=True)
+        self.assertIn('data-say="wake up, grow up, sit down"', page)
+        self.assertNotIn('data-say="без додатка"', page)
+        page = self.client.get('/english/vocabulary/76?lang=uk').get_data(as_text=True)
+        self.assertIn('<span class="pic-step" aria-hidden="true">5</span>', page)
 
     def check_parts(self, item, name):
         for section in item.get('more', ()):

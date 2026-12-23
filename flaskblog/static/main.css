@@ -644,6 +644,40 @@ a.article-title:hover {
   color: var(--bs-body-color);
 }
 
+.pic-steps > .pic-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.pic-steps > .pic-item + .pic-item {
+  margin-top: .75rem;
+}
+
+.pic-steps > .pic-item + .pic-item::before {
+  content: "";
+  position: absolute;
+  bottom: calc(50% + 1rem);
+  left: calc(1rem - 1px);
+  width: 2px;
+  height: .9rem;
+  background: var(--border-soft);
+}
+
+.pic-step {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-right: .75rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  font-weight: 600;
+  line-height: 2rem;
+  text-align: center;
+}
+
 .pic-scheme > .pic-item {
   display: flex;
   flex-wrap: wrap;
