@@ -1,10 +1,8 @@
 // The word of the day: six tries at a word of five letters.
 import { LEARNED } from './languages.js';
 import { FIRST_DAY, LENGTH, TRIES, clue, dailyIndex, isOver, judge, plain, squares } from './logic.js';
-import { buzz, el, languageName, say, show, t, top } from './page.js';
-import { progress, saveDaily, telegram, today } from './store.js';
-
-const LINK = 'https://t.me/languages_game';
+import { buzz, el, languageName, say, shareText, show, t, top } from './page.js';
+import { progress, saveDaily, today } from './store.js';
 
 export function dailyState(data) {
   const day = today();
@@ -19,13 +17,7 @@ function share(state, code) {
   const won = state.guesses.includes(state.answer);
   const score = `${won ? state.guesses.length : 'X'}/${TRIES}${state.hint ? ' 💡' : ''}`;
   const text = `${t('shareTitle', { language: languageName(code), n: state.day - FIRST_DAY + 1, score })}\n${squares(state.guesses, state.answer)}`;
-  if (telegram) {
-    telegram.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(LINK)}&text=${encodeURIComponent(text)}`);
-  } else if (navigator.share) {
-    navigator.share({ text: `${text}\n${LINK}` }).catch(() => {});
-  } else {
-    navigator.clipboard?.writeText(`${text}\n${LINK}`).then(() => say(t('copied')), () => {});
-  }
+  shareText(text, 'https://t.me/languages_game');
 }
 
 export function daily(data, home) {

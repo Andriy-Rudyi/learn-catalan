@@ -34,6 +34,11 @@
   <p class="small"><a href="{{ url_for('ai_keys.settings') }}">{{ _('Мої ключі ШІ') }}</a>
     – {{ _('для читання фото конспектів і точнішого перекладу фраз') }}</p>
 
+  {% if is_admin() %}
+  {% if telegram or google %}
+  <p class="small text-muted">{{ _('Акаунт редактора входить лише паролем: так безпечніше. Telegram і Google — для звичайних акаунтів.') }}</p>
+  {% endif %}
+  {% else %}
   {% if google %}
   <section class="content-section settings-card">
     <h2 class="settings-title">Google</h2>
@@ -64,6 +69,8 @@
     <div class="telegram-connect">{{ telegram_login(telegram, _('Підключити Telegram')) }}</div>
     {% endif %}
   </section>
+  {% endif %}
+
   {% endif %}
 
   <section class="content-section settings-card">

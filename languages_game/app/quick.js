@@ -1,7 +1,8 @@
 // The quick games: as many answers as possible in 60 seconds, two or three
 // buttons. The clock stands still while a mistake is shown, so that there is
 // time to read it.
-import { shuffle } from './logic.js';
+import { challengeButton, verdict } from './duel.js';
+import { seeded, shuffle } from './logic.js';
 import { buzz, el, show, t, top } from './page.js';
 import { finish } from './store.js';
 
@@ -10,9 +11,11 @@ const PAUSE = 1300;
 
 // A question: { word, translation, prompt?, choices, right, answer }, where a
 // choice is { text, label? }, `right` is the text of one of them, and `answer`
-// is shown after a mistake and in the list at the end.
-export function quick({ code, game, title, questions, pause = PAUSE, home }) {
-  let queue = shuffle(questions);
+// is shown after a mistake and in the list at the end. `round` is { level,
+// seed, rival? }: the seed puts the questions in order, `rival` is the score to
+// beat in a duel. `again` starts another round.
+export function quick({ code, game, title, questions, pause = PAUSE, round, again, home }) {
+  let queue = seeded(questions, round.seed, ({ prompt = '', word }) => prompt + word);
   const mistakes = [];
   let score = 0;
   let answered = 0;
@@ -31,7 +34,7 @@ export function quick({ code, game, title, questions, pause = PAUSE, home }) {
   function next() {
     waiting = null;
     if (!queue.length) queue = shuffle(questions);
-    question = queue.pop();
+    question = queue.shift();
     buttons = question.choices.map(({ text, label }) => el('button', { class: 'article', onclick: () => answer(text) },
       el('b', { lang: code }, text), label && el('small', {}, label)));
     choices.replaceChildren(...buttons);
@@ -73,7 +76,7 @@ export function quick({ code, game, title, questions, pause = PAUSE, home }) {
 
   function over() {
     // Opening the game and leaving the phone on the table is not playing.
-    const record = answered > 0 && finish(code, game, score);
+    const record = answered > 0 && finish(code, game, round.level, score);
     if (record) buzz('success');
     const learn = new Map(mistakes.map((item) => [item.answer, item.translation]));
     show([
@@ -81,9 +84,11 @@ export function quick({ code, game, title, questions, pause = PAUSE, home }) {
       el('section', { class: 'answer' },
         el('p', { class: 'note' }, record ? t('newBest') : t('timeUp')),
         el('p', { class: 'score' }, String(score)),
+        verdict(score, round.rival),
         el('div', { class: 'actions' },
-          el('button', { class: 'main', onclick: () => quick({ code, game, title, questions, pause, home }) }, t('again')),
-          el('button', { onclick: home }, t('home')))),
+          el('button', { class: 'main', onclick: again }, t('again')),
+          el('button', { onclick: home }, t('home')),
+          answered > 0 && challengeButton({ code, game, title, round, score }))),
       mistakes.length
         ? el('section', {}, el('h2', {}, t('mistakes')),
           el('ul', { class: 'words' }, ...[...learn].map(([text, translation]) => el('li', {},

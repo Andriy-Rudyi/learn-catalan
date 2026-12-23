@@ -3,7 +3,6 @@
 import { LEARNED } from './languages.js';
 import { t } from './page.js';
 import { quick } from './quick.js';
-import { level } from './store.js';
 
 // "El чи la?", "Der, die чи das?"
 export function genderTitle(code) {
@@ -12,7 +11,7 @@ export function genderTitle(code) {
   return t('gender', { list: list[0].toUpperCase() + list.slice(1) });
 }
 
-export function gender(data, home) {
+export function gender(data, round, home, again) {
   const { code } = data;
   const { articles } = LEARNED[code];
   const choices = Object.entries(articles).map(([kind, text]) => ({ text, label: t(kind) }));
@@ -20,10 +19,12 @@ export function gender(data, home) {
     code,
     game: 'gender',
     title: genderTitle(code),
-    questions: data.nouns.filter(([_word, _kind, group]) => group === level())
+    questions: data.nouns.filter(([_word, _kind, group]) => group === round.level)
       .map(([word, kind, _group, translation]) => ({
         word, translation, choices, right: articles[kind], answer: `${articles[kind]} ${word}`,
       })),
+    round,
+    again,
     home,
   });
 }

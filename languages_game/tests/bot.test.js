@@ -50,6 +50,19 @@ test('a private message gets a welcome in the language of the sender', async () 
   assert.ok(readFileSync(new URL(`../dist${picture}`, import.meta.url)).length, 'the picture is published');
 });
 
+test('the link of a duel gets a button that opens the duel', async () => {
+  const from = { language_code: 'uk' };
+  await message({ chat: { id: 5, type: 'private' }, from, text: '/start de-gender1-abc123-17' });
+  const [method, params] = calls[0];
+  assert.equal(method, 'sendMessage');
+  assert.match(params.text, /17/);
+  const [[button]] = params.reply_markup.inline_keyboard;
+  assert.match(button.web_app.url, /\.tgcloud\.ai\/\?duel=de-gender1-abc123-17$/);
+  await message({ chat: { id: 5, type: 'private' }, from, text: '/start something-else' });
+  assert.equal(calls[1][0], 'sendPhoto');
+  assert.doesNotMatch(calls[1][1].reply_markup.inline_keyboard[0][0].web_app.url, /\?/);
+});
+
 test('without the picture the welcome comes as text', async () => {
   answers.sendPhoto = () => { throw new BotApiError(400); };
   await message({ chat: { id: 5, type: 'private' }, from: { language_code: 'fr' } });

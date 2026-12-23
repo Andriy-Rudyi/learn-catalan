@@ -3,8 +3,12 @@ hands the page an ID token, a JWT signed by Google; ``id_token_user`` checks
 it against Google's published keys, our OAuth client as its audience and the
 nonce the page was given. The site holds no client secret.
 
-``account_for`` finds the account connected to the Google account, else the
-one with its (verified) email, which it connects, else makes one.
+``account_for`` finds the account connected to the Google account, else
+makes one. An account that already has the same email is not connected on
+its own: registration does not prove the address, so someone could have
+registered it first with a password of their own. Its owner logs in with
+the password (or "Forgot password", which mails the address) and connects
+Google on the account page.
 """
 
 import secrets
@@ -59,23 +63,26 @@ def id_token_user(token, nonce):
     email = str(claims.get('email') or '').strip()
     if not email or claims.get('email_verified') is not True:
         raise LoginError('email not verified')
-    return {'sub': str(claims['sub']), 'email': email,
-            'name': claims.get('name') or claims.get('given_name') or ''}
+    return {'sub': str(claims['sub']), 'email': email, 'given_name': claims.get('given_name') or '',
+            'name': claims.get('name') or ''}
+
+
+class EmailTaken(Exception):
+    """An account has this email but is not connected to this Google account."""
 
 
 def account_for(person):
-    """The account of this Google account: connected to it, or with its email
-    (connected now: whoever holds the Google account holds the address), or new."""
+    """The account connected to this Google account, or a new one."""
     user = User.query.filter_by(google_id=person['sub']).first()
     if user is None:
-        user = User.query.filter(db.func.lower(User.email) == person['email'].lower()).first()
-        if user is not None:
-            user.google_id = person['sub']
-        else:
-            user = User(username=oidc.free_username((person['name'], person['email'].split('@')[0]),
-                                                    'user{}'.format(person['sub'][-6:])),
-                        email=person['email'], password=oidc.unknown_password(),
-                        google_id=person['sub'])
-            db.session.add(user)
+        if User.query.filter(db.func.lower(User.email) == person['email'].lower()).first():
+            raise EmailTaken(person['email'])
+        # The first name only: the username is public (the profile page).
+        user = User(username=oidc.free_username((person['given_name'], person['name'],
+                                                 person['email'].split('@')[0]),
+                                                'user{}'.format(person['sub'][-6:])),
+                    email=person['email'], password=oidc.unknown_password(),
+                    google_id=person['sub'])
+        db.session.add(user)
         db.session.commit()
     return user

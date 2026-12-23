@@ -53,7 +53,15 @@ class LanguagesGameTests(unittest.TestCase):
             lists = [[line[0] for line in parts['daily']]
                      for pair, parts in self.data.items() if pair.startswith(learned)]
             self.assertTrue(all(words == lists[0] for words in lists), learned)
-            self.assertGreater(len(lists[0]), 100)
+            self.assertGreater(len(lists[0]), 200)
+            self.assertEqual(len(lists[0]), len(set(lists[0])), learned)
+
+    def test_almost_every_daily_word_has_an_example(self):
+        for code in ('ca', 'es', 'fr', 'en', 'uk'):
+            daily = self.data[code + '-' + code]['daily']
+            self.assertLess(sum(not line[1] for line in daily), 5, code)
+        words = {line[0] for line in self.data['es-es']['daily']}
+        self.assertLessEqual({line[0] for line in self.script.read_list('es', 'examples.tsv')}, words)
 
     def test_nothing_is_left_untranslated(self):
         for pair, parts in self.data.items():
