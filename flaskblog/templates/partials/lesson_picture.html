@@ -56,6 +56,8 @@
       <div class="pic-item">
         {% if picture.type == 'cards' %}
           {% if entry.icon %}{{ drawing(entry.icon) }}{% endif %}{{ label(entry) }}
+        {% elif picture.type == 'steps' %}
+          <span class="pic-step" aria-hidden="true">{{ loop.index }}</span><div>{{ label(entry) }}</div>
         {% elif picture.type == 'place' %}
           {{ place(entry.where) }}{{ label(entry) }}
         {% elif picture.type == 'clock' %}

@@ -1056,9 +1056,9 @@ look (same templates' markup and CSS classes, the same word panel,
   A lesson can explain in detail: `more` (parts of the explanation, each with a
   title, paragraphs, a table, examples), `mistakes` (the wrong sentence, the
   right one, why) and a `picture`. A picture is described in content.json, not
-  drawn as a file: seven kinds (`PICTURES` in `langsites/content.py`: cards with
-  icons, two choices side by side, a sentence piece by piece, a timeline, a
-  scale, places of a ball and a box, clocks), which
+  drawn as a file: eight kinds (`PICTURES` in `langsites/content.py`: cards with
+  icons, two choices side by side, a sentence piece by piece, a timeline,
+  steps, a scale, places of a ball and a box, clocks), which
   `templates/partials/lesson_picture.html` draws in the site's colours, so they
   look alike everywhere and on both themes. The icons are line icons of Tabler
   (and a few of Lucide) kept in `langsites/data/icons.json`; to add some:
@@ -1097,7 +1097,8 @@ look (same templates' markup and CSS classes, the same word panel,
   534 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English), one
   topic to a lesson, a table of words with listen buttons, examples and
-  exercises, in Ukrainian for now. Spanish has it too: 85 topics from A1 to B2,
+  exercises, in Ukrainian for now. The 152 lessons from A1 to B1 are explained in
+  detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2,
   in Ukrainian. A section
   without this part in its content.json does not show it.
   The transcriptions are phonemic, as American dictionaries write them:

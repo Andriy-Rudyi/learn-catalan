@@ -3,6 +3,7 @@
 {#- One lesson of a language section's grammar, vocabulary, phonetics or course
     (langsites/data/<code>/content.json), laid out like a Catalan grammar unit. -#}
 {% macro lesson_table(table) %}
+    {%- set spoken = table.lang_columns[0] if table and table.lang_columns else 0 %}
     {% if table %}
     <div class="table-responsive">
       <table class="table table-sm">
@@ -10,7 +11,7 @@
         <tbody>
           {% for row in table.rows %}
           <tr>{% for cell in row %}<td{% if loop.first or table.lang_columns and loop.index0 in table.lang_columns %} lang="{{ lang_site.code }}"{% endif %}>
-            {%- if page_key == 'vocabulary' and loop.first -%}
+            {%- if page_key == 'vocabulary' and loop.index0 == spoken -%}
             <button class="btn-speak btn-speak-sm" type="button" data-say="{{ cell }}" data-lang="{{ say_lang }}" aria-label="{{ _('Прослухати') }}">🔊</button> {% endif -%}
             {{ cell }}</td>{% endfor %}</tr>
           {% endfor %}
