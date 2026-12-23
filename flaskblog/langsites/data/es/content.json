@@ -4574,27 +4574,27 @@
      "items": [
       {
        "q": "___ ___ temprano. (yo, preferir, salir)",
-       "a": "Prefiero salir"
+       "a": "Prefiero, salir"
       },
       {
        "q": "Nos ___ ___ en casa. (encantar, cocinar)",
-       "a": "encanta cocinar"
+       "a": "encanta, cocinar"
       },
       {
        "q": "¿___ ___ en Navidad? (tú, pensar, viajar)",
-       "a": "Piensas viajar"
+       "a": "Piensas, viajar"
       },
       {
        "q": "Mi hermano ___ ___ la compra. (odiar, hacer)",
-       "a": "odia hacer"
+       "a": "odia, hacer"
       },
       {
        "q": "___ ___ un piso más grande. (nosotros, necesitar, encontrar)",
-       "a": "Necesitamos encontrar"
+       "a": "Necesitamos, encontrar"
       },
       {
        "q": "¿Te ___ ___ algo? (apetecer, beber)",
-       "a": "apetece beber"
+       "a": "apetece, beber"
       }
      ]
     }
