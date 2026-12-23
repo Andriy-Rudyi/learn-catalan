@@ -9,6 +9,13 @@
     <div class="auth-badge">{{ icon('login') }}</div>
     <h1 class="auth-title">{{ _('Вхід') }}</h1>
     <p class="auth-subtitle">{{ _('Раді бачити вас знову! Увійдіть, щоб відкрити «Мій словник».') }}</p>
+    {% if unconfirmed %}
+    <form method="POST" action="{{ url_for('users.confirm_resend') }}" class="auth-resend">
+      {{ resend_form.hidden_tag() }}
+      <input type="hidden" name="email" value="{{ unconfirmed }}">
+      <button type="submit" class="btn btn-outline-secondary btn-sm w-100">{{ _('Надіслати лист ще раз') }}</button>
+    </form>
+    {% endif %}
     <form method="POST" novalidate>
       {{ form.hidden_tag() }}
       {{ field(form.email, autocomplete="email", inputmode="email", autofocus=true) }}

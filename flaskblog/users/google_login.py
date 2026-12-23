@@ -12,6 +12,7 @@ Google on the account page.
 """
 
 import secrets
+from datetime import datetime
 
 from flask import current_app
 
@@ -82,7 +83,7 @@ def account_for(person):
                                                  person['email'].split('@')[0]),
                                                 'user{}'.format(person['sub'][-6:])),
                     email=person['email'], password=oidc.unknown_password(),
-                    google_id=person['sub'])
+                    google_id=person['sub'], email_confirmed_at=datetime.utcnow())  # Google checked it
         db.session.add(user)
         db.session.commit()
     return user

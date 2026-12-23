@@ -1198,6 +1198,9 @@ SECRET_KEY=your-secret-key-here
 DATABASE_PUBLIC_URL=postgresql://user:password@localhost/learn_catalan
 EMAIL_USER=your-smtp-user
 EMAIL_PASS=your-smtp-password
+MAIL_SERVER=smtp.gmail.com     # the mailbox's SMTP server (default smtp-mail.outlook.com), MAIL_PORT=587
+MAIL_SENDER=                   # the From address, if not the mailbox itself
+EMAIL_CONFIRMATION=True        # new accounts open after the link in a letter (default: on when EMAIL_USER is set)
 ADMIN_USERNAME=Andriy        # the editors' usernames, comma-separated ("Andriy,Marta"; the first is the owner)
 SHOW_FAQ=True                # set to False to hide the FAQ page
 DESIGN=modern                # set to classic to bring back the earlier look for everyone
@@ -1565,6 +1568,21 @@ if it was made with Telegram and holds nothing (no email, no row of any table
 pointing at it): the visitor has just proved both accounts theirs. Otherwise
 the answer is that it belongs to another account. Usernames cannot contain
 "@" (they are public).
+
+**Email confirmation** (`flaskblog/users/email_confirm.py`,
+`EMAIL_CONFIRMATION`, on by default once the site has a mailbox: `EMAIL_USER`,
+`EMAIL_PASS`, `MAIL_SERVER`). A new account opens only after the link in a
+letter to its address is opened (it works three days; the login page offers
+the letter again, once a minute at most, with the same answer for any
+address). The link confirms but logs nobody in. An address typed on the
+account page waits in `user.email_pending` and replaces the old one only
+when its link is opened. An address someone registered and never confirmed
+(an account with nothing in it) is given up to whoever confirms it, so a
+stranger cannot hold someone's address. Accounts made before this keep
+logging in (`email_confirmed_at` 1970-01-01, `models.EMAIL_ACCEPTED`); a
+password reset link and Google confirm the address too. Without a mailbox
+the site cannot send any letter, the password reset included: a failed
+letter is said on the page, not an error.
 
 **Log in with Google** (`flaskblog/users/google_login.py`, `POST
 /login/google`). Google's own Sign-In button (Google Identity Services,

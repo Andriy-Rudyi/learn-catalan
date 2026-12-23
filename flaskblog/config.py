@@ -188,13 +188,21 @@ class Config:
     LANGUAGE_SECTIONS = os.getenv('LANGUAGE_SECTIONS', BETA_DEFAULT) == 'True'
     API_RATE_LIMIT = int(os.getenv('API_RATE_LIMIT', '120'))
 
-    MAIL_SERVER = 'smtp-mail.outlook.com'
-    MAIL_PORT = 587
+    # The site's mailbox (password reset, email confirmation): any SMTP
+    # service, e.g. smtp.gmail.com with an app password, or Brevo.
+    MAIL_SERVER = os.getenv('MAIL_SERVER', 'smtp-mail.outlook.com')
+    MAIL_PORT = int(os.getenv('MAIL_PORT', '587'))
     MAIL_USE_TLS = True
-
-    #idk why, but import from .bash_profile , not from .profile
-    MAIL_USERNAME = os.environ.get('EMAIL_USER') 
+    MAIL_USERNAME = os.environ.get('EMAIL_USER')
     MAIL_PASSWORD = os.environ.get('EMAIL_PASS')
+    # The From address: MAIL_SENDER, else the mailbox itself.
+    MAIL_DEFAULT_SENDER = os.getenv('MAIL_SENDER') or os.environ.get('EMAIL_USER')
+
+    # A new account opens only after its email is confirmed by a link in a
+    # letter (flaskblog/users/email_confirm.py). On by default once the site
+    # can send mail (EMAIL_USER set): without a mailbox nobody could confirm.
+    EMAIL_CONFIRMATION = os.getenv('EMAIL_CONFIRMATION',
+                                   'True' if os.environ.get('EMAIL_USER') else 'False') == 'True'
 
 class TestConfig(Config):
     """Configuration for the test suite.
@@ -208,6 +216,8 @@ class TestConfig(Config):
     SQLALCHEMY_DATABASE_URI = os.getenv('TEST_DATABASE_URI', 'sqlite:///:memory:')
     WTF_CSRF_ENABLED = False
     MAIL_SUPPRESS_SEND = True
+    MAIL_DEFAULT_SENDER = 'site@example.com'
+    EMAIL_CONFIRMATION = False  # its own tests switch it on
     SHOW_FAQ = True
     DESIGN = 'modern'
     SEO = True

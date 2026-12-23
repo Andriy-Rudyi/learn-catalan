@@ -3702,3 +3702,6 @@ a.translator-gloss:hover {
 .google-login-button iframe { color-scheme: light; }
 
 .auth-gap { height: 10px; }
+
+/* "Send the letter again" above the login form (email confirmation). */
+.auth-resend { margin-bottom: 16px; }

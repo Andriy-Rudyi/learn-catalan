@@ -42,12 +42,15 @@ def save_picture(form_picture):
 
 def send_reset_email(user):
     token = user.get_reset_token()
-    msg = Message(_('LearnCatalan: зміна пароля'),
-                  sender='admin@learn-catalan.com',
-                  recipients=[user.email])
+    msg = Message(_('LearnCatalan: зміна пароля'), recipients=[user.email])
     msg.body = _(
         'Щоб змінити пароль, перейдіть за посиланням:\n{link}\n\n'
         'Якщо ви не надсилали цього запиту, просто проігноруйте лист, нічого не зміниться.\n',
         link=url_for('users.reset_token', token=token, _external=True),
     )
-    mail.send(msg)
+    try:
+        mail.send(msg)
+    except Exception as error:  # the mailbox is down or refuses: say so, do not fail the page
+        current_app.logger.warning('Password letter not sent: %s', type(error).__name__)
+        return False
+    return True
