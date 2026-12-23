@@ -1025,10 +1025,13 @@ look (same templates' markup and CSS classes, the same word panel,
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
-  French grammar goes from A1 to B2: 367 lessons, one topic to a lesson, in
+  French grammar goes from A1 to B2: 411 lessons, one topic to a lesson, in
   Catalan and Spanish (18 of them in Ukrainian too), each with examples and
   exercises, the same in every language but for their instructions. The same
   rule holds: only the choice of topics was checked against published grammars.
+  Its course part has reviews, a final test of 20 questions for each level and
+  situations (a dialogue or a story around one grammar point), all written for
+  this site; 39 main verbs have a table of forms on the conjugator page.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
@@ -1160,6 +1163,7 @@ DACCO=True                   # set to False to hide the DACCO entries and the wo
 APERTIUM_WORDS=True          # set to False to hide the words added from Apertium
 TRANSCRIPTION=True           # set to False to show only pronunciations typed in by an editor
 ADMIN_PANEL=True             # the admin panel at /admin/ (default: on only on the test site)
+PRIVATE_FILES_DIR=           # the editors' private shelf (default: private-files next to the code's folder)
 TEST_DATABASE_URI=           # optional, tests default to in-memory SQLite
 ```
 
@@ -1175,6 +1179,16 @@ or `ADMIN_PANEL=True`; on the main site it answers 404, like any address that
 does not exist, because everything behind it rested on one password. The
 editors' other pages there (new lessons, word editing, suggestions) stay. A
 developer's machine sets `ADMIN_PANEL=True` (or `TEST_SITE=True`) to use it.
+
+**The private shelf** (`/admin/shelf/`, `flaskblog/admin/shelf_view.py`).
+Textbooks and recordings under copyright never go into this public repository
+or onto the main site. The editors upload their own copies (PDF, audio,
+images, or a zip that is unpacked) to the shelf: it exists only where
+`TEST_SITE=True`, only editors can open it or its files, and the files lie
+outside the code in `PRIVATE_FILES_DIR` (on the laptop
+`/srv/app/private-files`), so a deploy does not touch them. They are not
+backed up. Uploads go in pieces and continue after a break; one that would
+leave less than 20% of the disk free is refused.
 
 **Beta parts.** The translator, the /text page, the C1/C2 course and the
 sections of the other languages are still being tried out: without their

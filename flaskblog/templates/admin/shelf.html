@@ -1,0 +1,117 @@
+{% extends 'admin/master.html' %}
+{#- /admin/shelf/ (flaskblog/admin/shelf_view.py). -#}
+{% block body %}
+<h1 class="h3 mt-3">Закрита полиця</h1>
+<p class="text-muted">
+  Підручники й записи, захищені авторським правом. Їх бачать тільки
+  редактори й тільки на тестовому сайті; у код сайту вони не потрапляють.
+  Не давайте посилань і файлів іншим.
+</p>
+
+<form id="shelf-upload" class="shelf-upload" data-url="{{ url_for('.upload') }}">
+  {{ form.hidden_tag() }}
+  <label>Файли (PDF, аудіо, зображення або zip)
+    <input type="file" name="files" class="form-control-file" accept="{{ accept }}" multiple required></label>
+  <label>Папка (можна не писати: буде назва файлу)
+    <input type="text" name="folder" class="form-control" maxlength="100"></label>
+  <button class="btn btn-primary" type="submit">Завантажити</button>
+  <p id="shelf-state" class="mt-2 mb-0" role="status"></p>
+</form>
+
+{% for folder in folders %}
+<details class="shelf-folder" {% if folders|length < 4 %}open{% endif %}>
+  <summary><strong>{{ folder.path or 'Без папки' }}</strong>
+    <span class="text-muted">({{ folder.files|length }})</span></summary>
+  <table class="table table-striped">
+    <tbody>
+    {% for file in folder.files %}
+      <tr>
+        <td><a href="{{ url_for('.file', path=file.path) }}" target="_blank" rel="noopener">{{ file.name }}</a>
+          {% if file.audio %}<audio controls preload="none" src="{{ url_for('.file', path=file.path) }}"></audio>{% endif %}</td>
+        <td class="small text-muted text-nowrap">{{ file.size|filesizeformat }}</td>
+        <td class="text-nowrap">
+          <form method="POST" action="{{ url_for('.delete') }}" data-confirm="Видалити файл «{{ file.name }}»?">
+            {{ form.hidden_tag() }}
+            <input type="hidden" name="path" value="{{ file.path }}">
+            <button class="btn btn-sm btn-outline-secondary" type="submit">Видалити</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if folder.path %}
+  <form method="POST" action="{{ url_for('.delete') }}" data-confirm="Видалити папку «{{ folder.path }}» з усім, що в ній є?">
+    {{ form.hidden_tag() }}
+    <input type="hidden" name="path" value="{{ folder.path }}">
+    <button class="btn btn-sm btn-outline-secondary" type="submit">Видалити всю папку</button>
+  </form>
+  {% endif %}
+</details>
+{% else %}
+<p>Полиця порожня.</p>
+{% endfor %}
+{% endblock %}
+
+{% block tail %}
+{{ super() }}
+<script>
+(function () {
+  document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      if (!window.confirm(form.dataset.confirm)) { event.preventDefault(); }
+    });
+  });
+
+  var form = document.getElementById('shelf-upload');
+  var state = document.getElementById('shelf-state');
+  var CHUNK = 4 * 1024 * 1024;
+
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+
+  // One piece; a lost connection is tried again a few times.
+  async function send(file, offset) {
+    for (var attempt = 0; ; attempt++) {
+      var data = new FormData();
+      data.append('csrf_token', form.elements.csrf_token.value);
+      data.append('name', file.name);
+      data.append('folder', form.elements.folder.value);
+      data.append('total', file.size);
+      data.append('modified', file.lastModified);
+      data.append('offset', offset);
+      data.append('chunk', file.slice(offset, offset + CHUNK), 'chunk');
+      var response = null;
+      try { response = await fetch(form.dataset.url, {method: 'POST', body: data}); } catch (error) {}
+      if (response && response.status < 500) {
+        var answer = await response.json().catch(function () { return {}; });
+        if (!response.ok) { throw new Error(answer.error || 'Сервер не прийняв файл.'); }
+        form.elements.csrf_token.value = answer.csrf_token;
+        return answer;
+      }
+      if (attempt === 5) { throw new Error("Немає зв'язку. Виберіть файл ще раз: завантаження продовжиться."); }
+      await wait(2000 * (attempt + 1));
+    }
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var button = form.querySelector('button');
+    var files = Array.from(form.elements.files.files);
+    button.disabled = true;
+    try {
+      for (var i = 0; i < files.length; i++) {
+        var answer = {received: 0, done: false};
+        while (!answer.done) {
+          state.textContent = files[i].name + ': ' + Math.floor(100 * answer.received / files[i].size) + '%';
+          answer = await send(files[i], answer.received);
+        }
+      }
+      window.location.reload();
+    } catch (error) {
+      state.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+{% endblock %}

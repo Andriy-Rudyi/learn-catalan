@@ -222,7 +222,7 @@ class SectionTests(AppTestCase):
         from flaskblog.tests.test_i18n import cyrillic_snippets
         cases = (('/german/grammar/1', 'Gènere i articles'), ('/german/phonetics/1', 'Umlauts'),
                  ('/german/course/5', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
-                 ('/french/grammar/98', 'El passé composé amb avoir'), ('/french/phonetics/1', 'vocals nasals'),
+                 ('/french/grammar/101', 'El passé composé amb avoir'), ('/french/phonetics/1', 'vocals nasals'),
                  ('/french/course', 'Exàmens dels nivells C1 i C2'), ('/german/grammar', 'El plural'))
         for url, text in cases:
             body = self.client.get(url + '?lang=ca').get_data(as_text=True)
@@ -337,6 +337,32 @@ class SectionTests(AppTestCase):
         lesson = self.client.get('/french/grammar/3?lang=uk').get_data(as_text=True)
         self.assertIn('Дієслово être у теперішньому часі', lesson)
         self.assertIn('id="toggle-answers"', lesson)
+
+    def test_french_course_with_reviews_tests_and_situations(self):
+        """Each level of the French course has reviews, a final test of 20
+        questions and situations; the main verbs have a table each."""
+        content = content_of('fr')
+        course, phonetics = content['course'], content['phonetics']
+        for level in ('A1', 'A2', 'B1', 'B2'):
+            titles = [item['ca']['title'] for item in course if item.get('level') == level]
+            for kind in ('Repàs ' + level, 'Situació: '):
+                self.assertTrue(any(title.startswith(kind) for title in titles), (level, kind))
+            final = next(item for item in course if item['ca']['title'] == 'Prova final ' + level)
+            for lang in ('ca', 'es'):
+                self.assertEqual(20, sum(len(block['items']) for block in final[lang]['exercises']), level)
+        with_exercises = [item for item in course + phonetics if item['ca'].get('exercises')]
+        self.assertGreater(len(with_exercises), 40)
+        for item in with_exercises:
+            self.check_exercises(item['ca'])
+            self.assertEqual([block['items'] for block in item['ca']['exercises']],
+                             [block['items'] for block in item['es']['exercises']], item['ca']['title'])
+        verbs = [item['ca']['title'].split(' – ')[0] for item in content['conjugator']]
+        self.assertEqual(len(verbs), len(set(verbs)))
+        for item in content['conjugator']:
+            table = item['ca']['table']
+            self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, item['ca']['title'])
+        page = self.client.get('/french/conjugator?lang=es').get_data(as_text=True)
+        self.assertIn("que j&#39;écrive", page)
 
     def test_english_grammar_from_a1_to_b2(self):
         """Every English grammar lesson, A1 to B2, is explained in Ukrainian,

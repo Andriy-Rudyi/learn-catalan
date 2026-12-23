@@ -60,6 +60,9 @@ On the virtual machine (see README, "An old laptop (VirtualBox)"):
   its own (test data, a copy of the main one: `sudo langsite-db-refresh`
   replaces it, after asking the owner); before that, Neon (the main site's).
   Never point a test or refresh at `PROD_DATABASE_URL` for writing.
+- `/srv/app/private-files`: the editors' private shelf (`/admin/shelf/`),
+  books under copyright. Never copy it into the repository or anywhere
+  public, and delete nothing there without the owner's "так".
 
 On Windows: VirtualBox runs the virtual machine without a window
 (`VBoxHeadless.exe`, started at log-in by the scheduled task "langsite VM";
