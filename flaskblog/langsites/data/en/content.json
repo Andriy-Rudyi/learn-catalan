@@ -28,6 +28,74 @@
      "Сонце гаряче."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте a або an.",
+     "items": [
+      {
+       "q": "___ umbrella",
+       "a": "an"
+      },
+      {
+       "q": "___ uniform",
+       "a": "a"
+      },
+      {
+       "q": "___ hour",
+       "a": "an"
+      },
+      {
+       "q": "___ European city",
+       "a": "a"
+      },
+      {
+       "q": "___ egg",
+       "a": "an"
+      },
+      {
+       "q": "___ old house",
+       "a": "an"
+      },
+      {
+       "q": "___ hotel",
+       "a": "a"
+      },
+      {
+       "q": "___ honest answer",
+       "a": "an"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте a, an або the.",
+     "items": [
+      {
+       "q": "I bought ___ jacket and ___ shirt. ___ jacket was expensive.",
+       "a": "a, a, The"
+      },
+      {
+       "q": "My brother is ___ architect.",
+       "a": "an"
+      },
+      {
+       "q": "Look at ___ moon!",
+       "a": "the"
+      },
+      {
+       "q": "Where's ___ kitchen in this apartment?",
+       "a": "the"
+      },
+      {
+       "q": "We stayed in ___ small hotel. ___ hotel was near the station.",
+       "a": "a, The"
+      },
+      {
+       "q": "There's ___ orange on the table.",
+       "a": "an"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Els articles a / an i the",
     "paragraphs": [
@@ -52,6 +120,74 @@
       "The sun is hot.",
       "El sol és calent."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi a o an.",
+      "items": [
+       {
+        "q": "___ umbrella",
+        "a": "an"
+       },
+       {
+        "q": "___ uniform",
+        "a": "a"
+       },
+       {
+        "q": "___ hour",
+        "a": "an"
+       },
+       {
+        "q": "___ European city",
+        "a": "a"
+       },
+       {
+        "q": "___ egg",
+        "a": "an"
+       },
+       {
+        "q": "___ old house",
+        "a": "an"
+       },
+       {
+        "q": "___ hotel",
+        "a": "a"
+       },
+       {
+        "q": "___ honest answer",
+        "a": "an"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi a, an o the.",
+      "items": [
+       {
+        "q": "I bought ___ jacket and ___ shirt. ___ jacket was expensive.",
+        "a": "a, a, The"
+       },
+       {
+        "q": "My brother is ___ architect.",
+        "a": "an"
+       },
+       {
+        "q": "Look at ___ moon!",
+        "a": "the"
+       },
+       {
+        "q": "Where's ___ kitchen in this apartment?",
+        "a": "the"
+       },
+       {
+        "q": "We stayed in ___ small hotel. ___ hotel was near the station.",
+        "a": "a, The"
+       },
+       {
+        "q": "There's ___ orange on the table.",
+        "a": "an"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -78,6 +214,74 @@
       "The sun is hot.",
       "El sol está caliente."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe a o an.",
+      "items": [
+       {
+        "q": "___ umbrella",
+        "a": "an"
+       },
+       {
+        "q": "___ uniform",
+        "a": "a"
+       },
+       {
+        "q": "___ hour",
+        "a": "an"
+       },
+       {
+        "q": "___ European city",
+        "a": "a"
+       },
+       {
+        "q": "___ egg",
+        "a": "an"
+       },
+       {
+        "q": "___ old house",
+        "a": "an"
+       },
+       {
+        "q": "___ hotel",
+        "a": "a"
+       },
+       {
+        "q": "___ honest answer",
+        "a": "an"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe a, an o the.",
+      "items": [
+       {
+        "q": "I bought ___ jacket and ___ shirt. ___ jacket was expensive.",
+        "a": "a, a, The"
+       },
+       {
+        "q": "My brother is ___ architect.",
+        "a": "an"
+       },
+       {
+        "q": "Look at ___ moon!",
+        "a": "the"
+       },
+       {
+        "q": "Where's ___ kitchen in this apartment?",
+        "a": "the"
+       },
+       {
+        "q": "We stayed in ___ small hotel. ___ hotel was near the station.",
+        "a": "a, The"
+       },
+       {
+        "q": "There's ___ orange on the table.",
+        "a": "an"
+       }
+      ]
+     }
     ]
    }
   },
@@ -141,6 +345,70 @@
      "Холодно?"
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте am, is або are.",
+     "items": [
+      {
+       "q": "I ___ from Lviv.",
+       "a": "am"
+      },
+      {
+       "q": "My parents ___ at work.",
+       "a": "are"
+      },
+      {
+       "q": "___ you hungry?",
+       "a": "Are"
+      },
+      {
+       "q": "This coffee ___ cold.",
+       "a": "is"
+      },
+      {
+       "q": "We ___ ready.",
+       "a": "are"
+      },
+      {
+       "q": "___ it late?",
+       "a": "Is"
+      },
+      {
+       "q": "You ___ right.",
+       "a": "are"
+      },
+      {
+       "q": "Olena and I ___ neighbors.",
+       "a": "are"
+      }
+     ]
+    },
+    {
+     "instruction": "Зробіть заперечення зі скороченою формою.",
+     "items": [
+      {
+       "q": "She is at school.",
+       "a": "She isn't at school. / She's not at school."
+      },
+      {
+       "q": "I am sure.",
+       "a": "I'm not sure."
+      },
+      {
+       "q": "They are tired.",
+       "a": "They aren't tired. / They're not tired."
+      },
+      {
+       "q": "It is far.",
+       "a": "It isn't far. / It's not far."
+      },
+      {
+       "q": "We are late.",
+       "a": "We aren't late. / We're not late."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "El verb to be en present",
     "paragraphs": [
@@ -167,6 +435,70 @@
       "Is it cold?",
       "Fa fred?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi am, is o are.",
+      "items": [
+       {
+        "q": "I ___ from Lviv.",
+        "a": "am"
+       },
+       {
+        "q": "My parents ___ at work.",
+        "a": "are"
+       },
+       {
+        "q": "___ you hungry?",
+        "a": "Are"
+       },
+       {
+        "q": "This coffee ___ cold.",
+        "a": "is"
+       },
+       {
+        "q": "We ___ ready.",
+        "a": "are"
+       },
+       {
+        "q": "___ it late?",
+        "a": "Is"
+       },
+       {
+        "q": "You ___ right.",
+        "a": "are"
+       },
+       {
+        "q": "Olena and I ___ neighbors.",
+        "a": "are"
+       }
+      ]
+     },
+     {
+      "instruction": "Fes la negació amb la forma contreta.",
+      "items": [
+       {
+        "q": "She is at school.",
+        "a": "She isn't at school. / She's not at school."
+       },
+       {
+        "q": "I am sure.",
+        "a": "I'm not sure."
+       },
+       {
+        "q": "They are tired.",
+        "a": "They aren't tired. / They're not tired."
+       },
+       {
+        "q": "It is far.",
+        "a": "It isn't far. / It's not far."
+       },
+       {
+        "q": "We are late.",
+        "a": "We aren't late. / We're not late."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -195,6 +527,70 @@
       "Is it cold?",
       "¿Hace frío?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe am, is o are.",
+      "items": [
+       {
+        "q": "I ___ from Lviv.",
+        "a": "am"
+       },
+       {
+        "q": "My parents ___ at work.",
+        "a": "are"
+       },
+       {
+        "q": "___ you hungry?",
+        "a": "Are"
+       },
+       {
+        "q": "This coffee ___ cold.",
+        "a": "is"
+       },
+       {
+        "q": "We ___ ready.",
+        "a": "are"
+       },
+       {
+        "q": "___ it late?",
+        "a": "Is"
+       },
+       {
+        "q": "You ___ right.",
+        "a": "are"
+       },
+       {
+        "q": "Olena and I ___ neighbors.",
+        "a": "are"
+       }
+      ]
+     },
+     {
+      "instruction": "Haz la negación con la forma contraída.",
+      "items": [
+       {
+        "q": "She is at school.",
+        "a": "She isn't at school. / She's not at school."
+       },
+       {
+        "q": "I am sure.",
+        "a": "I'm not sure."
+       },
+       {
+        "q": "They are tired.",
+        "a": "They aren't tired. / They're not tired."
+       },
+       {
+        "q": "It is far.",
+        "a": "It isn't far. / It's not far."
+       },
+       {
+        "q": "We are late.",
+        "a": "We aren't late. / We're not late."
+       }
+      ]
+     }
     ]
    }
   },
@@ -266,6 +662,70 @@
      "Мої зуби білі."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Напишіть множину.",
+     "items": [
+      {
+       "q": "bus",
+       "a": "buses"
+      },
+      {
+       "q": "dog",
+       "a": "dogs"
+      },
+      {
+       "q": "woman",
+       "a": "women"
+      },
+      {
+       "q": "dish",
+       "a": "dishes"
+      },
+      {
+       "q": "tooth",
+       "a": "teeth"
+      },
+      {
+       "q": "fox",
+       "a": "foxes"
+      },
+      {
+       "q": "child",
+       "a": "children"
+      },
+      {
+       "q": "match",
+       "a": "matches"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I have two childs.",
+       "a": "I have two children."
+      },
+      {
+       "q": "The mans are tall.",
+       "a": "The men are tall."
+      },
+      {
+       "q": "She has three watch.",
+       "a": "She has three watches."
+      },
+      {
+       "q": "My tooths hurt.",
+       "a": "My teeth hurt."
+      },
+      {
+       "q": "The boxs are empty.",
+       "a": "The boxes are empty."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "El plural dels noms i les excepcions",
     "summary": "Aprendràs a formar el plural dels noms i les excepcions més importants.",
@@ -328,6 +788,70 @@
       "My teeth are white.",
       "Tinc les dents blanques."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el plural.",
+      "items": [
+       {
+        "q": "bus",
+        "a": "buses"
+       },
+       {
+        "q": "dog",
+        "a": "dogs"
+       },
+       {
+        "q": "woman",
+        "a": "women"
+       },
+       {
+        "q": "dish",
+        "a": "dishes"
+       },
+       {
+        "q": "tooth",
+        "a": "teeth"
+       },
+       {
+        "q": "fox",
+        "a": "foxes"
+       },
+       {
+        "q": "child",
+        "a": "children"
+       },
+       {
+        "q": "match",
+        "a": "matches"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I have two childs.",
+        "a": "I have two children."
+       },
+       {
+        "q": "The mans are tall.",
+        "a": "The men are tall."
+       },
+       {
+        "q": "She has three watch.",
+        "a": "She has three watches."
+       },
+       {
+        "q": "My tooths hurt.",
+        "a": "My teeth hurt."
+       },
+       {
+        "q": "The boxs are empty.",
+        "a": "The boxes are empty."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -392,6 +916,70 @@
       "My teeth are white.",
       "Tengo los dientes blancos."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el plural.",
+      "items": [
+       {
+        "q": "bus",
+        "a": "buses"
+       },
+       {
+        "q": "dog",
+        "a": "dogs"
+       },
+       {
+        "q": "woman",
+        "a": "women"
+       },
+       {
+        "q": "dish",
+        "a": "dishes"
+       },
+       {
+        "q": "tooth",
+        "a": "teeth"
+       },
+       {
+        "q": "fox",
+        "a": "foxes"
+       },
+       {
+        "q": "child",
+        "a": "children"
+       },
+       {
+        "q": "match",
+        "a": "matches"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I have two childs.",
+        "a": "I have two children."
+       },
+       {
+        "q": "The mans are tall.",
+        "a": "The men are tall."
+       },
+       {
+        "q": "She has three watch.",
+        "a": "She has three watches."
+       },
+       {
+        "q": "My tooths hurt.",
+        "a": "My teeth hurt."
+       },
+       {
+        "q": "The boxs are empty.",
+        "a": "The boxes are empty."
+       }
+      ]
+     }
     ]
    }
   },
@@ -458,6 +1046,66 @@
      "Чи є чисті склянки?"
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте There is або There are.",
+     "items": [
+      {
+       "q": "___ a bank on this street.",
+       "a": "There is"
+      },
+      {
+       "q": "___ twelve months in a year.",
+       "a": "There are"
+      },
+      {
+       "q": "___ some rice in the pan.",
+       "a": "There is"
+      },
+      {
+       "q": "___ a lamp and two chairs in my room.",
+       "a": "There is"
+      },
+      {
+       "q": "___ five people in the car.",
+       "a": "There are"
+      },
+      {
+       "q": "___ a lot of snow outside.",
+       "a": "There is"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте Is there, Are there, isn't або aren't.",
+     "items": [
+      {
+       "q": "___ any shops near your house?",
+       "a": "Are there"
+      },
+      {
+       "q": "___ a swimming pool in the hotel?",
+       "a": "Is there"
+      },
+      {
+       "q": "There ___ any buses after midnight.",
+       "a": "aren't"
+      },
+      {
+       "q": "There ___ any sugar in my tea.",
+       "a": "isn't"
+      },
+      {
+       "q": "___ any bread at home?",
+       "a": "Is there"
+      },
+      {
+       "q": "There ___ any students in the classroom.",
+       "a": "aren't"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "There is i There are",
     "summary": "Aprendràs a dir què hi ha i on és.",
@@ -515,6 +1163,66 @@
       "Are there any clean glasses?",
       "Hi ha gots nets?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi There is o There are.",
+      "items": [
+       {
+        "q": "___ a bank on this street.",
+        "a": "There is"
+       },
+       {
+        "q": "___ twelve months in a year.",
+        "a": "There are"
+       },
+       {
+        "q": "___ some rice in the pan.",
+        "a": "There is"
+       },
+       {
+        "q": "___ a lamp and two chairs in my room.",
+        "a": "There is"
+       },
+       {
+        "q": "___ five people in the car.",
+        "a": "There are"
+       },
+       {
+        "q": "___ a lot of snow outside.",
+        "a": "There is"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi Is there, Are there, isn't o aren't.",
+      "items": [
+       {
+        "q": "___ any shops near your house?",
+        "a": "Are there"
+       },
+       {
+        "q": "___ a swimming pool in the hotel?",
+        "a": "Is there"
+       },
+       {
+        "q": "There ___ any buses after midnight.",
+        "a": "aren't"
+       },
+       {
+        "q": "There ___ any sugar in my tea.",
+        "a": "isn't"
+       },
+       {
+        "q": "___ any bread at home?",
+        "a": "Is there"
+       },
+       {
+        "q": "There ___ any students in the classroom.",
+        "a": "aren't"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -574,6 +1282,66 @@
       "Are there any clean glasses?",
       "¿Hay vasos limpios?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe There is o There are.",
+      "items": [
+       {
+        "q": "___ a bank on this street.",
+        "a": "There is"
+       },
+       {
+        "q": "___ twelve months in a year.",
+        "a": "There are"
+       },
+       {
+        "q": "___ some rice in the pan.",
+        "a": "There is"
+       },
+       {
+        "q": "___ a lamp and two chairs in my room.",
+        "a": "There is"
+       },
+       {
+        "q": "___ five people in the car.",
+        "a": "There are"
+       },
+       {
+        "q": "___ a lot of snow outside.",
+        "a": "There is"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe Is there, Are there, isn't o aren't.",
+      "items": [
+       {
+        "q": "___ any shops near your house?",
+        "a": "Are there"
+       },
+       {
+        "q": "___ a swimming pool in the hotel?",
+        "a": "Is there"
+       },
+       {
+        "q": "There ___ any buses after midnight.",
+        "a": "aren't"
+       },
+       {
+        "q": "There ___ any sugar in my tea.",
+        "a": "isn't"
+       },
+       {
+        "q": "___ any bread at home?",
+        "a": "Is there"
+       },
+       {
+        "q": "There ___ any students in the classroom.",
+        "a": "aren't"
+       }
+      ]
+     }
     ]
    }
   },
@@ -620,6 +1388,70 @@
      "Кімната мого брата чиста."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте потрібний присвійний займенник.",
+     "items": [
+      {
+       "q": "I have a sister. ___ name is Daria.",
+       "a": "Her"
+      },
+      {
+       "q": "We live here. This is ___ house.",
+       "a": "our"
+      },
+      {
+       "q": "Mark has a dog. ___ dog is old.",
+       "a": "His"
+      },
+      {
+       "q": "They have two children. ___ children are small.",
+       "a": "Their"
+      },
+      {
+       "q": "The cat is eating ___ food.",
+       "a": "its"
+      },
+      {
+       "q": "Do you like ___ new job?",
+       "a": "your"
+      },
+      {
+       "q": "I can't find ___ keys.",
+       "a": "my"
+      }
+     ]
+    },
+    {
+     "instruction": "Скажіть те саме з 's або лише з апострофом.",
+     "items": [
+      {
+       "q": "the bike of my sister",
+       "a": "my sister's bike"
+      },
+      {
+       "q": "the car of my parents",
+       "a": "my parents' car"
+      },
+      {
+       "q": "the phone of Peter",
+       "a": "Peter's phone"
+      },
+      {
+       "q": "the toys of the children",
+       "a": "the children's toys"
+      },
+      {
+       "q": "the room of the boys",
+       "a": "the boys' room"
+      },
+      {
+       "q": "the name of the teacher",
+       "a": "the teacher's name"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Els possessius i 's",
     "summary": "Aprendràs a dir de qui és una cosa amb els possessius i amb 's.",
@@ -661,6 +1493,70 @@
       "My brother's room is clean.",
       "L'habitació del meu germà està neta."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi el possessiu que calgui.",
+      "items": [
+       {
+        "q": "I have a sister. ___ name is Daria.",
+        "a": "Her"
+       },
+       {
+        "q": "We live here. This is ___ house.",
+        "a": "our"
+       },
+       {
+        "q": "Mark has a dog. ___ dog is old.",
+        "a": "His"
+       },
+       {
+        "q": "They have two children. ___ children are small.",
+        "a": "Their"
+       },
+       {
+        "q": "The cat is eating ___ food.",
+        "a": "its"
+       },
+       {
+        "q": "Do you like ___ new job?",
+        "a": "your"
+       },
+       {
+        "q": "I can't find ___ keys.",
+        "a": "my"
+       }
+      ]
+     },
+     {
+      "instruction": "Digues el mateix amb 's o només amb l'apòstrof.",
+      "items": [
+       {
+        "q": "the bike of my sister",
+        "a": "my sister's bike"
+       },
+       {
+        "q": "the car of my parents",
+        "a": "my parents' car"
+       },
+       {
+        "q": "the phone of Peter",
+        "a": "Peter's phone"
+       },
+       {
+        "q": "the toys of the children",
+        "a": "the children's toys"
+       },
+       {
+        "q": "the room of the boys",
+        "a": "the boys' room"
+       },
+       {
+        "q": "the name of the teacher",
+        "a": "the teacher's name"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -704,6 +1600,70 @@
       "My brother's room is clean.",
       "La habitación de mi hermano está limpia."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el posesivo que corresponda.",
+      "items": [
+       {
+        "q": "I have a sister. ___ name is Daria.",
+        "a": "Her"
+       },
+       {
+        "q": "We live here. This is ___ house.",
+        "a": "our"
+       },
+       {
+        "q": "Mark has a dog. ___ dog is old.",
+        "a": "His"
+       },
+       {
+        "q": "They have two children. ___ children are small.",
+        "a": "Their"
+       },
+       {
+        "q": "The cat is eating ___ food.",
+        "a": "its"
+       },
+       {
+        "q": "Do you like ___ new job?",
+        "a": "your"
+       },
+       {
+        "q": "I can't find ___ keys.",
+        "a": "my"
+       }
+      ]
+     },
+     {
+      "instruction": "Di lo mismo con 's o solo con el apóstrofo.",
+      "items": [
+       {
+        "q": "the bike of my sister",
+        "a": "my sister's bike"
+       },
+       {
+        "q": "the car of my parents",
+        "a": "my parents' car"
+       },
+       {
+        "q": "the phone of Peter",
+        "a": "Peter's phone"
+       },
+       {
+        "q": "the toys of the children",
+        "a": "the children's toys"
+       },
+       {
+        "q": "the room of the boys",
+        "a": "the boys' room"
+       },
+       {
+        "q": "the name of the teacher",
+        "a": "the teacher's name"
+       }
+      ]
+     }
     ]
    }
   },
@@ -765,6 +1725,66 @@
      "Тут часто йде дощ?"
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте Do або Does.",
+     "items": [
+      {
+       "q": "___ you play tennis?",
+       "a": "Do"
+      },
+      {
+       "q": "___ your father cook?",
+       "a": "Does"
+      },
+      {
+       "q": "___ the children sleep well?",
+       "a": "Do"
+      },
+      {
+       "q": "___ this bus stop here?",
+       "a": "Does"
+      },
+      {
+       "q": "___ we have milk?",
+       "a": "Do"
+      },
+      {
+       "q": "___ Maria speak French?",
+       "a": "Does"
+      }
+     ]
+    },
+    {
+     "instruction": "Перетворіть речення на запитання.",
+     "items": [
+      {
+       "q": "He likes fish.",
+       "a": "Does he like fish?"
+      },
+      {
+       "q": "They work at night.",
+       "a": "Do they work at night?"
+      },
+      {
+       "q": "She watches TV.",
+       "a": "Does she watch TV?"
+      },
+      {
+       "q": "The train leaves at six.",
+       "a": "Does the train leave at six?"
+      },
+      {
+       "q": "You need help.",
+       "a": "Do you need help?"
+      },
+      {
+       "q": "He is at home.",
+       "a": "Is he at home?"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Les preguntes amb do i does",
     "summary": "Aprendràs a fer preguntes de sí o no en present simple amb do i does.",
@@ -805,6 +1825,66 @@
       "Does it rain often here?",
       "Hi plou sovint, aquí?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi Do o Does.",
+      "items": [
+       {
+        "q": "___ you play tennis?",
+        "a": "Do"
+       },
+       {
+        "q": "___ your father cook?",
+        "a": "Does"
+       },
+       {
+        "q": "___ the children sleep well?",
+        "a": "Do"
+       },
+       {
+        "q": "___ this bus stop here?",
+        "a": "Does"
+       },
+       {
+        "q": "___ we have milk?",
+        "a": "Do"
+       },
+       {
+        "q": "___ Maria speak French?",
+        "a": "Does"
+       }
+      ]
+     },
+     {
+      "instruction": "Converteix la frase en una pregunta.",
+      "items": [
+       {
+        "q": "He likes fish.",
+        "a": "Does he like fish?"
+       },
+       {
+        "q": "They work at night.",
+        "a": "Do they work at night?"
+       },
+       {
+        "q": "She watches TV.",
+        "a": "Does she watch TV?"
+       },
+       {
+        "q": "The train leaves at six.",
+        "a": "Does the train leave at six?"
+       },
+       {
+        "q": "You need help.",
+        "a": "Do you need help?"
+       },
+       {
+        "q": "He is at home.",
+        "a": "Is he at home?"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -847,6 +1927,66 @@
       "Does it rain often here?",
       "¿Llueve a menudo aquí?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe Do o Does.",
+      "items": [
+       {
+        "q": "___ you play tennis?",
+        "a": "Do"
+       },
+       {
+        "q": "___ your father cook?",
+        "a": "Does"
+       },
+       {
+        "q": "___ the children sleep well?",
+        "a": "Do"
+       },
+       {
+        "q": "___ this bus stop here?",
+        "a": "Does"
+       },
+       {
+        "q": "___ we have milk?",
+        "a": "Do"
+       },
+       {
+        "q": "___ Maria speak French?",
+        "a": "Does"
+       }
+      ]
+     },
+     {
+      "instruction": "Convierte la frase en una pregunta.",
+      "items": [
+       {
+        "q": "He likes fish.",
+        "a": "Does he like fish?"
+       },
+       {
+        "q": "They work at night.",
+        "a": "Do they work at night?"
+       },
+       {
+        "q": "She watches TV.",
+        "a": "Does she watch TV?"
+       },
+       {
+        "q": "The train leaves at six.",
+        "a": "Does the train leave at six?"
+       },
+       {
+        "q": "You need help.",
+        "a": "Do you need help?"
+       },
+       {
+        "q": "He is at home.",
+        "a": "Is he at home?"
+       }
+      ]
+     }
     ]
    }
   },
@@ -871,6 +2011,66 @@
      "Вода кипить за 100 градусів."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в Present Simple або Present Continuous.",
+     "items": [
+      {
+       "q": "Be quiet! The baby ___. (sleep)",
+       "a": "is sleeping"
+      },
+      {
+       "q": "My aunt ___ English at a school. (teach)",
+       "a": "teaches"
+      },
+      {
+       "q": "We usually ___ dinner at seven. (have)",
+       "a": "have"
+      },
+      {
+       "q": "Look! It ___. (snow)",
+       "a": "is snowing"
+      },
+      {
+       "q": "This train ___ at every station. (stop)",
+       "a": "stops"
+      },
+      {
+       "q": "I can't talk now, I ___. (drive)",
+       "a": "am driving"
+      },
+      {
+       "q": "She ___ to the gym every Friday. (go)",
+       "a": "goes"
+      },
+      {
+       "q": "This week he ___ from home. (work)",
+       "a": "is working"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "She work in a hospital.",
+       "a": "She works in a hospital."
+      },
+      {
+       "q": "I reading a book now.",
+       "a": "I'm reading a book now."
+      },
+      {
+       "q": "He is play football at the moment.",
+       "a": "He is playing football at the moment."
+      },
+      {
+       "q": "Water is freezing at 0 degrees.",
+       "a": "Water freezes at 0 degrees."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Present Simple i Present Continuous",
     "paragraphs": [
@@ -890,6 +2090,66 @@
       "Water boils at 100 degrees.",
       "L'aigua bull a 100 graus."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb en Present Simple o Present Continuous.",
+      "items": [
+       {
+        "q": "Be quiet! The baby ___. (sleep)",
+        "a": "is sleeping"
+       },
+       {
+        "q": "My aunt ___ English at a school. (teach)",
+        "a": "teaches"
+       },
+       {
+        "q": "We usually ___ dinner at seven. (have)",
+        "a": "have"
+       },
+       {
+        "q": "Look! It ___. (snow)",
+        "a": "is snowing"
+       },
+       {
+        "q": "This train ___ at every station. (stop)",
+        "a": "stops"
+       },
+       {
+        "q": "I can't talk now, I ___. (drive)",
+        "a": "am driving"
+       },
+       {
+        "q": "She ___ to the gym every Friday. (go)",
+        "a": "goes"
+       },
+       {
+        "q": "This week he ___ from home. (work)",
+        "a": "is working"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "She work in a hospital.",
+        "a": "She works in a hospital."
+       },
+       {
+        "q": "I reading a book now.",
+        "a": "I'm reading a book now."
+       },
+       {
+        "q": "He is play football at the moment.",
+        "a": "He is playing football at the moment."
+       },
+       {
+        "q": "Water is freezing at 0 degrees.",
+        "a": "Water freezes at 0 degrees."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -911,6 +2171,66 @@
       "Water boils at 100 degrees.",
       "El agua hierve a 100 grados."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo en Present Simple o Present Continuous.",
+      "items": [
+       {
+        "q": "Be quiet! The baby ___. (sleep)",
+        "a": "is sleeping"
+       },
+       {
+        "q": "My aunt ___ English at a school. (teach)",
+        "a": "teaches"
+       },
+       {
+        "q": "We usually ___ dinner at seven. (have)",
+        "a": "have"
+       },
+       {
+        "q": "Look! It ___. (snow)",
+        "a": "is snowing"
+       },
+       {
+        "q": "This train ___ at every station. (stop)",
+        "a": "stops"
+       },
+       {
+        "q": "I can't talk now, I ___. (drive)",
+        "a": "am driving"
+       },
+       {
+        "q": "She ___ to the gym every Friday. (go)",
+        "a": "goes"
+       },
+       {
+        "q": "This week he ___ from home. (work)",
+        "a": "is working"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "She work in a hospital.",
+        "a": "She works in a hospital."
+       },
+       {
+        "q": "I reading a book now.",
+        "a": "I'm reading a book now."
+       },
+       {
+        "q": "He is play football at the moment.",
+        "a": "He is playing football at the moment."
+       },
+       {
+        "q": "Water is freezing at 0 degrees.",
+        "a": "Water freezes at 0 degrees."
+       }
+      ]
+     }
     ]
    }
   },
@@ -999,6 +2319,74 @@
      "Ти бачив цей фільм?"
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в Past Simple.",
+     "items": [
+      {
+       "q": "We ___ the museum on Saturday. (visit)",
+       "a": "visited"
+      },
+      {
+       "q": "She ___ to Berlin last year. (go)",
+       "a": "went"
+      },
+      {
+       "q": "I ___ a new lamp yesterday. (buy)",
+       "a": "bought"
+      },
+      {
+       "q": "They ___ in Rome in 2010. (live)",
+       "a": "lived"
+      },
+      {
+       "q": "He ___ Spanish at university. (study)",
+       "a": "studied"
+      },
+      {
+       "q": "The children ___ a great day. (have)",
+       "a": "had"
+      },
+      {
+       "q": "I ___ to music all evening. (listen)",
+       "a": "listened"
+      },
+      {
+       "q": "The train ___ ten minutes ago. (arrive)",
+       "a": "arrived"
+      }
+     ]
+    },
+    {
+     "instruction": "Зробіть запитання (?) або заперечення (-).",
+     "items": [
+      {
+       "q": "They bought the house. (?)",
+       "a": "Did they buy the house?"
+      },
+      {
+       "q": "She had breakfast. (-)",
+       "a": "She didn't have breakfast."
+      },
+      {
+       "q": "You went to the concert. (?)",
+       "a": "Did you go to the concert?"
+      },
+      {
+       "q": "We worked on Friday. (-)",
+       "a": "We didn't work on Friday."
+      },
+      {
+       "q": "He lived alone. (?)",
+       "a": "Did he live alone?"
+      },
+      {
+       "q": "I was at home. (-)",
+       "a": "I wasn't at home."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "El Past Simple: verbs regulars i irregulars",
     "summary": "Aprendràs a explicar fets i accions del passat que ja s'han acabat.",
@@ -1078,6 +2466,74 @@
       "Did you see this movie?",
       "Has vist aquesta pel·lícula?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb en Past Simple.",
+      "items": [
+       {
+        "q": "We ___ the museum on Saturday. (visit)",
+        "a": "visited"
+       },
+       {
+        "q": "She ___ to Berlin last year. (go)",
+        "a": "went"
+       },
+       {
+        "q": "I ___ a new lamp yesterday. (buy)",
+        "a": "bought"
+       },
+       {
+        "q": "They ___ in Rome in 2010. (live)",
+        "a": "lived"
+       },
+       {
+        "q": "He ___ Spanish at university. (study)",
+        "a": "studied"
+       },
+       {
+        "q": "The children ___ a great day. (have)",
+        "a": "had"
+       },
+       {
+        "q": "I ___ to music all evening. (listen)",
+        "a": "listened"
+       },
+       {
+        "q": "The train ___ ten minutes ago. (arrive)",
+        "a": "arrived"
+       }
+      ]
+     },
+     {
+      "instruction": "Fes una pregunta (?) o una negació (-).",
+      "items": [
+       {
+        "q": "They bought the house. (?)",
+        "a": "Did they buy the house?"
+       },
+       {
+        "q": "She had breakfast. (-)",
+        "a": "She didn't have breakfast."
+       },
+       {
+        "q": "You went to the concert. (?)",
+        "a": "Did you go to the concert?"
+       },
+       {
+        "q": "We worked on Friday. (-)",
+        "a": "We didn't work on Friday."
+       },
+       {
+        "q": "He lived alone. (?)",
+        "a": "Did he live alone?"
+       },
+       {
+        "q": "I was at home. (-)",
+        "a": "I wasn't at home."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -1159,6 +2615,74 @@
       "Did you see this movie?",
       "¿Has visto esta película?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo en Past Simple.",
+      "items": [
+       {
+        "q": "We ___ the museum on Saturday. (visit)",
+        "a": "visited"
+       },
+       {
+        "q": "She ___ to Berlin last year. (go)",
+        "a": "went"
+       },
+       {
+        "q": "I ___ a new lamp yesterday. (buy)",
+        "a": "bought"
+       },
+       {
+        "q": "They ___ in Rome in 2010. (live)",
+        "a": "lived"
+       },
+       {
+        "q": "He ___ Spanish at university. (study)",
+        "a": "studied"
+       },
+       {
+        "q": "The children ___ a great day. (have)",
+        "a": "had"
+       },
+       {
+        "q": "I ___ to music all evening. (listen)",
+        "a": "listened"
+       },
+       {
+        "q": "The train ___ ten minutes ago. (arrive)",
+        "a": "arrived"
+       }
+      ]
+     },
+     {
+      "instruction": "Haz una pregunta (?) o una negación (-).",
+      "items": [
+       {
+        "q": "They bought the house. (?)",
+        "a": "Did they buy the house?"
+       },
+       {
+        "q": "She had breakfast. (-)",
+        "a": "She didn't have breakfast."
+       },
+       {
+        "q": "You went to the concert. (?)",
+        "a": "Did you go to the concert?"
+       },
+       {
+        "q": "We worked on Friday. (-)",
+        "a": "We didn't work on Friday."
+       },
+       {
+        "q": "He lived alone. (?)",
+        "a": "Did he live alone?"
+       },
+       {
+        "q": "I was at home. (-)",
+        "a": "I wasn't at home."
+       }
+      ]
+     }
     ]
    }
   },
@@ -1224,6 +2748,58 @@
      "Що ви робили опівночі?"
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в Past Continuous.",
+     "items": [
+      {
+       "q": "At eight o'clock I ___ breakfast. (make)",
+       "a": "was making"
+      },
+      {
+       "q": "What ___ you ___ at noon? (do)",
+       "a": "were, doing"
+      },
+      {
+       "q": "They ___ for the bus in the rain. (wait)",
+       "a": "were waiting"
+      },
+      {
+       "q": "It ___ when we left. (not rain)",
+       "a": "wasn't raining"
+      },
+      {
+       "q": "She ___ in the garden all morning. (work)",
+       "a": "was working"
+      },
+      {
+       "q": "___ he ___ fast? (drive)",
+       "a": "Was, driving"
+      }
+     ]
+    },
+    {
+     "instruction": "Past Continuous чи Past Simple? Поставте обидва дієслова.",
+     "items": [
+      {
+       "q": "I ___ when you ___. (cook, call)",
+       "a": "was cooking, called"
+      },
+      {
+       "q": "We ___ when it ___ to rain. (walk, start)",
+       "a": "were walking, started"
+      },
+      {
+       "q": "She ___ her keys while she ___. (drop, run)",
+       "a": "dropped, was running"
+      },
+      {
+       "q": "He ___ TV when I ___ home. (watch, arrive)",
+       "a": "was watching, arrived"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "El Past Continuous: una acció en curs en el passat",
     "summary": "Aprendràs a descriure accions que estaven en curs en un moment del passat.",
@@ -1265,6 +2841,58 @@
       "What were you doing at midnight?",
       "Què fèieu a mitjanit?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb en Past Continuous.",
+      "items": [
+       {
+        "q": "At eight o'clock I ___ breakfast. (make)",
+        "a": "was making"
+       },
+       {
+        "q": "What ___ you ___ at noon? (do)",
+        "a": "were, doing"
+       },
+       {
+        "q": "They ___ for the bus in the rain. (wait)",
+        "a": "were waiting"
+       },
+       {
+        "q": "It ___ when we left. (not rain)",
+        "a": "wasn't raining"
+       },
+       {
+        "q": "She ___ in the garden all morning. (work)",
+        "a": "was working"
+       },
+       {
+        "q": "___ he ___ fast? (drive)",
+        "a": "Was, driving"
+       }
+      ]
+     },
+     {
+      "instruction": "Past Continuous o Past Simple? Escriu tots dos verbs.",
+      "items": [
+       {
+        "q": "I ___ when you ___. (cook, call)",
+        "a": "was cooking, called"
+       },
+       {
+        "q": "We ___ when it ___ to rain. (walk, start)",
+        "a": "were walking, started"
+       },
+       {
+        "q": "She ___ her keys while she ___. (drop, run)",
+        "a": "dropped, was running"
+       },
+       {
+        "q": "He ___ TV when I ___ home. (watch, arrive)",
+        "a": "was watching, arrived"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -1308,6 +2936,58 @@
       "What were you doing at midnight?",
       "¿Qué hacíais a medianoche?"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo en Past Continuous.",
+      "items": [
+       {
+        "q": "At eight o'clock I ___ breakfast. (make)",
+        "a": "was making"
+       },
+       {
+        "q": "What ___ you ___ at noon? (do)",
+        "a": "were, doing"
+       },
+       {
+        "q": "They ___ for the bus in the rain. (wait)",
+        "a": "were waiting"
+       },
+       {
+        "q": "It ___ when we left. (not rain)",
+        "a": "wasn't raining"
+       },
+       {
+        "q": "She ___ in the garden all morning. (work)",
+        "a": "was working"
+       },
+       {
+        "q": "___ he ___ fast? (drive)",
+        "a": "Was, driving"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Past Continuous o Past Simple? Escribe los dos verbos.",
+      "items": [
+       {
+        "q": "I ___ when you ___. (cook, call)",
+        "a": "was cooking, called"
+       },
+       {
+        "q": "We ___ when it ___ to rain. (walk, start)",
+        "a": "were walking, started"
+       },
+       {
+        "q": "She ___ her keys while she ___. (drop, run)",
+        "a": "dropped, was running"
+       },
+       {
+        "q": "He ___ TV when I ___ home. (watch, arrive)",
+        "a": "was watching, arrived"
+       }
+      ]
+     }
     ]
    }
   },
@@ -1375,6 +3055,66 @@
      "Ми почнемо, коли всі прийдуть."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово з be going to або will.",
+     "items": [
+      {
+       "q": "A: Why do you have paint? B: I ___ the fence. (paint)",
+       "a": "'m going to paint"
+      },
+      {
+       "q": "A: This bag is heavy. B: Wait, I ___ it for you. (carry)",
+       "a": "'ll carry"
+      },
+      {
+       "q": "Look at that glass! It ___! (fall)",
+       "a": "'s going to fall"
+      },
+      {
+       "q": "I promise I ___ late. (not be)",
+       "a": "won't be"
+      },
+      {
+       "q": "We've already bought the tickets. We ___ Lisbon in June. (visit)",
+       "a": "'re going to visit"
+      },
+      {
+       "q": "I think you ___ this song. (like)",
+       "a": "'ll like"
+      },
+      {
+       "q": "A: There's no milk. B: Really? I ___ some. (get)",
+       "a": "'ll get"
+      }
+     ]
+    },
+    {
+     "instruction": "Теперішній час чи will?",
+     "items": [
+      {
+       "q": "I'll call you when I ___. (arrive)",
+       "a": "arrive"
+      },
+      {
+       "q": "If she ___, tell her the news. (come)",
+       "a": "comes"
+      },
+      {
+       "q": "We ___ dinner after the film ends. (have)",
+       "a": "'ll have"
+      },
+      {
+       "q": "Don't leave until the rain ___. (stop)",
+       "a": "stops"
+      },
+      {
+       "q": "I ___ you before I go. (tell)",
+       "a": "'ll tell"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "El futur: be going to i will",
     "summary": "Aprendràs a parlar de plans, promeses i prediccions.",
@@ -1417,6 +3157,66 @@
       "We'll start when everyone is here.",
       "Començarem quan hi siguem tots."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb amb be going to o will.",
+      "items": [
+       {
+        "q": "A: Why do you have paint? B: I ___ the fence. (paint)",
+        "a": "'m going to paint"
+       },
+       {
+        "q": "A: This bag is heavy. B: Wait, I ___ it for you. (carry)",
+        "a": "'ll carry"
+       },
+       {
+        "q": "Look at that glass! It ___! (fall)",
+        "a": "'s going to fall"
+       },
+       {
+        "q": "I promise I ___ late. (not be)",
+        "a": "won't be"
+       },
+       {
+        "q": "We've already bought the tickets. We ___ Lisbon in June. (visit)",
+        "a": "'re going to visit"
+       },
+       {
+        "q": "I think you ___ this song. (like)",
+        "a": "'ll like"
+       },
+       {
+        "q": "A: There's no milk. B: Really? I ___ some. (get)",
+        "a": "'ll get"
+       }
+      ]
+     },
+     {
+      "instruction": "Present o will?",
+      "items": [
+       {
+        "q": "I'll call you when I ___. (arrive)",
+        "a": "arrive"
+       },
+       {
+        "q": "If she ___, tell her the news. (come)",
+        "a": "comes"
+       },
+       {
+        "q": "We ___ dinner after the film ends. (have)",
+        "a": "'ll have"
+       },
+       {
+        "q": "Don't leave until the rain ___. (stop)",
+        "a": "stops"
+       },
+       {
+        "q": "I ___ you before I go. (tell)",
+        "a": "'ll tell"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -1461,6 +3261,66 @@
       "We'll start when everyone is here.",
       "Empezaremos cuando estemos todos."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo con be going to o will.",
+      "items": [
+       {
+        "q": "A: Why do you have paint? B: I ___ the fence. (paint)",
+        "a": "'m going to paint"
+       },
+       {
+        "q": "A: This bag is heavy. B: Wait, I ___ it for you. (carry)",
+        "a": "'ll carry"
+       },
+       {
+        "q": "Look at that glass! It ___! (fall)",
+        "a": "'s going to fall"
+       },
+       {
+        "q": "I promise I ___ late. (not be)",
+        "a": "won't be"
+       },
+       {
+        "q": "We've already bought the tickets. We ___ Lisbon in June. (visit)",
+        "a": "'re going to visit"
+       },
+       {
+        "q": "I think you ___ this song. (like)",
+        "a": "'ll like"
+       },
+       {
+        "q": "A: There's no milk. B: Really? I ___ some. (get)",
+        "a": "'ll get"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Presente o will?",
+      "items": [
+       {
+        "q": "I'll call you when I ___. (arrive)",
+        "a": "arrive"
+       },
+       {
+        "q": "If she ___, tell her the news. (come)",
+        "a": "comes"
+       },
+       {
+        "q": "We ___ dinner after the film ends. (have)",
+        "a": "'ll have"
+       },
+       {
+        "q": "Don't leave until the rain ___. (stop)",
+        "a": "stops"
+       },
+       {
+        "q": "I ___ you before I go. (tell)",
+        "a": "'ll tell"
+       }
+      ]
+     }
     ]
    }
   },
@@ -1557,6 +3417,87 @@
      "Це найпопулярніша пекарня в місті."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте прикметник у вищому ступені.",
+     "items": [
+      {
+       "q": "Your bag is ___ than mine. (heavy)",
+       "a": "heavier"
+      },
+      {
+       "q": "This road is ___ than the other one. (dangerous)",
+       "a": "more dangerous"
+      },
+      {
+       "q": "August is ___ than May. (hot)",
+       "a": "hotter"
+      },
+      {
+       "q": "My cooking is ___ than yours. (bad)",
+       "a": "worse"
+      },
+      {
+       "q": "The new office is ___ than the old one. (small)",
+       "a": "smaller"
+      },
+      {
+       "q": "Is the museum ___ than the station? (far)",
+       "a": "farther / further"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте прикметник у найвищому ступені.",
+     "items": [
+      {
+       "q": "It's ___ room in the house. (cold)",
+       "a": "the coldest"
+      },
+      {
+       "q": "This is ___ book on the list. (interesting)",
+       "a": "the most interesting"
+      },
+      {
+       "q": "She's ___ player on the team. (good)",
+       "a": "the best"
+      },
+      {
+       "q": "That was ___ meal of the trip. (bad)",
+       "a": "the worst"
+      },
+      {
+       "q": "What's ___ way to learn? (easy)",
+       "a": "the easiest"
+      },
+      {
+       "q": "It's ___ building in the country. (big)",
+       "a": "the biggest"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "This shop is more cheaper.",
+       "a": "This shop is cheaper."
+      },
+      {
+       "q": "He is taller that me.",
+       "a": "He is taller than me."
+      },
+      {
+       "q": "She is as tall than her brother.",
+       "a": "She is as tall as her brother."
+      },
+      {
+       "q": "It's very better now.",
+       "a": "It's much better now."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Comparar: cheaper, more comfortable, the best",
     "summary": "Aprendràs a comparar coses, persones i llocs.",
@@ -1643,6 +3584,87 @@
       "It's the most popular bakery in the city.",
       "És la fleca més popular de la ciutat."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu l'adjectiu en comparatiu.",
+      "items": [
+       {
+        "q": "Your bag is ___ than mine. (heavy)",
+        "a": "heavier"
+       },
+       {
+        "q": "This road is ___ than the other one. (dangerous)",
+        "a": "more dangerous"
+       },
+       {
+        "q": "August is ___ than May. (hot)",
+        "a": "hotter"
+       },
+       {
+        "q": "My cooking is ___ than yours. (bad)",
+        "a": "worse"
+       },
+       {
+        "q": "The new office is ___ than the old one. (small)",
+        "a": "smaller"
+       },
+       {
+        "q": "Is the museum ___ than the station? (far)",
+        "a": "farther / further"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu l'adjectiu en superlatiu.",
+      "items": [
+       {
+        "q": "It's ___ room in the house. (cold)",
+        "a": "the coldest"
+       },
+       {
+        "q": "This is ___ book on the list. (interesting)",
+        "a": "the most interesting"
+       },
+       {
+        "q": "She's ___ player on the team. (good)",
+        "a": "the best"
+       },
+       {
+        "q": "That was ___ meal of the trip. (bad)",
+        "a": "the worst"
+       },
+       {
+        "q": "What's ___ way to learn? (easy)",
+        "a": "the easiest"
+       },
+       {
+        "q": "It's ___ building in the country. (big)",
+        "a": "the biggest"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "This shop is more cheaper.",
+        "a": "This shop is cheaper."
+       },
+       {
+        "q": "He is taller that me.",
+        "a": "He is taller than me."
+       },
+       {
+        "q": "She is as tall than her brother.",
+        "a": "She is as tall as her brother."
+       },
+       {
+        "q": "It's very better now.",
+        "a": "It's much better now."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -1731,6 +3753,87 @@
       "It's the most popular bakery in the city.",
       "Es la panadería más popular de la ciudad."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el adjetivo en comparativo.",
+      "items": [
+       {
+        "q": "Your bag is ___ than mine. (heavy)",
+        "a": "heavier"
+       },
+       {
+        "q": "This road is ___ than the other one. (dangerous)",
+        "a": "more dangerous"
+       },
+       {
+        "q": "August is ___ than May. (hot)",
+        "a": "hotter"
+       },
+       {
+        "q": "My cooking is ___ than yours. (bad)",
+        "a": "worse"
+       },
+       {
+        "q": "The new office is ___ than the old one. (small)",
+        "a": "smaller"
+       },
+       {
+        "q": "Is the museum ___ than the station? (far)",
+        "a": "farther / further"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe el adjetivo en superlativo.",
+      "items": [
+       {
+        "q": "It's ___ room in the house. (cold)",
+        "a": "the coldest"
+       },
+       {
+        "q": "This is ___ book on the list. (interesting)",
+        "a": "the most interesting"
+       },
+       {
+        "q": "She's ___ player on the team. (good)",
+        "a": "the best"
+       },
+       {
+        "q": "That was ___ meal of the trip. (bad)",
+        "a": "the worst"
+       },
+       {
+        "q": "What's ___ way to learn? (easy)",
+        "a": "the easiest"
+       },
+       {
+        "q": "It's ___ building in the country. (big)",
+        "a": "the biggest"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "This shop is more cheaper.",
+        "a": "This shop is cheaper."
+       },
+       {
+        "q": "He is taller that me.",
+        "a": "He is taller than me."
+       },
+       {
+        "q": "She is as tall than her brother.",
+        "a": "She is as tall as her brother."
+       },
+       {
+        "q": "It's very better now.",
+        "a": "It's much better now."
+       }
+      ]
+     }
     ]
    }
   },
@@ -1813,6 +3916,95 @@
      "У мене є трохи часу й кілька запитань."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте some або any.",
+     "items": [
+      {
+       "q": "We need ___ eggs for the cake.",
+       "a": "some"
+      },
+      {
+       "q": "There isn't ___ sugar in this coffee.",
+       "a": "any"
+      },
+      {
+       "q": "Would you like ___ juice?",
+       "a": "some"
+      },
+      {
+       "q": "Do you have ___ brothers?",
+       "a": "any"
+      },
+      {
+       "q": "I'd like ___ rice, please.",
+       "a": "some"
+      },
+      {
+       "q": "They don't have ___ children.",
+       "a": "any"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте much, many, a few або a little.",
+     "items": [
+      {
+       "q": "How ___ cups do we need?",
+       "a": "many"
+      },
+      {
+       "q": "How ___ luggage do you have?",
+       "a": "much"
+      },
+      {
+       "q": "I only speak ___ Polish.",
+       "a": "a little"
+      },
+      {
+       "q": "She's here for just ___ days.",
+       "a": "a few"
+      },
+      {
+       "q": "There weren't ___ people on the beach.",
+       "a": "many"
+      },
+      {
+       "q": "Let's go, there isn't ___ time.",
+       "a": "much"
+      },
+      {
+       "q": "Add just ___ salt.",
+       "a": "a little"
+      },
+      {
+       "q": "The film starts in ___ minutes.",
+       "a": "a few"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "The news are bad.",
+       "a": "The news is bad."
+      },
+      {
+       "q": "I need an advice.",
+       "a": "I need some advice. / I need a piece of advice."
+      },
+      {
+       "q": "We bought new furnitures.",
+       "a": "We bought new furniture."
+      },
+      {
+       "q": "I have a lot of homeworks.",
+       "a": "I have a lot of homework."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Noms comptables i incomptables: some, any, much, many",
     "summary": "Aprendràs a parlar de quantitats: quant, molt, una mica, poc.",
@@ -1886,6 +4078,95 @@
       "I have a little time and a few questions.",
       "Tinc una mica de temps i unes quantes preguntes."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi some o any.",
+      "items": [
+       {
+        "q": "We need ___ eggs for the cake.",
+        "a": "some"
+       },
+       {
+        "q": "There isn't ___ sugar in this coffee.",
+        "a": "any"
+       },
+       {
+        "q": "Would you like ___ juice?",
+        "a": "some"
+       },
+       {
+        "q": "Do you have ___ brothers?",
+        "a": "any"
+       },
+       {
+        "q": "I'd like ___ rice, please.",
+        "a": "some"
+       },
+       {
+        "q": "They don't have ___ children.",
+        "a": "any"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi much, many, a few o a little.",
+      "items": [
+       {
+        "q": "How ___ cups do we need?",
+        "a": "many"
+       },
+       {
+        "q": "How ___ luggage do you have?",
+        "a": "much"
+       },
+       {
+        "q": "I only speak ___ Polish.",
+        "a": "a little"
+       },
+       {
+        "q": "She's here for just ___ days.",
+        "a": "a few"
+       },
+       {
+        "q": "There weren't ___ people on the beach.",
+        "a": "many"
+       },
+       {
+        "q": "Let's go, there isn't ___ time.",
+        "a": "much"
+       },
+       {
+        "q": "Add just ___ salt.",
+        "a": "a little"
+       },
+       {
+        "q": "The film starts in ___ minutes.",
+        "a": "a few"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "The news are bad.",
+        "a": "The news is bad."
+       },
+       {
+        "q": "I need an advice.",
+        "a": "I need some advice. / I need a piece of advice."
+       },
+       {
+        "q": "We bought new furnitures.",
+        "a": "We bought new furniture."
+       },
+       {
+        "q": "I have a lot of homeworks.",
+        "a": "I have a lot of homework."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -1961,6 +4242,95 @@
       "I have a little time and a few questions.",
       "Tengo un poco de tiempo y unas cuantas preguntas."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe some o any.",
+      "items": [
+       {
+        "q": "We need ___ eggs for the cake.",
+        "a": "some"
+       },
+       {
+        "q": "There isn't ___ sugar in this coffee.",
+        "a": "any"
+       },
+       {
+        "q": "Would you like ___ juice?",
+        "a": "some"
+       },
+       {
+        "q": "Do you have ___ brothers?",
+        "a": "any"
+       },
+       {
+        "q": "I'd like ___ rice, please.",
+        "a": "some"
+       },
+       {
+        "q": "They don't have ___ children.",
+        "a": "any"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe much, many, a few o a little.",
+      "items": [
+       {
+        "q": "How ___ cups do we need?",
+        "a": "many"
+       },
+       {
+        "q": "How ___ luggage do you have?",
+        "a": "much"
+       },
+       {
+        "q": "I only speak ___ Polish.",
+        "a": "a little"
+       },
+       {
+        "q": "She's here for just ___ days.",
+        "a": "a few"
+       },
+       {
+        "q": "There weren't ___ people on the beach.",
+        "a": "many"
+       },
+       {
+        "q": "Let's go, there isn't ___ time.",
+        "a": "much"
+       },
+       {
+        "q": "Add just ___ salt.",
+        "a": "a little"
+       },
+       {
+        "q": "The film starts in ___ minutes.",
+        "a": "a few"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "The news are bad.",
+        "a": "The news is bad."
+       },
+       {
+        "q": "I need an advice.",
+        "a": "I need some advice. / I need a piece of advice."
+       },
+       {
+        "q": "We bought new furnitures.",
+        "a": "We bought new furniture."
+       },
+       {
+        "q": "I have a lot of homeworks.",
+        "a": "I have a lot of homework."
+       }
+      ]
+     }
     ]
    }
   },
@@ -2028,6 +4398,87 @@
      "Я ніколи не бачив стільки снігу!"
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в Present Perfect.",
+     "items": [
+      {
+       "q": "I ___ this painting before. (see)",
+       "a": "'ve seen"
+      },
+      {
+       "q": "She ___ her arm. (break)",
+       "a": "has broken"
+      },
+      {
+       "q": "We ___ lunch yet. (not have)",
+       "a": "haven't had"
+      },
+      {
+       "q": "___ you ever ___ a snake? (touch)",
+       "a": "Have, touched"
+      },
+      {
+       "q": "He ___ three emails this morning. (write)",
+       "a": "has written"
+      },
+      {
+       "q": "They ___ here since 2015. (live)",
+       "a": "have lived"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте for або since.",
+     "items": [
+      {
+       "q": "I've had this car ___ 2020.",
+       "a": "since"
+      },
+      {
+       "q": "She's been ill ___ three days.",
+       "a": "for"
+      },
+      {
+       "q": "We've known each other ___ we were children.",
+       "a": "since"
+      },
+      {
+       "q": "He hasn't eaten ___ breakfast.",
+       "a": "since"
+      },
+      {
+       "q": "They've been married ___ a long time.",
+       "a": "for"
+      },
+      {
+       "q": "I've worked here ___ six months.",
+       "a": "for"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте been або gone.",
+     "items": [
+      {
+       "q": "A: Where's Ivan? B: He's ___ to the shop.",
+       "a": "gone"
+      },
+      {
+       "q": "I've ___ to Egypt twice.",
+       "a": "been"
+      },
+      {
+       "q": "Have you ever ___ to Canada?",
+       "a": "been"
+      },
+      {
+       "q": "The house is empty. They've ___ on vacation.",
+       "a": "gone"
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "El Present Perfect: el passat lligat al present",
     "summary": "Aprendràs a parlar d'experiències, de resultats i de coses que encara duren.",
@@ -2070,6 +4521,87 @@
       "I've never seen so much snow!",
       "No he vist mai tanta neu!"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb en Present Perfect.",
+      "items": [
+       {
+        "q": "I ___ this painting before. (see)",
+        "a": "'ve seen"
+       },
+       {
+        "q": "She ___ her arm. (break)",
+        "a": "has broken"
+       },
+       {
+        "q": "We ___ lunch yet. (not have)",
+        "a": "haven't had"
+       },
+       {
+        "q": "___ you ever ___ a snake? (touch)",
+        "a": "Have, touched"
+       },
+       {
+        "q": "He ___ three emails this morning. (write)",
+        "a": "has written"
+       },
+       {
+        "q": "They ___ here since 2015. (live)",
+        "a": "have lived"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi for o since.",
+      "items": [
+       {
+        "q": "I've had this car ___ 2020.",
+        "a": "since"
+       },
+       {
+        "q": "She's been ill ___ three days.",
+        "a": "for"
+       },
+       {
+        "q": "We've known each other ___ we were children.",
+        "a": "since"
+       },
+       {
+        "q": "He hasn't eaten ___ breakfast.",
+        "a": "since"
+       },
+       {
+        "q": "They've been married ___ a long time.",
+        "a": "for"
+       },
+       {
+        "q": "I've worked here ___ six months.",
+        "a": "for"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi been o gone.",
+      "items": [
+       {
+        "q": "A: Where's Ivan? B: He's ___ to the shop.",
+        "a": "gone"
+       },
+       {
+        "q": "I've ___ to Egypt twice.",
+        "a": "been"
+       },
+       {
+        "q": "Have you ever ___ to Canada?",
+        "a": "been"
+       },
+       {
+        "q": "The house is empty. They've ___ on vacation.",
+        "a": "gone"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -2114,6 +4646,87 @@
       "I've never seen so much snow!",
       "¡Nunca he visto tanta nieve!"
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo en Present Perfect.",
+      "items": [
+       {
+        "q": "I ___ this painting before. (see)",
+        "a": "'ve seen"
+       },
+       {
+        "q": "She ___ her arm. (break)",
+        "a": "has broken"
+       },
+       {
+        "q": "We ___ lunch yet. (not have)",
+        "a": "haven't had"
+       },
+       {
+        "q": "___ you ever ___ a snake? (touch)",
+        "a": "Have, touched"
+       },
+       {
+        "q": "He ___ three emails this morning. (write)",
+        "a": "has written"
+       },
+       {
+        "q": "They ___ here since 2015. (live)",
+        "a": "have lived"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe for o since.",
+      "items": [
+       {
+        "q": "I've had this car ___ 2020.",
+        "a": "since"
+       },
+       {
+        "q": "She's been ill ___ three days.",
+        "a": "for"
+       },
+       {
+        "q": "We've known each other ___ we were children.",
+        "a": "since"
+       },
+       {
+        "q": "He hasn't eaten ___ breakfast.",
+        "a": "since"
+       },
+       {
+        "q": "They've been married ___ a long time.",
+        "a": "for"
+       },
+       {
+        "q": "I've worked here ___ six months.",
+        "a": "for"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe been o gone.",
+      "items": [
+       {
+        "q": "A: Where's Ivan? B: He's ___ to the shop.",
+        "a": "gone"
+       },
+       {
+        "q": "I've ___ to Egypt twice.",
+        "a": "been"
+       },
+       {
+        "q": "Have you ever ___ to Canada?",
+        "a": "been"
+       },
+       {
+        "q": "The house is empty. They've ___ on vacation.",
+        "a": "gone"
+       }
+      ]
+     }
     ]
    }
   },
@@ -2189,6 +4802,70 @@
      "Ми погано спали минулої ночі."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Present Perfect чи Past Simple? Поставте дієслово.",
+     "items": [
+      {
+       "q": "I ___ my homework. Can I go out now? (finish)",
+       "a": "'ve finished"
+      },
+      {
+       "q": "We ___ in Vienna in 2018. (be)",
+       "a": "were"
+      },
+      {
+       "q": "She ___ never ___ a horror film. (watch)",
+       "a": "has, watched"
+      },
+      {
+       "q": "When ___ you ___ the tickets? (buy)",
+       "a": "did, buy"
+      },
+      {
+       "q": "He ___ to the dentist last Tuesday. (go)",
+       "a": "went"
+      },
+      {
+       "q": "I ___ two coffees so far today. (have)",
+       "a": "'ve had"
+      },
+      {
+       "q": "My grandfather ___ in this factory all his life. He died in 1990. (work)",
+       "a": "worked"
+      },
+      {
+       "q": "The guests ___ since noon. (be here)",
+       "a": "have been here"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "I have seen him yesterday.",
+       "a": "I saw him yesterday."
+      },
+      {
+       "q": "When have you moved here?",
+       "a": "When did you move here?"
+      },
+      {
+       "q": "She works here since May.",
+       "a": "She has worked here since May."
+      },
+      {
+       "q": "Did you ever be to India?",
+       "a": "Have you ever been to India?"
+      },
+      {
+       "q": "We have met two years ago.",
+       "a": "We met two years ago."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Present Perfect o Past Simple",
     "summary": "Aprendràs a triar entre I have done i I did.",
@@ -2229,6 +4906,70 @@
       "We didn't sleep well last night.",
       "Aquesta nit no hem dormit bé."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Present Perfect o Past Simple? Escriu el verb.",
+      "items": [
+       {
+        "q": "I ___ my homework. Can I go out now? (finish)",
+        "a": "'ve finished"
+       },
+       {
+        "q": "We ___ in Vienna in 2018. (be)",
+        "a": "were"
+       },
+       {
+        "q": "She ___ never ___ a horror film. (watch)",
+        "a": "has, watched"
+       },
+       {
+        "q": "When ___ you ___ the tickets? (buy)",
+        "a": "did, buy"
+       },
+       {
+        "q": "He ___ to the dentist last Tuesday. (go)",
+        "a": "went"
+       },
+       {
+        "q": "I ___ two coffees so far today. (have)",
+        "a": "'ve had"
+       },
+       {
+        "q": "My grandfather ___ in this factory all his life. He died in 1990. (work)",
+        "a": "worked"
+       },
+       {
+        "q": "The guests ___ since noon. (be here)",
+        "a": "have been here"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "I have seen him yesterday.",
+        "a": "I saw him yesterday."
+       },
+       {
+        "q": "When have you moved here?",
+        "a": "When did you move here?"
+       },
+       {
+        "q": "She works here since May.",
+        "a": "She has worked here since May."
+       },
+       {
+        "q": "Did you ever be to India?",
+        "a": "Have you ever been to India?"
+       },
+       {
+        "q": "We have met two years ago.",
+        "a": "We met two years ago."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -2271,6 +5012,70 @@
       "We didn't sleep well last night.",
       "Anoche no dormimos bien."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "¿Present Perfect o Past Simple? Escribe el verbo.",
+      "items": [
+       {
+        "q": "I ___ my homework. Can I go out now? (finish)",
+        "a": "'ve finished"
+       },
+       {
+        "q": "We ___ in Vienna in 2018. (be)",
+        "a": "were"
+       },
+       {
+        "q": "She ___ never ___ a horror film. (watch)",
+        "a": "has, watched"
+       },
+       {
+        "q": "When ___ you ___ the tickets? (buy)",
+        "a": "did, buy"
+       },
+       {
+        "q": "He ___ to the dentist last Tuesday. (go)",
+        "a": "went"
+       },
+       {
+        "q": "I ___ two coffees so far today. (have)",
+        "a": "'ve had"
+       },
+       {
+        "q": "My grandfather ___ in this factory all his life. He died in 1990. (work)",
+        "a": "worked"
+       },
+       {
+        "q": "The guests ___ since noon. (be here)",
+        "a": "have been here"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "I have seen him yesterday.",
+        "a": "I saw him yesterday."
+       },
+       {
+        "q": "When have you moved here?",
+        "a": "When did you move here?"
+       },
+       {
+        "q": "She works here since May.",
+        "a": "She has worked here since May."
+       },
+       {
+        "q": "Did you ever be to India?",
+        "a": "Have you ever been to India?"
+       },
+       {
+        "q": "We have met two years ago.",
+        "a": "We met two years ago."
+       }
+      ]
+     }
     ]
    }
   },
@@ -2353,6 +5158,87 @@
      "Йому довелося йти пішки, бо автобуси не ходили."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте mustn't, don't have to або doesn't have to.",
+     "items": [
+      {
+       "q": "It's a secret. You ___ tell anyone.",
+       "a": "mustn't"
+      },
+      {
+       "q": "Tomorrow is Sunday. I ___ get up early.",
+       "a": "don't have to"
+      },
+      {
+       "q": "The museum is free. You ___ buy a ticket.",
+       "a": "don't have to"
+      },
+      {
+       "q": "You ___ feed the animals. It's dangerous.",
+       "a": "mustn't"
+      },
+      {
+       "q": "She lives near the office, so she ___ drive.",
+       "a": "doesn't have to"
+      },
+      {
+       "q": "You ___ smoke on the plane.",
+       "a": "mustn't"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте can, could, should, must, had to або has to. Кожне слово лише раз.",
+     "items": [
+      {
+       "q": "You look ill. You ___ see a doctor.",
+       "a": "should"
+      },
+      {
+       "q": "My father ___ work nights this week. His boss asked him.",
+       "a": "has to"
+      },
+      {
+       "q": "When I was five, I ___ already read.",
+       "a": "could"
+      },
+      {
+       "q": "The elevator was broken, so we ___ take the stairs.",
+       "a": "had to"
+      },
+      {
+       "q": "She speaks perfect Italian. She ___ be from Italy.",
+       "a": "must"
+      },
+      {
+       "q": "___ I use your phone for a minute?",
+       "a": "Can"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "He cans swim.",
+       "a": "He can swim."
+      },
+      {
+       "q": "You must to sign here.",
+       "a": "You must sign here."
+      },
+      {
+       "q": "Do you can help me?",
+       "a": "Can you help me?"
+      },
+      {
+       "q": "She have to leave.",
+       "a": "She has to leave."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Els verbs modals: can, must, have to, should",
     "summary": "Aprendràs a parlar de possibilitat, obligació, prohibició i consells.",
@@ -2426,6 +5312,87 @@
       "He had to walk because the buses weren't running.",
       "Va haver d'anar a peu perquè no passaven autobusos."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu-hi mustn't, don't have to o doesn't have to.",
+      "items": [
+       {
+        "q": "It's a secret. You ___ tell anyone.",
+        "a": "mustn't"
+       },
+       {
+        "q": "Tomorrow is Sunday. I ___ get up early.",
+        "a": "don't have to"
+       },
+       {
+        "q": "The museum is free. You ___ buy a ticket.",
+        "a": "don't have to"
+       },
+       {
+        "q": "You ___ feed the animals. It's dangerous.",
+        "a": "mustn't"
+       },
+       {
+        "q": "She lives near the office, so she ___ drive.",
+        "a": "doesn't have to"
+       },
+       {
+        "q": "You ___ smoke on the plane.",
+        "a": "mustn't"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu-hi can, could, should, must, had to o has to. Cada paraula, un sol cop.",
+      "items": [
+       {
+        "q": "You look ill. You ___ see a doctor.",
+        "a": "should"
+       },
+       {
+        "q": "My father ___ work nights this week. His boss asked him.",
+        "a": "has to"
+       },
+       {
+        "q": "When I was five, I ___ already read.",
+        "a": "could"
+       },
+       {
+        "q": "The elevator was broken, so we ___ take the stairs.",
+        "a": "had to"
+       },
+       {
+        "q": "She speaks perfect Italian. She ___ be from Italy.",
+        "a": "must"
+       },
+       {
+        "q": "___ I use your phone for a minute?",
+        "a": "Can"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "He cans swim.",
+        "a": "He can swim."
+       },
+       {
+        "q": "You must to sign here.",
+        "a": "You must sign here."
+       },
+       {
+        "q": "Do you can help me?",
+        "a": "Can you help me?"
+       },
+       {
+        "q": "She have to leave.",
+        "a": "She has to leave."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -2501,6 +5468,87 @@
       "He had to walk because the buses weren't running.",
       "Tuvo que ir a pie porque no había autobuses."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe mustn't, don't have to o doesn't have to.",
+      "items": [
+       {
+        "q": "It's a secret. You ___ tell anyone.",
+        "a": "mustn't"
+       },
+       {
+        "q": "Tomorrow is Sunday. I ___ get up early.",
+        "a": "don't have to"
+       },
+       {
+        "q": "The museum is free. You ___ buy a ticket.",
+        "a": "don't have to"
+       },
+       {
+        "q": "You ___ feed the animals. It's dangerous.",
+        "a": "mustn't"
+       },
+       {
+        "q": "She lives near the office, so she ___ drive.",
+        "a": "doesn't have to"
+       },
+       {
+        "q": "You ___ smoke on the plane.",
+        "a": "mustn't"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe can, could, should, must, had to o has to. Cada palabra, una sola vez.",
+      "items": [
+       {
+        "q": "You look ill. You ___ see a doctor.",
+        "a": "should"
+       },
+       {
+        "q": "My father ___ work nights this week. His boss asked him.",
+        "a": "has to"
+       },
+       {
+        "q": "When I was five, I ___ already read.",
+        "a": "could"
+       },
+       {
+        "q": "The elevator was broken, so we ___ take the stairs.",
+        "a": "had to"
+       },
+       {
+        "q": "She speaks perfect Italian. She ___ be from Italy.",
+        "a": "must"
+       },
+       {
+        "q": "___ I use your phone for a minute?",
+        "a": "Can"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "He cans swim.",
+        "a": "He can swim."
+       },
+       {
+        "q": "You must to sign here.",
+        "a": "You must sign here."
+       },
+       {
+        "q": "Do you can help me?",
+        "a": "Can you help me?"
+       },
+       {
+        "q": "She have to leave.",
+        "a": "She has to leave."
+       }
+      ]
+     }
     ]
    }
   },
@@ -2568,6 +5616,71 @@
      "На твоєму місці я б не підписував той договір."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Перший тип: реальна умова. Поставте дієслова.",
+     "items": [
+      {
+       "q": "If it ___ tomorrow, we ___ the match. (snow, cancel)",
+       "a": "snows, 'll cancel"
+      },
+      {
+       "q": "I ___ you if I ___ any news. (call, hear)",
+       "a": "'ll call, hear"
+      },
+      {
+       "q": "If you ___ now, you ___ the train. (not leave, miss)",
+       "a": "don't leave, 'll miss"
+      },
+      {
+       "q": "She ___ angry if we ___ her. (be, not tell)",
+       "a": "'ll be, don't tell"
+      }
+     ]
+    },
+    {
+     "instruction": "Другий тип: уявна умова. Поставте дієслова.",
+     "items": [
+      {
+       "q": "If I ___ rich, I ___ a boat. (be, buy)",
+       "a": "were, 'd buy"
+      },
+      {
+       "q": "What ___ you ___ if you ___ your phone? (do, lose)",
+       "a": "would, do, lost"
+      },
+      {
+       "q": "He ___ healthier if he ___ more. (feel, sleep)",
+       "a": "'d feel, slept"
+      },
+      {
+       "q": "If we ___ a bigger apartment, we ___ a dog. (have, get)",
+       "a": "had, 'd get"
+      },
+      {
+       "q": "If she ___ so far away, I ___ her more often. (not live, see)",
+       "a": "didn't live, 'd see"
+      }
+     ]
+    },
+    {
+     "instruction": "Виправте помилку.",
+     "items": [
+      {
+       "q": "If it will rain, I'll stay home.",
+       "a": "If it rains, I'll stay home."
+      },
+      {
+       "q": "If I would have time, I'd help you.",
+       "a": "If I had time, I'd help you."
+      },
+      {
+       "q": "I won't go unless you don't come.",
+       "a": "I won't go unless you come."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "Les condicionals: primer i segon tipus",
     "summary": "Aprendràs a parlar de condicions reals i imaginades.",
@@ -2626,6 +5739,71 @@
       "I wouldn't sign that contract if I were you.",
       "Jo de tu, no signaria aquell contracte."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Primer tipus: condició real. Escriu els verbs.",
+      "items": [
+       {
+        "q": "If it ___ tomorrow, we ___ the match. (snow, cancel)",
+        "a": "snows, 'll cancel"
+       },
+       {
+        "q": "I ___ you if I ___ any news. (call, hear)",
+        "a": "'ll call, hear"
+       },
+       {
+        "q": "If you ___ now, you ___ the train. (not leave, miss)",
+        "a": "don't leave, 'll miss"
+       },
+       {
+        "q": "She ___ angry if we ___ her. (be, not tell)",
+        "a": "'ll be, don't tell"
+       }
+      ]
+     },
+     {
+      "instruction": "Segon tipus: condició imaginada. Escriu els verbs.",
+      "items": [
+       {
+        "q": "If I ___ rich, I ___ a boat. (be, buy)",
+        "a": "were, 'd buy"
+       },
+       {
+        "q": "What ___ you ___ if you ___ your phone? (do, lose)",
+        "a": "would, do, lost"
+       },
+       {
+        "q": "He ___ healthier if he ___ more. (feel, sleep)",
+        "a": "'d feel, slept"
+       },
+       {
+        "q": "If we ___ a bigger apartment, we ___ a dog. (have, get)",
+        "a": "had, 'd get"
+       },
+       {
+        "q": "If she ___ so far away, I ___ her more often. (not live, see)",
+        "a": "didn't live, 'd see"
+       }
+      ]
+     },
+     {
+      "instruction": "Corregeix l'error.",
+      "items": [
+       {
+        "q": "If it will rain, I'll stay home.",
+        "a": "If it rains, I'll stay home."
+       },
+       {
+        "q": "If I would have time, I'd help you.",
+        "a": "If I had time, I'd help you."
+       },
+       {
+        "q": "I won't go unless you don't come.",
+        "a": "I won't go unless you come."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -2686,6 +5864,71 @@
       "I wouldn't sign that contract if I were you.",
       "Yo que tú, no firmaría ese contrato."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Primer tipo: condición real. Escribe los verbos.",
+      "items": [
+       {
+        "q": "If it ___ tomorrow, we ___ the match. (snow, cancel)",
+        "a": "snows, 'll cancel"
+       },
+       {
+        "q": "I ___ you if I ___ any news. (call, hear)",
+        "a": "'ll call, hear"
+       },
+       {
+        "q": "If you ___ now, you ___ the train. (not leave, miss)",
+        "a": "don't leave, 'll miss"
+       },
+       {
+        "q": "She ___ angry if we ___ her. (be, not tell)",
+        "a": "'ll be, don't tell"
+       }
+      ]
+     },
+     {
+      "instruction": "Segundo tipo: condición imaginada. Escribe los verbos.",
+      "items": [
+       {
+        "q": "If I ___ rich, I ___ a boat. (be, buy)",
+        "a": "were, 'd buy"
+       },
+       {
+        "q": "What ___ you ___ if you ___ your phone? (do, lose)",
+        "a": "would, do, lost"
+       },
+       {
+        "q": "He ___ healthier if he ___ more. (feel, sleep)",
+        "a": "'d feel, slept"
+       },
+       {
+        "q": "If we ___ a bigger apartment, we ___ a dog. (have, get)",
+        "a": "had, 'd get"
+       },
+       {
+        "q": "If she ___ so far away, I ___ her more often. (not live, see)",
+        "a": "didn't live, 'd see"
+       }
+      ]
+     },
+     {
+      "instruction": "Corrige el error.",
+      "items": [
+       {
+        "q": "If it will rain, I'll stay home.",
+        "a": "If it rains, I'll stay home."
+       },
+       {
+        "q": "If I would have time, I'd help you.",
+        "a": "If I had time, I'd help you."
+       },
+       {
+        "q": "I won't go unless you don't come.",
+        "a": "I won't go unless you come."
+       }
+      ]
+     }
     ]
    }
   },
@@ -2769,6 +6012,70 @@
      "Діти до шести років мають бути в супроводі дорослого."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте дієслово в пасиві в потрібному часі.",
+     "items": [
+      {
+       "q": "Cheese ___ from milk. (make)",
+       "a": "is made"
+      },
+      {
+       "q": "The castle ___ in the 12th century. (build)",
+       "a": "was built"
+      },
+      {
+       "q": "Dinner ___ at seven tomorrow. (serve)",
+       "a": "will be served"
+      },
+      {
+       "q": "My car ___ at the moment. (repair)",
+       "a": "is being repaired"
+      },
+      {
+       "q": "The rooms ___ yet. (not clean)",
+       "a": "haven't been cleaned"
+      },
+      {
+       "q": "This medicine must ___ with food. (take)",
+       "a": "be taken"
+      },
+      {
+       "q": "The winners ___ yesterday. (announce)",
+       "a": "were announced"
+      }
+     ]
+    },
+    {
+     "instruction": "Перетворіть речення на пасивне.",
+     "items": [
+      {
+       "q": "Someone stole my wallet.",
+       "a": "My wallet was stolen."
+      },
+      {
+       "q": "They grow coffee in Colombia.",
+       "a": "Coffee is grown in Colombia."
+      },
+      {
+       "q": "A local artist painted this wall.",
+       "a": "This wall was painted by a local artist."
+      },
+      {
+       "q": "They will open the new school in May.",
+       "a": "The new school will be opened in May."
+      },
+      {
+       "q": "You can buy tickets online.",
+       "a": "Tickets can be bought online."
+      },
+      {
+       "q": "They gave me a map.",
+       "a": "I was given a map."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "La veu passiva: is made, was built",
     "summary": "Aprendràs a parlar d'una acció quan no importa qui la fa.",
@@ -2810,6 +6117,70 @@
       "Children under six must be accompanied by an adult.",
       "Els menors de sis anys han d'anar acompanyats d'un adult."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu el verb en passiva, en el temps que calgui.",
+      "items": [
+       {
+        "q": "Cheese ___ from milk. (make)",
+        "a": "is made"
+       },
+       {
+        "q": "The castle ___ in the 12th century. (build)",
+        "a": "was built"
+       },
+       {
+        "q": "Dinner ___ at seven tomorrow. (serve)",
+        "a": "will be served"
+       },
+       {
+        "q": "My car ___ at the moment. (repair)",
+        "a": "is being repaired"
+       },
+       {
+        "q": "The rooms ___ yet. (not clean)",
+        "a": "haven't been cleaned"
+       },
+       {
+        "q": "This medicine must ___ with food. (take)",
+        "a": "be taken"
+       },
+       {
+        "q": "The winners ___ yesterday. (announce)",
+        "a": "were announced"
+       }
+      ]
+     },
+     {
+      "instruction": "Converteix la frase en passiva.",
+      "items": [
+       {
+        "q": "Someone stole my wallet.",
+        "a": "My wallet was stolen."
+       },
+       {
+        "q": "They grow coffee in Colombia.",
+        "a": "Coffee is grown in Colombia."
+       },
+       {
+        "q": "A local artist painted this wall.",
+        "a": "This wall was painted by a local artist."
+       },
+       {
+        "q": "They will open the new school in May.",
+        "a": "The new school will be opened in May."
+       },
+       {
+        "q": "You can buy tickets online.",
+        "a": "Tickets can be bought online."
+       },
+       {
+        "q": "They gave me a map.",
+        "a": "I was given a map."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -2853,6 +6224,70 @@
       "Children under six must be accompanied by an adult.",
       "Los menores de seis años deben ir acompañados de un adulto."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe el verbo en pasiva, en el tiempo que corresponda.",
+      "items": [
+       {
+        "q": "Cheese ___ from milk. (make)",
+        "a": "is made"
+       },
+       {
+        "q": "The castle ___ in the 12th century. (build)",
+        "a": "was built"
+       },
+       {
+        "q": "Dinner ___ at seven tomorrow. (serve)",
+        "a": "will be served"
+       },
+       {
+        "q": "My car ___ at the moment. (repair)",
+        "a": "is being repaired"
+       },
+       {
+        "q": "The rooms ___ yet. (not clean)",
+        "a": "haven't been cleaned"
+       },
+       {
+        "q": "This medicine must ___ with food. (take)",
+        "a": "be taken"
+       },
+       {
+        "q": "The winners ___ yesterday. (announce)",
+        "a": "were announced"
+       }
+      ]
+     },
+     {
+      "instruction": "Convierte la frase en pasiva.",
+      "items": [
+       {
+        "q": "Someone stole my wallet.",
+        "a": "My wallet was stolen."
+       },
+       {
+        "q": "They grow coffee in Colombia.",
+        "a": "Coffee is grown in Colombia."
+       },
+       {
+        "q": "A local artist painted this wall.",
+        "a": "This wall was painted by a local artist."
+       },
+       {
+        "q": "They will open the new school in May.",
+        "a": "The new school will be opened in May."
+       },
+       {
+        "q": "You can buy tickets online.",
+        "a": "Tickets can be bought online."
+       },
+       {
+        "q": "They gave me a map.",
+        "a": "I was given a map."
+       }
+      ]
+     }
     ]
    }
   },
@@ -2928,6 +6363,74 @@
      "Наш екскурсовод сказав нам не годувати птахів."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Поставте say або tell у потрібній формі.",
+     "items": [
+      {
+       "q": "She ___ me the truth yesterday.",
+       "a": "told"
+      },
+      {
+       "q": "He ___ he was busy.",
+       "a": "said"
+      },
+      {
+       "q": "What did you ___ to her?",
+       "a": "say"
+      },
+      {
+       "q": "___ us about your trip.",
+       "a": "Tell"
+      },
+      {
+       "q": "They ___ that the road was closed.",
+       "a": "said"
+      },
+      {
+       "q": "I ___ him not to wait.",
+       "a": "told"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекажіть непрямою мовою. Почніть зі слів у дужках.",
+     "items": [
+      {
+       "q": "\"I'm tired.\" (She said)",
+       "a": "She said she was tired."
+      },
+      {
+       "q": "\"I don't eat meat.\" (He said)",
+       "a": "He said he didn't eat meat."
+      },
+      {
+       "q": "\"We've finished.\" (They said)",
+       "a": "They said they had finished."
+      },
+      {
+       "q": "\"I'll help you.\" (Nina told me)",
+       "a": "Nina told me she would help me."
+      },
+      {
+       "q": "\"Where do you work?\" (He asked me)",
+       "a": "He asked me where I worked."
+      },
+      {
+       "q": "\"Are you married?\" (She asked me)",
+       "a": "She asked me if I was married. / She asked me whether I was married."
+      },
+      {
+       "q": "\"Open your mouth.\" (The dentist told me)",
+       "a": "The dentist told me to open my mouth."
+      },
+      {
+       "q": "\"Don't be late.\" (Dad told us)",
+       "a": "Dad told us not to be late."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "L'estil indirecte: She said that ...",
     "summary": "Aprendràs a reproduir el que han dit, preguntat o demanat altres persones.",
@@ -2968,6 +6471,74 @@
       "Our guide told us not to feed the birds.",
       "El nostre guia ens va dir que no donéssim menjar als ocells."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escriu say o tell en la forma que calgui.",
+      "items": [
+       {
+        "q": "She ___ me the truth yesterday.",
+        "a": "told"
+       },
+       {
+        "q": "He ___ he was busy.",
+        "a": "said"
+       },
+       {
+        "q": "What did you ___ to her?",
+        "a": "say"
+       },
+       {
+        "q": "___ us about your trip.",
+        "a": "Tell"
+       },
+       {
+        "q": "They ___ that the road was closed.",
+        "a": "said"
+       },
+       {
+        "q": "I ___ him not to wait.",
+        "a": "told"
+       }
+      ]
+     },
+     {
+      "instruction": "Passa-ho a l'estil indirecte. Comença amb les paraules entre parèntesis.",
+      "items": [
+       {
+        "q": "\"I'm tired.\" (She said)",
+        "a": "She said she was tired."
+       },
+       {
+        "q": "\"I don't eat meat.\" (He said)",
+        "a": "He said he didn't eat meat."
+       },
+       {
+        "q": "\"We've finished.\" (They said)",
+        "a": "They said they had finished."
+       },
+       {
+        "q": "\"I'll help you.\" (Nina told me)",
+        "a": "Nina told me she would help me."
+       },
+       {
+        "q": "\"Where do you work?\" (He asked me)",
+        "a": "He asked me where I worked."
+       },
+       {
+        "q": "\"Are you married?\" (She asked me)",
+        "a": "She asked me if I was married. / She asked me whether I was married."
+       },
+       {
+        "q": "\"Open your mouth.\" (The dentist told me)",
+        "a": "The dentist told me to open my mouth."
+       },
+       {
+        "q": "\"Don't be late.\" (Dad told us)",
+        "a": "Dad told us not to be late."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -3010,6 +6581,74 @@
       "Our guide told us not to feed the birds.",
       "Nuestro guía nos dijo que no diéramos de comer a los pájaros."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Escribe say o tell en la forma que corresponda.",
+      "items": [
+       {
+        "q": "She ___ me the truth yesterday.",
+        "a": "told"
+       },
+       {
+        "q": "He ___ he was busy.",
+        "a": "said"
+       },
+       {
+        "q": "What did you ___ to her?",
+        "a": "say"
+       },
+       {
+        "q": "___ us about your trip.",
+        "a": "Tell"
+       },
+       {
+        "q": "They ___ that the road was closed.",
+        "a": "said"
+       },
+       {
+        "q": "I ___ him not to wait.",
+        "a": "told"
+       }
+      ]
+     },
+     {
+      "instruction": "Pásalo al estilo indirecto. Empieza con las palabras entre paréntesis.",
+      "items": [
+       {
+        "q": "\"I'm tired.\" (She said)",
+        "a": "She said she was tired."
+       },
+       {
+        "q": "\"I don't eat meat.\" (He said)",
+        "a": "He said he didn't eat meat."
+       },
+       {
+        "q": "\"We've finished.\" (They said)",
+        "a": "They said they had finished."
+       },
+       {
+        "q": "\"I'll help you.\" (Nina told me)",
+        "a": "Nina told me she would help me."
+       },
+       {
+        "q": "\"Where do you work?\" (He asked me)",
+        "a": "He asked me where I worked."
+       },
+       {
+        "q": "\"Are you married?\" (She asked me)",
+        "a": "She asked me if I was married. / She asked me whether I was married."
+       },
+       {
+        "q": "\"Open your mouth.\" (The dentist told me)",
+        "a": "The dentist told me to open my mouth."
+       },
+       {
+        "q": "\"Don't be late.\" (Dad told us)",
+        "a": "Dad told us not to be late."
+       }
+      ]
+     }
     ]
    }
   },
@@ -3086,6 +6725,62 @@
      "От би сусіди зробили музику тихіше."
     ]
    ],
+   "exercises": [
+    {
+     "instruction": "Третій тип: минуле, яке не змінити. Поставте дієслова.",
+     "items": [
+      {
+       "q": "If I ___ about the party, I ___. (know, come)",
+       "a": "had known, would have come"
+      },
+      {
+       "q": "She ___ the exam if she ___ more. (pass, study)",
+       "a": "would have passed, had studied"
+      },
+      {
+       "q": "If you ___ me, I ___ you. (ask, help)",
+       "a": "had asked, would have helped"
+      },
+      {
+       "q": "We ___ our way if we ___ a map. (not lose, have)",
+       "a": "wouldn't have lost, had had"
+      },
+      {
+       "q": "If it ___, we ___ outside. (not rain, eat)",
+       "a": "hadn't rained, would have eaten"
+      }
+     ]
+    },
+    {
+     "instruction": "Вам шкода, що це так. Почніть з I wish.",
+     "items": [
+      {
+       "q": "I don't live near the sea.",
+       "a": "I wish I lived near the sea."
+      },
+      {
+       "q": "I can't swim.",
+       "a": "I wish I could swim."
+      },
+      {
+       "q": "I didn't bring a coat.",
+       "a": "I wish I had brought a coat."
+      },
+      {
+       "q": "I told him the truth.",
+       "a": "I wish I hadn't told him the truth."
+      },
+      {
+       "q": "It's so cold today.",
+       "a": "I wish it weren't so cold today. / I wish it wasn't so cold today."
+      },
+      {
+       "q": "I stayed up so late.",
+       "a": "I wish I hadn't stayed up so late."
+      }
+     ]
+    }
+   ],
    "ca": {
     "title": "La tercera condicional i I wish",
     "summary": "Aprendràs a parlar del que hauria pogut ser diferent i de què et sap greu.",
@@ -3154,6 +6849,62 @@
       "I wish the neighbors would turn the music down.",
       "Tant de bo els veïns abaixessin la música."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Tercer tipus: un passat que no es pot canviar. Escriu els verbs.",
+      "items": [
+       {
+        "q": "If I ___ about the party, I ___. (know, come)",
+        "a": "had known, would have come"
+       },
+       {
+        "q": "She ___ the exam if she ___ more. (pass, study)",
+        "a": "would have passed, had studied"
+       },
+       {
+        "q": "If you ___ me, I ___ you. (ask, help)",
+        "a": "had asked, would have helped"
+       },
+       {
+        "q": "We ___ our way if we ___ a map. (not lose, have)",
+        "a": "wouldn't have lost, had had"
+       },
+       {
+        "q": "If it ___, we ___ outside. (not rain, eat)",
+        "a": "hadn't rained, would have eaten"
+       }
+      ]
+     },
+     {
+      "instruction": "Et sap greu que sigui així. Comença amb I wish.",
+      "items": [
+       {
+        "q": "I don't live near the sea.",
+        "a": "I wish I lived near the sea."
+       },
+       {
+        "q": "I can't swim.",
+        "a": "I wish I could swim."
+       },
+       {
+        "q": "I didn't bring a coat.",
+        "a": "I wish I had brought a coat."
+       },
+       {
+        "q": "I told him the truth.",
+        "a": "I wish I hadn't told him the truth."
+       },
+       {
+        "q": "It's so cold today.",
+        "a": "I wish it weren't so cold today. / I wish it wasn't so cold today."
+       },
+       {
+        "q": "I stayed up so late.",
+        "a": "I wish I hadn't stayed up so late."
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -3224,6 +6975,62 @@
       "I wish the neighbors would turn the music down.",
       "Ojalá los vecinos bajaran la música."
      ]
+    ],
+    "exercises": [
+     {
+      "instruction": "Tercer tipo: un pasado que no se puede cambiar. Escribe los verbos.",
+      "items": [
+       {
+        "q": "If I ___ about the party, I ___. (know, come)",
+        "a": "had known, would have come"
+       },
+       {
+        "q": "She ___ the exam if she ___ more. (pass, study)",
+        "a": "would have passed, had studied"
+       },
+       {
+        "q": "If you ___ me, I ___ you. (ask, help)",
+        "a": "had asked, would have helped"
+       },
+       {
+        "q": "We ___ our way if we ___ a map. (not lose, have)",
+        "a": "wouldn't have lost, had had"
+       },
+       {
+        "q": "If it ___, we ___ outside. (not rain, eat)",
+        "a": "hadn't rained, would have eaten"
+       }
+      ]
+     },
+     {
+      "instruction": "Lamentas que sea así. Empieza con I wish.",
+      "items": [
+       {
+        "q": "I don't live near the sea.",
+        "a": "I wish I lived near the sea."
+       },
+       {
+        "q": "I can't swim.",
+        "a": "I wish I could swim."
+       },
+       {
+        "q": "I didn't bring a coat.",
+        "a": "I wish I had brought a coat."
+       },
+       {
+        "q": "I told him the truth.",
+        "a": "I wish I hadn't told him the truth."
+       },
+       {
+        "q": "It's so cold today.",
+        "a": "I wish it weren't so cold today. / I wish it wasn't so cold today."
+       },
+       {
+        "q": "I stayed up so late.",
+        "a": "I wish I hadn't stayed up so late."
+       }
+      ]
+     }
     ]
    }
   }

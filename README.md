@@ -1025,8 +1025,9 @@ look (same templates' markup and CSS classes, the same word panel,
   with tips, phrases and examples written for this site.
   English grammar goes from A1 to B2 (19 lessons, up to reported speech, the
   third conditional and "I wish"), in Ukrainian with `ca` and `es` blocks that
-  point out the mistakes to watch for from each language. The texts and
-  examples are written for this site.
+  point out the mistakes to watch for from each language. Every lesson has
+  two or three exercises, the same in the three languages but for their
+  instructions. The texts, examples and exercises are written for this site.
   English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
