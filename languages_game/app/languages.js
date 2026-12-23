@@ -1,3 +1,5 @@
+export const LEVELS = { 1: 'A1–A2', 2: 'B1–B2', 3: 'C1' };
+
 // What differs between the languages one can learn here.
 //   rows:     the letters of its keyboard
 //   accents:  a letter whose accent does not count, and what it is typed as

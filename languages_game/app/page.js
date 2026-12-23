@@ -42,6 +42,16 @@ export function show(nodes, onLeave = null) {
   window.scrollTo(0, 0);
 }
 
+export function shareText(text, link) {
+  if (telegram) {
+    telegram.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
+  } else if (navigator.share) {
+    navigator.share({ text: `${text}\n${link}` }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(`${text}\n${link}`).then(() => say(t('copied')), () => {});
+  }
+}
+
 let hiding;
 // `quiet`: only for screen readers, when the page already shows it in colour.
 export function say(text, quiet = false) {

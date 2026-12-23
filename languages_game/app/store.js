@@ -61,14 +61,14 @@ export function saveDaily(code, daily, over) {
 }
 
 export const level = () => progress.settings.level || 1;
-export const best = (code, game) => progress.best[`${code}-${game}${level()}`] || 0;
+export const best = (code, game, at = level()) => progress.best[`${code}-${game}${at}`] || 0;
 
 // The end of a round: true when it is a new record.
-export function finish(code, game, score) {
-  const record = score > best(code, game);
+export function finish(code, game, at, score) {
+  const record = score > best(code, game, at);
   change({
     days: [...progress.days, today()],
-    best: record ? { ...progress.best, [`${code}-${game}${level()}`]: score } : progress.best,
+    best: record ? { ...progress.best, [`${code}-${game}${at}`]: score } : progress.best,
   });
   return record;
 }
