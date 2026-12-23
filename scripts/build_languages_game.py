@@ -179,10 +179,11 @@ def regular_past(verb):
 
 def irregular_verbs(explained):
     """[[verb, past simple, past participle, [wrong forms], group, translation]]"""
+    languages = ('uk', 'es', 'fr', 'ca')
     out = []
     for verb, past, participle, wrong, group, *translations in read_list('en', 'verbs.tsv'):
         out.append([verb, past, participle, [form for form in (wrong, regular_past(verb)) if form != '-'],
-                    int(group), translations[('uk', 'es', 'fr', 'ca').index(explained)]])
+                    int(group), translations[languages.index(explained)] if explained in languages else ''])
     return out
 
 
@@ -198,15 +199,15 @@ def collect():
         nouns = nouns_to_ask(code, rows)
         sentences = sentences_to_order(code, rows, texts)
         for other in EXPLAINED:
-            if other == code:
-                continue
-            told = texts[other]
+            # Those who play in their own language get no translations.
+            own = other == code
+            told = dict.fromkeys(texts['ca'], ('', '')) if own else texts[other]
             out[code, other] = {
                 'daily': [[word, texts[code].get(term, ('', ''))[1], *told[term]] for word, term in daily],
                 'nouns': [[word, gender, group, told[term][0]] for word, gender, group, term in nouns
-                          if told[term][0]],
+                          if own or told[term][0]],
                 'sentences': [[text, group, told[term][1]] for text, group, term in sentences
-                              if told[term][1]],
+                              if own or told[term][1]],
                 'credit': ', '.join(
                     [APERTIUM] * ('es' in (code, other)) + [WIKTIONARY] * (code in ('es', 'fr', 'de', 'uk'))),
             }

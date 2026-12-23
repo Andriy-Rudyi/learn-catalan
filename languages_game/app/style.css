@@ -99,18 +99,20 @@ select {
   background: linear-gradient(45deg, transparent 50%, currentColor 0) right 5px top 52% / 5px 5px no-repeat,
     linear-gradient(-45deg, transparent 50%, currentColor 0) right 0 top 52% / 5px 5px no-repeat;
 }
+.learn select:focus-visible { outline-offset: -3px; border-radius: 14px; }
+/* A phone opens the list itself: the outline would only stay on after a tap. */
+@media (hover: none) { select:focus-visible { outline: 0; } }
 .learn select { padding: 0 34px 0 0; background-position: right 21px top 52%, right 16px top 52%; }
 .list { border-radius: 14px; background: var(--card); overflow: hidden; }
-.row { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 16px; border-radius: 0; background: none; color: var(--text); text-align: left; }
+.row { position: relative; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 16px; border-radius: 0; background: none; color: var(--text); text-align: left; }
 .row:active { opacity: 1; background: var(--fill); }
 .row:focus-visible { outline-offset: -3px; }
 .row svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .row .text { flex: 1; align-self: stretch; display: grid; align-content: center; padding: 10px 0; }
-.row + .row .text, .row + .row .best, .row + .row .go { box-shadow: 0 -1px 0 var(--line); }
+.row + .row::before { content: ""; position: absolute; inset: 0 0 auto 54px; height: 1px; background: var(--line); }
 .row b { font-weight: 400; }
 .row small { font-size: 14px; color: var(--muted); }
 .best, .go { align-self: stretch; display: grid; align-content: center; color: var(--muted); }
-.row .best, .row .go { margin-left: -12px; padding-left: 12px; }
 .go { font-size: 22px; opacity: .5; }
 .more { color: var(--link); text-align: center; text-decoration: none; font-size: 15px; }
 .credit { color: var(--muted); font-size: 12px; text-align: center; }

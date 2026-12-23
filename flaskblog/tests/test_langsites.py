@@ -222,7 +222,7 @@ class SectionTests(AppTestCase):
         from flaskblog.tests.test_i18n import cyrillic_snippets
         cases = (('/german/grammar/1', 'Gènere i articles'), ('/german/phonetics/1', 'Umlauts'),
                  ('/german/course/5', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
-                 ('/french/grammar/87', 'El passé composé amb avoir'), ('/french/phonetics/1', 'vocals nasals'),
+                 ('/french/grammar/98', 'El passé composé amb avoir'), ('/french/phonetics/1', 'vocals nasals'),
                  ('/french/course', 'Exàmens dels nivells C1 i C2'), ('/german/grammar', 'El plural'))
         for url, text in cases:
             body = self.client.get(url + '?lang=ca').get_data(as_text=True)

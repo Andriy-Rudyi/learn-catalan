@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions,
+  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, clue,
 } from '../dist/logic.js';
 import { LEARNED } from '../dist/languages.js';
 import { LEARNED_NAMES, STRINGS } from '../dist/strings.js';
@@ -32,7 +32,7 @@ test('the page and the server know the same languages', () => {
   assert.deepEqual(Object.keys(LEARNED_NAMES), Object.keys(STRINGS));
   for (const names of Object.values(LEARNED_NAMES)) assert.deepEqual(Object.keys(names), KEPT);
   for (const code of KEPT) {
-    for (const lang of Object.keys(STRINGS)) assert.equal(`${code}-${lang}` in data, code !== lang);
+    for (const lang of Object.keys(STRINGS)) assert.ok(`${code}-${lang}` in data);
   }
 });
 
@@ -74,6 +74,20 @@ test('every noun has one of the articles of its language', () => {
   for (const [pair, { nouns }] of Object.entries(data)) {
     const kinds = Object.keys(LEARNED[pair.slice(0, 2)].articles || {});
     assert.deepEqual(new Set(nouns.map(([_word, kind]) => kind)), new Set(kinds), pair);
+  }
+});
+
+test('the hint in one\'s own language hides the word in every form', () => {
+  assert.equal(clue('Цієї ночі буде гроза.', 'гроза', rows('uk')), 'Цієї ночі буде ____.');
+  assert.equal(clue('Я боюся грози.', 'гроза', rows('uk')), 'Я боюся ____.');
+  assert.equal(clue('', 'playa', rows('es')), 'P____');
+  for (const [pair, { daily }] of Object.entries(data)) {
+    const [code, page] = pair.split('-');
+    if (code !== page) continue;
+    for (const [word, example] of daily) {
+      const answer = plain(word, rows(code));
+      assert.ok(!plain(clue(example, answer, rows(code)), rows(code)).includes(answer), `${pair}: ${word}`);
+    }
   }
 });
 
