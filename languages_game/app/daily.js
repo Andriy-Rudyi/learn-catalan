@@ -1,24 +1,24 @@
 // The word of the day: six tries at a word of five letters.
+import { LEARNED } from './languages.js';
 import { FIRST_DAY, LENGTH, TRIES, dailyIndex, isOver, judge, plain, squares } from './logic.js';
-import { buzz, el, say, show, t, top } from './page.js';
+import { buzz, el, languageName, say, show, t, top } from './page.js';
 import { progress, saveDaily, telegram, today } from './store.js';
 
-const ROWS = ['qwertyuiop', 'asdfghjklç', 'zxcvbnm'];
 const LINK = 'https://t.me/languages_game';
 
 export function dailyState(data) {
   const day = today();
-  const index = dailyIndex(day, data.words.daily.length);
-  const [word, example] = data.words.daily[index];
-  const [translation, exampleTranslation] = data.own.daily[index];
-  const saved = progress.daily?.day === day ? progress.daily : { day, guesses: [], hint: false };
-  return { ...saved, word, example, translation, exampleTranslation, over: isOver(saved.guesses, word) };
+  const [word, example, translation, exampleTranslation] = data.daily[dailyIndex(day, data.daily.length)];
+  const answer = plain(word, LEARNED[data.code].rows);
+  const last = progress.daily[data.code];
+  const saved = last?.day === day ? last : { day, guesses: [], hint: false };
+  return { ...saved, word, answer, example, translation, exampleTranslation, over: isOver(saved.guesses, answer) };
 }
 
-function share(state) {
-  const won = state.guesses.includes(plain(state.word));
+function share(state, code) {
+  const won = state.guesses.includes(state.answer);
   const score = `${won ? state.guesses.length : 'X'}/${TRIES}${state.hint ? ' 💡' : ''}`;
-  const text = `${t('shareTitle', { n: state.day - FIRST_DAY + 1, score })}\n${squares(state.guesses, state.word)}`;
+  const text = `${t('shareTitle', { language: languageName(code), n: state.day - FIRST_DAY + 1, score })}\n${squares(state.guesses, state.answer)}`;
   if (telegram) {
     telegram.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(LINK)}&text=${encodeURIComponent(text)}`);
   } else if (navigator.share) {
@@ -29,12 +29,15 @@ function share(state) {
 }
 
 export function daily(data, home) {
+  const { code } = data;
+  const { rows, accents } = LEARNED[code];
   let state = dailyState(data);
   let typed = '';
 
   function save(guesses, hint) {
-    saveDaily({ day: state.day, guesses, hint }, isOver(guesses, state.word));
-    state = { ...state, guesses, hint, over: isOver(guesses, state.word) };
+    const over = isOver(guesses, state.answer);
+    saveDaily(code, { day: state.day, guesses, hint }, over);
+    state = { ...state, guesses, hint, over };
   }
 
   function press(key) {
@@ -42,9 +45,9 @@ export function daily(data, home) {
     if (key === 'enter') {
       if (typed.length < LENGTH) return say(t('short'));
       save([...state.guesses, typed], state.hint);
-      const won = typed === plain(state.word);
+      const won = typed === state.answer;
       if (state.over) buzz(won ? 'success' : 'error');
-      say(won ? t('won') : judge(typed, state.word)
+      say(won ? t('won') : judge(typed, state.answer)
         .map((mark, i) => `${typed[i].toUpperCase()}: ${t(mark)}`).join(', '), true);
       typed = '';
       return draw(true);
@@ -55,8 +58,8 @@ export function daily(data, home) {
 
   function onKey(event) {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const key = { Enter: 'enter', Backspace: 'erase' }[event.key] || plain(event.key);
-    if (key === 'enter' || key === 'erase' || /^[a-zç]$/.test(key)) {
+    const key = { Enter: 'enter', Backspace: 'erase' }[event.key] || plain(event.key, rows);
+    if (key === 'enter' || key === 'erase' || (key.length === 1 && rows.join('').includes(key))) {
       event.preventDefault();
       press(key);
     }
@@ -66,7 +69,7 @@ export function daily(data, home) {
     const lines = [];
     for (let i = 0; i < TRIES; i += 1) {
       const guess = state.guesses[i];
-      const marks = guess ? judge(guess, state.word) : [];
+      const marks = guess ? judge(guess, state.answer) : [];
       const letters = guess || (i === state.guesses.length && !state.over ? typed : '');
       lines.push(el('div', { class: `line${revealed && i === state.guesses.length - 1 ? ' new' : ''}` },
         ...Array.from({ length: LENGTH }, (_none, j) => el('span', {
@@ -81,7 +84,7 @@ export function daily(data, home) {
   function keyboard() {
     const known = {};
     for (const guess of state.guesses) {
-      judge(guess, state.word).forEach((mark, i) => {
+      judge(guess, state.answer).forEach((mark, i) => {
         const better = { none: 0, near: 1, right: 2 };
         if (!(better[known[guess[i]]] >= better[mark])) known[guess[i]] = mark;
       });
@@ -91,22 +94,22 @@ export function daily(data, home) {
       'aria-label': name || (known[key] ? `${key}: ${t(known[key])}` : key),
       onclick: () => press(key),
     }, label || key);
-    return el('div', { class: 'keyboard' }, ...ROWS.map((row, i) => el('div', {},
+    return el('div', { class: 'keyboard' }, ...rows.map((row, i) => el('div', {},
       i === 2 && button('enter', '↵', t('enter')),
       ...[...row].map((key) => button(key)),
       i === 2 && button('erase', '⌫', t('erase')))));
   }
 
   function answer() {
-    const won = state.guesses.includes(plain(state.word));
+    const won = state.guesses.includes(state.answer);
     return el('section', { class: 'answer' },
       el('p', { class: 'note' }, won ? t('won') : t('lost')),
-      el('p', { class: 'word', lang: 'ca' }, state.word),
+      el('p', { class: 'word', lang: code }, state.word),
       el('p', {}, state.translation),
-      state.example && el('p', { class: 'example', lang: 'ca' }, state.example),
+      state.example && el('p', { class: 'example', lang: code }, state.example),
       state.exampleTranslation && el('p', { class: 'note' }, state.exampleTranslation),
       el('div', { class: 'actions' },
-        el('button', { class: 'main', onclick: () => share(state) }, t('share')),
+        el('button', { class: 'main', onclick: () => share(state, code) }, t('share')),
         el('button', { onclick: home }, t('home'))));
   }
 
@@ -117,7 +120,7 @@ export function daily(data, home) {
     show([
       top(t('daily'), home),
       grid(revealed),
-      ...(state.over ? [answer()] : [hint, keyboard(), el('p', { class: 'note' }, t('rules'))]),
+      ...(state.over ? [answer()] : [hint, keyboard(), el('p', { class: 'note' }, t('rules'), accents ? ` ${t('accents', { from: accents[0], to: accents[1] })}` : '')]),
     ].filter(Boolean), () => document.removeEventListener('keydown', onKey));
     document.addEventListener('keydown', onKey);
   }

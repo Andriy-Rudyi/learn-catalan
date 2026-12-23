@@ -1,0 +1,19 @@
+// What differs between the languages one can learn here.
+//   rows:     the letters of its keyboard
+//   accents:  a letter whose accent does not count, and what it is typed as
+//   articles: of the genders its nouns have, in the order of the buttons
+export const LEARNED = {
+  ca: {
+    rows: ['qwertyuiop', 'asdfghjklç', 'zxcvbnm'], accents: ['à', 'a'], articles: { m: 'el', f: 'la' },
+  },
+  es: {
+    rows: ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'], accents: ['á', 'a'], articles: { m: 'el', f: 'la' },
+  },
+  fr: {
+    rows: ['azertyuiop', 'qsdfghjklm', 'wxcvbn'], accents: ['é', 'e'], articles: { m: 'le', f: 'la' },
+  },
+  de: {
+    rows: ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnm'], articles: { m: 'der', f: 'die', n: 'das' },
+  },
+  en: { rows: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'] },
+};

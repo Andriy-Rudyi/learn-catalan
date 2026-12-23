@@ -2,19 +2,18 @@
 // counts when the first full try is right.
 import { mixed, shuffle, splitSentence } from './logic.js';
 import { buzz, el, show, t, top } from './page.js';
-import { finish, progress } from './store.js';
+import { finish, level } from './store.js';
 
 const ROUND = 5;
 
 export function order(data, home) {
-  const level = progress.settings.level || 1;
-  const round = shuffle(data.words.sentences
-    .map(([text, group], i) => ({ text, group, translation: data.own.sentences[i] }))
-    .filter((sentence) => sentence.group === level)).slice(0, ROUND);
+  const { code } = data;
+  const round = shuffle(data.sentences.filter(([_text, group]) => group === level())).slice(0, ROUND)
+    .map(([text, _group, translation]) => ({ text, translation }));
   let score = 0;
 
   function over() {
-    const record = finish('order', score);
+    const record = finish(code, 'order', score);
     buzz('success');
     show([
       top(t('order'), home),
@@ -26,7 +25,7 @@ export function order(data, home) {
           el('button', { class: 'main', onclick: () => order(data, home) }, t('again')),
           el('button', { onclick: home }, t('home')))),
       el('ul', { class: 'words' }, ...round.map((sentence) => el('li', {},
-        el('b', { lang: 'ca' }, sentence.text), el('span', {}, sentence.translation)))),
+        el('b', { lang: code }, sentence.text), el('span', {}, sentence.translation)))),
     ]);
   }
 
@@ -67,10 +66,12 @@ export function order(data, home) {
       show([
         top(t('order'), home, el('div', { class: 'state' }, el('span', {}, `${number + 1}/${ROUND}`))),
         el('p', { class: 'note' }, t('orderTask')),
-        translation && el('p', { class: 'translation' }, translation),
-        el('div', { class: 'sentence', lang: 'ca' },
-          el('span', { class: 'tile given' }, first), ...placed.map(word), el('span', { class: 'end' }, end)),
-        el('div', { class: 'pool', lang: 'ca' }, ...tiles.map((tile, i) => el('button', {
+        el('p', { class: 'translation' }, translation),
+        el('div', { class: 'sentence', lang: code },
+          el('span', { class: 'tile given' }, first), ...placed.slice(0, -1).map(word),
+          // The final sign never goes to a line of its own.
+          el('span', { class: 'last' }, placed.length ? word(placed.at(-1), placed.length - 1) : null, end)),
+        el('div', { class: 'pool', lang: code }, ...tiles.map((tile, i) => el('button', {
           class: `tile${placed.includes(i) ? ' used' : ''}`,
           disabled: placed.includes(i),
           onclick: () => put(i),

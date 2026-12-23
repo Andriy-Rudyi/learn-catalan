@@ -1,15 +1,16 @@
 // The menu: the word of the day first, the other games under it.
 import { daily, dailyState } from './daily.js';
-import { gender } from './gender.js';
+import { gender, genderTitle } from './gender.js';
 import { order } from './order.js';
-import { plain } from './logic.js';
-import { el, setLanguage, show, t } from './page.js';
+import { LEARNED } from './languages.js';
+import { LENGTH, judge } from './logic.js';
+import { el, languageName, setLanguage, show, t } from './page.js';
 import { streak } from './progress.js';
-import { choose, progress, sync, telegram, today } from './store.js';
+import { best, choose, learned, level, progress, sync, telegram, today } from './store.js';
 import { LANGUAGE_NAMES } from './strings.js';
 
 const LEVELS = { 1: 'A1–A2', 2: 'B1–B2', 3: 'C1' };
-const data = {};
+let data = {};
 let atHome = false;
 
 // As the site does: Russian goes to Ukrainian, Catalan to Spanish, the rest
@@ -20,19 +21,14 @@ function language() {
   return progress.settings.lang || (known in LANGUAGE_NAMES ? known : 'en');
 }
 
-async function fetchJson(name) {
-  const response = await fetch(`data/${name}.json`);
-  if (!response.ok) throw new Error(name);
-  return response.json();
-}
-
 async function load() {
-  const code = language();
-  setLanguage(code);
-  if (data.language !== code) {
-    const [words, own] = await Promise.all([data.words || fetchJson('words'), fetchJson(code)]);
-    Object.assign(data, { words, own, language: code });
-  }
+  const lang = language();
+  const code = learned(lang);
+  setLanguage(lang);
+  if (data.language === lang && data.code === code) return;
+  const response = await fetch(`data/${code}-${lang}.json`);
+  if (!response.ok) throw new Error(response.status);
+  data = { ...await response.json(), language: lang, code };
 }
 
 async function start() {
@@ -55,53 +51,67 @@ function streakLine() {
   const now = today();
   const days = streak(progress.days, now);
   if (!days) return el('p', { class: 'streak' }, t('noStreak'));
-  return el('p', { class: 'streak' }, el('b', {}, `🔥 ${t('streak', { n: days })}`),
-    !progress.days.includes(now) && el('span', {}, t('streakRisk')));
+  return el('p', { class: 'streak' }, el('b', {}, t('streak', { n: days })),
+    !progress.days.includes(now) && ` · ${t('streakRisk')}`);
 }
 
 function dailyCard() {
   const state = dailyState(data);
-  const won = state.guesses.includes(plain(state.word));
+  const last = state.guesses.at(-1) || '';
+  const marks = last ? judge(last, state.answer) : [];
   const about = !state.over ? t('dailyAbout')
-    : won ? t('dailyWon', { n: state.guesses.length }) : t('dailyLost');
-  const label = state.over ? t('result') : state.guesses.length ? t('goOn') : t('play');
-  return el('section', { class: 'card daily' },
-    el('div', { class: 'sample', 'aria-hidden': 'true' }, ...[...'salut'].map((letter, i) =>
-      el('span', { class: `cell ${['right', 'none', 'near', 'right', 'none'][i]}` }, letter))),
+    : last === state.answer ? t('dailyWon', { n: state.guesses.length }) : t('dailyLost');
+  const label = state.over ? t('result') : last ? t('goOn') : t('play');
+  return el('section', { class: 'daily' },
+    el('div', { class: 'sample', 'aria-hidden': 'true' }, ...Array.from({ length: LENGTH }, (_none, i) =>
+      el('span', { class: `cell ${marks[i] || ''}` }, last[i] || ''))),
     el('h2', {}, t('daily')), el('p', {}, about),
     el('button', { class: 'main', onclick: () => open(daily) }, label));
 }
 
-function card(key, tiles, game) {
-  const best = progress.best[key + (progress.settings.level || 1)];
-  return el('button', { class: 'card small', onclick: () => open(game) },
-    el('span', { class: `icon ${key}`, 'aria-hidden': 'true' }, ...tiles.map((tile) => el('i', {}, tile))),
-    el('span', { class: 'text' }, el('b', {}, t(key)), el('small', {}, t(`${key}About`)),
-      best ? el('small', { class: 'best' }, t('best', { n: best })) : null));
+const ICONS = {
+  gender: '<path d="M8 4 4 8l4 4M4 8h16M16 12l4 4-4 4M20 16H4"/>',
+  order: '<rect x="3" y="4" width="8" height="6" rx="2"/><rect x="14" y="4" width="7" height="6" rx="2"/>'
+    + '<rect x="3" y="14" width="12" height="6" rx="2"/><path d="M19 14v6"/>',
+};
+
+function row(key, title, game) {
+  const record = best(data.code, key);
+  const icon = el('span', { 'aria-hidden': 'true' });
+  icon.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[key]}</svg>`;
+  return el('button', { class: 'row', onclick: () => open(game) },
+    icon.firstChild,
+    el('span', { class: 'text' }, el('b', {}, title), el('small', {}, t(`${key}About`))),
+    record ? el('span', { class: 'best', 'aria-label': t('best', { n: record }) }, String(record)) : null,
+    el('span', { class: 'go', 'aria-hidden': 'true' }, '›'));
+}
+
+function select(name, codes, chosen, label, change) {
+  return el('select', {
+    'aria-label': t(name),
+    onchange: (event) => { choose({ [change]: event.target.value }); start(); },
+  }, ...codes.map((code) => el('option', { value: code, selected: code === chosen }, label(code))));
 }
 
 function home() {
   atHome = true;
   telegram?.BackButton?.hide();
-  const level = progress.settings.level || 1;
   show([
     el('header', { class: 'title' },
-      el('img', { src: 'pictures/logo.png', alt: '', width: 52, height: 52 }),
-      el('div', {}, el('h1', {}, 'Languages Game'), el('p', { class: 'note' }, t('tagline'))),
-      el('select', {
-        'aria-label': t('language'),
-        onchange: (event) => { choose({ lang: event.target.value }); start(); },
-      }, ...Object.entries(LANGUAGE_NAMES).map(([code, name]) =>
-        el('option', { value: code, selected: code === data.language }, name)))),
+      el('h1', {}, 'Languages Game'),
+      select('language', Object.keys(LANGUAGE_NAMES), data.language, (code) => LANGUAGE_NAMES[code], 'lang')),
     streakLine(),
+    el('label', { class: 'list learn' }, el('span', {}, t('learn')),
+      select('learn', Object.keys(LEARNED).filter((code) => code !== data.language), data.code, languageName, 'learn')),
     dailyCard(),
     el('div', { class: 'levels', role: 'group', 'aria-label': t('level') }, ...Object.entries(LEVELS).map(([number, range]) =>
       el('button', {
-        'aria-pressed': String(Number(number) === level),
+        'aria-pressed': String(Number(number) === level()),
         onclick: () => { choose({ level: Number(number) }); home(); },
       }, el('b', {}, range), el('small', {}, t(`level${number}`))))),
-    card('gender', ['el', 'la'], gender),
-    card('order', ['1', '2', '3'], order),
+    el('div', { class: 'list' },
+      LEARNED[data.code].articles && row('gender', genderTitle(data.code), gender),
+      row('order', t('order'), order)),
     el('a', {
       class: 'more',
       href: 'https://t.me/langs_app',
@@ -111,7 +121,7 @@ function home() {
         telegram.openTelegramLink(event.currentTarget.href);
       },
     }, t('more')),
-    data.own.credit ? el('p', { class: 'note centre' }, data.own.credit) : '',
+    data.credit ? el('p', { class: 'credit' }, t('credit', { list: data.credit })) : '',
   ]);
 }
 

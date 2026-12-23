@@ -5,10 +5,12 @@ export const LENGTH = 5;
 // The day of the first word (see dayNumber in progress.js): 23 December 2026.
 export const FIRST_DAY = 20810;
 
-// Letters as the keyboard has them: accents do not count, "ç" is a letter.
-export function plain(word) {
-  return word.toLowerCase().split('ç')
-    .map((part) => part.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).join('ç');
+// A word in the letters of a keyboard: accents do not count, except in a
+// letter that has a key of its own (ç, ñ, ä).
+export function plain(word, rows) {
+  const keys = rows.join('');
+  return [...word.toLowerCase().normalize('NFC')]
+    .map((letter) => (keys.includes(letter) ? letter : letter.normalize('NFD')[0])).join('');
 }
 
 export function dailyIndex(day, count) {
@@ -16,9 +18,10 @@ export function dailyIndex(day, count) {
 }
 
 // For each letter: 'right' (in its place), 'near' (elsewhere) or 'none'. A
-// letter is "near" only as many times as the answer still has it.
+// letter is "near" only as many times as the answer still has it. Here and
+// below the answer is a plain() word.
 export function judge(guess, answer) {
-  const target = [...plain(answer)];
+  const target = [...answer];
   const letters = [...guess];
   const marks = letters.map((letter, i) => (letter === target[i] ? 'right' : 'none'));
   const left = target.filter((_letter, i) => marks[i] !== 'right');
@@ -33,7 +36,7 @@ export function judge(guess, answer) {
 }
 
 export function isOver(guesses, answer) {
-  return guesses.length >= TRIES || guesses.includes(plain(answer));
+  return guesses.length >= TRIES || guesses.includes(answer);
 }
 
 // The coloured squares a player can share: the word itself is not in them.
@@ -51,10 +54,12 @@ export function shuffle(items, random = Math.random) {
   return out;
 }
 
-// "El gat dorm al sofà." → first word, the others in order, the final sign.
+// "El gat dorm al sofà." → first word, the others in order, the final sign
+// (in French with the space before it).
 export function splitSentence(text) {
-  const words = text.slice(0, -1).split(' ');
-  return { first: words[0], rest: words.slice(1), end: text.slice(-1) };
+  const [, words, end] = text.match(/^(.*?)(\s*[.?!])$/);
+  const [first, ...rest] = words.split(' ');
+  return { first, rest, end };
 }
 
 // The words to put in order, mixed so that they are not already right.
