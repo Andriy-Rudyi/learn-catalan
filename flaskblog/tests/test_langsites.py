@@ -198,13 +198,13 @@ class SectionTests(AppTestCase):
         self.assertGreater(count, 50)
 
     def test_english_lessons_in_detail(self):
-        """The English grammar and phonetics, and the vocabulary up to B1, are
+        """The English grammar and phonetics, and the vocabulary up to B2, are
         explained in detail, in Ukrainian for now: the other languages do not
         show the Ukrainian parts."""
         for part in ('grammar', 'phonetics', 'vocabulary'):
             lessons = content_of('en')[part]
             for item in lessons:
-                if part == 'vocabulary' and item['level'] > 'B1':
+                if part == 'vocabulary' and item['level'] > 'B2':
                     continue
                 self.assertIn('picture', item, item['title'])
                 self.assertGreaterEqual(len(item['more']), 2, item['title'])
