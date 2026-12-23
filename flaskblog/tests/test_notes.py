@@ -1,7 +1,8 @@
 # flaskblog/tests/test_notes.py
 
 from flaskblog import db
-from flaskblog.models import UserNote
+from flaskblog.ai_keys import providers
+from flaskblog.models import UserAIKey, UserNote
 from flaskblog.tests.helpers import AppTestCase
 
 
@@ -76,7 +77,7 @@ def _photo_bytes():
 
 
 class PhotoNotesTests(AppTestCase):
-    """A note read from a photo by Gemini (the request is replaced here)."""
+    """A note read from a photo with the person's own key (the request is replaced here)."""
 
     ANSWER = {
         'title': 'Vocabulari',
@@ -93,6 +94,9 @@ class PhotoNotesTests(AppTestCase):
         super().setUp()
         self.user = self.create_user()
         self.login_as(self.user)
+        db.session.add(UserAIKey(user_id=self.user.id, provider='gemini', model='gemini-flash-latest',
+                                 sealed_key=providers.seal('own-key-12345678'), key_end='5678'))
+        db.session.commit()
 
     def _upload(self, url='/english/my-notes/photo', answer=None):
         from io import BytesIO
@@ -113,7 +117,7 @@ class PhotoNotesTests(AppTestCase):
         # The photo was made smaller before it was sent.
         from PIL import Image
         import io
-        sent = Image.open(io.BytesIO(asked.call_args[0][0]))
+        sent = Image.open(io.BytesIO(asked.call_args[0][2]))
         self.assertLessEqual(max(sent.size), 1800)
         page = self.client.get('/english/my-notes/{}'.format(note.id)).get_data(as_text=True)
         self.assertIn('Слова з фото', page)
@@ -175,68 +179,8 @@ class PhotoNotesTests(AppTestCase):
         self.assertEqual(0, UserNote.query.count())
 
     def test_daily_limit(self):
-        self.app.config['PHOTOS_PER_DAY'] = 1
+        self.app.config['OWN_KEY_PHOTOS_PER_DAY'] = 1
         self._upload()
         response, asked = self._upload()
         self.assertFalse(asked.called)
         self.assertEqual(1, UserNote.query.count())
-
-    def test_without_key(self):
-        self.app.config['GEMINI_API_KEY'] = None
-        self.assertIn('ще не налаштоване', self.client.get('/my-notes/photo').get_data(as_text=True))
-
-
-class GeminiFallbackTests(AppTestCase):
-    """A busy model (503) or a slow one: the next model is asked."""
-
-    def _reply(self, text):
-        import io
-        import json
-        body = {'candidates': [{'content': {'parts': [{'text': json.dumps(text)}]}}]}
-
-        class Reply(io.BytesIO):
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *args):
-                return False
-        return Reply(json.dumps(body).encode('utf-8'))
-
-    def test_next_model_when_busy(self):
-        import io
-        import socket
-        import urllib.error
-        from unittest import mock
-        from flaskblog.notes import scan
-        busy = urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{"error": "high demand"}'))
-        gone = urllib.error.HTTPError('u', 404, 'gone', {}, io.BytesIO(b'{"error": "no longer available"}'))
-        good = self._reply({'title': 't', 'text': 'hola', 'words': []})
-        with mock.patch('urllib.request.urlopen',
-                        side_effect=[busy, gone, socket.timeout('slow'), good]) as opened:
-            found = scan._ask(b'jpeg')
-        self.assertEqual('hola', found['text'])
-        models = [call.args[0].full_url.split('/models/')[1].split(':')[0] for call in opened.call_args_list]
-        self.assertEqual(['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash',
-                          'gemini-flash-lite-latest'], models)
-
-    def test_all_busy(self):
-        import io
-        import urllib.error
-        from unittest import mock
-        from flaskblog.notes import scan
-        errors = [urllib.error.HTTPError('u', 503, 'busy', {}, io.BytesIO(b'{}')) for _ in range(5)]
-        with mock.patch('urllib.request.urlopen', side_effect=errors):
-            with self.assertRaises(scan.ScanError) as caught:
-                scan._ask(b'jpeg')
-        self.assertIn('перевантажений', str(caught.exception))
-
-    def test_all_refused(self):
-        import io
-        import urllib.error
-        from unittest import mock
-        from flaskblog.notes import scan
-        errors = [urllib.error.HTTPError('u', 400, 'bad', {}, io.BytesIO(b'{}')) for _ in range(5)]
-        with mock.patch('urllib.request.urlopen', side_effect=errors):
-            with self.assertRaises(scan.ScanError) as caught:
-                scan._ask(b'jpeg')
-        self.assertIn('Не вдалося', str(caught.exception))

@@ -3,7 +3,7 @@
 ``/my-notes`` holds the notes about Catalan; inside a language section,
 ``/<section>/my-notes`` those about its language (``UserNote.lang``).
 A note can also be made from a photo (``.../my-notes/photo``): its text is
-read by Gemini (notes/scan.py), and the vocabulary found in it can be added
+read with the person's own AI key (notes/scan.py), and the vocabulary found in it can be added
 to "My dictionary" in one go (notes/words.py).
 """
 
@@ -140,11 +140,9 @@ def _photos_today(user_id):
 def _photo(slug=None):
     lang, context = _place(slug)
     form = ActionForm()
-    config = current_app.config
     own_keys = list(current_user.ai_keys)
-    site_limit = config.get('PHOTOS_PER_DAY', 20)
-    limit = config.get('OWN_KEY_PHOTOS_PER_DAY', 200) if own_keys else site_limit
-    offer_key = False
+    limit = current_app.config.get('OWN_KEY_PHOTOS_PER_DAY', 200)
+    check_keys = False
     if request.method == 'POST':
         valid = form.validate_on_submit()
         upload = request.files.get('photo')
@@ -152,20 +150,21 @@ def _photo(slug=None):
         today = _photos_today(current_user.id) if data else 0
         if not valid:
             flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
+        elif not own_keys:
+            pass  # the page says where to add one
         elif not data:
             flash(_('Виберіть фото.'), 'warning')
         elif today >= limit:
             flash(_('На сьогодні досить фото: не більше {count} на добу.', count=limit), 'warning')
-            offer_key = not own_keys
         elif UserNote.query.filter_by(user_id=current_user.id).count() >= NOTES_PER_USER:
             flash(_('Забагато конспектів: вилучіть старі.'), 'warning')
         else:
             try:
-                found = scan.read(data, own_keys=own_keys, site_allowed=today < site_limit)
+                found = scan.read(data, own_keys)
             except scan.ScanError as error:
                 db.session.commit()  # what happened to the person's own keys
                 flash(str(error), 'warning')
-                offer_key = error.offer_key
+                check_keys = error.check_keys
             else:
                 title = found['title'] or _('Фото {date}', date=datetime.utcnow().strftime('%d.%m.%Y'))
                 note = UserNote(user_id=current_user.id, lang=lang, title=title[:UserNote.TITLE_LENGTH],
@@ -180,9 +179,9 @@ def _photo(slug=None):
                 flash(_('Фото прочитано: перевірте текст і збережіть.'), 'success')
                 return redirect(_url('edit_note', slug, note_id=note.id))
     return render_template('note_photo.html', title=_('Конспект з фото'), form=form,
-                           available=scan.available() or bool(own_keys), own_keys=own_keys,
+                           own_keys=own_keys, check_keys=check_keys,
                            own_names=', '.join(scan.providers.PROVIDERS.get(key.provider, {}).get('name', key.provider)
-                                               for key in own_keys), offer_key=offer_key,
+                                               for key in own_keys),
                            keys_url=url_for('ai_keys.settings', next=request.path),
                            list_url=_url('my_notes', slug), action=_url('photo_note', slug),
                            limit=limit, **context)
