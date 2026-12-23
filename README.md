@@ -1082,8 +1082,9 @@ look (same templates' markup and CSS classes, the same word panel,
   Simple or Present Perfect", only compares them), in Ukrainian with `ca` and
   `es` blocks that point out the mistakes to watch for from each language.
   Every lesson has one to three exercises, the same in the three languages but
-  for their instructions. The texts, examples and exercises are written for
-  this site.
+  for their instructions. Every lesson is also explained in detail, with a
+  picture and the usual mistakes of Ukrainian speakers, in Ukrainian only for
+  now. The texts, examples and exercises are written for this site.
   English phonetics is General American, in Ukrainian with `ca` and `es` blocks:
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
