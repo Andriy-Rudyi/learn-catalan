@@ -3399,11 +3399,16 @@ a.translator-gloss:hover {
 .telegram-connect { max-width: 320px; }
 
 /* Sign in with Google (templates/partials/google_login.html): Google draws
-   the button; this only centres it and keeps room while it loads. */
+   the button; this only centres it and keeps room while it loads. Its frame
+   is a light page: on the dark theme a frame of another colour scheme gets
+   an opaque white backdrop, so the frame is told it is light. */
 .google-login-button {
   display: flex;
   justify-content: center;
   min-height: 44px;
+  color-scheme: light;
 }
+
+.google-login-button iframe { color-scheme: light; }
 
 .auth-gap { height: 10px; }
