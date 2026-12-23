@@ -178,6 +178,82 @@ class SectionTests(AppTestCase):
         for number in range(1, len(lessons) + 1):
             self.assertEqual(200, self.client.get('/spanish/grammar/{}'.format(number)).status_code, number)
 
+    def test_pictures_and_parts_of_lessons(self):
+        """Every picture is of a known kind, with its fields and icons that
+        exist; the parts of an explanation have something in them; a mistake
+        has the wrong sentence, the right one and the reason."""
+        from flaskblog.langsites import content
+        count = 0
+        for site in sites.SECTIONS:
+            for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
+                for lesson in content_of(site.code).get(part, ()):
+                    for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'uk')
+                                            if isinstance(lesson.get(code), dict)]:
+                        name = (site.code, part, item.get('title'))
+                        self.check_parts(item, name)
+                        if 'picture' in item:
+                            count += 1
+                            self.check_picture(item['picture'], content, name)
+        self.assertGreater(count, 50)
+
+    def check_parts(self, item, name):
+        for section in item.get('more', ()):
+            self.assertTrue(section['title'], name)
+            self.assertTrue(section.get('paragraphs') or section.get('table') or section.get('examples'), name)
+            if 'table' in section:
+                table = section['table']
+                self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, name)
+            self.assertTrue(all(len(pair) == 2 and all(pair) for pair in section.get('examples', ())), name)
+        for mistake in item.get('mistakes', ()):
+            self.assertEqual(3, len(mistake), name)
+            self.assertTrue(all(mistake), name)
+            self.assertNotEqual(mistake[0], mistake[1], name)
+
+    def check_picture(self, picture, content, name):
+        fields = content.PICTURES[picture['type']]
+        self.assertGreaterEqual(len(picture['items']), 1, name)
+        for entry in picture['items']:
+            self.assertLessEqual(set(entry), set(fields), name)
+            if 'icon' in entry:
+                self.assertIn(entry['icon'], content.icons(), name)
+            if 'where' in fields:
+                self.assertIn(entry['where'], content.PLACES, name)
+            if 'percent' in fields:
+                self.assertTrue(0 <= entry['percent'] <= 100, name)
+            for mark in entry.get('marks', ()):
+                self.assertIn(mark[0], ('point', 'span', 'dots'), name)
+                self.assertTrue(all(0 <= at <= 100 for at in mark[1:]), name)
+                self.assertEqual(sorted(mark[1:]), mark[1:], name)
+
+    def test_lesson_in_detail(self):
+        """A lesson shows its picture, the parts of its explanation and the
+        common mistakes; the pictures of places and clocks are drawn."""
+        body = self.client.get('/spanish/grammar/1?lang=uk').get_data(as_text=True)
+        for text in ('<figure class="content-section lesson-picture"', 'class="pic-icon"', 'class="pic-compare"',
+                     'Узгодження крок за кроком', 'Типові помилки', '<s lang="es">la mapa</s>'):
+            self.assertIn(text, body)
+        self.assertIn('class="pic-dial"', self.client.get('/spanish/grammar/31?lang=uk').get_data(as_text=True))
+        self.assertIn('class="pic-spot"', self.client.get('/spanish/grammar/42?lang=uk').get_data(as_text=True))
+        from flaskblog.langsites import content
+        with self.app.test_request_context():
+            from flask import render_template
+            for where in content.PLACES:
+                html = render_template('partials/lesson_picture.html', icons={}, explained_in='uk',
+                                       lang_site=sites.BY_SLUG['spanish'],
+                                       item={'picture': {'type': 'place', 'items': [{'where': where, 'text': 'a'}]}})
+                self.assertIn('class="pic-ball"', html, where)
+
+    def test_parts_of_another_language_are_not_shown(self):
+        """A translation without its own picture, parts or mistakes does not
+        show those written in another language."""
+        from flaskblog.langsites import content
+        lesson = {'title': 'Рід', 'paragraphs': ['а'], 'more': [{'title': 'Ще'}], 'picture': {'type': 'cards'},
+                  'mistakes': [['a', 'b', 'в']], 'es': {'title': 'Género', 'paragraphs': ['a']}}
+        shown = content._shown(lesson, 'es', 'uk', False)
+        self.assertEqual('Género', shown['title'])
+        self.assertFalse({'more', 'picture', 'mistakes'} & set(shown))
+        self.assertIn('more', content._shown(lesson, 'uk', 'uk', False))
+
     def test_spanish_stress_and_accents(self):
         """The written accent is taught in the phonetics, with exercises, and
         the answers of an accent exercise differ from the question only by it."""
@@ -312,7 +388,7 @@ class SectionTests(AppTestCase):
 
     def test_french_grammar_from_a1_to_b2(self):
         """The French grammar goes from A1 to B2, one topic to a lesson, every
-        lesson in Catalan and Spanish with examples and the same exercises."""
+        lesson in Ukrainian, Catalan and Spanish with the same exercises."""
         from flaskblog.tests.test_i18n import cyrillic_snippets
         lessons = content_of('fr')['grammar']
         levels = [item['level'] for item in lessons]
@@ -320,8 +396,9 @@ class SectionTests(AppTestCase):
         self.assertEqual({'A1', 'A2', 'B1', 'B2'}, set(levels))
         for lang in ('ca', 'es'):
             self.assertEqual(len(lessons), len({item[lang]['title'] for item in lessons}), lang)
+        self.assertEqual(len(lessons), len({item['title'] for item in lessons}))
         for item in lessons:
-            versions = [item['ca'], item['es']] + ([item] if 'title' in item else [])
+            versions = [item['ca'], item['es'], item]
             name = item['ca']['title']
             for version in versions:
                 self.assertTrue(version['summary'] and version['paragraphs'], name)
@@ -343,6 +420,24 @@ class SectionTests(AppTestCase):
         self.assertIn('Дієслово être у теперішньому часі', lesson)
         self.assertIn('id="toggle-answers"', lesson)
 
+    def test_every_french_lesson_is_explained_in_ukrainian(self):
+        """No French lesson falls back to Catalan or Spanish for a Ukrainian
+        visitor, and none of the Catalan explanation is left in its text."""
+        for part in ('grammar', 'phonetics', 'course', 'conjugator'):
+            for item in content_of('fr')[part]:
+                name = item['ca']['title']
+                self.assertTrue(item.get('title'), name)
+                self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+                self.assertEqual(len(item['ca'].get('paragraphs', ())), len(item.get('paragraphs', ())), name)
+                texts = [item.get('summary', '') + ' '.join(item['paragraphs'])] if item.get('paragraphs') else []
+                texts += [pair[1] for pair in item.get('examples', ())]
+                texts += [block['instruction'] for block in item.get('exercises', ()) if len(block['instruction']) > 40]
+                for text in texts:
+                    self.assertRegex(text, '[а-яіїєґ]', name)
+        for path in ('grammar/404', 'course/47', 'phonetics/12'):
+            body = self.client.get('/french/{}?lang=uk'.format(path)).get_data(as_text=True)
+            self.assertNotIn('Цього уроку ще немає вашою мовою.', body, path)
+
     def test_french_course_with_reviews_tests_and_situations(self):
         """Each level of the French course has reviews, a final test of 20
         questions and situations; the main verbs have a table each."""
@@ -353,14 +448,15 @@ class SectionTests(AppTestCase):
             for kind in ('Repàs ' + level, 'Situació: '):
                 self.assertTrue(any(title.startswith(kind) for title in titles), (level, kind))
             final = next(item for item in course if item['ca']['title'] == 'Prova final ' + level)
-            for lang in ('ca', 'es'):
-                self.assertEqual(20, sum(len(block['items']) for block in final[lang]['exercises']), level)
+            for version in (final, final['ca'], final['es']):
+                self.assertEqual(20, sum(len(block['items']) for block in version['exercises']), level)
         with_exercises = [item for item in course + phonetics if item['ca'].get('exercises')]
         self.assertGreater(len(with_exercises), 40)
         for item in with_exercises:
             self.check_exercises(item['ca'])
-            self.assertEqual([block['items'] for block in item['ca']['exercises']],
-                             [block['items'] for block in item['es']['exercises']], item['ca']['title'])
+            for version in (item, item['es']):
+                self.assertEqual([block['items'] for block in item['ca']['exercises']],
+                                 [block['items'] for block in version['exercises']], item['ca']['title'])
         verbs = [item['ca']['title'].split(' – ')[0] for item in content['conjugator']]
         self.assertEqual(len(verbs), len(set(verbs)))
         for item in content['conjugator']:
@@ -420,7 +516,7 @@ class SectionTests(AppTestCase):
         self.assertIn('data-lang="en-US"', lesson)
 
     def test_vocabulary_by_topic(self):
-        """Only a section with vocabulary lessons has that part: English, whose
+        """Only a section with vocabulary lessons has that part; the English
         words have listen buttons; the lessons are in Ukrainian for now."""
         raw = content_of('en')['vocabulary']
         levels = [item['level'] for item in raw]
@@ -450,6 +546,25 @@ class SectionTests(AppTestCase):
         self.assertNotIn('href="/german/vocabulary"', self.client.get('/german/?lang=uk').get_data(as_text=True))
         self.assertEqual(404, self.client.get('/german/vocabulary').status_code)
         self.assertEqual(404, self.client.get('/german/vocabulary/1').status_code)
+
+    def test_spanish_vocabulary_by_topic(self):
+        """The Spanish words by topic, in order of level, with exercises."""
+        raw = content_of('es')['vocabulary']
+        levels = [item['level'] for item in raw]
+        self.assertEqual(sorted(levels), levels)
+        self.assertEqual(len(raw), len({item['title'] for item in raw}))
+        for number, item in enumerate(raw, 1):
+            self.assertTrue(item['summary'] and item['paragraphs'], item['title'])
+            rows = item['table']['rows']
+            self.assertGreaterEqual(len(rows), 8, item['title'])
+            self.assertEqual({len(item['table']['head'])}, {len(row) for row in rows}, item['title'])
+            self.assertEqual(len(rows), len({row[0] for row in rows}), item['title'])
+            self.assertGreaterEqual(len(item['examples']), 4, item['title'])
+            self.check_exercises(item)
+            self.assertEqual(200, self.client.get('/spanish/vocabulary/{}'.format(number)).status_code, number)
+        self.assertEqual(404, self.client.get('/spanish/vocabulary/{}'.format(len(raw) + 1)).status_code)
+        self.assertIn('href="/spanish/vocabulary"', self.client.get('/spanish/?lang=uk').get_data(as_text=True))
+        self.assertIn('data-say="el marido" data-lang="es', self.client.get('/spanish/vocabulary/1').get_data(as_text=True))
 
     def test_english_pronunciation_lessons(self):
         """One sound or rule to a lesson, in order of level; the newer lessons

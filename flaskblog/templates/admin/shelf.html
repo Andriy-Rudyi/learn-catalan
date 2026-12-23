@@ -8,6 +8,17 @@
   Не давайте посилань і файлів іншим.
 </p>
 
+{% if books %}
+<ul class="shelf-books">
+{% for book in books %}
+  <li><a href="{{ url_for('.read', path=book.path) }}" data-book="{{ book.path }}">
+    <img src="{{ url_for('.page', path=book.path, number=1, size='cover') }}" alt="" loading="lazy">
+    <strong>{{ book.title }}</strong>
+    <span class="small text-muted" data-kept></span></a></li>
+{% endfor %}
+</ul>
+{% endif %}
+
 <form id="shelf-upload" class="shelf-upload" data-url="{{ url_for('.upload') }}">
   {{ form.hidden_tag() }}
   <label>Файли (PDF, аудіо, зображення або zip)
@@ -19,7 +30,7 @@
 </form>
 
 {% for folder in folders %}
-<details class="shelf-folder" {% if folders|length < 4 %}open{% endif %}>
+<details class="shelf-folder">
   <summary><strong>{{ folder.path or 'Без папки' }}</strong>
     <span class="text-muted">({{ folder.files|length }})</span></summary>
   <table class="table table-striped">
@@ -57,6 +68,14 @@
 {{ super() }}
 <script>
 (function () {
+  // The page where each book was left (static/shelf-book.js keeps it).
+  document.querySelectorAll('[data-book]').forEach(function (link) {
+    try {
+      var kept = JSON.parse(localStorage.getItem('shelf:' + link.dataset.book));
+      if (kept && kept.page > 1) { link.querySelector('[data-kept]').textContent = 'Продовжити: с. ' + kept.label; }
+    } catch (error) {}
+  });
+
   document.querySelectorAll('form[data-confirm]').forEach(function (form) {
     form.addEventListener('submit', function (event) {
       if (!window.confirm(form.dataset.confirm)) { event.preventDefault(); }

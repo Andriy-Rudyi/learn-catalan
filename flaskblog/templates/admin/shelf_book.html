@@ -1,0 +1,70 @@
+{% extends 'admin/master.html' %}
+{#- /admin/shelf/read/<book>: flaskblog/admin/shelf_books.py, static/shelf-book.js.
+    The book has the whole window, without the menu of the admin pages. -#}
+{% block title %}{{ title }}{% endblock %}
+{% block page_body %}
+<div id="shelf-book" class="shelf-book">
+  <header class="shelf-book-bar">
+    <a href="{{ url_for('.index') }}" class="btn btn-sm btn-outline-secondary">← Полиця</a>
+    <h1>{{ title }}</h1>
+    <div class="shelf-book-tools">
+      {% if reader.contents %}<button type="button" class="btn btn-sm btn-outline-secondary" data-do="contents" aria-expanded="false" aria-controls="shelf-contents">Зміст</button>{% endif %}
+      {% if reader.key_url %}<button type="button" class="btn btn-sm btn-outline-secondary" data-do="answers" aria-expanded="false" aria-controls="shelf-answers">Відповіді</button>{% endif %}
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-do="notes" aria-expanded="false" aria-controls="shelf-notes">Мої нотатки</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-do="spread" aria-pressed="false">Дві сторінки</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-do="smaller" aria-label="Зменшити">−</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-do="larger" aria-label="Збільшити">+</button>
+    </div>
+  </header>
+
+  <div class="shelf-book-main">
+    {% if reader.contents %}
+    <nav id="shelf-contents" class="shelf-panel" aria-label="Зміст" hidden>
+      <input type="search" class="form-control form-control-sm" placeholder="Знайти тему" aria-label="Знайти тему">
+      <ol>
+      {% for topic in reader.contents %}
+        <li><a href="#{{ topic.page }}" data-page="{{ topic.page }}"><span>{{ topic.title }}</span>
+          <small>{{ topic.page - reader.offset }}</small></a></li>
+      {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <main class="shelf-pages">
+      <div id="shelf-audio" class="shelf-audio" hidden></div>
+      <div id="shelf-view" class="shelf-view" tabindex="0" aria-live="polite"></div>
+      <p id="shelf-lessons" class="shelf-lessons" hidden></p>
+    </main>
+
+    {% if reader.key_url %}
+    <aside id="shelf-answers" class="shelf-panel shelf-answers" aria-label="Відповіді" hidden>
+      <div class="shelf-answers-bar">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-do="key-back" aria-label="Попередня сторінка відповідей">←</button>
+        <span id="shelf-key-place"></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-do="key-on" aria-label="Наступна сторінка відповідей">→</button>
+      </div>
+      <div class="shelf-key-view"><img id="shelf-key" alt="Сторінка відповідей"></div>
+    </aside>
+    {% endif %}
+  </div>
+
+  <div id="shelf-notes" class="shelf-notes" hidden>
+    <label>Нотатки й відповіді до цих сторінок (зберігаються тільки в цьому браузері)
+      <textarea class="form-control" rows="5" lang="fr" spellcheck="false"></textarea></label>
+  </div>
+
+  <footer class="shelf-book-pager">
+    <button type="button" class="btn btn-primary" data-do="back" aria-label="Попередня сторінка">←</button>
+    <label>Сторінка <input type="number" id="shelf-place" class="form-control form-control-sm"
+      min="{{ 1 - reader.offset }}" max="{{ reader.count - reader.offset }}" inputmode="numeric">
+      <span class="text-muted">з {{ reader.count - reader.offset }}</span></label>
+    <button type="button" class="btn btn-primary" data-do="on" aria-label="Наступна сторінка">→</button>
+  </footer>
+</div>
+{% endblock %}
+
+{% block tail %}
+{{ super() }}
+<script type="application/json" id="shelf-book-data">{{ reader|tojson }}</script>
+<script src="{{ url_for('static', filename='shelf-book.js') }}"></script>
+{% endblock %}

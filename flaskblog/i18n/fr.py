@@ -223,6 +223,12 @@ MESSAGES = {
     'Курс ще не завантажено.': 'Le cours n’a pas encore été chargé.',
     'До списку юнітів': 'Toutes les unités',
     'Приклади': 'Exemples',
+    'Типові помилки': 'Erreurs fréquentes',
+    'Неправильно': 'Incorrect',
+    'Правильно': 'Correct',
+    'минуле': 'passé',
+    'зараз': 'maintenant',
+    'майбутнє': 'futur',
     'Вправи': 'Exercices',
     'Показати відповіді': 'Afficher les réponses',
     'Приховати відповіді': 'Masquer les réponses',
@@ -967,4 +973,10 @@ MESSAGES = {
     'Google підключено до цього акаунта: можна входити через нього.': 'Google est associé à ce compte : vous pouvez vous connecter avec.',
     'Відключити Google': 'Dissocier Google',
     'Підключіть Google, щоб входити без пароля.': 'Associez Google pour vous connecter sans mot de passe.',
+    # Logging in with Telegram and Google: editors, takeover, names
+    'Акаунт редактора входить лише паролем.': 'Le compte de l’éditeur se connecte uniquement avec son mot de passe.',
+    'Telegram перенесено сюди з порожнього акаунта, створеного через Telegram.': 'Telegram a été déplacé ici depuis un compte vide créé avec Telegram.',
+    'Акаунт з цим email уже є. Увійдіть паролем (або через «Забули пароль?») і підключіть Google на сторінці акаунта.': 'Un compte avec cette adresse e-mail existe déjà. Connectez-vous avec le mot de passe (ou « Mot de passe oublié ? ») et associez Google sur la page du compte.',
+    'Акаунт редактора входить лише паролем: так безпечніше. Telegram і Google — для звичайних акаунтів.': 'Le compte de l’éditeur se connecte uniquement avec son mot de passe : c’est plus sûr. Telegram et Google sont pour les comptes ordinaires.',
+    'Ім’я користувача не може містити «@»: його бачать усі.': 'Le nom d’utilisateur ne peut pas contenir « @ » : tout le monde le voit.',
 }

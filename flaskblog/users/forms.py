@@ -8,6 +8,13 @@ from flaskblog.models import User
 from flaskblog.permissions import is_admin, is_editor_name
 
 
+def _no_email_in_name(name):
+    """The username is public (the profile page): an address must not
+    end up there."""
+    if '@' in (name or ''):
+        raise ValidationError(_('Ім’я користувача не може містити «@»: його бачать усі.'))
+
+
 class RegistrationForm(FlaskForm):
     username = StringField(_l('Ім’я користувача'),
                             validators=[DataRequired(), Length(min=2, max=20)])
@@ -19,6 +26,7 @@ class RegistrationForm(FlaskForm):
     submit = SubmitField(_l('Зареєструватися'))
 
     def validate_username(self, username):
+        _no_email_in_name(username.data)
         # An editor's name is reserved even while nobody has registered it.
         if is_editor_name(username.data):
             raise ValidationError(_('Це ім’я вже зайняте. Оберіть інше.'))
@@ -50,6 +58,7 @@ class UpdateAccountForm(FlaskForm):
 
     def validate_username(self, username):
         if username.data != current_user.username:
+            _no_email_in_name(username.data)
             # Editing rights go with the editor's username: the editor keeps it,
             # and nobody else can take it, even when it is free.
             if is_admin():
