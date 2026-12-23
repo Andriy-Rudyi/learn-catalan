@@ -440,7 +440,7 @@ class SectionTests(AppTestCase):
         self.assertIn('data-lang="en-US"', lesson)
 
     def test_vocabulary_by_topic(self):
-        """Only a section with vocabulary lessons has that part: English, whose
+        """Only a section with vocabulary lessons has that part; the English
         words have listen buttons; the lessons are in Ukrainian for now."""
         raw = content_of('en')['vocabulary']
         levels = [item['level'] for item in raw]
@@ -470,6 +470,25 @@ class SectionTests(AppTestCase):
         self.assertNotIn('href="/german/vocabulary"', self.client.get('/german/?lang=uk').get_data(as_text=True))
         self.assertEqual(404, self.client.get('/german/vocabulary').status_code)
         self.assertEqual(404, self.client.get('/german/vocabulary/1').status_code)
+
+    def test_spanish_vocabulary_by_topic(self):
+        """The Spanish words by topic, in order of level, with exercises."""
+        raw = content_of('es')['vocabulary']
+        levels = [item['level'] for item in raw]
+        self.assertEqual(sorted(levels), levels)
+        self.assertEqual(len(raw), len({item['title'] for item in raw}))
+        for number, item in enumerate(raw, 1):
+            self.assertTrue(item['summary'] and item['paragraphs'], item['title'])
+            rows = item['table']['rows']
+            self.assertGreaterEqual(len(rows), 8, item['title'])
+            self.assertEqual({len(item['table']['head'])}, {len(row) for row in rows}, item['title'])
+            self.assertEqual(len(rows), len({row[0] for row in rows}), item['title'])
+            self.assertGreaterEqual(len(item['examples']), 4, item['title'])
+            self.check_exercises(item)
+            self.assertEqual(200, self.client.get('/spanish/vocabulary/{}'.format(number)).status_code, number)
+        self.assertEqual(404, self.client.get('/spanish/vocabulary/{}'.format(len(raw) + 1)).status_code)
+        self.assertIn('href="/spanish/vocabulary"', self.client.get('/spanish/?lang=uk').get_data(as_text=True))
+        self.assertIn('data-say="el marido" data-lang="es', self.client.get('/spanish/vocabulary/1').get_data(as_text=True))
 
     def test_english_pronunciation_lessons(self):
         """One sound or rule to a lesson, in order of level; the newer lessons
