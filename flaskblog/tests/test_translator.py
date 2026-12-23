@@ -134,7 +134,9 @@ class ModelTests(TranslatorTestCase):
 
     def test_page_has_what_the_engine_needs(self):
         page = self.client.get('/translator').data.decode()
-        config = json.loads(re.search(r'id="translator-config"[^>]*>(.*?)</script>', page, re.S).group(1))['model']
+        config = json.loads(re.search(r'id="translator-config"[^>]*>(.*?)</script>', page, re.S).group(1))
+        self.assertIn(['Смачного'], [row['uk'] for row in config['phrases']])   # known before the server answers
+        config = config['model']
         self.assertEqual({'ca-uk', 'uk-ca', 'ca-en', 'en-ca', 'ca-fr', 'fr-ca'}, set(config['routes']))
         for key in ('worker', 'glue', 'wasm'):
             with self.client.get(config[key]) as response:

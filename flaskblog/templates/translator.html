@@ -83,6 +83,7 @@
   'loginUrl': url_for('users.login', next=url_for('translator.index')),
   'loggedIn': current_user.is_authenticated,
   'max': max_text,
+  'phrases': phrases,
   'model': dict(models,
                 worker=url_for('static', filename='translator-worker.js'),
                 glue=url_for('static', filename='vendor/bergamot-0.4.9/bergamot-translator-worker.js'),
