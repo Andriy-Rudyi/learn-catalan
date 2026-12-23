@@ -29,7 +29,8 @@
         </div>
         <div id="reader-text" class="reader-text" lang="ca" tabindex="0"
              aria-label="{{ _('Текст: натисніть слово або виберіть його стрілками й натисніть Enter') }}"></div>
-        <p class="small text-muted mt-2 mb-0">{{ _('Натисніть слово. З клавіатури: стрілки ← → і Enter.') }}</p>
+        <p class="small text-muted mt-2 mb-0">{{ _('Натисніть слово. З клавіатури: стрілки ← → і Enter.') }}
+        {{ _('Виділіть кілька слів, щоб перекласти їх разом (з клавіатури: Shift і стрілки).') }}</p>
       </div>
     </section>
 
@@ -54,6 +55,7 @@
 {{ action_form.csrf_token }}
 <script type="application/json" id="reader-config">{{ {
   'wordUrl': url_for('reader.word'),
+  'phraseUrl': url_for('reader.phrase'),
   'example': 'Ahir els meus amics decidiren anar a la platja. Les cases del poble eren boniques i el mar estava tranquil. Vam menjar pa amb tomàquet i vam parlar fins tard.',
   'loggedIn': current_user.is_authenticated,
   'strings': panel_strings,

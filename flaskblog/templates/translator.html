@@ -70,6 +70,7 @@
 <script type="application/json" id="reader-config">{{ {
   'mode': 'read',
   'wordUrl': url_for('reader.word'),
+  'phraseUrl': url_for('reader.phrase'),
   'loggedIn': current_user.is_authenticated,
   'strings': panel_strings,
 } | tojson }}</script>
