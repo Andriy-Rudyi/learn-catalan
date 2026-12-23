@@ -54,6 +54,20 @@ export function shuffle(items, random = Math.random) {
   return out;
 }
 
+export const newSeed = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+
+// Mixed too, but the same way for everyone with the same seed, whatever is
+// missing from the list (a page in another language may have fewer words).
+export function seeded(items, seed, key) {
+  const place = (item) => {
+    let hash = 2166136261; // FNV-1a
+    for (const letter of seed + key(item)) hash = Math.imul(hash ^ letter.codePointAt(0), 16777619);
+    hash = Math.imul(hash ^ (hash >>> 15), 2246822507); // spreads the last letters
+    return (hash ^ (hash >>> 13)) >>> 0;
+  };
+  return items.map((item) => [place(item), item]).sort(([a], [b]) => a - b).map(([, item]) => item);
+}
+
 // "El gat dorm al sofà." → first word, the others in order, the final sign
 // (in French with the space before it).
 export function splitSentence(text) {
