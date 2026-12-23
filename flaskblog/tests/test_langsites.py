@@ -1,5 +1,6 @@
 # flaskblog/tests/test_langsites.py
 
+import html
 import os
 import unittest
 from unittest import mock
@@ -196,20 +197,21 @@ class SectionTests(AppTestCase):
                             self.check_picture(item['picture'], content, name)
         self.assertGreater(count, 50)
 
-    def test_english_grammar_in_detail(self):
-        """The English grammar is explained in detail, in Ukrainian
+    def test_english_lessons_in_detail(self):
+        """The English grammar and phonetics are explained in detail, in Ukrainian
         for now: the other languages do not show the Ukrainian parts."""
-        lessons = content_of('en')['grammar']
-        for item in lessons:
-            self.assertIn('picture', item, item['title'])
-            self.assertGreaterEqual(len(item['more']), 2, item['title'])
-            self.assertGreaterEqual(len(item['mistakes']), 2, item['title'])
-        page = self.client.get('/english/grammar/1?lang=uk').get_data(as_text=True)
-        self.assertIn('lesson-picture', page)
-        self.assertIn(lessons[0]['more'][0]['title'], page)
-        page = self.client.get('/english/grammar/1?lang=es').get_data(as_text=True)
-        self.assertNotIn('lesson-picture', page)
-        self.assertNotIn(lessons[0]['more'][0]['title'], page)
+        for part in ('grammar', 'phonetics'):
+            lessons = content_of('en')[part]
+            for item in lessons:
+                self.assertIn('picture', item, item['title'])
+                self.assertGreaterEqual(len(item['more']), 2, item['title'])
+                self.assertGreaterEqual(len(item['mistakes']), 2, item['title'])
+            page = self.client.get(f'/english/{part}/1?lang=uk').get_data(as_text=True)
+            self.assertIn('lesson-picture', page)
+            self.assertIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
+            page = self.client.get(f'/english/{part}/1?lang=es').get_data(as_text=True)
+            self.assertNotIn('lesson-picture', page)
+            self.assertNotIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
 
     def check_parts(self, item, name):
         for section in item.get('more', ()):

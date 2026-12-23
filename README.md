@@ -1091,7 +1091,8 @@ look (same templates' markup and CSS classes, the same word panel,
   sounds, the r vowels, the consonants, word stress, suffixes and compounds.
   Another 64 lessons (single sounds, endings, spelling and sound, weak forms,
   linking, stress in the sentence, intonation), each with exercises, are in
-  Ukrainian only for now; the translations come after all the material.
+  Ukrainian only for now; the translations come after all the material. All 76
+  have detailed explanations, pictures and usual mistakes, in Ukrainian too.
   English also has a part "Лексика" (`"vocabulary"` in content.json):
   534 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English), one
