@@ -174,10 +174,15 @@ section > .words { margin-top: 8px; }
 .time i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width .25s linear; }
 .noun { flex: 1; min-height: 180px; display: grid; align-content: center; justify-items: center; gap: 6px; text-align: center; }
 .noun .word { font-size: 42px; }
+.noun .word.long { font-size: 30px; text-wrap: balance; }
 .noun .note { font-size: 17px; }
+.noun .prompt { color: var(--muted); font-size: 20px; }
 .articles { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
 .article { display: grid; align-content: center; gap: 2px; min-height: 96px; padding: 0 8px; border-radius: 14px; color: var(--text); background: var(--card); transition: none; }
 .article b { font-size: 30px; font-weight: 600; line-height: 1.1; }
+.articles.rows { grid-auto-flow: row; }
+.rows .article { min-height: 58px; }
+.rows .article b { font-size: 20px; }
 .article small { font-size: 14px; color: var(--muted); }
 .article.right, .article.wrong, .article.right small, .article.wrong small { color: #fff; }
 .article.right { background: var(--right); }

@@ -21,8 +21,8 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 GAME = os.path.join(ROOT, 'languages_game')
 VOCABULARY = os.path.join(ROOT, 'flaskblog', 'vocabulary', 'data')
-LEARNED = ('ca', 'es', 'fr', 'de', 'en')
-EXPLAINED = ('uk', 'en', 'es', 'fr')
+LEARNED = ('ca', 'es', 'fr', 'de', 'en', 'uk')
+EXPLAINED = ('uk', 'en', 'es', 'fr', 'ca')
 
 # The three levels a player chooses from.
 GROUPS = {'A1': 1, 'A2': 1, 'B1': 2, 'B2': 2, 'C1': 3}
@@ -143,6 +143,8 @@ def is_sentence_to_order(text, code='ca'):
 def sentences_to_order(code, rows, texts):
     """[(sentence, group, Catalan entry)]"""
     groups = {row['term']: GROUPS[row['level']] for row in rows}
+    if code == 'uk':  # chosen by hand
+        return [(texts[code][term][1], groups[term], term) for term, in read_list('uk', 'sentences.txt')]
     written = [line[0] for line in read_list('sentences.tsv')]
     if code in ('es', 'de'):  # all written for this game
         return [(texts[code][term][1], groups[term], term) for term in written]
@@ -159,6 +161,28 @@ def sentences_to_order(code, rows, texts):
         chosen = sorted(fitting, key=lambda text: (
             fitting[text] not in written, hashlib.sha256(text.encode('utf-8')).digest()))
         out += [(text, group, fitting[text]) for text in chosen[:SENTENCES_PER_GROUP]]
+    return out
+
+
+def regular_past(verb):
+    """What an irregular English verb would be if it were regular: the mistake
+    most often made."""
+    if verb.endswith('e'):
+        return verb + 'd'
+    if re.search('[^aeiou]y$', verb):
+        return verb[:-1] + 'ied'
+    # A short vowel before the last consonant doubles it, if stressed.
+    if re.fullmatch('[^aeiou]*[aeiou][^aeiouwxy]|begin|forget|forbid', verb):
+        return verb + verb[-1] + 'ed'
+    return verb + 'ed'
+
+
+def irregular_verbs(explained):
+    """[[verb, past simple, past participle, [wrong forms], group, translation]]"""
+    out = []
+    for verb, past, participle, wrong, group, *translations in read_list('en', 'verbs.tsv'):
+        out.append([verb, past, participle, [form for form in (wrong, regular_past(verb)) if form != '-'],
+                    int(group), translations[('uk', 'es', 'fr', 'ca').index(explained)]])
     return out
 
 
@@ -184,8 +208,10 @@ def collect():
                 'sentences': [[text, group, told[term][1]] for text, group, term in sentences
                               if told[term][1]],
                 'credit': ', '.join(
-                    [APERTIUM] * ('es' in (code, other)) + [WIKTIONARY] * (code in ('es', 'fr', 'de'))),
+                    [APERTIUM] * ('es' in (code, other)) + [WIKTIONARY] * (code in ('es', 'fr', 'de', 'uk'))),
             }
+            if code == 'en':
+                out[code, other]['verbs'] = irregular_verbs(other)
     return out
 
 

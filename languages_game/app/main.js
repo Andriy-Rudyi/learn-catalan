@@ -1,23 +1,23 @@
 // The menu: the word of the day first, the other games under it.
 import { daily, dailyState } from './daily.js';
 import { gender, genderTitle } from './gender.js';
-import { order } from './order.js';
 import { LEARNED } from './languages.js';
 import { LENGTH, judge } from './logic.js';
 import { el, languageName, setLanguage, show, t } from './page.js';
+import { order } from './order.js';
 import { streak } from './progress.js';
 import { best, choose, learned, level, progress, sync, telegram, today } from './store.js';
 import { LANGUAGE_NAMES } from './strings.js';
+import { verbs } from './verbs.js';
 
 const LEVELS = { 1: 'A1–A2', 2: 'B1–B2', 3: 'C1' };
 let data = {};
 let atHome = false;
 
-// As the site does: Russian goes to Ukrainian, Catalan to Spanish, the rest
-// to English, unless the player chose a language here.
+// As the site does: Russian goes to Ukrainian, the rest to English, unless the player chose a language here.
 function language() {
   const code = (telegram?.initDataUnsafe?.user?.language_code || navigator.language || '').toLowerCase().split('-')[0];
-  const known = { ru: 'uk', ca: 'es' }[code] || code;
+  const known = code === 'ru' ? 'uk' : code;
   return progress.settings.lang || (known in LANGUAGE_NAMES ? known : 'en');
 }
 
@@ -71,6 +71,7 @@ function dailyCard() {
 
 const ICONS = {
   gender: '<path d="M8 4 4 8l4 4M4 8h16M16 12l4 4-4 4M20 16H4"/>',
+  verbs: '<path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13M12 8.5V13l3 2"/>',
   order: '<rect x="3" y="4" width="8" height="6" rx="2"/><rect x="14" y="4" width="7" height="6" rx="2"/>'
     + '<rect x="3" y="14" width="12" height="6" rx="2"/><path d="M19 14v6"/>',
 };
@@ -112,6 +113,7 @@ function home() {
       }, el('b', {}, range), el('small', {}, t(`level${number}`))))),
     el('div', { class: 'list' },
       LEARNED[data.code].articles && row('gender', genderTitle(data.code), gender),
+      data.verbs && row('verbs', t('verbs'), verbs),
       row('order', t('order'), order)),
     el('a', {
       class: 'more',

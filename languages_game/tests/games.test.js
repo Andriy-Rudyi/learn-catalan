@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares,
+  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions,
 } from '../dist/logic.js';
 import { LEARNED } from '../dist/languages.js';
 import { LEARNED_NAMES, STRINGS } from '../dist/strings.js';
@@ -23,6 +23,8 @@ test('accents do not count, but a letter with a key of its own does', () => {
   assert.equal(plain('leçon', rows('fr')), 'lecon');
   assert.equal(plain('Küche', rows('de')), 'küche');
   assert.equal(plain('Ku\u0308che', rows('de')), 'küche');
+  assert.equal(plain('Їжак', rows('uk')), 'їжак');
+  assert.equal(plain('чай', rows('uk')), 'чай');
 });
 
 test('the page and the server know the same languages', () => {
@@ -75,6 +77,20 @@ test('every noun has one of the articles of its language', () => {
   }
 });
 
+test('every question about a verb has three forms, one of them right', () => {
+  const [past, participle] = verbQuestions(['go', 'went', 'gone', ['goed'], 1, 'іти']);
+  assert.deepEqual([past.right, past.choices, past.answer], ['went', ['went', 'gone', 'goed'], 'go – went – gone']);
+  assert.deepEqual([participle.right, participle.choices], ['gone', ['gone', 'went', 'goed']]);
+  for (const { verbs } of Object.values(data)) {
+    for (const verb of verbs || []) {
+      for (const { choices, right } of verbQuestions(verb)) {
+        assert.equal(choices.length, 3, verb[0]);
+        assert.ok(choices.includes(right));
+      }
+    }
+  }
+});
+
 test('every sentence comes apart and together again, and is never given in order', () => {
   for (const [text] of Object.values(data).flatMap(({ sentences }) => sentences)) {
     const { first, rest, end } = splitSentence(text);
@@ -120,7 +136,7 @@ test('what is not progress is thrown away', () => {
     assert.deepEqual(clean(raw), empty);
   }
   const odd = clean({
-    settings: { lang: 'xx', learn: 'uk', level: 9, at: -1 }, days: [5, -1, 2.5, '3', 99, 5],
+    settings: { lang: 'xx', learn: 'xx', level: 9, at: -1 }, days: [5, -1, 2.5, '3', 99, 5],
     best: { 'ca-gender1': 1e9, 'es-order1': 3, x: 1 },
     daily: { ca: { day: 5, guesses: ['<b>', 'casar', 7] }, es: { day: 51 }, xx: { day: 5 } },
   }, 50);
@@ -148,8 +164,8 @@ test('the bot has its texts within Telegram’s limits', () => {
     assert.ok(texts.description.length <= 512, code);
   }
   assert.equal(textsFor('ru'), TEXTS.uk);
-  assert.equal(textsFor('ca'), TEXTS.es);
+  assert.match(textsFor('ca').about, /castellà/);
   assert.equal(textsFor('pt-br'), TEXTS['']);
   assert.equal(textsFor(undefined), TEXTS['']);
-  assert.deepEqual(CODES, ['', 'uk', 'es', 'fr', 'ru', 'ca']);
+  assert.deepEqual(CODES, ['', 'uk', 'es', 'fr', 'ca', 'ru']);
 });
