@@ -198,12 +198,14 @@ class HintsTests(unittest.TestCase):
             call('Estic cansada.', 'I am tired.'), call('Les obres són cares.', 'The works are expensive.'),
             words('Vaig clapar deu hores.', 'I clapped for ten hours.'), words('Vaig clapar.', 'I slept.'),
             words('Molts dels manifestats.', 'Many of the protesters.'),
-            h.strip({to: 'uk'}, 'Гей, друже, що ти хочеш?', 'Què vols?'), h.strip({to: 'uk'}, 'Що ти хочеш?', 'Què vols?')
+            h.strip({to: 'uk'}, 'Гей, друже, що ти хочеш?', 'Què vols?'), h.strip({to: 'uk'}, 'Що ти хочеш?', 'Què vols?'),
+            h.again({before: 'Friends, ', to: 'uk'}, 'Чого ти хочеш?'), h.again({before: 'Friends, ', to: 'uk'}, 'Чого ви хочете?')
           ]));"""
         made = subprocess.run(['node', '-e', script, os.path.dirname(hints.OUTPUT)],
                               capture_output=True, text=True, check=True, timeout=60).stdout
         self.assertEqual(['Hey buddy, ', 'Friends, ', 'Friends, ', None, 'Girls, ', None,
-                          'Vaig slept deu hores.', None, None, 'Що ти хочеш?', None], json.loads(made))
+                          'Vaig slept deu hores.', None, None, 'Що ти хочеш?', None,
+                          {'before': 'You two, ', 'to': 'uk'}, None], json.loads(made))
 
 
 class PageTests(TranslatorTestCase):

@@ -121,7 +121,14 @@
       var address = known && known.address(text, from, to, english);
       if (!address) { return step('en', to, english); }
       return step('en', to, known.addressed(address, english, text)).then(function (made) {
-        return known.strip(address, made, text) || step('en', to, english);
+        var plain = known.strip(address, made, text);
+        if (!plain) { return step('en', to, english); }
+        var other = known.again(address, plain);
+        if (!other) { return plain; }
+        return step('en', to, known.addressed(other, english, text)).then(function (second) {
+          second = known.strip(other, second, text);
+          return second && !known.again(address, second) ? second : plain;
+        });
       });
     }
 
