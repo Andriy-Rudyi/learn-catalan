@@ -1047,7 +1047,7 @@ look (same templates' markup and CSS classes, the same word panel,
   (`ca`, `es`... block) brings its own three; those of another language are not
   shown in it.
   French grammar goes from A1 to B2: 411 lessons, one topic to a lesson, in
-  Catalan and Spanish (18 of them in Ukrainian too), each with examples and
+  Ukrainian, Catalan and Spanish, each with examples and
   exercises, the same in every language but for their instructions. The same
   rule holds: only the choice of topics was checked against published grammars.
   Its course part has reviews, a final test of 20 questions for each level and
@@ -1222,6 +1222,19 @@ outside the code in `PRIVATE_FILES_DIR` (on the laptop
 `/srv/app/private-files`), so a deploy does not touch them. They are not
 backed up. Uploads go in pieces and continue after a break; one that would
 leave less than 20% of the disk free is refused.
+
+A PDF on the shelf opens in a reader (`/admin/shelf/read/<book>`,
+`flaskblog/admin/shelf_books.py`, `static/shelf-book.js`): the server draws
+the pages as pictures (pypdfium2), one when it is asked for, and keeps them in
+the hidden folder `.pages` of the shelf until the book is deleted. The reader
+remembers the page, shows one page or two, turns them by keys and swipes,
+keeps notes in the browser and opens "<Book> Corrigés.pdf" beside "<Book>.pdf".
+For the books named in `shelf_books.json` it also has the topics in Ukrainian,
+our own lessons for each, the recordings of the page and the page of the
+answers. That file holds page numbers and titles in our own words only; never
+put anything copied from a book into it. Its lesson numbers are the places of
+the lessons in the French grammar: a lesson added in the middle moves them
+(`test_shelf_books.py` notices).
 
 **Beta parts.** The translator, the /text page, the C1/C2 course and the
 sections of the other languages are still being tried out: without their
@@ -1523,14 +1536,28 @@ goes to one account (`user.telegram_id`). Telegram can be disconnected on the
 account page once the account has an email. Requests come only from the
 site's pages (`X-Requested-With: fetch`, which a cross-site form cannot set).
 
+**Who logs in how.** Editors (`ADMIN_USERNAME`) log in only with their
+password: Telegram and Google can neither log into nor be connected to an
+editor's account, so a stolen Telegram or Google account never carries an
+editor's rights. When someone connects, on the account page, a Telegram that
+already belongs to another account, that account gives it up and is deleted
+if it was made with Telegram and holds nothing (no email, no row of any table
+pointing at it): the visitor has just proved both accounts theirs. Otherwise
+the answer is that it belongs to another account. Usernames cannot contain
+"@" (they are public).
+
 **Log in with Google** (`flaskblog/users/google_login.py`, `POST
 /login/google`). Google's own Sign-In button (Google Identity Services,
 `accounts.google.com/gsi/client`) gives the page an ID token; the site checks
 it against Google's published keys, the OAuth client (`GOOGLE_CLIENT_ID`, of
 the Google Cloud project "langsite"; empty takes the buttons away) as its
 audience, the issuer, a one-time nonce and a verified email. It logs in the
-account connected to that Google account (`user.google_id`), else the account
-with the same email (connecting it), else a new one with that email. The
+account connected to that Google account (`user.google_id`), else makes a new
+one with that email (its username from the first name only: usernames are
+public). An account that already has the same email is not connected on its
+own: registration does not prove an address, so someone could have
+registered it first with a password of their own; its owner logs in with the
+password (or "Forgot password") and connects Google on the account page. The
 account page connects or disconnects Google; a Telegram account that connects
 Google takes its address. In Google Cloud the site's two addresses are
 "Authorized JavaScript origins"; no redirect URI and no client secret are
@@ -1557,10 +1584,13 @@ verbs** instead (the past simple or the participle, 60 seconds), and **Build
 the sentence** (five sentences, the first word given), all at the level the
 player chooses. Any game counts for the days in a row. One may also play in the
 language of the page itself: there are no translations then, and the hint of
-the word of the day is its example with a gap (or its first letter, as most
-Spanish words have no example). The look is plain on purpose: neutral
-backgrounds, the system font, one accent colour, all from the player's Telegram
-theme.
+the word of the day is its example with a gap (or its first letter). After any
+other game one can **challenge a friend**: the link
+`t.me/languages_game?start=de-gender1-k3x9qa-17` holds the language, game,
+level, the seed that puts the questions in the same order and the score to
+beat, so nothing about a duel is stored (`tgcloud/lib/duel.js`). The look is
+plain on purpose: neutral backgrounds, the system font, one accent colour, all
+from the player's Telegram theme.
 
 - `app/` is the page, plain JavaScript modules without a framework: `logic.js`
   has the rules, `languages.js` what differs between the languages to learn
@@ -1577,7 +1607,7 @@ theme.
   Ukrainian, English and French translations and examples it takes.
 - `data/<language>/daily.tsv` is the order of the daily words: **add new ones
   at the end only**, or everyone's words change (German, the shortest, starts
-  again after 114 days). `data/<language>/nouns.tsv` are the Spanish, French,
+  again after 251 days). `data/<language>/nouns.tsv` are the Spanish, French,
   German and Ukrainian nouns with their genders (Ukrainian ones with the
   stress), chosen once from the dictionaries of the language sections
   (Wiktionary) and looked through by hand; `data/ca/nouns_left_out.txt` lists
@@ -1591,6 +1621,8 @@ theme.
 - `data/en/verbs.tsv` has the irregular verbs with their translations and a
   plausible wrong form; the build adds the regular one (goed). Verbs with two
   right forms (learnt, learned) are left out, or a right answer would be wrong.
+- `data/es/examples.tsv` has examples for the Spanish words of the day: the
+  dictionary's Catalan ones in Spanish, so that their translations fit.
 - Ukrainian sentences are the dictionary's translations, chosen by hand
   (`data/uk/sentences.txt`), as Ukrainian words move about freely.
 - Spanish words come from Apertium (GPL-2.0) and `data/spanish_extra.csv`; the

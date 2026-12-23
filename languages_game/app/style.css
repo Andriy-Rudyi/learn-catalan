@@ -126,10 +126,12 @@ select {
 .points { color: var(--text); font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
 .actions button { flex: 1 1 140px; }
+.actions .wide { flex-basis: 100%; }
 .answer { background: var(--card); border-radius: 14px; padding: 22px 16px 16px; display: grid; gap: 6px; justify-items: center; text-align: center; }
 .answer .actions { margin-top: 14px; }
 .word { font-size: 34px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .example { margin-top: 6px; }
+.verdict { font-size: 20px; font-weight: 600; }
 .score { font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 section > h2:not(.daily > h2) { padding: 4px 16px 0; }
 .words { list-style: none; padding: 0 0 0 16px; background: var(--card); border-radius: 14px; }

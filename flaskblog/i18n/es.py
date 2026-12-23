@@ -960,4 +960,10 @@ MESSAGES = {
     'Google підключено до цього акаунта: можна входити через нього.': 'Google está conectado a esta cuenta: puedes entrar con él.',
     'Відключити Google': 'Desconectar Google',
     'Підключіть Google, щоб входити без пароля.': 'Conecta Google para entrar sin contraseña.',
+    # Logging in with Telegram and Google: editors, takeover, names
+    'Акаунт редактора входить лише паролем.': 'La cuenta del editor entra solo con su contraseña.',
+    'Telegram перенесено сюди з порожнього акаунта, створеного через Telegram.': 'Telegram se ha trasladado aquí desde una cuenta vacía creada con Telegram.',
+    'Акаунт з цим email уже є. Увійдіть паролем (або через «Забули пароль?») і підключіть Google на сторінці акаунта.': 'Ya existe una cuenta con este email. Entra con la contraseña (o «¿Has olvidado la contraseña?») y conecta Google en la página de la cuenta.',
+    'Акаунт редактора входить лише паролем: так безпечніше. Telegram і Google — для звичайних акаунтів.': 'La cuenta del editor entra solo con su contraseña: es más seguro. Telegram y Google son para las cuentas normales.',
+    'Ім’я користувача не може містити «@»: його бачать усі.': 'El nombre de usuario no puede contener «@»: lo ve todo el mundo.',
 }

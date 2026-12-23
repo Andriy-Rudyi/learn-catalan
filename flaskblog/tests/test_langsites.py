@@ -388,7 +388,7 @@ class SectionTests(AppTestCase):
 
     def test_french_grammar_from_a1_to_b2(self):
         """The French grammar goes from A1 to B2, one topic to a lesson, every
-        lesson in Catalan and Spanish with examples and the same exercises."""
+        lesson in Ukrainian, Catalan and Spanish with the same exercises."""
         from flaskblog.tests.test_i18n import cyrillic_snippets
         lessons = content_of('fr')['grammar']
         levels = [item['level'] for item in lessons]
@@ -396,8 +396,9 @@ class SectionTests(AppTestCase):
         self.assertEqual({'A1', 'A2', 'B1', 'B2'}, set(levels))
         for lang in ('ca', 'es'):
             self.assertEqual(len(lessons), len({item[lang]['title'] for item in lessons}), lang)
+        self.assertEqual(len(lessons), len({item['title'] for item in lessons}))
         for item in lessons:
-            versions = [item['ca'], item['es']] + ([item] if 'title' in item else [])
+            versions = [item['ca'], item['es'], item]
             name = item['ca']['title']
             for version in versions:
                 self.assertTrue(version['summary'] and version['paragraphs'], name)
@@ -419,6 +420,24 @@ class SectionTests(AppTestCase):
         self.assertIn('Дієслово être у теперішньому часі', lesson)
         self.assertIn('id="toggle-answers"', lesson)
 
+    def test_every_french_lesson_is_explained_in_ukrainian(self):
+        """No French lesson falls back to Catalan or Spanish for a Ukrainian
+        visitor, and none of the Catalan explanation is left in its text."""
+        for part in ('grammar', 'phonetics', 'course', 'conjugator'):
+            for item in content_of('fr')[part]:
+                name = item['ca']['title']
+                self.assertTrue(item.get('title'), name)
+                self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+                self.assertEqual(len(item['ca'].get('paragraphs', ())), len(item.get('paragraphs', ())), name)
+                texts = [item.get('summary', '') + ' '.join(item['paragraphs'])] if item.get('paragraphs') else []
+                texts += [pair[1] for pair in item.get('examples', ())]
+                texts += [block['instruction'] for block in item.get('exercises', ()) if len(block['instruction']) > 40]
+                for text in texts:
+                    self.assertRegex(text, '[а-яіїєґ]', name)
+        for path in ('grammar/404', 'course/47', 'phonetics/12'):
+            body = self.client.get('/french/{}?lang=uk'.format(path)).get_data(as_text=True)
+            self.assertNotIn('Цього уроку ще немає вашою мовою.', body, path)
+
     def test_french_course_with_reviews_tests_and_situations(self):
         """Each level of the French course has reviews, a final test of 20
         questions and situations; the main verbs have a table each."""
@@ -429,14 +448,15 @@ class SectionTests(AppTestCase):
             for kind in ('Repàs ' + level, 'Situació: '):
                 self.assertTrue(any(title.startswith(kind) for title in titles), (level, kind))
             final = next(item for item in course if item['ca']['title'] == 'Prova final ' + level)
-            for lang in ('ca', 'es'):
-                self.assertEqual(20, sum(len(block['items']) for block in final[lang]['exercises']), level)
+            for version in (final, final['ca'], final['es']):
+                self.assertEqual(20, sum(len(block['items']) for block in version['exercises']), level)
         with_exercises = [item for item in course + phonetics if item['ca'].get('exercises')]
         self.assertGreater(len(with_exercises), 40)
         for item in with_exercises:
             self.check_exercises(item['ca'])
-            self.assertEqual([block['items'] for block in item['ca']['exercises']],
-                             [block['items'] for block in item['es']['exercises']], item['ca']['title'])
+            for version in (item, item['es']):
+                self.assertEqual([block['items'] for block in item['ca']['exercises']],
+                                 [block['items'] for block in version['exercises']], item['ca']['title'])
         verbs = [item['ca']['title'].split(' – ')[0] for item in content['conjugator']]
         self.assertEqual(len(verbs), len(set(verbs)))
         for item in content['conjugator']:

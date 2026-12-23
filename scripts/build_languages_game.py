@@ -191,6 +191,7 @@ def collect():
     """{(learned, explained): its json}"""
     rows = read_csv('words.csv')
     texts = dictionary()
+    spanish = dict(read_list('es', 'examples.tsv'))  # by the word of the day itself
     out = {}
     for code in LEARNED:
         # A line of the daily words: the word and, if it is not Catalan, its
@@ -203,7 +204,9 @@ def collect():
             own = other == code
             told = dict.fromkeys(texts['ca'], ('', '')) if own else texts[other]
             out[code, other] = {
-                'daily': [[word, texts[code].get(term, ('', ''))[1], *told[term]] for word, term in daily],
+                'daily': [
+                    [word, texts[code].get(term, ('', ''))[1] or (code == 'es' and spanish.get(word)) or '', *told[term]]
+                    for word, term in daily],
                 'nouns': [[word, gender, group, told[term][0]] for word, gender, group, term in nouns
                           if own or told[term][0]],
                 'sentences': [[text, group, told[term][1]] for text, group, term in sentences
@@ -219,9 +222,10 @@ def collect():
 def build(target=os.path.join(GAME, 'dist')):
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(os.path.join(GAME, 'app'), target)
-    # The page and the server put two copies of a player's progress together
-    # with the same code.
+    # The page and the server put two copies of a player's progress together,
+    # and read the link of a duel, with the same code.
     shutil.copy(os.path.join(GAME, 'tgcloud', 'lib', 'progress.js'), target)
+    shutil.copy(os.path.join(GAME, 'tgcloud', 'lib', 'duel.js'), os.path.join(target, 'duel_link.js'))
     os.makedirs(os.path.join(target, 'data'))
     data = collect()
     for pair, content in data.items():
