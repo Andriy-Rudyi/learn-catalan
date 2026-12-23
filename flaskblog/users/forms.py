@@ -35,8 +35,10 @@ class RegistrationForm(FlaskForm):
             raise ValidationError(_('Це ім’я вже зайняте. Оберіть інше.'))
     
     def validate_email(self, email):
-        user = User.query.filter_by(email=email.data).first()
-        if user:
+        from flaskblog.users import email_confirm
+        user = email_confirm.holder(email.data)
+        # An account that never confirmed the address gives it up.
+        if user and not (email_confirm.enabled() and email_confirm.stale(user)):
             raise ValidationError(_('Цей email уже зареєстровано. Оберіть інший.'))
     
 
@@ -70,9 +72,10 @@ class UpdateAccountForm(FlaskForm):
                 raise ValidationError(_('Це ім’я вже зайняте. Оберіть інше.'))
     
     def validate_email(self, email):
-        if email.data != current_user.email:
-            email = User.query.filter_by(email=email.data).first()
-            if email:
+        from flaskblog.users import email_confirm
+        if email.data and email.data.lower() != (current_user.email or '').lower():
+            other = email_confirm.holder(email.data, but=current_user)
+            if other and not (email_confirm.enabled() and email_confirm.stale(other)):
                 raise ValidationError(_('Цей email уже зареєстровано. Оберіть інший.'))
             
 
