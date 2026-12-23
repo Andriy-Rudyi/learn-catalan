@@ -9,7 +9,7 @@ from flaskblog.models import Post, User
 from flaskblog.users.forms import (LoginForm, RegistrationForm,
                                    RequestResetForm, ResetPasswordForm,
                                    UpdateAccountForm)
-from flaskblog.users import google_login, telegram_login
+from flaskblog.users import google_login, oidc, telegram_login
 from flaskblog.users.utils import save_picture, send_reset_email
 from flaskblog.vocabulary.forms import ActionForm
 from flaskblog.vocabulary.service import user_word_counts
@@ -104,9 +104,21 @@ def telegram():
         return jsonify(ok=False, reason=reason,
                        error=_('Не вдалося увійти через Telegram. Спробуйте ще раз.') + ' (' + reason + ')'), 400
     if current_user.is_authenticated:
+        if oidc.editor(current_user):
+            return jsonify(ok=False, error=_('Акаунт редактора входить лише паролем.')), 403
         owner = User.query.filter_by(telegram_id=person['id']).first()
         if owner is not None and owner.id != current_user.id:
-            return jsonify(ok=False, error=_('Цей Telegram уже підключено до іншого акаунта.')), 409
+            # The visitor holds both accounts (the password of this one, the
+            # Telegram of that one): an empty account made with Telegram gives
+            # its Telegram up and goes; one with anything in it stays.
+            if owner.has_email or oidc.editor(owner) or oidc.has_own_data(owner):
+                return jsonify(ok=False, error=_('Цей Telegram уже підключено до іншого акаунта.')), 409
+            db.session.delete(owner)
+            db.session.flush()
+            current_user.telegram_id = person['id']
+            db.session.commit()
+            flash(_('Telegram перенесено сюди з порожнього акаунта, створеного через Telegram.'), 'success')
+            return jsonify(ok=True, next=url_for('users.account'))
         current_user.telegram_id = person['id']
         db.session.commit()
         flash(_('Telegram підключено.'), 'success')
@@ -116,6 +128,8 @@ def telegram():
     user = telegram_login.account_for(person, create=bool(data.get('create', 'id_token' in data)))
     if user is None:
         return jsonify(ok=False, known=False)
+    if oidc.editor(user):
+        return jsonify(ok=False, known=False, error=_('Акаунт редактора входить лише паролем.')), 403
     login_user(user, remember=True)
     return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
 
@@ -139,6 +153,8 @@ def google():
                        error=_('Не вдалося увійти через Google. Спробуйте ще раз.') + ' (' + reason + ')'), 400
     session.pop('google_nonce', None)
     if current_user.is_authenticated:
+        if oidc.editor(current_user):
+            return jsonify(ok=False, error=_('Акаунт редактора входить лише паролем.')), 403
         owner = User.query.filter_by(google_id=person['sub']).first()
         if owner is not None and owner.id != current_user.id:
             return jsonify(ok=False, error=_('Цей акаунт Google уже підключено до іншого акаунта.')), 409
@@ -149,7 +165,14 @@ def google():
         db.session.commit()
         flash(_('Google підключено.'), 'success')
         return jsonify(ok=True, next=url_for('users.account'))
-    login_user(google_login.account_for(person), remember=True)
+    try:
+        user = google_login.account_for(person)
+    except google_login.EmailTaken:
+        return jsonify(ok=False, error=_('Акаунт з цим email уже є. Увійдіть паролем (або через «Забули пароль?») '
+                                         'і підключіть Google на сторінці акаунта.')), 409
+    if oidc.editor(user):
+        return jsonify(ok=False, error=_('Акаунт редактора входить лише паролем.')), 403
+    login_user(user, remember=True)
     return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
 
 

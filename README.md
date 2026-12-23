@@ -1510,14 +1510,28 @@ goes to one account (`user.telegram_id`). Telegram can be disconnected on the
 account page once the account has an email. Requests come only from the
 site's pages (`X-Requested-With: fetch`, which a cross-site form cannot set).
 
+**Who logs in how.** Editors (`ADMIN_USERNAME`) log in only with their
+password: Telegram and Google can neither log into nor be connected to an
+editor's account, so a stolen Telegram or Google account never carries an
+editor's rights. When someone connects, on the account page, a Telegram that
+already belongs to another account, that account gives it up and is deleted
+if it was made with Telegram and holds nothing (no email, no row of any table
+pointing at it): the visitor has just proved both accounts theirs. Otherwise
+the answer is that it belongs to another account. Usernames cannot contain
+"@" (they are public).
+
 **Log in with Google** (`flaskblog/users/google_login.py`, `POST
 /login/google`). Google's own Sign-In button (Google Identity Services,
 `accounts.google.com/gsi/client`) gives the page an ID token; the site checks
 it against Google's published keys, the OAuth client (`GOOGLE_CLIENT_ID`, of
 the Google Cloud project "langsite"; empty takes the buttons away) as its
 audience, the issuer, a one-time nonce and a verified email. It logs in the
-account connected to that Google account (`user.google_id`), else the account
-with the same email (connecting it), else a new one with that email. The
+account connected to that Google account (`user.google_id`), else makes a new
+one with that email (its username from the first name only: usernames are
+public). An account that already has the same email is not connected on its
+own: registration does not prove an address, so someone could have
+registered it first with a password of their own; its owner logs in with the
+password (or "Forgot password") and connects Google on the account page. The
 account page connects or disconnects Google; a Telegram account that connects
 Google takes its address. In Google Cloud the site's two addresses are
 "Authorized JavaScript origins"; no redirect URI and no client secret are

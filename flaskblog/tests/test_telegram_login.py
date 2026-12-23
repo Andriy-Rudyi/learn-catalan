@@ -164,12 +164,41 @@ class TelegramLoginTests(AppTestCase):
         with self.client.session_transaction() as session:
             return session['telegram_nonce']
 
-    def test_one_telegram_one_account(self):
+    def test_an_empty_telegram_account_gives_its_telegram_up(self):
         self.post({'init_data': self.init_data(), 'create': True})
         self.client.get('/logout')
+        anna = self.create_user(username='anna')
+        self.login_as(anna)
+        self.assertTrue(self.post({'init_data': self.init_data()}).get_json()['ok'])
+        self.assertEqual(4242, db.session.get(User, anna.id).telegram_id)
+        self.assertIsNone(User.query.filter_by(username='marti').first())  # the empty one is gone
+
+    def test_one_telegram_one_account_when_the_other_has_data(self):
+        from flaskblog.models import UserNote
+        self.post({'init_data': self.init_data(), 'create': True})
+        marti = User.query.filter_by(username='marti').one()
+        db.session.add(UserNote(user_id=marti.id, title='t', body='b'))
+        db.session.commit()
+        self.client.get('/logout')
         self.login_as(self.create_user(username='anna'))
-        answer = self.post({'init_data': self.init_data()})
-        self.assertEqual(409, answer.status_code)
+        self.assertEqual(409, self.post({'init_data': self.init_data()}).status_code)
+        self.assertIsNotNone(User.query.filter_by(username='marti').first())
+
+    def test_editors_log_in_only_with_their_password(self):
+        editor = self.create_admin()
+        self.login_as(editor)
+        page = self.client.get('/account').get_data(as_text=True)
+        self.assertNotIn('data-telegram-login', page)
+        self.assertIn('лише паролем', page)
+        self.assertEqual(403, self.post({'init_data': self.init_data()}).status_code)
+        self.assertIsNone(db.session.get(User, editor.id).telegram_id)
+        # Even a Telegram connected to an editor before does not log in.
+        editor = db.session.get(User, editor.id)
+        editor.telegram_id = 4242
+        db.session.commit()
+        self.client.get('/logout')
+        self.assertEqual(403, self.post({'init_data': self.init_data(), 'create': False}).status_code)
+        self.assertFalse(self.logged_in())
 
     def test_a_telegram_only_account_keeps_telegram_until_it_has_an_email(self):
         self.post({'init_data': self.init_data(), 'create': True})
