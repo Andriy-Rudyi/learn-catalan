@@ -2,9 +2,10 @@
 
 A photo is made smaller (at most 1800 pixels a side, JPEG: the server's
 own connection is slow), sent to the model with a request for the text
-exactly as written and for the vocabulary items in it (word, its language,
-its translation where the notes give one), and the answer, JSON, is
-checked. Nothing of the photo is kept.
+exactly as written, as HTML that keeps its look (tables, coloured ink,
+highlights, headings; cleaned by notes/rich.py), and for the vocabulary items
+in it (word, its language, its translation where the notes give one), and the
+answer, JSON, is checked. Nothing of the photo is kept.
 
 Only the person's own keys (flaskblog/ai_keys) are used, in the order they
 were added: the site has none for this, so that everyone's photos do not
@@ -20,22 +21,38 @@ from datetime import datetime
 from flask import current_app
 
 from flaskblog.ai_keys import providers
-
 from flaskblog.i18n import gettext as _
+from flaskblog.notes import rich
 
 MAX_SIDE = 1800
 MAX_WORDS = 300
 LANGS = ('ca', 'uk', 'en', 'es', 'fr', 'de')
 
 PROMPT = """This is a photo of someone's notes, handwritten or printed, possibly in several
-languages (often Catalan, Ukrainian, English, Spanish, French or German).
+languages (often Catalan, Ukrainian, English, Spanish, French or German). The
+page may be turned sideways or upside down in the photo: read it the right way up.
 
-1. "text": transcribe the text exactly as written. Do not translate, correct or
-   complete it; write [?] for what cannot be read. Notes laid out in columns (a
-   table: a word, then its translations or examples side by side) are written
-   one row per line, the cells in their order separated by " | "; a cell that
-   runs over several lines on paper is joined into one, with "; " between its
-   lines. Other notes keep their line breaks.
+1. "html": the notes as an HTML fragment that keeps how they look. Transcribe the
+   text exactly as written: do not translate, correct or complete it; write [?]
+   for what cannot be read. Use only these tags: p, br, h2, h3, strong, em, u, s,
+   span, mark, ul, ol, li, table, thead, tbody, tr, th, td (with colspan and
+   rowspan for merged cells), hr.
+   - Notes laid out in columns (a word, then its translations or examples side by
+     side; a conjugation; any grid, ruled or not) are a <table>, one <tr> a row
+     and one <td> a cell, header cells <th>; a cell that runs over several lines
+     on paper keeps them with <br>.
+   - A title or underlined heading is <h2> or <h3>; numbered or bulleted lines
+     are <ol>/<ul>; underlined words <u>; crossed-out words <s>; words written
+     larger or in capitals for emphasis <strong>.
+   - Ink: say nothing about the colour of most of the text (the pen the notes are
+     written with). Words in another colour of ink (a red correction, a green
+     example) are <span style="color: red"> (or green, blue, purple, orange,
+     grey). Words marked with a highlighter are <mark style="background-color:
+     yellow"> (or green, blue, pink, orange).
+   - Ticks and crosses are written as the characters ✓ and ✗; arrows as → or ←.
+   - No other tags, no attributes but style, colspan and rowspan, no CSS but
+     color and background-color. Write the HTML compactly: no indentation and
+     no line breaks between tags.
 2. "words": if the notes hold vocabulary (words or short phrases being learnt),
    list each item once, in the order of the notes: "word" as written in the
    first column (or the language being learnt), "lang" its ISO 639-1 code, and
@@ -51,7 +68,7 @@ SCHEMA = {
     'type': 'OBJECT',
     'properties': {
         'title': {'type': 'STRING'},
-        'text': {'type': 'STRING'},
+        'html': {'type': 'STRING'},
         'words': {
             'type': 'ARRAY',
             'items': {
@@ -73,7 +90,7 @@ SCHEMA = {
             },
         },
     },
-    'required': ['text', 'words'],
+    'required': ['html', 'words'],
 }
 # The translation kept with a word in "My dictionary": in the first of
 # these languages that the notes give.
@@ -85,7 +102,7 @@ _ENDINGS = re.compile(r'\s*,\s*(-\w{1,4}(\s*,\s*-\w{1,4})*)\s*$')
 # What the providers other than Gemini (which is given SCHEMA) are asked to answer.
 JSON_SHAPE = """
 Answer with one JSON object only, no other text:
-{"title": "...", "text": "...", "words": [{"word": "...", "lang": "..", "note": "...",
+{"title": "...", "html": "...", "words": [{"word": "...", "lang": "..", "note": "...",
  "translations": [{"text": "...", "lang": ".."}]}]}
 """
 
@@ -122,6 +139,7 @@ def shrink(data):
 FALLBACK_MODELS = ('gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest',
                    'gemini-3.1-flash-lite')
 TOTAL_SECONDS = 100
+OUTPUT_TOKENS = 16000
 MODEL_SECONDS = 45
 
 
@@ -131,9 +149,13 @@ def _ask(key, model, jpeg, seconds):
     api_key = providers.unseal(key.sealed_key)
     if api_key is None:
         raise providers.ProviderError('key', 'cannot be decrypted')
-    gemini = providers.PROVIDERS[key.provider]['kind'] == providers.GEMINI
+    kind = providers.PROVIDERS[key.provider]['kind']
+    gemini = kind == providers.GEMINI
+    # A page of tables as HTML is long: Claude gets more room than its usual
+    # 8,000 tokens (the others answer up to their own limit).
     return providers.ask_json(key.provider, api_key, model, PROMPT if gemini else PROMPT + JSON_SHAPE,
-                              jpeg, SCHEMA if gemini else None, seconds)
+                              jpeg, SCHEMA if gemini else None, seconds,
+                              max_tokens=OUTPUT_TOKENS if kind == providers.ANTHROPIC else None)
 
 
 def _answer(jpeg, keys):
@@ -177,7 +199,7 @@ def split_endings(word):
 
 
 def read(data, keys):
-    """{'title', 'text', 'words': [{'word', 'lang', 'note', 'translations':
+    """{'title', 'html' (cleaned), 'text' (its plain text), 'words': [{'word', 'lang', 'note', 'translations':
     [{'text', 'lang'}], 'translation', 'translation_lang'}], 'key': the
     key that read it, 'warnings': [...]} read from a photo's bytes
     ('translation': the one kept in "My dictionary"). ``keys``: the
@@ -186,7 +208,8 @@ def read(data, keys):
     found, key, warnings = _answer(shrink(data), keys)
     if not isinstance(found, dict):
         raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
-    text = str(found.get('text') or '').replace('\r\n', '\n').strip()
+    # "text": the answer of a model asked before the notes kept their look.
+    html = rich.clean(found.get('html')) or rich.from_text(found.get('text'))
     words, seen = [], set()
     for item in found.get('words') or ():
         if not isinstance(item, dict):
@@ -213,5 +236,5 @@ def read(data, keys):
                       'translation_lang': kept[0]['lang'] if kept else ''})
         if len(words) >= MAX_WORDS:
             break
-    return {'title': _clean(found.get('title'), 120), 'text': text, 'words': words,
+    return {'title': _clean(found.get('title'), 120), 'html': html, 'text': rich.plain(html), 'words': words,
             'key': key, 'warnings': warnings}

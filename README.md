@@ -990,16 +990,43 @@ without it.
 **My notes.** Every user has a private notebook (`flaskblog/notes/`,
 table `user_note`): `/my-notes` for Catalan and `/<section>/my-notes` for
 each language, in the user menu under "My dictionary". A note is a title
-and plain text (up to 20,000 characters, 500 notes a user), searchable;
-nobody else sees it.
+and formatted text (up to 20,000 characters of text, 500 notes a user),
+searchable; nobody else sees it.
+
+A note is written in Jodit 4.22.3 (`static/vendor/jodit-4.22.3/`, MIT; set
+up in `static/notes-editor.js` and `notes-editor.css`): bold, italic,
+underline, crossed out, a text colour and a highlight, headings, lists,
+alignment and tables (rows and columns added or removed, cells merged or
+split, a header row). Its buttons speak the interface's language: the words
+are in `notes/routes.py` (`EDITOR_STRINGS`, Jodit's English keys) with the
+other strings of the catalogues. The editor's dark theme follows the site's.
+The note is kept as HTML in `user_note.body_html` and its plain text in
+`body` (a line a paragraph or a table row, cells separated by " | ") for the
+search and the list. The server never trusts that HTML:
+`flaskblog/notes/rich.py` cleans it with nh3 (the Rust sanitiser "ammonia"),
+keeping only those tags, `colspan`/`rowspan` and, of the styles, a colour,
+a highlight, the alignment and, in tables, the widths of columns and the
+vertical alignment of cells; every colour moves to the nearest of six text
+colours and five highlights that read well on both themes, and black or
+white ink becomes no colour (the theme's own). Notes written before have
+only `body`: they open with their "a | b" rows as a table. Text pasted
+from Word or a web page is kept as it is in the editor and cleaned the same
+way when the note is saved, so its colours move to the palette then. The
+colour popups offer only the palette (no colour of one's own, no border
+colour), and list styles (a, i, circles) are not offered: the server would
+drop them.
 
 A note can be made from a photo (`.../my-notes/photo`, the "From a photo"
 button; on a phone it opens the camera): handwritten or printed notes or a
 word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
 the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
 sends it with the person's own AI key (below; the site has no key for this),
-asking for the text exactly as written (a table of words one row a line,
-its cells separated by " | ") and the vocabulary items in it (word,
+asking for the text exactly as written, as HTML that keeps its look (a table
+for anything laid out in columns, merged cells, headings, lists, coloured
+ink and highlighter, crossed-out and underlined words, ✓ and ✗; a page
+photographed sideways read the right way up; Claude gets 16,000 tokens
+for the answer instead of 8,000, and an answer cut at the length limit asks
+the person to photograph the page in parts), and the vocabulary items in it (word,
 language, every translation the notes give; "gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
@@ -2010,6 +2037,7 @@ them. Third-party material:
 | Spanish translations of dictionary words (`vocabulary/data/sources/apertium/ca-es.jsonl`) | Apertium spa-cat bilingual dictionary ([apertium/apertium-spa-cat](https://github.com/apertium/apertium-spa-cat)), converted with `flask vocabulary apertium-convert` | GPL-2.0 | Credit Apertium; the pairs and the Spanish translations made from them stay under the GPL |
 | Ukrainian-English and Ukrainian-Spanish dictionaries (`vocabulary/data/sources/wiktionary/`), and the Ukrainian drafts and `data/derived/uk-ca.jsonl` derived with them | Wiktionary, English and Spanish editions, as extracted by wiktextract ([kaikki.org](https://kaikki.org)), converted with `flask vocabulary wiktionary-convert` | CC BY-SA 4.0 | Credit Wiktionary; the files and what is derived from them stay under CC BY-SA |
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
+| The editor of "My notes" (`static/vendor/jodit-4.22.3/`) | [Jodit](https://github.com/xdan/jodit) 4.22.3 | MIT | Unchanged, with its licence next to it |
 | Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
 | Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |

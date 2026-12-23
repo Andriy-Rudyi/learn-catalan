@@ -54,7 +54,8 @@ MODEL_PATTERN = re.compile(r'^[A-Za-z0-9._:/@-]{1,100}$')
 class ProviderError(Exception):
     """A call that failed. ``reason``: "key" (the key was refused), "credit"
     (its quota or money ran out), "model" (no such model, or it cannot read
-    images), "busy" (overloaded, down, too slow). ``detail``: the provider's
+    images), "busy" (overloaded, down, too slow), "long" (the answer was cut
+    at the length limit). ``detail``: the provider's
     own words, short."""
 
     def __init__(self, reason, detail=''):
@@ -205,13 +206,31 @@ def json_in(text):
         return json.loads(text[start:end + 1])
 
 
-def ask_json(provider, api_key, model, prompt, image, schema, timeout):
-    """The JSON object a model answers about an image. Raises ProviderError."""
-    url, headers, body = _request(provider, api_key, model, prompt, image=image, schema=schema)
-    text = _text(provider, _post(url, headers, body, timeout))
+def _cut(provider, answer):
+    """Whether a model stopped because its answer reached the length limit."""
+    kind = PROVIDERS[provider]['kind']
+    try:
+        if kind == GEMINI:
+            return answer['candidates'][0].get('finishReason') == 'MAX_TOKENS'
+        if kind == ANTHROPIC:
+            return answer.get('stop_reason') == 'max_tokens'
+        return answer['choices'][0].get('finish_reason') == 'length'
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return False
+
+
+def ask_json(provider, api_key, model, prompt, image, schema, timeout, max_tokens=None):
+    """The JSON object a model answers about an image. Raises ProviderError
+    ("long" when the answer was cut at the length limit)."""
+    url, headers, body = _request(provider, api_key, model, prompt, image=image, schema=schema,
+                                  max_tokens=max_tokens)
+    answer = _post(url, headers, body, timeout)
+    text = _text(provider, answer)
     try:
         found = json_in(text)
     except ValueError:
+        if _cut(provider, answer):
+            raise ProviderError('long', 'the answer reached the length limit')
         raise ProviderError('busy', 'no JSON in the answer: ' + text[:150])
     if not isinstance(found, dict):
         raise ProviderError('busy', 'not a JSON object')

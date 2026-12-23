@@ -68,6 +68,115 @@ class NotesTests(AppTestCase):
         self.assertIn('&lt;b&gt;x&lt;/b&gt;', body)
 
 
+    def test_tables_and_colours_kept(self):
+        """The editor sends HTML: kept cleaned, its text searchable."""
+        html = ('<h2 style="text-align: center">Verbs</h2>'
+                '<table><tbody><tr><th>jo</th><td colspan="2" style="background-color: yellow">sóc</td></tr>'
+                '<tr><td>tu</td><td><span style="color: rgb(255, 0, 0)">ets</span></td><td>x</td></tr>'
+                '</tbody></table><p><s>estic</s> <u>soc</u></p>')
+        self.client.post('/my-notes/new', data={'title': 'Ser', 'body_html': html})
+        note = UserNote.query.one()
+        self.assertIn('<td colspan="2" style="background-color: #fff176">sóc</td>', note.body_html)
+        self.assertIn('<span style="color: #e53935">ets</span>', note.body_html)
+        self.assertIn('<h2 style="text-align: center">Verbs</h2>', note.body_html)
+        self.assertIn('<s>estic</s>', note.body_html)
+        self.assertEqual('Verbs\njo | sóc\ntu | ets | x\nestic soc', note.body)
+        self.assertIn('Ser', self.client.get('/my-notes?q=ets').get_data(as_text=True))
+        # The page gives the editor the note as it was saved.
+        page = self.client.get('/my-notes/{}'.format(note.id)).get_data(as_text=True)
+        self.assertIn('&lt;span style=&#34;color: #e53935&#34;&gt;ets&lt;/span&gt;', page)
+        self.assertIn('vendor/jodit-4.22.3/jodit.min.js', page)
+        self.assertIn('notes-editor.js', page)
+
+    def test_html_is_cleaned(self):
+        html = ('<p onclick="alert(1)">a<script>alert(2)</script><img src=x onerror=alert(3)>'
+                '<a href="javascript:alert(4)">b</a><iframe src="//x"></iframe>'
+                '<span style="color: #000; position: fixed; background: url(javascript:x)">c</span></p>'
+                '<td rowspan="9999">d</td><style>body{}</style>')
+        self.client.post('/my-notes/new', data={'title': 'X', 'body_html': html})
+        stored = UserNote.query.one().body_html
+        for bad in ('onclick', 'script', 'img', 'onerror', 'javascript', 'iframe', 'position', 'url(',
+                    'rowspan', '<style', 'href'):
+            self.assertNotIn(bad, stored)
+        self.assertIn('a', stored)
+
+    def test_editor_in_every_language(self):
+        """The editor's buttons speak the interface's language."""
+        import json
+        import re
+        for lang, bold in (('uk', 'Жирний'), ('en', 'Bold'), ('es', 'Negrita'), ('fr', 'Gras'),
+                           ('ca', 'Negreta')):
+            page = self.client.get('/my-notes/new?lang=' + lang).get_data(as_text=True)
+            found = re.search(r'<script type="application/json" id="notes-editor-config">(.*?)</script>',
+                              page, re.S)
+            config = json.loads(found.group(1))
+            self.assertEqual(lang, config['language'])
+            self.assertEqual(bold, config['strings']['Bold'])
+            if lang != 'uk':
+                self.assertIsNone(re.search('[а-яіїєґ]', json.dumps(config, ensure_ascii=False), re.I), lang)
+
+    def test_old_note_opens_with_its_table(self):
+        """A note written before the editor: its "a | b" rows become a table."""
+        note = UserNote(user_id=self.user.id, title='Old', body='Words\ngos | собака\ncasa | дім')
+        db.session.add(note)
+        db.session.commit()
+        page = self.client.get('/my-notes/{}'.format(note.id)).get_data(as_text=True)
+        self.assertIn('&lt;td&gt;gos&lt;/td&gt;&lt;td&gt;собака&lt;/td&gt;', page)
+        # Saved again from a page without the editor (text only), it stays the same.
+        self.client.post('/my-notes/{}'.format(note.id), data={'title': 'Old', 'body': 'gos | собака'})
+        self.assertIn('<td>gos</td>', db.session.get(UserNote, note.id).body_html)
+
+    def test_too_long(self):
+        self.client.post('/my-notes/new', data={'title': 'X', 'body_html': '<p>{}</p>'.format('a' * 20001)})
+        self.assertEqual(0, UserNote.query.count())
+
+    def test_saved_with_csrf(self):
+        """The real site checks the form's token."""
+        import re
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        page = self.client.get('/my-notes/new').get_data(as_text=True)
+        token = re.search(r'name="csrf_token" type="hidden" value="([^"]+)"', page).group(1)
+        self.client.post('/my-notes/new', data={'title': 'T', 'body_html': '<p><u>u</u></p>',
+                                                'csrf_token': token})
+        self.assertEqual('<p><u>u</u></p>', UserNote.query.one().body_html)
+
+
+class RichTests(AppTestCase):
+    """notes/rich.py: what a note's HTML may hold."""
+
+    def test_colours_go_to_the_palette(self):
+        from flaskblog.notes import rich
+        self.assertEqual('<p style="color: #43a047">g</p>', rich.clean('<p style="color: green">g</p>'))
+        self.assertEqual('<p style="color: #1e88e5">b</p>', rich.clean('<p style="color: #0000ff">b</p>'))
+        self.assertEqual('<mark style="background-color: #f48fb1">p</mark>',
+                         rich.clean('<mark style="background-color: pink">p</mark>'))
+        # Black and white ink are the page's own colour.
+        self.assertEqual('<p>k</p>', rich.clean('<p style="color: #111">k</p>'))
+        self.assertEqual('', rich.clean('<p> </p><table><tr><td></td></tr></table>'))
+
+    def test_table_widths_and_cells(self):
+        """What the editor's table buttons set is kept, within bounds."""
+        from flaskblog.notes import rich
+        html = ('<table style="border-collapse:collapse;width: 100%;"><tbody><tr>'
+                '<td style="width: 15.4031%; vertical-align: middle">a</td>'
+                '<td style="width: 999%; vertical-align: baseline">b</td>'
+                '<td style="width: 120px">c</td></tr></tbody></table>'
+                '<p style="width: 10px; vertical-align: top">d</p><div>e</div><div>f</div>')
+        self.assertEqual('<table style="width: 100%"><tbody><tr>'
+                         '<td style="width: 15.4%; vertical-align: middle">a</td><td>b</td>'
+                         '<td style="width: 120px">c</td></tr></tbody></table><p>d</p><div>e</div><div>f</div>',
+                         rich.clean(html))
+        self.assertEqual('a | b | c\nd\ne\nf', rich.plain(rich.clean(html)))
+
+    def test_plain_and_back(self):
+        from flaskblog.notes import rich
+        html = rich.from_text('Title\na | b | c\nd | e\n\nend')
+        self.assertEqual('<p>Title</p><table><tbody><tr><td>a</td><td>b</td><td>c</td></tr>'
+                         '<tr><td>d</td><td>e</td><td></td></tr></tbody></table><p>end</p>', html)
+        self.assertEqual('Title\na | b | c\nd | e |\nend', rich.plain(html))
+        self.assertEqual('<p>&lt;b&gt;</p>', rich.from_text('<b>'))
+
+
 def _photo_bytes():
     import io
     from PIL import Image
@@ -113,6 +222,7 @@ class PhotoNotesTests(AppTestCase):
         self.assertTrue(response.headers['Location'].endswith('/english/my-notes/{}'.format(note.id)))
         self.assertEqual(('en', 'photo', 'Vocabulari'), (note.lang, note.source, note.title))
         self.assertIn('house - дім', note.body)
+        self.assertEqual('<p>gos - собака</p><p>house - дім</p><p>zzqx - щось</p>', note.body_html)
         self.assertEqual(['house', 'zzqxw', 'Hund'], [item['word'] for item in note.words()])
         # The photo was made smaller before it was sent.
         from PIL import Image
@@ -146,6 +256,40 @@ class PhotoNotesTests(AppTestCase):
         saved = UserWord.query.filter_by(user_id=self.user.id, lang='es').one()
         self.assertEqual(('волинщик',), (saved.translation,))
         self.assertNotIn(',', saved.term)
+
+    def test_look_kept(self):
+        """The model answers HTML: tables, coloured ink and highlights stay."""
+        answer = {'title': 'Ser', 'words': [], 'html': (
+            '<h3>Present</h3><table><tr><td>jo</td><td><span style="color: red">sóc</span></td></tr>'
+            '<tr><td>tu</td><td><mark style="background-color: green">ets</mark></td></tr></table>'
+            '<p>✓ <s>soc</s></p><script>x</script>')}
+        self._upload('/my-notes/photo', answer)
+        note = UserNote.query.one()
+        self.assertEqual('<h3>Present</h3><table><tbody><tr><td>jo</td><td><span style="color: #e53935">'
+                         'sóc</span></td></tr><tr><td>tu</td><td><mark style="background-color: #a5d6a7">'
+                         'ets</mark></td></tr></tbody></table><p>✓ <s>soc</s></p>', note.body_html)
+        self.assertEqual('Present\njo | sóc\ntu | ets\n✓ soc', note.body)
+
+    def test_page_too_long(self):
+        """An answer cut at the length limit: the person is told to photograph
+        the page in parts; Claude is given room for a long page."""
+        from io import BytesIO
+        from unittest import mock
+        from flaskblog.ai_keys import providers as keys
+        from flaskblog.notes import scan
+        with mock.patch.object(keys, 'ask_json', side_effect=keys.ProviderError('long', 'cut')) as asked:
+            response = self.client.post('/my-notes/photo', data={'photo': (BytesIO(_photo_bytes()), 'n.jpg')},
+                                        content_type='multipart/form-data', follow_redirects=True)
+        self.assertIn('сфотографуйте її частинами', response.get_data(as_text=True))
+        self.assertIsNone(asked.call_args.kwargs['max_tokens'])  # Gemini: up to its own limit
+        self.assertEqual(0, UserNote.query.count())
+        key = UserAIKey.query.one()
+        key.provider, key.model = 'anthropic', 'claude-haiku-5-5'
+        db.session.commit()
+        with mock.patch.object(keys, 'ask_json', return_value=self.ANSWER) as asked:
+            self.client.post('/my-notes/photo', data={'photo': (BytesIO(_photo_bytes()), 'n.jpg')},
+                             content_type='multipart/form-data')
+        self.assertEqual(scan.OUTPUT_TOKENS, asked.call_args.kwargs['max_tokens'])
 
     def test_old_notes_with_endings(self):
         from flaskblog.notes import words

@@ -621,7 +621,9 @@ class UserWord(db.Model):
 
 class UserNote(db.Model):
     """A note in someone's own notebook ("My notes"): Catalan, or the
-    language of a section (``lang``: "en", "es"...). Plain text."""
+    language of a section (``lang``: "en", "es"...). ``body_html``: the note
+    with its tables and colours (notes/rich.py), ``body`` its plain text
+    for the search; notes written before have only ``body``."""
 
     TITLE_LENGTH = 120
     BODY_LENGTH = 20000
@@ -632,6 +634,7 @@ class UserNote(db.Model):
     lang = db.Column(db.String(5), nullable=True, index=True)
     title = db.Column(db.String(TITLE_LENGTH), nullable=False)
     body = db.Column(db.Text, nullable=False, default='')
+    body_html = db.Column(db.Text, nullable=True)
     date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     # "photo" for a note read from a photo (flaskblog/notes/scan.py), and the

@@ -11,10 +11,10 @@
       <input class="form-control form-control-lg" id="note-title" name="title" value="{{ draft.title }}"
              maxlength="{{ title_length }}" required{% if not note %} autofocus{% endif %}>
     </div>
-    <div class="mb-3">
+    <div class="mb-3 note-editor">
       <label class="form-label small text-muted" for="note-body">{{ _('Текст') }}</label>
-      <textarea class="form-control" id="note-body" name="body" rows="16" maxlength="{{ body_length }}"
-                {% if lang_site is defined %}lang="{{ lang_site.code }}"{% endif %}>{{ draft.body }}</textarea>
+      <textarea class="form-control" id="note-body" name="body_html" rows="16"
+                {% if lang_site is defined %}lang="{{ lang_site.code }}"{% endif %}>{{ draft.html }}</textarea>
     </div>
     <div class="d-flex flex-wrap justify-content-between gap-2">
       <button class="btn btn-info" type="submit">{{ _('Зберегти') }}</button>
@@ -66,3 +66,10 @@
   {% endif %}
 </div>
 {% endblock content %}
+{% block scripts %}
+<link href="{{ url_for('static', filename='vendor/jodit-4.22.3/jodit.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='notes-editor.css') }}" rel="stylesheet">
+<script type="application/json" id="notes-editor-config">{{ editor | tojson }}</script>
+<script src="{{ url_for('static', filename='vendor/jodit-4.22.3/jodit.min.js') }}"></script>
+<script src="{{ url_for('static', filename='notes-editor.js') }}"></script>
+{% endblock scripts %}

@@ -1,0 +1,47 @@
+/* "My notes": the editor (Jodit) in the site's colours, light and dark
+   (static/notes-editor.js switches Jodit's dark theme with the site's). */
+.note-editor .jodit-container { border-radius: .5rem; }
+/* A wide table scrolls inside the note rather than out of the page. */
+.note-editor .jodit-wysiwyg { font-size: 1rem; line-height: 1.5; overflow-x: auto; }
+.note-editor .jodit-wysiwyg table { border-collapse: collapse; margin: .5rem 0; }
+.note-editor .jodit-wysiwyg td,
+.note-editor .jodit-wysiwyg th { border: 1px solid var(--bs-border-color); padding: .25rem .5rem; min-width: 3rem; vertical-align: top; }
+.note-editor .jodit-wysiwyg th { background: var(--bs-tertiary-bg); font-weight: 600; }
+/* A highlight keeps dark text, whatever the theme. */
+.note-editor .jodit-wysiwyg [style*="background-color"],
+.note-editor .jodit-wysiwyg mark { color: #1d1d1f; }
+.note-editor .jodit-wysiwyg span[style*="background-color"],
+.note-editor .jodit-wysiwyg mark { padding: 0 .1em; border-radius: .15em; }
+.jodit_theme_dark {
+  --jd-dark-background-color: var(--bs-body-bg);
+  --jd-dark-background-darknes: var(--bs-tertiary-bg);
+  --jd-dark-toolbar-color: var(--bs-tertiary-bg);
+  --jd-dark-text-color: var(--bs-body-color);
+  --jd-dark-icon-color: var(--bs-body-color);
+  --jd-color-border: var(--bs-border-color);
+}
+.jodit_theme_dark .jodit-wysiwyg { color: var(--bs-body-color); background: var(--bs-body-bg); }
+.jodit_theme_dark .jodit-toolbar__box:not(:empty) { background: var(--bs-tertiary-bg); }
+/* The colour popups: a text colour on the "Text" tab, a highlight on the
+   "Highlight" one, and nothing else (no border colour, no colour of one's
+   own: the server would move it to the palette anyway). */
+.jodit-popup .jodit-tabs__button { min-width: 7rem; }
+.jodit-popup .jodit-ui-button_Border,
+.jodit-popup .jodit-color-picker__hex,
+.jodit-popup .jodit-color-picker__native { display: none; }
+.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Text:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(1) .jodit-color-picker__group-background,
+.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Text:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(2) .jodit-color-picker__group-text,
+.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Background:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(1) .jodit-color-picker__group-text,
+.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Background:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(2) .jodit-color-picker__group-background { display: none; }
+/* Popups are outside the editor: they follow the site's dark theme here. */
+[data-bs-theme=dark] .jodit-popup {
+  --jd-color-background-default: var(--bs-tertiary-bg);
+  --jd-color-text: var(--bs-body-color);
+  --jd-color-icon: var(--bs-body-color);
+  --jd-color-border: var(--bs-border-color);
+  --jd-color-label: var(--bs-secondary-color);
+  --jd-color-button-background-hover: var(--bs-secondary-bg);
+  --jd-color-background-button-hover: var(--bs-secondary-bg);
+}
+[data-bs-theme=dark] .jodit-popup .jodit-popup__content { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
+[data-bs-theme=dark] .jodit-popup .jodit-tabs__buttons { background: var(--bs-body-bg); }
