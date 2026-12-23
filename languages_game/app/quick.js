@@ -38,7 +38,7 @@ export function quick({ code, game, title, questions, pause = PAUSE, home }) {
     card.replaceChildren(
       question.prompt ? el('p', { class: 'prompt', lang: code }, question.prompt) : '',
       el('p', { class: 'word', lang: code }, question.word),
-      el('p', { class: 'note' }, question.translation));
+      question.translation ? el('p', { class: 'note' }, question.translation) : '');
   }
 
   function answer(text) {
@@ -87,7 +87,7 @@ export function quick({ code, game, title, questions, pause = PAUSE, home }) {
       mistakes.length
         ? el('section', {}, el('h2', {}, t('mistakes')),
           el('ul', { class: 'words' }, ...[...learn].map(([text, translation]) => el('li', {},
-            el('b', { lang: code }, text), el('span', {}, translation)))))
+            el('b', { lang: code }, text), translation && el('span', {}, translation)))))
         : answered > 0 && el('p', { class: 'note centre' }, t('noMistakes')),
     ].filter(Boolean));
   }

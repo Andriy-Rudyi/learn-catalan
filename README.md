@@ -1508,9 +1508,12 @@ coloured squares); under it are the **articles** (el or la, le or la, der, die
 or das, in Ukrainian мій, моя or моє; 60 seconds), in English the **irregular
 verbs** instead (the past simple or the participle, 60 seconds), and **Build
 the sentence** (five sentences, the first word given), all at the level the
-player chooses. Any game counts for the days in a row. The look is plain on
-purpose: neutral backgrounds, the system font, one accent colour, all from the
-player's Telegram theme.
+player chooses. Any game counts for the days in a row. One may also play in the
+language of the page itself: there are no translations then, and the hint of
+the word of the day is its example with a gap (or its first letter, as most
+Spanish words have no example). The look is plain on purpose: neutral
+backgrounds, the system font, one accent colour, all from the player's Telegram
+theme.
 
 - `app/` is the page, plain JavaScript modules without a framework: `logic.js`
   has the rules, `languages.js` what differs between the languages to learn

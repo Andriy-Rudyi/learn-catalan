@@ -82,3 +82,15 @@ export function verbQuestions([base, past, participle, wrong, _group, translatio
     answer: `${base} – ${past} – ${participle}`,
   }));
 }
+
+// The hint for those who play in their own language, where a translation would
+// give the word away: its example with a gap, whatever form the word has there
+// (known by its first three letters), or else its first letter.
+export function clue(example, answer, rows) {
+  const gap = '____';
+  const hide = (hidden) => example.replace(/\p{L}+/gu, (word) => (hidden(plain(word, rows)) ? gap : word));
+  const exact = hide((word) => word.startsWith(answer));
+  const text = exact !== example ? exact
+    : hide((word) => word.length <= answer.length + 3 && word.startsWith(answer.slice(0, 3)));
+  return text === example ? answer[0].toUpperCase() + gap : text;
+}
