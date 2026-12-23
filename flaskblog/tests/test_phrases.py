@@ -1,11 +1,14 @@
 # flaskblog/tests/test_phrases.py
 
 import unittest
+from unittest import mock
 
-from flaskblog import db
+from flaskblog import create_app, db
+from flaskblog.ai_keys import providers
+from flaskblog.config import TestConfig
 from flaskblog.langsites import phrases as section_phrases
-from flaskblog.models import TranslationMemory, Word
-from flaskblog.reader import phrases
+from flaskblog.models import TranslationMemory, UserAIKey, Word
+from flaskblog.reader import phrases, routes
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.translator import engine
 
@@ -186,6 +189,114 @@ class SectionTests(AppTestCase):
     def test_pages_have_the_address(self):
         for url in ('/english/text', '/english/reading/othello/1'):
             self.assertIn('"phraseUrl": "/english/phrase"', self.client.get(url).get_data(as_text=True), url)
+
+
+class CsrfConfig(TestConfig):
+    WTF_CSRF_ENABLED = True
+
+
+class AITranslationTests(AppTestCase):
+    """A selection translated with the visitor's own key, never the site's."""
+
+    def setUp(self):
+        super().setUp()
+        routes._ai_limiter.hits.clear()
+        self.user = self.create_user()
+
+    def key(self, provider='gemini', secret='own-key-12345678'):
+        key = UserAIKey(user_id=self.user.id, provider=provider, model='some-model',
+                        sealed_key=providers.seal(secret), key_end=secret[-4:])
+        db.session.add(key)
+        db.session.commit()
+        return key
+
+    def ask(self, answers=({'translation': 'Очі хлопця  наповнилися слізьми'},), **data):
+        body = dict({'text': 'Els ulls del jove', 'before': 'Llavors', 'after': 'es van omplir', 'source': 'ca'}, **data)
+        with mock.patch.object(providers, 'ask_json', side_effect=list(answers)) as asked:
+            response = self.client.post('/text/phrase/ai', json=body)
+        return response, asked
+
+    def test_own_key(self):
+        self.login_as(self.user)
+        key = self.key()
+        response, asked = self.ask()
+        self.assertEqual({'translation': 'Очі хлопця наповнилися слізьми', 'name': 'Google Gemini'},
+                         response.get_json())
+        provider, api_key, model, prompt = asked.call_args[0][:4]
+        self.assertEqual(('gemini', 'own-key-12345678', 'some-model'), (provider, api_key, model))
+        for part in ('Catalan', 'Ukrainian', '<passage>Els ulls del jove</passage>', 'Llavors', 'es van omplir'):
+            self.assertIn(part, prompt)
+        self.assertIsNotNone(key.last_used)
+
+    def test_without_a_login_or_a_key_nothing_is_asked(self):
+        response, asked = self.ask()
+        self.assertEqual((401, 0), (response.status_code, asked.call_count))
+        self.login_as(self.user)
+        # The site has a key of its own (TestConfig): it is not for this.
+        response, asked = self.ask()
+        self.assertEqual((403, 0), (response.status_code, asked.call_count))
+        self.assertIn('свій ключ', response.get_json()['error'])
+
+    def test_keys_in_turn_and_all_failing(self):
+        self.login_as(self.user)
+        first, second = self.key(), self.key('openai')
+        refused = providers.ProviderError('key', 'no')
+        response, _asked = self.ask([refused, {'translation': 'очі'}])
+        self.assertEqual({'translation': 'очі', 'name': 'OpenAI (ChatGPT)'}, response.get_json())
+        self.assertEqual(('key', None), (first.last_error, second.last_error))
+        response, asked = self.ask([refused, {'other': 'answer'}])
+        self.assertEqual((502, 2), (response.status_code, asked.call_count))
+        self.assertIn('Google Gemini не прийняв ваш ключ', response.get_json()['error'])
+
+    def test_language_of_the_translation(self):
+        self.login_as(self.user)
+        self.key()
+        self.client.get('/?lang=ca')
+        self.assertIn('Catalan text into English', self.ask()[1].call_args[0][3])
+        self.client.get('/?lang=en')
+        self.assertIn('English text into Ukrainian', self.ask(source='en')[1].call_args[0][3])
+        self.assertIn('German text into English', self.ask(source='de')[1].call_args[0][3])
+
+    def test_bad_requests(self):
+        self.login_as(self.user)
+        self.key()
+        for data in ({'text': ''}, {'text': 'a' * 400}, {'source': 'xx'}, {'source': None}, {'source': ['ca']}):
+            self.assertEqual(400, self.ask(**data)[0].status_code, data)
+        # Not JSON: what a form on another site could send.
+        self.assertEqual(415, self.client.post('/text/phrase/ai', data={'text': 'gat', 'source': 'ca'}).status_code)
+        for _number in range(routes.AI_PER_MINUTE):
+            self.ask()
+        response, asked = self.ask()
+        self.assertEqual((429, 0), (response.status_code, asked.call_count))
+
+    def test_with_csrf_on(self):
+        with create_app(CsrfConfig).app_context():
+            db.create_all()
+            user = self.create_user('olena')
+            db.session.add(UserAIKey(user_id=user.id, provider='gemini', model='m',
+                                     sealed_key=providers.seal('own-key-12345678'), key_end='5678'))
+            db.session.commit()
+            from flask import current_app
+            self.client = current_app.test_client()
+            with self.client.session_transaction() as session:
+                session['_user_id'], session['_fresh'] = str(user.id), True
+            self.assertEqual(200, self.ask()[0].status_code)
+            db.session.remove()
+            db.drop_all()
+
+    def test_what_the_pages_offer(self):
+        for url, source in (('/reading/martin-eden/1', 'ca'), ('/english/reading/othello/1', 'en')):
+            self.client.get('/logout')
+            self.assertIn('"link": "/login?next=%s' % url.split('/')[0], self.client.get(url).get_data(as_text=True))
+            self.login_as(self.user)
+            self.assertIn('"link": "/account/ai-keys?next=', self.client.get(url).get_data(as_text=True))
+            key = self.key()
+            body = self.client.get(url).get_data(as_text=True)
+            self.assertIn('"source": "%s", "url": "/text/phrase/ai"' % source, body)
+            self.assertIn('Google Gemini', body)
+            self.assertNotIn('own-key', body)
+            db.session.delete(key)
+            db.session.commit()
 
 
 if __name__ == '__main__':

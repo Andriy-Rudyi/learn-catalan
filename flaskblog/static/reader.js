@@ -207,21 +207,22 @@
     });
   }
 
-  // The words next to a click, within its paragraph or speech.
-  function context(list, index) {
+  // The words next to a click (or to index..last), within its paragraph or speech.
+  function context(list, index, last) {
     function place(span) {
       var node = span.closest('.play-lines, [data-words]');
       return node && node.parentNode.closest('.play-lines') || node;
     }
     var here = place(list[index]);
-    function side(step) {
+    function side(edge, step) {
       var found = [];
-      for (var i = index + step; list[i] && found.length < CONTEXT && place(list[i]) === here; i += step) {
+      for (var i = edge + step; list[i] && found.length < CONTEXT && place(list[i]) === here; i += step) {
         found.push(list[i].textContent);
       }
       return found;
     }
-    return { before: side(-1).reverse().join(' '), after: side(1).join(' ') };
+    return { before: side(index, -1).reverse().join(' '),
+             after: side(last === undefined ? index : last, 1).join(' ') };
   }
 
   // Words from..to (both included), by mouse, touch or Shift and the arrows.
@@ -238,10 +239,12 @@
       message(S.phraseTooLong, 'text-muted');
       return;
     }
-    ask(config.phraseUrl + '?q=' + encodeURIComponent(text), showPhrase);
+    ask(config.phraseUrl + '?q=' + encodeURIComponent(text), function (data) {
+      showPhrase(data, context(list, from, to));
+    });
   }
 
-  function showPhrase(data) {
+  function showPhrase(data, near) {
     els.body.textContent = '';
     els.body.appendChild(head(data.text, 'reader-panel-word is-long'));
     if (data.translation) {
@@ -250,9 +253,63 @@
     } else if (!data.phrases.length) {
       els.body.appendChild(el('p', 'text-muted mb-0', S.phraseNothing));
     }
+    if (config.ai && data.method === 'words') { els.body.appendChild(aiBox(data, near)); }
     if (!data.phrases.length) { return; }
     if (data.method !== 'dictionary') { els.body.appendChild(heading(S.phrases)); }
     data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase)); });
+  }
+
+  // A real translation instead of word by word, with the visitor's own AI key:
+  // asked for only when the button is pressed.
+  function aiBox(data, near) {
+    var ai = config.ai;
+    var box = el('div', 'reader-ai');
+    if (!ai.url) {
+      box.appendChild(link(ai.link, ai.linkText));
+      return box;
+    }
+    function done(found) {
+      box.textContent = '';
+      box.appendChild(el('div', 'reader-phrase-translation', found.translation));
+      box.appendChild(el('div', 'reader-reading-form', S.aiBy.replace('{name}', found.name)));
+    }
+    if (data.ai) {
+      done(data.ai);
+      return box;
+    }
+    var button = el('button', 'btn btn-sm btn-outline-info', S.aiAsk);
+    button.type = 'button';
+    var note = el('div', 'reader-reading-form', ai.note);
+    button.addEventListener('click', function () {
+      button.disabled = true;
+      button.textContent = S.aiWait;
+      fetch(ai.url, {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ text: data.text, before: near.before, after: near.after, source: ai.source })
+      })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; });
+        })
+        .then(function (found) {
+          if (found.translation) {
+            data.ai = found;
+            done(found);
+            return;
+          }
+          failed(found.error);
+        })
+        .catch(function () { failed(); });
+    });
+    function failed(error) {
+      button.disabled = false;
+      button.textContent = S.aiAsk;
+      note.className = 'small text-danger';
+      note.textContent = error || S.aiError;
+    }
+    box.appendChild(button);
+    box.appendChild(note);
+    return box;
   }
 
   // The words the browser's own selection touches, or null.

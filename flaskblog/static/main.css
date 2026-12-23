@@ -2845,6 +2845,10 @@ button.course-chip:hover {
   font-size: 1.1rem;
 }
 
+.reader-ai {
+  margin-top: .75rem;
+}
+
 .reader-phrases {
   margin-bottom: .9rem;
   padding: .1rem .75rem .25rem;

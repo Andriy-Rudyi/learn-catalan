@@ -489,11 +489,12 @@ def phrase_panel(slug):
 
 
 def _panel_config(site, mode=None):
-    from flaskblog.reader.routes import panel_strings
+    from flaskblog.reader.routes import ai_translation, panel_strings
     strings = panel_strings()
     strings['nothing'] = _('Цього слова в словнику поки немає.')
     config = {'wordUrl': url_for('langsites.word_panel', slug=site.slug),
-              'phraseUrl': url_for('langsites.phrase_panel', slug=site.slug), 'loggedIn': False,
+              'phraseUrl': url_for('langsites.phrase_panel', slug=site.slug),
+              'ai': ai_translation(site.code), 'loggedIn': False,
               'strings': strings, 'synonyms': False, 'speechLang': site.code,
               'store': 'langwave:{}:text:v1'.format(site.code)}
     if mode:

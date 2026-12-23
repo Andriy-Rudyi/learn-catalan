@@ -1,4 +1,5 @@
-"""/account/ai-keys: someone's own API keys for reading photos of notes.
+"""/account/ai-keys: someone's own API keys, for reading photos of notes and
+translating selections (reader/ai.py).
 
 A key is tried with a tiny request before it is kept, so that a mistyped one
 is caught at once. The number of tries is limited (CHECKS_PER_HOUR), so that
@@ -49,7 +50,7 @@ def problem_text(reason, key):
     if reason == 'credit':
         return _('На вашому ключі {name} закінчився ліміт або кошти.', name=name)
     if reason == 'model':
-        return _('Модель {model} ({name}) не змогла прочитати фото: перевірте її назву і чи приймає вона зображення.',
+        return _('Модель {model} ({name}) не впоралася: перевірте її назву і чи приймає вона зображення (для фото).',
                  model=key.model, name=name)
     return _('{name} зараз не відповідає.', name=name)
 
