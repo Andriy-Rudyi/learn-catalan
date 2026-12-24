@@ -664,7 +664,7 @@ class SectionTests(AppTestCase):
 
         for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
             for number, item in enumerate(content_of('es')[part], 1):
-                if item.get('level') in ('A1', 'A2', 'B1') or part in ('phonetics', 'course'):
+                if item.get('level') in ('A1', 'A2', 'B1', 'B2') or part in ('phonetics', 'course'):
                     self.assertIn('en', item, item['title'])
                 if 'en' not in item:
                     continue
