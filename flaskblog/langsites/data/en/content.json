@@ -182045,50 +182045,23 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "be brought up",
-      "note": "виховують",
-      "marks": [
-       [
-        "span",
-        2,
-        25
-       ]
-      ]
+      "note": "виховують"
      },
      {
       "text": "move out",
-      "note": "виїхав з дому",
-      "marks": [
-       [
-        "point",
-        32
-       ]
-      ]
+      "note": "виїхав з дому"
      },
      {
       "text": "settle down",
-      "note": "осів",
-      "marks": [
-       [
-        "span",
-        40,
-        70
-       ]
-      ]
+      "note": "осів"
      },
      {
       "text": "look back on",
-      "note": "озирається",
-      "marks": [
-       [
-        "span",
-        75,
-        95
-       ]
-      ]
+      "note": "озирається"
      }
     ],
     "caption": "Життя за фразовими дієсловами."
@@ -189612,7 +189585,7 @@
    "level": "B2",
    "summary": "Cells, rows, formulas.",
    "paragraphs": [
-    "Рядки мають числа, стовпці літери, клітинка адресу: B4. Формула рахує сама, і якщо змінити одне число, зміниться все."
+    "Рядки мають числа, стовпці літери, клітинка адресу: B4. Формула починається знаком = і рахує сама, і якщо змінити одне число, зміниться все."
    ],
    "table": {
     "head": [
@@ -189765,18 +189738,22 @@
      {
       "pieces": [
        [
-        "",
-        "починає",
-        true
-       ],
-       [
         "SUM",
-        "функція"
+        "функція",
+        true
        ],
        [
         "(A1:A5)",
         "звідки й доки",
         true
+       ],
+       [
+        "=",
+        ""
+       ],
+       [
+        "25",
+        "сума"
        ]
       ]
      }
@@ -192043,57 +192020,27 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "1G",
-      "note": "голос, 1980-ті",
-      "marks": [
-       [
-        "point",
-        8
-       ]
-      ]
+      "note": "голос, 1980-ті"
      },
      {
       "text": "2G",
-      "note": "повідомлення, 1990-ті",
-      "marks": [
-       [
-        "point",
-        28
-       ]
-      ]
+      "note": "повідомлення, 1990-ті"
      },
      {
       "text": "3G",
-      "note": "інтернет, 2000-ні",
-      "marks": [
-       [
-        "point",
-        50
-       ]
-      ]
+      "note": "інтернет, 2000-ні"
      },
      {
       "text": "4G",
-      "note": "відео, 2010-ті",
-      "marks": [
-       [
-        "point",
-        72
-       ]
-      ]
+      "note": "відео, 2010-ті"
      },
      {
       "text": "5G",
-      "note": "машини й речі, 2020-ті",
-      "marks": [
-       [
-        "point",
-        94
-       ]
-      ]
+      "note": "машини й речі, 2020-ті"
      }
     ],
     "caption": "Покоління."
@@ -231375,47 +231322,23 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "Taylor",
-      "note": "1911",
-      "marks": [
-       [
-        "point",
-        10
-       ]
-      ]
+      "note": "1911"
      },
      {
       "text": "Mayo",
-      "note": "1930-ті",
-      "marks": [
-       [
-        "point",
-        30
-       ]
-      ]
+      "note": "1930-ті"
      },
      {
       "text": "Drucker",
-      "note": "1954",
-      "marks": [
-       [
-        "point",
-        55
-       ]
-      ]
+      "note": "1954"
      },
      {
       "text": "Porter",
-      "note": "1980",
-      "marks": [
-       [
-        "point",
-        80
-       ]
-      ]
+      "note": "1980"
      }
     ],
     "caption": "Сто років ідей."
@@ -232016,65 +231939,35 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "scale",
     "items": [
      {
       "text": "innovators",
       "note": "перші",
-      "marks": [
-       [
-        "span",
-        0,
-        5
-       ]
-      ]
+      "percent": 3
      },
      {
       "text": "early adopters",
       "note": "допитливі",
-      "marks": [
-       [
-        "span",
-        5,
-        18
-       ]
-      ]
+      "percent": 14
      },
      {
       "text": "early majority",
       "note": "обачні",
-      "marks": [
-       [
-        "span",
-        18,
-        50
-       ]
-      ]
+      "percent": 34
      },
      {
       "text": "late majority",
       "note": "пізні",
-      "marks": [
-       [
-        "span",
-        50,
-        84
-       ]
-      ]
+      "percent": 34
      },
      {
       "text": "laggards",
       "note": "останні",
-      "marks": [
-       [
-        "span",
-        84,
-        100
-       ]
-      ]
+      "percent": 16
      }
     ],
-    "caption": "Хто коли купує."
+    "caption": "Скільки з кожних ста покупців."
    },
    "more": [
     {
@@ -238637,38 +238530,19 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "buy at 98",
-      "note": "купили",
-      "marks": [
-       [
-        "point",
-        5
-       ]
-      ]
+      "note": "купили"
      },
      {
       "text": "hold",
-      "note": "чекаємо три місяці",
-      "marks": [
-       [
-        "span",
-        8,
-        88
-       ]
-      ]
+      "note": "чекаємо три місяці"
      },
      {
       "text": "redeem at 100",
-      "note": "погасили",
-      "marks": [
-       [
-        "point",
-        95
-       ]
-      ]
+      "note": "погасили"
      }
     ],
     "caption": "Життя векселя."
@@ -239919,49 +239793,19 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "buy: -1,000",
-      "note": "купили",
-      "marks": [
-       [
-        "point",
-        3
-       ]
-      ]
+      "note": "купили"
      },
      {
       "text": "coupon every year",
-      "note": "щорічний відсоток",
-      "marks": [
-       [
-        "point",
-        22
-       ],
-       [
-        "point",
-        41
-       ],
-       [
-        "point",
-        60
-       ],
-       [
-        "point",
-        79
-       ]
-      ]
+      "note": "щорічний відсоток"
      },
      {
       "text": "maturity: +1,000",
-      "note": "повернули",
-      "marks": [
-       [
-        "point",
-        97
-       ]
-      ]
+      "note": "повернули"
      }
     ],
     "caption": "П'ятирічна облігація."
@@ -241203,47 +241047,27 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "scale",
     "items": [
      {
       "text": "today: 100",
       "note": "зараз",
-      "marks": [
-       [
-        "point",
-        3
-       ]
-      ]
+      "percent": 100
      },
      {
       "text": "in 1 year: 91",
       "note": "за рік",
-      "marks": [
-       [
-        "point",
-        25
-       ]
-      ]
+      "percent": 91
      },
      {
       "text": "in 5 years: 62",
       "note": "за п'ять",
-      "marks": [
-       [
-        "point",
-        60
-       ]
-      ]
+      "percent": 62
      },
      {
       "text": "in 10 years: 39",
       "note": "за десять",
-      "marks": [
-       [
-        "point",
-        95
-       ]
-      ]
+      "percent": 39
      }
     ],
     "caption": "Скільки сьогодні варті майбутні 100 (ставка 10%)."
@@ -242920,50 +242744,23 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "handover",
-      "note": "передали зміну",
-      "marks": [
-       [
-        "point",
-        3
-       ]
-      ]
+      "note": "передали зміну"
      },
      {
       "text": "rounds",
-      "note": "обхід",
-      "marks": [
-       [
-        "span",
-        8,
-        25
-       ]
-      ]
+      "note": "обхід"
      },
      {
       "text": "clinic",
-      "note": "прийом, папери",
-      "marks": [
-       [
-        "span",
-        30,
-        65
-       ]
-      ]
+      "note": "прийом, папери"
      },
      {
       "text": "on call",
-      "note": "чергування",
-      "marks": [
-       [
-        "span",
-        70,
-        98
-       ]
-      ]
+      "note": "чергування"
      }
     ],
     "caption": "Доба резидента."
@@ -243587,50 +243384,23 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "college",
-      "note": "коледж, 4 роки",
-      "marks": [
-       [
-        "span",
-        0,
-        28
-       ]
-      ]
+      "note": "коледж, 4 роки"
      },
      {
       "text": "medical school",
-      "note": "медична школа, 4 роки",
-      "marks": [
-       [
-        "span",
-        30,
-        58
-       ]
-      ]
+      "note": "медична школа, 4 роки"
      },
      {
       "text": "residency",
-      "note": "резидентура, 3-7 років",
-      "marks": [
-       [
-        "span",
-        60,
-        92
-       ]
-      ]
+      "note": "резидентура, 3-7 років"
      },
      {
       "text": "practice",
-      "note": "самостійна робота",
-      "marks": [
-       [
-        "point",
-        97
-       ]
-      ]
+      "note": "самостійна робота"
      }
     ],
     "caption": "Шлях лікаря у США."
@@ -244040,47 +243810,23 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "smile",
-      "note": "усмішка",
-      "marks": [
-       [
-        "point",
-        8
-       ]
-      ]
+      "note": "усмішка"
      },
      {
       "text": "sits",
-      "note": "сидить",
-      "marks": [
-       [
-        "point",
-        30
-       ]
-      ]
+      "note": "сидить"
      },
      {
       "text": "first steps",
-      "note": "перші кроки",
-      "marks": [
-       [
-        "point",
-        58
-       ]
-      ]
+      "note": "перші кроки"
      },
      {
       "text": "two-word phrases",
-      "note": "«ще сік»",
-      "marks": [
-       [
-        "point",
-        92
-       ]
-      ]
+      "note": "«ще сік»"
      }
     ],
     "caption": "Перші кроки (у кожного по-своєму)."
@@ -244744,38 +244490,19 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "period",
-      "note": "місячні",
-      "marks": [
-       [
-        "span",
-        0,
-        18
-       ]
-      ]
+      "note": "місячні"
      },
      {
       "text": "ovulation",
-      "note": "овуляція",
-      "marks": [
-       [
-        "point",
-        50
-       ]
-      ]
+      "note": "овуляція"
      },
      {
       "text": "next period",
-      "note": "нові місячні",
-      "marks": [
-       [
-        "point",
-        98
-       ]
-      ]
+      "note": "нові місячні"
      }
     ],
     "caption": "Цикл (у середньому 28 днів)."
@@ -252125,51 +251852,23 @@
     }
    ],
    "picture": {
-    "type": "timeline",
+    "type": "steps",
     "items": [
      {
       "text": "introduction",
-      "note": "мало продажів, багато реклами",
-      "marks": [
-       [
-        "span",
-        0,
-        15
-       ]
-      ]
+      "note": "мало продажів, багато реклами"
      },
      {
       "text": "growth",
-      "note": "з'являються конкуренти",
-      "marks": [
-       [
-        "span",
-        16,
-        40
-       ]
-      ]
+      "note": "з'являються конкуренти"
      },
      {
       "text": "maturity",
-      "note": "найбільше продажів",
-      "marks": [
-       [
-        "span",
-        41,
-        75
-       ]
-      ]
+      "note": "найбільше продажів"
      },
      {
       "text": "decline",
-      "note": "спад",
-      "marks": [
-       [
-        "span",
-        76,
-        100
-       ]
-      ]
+      "note": "спад"
      }
     ],
     "caption": "Крива життя."
