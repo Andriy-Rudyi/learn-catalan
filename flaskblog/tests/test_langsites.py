@@ -172,6 +172,8 @@ class SectionTests(AppTestCase):
             if table:
                 self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, item['title'])
             self.check_exercises(item)
+            self.assertGreaterEqual(len(item['exercises']), 3, item['title'])
+            self.assertGreaterEqual(sum(len(block['items']) for block in item['exercises']), 15, item['title'])
             questions = [(block['instruction'], task['q']) for block in item.get('exercises', ()) for task in block['items']]
             self.assertEqual(len(questions), len(set(questions)), item['title'])
             examples = [example[0] for example in item.get('examples', ())]

@@ -1108,7 +1108,8 @@ look (same templates' markup and CSS classes, the same word panel,
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish
   grammar has them in every lesson: 492 lessons from A1 to C2, in
-  Ukrainian, one topic to a lesson.
+  Ukrainian, one topic to a lesson, each with at least three different
+  exercises and 15 questions (about 20 as a rule).
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
