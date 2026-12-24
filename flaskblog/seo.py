@@ -33,6 +33,7 @@ INDEXABLE = {
     'main.home',
     'main.faq',
     'main.privacy',
+    'main.terms',
     'main.conjugator',
     'grammar.index',
     'grammar.unit',
@@ -207,6 +208,7 @@ def _sitemap_paths():
     if features.enabled('faq'):
         yield url_for('main.faq'), []
     yield url_for('main.privacy'), []
+    yield url_for('main.terms'), []
     yield url_for('api_docs.developers'), []
     if features.enabled('translator'):
         yield url_for('translator.index'), []

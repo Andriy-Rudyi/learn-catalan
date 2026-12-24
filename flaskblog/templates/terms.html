@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block meta_description %}{{ _('Умови користування Learn Catalan: акаунт, що можна і чого не можна, чий контент, API, функції ШІ, гарантії.') }}{% endblock %}
+{% block content %}
+<article class="faq terms">
+  <header class="faq-head">
+    <h1>{{ _('Умови користування') }}</h1>
+    <p class="faq-lead">{{ _('Оновлено: {date}', date=updated) }}</p>
+  </header>
+  {% for key, title, body in sections %}
+    <section class="faq-section" id="{{ key }}">
+      <h2 class="faq-section-title">{{ title }}</h2>
+      <div class="faq-answer">{{ body | safe }}</div>
+    </section>
+  {% endfor %}
+</article>
+{% endblock content %}

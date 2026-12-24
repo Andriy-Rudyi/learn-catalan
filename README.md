@@ -1638,6 +1638,16 @@ pointing at it): the visitor has just proved both accounts theirs. Otherwise
 the answer is that it belongs to another account. Usernames cannot contain
 "@" (they are public).
 
+**Terms of use** (`/terms`, `flaskblog/main/terms.py`, the same five
+languages; linked from the footer, and agreed to by signing up or by a first
+login with Google or Telegram, as the notes there say). The account from 14,
+what is not allowed (bulk copying around the API or past its limit, automatic
+accounts, abuse), that the site's own material is all rights reserved while
+data from open sources keeps its licence, the licence people give for their
+suggestions, translations and comments, the API, AI features on one's own key,
+no guarantees, Spanish law. Keep them true to the code, and change `UPDATED`
+with them.
+
 **Privacy policy and deleting an account** (`/privacy`,
 `flaskblog/main/privacy.py`, in Ukrainian, English, Spanish, French and
 Catalan; linked from the footer, the sign-up form and the account page). It

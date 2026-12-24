@@ -34,6 +34,7 @@
     {{ google_login(google) }}
     {% if google and telegram %}<div class="auth-gap" data-google-or></div>{% endif %}
     {{ telegram_login(telegram, _('Увійти через Telegram')) }}
+    <p class="small text-muted mt-2 mb-0">{{ _('Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.', terms='<a href="' ~ url_for('main.terms') ~ '">' ~ _('умовами користування') ~ '</a>', privacy='<a href="' ~ url_for('main.privacy') ~ '">' ~ _('політикою приватності') ~ '</a>') | safe }}</p>
     {% endif %}
   </div>
   <p class="auth-switch">
