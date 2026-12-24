@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, clue, newSeed, seeded,
+  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, clue, seeded,
 } from '../dist/logic.js';
 import { LEARNED } from '../dist/languages.js';
-import { LEARNED_NAMES, STRINGS } from '../dist/strings.js';
-import { readDuel, writeDuel } from '../dist/duel_link.js';
+import { LEARNED_NAMES, gameTitle, pageLanguage } from '../dist/names.js';
+import { STRINGS } from '../dist/strings.js';
+import { newSeed, readDuel, writeDuel } from '../dist/duel_link.js';
 import { LEARNED as KEPT, clean, dayNumber, merge, streak } from '../tgcloud/lib/progress.js';
 import { CODES, TEXTS, textsFor } from '../tgcloud/lib/texts.js';
 
@@ -78,11 +79,20 @@ test('every noun has one of the articles of its language', () => {
   }
 });
 
+test('games are called by their name in every language', () => {
+  assert.equal(gameTitle('uk', 'de', 'gender'), 'Der, die чи das?');
+  assert.equal(gameTitle('es', 'ca', 'gender'), '¿El o la?');
+  for (const language of Object.keys(STRINGS)) assert.ok(gameTitle(language, 'en', 'verbs') && gameTitle(language, 'uk', 'order'));
+  assert.deepEqual(['ru', 'ca-ES', 'de', undefined].map(pageLanguage), ['uk', 'ca', 'en', 'en']);
+});
+
 test('a duel goes to a friend in a link', () => {
   const duel = { code: 'de', game: 'gender', level: 2, seed: newSeed(), score: 17 };
   const link = writeDuel(duel);
   assert.match(link, /^[\w-]{1,64}$/); // what Telegram takes after ?start=
-  assert.deepEqual(readDuel(link), { code: 'de', game: 'gender', level: 2, seed: duel.seed, rival: 17 });
+  assert.deepEqual(readDuel(link), { code: 'de', game: 'gender', level: 2, seed: duel.seed, rival: 17, group: null });
+  const group = writeDuel({ ...duel, score: undefined });
+  assert.deepEqual(readDuel(group), { code: 'de', game: 'gender', level: 2, seed: duel.seed, rival: null, group });
   for (const wrong of [null, '', 'hello', 'en-gender1-abcdef-1', 'es-verbs1-abcdef-1', 'de-gender4-abcdef-1',
     'de-gender1-abcdef-1<b>', 'xx-order1-abcdef-1', 'de-gender1-abc-1']) assert.equal(readDuel(wrong), null, wrong);
 });

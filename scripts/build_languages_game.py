@@ -223,8 +223,9 @@ def build(target=os.path.join(GAME, 'dist')):
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(os.path.join(GAME, 'app'), target)
     # The page and the server put two copies of a player's progress together,
-    # and read the link of a duel, with the same code.
-    shutil.copy(os.path.join(GAME, 'tgcloud', 'lib', 'progress.js'), target)
+    # read the link of a duel and name the games with the same code.
+    for name in ('progress.js', 'names.js'):
+        shutil.copy(os.path.join(GAME, 'tgcloud', 'lib', name), target)
     shutil.copy(os.path.join(GAME, 'tgcloud', 'lib', 'duel.js'), os.path.join(target, 'duel_link.js'))
     os.makedirs(os.path.join(target, 'data'))
     data = collect()

@@ -2,7 +2,7 @@
 // counts when the first full try is right.
 import { challengeButton, verdict } from './duel.js';
 import { mixed, seeded, splitSentence } from './logic.js';
-import { buzz, el, show, t, top } from './page.js';
+import { buzz, el, show, t, titleOf, top } from './page.js';
 import { finish } from './store.js';
 
 const ROUND = 5;
@@ -18,16 +18,16 @@ export function order(data, round, home, again) {
     const record = finish(code, 'order', round.level, score);
     buzz('success');
     show([
-      top(t('order'), home),
+      top(titleOf(code, 'order'), home),
       el('section', { class: 'answer' },
         record && el('p', { class: 'note' }, t('newBest')),
         el('p', { class: 'score' }, `${score}/${ROUND}`),
         el('p', {}, t('orderDone', { n: score })),
-        verdict(score, round.rival),
+        verdict(score, round),
         el('div', { class: 'actions' },
           el('button', { class: 'main', onclick: again }, t('again')),
           el('button', { onclick: home }, t('home')),
-          challengeButton({ code, game: 'order', title: t('order'), round, score }))),
+          challengeButton({ code, game: 'order', title: titleOf(code, 'order'), round, score }))),
       el('ul', { class: 'words' }, ...sentences.map((sentence) => el('li', {},
         el('b', { lang: code }, sentence.text), sentence.translation && el('span', {}, sentence.translation)))),
     ]);
@@ -68,7 +68,7 @@ export function order(data, round, home, again) {
       }, tiles[i]);
       const more = number + 1 < ROUND ? () => play(number + 1) : over;
       show([
-        top(t('order'), home, el('div', { class: 'state' }, el('span', {}, `${number + 1}/${ROUND}`))),
+        top(titleOf(code, 'order'), home, el('div', { class: 'state' }, el('span', {}, `${number + 1}/${ROUND}`))),
         el('p', { class: 'note' }, t('orderTask')),
         translation && el('p', { class: 'translation' }, translation),
         el('div', { class: 'sentence', lang: code },
