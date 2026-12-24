@@ -1140,11 +1140,12 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, then one lesson for each part (reading,
   listening, the short message, the e-mail, the three parts of speaking),
   with tips, phrases and examples written for this site.
-  English grammar goes from A1 to C1 (148 lessons: 24 A1, 38 A2, 38 B1, 31 B2
-  and 17 C1, one topic to a lesson; a lesson on two topics, such as "Past
-  Simple or Present Perfect", only compares them), in Ukrainian with `ca` and
-  `es` blocks that point out the mistakes to watch for from each language.
-  Every lesson has one to three exercises, the same in the three languages but
+  English grammar goes from A1 to C1 (307 lessons: 28 A1, 61 A2, 81 B1, 86 B2
+  and 51 C1, one topic to a lesson; a lesson on two topics, such as "Past
+  Simple or Present Perfect", only compares them), in Ukrainian; 148 of them
+  also have `ca` and `es` blocks that point out the mistakes to watch for from
+  each language, the other 159 wait for their translations.
+  Every lesson has one to three exercises, the same in every language but
   for their instructions. Every lesson is also explained in detail, with a
   picture and the usual mistakes of Ukrainian speakers, in Ukrainian only for
   now. The texts, examples and exercises are written for this site.
