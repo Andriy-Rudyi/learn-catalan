@@ -121,7 +121,7 @@ class AudiobookTextTests(AppTestCase):
             self.assertTrue(catalan['pieces'][0].startswith('Capítol'))
         with mock.patch.object(audiobooks, 'TIMINGS', '/nonexistent'):  # not made yet: the text alone
             self.assertEqual([], self.client.get('/reading/othello/listen/1.json').get_json()['sentences'])
-        self.assertEqual(404, self.client.get('/ukrainian/reading/martin-eden/listen/2.json').status_code)
+        self.assertEqual(404, self.client.get('/ukrainian/reading/martin-eden/listen/46.json').status_code)
         self.assertEqual(404, self.client.get('/german/reading/martin-eden/listen/1.json').status_code)
 
     def test_page_links_text_and_relay(self):

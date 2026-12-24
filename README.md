@@ -1108,7 +1108,8 @@ look (same templates' markup and CSS classes, the same word panel,
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish
   grammar has them in every lesson: 492 lessons from A1 to C2, in
-  Ukrainian, one topic to a lesson.
+  Ukrainian, one topic to a lesson, each with at least three different
+  exercises and 15 questions (about 20 as a rule).
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
@@ -1209,8 +1210,8 @@ look (same templates' markup and CSS classes, the same word panel,
   (the original, 46 chapters) and *Othello* (15 scenes: the Moby
   Shakespeare text, public domain, in Jon Bosak's XML from the NLTK corpus,
   imported with `flask langsites import-play <xml> en othello ...`).
-  Ukrainian, Spanish, French and German have the first chapter of
-  *Martin Eden*, translated for this site from the English original,
+  Ukrainian has chapters 1 to 5 of *Martin Eden*, Spanish, French and
+  German the first one, translated for this site from the English original,
   paragraph for paragraph; dialogue is in quotation marks, as in the
   Catalan translation. The other chapters will follow.
 - **Translator**: not yet.
