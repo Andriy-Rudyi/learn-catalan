@@ -342,16 +342,26 @@
     });
   }
 
-  // The sentences of the book words from..to are in: {rows: [{here, text}],
-  // all: whether (nearly) all their words are selected}, or null.
+  // The chapter in the other language: asked for as soon as something is being
+  // selected, so that it is here when the selection rests.
   var chapter = null;
-  function bookSentences(from, to) {
+  function loadChapter() {
     if (!config.book) { return Promise.resolve(null); }
     chapter = chapter || fetch(config.book.url, { credentials: 'same-origin' }).then(function (response) {
       if (!response.ok) { throw new Error(String(response.status)); }
       return response.json();
+    }).catch(function () {
+      chapter = null;
+      return null;
     });
-    return chapter.then(function (paragraphs) {
+    return chapter;
+  }
+
+  // The sentences of the book words from..to are in: {rows: [{here, text}],
+  // all: whether (nearly) all their words are selected}, or null.
+  function bookSentences(from, to) {
+    return loadChapter().then(function (paragraphs) {
+      if (!paragraphs) { return null; }
       var list = Array.prototype.map.call(words(), function (span) { return span.textContent; });
       var rows = [];
       var count = 0;
@@ -368,9 +378,6 @@
       });
       if (!rows.length || !rows.every(function (row) { return row.text; })) { return null; }
       return { rows: rows, all: (to - from + 1) / count >= 0.85 };
-    }).catch(function () {
-      chapter = null;
-      return null;
     });
   }
 
@@ -518,7 +525,10 @@
     document.addEventListener('mousedown', function () { pressed = true; });
     document.addEventListener('mouseup', function () { pressed = false; later(10); });
     // Touch: the handles send no other event; wait until they rest.
-    document.addEventListener('selectionchange', function () { later(600); });
+    document.addEventListener('selectionchange', function () {
+      if (!window.getSelection().isCollapsed) { loadChapter(); }
+      later(600);
+    });
   }
 
   // -- one word ------------------------------------------------------------------------------
