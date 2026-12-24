@@ -526,20 +526,46 @@ class SectionTests(AppTestCase):
         self.assertIn("que j&#39;écrive", page)
 
     def test_english_grammar_from_a1_to_c1(self):
-        """Every English grammar lesson, A1 to C1, is explained in Ukrainian,
-        Catalan and Spanish with the same examples and exercises."""
+        """Every English grammar lesson, A1 to C1, is explained in Ukrainian;
+        the translated ones in Catalan and Spanish too, with the same examples
+        and exercises. The newer lessons wait for their translations."""
         from flaskblog.langsites import content
+        from markupsafe import escape
         from flaskblog.tests.test_i18n import cyrillic_snippets
         raw = content_of('en')['grammar']
         levels = [item['level'] for item in raw]
         self.assertEqual(sorted(levels), levels)
         self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1'}, set(levels))
+        waiting = [item for item in raw if not ('ca' in item and 'es' in item)]
+        self.assertGreaterEqual(len(raw) - len(waiting), 148)
+        for item in waiting:  # both translations or none
+            self.assertFalse('ca' in item or 'es' in item, item['title'])
         for lang in (None, 'ca', 'es'):  # one topic, one lesson
-            titles = [(item[lang] if lang else item)['title'] for item in raw]
+            titles = [(item[lang] if lang else item)['title'] for item in raw if not lang or item not in waiting]
             self.assertEqual(len(titles), len(set(titles)))
+
+        def without_waiting(page):
+            """*page* less the names of the lessons not translated yet, shown
+            in Ukrainian in the list and in the links to the lesson before
+            and after."""
+            for item in waiting:
+                for text in (item['title'], item['summary']):
+                    page = page.replace(str(escape(text)), '')
+            return page
+
         shown = {lang: content.load('en', lang)['grammar'] for lang in ('uk', 'ca', 'es')}
         for n in range(len(raw)):
             name = raw[n]['title']
+            if raw[n] in waiting:
+                self.assertGreaterEqual(len(raw[n]['examples']), 4, name)
+                self.check_exercises(raw[n])
+                for table in [raw[n].get('table')] + [part.get('table') for part in raw[n]['more']]:
+                    if table:
+                        self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, name)
+                url = '/english/grammar/{}?lang='.format(n + 1)
+                self.assertEqual(200, self.client.get(url + 'uk').status_code, name)
+                self.assertIn('encara no està disponible', self.client.get(url + 'ca').get_data(as_text=True), name)
+                continue
             versions = [shown[lang][n] for lang in ('uk', 'ca', 'es')]
             self.assertEqual(['uk', 'ca', 'es'], [item['explained_in'] for item in versions], name)
             self.assertEqual(1, len({tuple(pair[0] for pair in item['examples']) for item in versions}), name)
@@ -562,13 +588,13 @@ class SectionTests(AppTestCase):
                 response = self.client.get(url)
                 self.assertEqual(200, response.status_code, url)
                 body = response.get_data(as_text=True)
-                self.assertEqual([], cyrillic_snippets(body), url)
+                self.assertEqual([], cyrillic_snippets(without_waiting(body)), url)
                 if note:  # French visitors read Spanish; English is the section's own language
                     self.assertIn(note, body, url)
         for lang, title in (('ca', 'Els possessius i &#39;s'), ('es', 'Los posesivos y &#39;s')):
             listing = self.client.get('/english/grammar?lang=' + lang).get_data(as_text=True)
             self.assertIn(title, listing)
-            self.assertEqual([], cyrillic_snippets(listing), lang)
+            self.assertEqual([], cyrillic_snippets(without_waiting(listing)), lang)
         listing = self.client.get('/english/grammar?lang=uk').get_data(as_text=True)
         self.assertIn('Present Perfect чи Past Simple', listing)
         lesson = self.client.get('/english/grammar/{}?lang=uk'.format(levels.index('B1') + 1)).get_data(as_text=True)
