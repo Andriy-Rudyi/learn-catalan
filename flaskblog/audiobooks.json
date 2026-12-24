@@ -874,6 +874,26 @@
      "file": "uk-martin-eden-01.mp3",
      "seconds": 1648,
      "bytes": 8239282
+    },
+    {
+     "file": "uk-martin-eden-02.mp3",
+     "seconds": 1440,
+     "bytes": 7200653
+    },
+    {
+     "file": "uk-martin-eden-03.mp3",
+     "seconds": 1044,
+     "bytes": 5220179
+    },
+    {
+     "file": "uk-martin-eden-04.mp3",
+     "seconds": 722,
+     "bytes": 3608424
+    },
+    {
+     "file": "uk-martin-eden-05.mp3",
+     "seconds": 854,
+     "bytes": 4270106
     }
    ]
   }
