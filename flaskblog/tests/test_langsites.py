@@ -998,12 +998,13 @@ class ReadingTests(AppTestCase):
         for code, first_words in (('uk', 'Перший відімкнув'), ('es', 'El uno abrió'),
                                   ('fr', 'Le premier ouvrit'), ('de', 'Der eine schloss')):
             work = reading.work(code, 'martin-eden')
-            self.assertEqual(1, len(work['files']), code)
-            chapter = reading.part(work, 1)
-            self.assertEqual(54, len(chapter['paragraphs']), code)  # paragraph for paragraph
-            self.assertTrue(chapter['paragraphs'][0].startswith(first_words), code)
-            self.assertNotIn('—', ''.join(chapter['paragraphs']), code)
-            self.assertNotIn('–', ''.join(chapter['paragraphs']), code)
+            self.assertEqual({'uk': 5}.get(code, 1), len(work['files']), code)
+            self.assertTrue(reading.part(work, 1)['paragraphs'][0].startswith(first_words), code)
+            for number in range(1, len(work['files']) + 1):
+                paragraphs = reading.part(work, number)['paragraphs']
+                original = reading.part(works['martin-eden'], number)['paragraphs']
+                self.assertEqual(len(original), len(paragraphs), (code, number))  # paragraph for paragraph
+                self.assertNotRegex(''.join(paragraphs), '[—–"]', (code, number))
 
     def test_pages_look_like_the_catalan_reading(self):
         library = self.client.get('/english/reading').get_data(as_text=True)

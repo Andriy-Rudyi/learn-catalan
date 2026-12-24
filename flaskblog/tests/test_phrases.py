@@ -219,7 +219,8 @@ class NeuralModelTests(AppTestCase):
     def test_book_in_another_language(self):
         """A novel's sentences, from its translation or its English original."""
         for url, other, original in (('/reading/martin-eden/1?lang=uk', 'uk', False),
-                                     ('/reading/martin-eden/2?lang=uk', 'en', True),
+                                     ('/reading/martin-eden/5?lang=uk', 'uk', False),
+                                     ('/reading/martin-eden/46?lang=uk', 'en', True),
                                      ('/reading/martin-eden/2?lang=en', 'en', False),
                                      ('/spanish/reading/martin-eden/1?lang=uk', 'uk', False),
                                      ('/english/reading/martin-eden/2?lang=ca', 'ca', False)):
@@ -228,9 +229,9 @@ class NeuralModelTests(AppTestCase):
             self.assertEqual(original, book['original'], url)
             self.assertTrue(book['url'].endswith('/%s.json' % other), url)
             self.assertEqual(page.count('<p data-words>'), len(self.client.get(book['url']).get_json()), url)
-        page = self.client.get('/english/reading/martin-eden/2?lang=uk').get_data(as_text=True)
+        page = self.client.get('/english/reading/martin-eden/46?lang=uk').get_data(as_text=True)
         self.assertIn('"book": null', page)            # neither Ukrainian nor another English
-        for url in ('/reading/beside/ca/othello/1/en.json', '/reading/beside/ca/martin-eden/2/uk.json',
+        for url in ('/reading/beside/ca/othello/1/en.json', '/reading/beside/ca/martin-eden/46/uk.json',
                     '/reading/beside/xx/martin-eden/1/uk.json', '/reading/beside/ca/martin-eden/99/en.json'):
             self.assertEqual(404, self.client.get(url).status_code, url)
 
@@ -248,7 +249,7 @@ class NeuralModelTests(AppTestCase):
     def test_without_the_translator_only_a_translation_helps(self):
         self.app.config['TRANSLATOR'] = False
         self.assertNotIn('"book": null', self.client.get('/reading/martin-eden/1?lang=uk').get_data(as_text=True))
-        self.assertIn('"book": null', self.client.get('/reading/martin-eden/2?lang=uk').get_data(as_text=True))
+        self.assertIn('"book": null', self.client.get('/reading/martin-eden/46?lang=uk').get_data(as_text=True))
 
     def test_no_model_no_scripts(self):
         self.assertNotIn('translator-model.js', self.client.get('/german/text').get_data(as_text=True))
