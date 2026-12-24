@@ -639,7 +639,8 @@ here: the text is the author's).
   passages it had mixed up beyond reading were rebuilt. The English is kept
   beside the translation, paragraph for paragraph, in
   `martin-eden/original/en/`, so the novel can later be translated into
-  other languages; the site does not load it.
+  other languages; the site uses it to translate selections (see
+  [Translator](#translator)).
 - A work is a folder in `flaskblog/reader/data/works/` with `work.json`
   (title, author, level, kind, characters). A play has one file per scene,
   `a{act}s{scene}.json`; a novel (`"kind": "novel"`) one file per chapter,
@@ -725,6 +726,16 @@ better as it is used:
    `static/reader.js`. Word by word is there at once; the model's sentence
    takes its place, and the model is downloaded only after the reader has
    pressed the button once. German has no model here yet.
+
+   In a novel the book itself comes first (`reader/parallel.py`): the same
+   slug in another language is its translation, paragraph for paragraph, and
+   the sentences of a paragraph are matched by length. If the chapter exists
+   in the page's language, a selected sentence is shown as that translation
+   has it, with no model; under a few selected words stands the whole
+   sentence. If not, the model translates the English original instead of
+   its own English of the text (chapter 1 of *Martin Eden*, chrF: uk 42.6 ->
+   45.3, fr 56.0 -> 56.8). So a chapter added to a section makes the
+   selections in all the others better, with nothing else to do.
 3. **Word by word.** Until the model is there, in a browser that cannot run
    it, or on request under a sentence, it is glossed: the dictionary's fixed
    expressions, contractions (del, al), articles as the target language uses

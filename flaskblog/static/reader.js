@@ -45,6 +45,8 @@
   };
 
   // history[0] is the text as pasted; each later step = {text, from, to}.
+  var LONG = 70;     // characters of a selection shown in two lines
+  var MAX_HERE = 2000;   // characters translated in the browser at once
   var CONTEXT = 8;   // words sent on each side of a click (reader/phrases.py)
   var state = { history: [], active: -1, request: 0, selected: null };
   var cache = {};
@@ -236,30 +238,53 @@
     openSheet(list[from]);
     if (text.length > S.phraseMax) {
       state.request += 1;
+      // Too much for the server, not for the book or the model.
+      if ((neural || (config.book && !config.book.original)) && text.length <= MAX_HERE) {
+        showPhrase({ text: text, translation: null, method: 'words', phrases: [], tooLong: true }, null, from, to);
+        return;
+      }
       message(S.phraseTooLong, 'text-muted');
       return;
     }
     ask(config.phraseUrl + '?q=' + encodeURIComponent(text), function (data) {
-      showPhrase(data, context(list, from, to));
+      showPhrase(data, context(list, from, to), from, to);
     });
   }
 
-  function showPhrase(data, near) {
+  function showPhrase(data, near, from, to) {
     els.body.textContent = '';
-    els.body.appendChild(head(data.text, 'reader-panel-word is-long'));
-    if (data.translation) {
+    var title = head(data.text, 'reader-panel-word is-long');
+    if (data.text.length > LONG) { foldable(title.firstChild); }
+    els.body.appendChild(title);
+    if (data.method !== 'dictionary') {
       var line = el('div', 'reader-phrase-translation', data.translation);
-      var made = el('div', 'reader-reading-form', data.method === 'memory' ? S.memory : S.words);
+      var made = el('div', 'reader-reading-form',
+                    data.method === 'memory' ? S.memory : data.translation ? S.words : data.tooLong ? '' : S.phraseNothing);
       els.body.appendChild(line);
       els.body.appendChild(made);
-      if (neural && data.method === 'words') { neuralBox(data, line, made); }
-    } else if (!data.phrases.length) {
-      els.body.appendChild(el('p', 'text-muted mb-0', S.phraseNothing));
+      if (data.method === 'words') { translateWell(data, line, made, from, to); }
     }
-    if (config.ai && (config.ai.url || !neural) && data.method === 'words') { els.body.appendChild(aiBox(data, near)); }
+    if (config.ai && (config.ai.url || !neural) && data.method === 'words' && !data.tooLong) { els.body.appendChild(aiBox(data, near)); }
     if (!data.phrases.length) { return; }
     if (data.method !== 'dictionary') { els.body.appendChild(heading(S.phrases)); }
     data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase)); });
+  }
+
+  // The reader has just seen the words: two lines of them, all at a touch.
+  function foldable(node) {
+    node.classList.add('is-folded');
+    node.setAttribute('role', 'button');
+    node.setAttribute('aria-expanded', 'false');
+    node.tabIndex = 0;
+    function turn(event) {
+      if (event.type === 'keydown') {
+        if (event.key !== 'Enter' && event.key !== ' ') { return; }
+        event.preventDefault();
+      }
+      node.setAttribute('aria-expanded', String(!node.classList.toggle('is-folded')));
+    }
+    node.addEventListener('click', turn);
+    node.addEventListener('keydown', turn);
   }
 
   // -- the neural model in the browser (translator-model.js) ------------------------------------
@@ -280,25 +305,100 @@
     if (!neural.supported) { neural = null; }
   }
 
-  function neuralBox(data, line, made) {
-    var M = config.model.strings;
-    var pair = config.model.pair;
+  // The book itself, if it is there in the page's language (or in English,
+  // for the model), else the model.
+  function translateWell(data, line, made, from, to) {
     var box = el('div', 'reader-neural');
     made.parentNode.insertBefore(box, made.nextSibling);
-
-    function translate() {
-      return Promise.all(window.LangWaveModel.sentences(data.text).map(function (part) {
-        return neural.translate(pair, part);
-      })).then(function (parts) {
-        data.neural = parts.join(' ');
-        done();
-      });
-    }
-    function done() {
-      line.textContent = data.neural;
-      made.textContent = M.model;
+    var around = el('div');
+    box.parentNode.insertBefore(around, box.nextSibling);
+    function better(text, label) {
+      line.textContent = text;
+      made.textContent = label;
       box.textContent = '';
-      box.appendChild(el('div', 'small text-muted', M.wordsShow + ': ' + data.translation));
+      if (!data.translation) { return; }
+      var plain = el('details', 'small text-muted');
+      plain.appendChild(el('summary', null, S.wordByWord));
+      plain.appendChild(document.createTextNode(data.translation));
+      box.appendChild(plain);
+    }
+    // The sentence a few words were taken from.
+    function whole(text, label) {
+      around.className = 'reader-around';
+      around.appendChild(heading(config.book.around));
+      around.appendChild(el('div', null, text));
+      around.appendChild(el('div', 'reader-reading-form', label));
+    }
+    bookSentences(from, to).then(function (book) {
+      if (book && !config.book.original) {
+        var text = book.rows.map(function (row) { return row.text; }).join(' ');
+        if (book.all) {
+          better(text, config.book.label);
+          return;
+        }
+        whole(text, config.book.label);
+      }
+      if (neural) { neuralBox(data, box, better, whole, book && config.book.original ? book : null); }
+    });
+  }
+
+  // The sentences of the book words from..to are in: {rows: [{here, text}],
+  // all: whether (nearly) all their words are selected}, or null.
+  var chapter = null;
+  function bookSentences(from, to) {
+    if (!config.book) { return Promise.resolve(null); }
+    chapter = chapter || fetch(config.book.url, { credentials: 'same-origin' }).then(function (response) {
+      if (!response.ok) { throw new Error(String(response.status)); }
+      return response.json();
+    });
+    return chapter.then(function (paragraphs) {
+      var list = Array.prototype.map.call(words(), function (span) { return span.textContent; });
+      var rows = [];
+      var count = 0;
+      var start = 0;
+      paragraphs.forEach(function (sentences) {
+        sentences.forEach(function (sentence) {
+          var end = start + sentence[0];
+          if (start <= to && end > from) {
+            rows.push({ here: list.slice(start, end).join(' '), text: sentence[1] });
+            count += sentence[0];
+          }
+          start = end;
+        });
+      });
+      if (!rows.length || !rows.every(function (row) { return row.text; })) { return null; }
+      return { rows: rows, all: (to - from + 1) / count >= 0.85 };
+    }).catch(function () {
+      chapter = null;
+      return null;
+    });
+  }
+
+  function neuralBox(data, box, better, whole, original) {
+    var M = config.model.strings;
+    var pair = config.model.pair;
+
+    function inTurn(parts) {
+      return Promise.all(parts.map(function (part) {
+        return neural.translate(pair, part[0], part[1]);
+      })).then(function (made) { return made.join(' '); });
+    }
+    function fromOriginal() {
+      var parts = [];
+      original.rows.forEach(function (row) {
+        window.LangWaveModel.sentences(row.text).forEach(function (sentence) { parts.push([row.here, sentence]); });
+      });
+      return inTurn(parts);
+    }
+    function translate() {
+      if (original && original.all) {
+        return fromOriginal().then(function (text) { better(text, config.book.label); });
+      }
+      return inTurn(window.LangWaveModel.sentences(data.text).map(function (part) { return [part]; }))
+        .then(function (text) {
+          better(text, M.model);
+          return original && fromOriginal().then(function (sentence) { whole(sentence, config.book.label); });
+        });
     }
     function size(text) { return text.replace('{size}', Math.round(neural.bytes(pair) / 1e6)); }
     function offer(text, label) {
@@ -318,10 +418,6 @@
       box.appendChild(button);
     }
 
-    if (data.neural) {
-      done();
-      return;
-    }
     (neural.ready(pair) ? Promise.resolve(true) : neural.kept(pair)).then(function (kept) {
       if (kept && !neural.crashed) {
         translate().catch(function () { offer(M.modelFailed, M.modelRetry); });

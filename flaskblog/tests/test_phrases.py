@@ -10,7 +10,7 @@ from flaskblog.ai_keys import providers
 from flaskblog.config import TestConfig
 from flaskblog.langsites import phrases as section_phrases
 from flaskblog.models import TranslationMemory, UserAIKey, Word
-from flaskblog.reader import phrases, routes
+from flaskblog.reader import parallel, phrases, routes
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.translator import engine
 
@@ -215,6 +215,40 @@ class NeuralModelTests(AppTestCase):
             for direction in model['routes'][pair]:
                 self.assertIn(direction, model['files'])
         self.assertIn('MB', self.config('/text?lang=en')['strings']['modelOffer'])
+
+    def test_book_in_another_language(self):
+        """A novel's sentences, from its translation or its English original."""
+        for url, other, original in (('/reading/martin-eden/1?lang=uk', 'uk', False),
+                                     ('/reading/martin-eden/2?lang=uk', 'en', True),
+                                     ('/reading/martin-eden/2?lang=en', 'en', False),
+                                     ('/spanish/reading/martin-eden/1?lang=uk', 'uk', False),
+                                     ('/english/reading/martin-eden/2?lang=ca', 'ca', False)):
+            page = self.client.get(url).get_data(as_text=True)
+            book = json.loads(re.search(r'id="reader-config"[^>]*>(.*?)</script>', page, re.S).group(1))['book']
+            self.assertEqual(original, book['original'], url)
+            self.assertTrue(book['url'].endswith('/%s.json' % other), url)
+            self.assertEqual(page.count('<p data-words>'), len(self.client.get(book['url']).get_json()), url)
+        page = self.client.get('/english/reading/martin-eden/2?lang=uk').get_data(as_text=True)
+        self.assertIn('"book": null', page)            # neither Ukrainian nor another English
+        for url in ('/reading/beside/ca/othello/1/en.json', '/reading/beside/ca/martin-eden/2/uk.json',
+                    '/reading/beside/xx/martin-eden/1/uk.json', '/reading/beside/ca/martin-eden/99/en.json'):
+            self.assertEqual(404, self.client.get(url).status_code, url)
+
+    def test_sentence_beside_sentence(self):
+        found = parallel.chapter('ca', 'martin-eden', 1, 'uk')
+        self.assertIn('стягнув із голови кашкета', found[0][0][1])
+        self.assertEqual([(['Ve.'], ['He is coming.']), (['Qui és?', 'Jo.'], ['Who is it, me?'])],
+                         [pair for pair in parallel.align('Ve. Qui és? Jo.', 'He is coming. Who is it, me?')])
+        self.assertEqual(['«Qui és?», va dir el Sr. Puig.', 'Res.'],
+                         parallel.sentences('«Qui és?», va dir el Sr. Puig. Res.'))
+        text = parallel.paragraphs('ca', 'martin-eden', 7)
+        rows = parallel.chapter('ca', 'martin-eden', 7, 'en')
+        self.assertEqual([len(p.split()) for p in text], [sum(row[0] for row in some) for some in rows])
+
+    def test_without_the_translator_only_a_translation_helps(self):
+        self.app.config['TRANSLATOR'] = False
+        self.assertNotIn('"book": null', self.client.get('/reading/martin-eden/1?lang=uk').get_data(as_text=True))
+        self.assertIn('"book": null', self.client.get('/reading/martin-eden/2?lang=uk').get_data(as_text=True))
 
     def test_no_model_no_scripts(self):
         self.assertNotIn('translator-model.js', self.client.get('/german/text').get_data(as_text=True))

@@ -54,6 +54,7 @@
   'phraseUrl': url_for('reader.phrase'),
   'ai': ai_translation(),
   'model': neural_model(),
+  'book': book,
   'loggedIn': current_user.is_authenticated,
   'strings': panel_strings,
 } | tojson }}</script>
