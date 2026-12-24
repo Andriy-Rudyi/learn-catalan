@@ -1268,6 +1268,8 @@ EMAIL_PASS=your-smtp-password
 MAIL_SERVER=smtp.gmail.com     # the mailbox's SMTP server (default smtp-mail.outlook.com), MAIL_PORT=587
 MAIL_SENDER=                   # the From address, if not the mailbox itself
 EMAIL_CONFIRMATION=True        # new accounts open after the link in a letter (default: on when EMAIL_USER is set)
+LEGAL_NAME=                    # who runs the site, for the privacy policy (empty: "the Learn Catalan team")
+CONTACT_EMAIL=support@...      # where people write about their data (privacy policy)
 ADMIN_USERNAME=Andriy        # the editors' usernames, comma-separated ("Andriy,Marta"; the first is the owner)
 SHOW_FAQ=True                # set to False to hide the FAQ page
 DESIGN=modern                # set to classic to bring back the earlier look for everyone
@@ -1635,6 +1637,21 @@ if it was made with Telegram and holds nothing (no email, no row of any table
 pointing at it): the visitor has just proved both accounts theirs. Otherwise
 the answer is that it belongs to another account. Usernames cannot contain
 "@" (they are public).
+
+**Privacy policy and deleting an account** (`/privacy`,
+`flaskblog/main/privacy.py`, in Ukrainian, English, Spanish, French and
+Catalan; linked from the footer, the sign-up form and the account page). It
+says what the site keeps and why, who receives it (Render and Supabase in
+Frankfurt, Cloudflare and GitHub for audio and the encrypted backups,
+Google and Telegram for their logins, the AI provider of the person's own
+key, the mailbox), the cookies, how long data is kept and the person's rights,
+with the AEPD for complaints. Keep it true to the code, and change `UPDATED`
+with it. The account page deletes the account once its username is typed
+again (`flaskblog/users/accounts.py`): its words, notes, AI keys, posts and
+comments go with it; rows that only name it (a suggested word, a
+translation) stay without the name. An editor's account is not deleted this
+way. The contact address is `CONTACT_EMAIL`; without `LEGAL_NAME` the policy
+names the project's team, not a person.
 
 **Email confirmation** (`flaskblog/users/email_confirm.py`,
 `EMAIL_CONFIRMATION`, on by default once the site has a mailbox: `EMAIL_USER`,

@@ -3760,3 +3760,7 @@ a.translator-gloss:hover {
 
 /* "Send the letter again" above the login form (email confirmation). */
 .auth-resend { margin-bottom: 16px; }
+
+/* Deleting the account (account.html) */
+.account-delete-row > * { margin: 0 8px 6px 0; }
+.account-delete-input { max-width: 220px; }

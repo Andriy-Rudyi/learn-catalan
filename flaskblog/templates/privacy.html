@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block meta_description %}{{ _('Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.') }}{% endblock %}
+{% block content %}
+<article class="faq privacy">
+  <header class="faq-head">
+    <h1>{{ _('Політика приватності') }}</h1>
+    <p class="faq-lead">{{ _('Оновлено: {date}', date=updated) }}</p>
+  </header>
+  {% for key, title, body in sections %}
+    <section class="faq-section" id="{{ key }}">
+      <h2 class="faq-section-title">{{ title }}</h2>
+      <div class="faq-answer">{{ body | safe }}</div>
+    </section>
+  {% endfor %}
+</article>
+{% endblock content %}

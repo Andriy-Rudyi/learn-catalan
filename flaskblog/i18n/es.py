@@ -1041,4 +1041,16 @@ MESSAGES = {
     'Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.': 'Escribe aquí. Tablas, colores y títulos están en la barra de arriba.',
     'Утримуйте Alt, щоб змінити розмір вільно': 'Mantén Alt para cambiar el tamaño libremente',
     'Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.': 'La página era demasiado larga para una sola respuesta de {name}: fotografíala por partes.',
+    # Privacy policy and deleting the account
+    'Політика приватності': 'Política de privacidad',
+    'Оновлено: {date}': 'Actualizada: {date}',
+    'Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.': 'Qué datos guarda Learn Catalan, para qué, a quién se comunican y cómo eliminar tu cuenta.',
+    'Як ми працюємо з вашими даними:': 'Cómo tratamos tus datos:',
+    'Видалити акаунт': 'Eliminar cuenta',
+    'Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.': 'La cuenta desaparece junto con tu diccionario, apuntes, claves de IA, publicaciones y comentarios. Tus propuestas de palabras y traducciones se quedan en el sitio sin tu nombre. No se puede deshacer.',
+    'Щоб підтвердити, введіть своє ім’я користувача: {name}': 'Para confirmar, escribe tu nombre de usuario: {name}',
+    'Видалити акаунт назавжди': 'Eliminar la cuenta para siempre',
+    'Акаунт редактора так видалити не можна.': 'La cuenta de un editor no se puede eliminar así.',
+    'Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.': 'Para eliminar la cuenta, escribe tu nombre de usuario exactamente como está escrito.',
+    'Акаунт і всі ваші дані видалено.': 'La cuenta y todos tus datos se han eliminado.',
 }
