@@ -2,7 +2,6 @@
 
 import html
 import os
-import re
 import unittest
 from unittest import mock
 from urllib.parse import quote
@@ -664,17 +663,12 @@ class SectionTests(AppTestCase):
 
         for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
             for number, item in enumerate(content_of('es')[part], 1):
-                if item.get('level') in ('A1', 'A2', 'B1', 'B2') or part in ('phonetics', 'course'):
-                    self.assertIn('en', item, item['title'])
-                if 'en' not in item:
-                    continue
+                self.assertIn('en', item, item['title'])
                 compare(item, item['en'], item['title'])
                 url = '/spanish/{}/{}?lang=en'.format(part, number)
                 body = self.client.get(url).get_data(as_text=True)
                 self.assertNotIn('not available in your language yet', body, url)
                 self.assertIn(item['en']['title'], html.unescape(body), url)
-                # The next lesson is named in Ukrainian until it is translated.
-                body = re.sub(r'<a [^>]*lang="uk" href="/spanish/.*?</a>', '', body, flags=re.S)
                 self.assertEqual([], cyrillic_snippets(body), url)
 
     def test_spanish_vocabulary_by_topic(self):
