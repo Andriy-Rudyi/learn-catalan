@@ -1048,7 +1048,6 @@ MESSAGES = {
     'Політика приватності': 'Politique de confidentialité',
     'Оновлено: {date}': 'Mise à jour : {date}',
     'Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.': 'Quelles données Learn Catalan conserve, pourquoi, à qui elles sont transmises et comment supprimer votre compte.',
-    'Як ми працюємо з вашими даними:': 'Comment nous traitons vos données :',
     'Видалити акаунт': 'Supprimer le compte',
     'Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.': 'Le compte disparaît avec votre dictionnaire, vos notes, vos clés d’IA, vos publications et vos commentaires. Vos propositions de mots et de traductions restent sur le site sans votre nom. C’est irréversible.',
     'Щоб підтвердити, введіть своє ім’я користувача: {name}': 'Pour confirmer, tapez votre nom d’utilisateur : {name}',
@@ -1056,4 +1055,11 @@ MESSAGES = {
     'Акаунт редактора так видалити не можна.': 'Le compte d’un éditeur ne peut pas être supprimé ainsi.',
     'Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.': 'Pour supprimer le compte, tapez votre nom d’utilisateur exactement comme il est écrit.',
     'Акаунт і всі ваші дані видалено.': 'Le compte et toutes vos données ont été supprimés.',
+    # Terms of use
+    'Умови користування': 'Conditions d’utilisation',
+    'Умови користування Learn Catalan: акаунт, що можна і чого не можна, чий контент, API, функції ШІ, гарантії.': 'Conditions d’utilisation de Learn Catalan : votre compte, ce qui est permis ou non, à qui appartient le contenu, l’API, les fonctions d’IA, les garanties.',
+    'Реєструючись, ви погоджуєтеся з {terms} і {privacy}.': 'En vous inscrivant, vous acceptez les {terms} et la {privacy}.',
+    'умовами користування': 'conditions d’utilisation',
+    'політикою приватності': 'politique de confidentialité',
+    'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'En vous connectant pour la première fois avec Google ou Telegram, vous créez un compte et acceptez les {terms} et la {privacy}.',
 }

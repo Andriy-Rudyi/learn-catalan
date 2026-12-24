@@ -1044,7 +1044,6 @@ MESSAGES = {
     'Політика приватності': 'Política de privacitat',
     'Оновлено: {date}': 'Actualitzada: {date}',
     'Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.': 'Quines dades guarda Learn Catalan, per a què, a qui es comuniquen i com eliminar el teu compte.',
-    'Як ми працюємо з вашими даними:': 'Com tractem les teves dades:',
     'Видалити акаунт': 'Elimina el compte',
     'Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.': 'El compte desapareix amb el teu diccionari, apunts, claus d’IA, publicacions i comentaris. Les teves propostes de paraules i traduccions es queden al lloc sense el teu nom. No es pot desfer.',
     'Щоб підтвердити, введіть своє ім’я користувача: {name}': 'Per confirmar-ho, escriu el teu nom d’usuari: {name}',
@@ -1052,4 +1051,11 @@ MESSAGES = {
     'Акаунт редактора так видалити не можна.': 'El compte d’un editor no es pot eliminar així.',
     'Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.': 'Per eliminar el compte, escriu el teu nom d’usuari exactament com està escrit.',
     'Акаунт і всі ваші дані видалено.': 'S’han eliminat el compte i totes les teves dades.',
+    # Terms of use
+    'Умови користування': 'Condicions d’ús',
+    'Умови користування Learn Catalan: акаунт, що можна і чого не можна, чий контент, API, функції ШІ, гарантії.': 'Condicions d’ús de Learn Catalan: el teu compte, què es pot fer i què no, de qui és el contingut, l’API, les funcions d’IA, garanties.',
+    'Реєструючись, ви погоджуєтеся з {terms} і {privacy}.': 'En registrar-te acceptes les {terms} i la {privacy}.',
+    'умовами користування': 'condicions d’ús',
+    'політикою приватності': 'política de privacitat',
+    'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'En entrar per primer cop amb Google o Telegram crees un compte i acceptes les {terms} i la {privacy}.',
 }

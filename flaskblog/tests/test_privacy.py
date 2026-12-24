@@ -6,7 +6,7 @@ site without their name."""
 import re
 
 from flaskblog import db
-from flaskblog.main import privacy
+from flaskblog.main import privacy, terms
 from flaskblog.models import TranslationMemory, User, UserAIKey, UserNote, UserWord, Word
 from flaskblog.tests.helpers import AppTestCase
 
@@ -44,6 +44,29 @@ class PrivacyPageTests(AppTestCase):
         self.assertIn('href="/privacy"', self.client.get('/').get_data(as_text=True))
         self.assertIn('href="/privacy"', self.client.get('/register').get_data(as_text=True))
         self.assertIn('/privacy', self.client.get('/sitemap.xml').get_data(as_text=True))
+
+
+class TermsPageTests(AppTestCase):
+
+    def test_the_page_in_every_language(self):
+        for lang in terms.BY_LANGUAGE:
+            page = self.client.get('/terms?lang=' + lang).get_data(as_text=True)
+            self.assertIn('href="/developers"', page, lang)
+            self.assertIn('href="/privacy"', page, lang)
+            self.assertIn('Learn Catalan', page, lang)
+            if lang != 'uk':
+                self.assertIsNone(re.search('[а-яіїєґ]', page.split('<main', 1)[-1], re.I), lang)
+        keys = [key for key, _t, _b in terms.UK]
+        for sections in terms.BY_LANGUAGE.values():
+            self.assertEqual(keys, [key for key, _t, _b in sections])
+
+    def test_linked_where_people_agree_and_in_the_sitemap(self):
+        self.assertIn('href="/terms"', self.client.get('/').get_data(as_text=True))
+        register = self.client.get('/register').get_data(as_text=True)
+        self.assertIn('погоджуєтеся з <a href="/terms">умовами користування</a>', register)
+        self.assertIn('<a href="/privacy">політикою приватності</a>', register)
+        self.assertIn('href="/terms"', self.client.get('/login').get_data(as_text=True))
+        self.assertIn('/terms', self.client.get('/sitemap.xml').get_data(as_text=True))
 
 
 class DeleteAccountTests(AppTestCase):

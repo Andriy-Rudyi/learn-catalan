@@ -1180,7 +1180,6 @@ MESSAGES = {
     'Політика приватності': 'Privacy policy',
     'Оновлено: {date}': 'Updated: {date}',
     'Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.': 'What data Learn Catalan keeps, why, who receives it and how to delete your account.',
-    'Як ми працюємо з вашими даними:': 'How we handle your data:',
     'Видалити акаунт': 'Delete account',
     'Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.': 'The account goes together with your dictionary, notes, AI keys, posts and comments. Your suggested words and translations stay on the site without your name. This cannot be undone.',
     'Щоб підтвердити, введіть своє ім’я користувача: {name}': 'To confirm, type your username: {name}',
@@ -1188,4 +1187,11 @@ MESSAGES = {
     'Акаунт редактора так видалити не можна.': 'An editor’s account cannot be deleted this way.',
     'Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.': 'To delete the account, type your username exactly as it is written.',
     'Акаунт і всі ваші дані видалено.': 'The account and all your data are deleted.',
+    # Terms of use
+    'Умови користування': 'Terms of use',
+    'Умови користування Learn Catalan: акаунт, що можна і чого не можна, чий контент, API, функції ШІ, гарантії.': 'Learn Catalan terms of use: your account, what is and is not allowed, whose content, the API, AI features, guarantees.',
+    'Реєструючись, ви погоджуєтеся з {terms} і {privacy}.': 'By signing up you agree to the {terms} and the {privacy}.',
+    'умовами користування': 'terms of use',
+    'політикою приватності': 'privacy policy',
+    'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'By logging in with Google or Telegram for the first time you create an account and agree to the {terms} and the {privacy}.',
 }

@@ -1,0 +1,286 @@
+"""The terms of use at /terms, in every interface language.
+
+They must stay true to the site: free, no payments; accounts from 14 (as
+the privacy policy); the open API and its limit (API_RATE_LIMIT, the
+developers page); data from open sources keeps its licence (README, "Data
+sources and licences"), so only the site's own material is "all rights
+reserved"; contributions (suggested words, translations, comments) stay
+after an account is deleted (users/accounts.py). Change them with the
+code, and the date: UPDATED. Placeholders as in privacy.values().
+"""
+
+from flaskblog.main import privacy
+
+UPDATED = '2026-12-24'
+
+UK = [
+    ('about', 'Про сайт',
+     '<p>Learn Catalan — безкоштовний сайт для вивчення мов, який веде {name}. Користуючись сайтом, ви '
+     'погоджуєтеся з цими умовами. Як ми працюємо з вашими даними, описано в '
+     '<a href="{privacy}">політиці приватності</a>.</p>'),
+    ('account', 'Акаунт',
+     '<ul>'
+     '<li>Створити акаунт можна з 14 років; молодшим — лише зі згоди батьків.</li>'
+     '<li>Один акаунт — для однієї людини. Бережіть свій пароль і вхід через Telegram чи Google: дії з '
+     'вашого акаунта вважаються вашими.</li>'
+     '<li>Видалити акаунт можна будь-коли на сторінці <a href="{account}">«Моя сторінка»</a>.</li>'
+     '<li>Ми можемо обмежити або закрити акаунт, який порушує ці умови.</li>'
+     '</ul>'),
+    ('rules', 'Що не можна робити',
+     '<ul>'
+     '<li>Масово копіювати сайт: автоматично завантажувати сторінки, словник чи аудіо в обхід '
+     '<a href="{developers}">API для розробників</a> або понад його ліміти.</li>'
+     '<li>Створювати акаунти автоматично, підбирати чужі паролі, навантажувати чи ламати сайт.</li>'
+     '<li>Надсилати незаконне, образливе, чуже без дозволу або рекламу в пропозиціях, перекладах і '
+     'коментарях.</li>'
+     '</ul>'),
+    ('content', 'Чий контент',
+     '<p>Уроки, вправи, тексти, переклади, озвучка, дизайн і код сайту належать проєкту: їх не можна '
+     'копіювати чи поширювати без дозволу. Частина даних (наприклад, слова й переклади з Вікісловника, '
+     'Apertium, Softcatalà, дієвідміна) походить з відкритих джерел: вони лишаються під своїми ліцензіями, '
+     'і ці частини можна використовувати за їхніми умовами. Перелік джерел — на сторінці '
+     '<a href="{developers}">API для розробників</a>.</p>'),
+    ('yours', 'Ваш контент',
+     '<p>Ваш словник і конспекти належать вам; ми зберігаємо їх лише для того, щоб вони були у вас. '
+     'Надсилаючи пропозиції слів, переклади або коментарі, ви підтверджуєте, що маєте на них право, і '
+     'дозволяєте проєкту безкоштовно, безстроково й без обмежень за територією використовувати, редагувати '
+     'й публікувати їх як частину сайту та його матеріалів. Після видалення акаунта вони лишаються на сайті '
+     'без вашого імені.</p>'),
+    ('api', 'API для розробників',
+     '<p>Відкрите API можна використовувати в межах лімітів, описаних на сторінці '
+     '<a href="{developers}">API для розробників</a>, і з указанням джерела. Ми можемо змінити ліміти або '
+     'закрити доступ тому, хто ними зловживає.</p>'),
+    ('ai', 'Функції ШІ з вашим ключем',
+     '<p>Розпізнавання конспектів і переклад виділеного тексту працюють лише з вашим власним ключем до '
+     'сервісу ШІ. Ви користуєтеся цим сервісом за його умовами й самі оплачуєте його рахунки. Відповіді ШІ '
+     'можуть бути неточними.</p>'),
+    ('warranty', 'Без гарантій',
+     '<p>Сайт безкоштовний і надається «як є». Ми стараємося, щоб матеріали були правильні, але в них '
+     'можуть траплятися помилки, а сайт може бути тимчасово недоступний. Наскільки дозволяє закон, ми не '
+     'відповідаємо за непрямі збитки від користування сайтом. Ваші права споживача, які закон не дозволяє '
+     'обмежити, від цього не змінюються.</p>'),
+    ('law', 'Право і зміни',
+     '<p>Ці умови регулює право Іспанії; якщо ви споживач, у вас лишається захист, який дає закон вашої '
+     'країни. Коли умови зміняться, ми оновимо дату нижче, а про суттєві зміни повідомимо на сайті. Питання '
+     'надсилайте на <a href="mailto:{email}">{email}</a>.</p>'),
+]
+
+EN = [
+    ('about', 'About the site',
+     '<p>Learn Catalan is a free site for learning languages, run by {name}. By using the site you agree to '
+     'these terms. How we handle your data is described in the <a href="{privacy}">privacy policy</a>.</p>'),
+    ('account', 'Your account',
+     '<ul>'
+     '<li>You can create an account from the age of 14; younger people only with their parents’ consent.</li>'
+     '<li>One account is for one person. Keep your password and your Telegram or Google login safe: what is '
+     'done from your account counts as done by you.</li>'
+     '<li>You can delete your account at any time on the <a href="{account}">“My account”</a> page.</li>'
+     '<li>We may limit or close an account that breaks these terms.</li>'
+     '</ul>'),
+    ('rules', 'What is not allowed',
+     '<ul>'
+     '<li>Copying the site in bulk: downloading pages, the dictionary or audio automatically, around the '
+     '<a href="{developers}">developer API</a> or beyond its limits.</li>'
+     '<li>Creating accounts automatically, guessing other people’s passwords, overloading or breaking the '
+     'site.</li>'
+     '<li>Sending anything illegal, offensive, someone else’s without permission, or advertising in '
+     'suggestions, translations and comments.</li>'
+     '</ul>'),
+    ('content', 'Whose content',
+     '<p>The lessons, exercises, texts, translations, audio, design and code of the site belong to the '
+     'project: they may not be copied or shared without permission. Some data (for example words and '
+     'translations from Wiktionary, Apertium, Softcatalà, the verb conjugations) comes from open sources: it '
+     'keeps its own licences, and those parts may be used under their terms. The sources are listed on the '
+     '<a href="{developers}">developer API</a> page.</p>'),
+    ('yours', 'Your content',
+     '<p>Your dictionary and notes are yours; we keep them only so that you have them. By sending suggested '
+     'words, translations or comments you confirm that you have the right to them, and you allow the project '
+     'to use, edit and publish them as part of the site and its materials, free of charge, without time limit '
+     'and worldwide. After your account is deleted they stay on the site without your name.</p>'),
+    ('api', 'The developer API',
+     '<p>The open API may be used within the limits described on the <a href="{developers}">developer '
+     'API</a> page, crediting the source. We may change the limits or close access to anyone who abuses '
+     'them.</p>'),
+    ('ai', 'AI features with your own key',
+     '<p>Reading notes from photos and translating selected text work only with your own key for an AI '
+     'service. You use that service under its terms and pay its bills yourself. AI answers may be '
+     'inaccurate.</p>'),
+    ('warranty', 'No guarantees',
+     '<p>The site is free and provided “as is”. We do our best for the material to be correct, but it may '
+     'contain mistakes, and the site may be unavailable at times. As far as the law allows, we are not liable '
+     'for indirect damage from using the site. Your consumer rights that the law does not allow to be limited '
+     'are not affected.</p>'),
+    ('law', 'Law and changes',
+     '<p>These terms are governed by Spanish law; if you are a consumer, you keep the protection the law of '
+     'your country gives you. When the terms change we update the date below, and we announce important '
+     'changes on the site. Send questions to <a href="mailto:{email}">{email}</a>.</p>'),
+]
+
+ES = [
+    ('about', 'Sobre el sitio',
+     '<p>Learn Catalan es un sitio gratuito para aprender idiomas, gestionado por {name}. Al usar el sitio '
+     'aceptas estas condiciones. Cómo tratamos tus datos se describe en la '
+     '<a href="{privacy}">política de privacidad</a>.</p>'),
+    ('account', 'Tu cuenta',
+     '<ul>'
+     '<li>Puedes crear una cuenta a partir de los 14 años; los menores, solo con el consentimiento de sus '
+     'padres.</li>'
+     '<li>Una cuenta es para una persona. Protege tu contraseña y tu acceso con Telegram o Google: lo que se '
+     'hace desde tu cuenta cuenta como hecho por ti.</li>'
+     '<li>Puedes eliminar tu cuenta en cualquier momento en <a href="{account}">«Mi cuenta»</a>.</li>'
+     '<li>Podemos limitar o cerrar una cuenta que incumpla estas condiciones.</li>'
+     '</ul>'),
+    ('rules', 'Qué no está permitido',
+     '<ul>'
+     '<li>Copiar el sitio de forma masiva: descargar páginas, el diccionario o el audio automáticamente, '
+     'sorteando la <a href="{developers}">API para desarrolladores</a> o superando sus límites.</li>'
+     '<li>Crear cuentas automáticamente, adivinar contraseñas ajenas, sobrecargar o dañar el sitio.</li>'
+     '<li>Enviar contenido ilegal, ofensivo, ajeno sin permiso o publicidad en propuestas, traducciones y '
+     'comentarios.</li>'
+     '</ul>'),
+    ('content', 'De quién es el contenido',
+     '<p>Las lecciones, ejercicios, textos, traducciones, audio, diseño y código del sitio pertenecen al '
+     'proyecto: no se pueden copiar ni difundir sin permiso. Algunos datos (por ejemplo palabras y '
+     'traducciones de Wikcionario, Apertium, Softcatalà, la conjugación de verbos) proceden de fuentes '
+     'abiertas: conservan sus licencias, y esas partes pueden usarse según sus condiciones. Las fuentes '
+     'figuran en la página de la <a href="{developers}">API para desarrolladores</a>.</p>'),
+    ('yours', 'Tu contenido',
+     '<p>Tu diccionario y tus apuntes son tuyos; los guardamos solo para que los tengas. Al enviar propuestas '
+     'de palabras, traducciones o comentarios confirmas que tienes derecho sobre ellos y permites al proyecto '
+     'usarlos, editarlos y publicarlos como parte del sitio y sus materiales, de forma gratuita, sin límite de '
+     'tiempo y en todo el mundo. Si eliminas tu cuenta, se quedan en el sitio sin tu nombre.</p>'),
+    ('api', 'La API para desarrolladores',
+     '<p>La API abierta puede usarse dentro de los límites descritos en la página de la '
+     '<a href="{developers}">API para desarrolladores</a>, citando la fuente. Podemos cambiar los límites o '
+     'cerrar el acceso a quien abuse de ellos.</p>'),
+    ('ai', 'Funciones de IA con tu clave',
+     '<p>El reconocimiento de apuntes y la traducción del texto seleccionado solo funcionan con tu propia '
+     'clave de un servicio de IA. Usas ese servicio según sus condiciones y pagas tú sus facturas. Las '
+     'respuestas de la IA pueden ser inexactas.</p>'),
+    ('warranty', 'Sin garantías',
+     '<p>El sitio es gratuito y se ofrece «tal cual». Procuramos que los materiales sean correctos, pero '
+     'pueden contener errores, y el sitio puede no estar disponible a veces. En la medida en que lo permita '
+     'la ley, no respondemos de daños indirectos por el uso del sitio. Esto no afecta a tus derechos como '
+     'consumidor que la ley no permite limitar.</p>'),
+    ('law', 'Ley aplicable y cambios',
+     '<p>Estas condiciones se rigen por la ley española; si eres consumidor, conservas la protección que te '
+     'da la ley de tu país. Cuando cambien, actualizaremos la fecha de abajo y avisaremos de los cambios '
+     'importantes en el sitio. Envía tus preguntas a <a href="mailto:{email}">{email}</a>.</p>'),
+]
+
+FR = [
+    ('about', 'À propos du site',
+     '<p>Learn Catalan est un site gratuit d’apprentissage des langues, géré par {name}. En utilisant le '
+     'site, vous acceptez ces conditions. La façon dont nous traitons vos données est décrite dans la '
+     '<a href="{privacy}">politique de confidentialité</a>.</p>'),
+    ('account', 'Votre compte',
+     '<ul>'
+     '<li>Vous pouvez créer un compte à partir de 14 ans ; les plus jeunes, uniquement avec l’accord de '
+     'leurs parents.</li>'
+     '<li>Un compte est destiné à une seule personne. Protégez votre mot de passe et votre connexion Telegram '
+     'ou Google : ce qui est fait depuis votre compte est considéré comme fait par vous.</li>'
+     '<li>Vous pouvez supprimer votre compte à tout moment sur <a href="{account}">« Mon compte »</a>.</li>'
+     '<li>Nous pouvons limiter ou fermer un compte qui enfreint ces conditions.</li>'
+     '</ul>'),
+    ('rules', 'Ce qui est interdit',
+     '<ul>'
+     '<li>Copier le site en masse : télécharger automatiquement des pages, le dictionnaire ou l’audio en '
+     'contournant l’<a href="{developers}">API pour les développeurs</a> ou au-delà de ses limites.</li>'
+     '<li>Créer des comptes automatiquement, deviner les mots de passe d’autrui, surcharger ou endommager le '
+     'site.</li>'
+     '<li>Envoyer des contenus illégaux, offensants, appartenant à autrui sans autorisation, ou de la '
+     'publicité dans les propositions, traductions et commentaires.</li>'
+     '</ul>'),
+    ('content', 'À qui appartient le contenu',
+     '<p>Les leçons, exercices, textes, traductions, enregistrements audio, la conception et le code du site '
+     'appartiennent au projet : ils ne peuvent être copiés ni diffusés sans autorisation. Certaines données '
+     '(par exemple des mots et traductions du Wiktionnaire, d’Apertium, de Softcatalà, la conjugaison des '
+     'verbes) proviennent de sources ouvertes : elles gardent leurs licences, et ces parties peuvent être '
+     'utilisées selon leurs conditions. Les sources sont indiquées sur la page de l’'
+     '<a href="{developers}">API pour les développeurs</a>.</p>'),
+    ('yours', 'Votre contenu',
+     '<p>Votre dictionnaire et vos notes vous appartiennent ; nous les conservons uniquement pour que vous '
+     'les ayez. En envoyant des propositions de mots, des traductions ou des commentaires, vous confirmez en '
+     'avoir le droit et autorisez le projet à les utiliser, les modifier et les publier dans le cadre du site '
+     'et de ses contenus, gratuitement, sans limite de durée et dans le monde entier. Après la suppression de '
+     'votre compte, ils restent sur le site sans votre nom.</p>'),
+    ('api', 'L’API pour les développeurs',
+     '<p>L’API ouverte peut être utilisée dans les limites décrites sur la page de l’'
+     '<a href="{developers}">API pour les développeurs</a>, en citant la source. Nous pouvons modifier les '
+     'limites ou couper l’accès à quiconque en abuse.</p>'),
+    ('ai', 'Fonctions d’IA avec votre clé',
+     '<p>La lecture des notes en photo et la traduction du texte sélectionné ne fonctionnent qu’avec votre '
+     'propre clé d’un service d’IA. Vous utilisez ce service selon ses conditions et payez vous-même ses '
+     'factures. Les réponses de l’IA peuvent être inexactes.</p>'),
+    ('warranty', 'Sans garantie',
+     '<p>Le site est gratuit et fourni « en l’état ». Nous faisons de notre mieux pour que les contenus '
+     'soient exacts, mais ils peuvent contenir des erreurs, et le site peut être parfois indisponible. Dans '
+     'la mesure permise par la loi, nous ne sommes pas responsables des dommages indirects liés à '
+     'l’utilisation du site. Vos droits de consommateur que la loi ne permet pas de limiter ne sont pas '
+     'affectés.</p>'),
+    ('law', 'Droit applicable et modifications',
+     '<p>Ces conditions sont régies par le droit espagnol ; si vous êtes consommateur, vous gardez la '
+     'protection que vous accorde la loi de votre pays. Quand elles changent, nous mettons à jour la date '
+     'ci-dessous et annonçons les changements importants sur le site. Envoyez vos questions à '
+     '<a href="mailto:{email}">{email}</a>.</p>'),
+]
+
+CA = [
+    ('about', 'Sobre el lloc',
+     '<p>Learn Catalan és un lloc gratuït per aprendre idiomes, gestionat per {name}. Si fas servir el lloc, '
+     'acceptes aquestes condicions. Com tractem les teves dades es descriu a la '
+     '<a href="{privacy}">política de privacitat</a>.</p>'),
+    ('account', 'El teu compte',
+     '<ul>'
+     '<li>Pots crear un compte a partir dels 14 anys; els menors, només amb el consentiment dels pares.</li>'
+     '<li>Un compte és per a una persona. Protegeix la contrasenya i l’accés amb Telegram o Google: el que '
+     'es fa des del teu compte compta com a fet per tu.</li>'
+     '<li>Pots eliminar el compte en qualsevol moment a <a href="{account}">«El meu compte»</a>.</li>'
+     '<li>Podem limitar o tancar un compte que incompleixi aquestes condicions.</li>'
+     '</ul>'),
+    ('rules', 'Què no es pot fer',
+     '<ul>'
+     '<li>Copiar el lloc de manera massiva: baixar pàgines, el diccionari o l’àudio automàticament, saltant-se '
+     'l’<a href="{developers}">API per a desenvolupadors</a> o superant-ne els límits.</li>'
+     '<li>Crear comptes automàticament, endevinar contrasenyes d’altres, sobrecarregar o fer malbé el '
+     'lloc.</li>'
+     '<li>Enviar contingut il·legal, ofensiu, d’altres sense permís o publicitat en propostes, traduccions i '
+     'comentaris.</li>'
+     '</ul>'),
+    ('content', 'De qui és el contingut',
+     '<p>Les lliçons, exercicis, textos, traduccions, àudio, disseny i codi del lloc són del projecte: no es '
+     'poden copiar ni difondre sense permís. Algunes dades (per exemple paraules i traduccions del '
+     'Viccionari, Apertium, Softcatalà, la conjugació verbal) provenen de fonts obertes: conserven les seves '
+     'llicències, i aquestes parts es poden fer servir segons les seves condicions. Les fonts es detallen a '
+     'la pàgina de l’<a href="{developers}">API per a desenvolupadors</a>.</p>'),
+    ('yours', 'El teu contingut',
+     '<p>El teu diccionari i els teus apunts són teus; els guardem només perquè els tinguis. En enviar '
+     'propostes de paraules, traduccions o comentaris, confirmes que en tens el dret i permets al projecte '
+     'fer-los servir, editar-los i publicar-los com a part del lloc i dels seus materials, de manera '
+     'gratuïta, sense límit de temps i a tot el món. Si elimines el compte, es queden al lloc sense el teu '
+     'nom.</p>'),
+    ('api', 'L’API per a desenvolupadors',
+     '<p>L’API oberta es pot fer servir dins dels límits descrits a la pàgina de l’'
+     '<a href="{developers}">API per a desenvolupadors</a>, citant la font. Podem canviar els límits o tancar '
+     'l’accés a qui n’abusi.</p>'),
+    ('ai', 'Funcions d’IA amb la teva clau',
+     '<p>El reconeixement d’apunts i la traducció del text seleccionat només funcionen amb la teva pròpia '
+     'clau d’un servei d’IA. Fas servir aquest servei segons les seves condicions i en pagues tu les '
+     'factures. Les respostes de la IA poden ser inexactes.</p>'),
+    ('warranty', 'Sense garanties',
+     '<p>El lloc és gratuït i s’ofereix «tal com és». Procurem que els materials siguin correctes, però hi '
+     'pot haver errors, i el lloc pot no estar disponible de vegades. En la mesura que ho permeti la llei, no '
+     'responem dels danys indirectes de l’ús del lloc. Això no afecta els teus drets com a consumidor que la '
+     'llei no permet limitar.</p>'),
+    ('law', 'Llei aplicable i canvis',
+     '<p>Aquestes condicions es regeixen per la llei espanyola; si ets consumidor, conserves la protecció que '
+     'et dona la llei del teu país. Quan canviïn, actualitzarem la data de sota i avisarem dels canvis '
+     'importants al lloc. Envia les preguntes a <a href="mailto:{email}">{email}</a>.</p>'),
+]
+
+BY_LANGUAGE = {'uk': UK, 'en': EN, 'es': ES, 'fr': FR, 'ca': CA}
+
+
+def sections(locale=None):
+    """The terms' sections in the interface language (English otherwise)."""
+    return privacy.fill(BY_LANGUAGE, locale)
