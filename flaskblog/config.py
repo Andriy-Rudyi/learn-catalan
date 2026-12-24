@@ -199,7 +199,8 @@ class Config:
     MAIL_DEFAULT_SENDER = os.getenv('MAIL_SENDER') or os.environ.get('EMAIL_USER')
 
     # Who runs the site and where to write, for the privacy policy (/privacy).
-    LEGAL_NAME = os.getenv('LEGAL_NAME', 'Andriy Rudyy')
+    # Without LEGAL_NAME the policy names the project's team, not a person.
+    LEGAL_NAME = os.getenv('LEGAL_NAME', '')
     CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', 'support@learn-catalan.com')
 
     # A new account opens only after its email is confirmed by a link in a

@@ -7,6 +7,7 @@ and Telegram when they log in with them), the cookies (security.py, i18n)
 and the account's deletion (users.routes.delete_account). Change it with
 them, and the date: UPDATED.
 
+The site is run by the project's team unless LEGAL_NAME names someone.
 Bodies are HTML; ``{name}``, ``{email}``, ``{account}``, ``{export}`` and
 ``{aepd}`` are filled in by ``sections()``.
 """
@@ -383,17 +384,23 @@ CA = [
 
 BY_LANGUAGE = {'uk': UK, 'en': EN, 'es': ES, 'fr': FR, 'ca': CA}
 
+# Who runs the site when LEGAL_NAME is not set: the project, not a person.
+TEAM = {'uk': 'команда Learn Catalan', 'en': 'the Learn Catalan team', 'es': 'el equipo de Learn Catalan',
+        'fr': 'l’équipe de Learn Catalan', 'ca': 'l’equip de Learn Catalan'}
+
 
 def sections(locale=None):
     """The policy's sections in the interface language (English otherwise):
     [(id, title, html)], the placeholders filled in."""
     config = current_app.config
+    locale = locale or get_locale()
+    if locale not in BY_LANGUAGE:
+        locale = 'en'
     values = {
-        'name': config.get('LEGAL_NAME') or 'Andriy Rudyy',
+        'name': config.get('LEGAL_NAME') or TEAM[locale],
         'email': config.get('CONTACT_EMAIL') or 'support@learn-catalan.com',
         'account': url_for('users.account'),
         'export': url_for('vocabulary.export_my_dictionary'),
         'aepd': 'https://www.aepd.es',
     }
-    chosen = BY_LANGUAGE.get(locale or get_locale(), EN)
-    return [(key, title, body.format(**values)) for key, title, body in chosen]
+    return [(key, title, body.format(**values)) for key, title, body in BY_LANGUAGE[locale]]

@@ -26,6 +26,13 @@ class PrivacyPageTests(AppTestCase):
         for sections in privacy.BY_LANGUAGE.values():
             self.assertEqual(len(privacy.UK), len(sections))
 
+    def test_the_team_without_a_name(self):
+        self.app.config['LEGAL_NAME'] = ''
+        for lang, team in (('uk', 'команда Learn Catalan'), ('en', 'the Learn Catalan team'),
+                           ('es', 'el equipo de Learn Catalan')):
+            self.assertIn(team, self.client.get('/privacy?lang=' + lang).get_data(as_text=True))
+        self.assertNotIn('Rudyy', self.client.get('/privacy').get_data(as_text=True))
+
     def test_the_contact_comes_from_the_settings(self):
         self.app.config['CONTACT_EMAIL'] = 'privacy@example.org'
         self.app.config['LEGAL_NAME'] = 'Somebody Else'

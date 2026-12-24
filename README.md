@@ -1267,7 +1267,7 @@ EMAIL_PASS=your-smtp-password
 MAIL_SERVER=smtp.gmail.com     # the mailbox's SMTP server (default smtp-mail.outlook.com), MAIL_PORT=587
 MAIL_SENDER=                   # the From address, if not the mailbox itself
 EMAIL_CONFIRMATION=True        # new accounts open after the link in a letter (default: on when EMAIL_USER is set)
-LEGAL_NAME=Andriy Rudyy        # who runs the site, for the privacy policy
+LEGAL_NAME=                    # who runs the site, for the privacy policy (empty: "the Learn Catalan team")
 CONTACT_EMAIL=support@...      # where people write about their data (privacy policy)
 ADMIN_USERNAME=Andriy        # the editors' usernames, comma-separated ("Andriy,Marta"; the first is the owner)
 SHOW_FAQ=True                # set to False to hide the FAQ page
@@ -1649,8 +1649,8 @@ with it. The account page deletes the account once its username is typed
 again (`flaskblog/users/accounts.py`): its words, notes, AI keys, posts and
 comments go with it; rows that only name it (a suggested word, a
 translation) stay without the name. An editor's account is not deleted this
-way. The owner's name and the contact address are `LEGAL_NAME` and
-`CONTACT_EMAIL`.
+way. The contact address is `CONTACT_EMAIL`; without `LEGAL_NAME` the policy
+names the project's team, not a person.
 
 **Email confirmation** (`flaskblog/users/email_confirm.py`,
 `EMAIL_CONFIRMATION`, on by default once the site has a mailbox: `EMAIL_USER`,
