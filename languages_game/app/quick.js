@@ -84,7 +84,7 @@ export function quick({ code, game, title, questions, pause = PAUSE, round, agai
       el('section', { class: 'answer' },
         el('p', { class: 'note' }, record ? t('newBest') : t('timeUp')),
         el('p', { class: 'score' }, String(score)),
-        verdict(score, round.rival),
+        answered > 0 && verdict(score, round),
         el('div', { class: 'actions' },
           el('button', { class: 'main', onclick: again }, t('again')),
           el('button', { onclick: home }, t('home')),

@@ -37,6 +37,15 @@ export function sync(changed = () => {}) {
   });
 }
 
+// The result of a game of a chat, for the table under its message: gives back
+// { place, players }, or fails.
+export function report(round, score) {
+  return new Promise((resolve, reject) => {
+    if (!telegram?.Serverless) reject(new Error('not in Telegram'));
+    else telegram.Serverless.call('score', { round, score }, (error, place) => (place ? resolve(place) : reject(error)));
+  });
+}
+
 function change(part) {
   progress = clean({ ...progress, ...part });
   keep();

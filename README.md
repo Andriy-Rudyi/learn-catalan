@@ -639,7 +639,8 @@ here: the text is the author's).
   passages it had mixed up beyond reading were rebuilt. The English is kept
   beside the translation, paragraph for paragraph, in
   `martin-eden/original/en/`, so the novel can later be translated into
-  other languages; the site does not load it.
+  other languages; the site uses it to translate selections (see
+  [Translator](#translator)).
 - A work is a folder in `flaskblog/reader/data/works/` with `work.json`
   (title, author, level, kind, characters). A play has one file per scene,
   `a{act}s{scene}.json`; a novel (`"kind": "novel"`) one file per chapter,
@@ -725,6 +726,16 @@ better as it is used:
    `static/reader.js`. Word by word is there at once; the model's sentence
    takes its place, and the model is downloaded only after the reader has
    pressed the button once. German has no model here yet.
+
+   In a novel the book itself comes first (`reader/parallel.py`): the same
+   slug in another language is its translation, paragraph for paragraph, and
+   the sentences of a paragraph are matched by length. If the chapter exists
+   in the page's language, a selected sentence is shown as that translation
+   has it, with no model; under a few selected words stands the whole
+   sentence. If not, the model translates the English original instead of
+   its own English of the text (chapter 1 of *Martin Eden*, chrF: uk 42.6 ->
+   45.3, fr 56.0 -> 56.8). So a chapter added to a section makes the
+   selections in all the others better, with nothing else to do.
 3. **Word by word.** Until the model is there, in a browser that cannot run
    it, or on request under a sentence, it is glossed: the dictionary's fixed
    expressions, contractions (del, al), articles as the target language uses
@@ -1684,9 +1695,19 @@ beat, so nothing about a duel is stored (`tgcloud/lib/duel.js`). The look is
 plain on purpose: neutral backgrounds, the system font, one accent colour, all
 from the player's Telegram theme.
 
+In a **group** (or any chat) one types `@languages_game`, or presses "Play in a
+group" in the menu, and picks a game: the bot puts it into the chat with a
+button, the same questions for everyone, and keeps the table of results in that
+message for 30 days (`tgcloud/lib/round.js`, `handlers/inline_query.js`,
+`endpoints/score.js`). The button opens the game in one tap once the bot has a
+main Mini App (@BotFather); without it, it leads through the chat with the bot.
+This is not the older Games platform of Telegram: a page opened from there
+cannot tell our server who plays.
+
 - `app/` is the page, plain JavaScript modules without a framework: `logic.js`
   has the rules, `languages.js` what differs between the languages to learn
-  (keyboard, articles), `strings.js` every text, one file for each game;
+  (keyboard, articles), `strings.js` every text (the names of games and
+  languages are in `tgcloud/lib/names.js`, as the bot says them too), one file for each game;
   `quick.js` runs both games of 60 seconds.
 - `tgcloud/` runs on Telegram: `handlers/message.js` answers /start,
   `endpoints/sync.js` keeps each player's progress, `tasks/profile.js` sets the

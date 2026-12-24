@@ -1,6 +1,7 @@
 // Small helpers every screen uses: elements, texts, messages.
-import { LEARNED_NAMES, STRINGS } from './strings.js';
+import { LEARNED_NAMES, gameTitle } from './names.js';
 import { telegram } from './store.js';
+import { STRINGS } from './strings.js';
 
 let language = 'en';
 
@@ -18,6 +19,7 @@ export function t(key, values = {}) {
 }
 
 export const languageName = (code) => LEARNED_NAMES[language][code];
+export const titleOf = (code, game) => gameTitle(language, code, game);
 
 // el('button', { class: 'x', onclick: f }, 'text', child…)
 export function el(tag, attributes = {}, ...children) {
