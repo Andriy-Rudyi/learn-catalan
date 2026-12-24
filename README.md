@@ -1165,10 +1165,10 @@ look (same templates' markup and CSS classes, the same word panel,
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. All of them are explained in
   detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2.
-  The Spanish lessons are being translated into English, level by level (`en`
-  blocks with everything the Ukrainian lesson has, hints and answers in the
-  exercises included; comparisons with Ukrainian are rewritten for English
-  speakers): the phonetics, the course and all of A1, A2, B1 and B2 are done. A section
+  All the Spanish lessons can be read in English too (`en` blocks with
+  everything the Ukrainian lesson has, hints and answers in the exercises
+  included; comparisons with Ukrainian are rewritten for English speakers);
+  a new lesson needs its `en` block as well. A section
   without this part in its content.json does not show it.
   The transcriptions are phonemic, as American dictionaries write them:
   [e] and [o] (not [eɪ], [oʊ]), no length marks, [t] for the flap.
