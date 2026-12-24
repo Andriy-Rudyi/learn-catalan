@@ -2,6 +2,7 @@
 
 import html
 import os
+import re
 import unittest
 from unittest import mock
 from urllib.parse import quote
@@ -320,6 +321,9 @@ class SectionTests(AppTestCase):
         import unicodedata
         lessons = content_of('es')['phonetics']
         self.assertEqual(sorted(item['level'] for item in lessons), [item['level'] for item in lessons])
+        for item in lessons:
+            self.check_exercises(item)
+            self.assertGreaterEqual(len(item['exercises']), 3, item['title'])
         tasks = [task for item in lessons for block in item.get('exercises', ())
                  if block['instruction'].startswith('Поставте графічний') for task in block['items']]
         self.assertGreaterEqual(len(tasks), 10)
@@ -635,6 +639,43 @@ class SectionTests(AppTestCase):
         self.assertNotIn('href="/german/vocabulary"', self.client.get('/german/?lang=uk').get_data(as_text=True))
         self.assertEqual(404, self.client.get('/german/vocabulary').status_code)
         self.assertEqual(404, self.client.get('/german/vocabulary/1').status_code)
+
+    def test_spanish_lessons_in_english(self):
+        """A Spanish lesson translated into English says the same: as many
+        paragraphs, rows, examples and tasks, and the same Spanish in them;
+        the page has no Ukrainian and no note about the language."""
+        from flaskblog.tests.test_i18n import CYRILLIC, cyrillic_snippets
+
+        def compare(ours, theirs, name):
+            if isinstance(ours, dict):
+                keys = set(ours) - {'level', 'en', 'lang_columns'}
+                self.assertEqual(keys, set(theirs) - {'lang_columns'}, name)
+                for key in keys:
+                    compare(ours[key], theirs[key], name)
+            elif isinstance(ours, list):
+                self.assertEqual(len(ours), len(theirs), name)
+                for one, other in zip(ours, theirs):
+                    compare(one, other, name)
+            elif isinstance(ours, str) and CYRILLIC.search(ours):
+                self.assertIsNone(CYRILLIC.search(theirs), (name, theirs))
+                self.assertEqual(ours.count('___'), theirs.count('___'), (name, theirs))
+            else:
+                self.assertEqual(ours, theirs, name)
+
+        for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
+            for number, item in enumerate(content_of('es')[part], 1):
+                if item.get('level') == 'A1' or part in ('phonetics', 'course'):
+                    self.assertIn('en', item, item['title'])
+                if 'en' not in item:
+                    continue
+                compare(item, item['en'], item['title'])
+                url = '/spanish/{}/{}?lang=en'.format(part, number)
+                body = self.client.get(url).get_data(as_text=True)
+                self.assertNotIn('not available in your language yet', body, url)
+                self.assertIn(item['en']['title'], html.unescape(body), url)
+                # The next lesson is named in Ukrainian until it is translated.
+                body = re.sub(r'<a [^>]*lang="uk" href="/spanish/.*?</a>', '', body, flags=re.S)
+                self.assertEqual([], cyrillic_snippets(body), url)
 
     def test_spanish_vocabulary_by_topic(self):
         """The Spanish words by topic, in order of level, with exercises."""
