@@ -216,6 +216,28 @@ class SectionTests(AppTestCase):
             self.assertNotIn('lesson-picture', page)
             self.assertNotIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
 
+    #: How many French grammar lessons, from the first one, are explained in
+    #: detail so far; the rest follow in batches.
+    FRENCH_IN_DETAIL = 24
+
+    def test_french_lessons_in_detail(self):
+        """The detailed French lessons have their picture, further parts and
+        mistakes in Ukrainian, Catalan and Spanish, about the same French."""
+        lessons = content_of('fr')['grammar'][:self.FRENCH_IN_DETAIL]
+        for item in lessons:
+            for block in (item, item['ca'], item['es']):
+                self.assertEqual(block['picture']['type'], item['picture']['type'], item['title'])
+                self.assertEqual(len(block['picture']['items']), len(item['picture']['items']), item['title'])
+                self.assertGreaterEqual(len(block['more']), 2, item['title'])
+                self.assertEqual([[row[0] for row in part.get('examples', ())] for part in block['more']],
+                                 [[row[0] for row in part.get('examples', ())] for part in item['more']])
+                self.assertGreaterEqual(len(block['mistakes']), 3, item['title'])
+                self.assertGreaterEqual(len(block['exercises']), 2, item['title'])
+        for code, block in (('uk', lessons[0]), ('ca', lessons[0]['ca']), ('es', lessons[0]['es'])):
+            page = self.client.get(f'/french/grammar/1?lang={code}').get_data(as_text=True)
+            self.assertIn('lesson-picture', page)
+            self.assertIn(html.escape(block['more'][1]['title'], quote=False), page)
+
     def test_vocabulary_speaks_the_column_of_the_language(self):
         """The speaker stands at the English words of a vocabulary table, also
         when its first column is Ukrainian; steps are numbered."""
