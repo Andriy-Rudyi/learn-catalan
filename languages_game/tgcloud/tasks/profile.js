@@ -24,6 +24,14 @@ export default async function ({ avatar } = {}) {
     }
   }
 
+  // Lets the games be sent to any chat (handlers/inline_query.js), and asks to be
+  // told of every one sent. Once: the owner may switch it off in @BotFather.
+  if (!(await kv.get('inline'))) {
+    await api.setMySettings({ supports_inline_queries: true, inline_feedback_share_denominator: 1 });
+    await kv.set('inline', true);
+    changed.push('inline mode');
+  }
+
   const button = await api.getChatMenuButton({});
   if (button.web_app?.url !== ADDRESS) {
     await api.setChatMenuButton({ menu_button: { type: 'web_app', text: 'Games', web_app: { url: ADDRESS } } });
@@ -35,6 +43,9 @@ export default async function ({ avatar } = {}) {
     await api.setMyProfilePhoto({ photo: { type: 'static', photo } });
     await kv.set('avatar', avatar);
     changed.push('avatar');
+  }
+  if (!(await api.getMe()).has_main_web_app) {
+    console.warn('No main Mini App in @BotFather: links from chats open the bot first (lib/round.js).');
   }
   return { changed };
 }

@@ -3117,6 +3117,23 @@ button.course-chip:hover {
   font-size: 1.05rem;
 }
 
+.reader-panel-word[role="button"] {
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reader-panel-word.is-folded {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.reader-around {
+  margin-top: .75rem;
+}
+
 .reader-phrase-translation {
   font-size: 1.1rem;
 }

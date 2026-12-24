@@ -19,8 +19,8 @@ is shown only to the site's editor (a text whose copyright runs out then).
 
 The text the translation was made from may sit beside it in
 original/{lang}/c{NN}.json, paragraph for paragraph (the same list
-length), for translating the work into other languages later; the site
-does not load it.
+length), for translating the work into other languages later and for the
+selections (parallel.py).
 
 Every word of the text can be clicked: the page uses the same panel as /text.
 """

@@ -1,5 +1,6 @@
 // Any private message (/start or something else) gets a welcome and a button
-// that opens the games; the link of a duel, a button that opens the duel. In groups the bot keeps quiet.
+// that opens the games; the link of a duel or of a
+// game of a chat, a button that opens that game. In groups the bot keeps quiet.
 import { api, BotApiError } from 'sdk';
 import { ADDRESS } from '../lib/address.js';
 import { readDuel } from '../lib/duel.js';
@@ -20,7 +21,7 @@ export default async function (message) {
     reply_markup: { inline_keyboard: [[{ text: texts.play, web_app: { url } }]] },
   };
   if (duel) {
-    await api.sendMessage({ ...answer, text: texts.duel.replace('{n}', duel.rival) });
+    await api.sendMessage({ ...answer, text: duel.group ? texts.round : texts.duel.replace('{n}', duel.rival) });
     return;
   }
   try {

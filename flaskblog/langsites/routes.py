@@ -559,6 +559,8 @@ def listen_text(slug, work_slug, number):
 
 @langsites.route(_PREFIX + '/reading/<work_slug>/<int:number>')
 def read(slug, work_slug, number):
+    from flaskblog.reader.routes import book_config
+
     site = _section(slug)
     work = reading.shown_work(site.code, work_slug)
     if work is None:
@@ -566,11 +568,12 @@ def read(slug, work_slug, number):
     text = reading.part(work, number)
     if text is None:
         abort(404)
+    book = book_config(site.code, work_slug, text['chapter']) if work['kind'] == 'novel' else None
     return render_template('langsite_read.html', title=work.get('short_title') or work['title'],
                            page_key='reading', work=work, number=number, text=text,
                            total=len(work['files']), parts=work['parts'],
                            audiobook=audiobooks.available(site.code, work_slug),
-                           panel_config=_panel_config(site, 'read'), **_common(site))
+                           panel_config=dict(_panel_config(site, 'read'), book=book), **_common(site))
 
 
 @langsites.route(_PREFIX + '/text')

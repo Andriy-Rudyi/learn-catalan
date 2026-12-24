@@ -1,29 +1,24 @@
 // The menu: the word of the day first, the other games under it.
 import { daily, dailyState } from './daily.js';
-import { readDuel } from './duel_link.js';
-import { gender, genderTitle } from './gender.js';
-import { LEARNED, LEVELS } from './languages.js';
-import { LENGTH, judge, newSeed } from './logic.js';
-import { el, languageName, setLanguage, show, t, top } from './page.js';
+import { newSeed, readDuel } from './duel_link.js';
+import { gender } from './gender.js';
+import { LEARNED } from './languages.js';
+import { LENGTH, judge } from './logic.js';
+import { LEVELS, pageLanguage } from './names.js';
+import { el, languageName, setLanguage, show, t, titleOf, top } from './page.js';
 import { order } from './order.js';
 import { streak } from './progress.js';
 import { best, choose, learned, level, progress, sync, telegram, today } from './store.js';
 import { LANGUAGE_NAMES } from './strings.js';
 import { verbs } from './verbs.js';
 
-const GAMES = {
-  gender: { play: gender, title: genderTitle },
-  verbs: { play: verbs, title: () => t('verbs') },
-  order: { play: order, title: () => t('order') },
-};
+const GAMES = { gender, verbs, order };
 let data = {};
 let atHome = false;
 
-// As the site does: Russian goes to Ukrainian, the rest to English, unless the player chose a language here.
+// The one the player chose here, or that of Telegram (or the browser).
 function language() {
-  const code = (telegram?.initDataUnsafe?.user?.language_code || navigator.language || '').toLowerCase().split('-')[0];
-  const known = code === 'ru' ? 'uk' : code;
-  return progress.settings.lang || (known in LANGUAGE_NAMES ? known : 'en');
+  return progress.settings.lang || pageLanguage(telegram?.initDataUnsafe?.user?.language_code || navigator.language);
 }
 
 async function load(code) {
@@ -55,21 +50,22 @@ function leaveMenu() {
 
 function play(key, round = { level: level(), seed: newSeed() }) {
   leaveMenu();
-  // Another round after a duel stays at the level of the duel.
-  GAMES[key].play(data, round, menu, () => play(key, { level: round.level, seed: newSeed() }));
+  // Another round after a duel stays at the level of the duel, and one in a chat
+  // counts for its table too.
+  GAMES[key](data, round, menu, () => play(key, { level: round.level, seed: newSeed(), group: round.group }));
 }
 
 function invitation(duel) {
   leaveMenu();
   show([
-    top(t('duel'), menu),
+    top(duel.group ? 'Languages Game' : t('duel'), menu),
     el('section', { class: 'answer' },
-      el('p', { class: 'note' }, t('invited')),
-      el('p', { class: 'word' }, GAMES[duel.game].title(duel.code)),
+      el('p', { class: 'note' }, t(duel.group ? 'groupInvited' : 'invited')),
+      el('p', { class: 'word' }, titleOf(duel.code, duel.game)),
       el('p', {}, `${languageName(duel.code)} · ${LEVELS[duel.level]}`),
-      el('p', {}, t('rival', { n: duel.rival })),
+      !duel.group && el('p', {}, t('rival', { n: duel.rival })),
       el('div', { class: 'actions' },
-        el('button', { class: 'main', onclick: () => play(duel.game, duel) }, t('accept')),
+        el('button', { class: 'main', onclick: () => play(duel.game, duel) }, t(duel.group ? 'play' : 'accept')),
         el('button', { onclick: menu }, t('home')))),
   ]);
 }
@@ -101,18 +97,21 @@ const ICONS = {
   verbs: '<path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13M12 8.5V13l3 2"/>',
   order: '<rect x="3" y="4" width="8" height="6" rx="2"/><rect x="14" y="4" width="7" height="6" rx="2"/>'
     + '<rect x="3" y="14" width="12" height="6" rx="2"/><path d="M19 14v6"/>',
+  group: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c0-3.5 2.8-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4'
+    + 'M18.5 14.4c1.9.8 3 2.5 3 5.1"/>',
 };
 
-function row(key) {
-  const record = best(data.code, key);
+function row(key, title, onclick, record = 0) {
   const icon = el('span', { 'aria-hidden': 'true' });
   icon.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[key]}</svg>`;
-  return el('button', { class: 'row', onclick: () => play(key) },
+  return el('button', { class: 'row', onclick },
     icon.firstChild,
-    el('span', { class: 'text' }, el('b', {}, GAMES[key].title(data.code)), el('small', {}, t(`${key}About`))),
+    el('span', { class: 'text' }, el('b', {}, title), el('small', {}, t(`${key}About`))),
     record ? el('span', { class: 'best', 'aria-label': t('best', { n: record }) }, String(record)) : null,
     el('span', { class: 'go', 'aria-hidden': 'true' }, '›'));
 }
+
+const gameRow = (key) => row(key, titleOf(data.code, key), () => play(key), best(data.code, key));
 
 function select(name, codes, chosen, label, change) {
   return el('select', {
@@ -139,9 +138,12 @@ function home() {
         onclick: () => { choose({ level: Number(number) }); home(); },
       }, el('b', {}, range), el('small', {}, t(`level${number}`))))),
     el('div', { class: 'list' },
-      LEARNED[data.code].articles && row('gender'),
-      data.verbs && row('verbs'),
-      row('order')),
+      LEARNED[data.code].articles && gameRow('gender'),
+      data.verbs && gameRow('verbs'),
+      gameRow('order')),
+    // Closes the page, lets the player choose a chat and offers the games there.
+    telegram?.isVersionAtLeast('6.7') ? el('div', { class: 'list' },
+      row('group', t('group'), () => telegram.switchInlineQuery('', ['users', 'groups', 'channels']))) : '',
     el('a', {
       class: 'more',
       href: 'https://t.me/langs_app',
@@ -168,7 +170,8 @@ if (telegram) {
   if (telegram.isVersionAtLeast('7.7')) telegram.disableVerticalSwipes();
 }
 document.documentElement.classList.toggle('in-telegram', Boolean(telegram));
-const duel = readDuel(new URLSearchParams(window.location.search).get('duel'));
+// From the bot's button, or from a link that opens the Mini App at once.
+const duel = readDuel(new URLSearchParams(window.location.search).get('duel') || telegram?.initDataUnsafe?.start_param);
 if (duel) start(duel.code, () => invitation(duel));
 else menu();
 sync(() => { if (atHome) menu(); });
