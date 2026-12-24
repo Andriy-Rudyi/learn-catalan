@@ -247,10 +247,11 @@ class SectionTests(AppTestCase):
                 column = (table.get('lang_columns') or [0])[0] if table else 0
                 for row in table['rows'] if table else ():
                     self.assertNotRegex(row[column], '[а-яіїєґ]', (number, row))
-        page = self.client.get('/english/vocabulary/97?lang=uk').get_data(as_text=True)
+        numbers = {item['title']: number for number, item in enumerate(lessons, 1)}
+        page = self.client.get(f'/english/vocabulary/{numbers["Фразові дієслова: як вони влаштовані"]}?lang=uk').get_data(as_text=True)
         self.assertIn('data-say="wake up, grow up, sit down"', page)
         self.assertNotIn('data-say="без додатка"', page)
-        page = self.client.get('/english/vocabulary/76?lang=uk').get_data(as_text=True)
+        page = self.client.get(f'/english/vocabulary/{numbers["Пошук роботи"]}?lang=uk').get_data(as_text=True)
         self.assertIn('<span class="pic-step" aria-hidden="true">5</span>', page)
 
     def check_parts(self, item, name):
