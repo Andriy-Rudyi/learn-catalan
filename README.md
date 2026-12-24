@@ -1109,7 +1109,8 @@ look (same templates' markup and CSS classes, the same word panel,
   asked for; `templates/partials/exercises.html` shows both). The Spanish
   grammar has them in every lesson: 492 lessons from A1 to C2, in
   Ukrainian, one topic to a lesson, each with at least three different
-  exercises and 15 questions (about 20 as a rule).
+  exercises and 15 questions (about 20 as a rule); so has every lesson of the
+  Spanish phonetics.
   Their explanations, examples and exercises were written for this site; which
   topics to cover was checked against the contents of published grammars, whose
   texts and exercises are under copyright and must not be copied here.
@@ -1163,8 +1164,11 @@ look (same templates' markup and CSS classes, the same word panel,
   finance, medicine, marketing, law, computers), one
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. All of them are explained in
-  detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2,
-  in Ukrainian. A section
+  detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2.
+  The Spanish lessons are being translated into English, level by level (`en`
+  blocks with everything the Ukrainian lesson has, hints and answers in the
+  exercises included; comparisons with Ukrainian are rewritten for English
+  speakers): the phonetics, the course and all of A1 are done. A section
   without this part in its content.json does not show it.
   The transcriptions are phonemic, as American dictionaries write them:
   [e] and [o] (not [eɪ], [oʊ]), no length marks, [t] for the flap.
