@@ -1692,9 +1692,19 @@ beat, so nothing about a duel is stored (`tgcloud/lib/duel.js`). The look is
 plain on purpose: neutral backgrounds, the system font, one accent colour, all
 from the player's Telegram theme.
 
+In a **group** (or any chat) one types `@languages_game`, or presses "Play in a
+group" in the menu, and picks a game: the bot puts it into the chat with a
+button, the same questions for everyone, and keeps the table of results in that
+message for 30 days (`tgcloud/lib/round.js`, `handlers/inline_query.js`,
+`endpoints/score.js`). The button opens the game in one tap once the bot has a
+main Mini App (@BotFather); without it, it leads through the chat with the bot.
+This is not the older Games platform of Telegram: a page opened from there
+cannot tell our server who plays.
+
 - `app/` is the page, plain JavaScript modules without a framework: `logic.js`
   has the rules, `languages.js` what differs between the languages to learn
-  (keyboard, articles), `strings.js` every text, one file for each game;
+  (keyboard, articles), `strings.js` every text (the names of games and
+  languages are in `tgcloud/lib/names.js`, as the bot says them too), one file for each game;
   `quick.js` runs both games of 60 seconds.
 - `tgcloud/` runs on Telegram: `handlers/message.js` answers /start,
   `endpoints/sync.js` keeps each player's progress, `tasks/profile.js` sets the

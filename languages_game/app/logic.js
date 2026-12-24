@@ -54,8 +54,6 @@ export function shuffle(items, random = Math.random) {
   return out;
 }
 
-export const newSeed = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
-
 // Mixed too, but the same way for everyone with the same seed, whatever is
 // missing from the list (a page in another language may have fewer words).
 export function seeded(items, seed, key) {
