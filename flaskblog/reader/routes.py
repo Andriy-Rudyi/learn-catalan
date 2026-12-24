@@ -12,7 +12,7 @@ from flaskblog.api.routes import RateLimiter, client_ip
 from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.models import TranslationMemory, UserWord, Word
-from flaskblog.reader import ai, morphology, phrases, works
+from flaskblog.reader import ai, morphology, parallel, phrases, works
 from flaskblog.translator import engine, models
 from flaskblog.vocabulary import apertium, service as vocabulary, transcription
 from flaskblog.vocabulary.constants import part_of_speech_label
@@ -185,6 +185,7 @@ def panel_strings():
         'phrases': _('Вирази у виділеному'),
         'memory': _('Переклад людини'),
         'words': _('Слово за словом – приблизно'),
+        'wordByWord': _('Слово за словом'),
         'phraseNothing': _('Не вдалося перекласти цей уривок.'),
         'aiAsk': _('Точніший переклад (ШІ)'),
         'aiWait': _('Перекладаю…'),
@@ -299,7 +300,37 @@ def chapter(slug, number):
         chapter_label=works.chapter_label,
         panel_strings=panel_strings(), action_form=ActionForm(),
         listen_part=_listen_part(slug, found['chapters'].index(current) + 1),
+        book=book_config('ca', slug, number),
     )
+
+
+def book_config(code, slug, number):
+    """What the panel needs to show a selection in the book's own translation
+    (parallel.py), or None."""
+    target = models.target_language(code)
+    other = parallel.beside(code, slug, number, target)
+    if other is None or (other != target and not models.reader_config(code)):
+        return None
+    return {'url': url_for('reader.beside', code=code, slug=slug, number=number, other=other),
+            'original': other != target,
+            'label': _('Машинний переклад з англійського оригіналу') if other != target
+            else _('Оригінал книжки') if other == 'en' else _('Переклад цієї книжки'),
+            'around': _('Усе речення')}
+
+
+@reader.route('/reading/beside/<code>/<slug>/<int:number>/<other>.json')
+def beside(code, slug, number, other):
+    """The sentences of a chapter in another language."""
+    from flaskblog import sites
+
+    _reading_on()
+    site = next((site for site in sites.SITES if site.code == code), None)
+    if code != 'ca' and not (site and sites.shown(site)):
+        abort(404)
+    found = parallel.chapter(code, slug, number, other)
+    if found is None:
+        abort(404)
+    return jsonify(found)
 
 
 def _saved(entries):

@@ -8,6 +8,8 @@
  *   model.load(pair), model.ready(pair); config.onProgress(pair, {loaded, total})
  *   model.translate(pair, text)  a promise of the translation, with the
  *                              site's own hints (translator-hints.js)
+ *   model.translate(pair, text, english)  the same with the sentence's own
+ *                              English, when the site has it
  *   model.shy                  better ask before starting (a phone, a
  *                              data-saving connection, a crash last time)
  */
@@ -200,10 +202,12 @@
       },
       ready: function (pair) { return ready === pair; },
       load: load,
-      translate: function (pair, text) {
+      translate: function (pair, text, english) {
         return load(pair).then(loadHints).then(function (known) {
           var languages = pair.split('-');
-          return throughEnglish(known, text, languages[0], languages[1]);
+          return english
+            ? fromEnglish(known, text, english, languages[0], languages[1])
+            : throughEnglish(known, text, languages[0], languages[1]);
         });
       }
     };
