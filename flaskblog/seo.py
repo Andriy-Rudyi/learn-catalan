@@ -32,6 +32,7 @@ seo = Blueprint('seo', __name__)
 INDEXABLE = {
     'main.home',
     'main.faq',
+    'main.privacy',
     'main.conjugator',
     'grammar.index',
     'grammar.unit',
@@ -205,6 +206,7 @@ def _sitemap_paths():
             yield conjugator, [('verb', term)]
     if features.enabled('faq'):
         yield url_for('main.faq'), []
+    yield url_for('main.privacy'), []
     yield url_for('api_docs.developers'), []
     if features.enabled('translator'):
         yield url_for('translator.index'), []

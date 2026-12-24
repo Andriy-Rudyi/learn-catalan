@@ -1176,4 +1176,16 @@ MESSAGES = {
     'Пишіть тут. Таблиці, кольори й заголовки — на панелі вгорі.': 'Write here. Tables, colours and headings are on the bar above.',
     'Утримуйте Alt, щоб змінити розмір вільно': 'Hold Alt to resize freely',
     'Сторінка вийшла задовгою для однієї відповіді {name}: сфотографуйте її частинами.': 'The page was too long for one answer from {name}: photograph it in parts.',
+    # Privacy policy and deleting the account
+    'Політика приватності': 'Privacy policy',
+    'Оновлено: {date}': 'Updated: {date}',
+    'Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.': 'What data Learn Catalan keeps, why, who receives it and how to delete your account.',
+    'Як ми працюємо з вашими даними:': 'How we handle your data:',
+    'Видалити акаунт': 'Delete account',
+    'Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.': 'The account goes together with your dictionary, notes, AI keys, posts and comments. Your suggested words and translations stay on the site without your name. This cannot be undone.',
+    'Щоб підтвердити, введіть своє ім’я користувача: {name}': 'To confirm, type your username: {name}',
+    'Видалити акаунт назавжди': 'Delete the account for good',
+    'Акаунт редактора так видалити не можна.': 'An editor’s account cannot be deleted this way.',
+    'Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.': 'To delete the account, type your username exactly as it is written.',
+    'Акаунт і всі ваші дані видалено.': 'The account and all your data are deleted.',
 }

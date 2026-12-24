@@ -12,7 +12,7 @@ from flaskblog.models import EMAIL_ACCEPTED, Post, User
 from flaskblog.users.forms import (LoginForm, RegistrationForm,
                                    RequestResetForm, ResetPasswordForm,
                                    UpdateAccountForm)
-from flaskblog.users import email_confirm, google_login, oidc, telegram_login
+from flaskblog.users import accounts, email_confirm, google_login, oidc, telegram_login
 from flaskblog.users.utils import save_picture, send_reset_email
 from flaskblog.vocabulary.forms import ActionForm
 from flaskblog.vocabulary.service import user_word_counts
@@ -197,6 +197,26 @@ def google():
         return jsonify(ok=False, error=_('Акаунт редактора входить лише паролем.')), 403
     login_user(user, remember=True)
     return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
+
+
+@users.route('/account/delete', methods=['POST'])
+@login_required
+def delete_account():
+    """Delete the account and everything of its own, once its username is
+    typed again. Not an editor's: that is done by hand, with care."""
+    if not ActionForm().validate_on_submit():
+        return redirect(url_for('users.account'))
+    if oidc.editor(current_user):
+        flash(_('Акаунт редактора так видалити не можна.'), 'danger')
+        return redirect(url_for('users.account'))
+    if (request.form.get('confirm') or '').strip() != current_user.username:
+        flash(_('Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.'), 'danger')
+        return redirect(url_for('users.account'))
+    user = current_user._get_current_object()
+    logout_user()
+    accounts.delete_account(user)
+    flash(_('Акаунт і всі ваші дані видалено.'), 'success')
+    return redirect(url_for('main.home'))
 
 
 @users.route('/account/google/disconnect', methods=['POST'])

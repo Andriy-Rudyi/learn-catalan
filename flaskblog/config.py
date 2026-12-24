@@ -198,6 +198,10 @@ class Config:
     # The From address: MAIL_SENDER, else the mailbox itself.
     MAIL_DEFAULT_SENDER = os.getenv('MAIL_SENDER') or os.environ.get('EMAIL_USER')
 
+    # Who runs the site and where to write, for the privacy policy (/privacy).
+    LEGAL_NAME = os.getenv('LEGAL_NAME', 'Andriy Rudyy')
+    CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', 'support@learn-catalan.com')
+
     # A new account opens only after its email is confirmed by a link in a
     # letter (flaskblog/users/email_confirm.py). On by default once the site
     # can send mail (EMAIL_USER set): without a mailbox nobody could confirm.

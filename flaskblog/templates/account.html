@@ -112,6 +112,22 @@
       {{ form.submit(class="btn btn-outline-info") }}
     </form>
   </section>
+
+  {% if not is_admin() %}
+  <section class="content-section settings-card account-delete">
+    <h2 class="settings-title">{{ _('Видалити акаунт') }}</h2>
+    <p class="mb-2">{{ _('Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.') }}</p>
+    <form method="POST" action="{{ url_for('users.delete_account') }}">
+      {{ disconnect_form.hidden_tag() }}
+      <label class="form-label small" for="deleteConfirm">{{ _('Щоб підтвердити, введіть своє ім’я користувача: {name}', name=current_user.username) }}</label>
+      <div class="d-flex flex-wrap align-items-center account-delete-row">
+        <input class="form-control form-control-sm account-delete-input" id="deleteConfirm" name="confirm" autocomplete="off" required>
+        <button type="submit" class="btn btn-outline-danger btn-sm">{{ _('Видалити акаунт назавжди') }}</button>
+      </div>
+    </form>
+    <p class="small text-muted mt-2 mb-0"><a href="{{ url_for('main.privacy') }}">{{ _('Політика приватності') }}</a></p>
+  </section>
+  {% endif %}
 </div>
 {% endblock content %}
 {% block scripts %}

@@ -12,6 +12,7 @@ from flaskblog.conjugation.labels import (
     tense_label,
 )
 from flaskblog.main import faq as faq_content
+from flaskblog.main import privacy as privacy_content
 from flaskblog.phonetics.service import load_lessons
 from flaskblog.models import (Announcement, GrammarUnit, Post, Update, UserWord,
                               Word)
@@ -44,6 +45,13 @@ def lessons():
     page = request.args.get('page', 1, type=int)
     posts = Post.query.order_by(Post.date_posted).paginate(page=page, per_page=6)
     return render_template('lessons.html', title=_('Уроки'), posts=posts)
+
+
+@main.route('/privacy')
+def privacy():
+    return render_template('privacy.html', title=_('Політика приватності'),
+                           sections=privacy_content.sections(),
+                           updated='.'.join(reversed(privacy_content.UPDATED.split('-'))))
 
 
 @main.route("/faq")
