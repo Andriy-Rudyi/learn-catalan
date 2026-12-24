@@ -13,6 +13,7 @@ from flaskblog.conjugation.labels import (
 )
 from flaskblog.main import faq as faq_content
 from flaskblog.main import privacy as privacy_content
+from flaskblog.main import terms as terms_content
 from flaskblog.phonetics.service import load_lessons
 from flaskblog.models import (Announcement, GrammarUnit, Post, Update, UserWord,
                               Word)
@@ -52,6 +53,13 @@ def privacy():
     return render_template('privacy.html', title=_('Політика приватності'),
                            sections=privacy_content.sections(),
                            updated='.'.join(reversed(privacy_content.UPDATED.split('-'))))
+
+
+@main.route('/terms')
+def terms():
+    return render_template('terms.html', title=_('Умови користування'),
+                           sections=terms_content.sections(),
+                           updated='.'.join(reversed(terms_content.UPDATED.split('-'))))
 
 
 @main.route("/faq")

@@ -389,18 +389,31 @@ TEAM = {'uk': 'команда Learn Catalan', 'en': 'the Learn Catalan team', 'e
         'fr': 'l’équipe de Learn Catalan', 'ca': 'l’equip de Learn Catalan'}
 
 
-def sections(locale=None):
-    """The policy's sections in the interface language (English otherwise):
-    [(id, title, html)], the placeholders filled in."""
+def values(locale):
+    """What the placeholders of the policy and the terms stand for."""
     config = current_app.config
-    locale = locale or get_locale()
-    if locale not in BY_LANGUAGE:
-        locale = 'en'
-    values = {
+    return {
         'name': config.get('LEGAL_NAME') or TEAM[locale],
         'email': config.get('CONTACT_EMAIL') or 'support@learn-catalan.com',
         'account': url_for('users.account'),
         'export': url_for('vocabulary.export_my_dictionary'),
+        'privacy': url_for('main.privacy'),
+        'terms': url_for('main.terms'),
+        'developers': url_for('api_docs.developers'),
         'aepd': 'https://www.aepd.es',
     }
-    return [(key, title, body.format(**values)) for key, title, body in BY_LANGUAGE[locale]]
+
+
+def fill(by_language, locale=None):
+    """[(id, title, html)] in the interface language (English otherwise),
+    the placeholders filled in."""
+    locale = locale or get_locale()
+    if locale not in by_language:
+        locale = 'en'
+    filled = values(locale)
+    return [(key, title, body.format(**filled)) for key, title, body in by_language[locale]]
+
+
+def sections(locale=None):
+    """The policy's sections in the interface language."""
+    return fill(BY_LANGUAGE, locale)

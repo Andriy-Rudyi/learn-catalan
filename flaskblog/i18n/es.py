@@ -1045,7 +1045,6 @@ MESSAGES = {
     'Політика приватності': 'Política de privacidad',
     'Оновлено: {date}': 'Actualizada: {date}',
     'Які дані зберігає Learn Catalan, навіщо, кому вони передаються і як видалити свій акаунт.': 'Qué datos guarda Learn Catalan, para qué, a quién se comunican y cómo eliminar tu cuenta.',
-    'Як ми працюємо з вашими даними:': 'Cómo tratamos tus datos:',
     'Видалити акаунт': 'Eliminar cuenta',
     'Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.': 'La cuenta desaparece junto con tu diccionario, apuntes, claves de IA, publicaciones y comentarios. Tus propuestas de palabras y traducciones se quedan en el sitio sin tu nombre. No se puede deshacer.',
     'Щоб підтвердити, введіть своє ім’я користувача: {name}': 'Para confirmar, escribe tu nombre de usuario: {name}',
@@ -1053,4 +1052,11 @@ MESSAGES = {
     'Акаунт редактора так видалити не можна.': 'La cuenta de un editor no se puede eliminar así.',
     'Щоб видалити акаунт, введіть своє ім’я користувача точно так, як воно написане.': 'Para eliminar la cuenta, escribe tu nombre de usuario exactamente como está escrito.',
     'Акаунт і всі ваші дані видалено.': 'La cuenta y todos tus datos se han eliminado.',
+    # Terms of use
+    'Умови користування': 'Condiciones de uso',
+    'Умови користування Learn Catalan: акаунт, що можна і чого не можна, чий контент, API, функції ШІ, гарантії.': 'Condiciones de uso de Learn Catalan: tu cuenta, qué está permitido y qué no, de quién es el contenido, la API, las funciones de IA, garantías.',
+    'Реєструючись, ви погоджуєтеся з {terms} і {privacy}.': 'Al registrarte aceptas las {terms} y la {privacy}.',
+    'умовами користування': 'condiciones de uso',
+    'політикою приватності': 'política de privacidad',
+    'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'Al entrar por primera vez con Google o Telegram creas una cuenta y aceptas las {terms} y la {privacy}.',
 }
