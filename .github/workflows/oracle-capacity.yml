@@ -50,7 +50,7 @@ jobs:
             echo "go=yes" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.ready.outputs.go == 'yes'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - if: steps.ready.outputs.go == 'yes'
         name: Oracle CLI
         run: |
