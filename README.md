@@ -1131,7 +1131,7 @@ look (same templates' markup and CSS classes, the same word panel,
   Ukrainian, Catalan and Spanish, each with examples and
   exercises, the same in every language but for their instructions. The same
   rule holds: only the choice of topics was checked against published grammars.
-  The first lessons (173 so far, all of A1 and A2; `FRENCH_IN_DETAIL` in the
+  The first lessons (274 so far, all of A1, A2 and B1; `FRENCH_IN_DETAIL` in the
   tests) are also explained in detail in all three languages, with a picture, a short
   dialogue, the usual mistakes and three or four exercises; the rest follow
   level by level.
