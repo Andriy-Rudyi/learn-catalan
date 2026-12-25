@@ -226,7 +226,7 @@ class SectionTests(AppTestCase):
         """The detailed French lessons have their picture, further parts and
         mistakes in Ukrainian, Catalan and Spanish, about the same French."""
         lessons = content_of('fr')['grammar'][:self.FRENCH_IN_DETAIL]
-        for item in lessons:
+        for item in lessons + content_of('fr')['phonetics']:
             for block in (item, item['ca'], item['es']):
                 self.assertEqual(block['picture']['type'], item['picture']['type'], item['title'])
                 self.assertEqual(len(block['picture']['items']), len(item['picture']['items']), item['title'])

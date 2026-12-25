@@ -271908,6 +271908,219 @@
       "pain",
       "pa"
      ]
+    ],
+    "more": [
+     {
+      "title": "Quatre sons, moltes grafies",
+      "table": {
+       "head": [
+        "So",
+        "Grafies",
+        "Paraules"
+       ],
+       "lang_columns": [
+        1,
+        2
+       ],
+       "rows": [
+        [
+         "[ɑ̃]",
+         "an, am, en, em",
+         "dans, chambre, vent, temps"
+        ],
+        [
+         "[ɔ̃]",
+         "on, om",
+         "maison, nombre"
+        ],
+        [
+         "[ɛ̃]",
+         "in, im, ain, ein, yn, (i)en",
+         "matin, simple, main, plein, bien"
+        ],
+        [
+         "[œ̃]",
+         "un, um",
+         "un, lundi, parfum"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Davant de b, p, m s'escriu m: chambre, temps. Molts francesos, sobretot a París, pronuncien un [œ̃] igual que [ɛ̃]: totes dues maneres són bones."
+      ],
+      "examples": [
+       [
+        "Mon cousin vient en juin.",
+        "El meu cosí ve al juny."
+       ]
+      ]
+     },
+     {
+      "title": "Quan no hi ha so nasal",
+      "paragraphs": [
+       "Si després de n o m hi ha una vocal o una altra n o m, la vocal és normal i la n sona: bon [bɔ̃], però bonne [bɔn]; un [œ̃], però une [yn]; vin, però vinaigre; an, però année. Sovint és el que distingeix el masculí del femení."
+      ],
+      "examples": [
+       [
+        "Il est italien, elle est italienne.",
+        "Ell és italià, ella és italiana."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Un bon vin blanc, monsieur?",
+        "Un bon vi blanc, senyor?"
+       ],
+       [
+        "Non, du pain et du vent... pardon, du vin!",
+        "No, pa i vent... vull dir, vi!"
+       ],
+       [
+        "Le vent est gratuit.",
+        "El vent és gratuït."
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "bon [bɔn]",
+      "bon [bɔ̃]",
+      "La n no es pronuncia."
+     ],
+     [
+      "bonne [bɔ̃]",
+      "bonne [bɔn]",
+      "Dues n i vocal: no és nasal."
+     ],
+     [
+      "vent [vɛ̃]",
+      "vent [vɑ̃]",
+      "En sona com an; [vɛ̃] és vin."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "mood-surprised",
+       "title": "[ɔ̃]",
+       "note": "llavis rodons",
+       "items": [
+        "bon",
+        "maison",
+        "nom"
+       ]
+      },
+      {
+       "icon": "mood-smile",
+       "title": "[ɛ̃]",
+       "note": "llavis estirats",
+       "items": [
+        "vin",
+        "pain",
+        "bien"
+       ]
+      },
+      {
+       "icon": "circle",
+       "title": "[ɑ̃]",
+       "note": "boca ben oberta",
+       "items": [
+        "enfant",
+        "vent",
+        "chambre"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "Quin so és: [ɑ̃], [ɔ̃] o [ɛ̃]?",
+      "items": [
+       {
+        "q": "blanc",
+        "a": "[ɑ̃]"
+       },
+       {
+        "q": "maison",
+        "a": "[ɔ̃]"
+       },
+       {
+        "q": "jardin",
+        "a": "[ɛ̃]"
+       },
+       {
+        "q": "temps",
+        "a": "[ɑ̃]"
+       },
+       {
+        "q": "main",
+        "a": "[ɛ̃]"
+       },
+       {
+        "q": "nombre",
+        "a": "[ɔ̃]"
+       }
+      ]
+     },
+     {
+      "instruction": "Hi ha so nasal? «oui» o «non».",
+      "items": [
+       {
+        "q": "une",
+        "a": "non"
+       },
+       {
+        "q": "lundi",
+        "a": "oui"
+       },
+       {
+        "q": "bonne",
+        "a": "non"
+       },
+       {
+        "q": "chien",
+        "a": "oui"
+       },
+       {
+        "q": "année",
+        "a": "non"
+       },
+       {
+        "q": "ensemble",
+        "a": "oui"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu el masculí: apareixerà un so nasal.",
+      "items": [
+       {
+        "q": "bonne",
+        "a": "bon"
+       },
+       {
+        "q": "voisine",
+        "a": "voisin"
+       },
+       {
+        "q": "italienne",
+        "a": "italien"
+       },
+       {
+        "q": "brune",
+        "a": "brun"
+       },
+       {
+        "q": "patronne",
+        "a": "patron"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -271933,8 +272146,434 @@
       "pain",
       "pan"
      ]
+    ],
+    "more": [
+     {
+      "title": "Cuatro sonidos, muchas grafías",
+      "table": {
+       "head": [
+        "Sonido",
+        "Grafías",
+        "Palabras"
+       ],
+       "lang_columns": [
+        1,
+        2
+       ],
+       "rows": [
+        [
+         "[ɑ̃]",
+         "an, am, en, em",
+         "dans, chambre, vent, temps"
+        ],
+        [
+         "[ɔ̃]",
+         "on, om",
+         "maison, nombre"
+        ],
+        [
+         "[ɛ̃]",
+         "in, im, ain, ein, yn, (i)en",
+         "matin, simple, main, plein, bien"
+        ],
+        [
+         "[œ̃]",
+         "un, um",
+         "un, lundi, parfum"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Delante de b, p, m se escribe m: chambre, temps. Muchos franceses, sobre todo en París, pronuncian un [œ̃] igual que [ɛ̃]: las dos maneras son buenas."
+      ],
+      "examples": [
+       [
+        "Mon cousin vient en juin.",
+        "Mi primo viene en junio."
+       ]
+      ]
+     },
+     {
+      "title": "Cuando no hay sonido nasal",
+      "paragraphs": [
+       "Si después de n o m hay una vocal u otra n o m, la vocal es normal y la n suena: bon [bɔ̃], pero bonne [bɔn]; un [œ̃], pero une [yn]; vin, pero vinaigre; an, pero année. A menudo es lo que distingue el masculino del femenino."
+      ],
+      "examples": [
+       [
+        "Il est italien, elle est italienne.",
+        "Él es italiano, ella es italiana."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Un bon vin blanc, monsieur?",
+        "¿Un buen vino blanco, señor?"
+       ],
+       [
+        "Non, du pain et du vent... pardon, du vin!",
+        "No, pan y viento... perdón, ¡vino!"
+       ],
+       [
+        "Le vent est gratuit.",
+        "El viento es gratis."
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "bon [bɔn]",
+      "bon [bɔ̃]",
+      "La n no se pronuncia."
+     ],
+     [
+      "bonne [bɔ̃]",
+      "bonne [bɔn]",
+      "Dos n y vocal: no es nasal."
+     ],
+     [
+      "vent [vɛ̃]",
+      "vent [vɑ̃]",
+      "En suena como an; [vɛ̃] es vin."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "mood-surprised",
+       "title": "[ɔ̃]",
+       "note": "labios redondos",
+       "items": [
+        "bon",
+        "maison",
+        "nom"
+       ]
+      },
+      {
+       "icon": "mood-smile",
+       "title": "[ɛ̃]",
+       "note": "labios estirados",
+       "items": [
+        "vin",
+        "pain",
+        "bien"
+       ]
+      },
+      {
+       "icon": "circle",
+       "title": "[ɑ̃]",
+       "note": "boca bien abierta",
+       "items": [
+        "enfant",
+        "vent",
+        "chambre"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "¿Qué sonido es: [ɑ̃], [ɔ̃] o [ɛ̃]?",
+      "items": [
+       {
+        "q": "blanc",
+        "a": "[ɑ̃]"
+       },
+       {
+        "q": "maison",
+        "a": "[ɔ̃]"
+       },
+       {
+        "q": "jardin",
+        "a": "[ɛ̃]"
+       },
+       {
+        "q": "temps",
+        "a": "[ɑ̃]"
+       },
+       {
+        "q": "main",
+        "a": "[ɛ̃]"
+       },
+       {
+        "q": "nombre",
+        "a": "[ɔ̃]"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Hay sonido nasal? «oui» o «non».",
+      "items": [
+       {
+        "q": "une",
+        "a": "non"
+       },
+       {
+        "q": "lundi",
+        "a": "oui"
+       },
+       {
+        "q": "bonne",
+        "a": "non"
+       },
+       {
+        "q": "chien",
+        "a": "oui"
+       },
+       {
+        "q": "année",
+        "a": "non"
+       },
+       {
+        "q": "ensemble",
+        "a": "oui"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe el masculino: aparecerá un sonido nasal.",
+      "items": [
+       {
+        "q": "bonne",
+        "a": "bon"
+       },
+       {
+        "q": "voisine",
+        "a": "voisin"
+       },
+       {
+        "q": "italienne",
+        "a": "italien"
+       },
+       {
+        "q": "brune",
+        "a": "brun"
+       },
+       {
+        "q": "patronne",
+        "a": "patron"
+       }
+      ]
+     }
     ]
-   }
+   },
+   "more": [
+    {
+     "title": "Чотири звуки, багато написань",
+     "table": {
+      "head": [
+       "Звук",
+       "Написання",
+       "Слова"
+      ],
+      "lang_columns": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "[ɑ̃]",
+        "an, am, en, em",
+        "dans, chambre, vent, temps"
+       ],
+       [
+        "[ɔ̃]",
+        "on, om",
+        "maison, nombre"
+       ],
+       [
+        "[ɛ̃]",
+        "in, im, ain, ein, yn, (i)en",
+        "matin, simple, main, plein, bien"
+       ],
+       [
+        "[œ̃]",
+        "un, um",
+        "un, lundi, parfum"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Перед b, p, m пишемо m, а не n: chambre, temps. Багато французів, надто в Парижі, вимовляють un [œ̃] так само, як [ɛ̃]: обидва варіанти правильні."
+     ],
+     "examples": [
+      [
+       "Mon cousin vient en juin.",
+       "Мій двоюрідний брат приїде в червні."
+      ]
+     ]
+    },
+    {
+     "title": "Коли носового звука немає",
+     "paragraphs": [
+      "Якщо після n чи m іде голосна або ще одна n чи m, голосний звичайний, а n чути: bon [bɔ̃], але bonne [bɔn]; un [œ̃], але une [yn]; vin, але vinaigre; an, але année. Саме так часто відрізняють чоловічий рід від жіночого. Перевірка: затисніть ніс. Носовий звук зміниться, а «н» на кінці ви не почуєте."
+     ],
+     "examples": [
+      [
+       "Il est italien, elle est italienne.",
+       "Він італієць, вона італійка."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Un bon vin blanc, monsieur?",
+       "Доброго білого вина, пане?"
+      ],
+      [
+       "Non, du pain et du vent... pardon, du vin!",
+       "Ні, хліба й вітру... тобто вина!"
+      ],
+      [
+       "Le vent est gratuit.",
+       "Вітер безплатний."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "bon [bɔn]",
+     "bon [bɔ̃]",
+     "N не вимовляють."
+    ],
+    [
+     "bonne [bɔ̃]",
+     "bonne [bɔn]",
+     "Дві n і голосна: звук не носовий."
+    ],
+    [
+     "vent [vɛ̃]",
+     "vent [vɑ̃]",
+     "En звучить як an; [vɛ̃] це vin."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "mood-surprised",
+      "title": "[ɔ̃]",
+      "note": "губи кружечком",
+      "items": [
+       "bon",
+       "maison",
+       "nom"
+      ]
+     },
+     {
+      "icon": "mood-smile",
+      "title": "[ɛ̃]",
+      "note": "губи розтягнуті",
+      "items": [
+       "vin",
+       "pain",
+       "bien"
+      ]
+     },
+     {
+      "icon": "circle",
+      "title": "[ɑ̃]",
+      "note": "рот широко відкритий",
+      "items": [
+       "enfant",
+       "vent",
+       "chambre"
+      ]
+     }
+    ]
+   },
+   "exercises": [
+    {
+     "instruction": "Який це звук: [ɑ̃], [ɔ̃] чи [ɛ̃]?",
+     "items": [
+      {
+       "q": "blanc",
+       "a": "[ɑ̃]"
+      },
+      {
+       "q": "maison",
+       "a": "[ɔ̃]"
+      },
+      {
+       "q": "jardin",
+       "a": "[ɛ̃]"
+      },
+      {
+       "q": "temps",
+       "a": "[ɑ̃]"
+      },
+      {
+       "q": "main",
+       "a": "[ɛ̃]"
+      },
+      {
+       "q": "nombre",
+       "a": "[ɔ̃]"
+      }
+     ]
+    },
+    {
+     "instruction": "Чи є носовий звук? «oui» або «non».",
+     "items": [
+      {
+       "q": "une",
+       "a": "non"
+      },
+      {
+       "q": "lundi",
+       "a": "oui"
+      },
+      {
+       "q": "bonne",
+       "a": "non"
+      },
+      {
+       "q": "chien",
+       "a": "oui"
+      },
+      {
+       "q": "année",
+       "a": "non"
+      },
+      {
+       "q": "ensemble",
+       "a": "oui"
+      }
+     ]
+    },
+    {
+     "instruction": "Напишіть чоловічий рід: з'явиться носовий звук.",
+     "items": [
+      {
+       "q": "bonne",
+       "a": "bon"
+      },
+      {
+       "q": "voisine",
+       "a": "voisin"
+      },
+      {
+       "q": "italienne",
+       "a": "italien"
+      },
+      {
+       "q": "brune",
+       "a": "brun"
+      },
+      {
+       "q": "patronne",
+       "a": "patron"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Німі кінцеві літери і зв'язування (liaison)",
@@ -271976,6 +272615,237 @@
       "petit ami",
       "xicot"
      ]
+    ],
+    "more": [
+     {
+      "title": "Quines lletres sonen",
+      "paragraphs": [
+       "Solen ser mudes: s, t, d, x, z, p, e: grand, prix, chez, trop. Solen sonar c, r, f, l (pista: les consonants de CaReFuL): sac, mer, neuf, avril. Hi ha excepcions: la r calla a parler, papier; la c a blanc, tabac; sona la s de bus, fils."
+      ],
+      "examples": [
+       [
+        "Mon fils arrive par le bus de neuf heures.",
+        "El meu fill arriba amb l'autobús de les nou."
+       ]
+      ]
+     },
+     {
+      "title": "Quan s'enllaça",
+      "table": {
+       "head": [
+        "Obligatori",
+        "Mai"
+       ],
+       "lang_columns": [
+        0,
+        1
+       ],
+       "rows": [
+        [
+         "les amis, un grand homme",
+         "Jean / arrive"
+        ],
+        [
+         "nous avons, ils ont",
+         "un enfant / aimable"
+        ],
+        [
+         "chez elle, dans un sac, très utile",
+         "Paul et / Anne"
+        ],
+        [
+         "c'est ici, quand il pleut",
+         "les / héros"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "En l'enllaç, s, x, z sonen [z] i d sona [t]: grand homme [ɡʁɑ̃tɔm]. Després d'et no hi ha mai enllaç."
+      ],
+      "examples": [
+       [
+        "Ils ont deux enfants et un chat.",
+        "Tenen dos fills i un gat."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Ils sont ici?",
+        "Són aquí?"
+       ],
+       [
+        "Non, ils ont un chien.",
+        "No, tenen un gos."
+       ],
+       [
+        "Ils sont ou ils ont?",
+        "Són o tenen?"
+       ],
+       [
+        "Écoute bien: [s], ils sont; [z], ils ont!",
+        "Escolta bé: [s], ils sont; [z], ils ont!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "petit [pətit]",
+      "petit [pəti]",
+      "La t és muda."
+     ],
+     [
+      "et / elle [etɛl]",
+      "et / elle [e ɛl]",
+      "Després d'et no s'enllaça."
+     ],
+     [
+      "ils ont [ilsɔ̃]",
+      "ils ont [ilzɔ̃]",
+      "Amb [s] és ils sont."
+     ]
+    ],
+    "picture": {
+     "type": "scheme",
+     "items": [
+      {
+       "pieces": [
+        [
+         "le",
+         ""
+        ],
+        [
+         "s",
+         "muda",
+         true
+        ],
+        [
+         "parents",
+         ""
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "le",
+         ""
+        ],
+        [
+         "s",
+         "[z]",
+         true
+        ],
+        [
+         "amis",
+         "vocal",
+         true
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "gran",
+         ""
+        ],
+        [
+         "d",
+         "[t]",
+         true
+        ],
+        [
+         "homme",
+         "vocal",
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "Sona l'última consonant? «oui» o «non».",
+      "items": [
+       {
+        "q": "sac",
+        "a": "oui"
+       },
+       {
+        "q": "trop",
+        "a": "non"
+       },
+       {
+        "q": "chez",
+        "a": "non"
+       },
+       {
+        "q": "avril",
+        "a": "oui"
+       },
+       {
+        "q": "parler",
+        "a": "non"
+       },
+       {
+        "q": "bus",
+        "a": "oui"
+       }
+      ]
+     },
+     {
+      "instruction": "Quin so apareix en l'enllaç: [z], [t], [n] o cap (0)?",
+      "items": [
+       {
+        "q": "les amis",
+        "a": "[z]"
+       },
+       {
+        "q": "un ami",
+        "a": "[n]"
+       },
+       {
+        "q": "un grand arbre",
+        "a": "[t]"
+       },
+       {
+        "q": "et alors",
+        "a": "0"
+       },
+       {
+        "q": "deux heures",
+        "a": "[z]"
+       },
+       {
+        "q": "c'est ici",
+        "a": "[t]"
+       }
+      ]
+     },
+     {
+      "instruction": "Ils sont o ils ont?",
+      "items": [
+       {
+        "q": "___ faim.",
+        "a": "Ils ont"
+       },
+       {
+        "q": "___ fatigués.",
+        "a": "Ils sont"
+       },
+       {
+        "q": "___ une grande maison.",
+        "a": "Ils ont"
+       },
+       {
+        "q": "___ à Paris.",
+        "a": "Ils sont"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -271997,8 +272867,470 @@
       "petit ami",
       "novio"
      ]
+    ],
+    "more": [
+     {
+      "title": "Qué letras suenan",
+      "paragraphs": [
+       "Suelen ser mudas: s, t, d, x, z, p, e: grand, prix, chez, trop. Suelen sonar c, r, f, l (pista: las consonantes de CaReFuL): sac, mer, neuf, avril. Hay excepciones: la r calla en parler, papier; la c en blanc, tabac; suena la s de bus, fils."
+      ],
+      "examples": [
+       [
+        "Mon fils arrive par le bus de neuf heures.",
+        "Mi hijo llega en el autobús de las nueve."
+       ]
+      ]
+     },
+     {
+      "title": "Cuándo se enlaza",
+      "table": {
+       "head": [
+        "Obligatorio",
+        "Nunca"
+       ],
+       "lang_columns": [
+        0,
+        1
+       ],
+       "rows": [
+        [
+         "les amis, un grand homme",
+         "Jean / arrive"
+        ],
+        [
+         "nous avons, ils ont",
+         "un enfant / aimable"
+        ],
+        [
+         "chez elle, dans un sac, très utile",
+         "Paul et / Anne"
+        ],
+        [
+         "c'est ici, quand il pleut",
+         "les / héros"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "En el enlace, s, x, z suenan [z] y d suena [t]: grand homme [ɡʁɑ̃tɔm]. Después de et nunca hay enlace."
+      ],
+      "examples": [
+       [
+        "Ils ont deux enfants et un chat.",
+        "Tienen dos hijos y un gato."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Ils sont ici?",
+        "¿Están aquí?"
+       ],
+       [
+        "Non, ils ont un chien.",
+        "No, tienen un perro."
+       ],
+       [
+        "Ils sont ou ils ont?",
+        "¿Son o tienen?"
+       ],
+       [
+        "Écoute bien: [s], ils sont; [z], ils ont!",
+        "Escucha bien: [s], ils sont; [z], ils ont!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "petit [pətit]",
+      "petit [pəti]",
+      "La t es muda."
+     ],
+     [
+      "et / elle [etɛl]",
+      "et / elle [e ɛl]",
+      "Después de et no se enlaza."
+     ],
+     [
+      "ils ont [ilsɔ̃]",
+      "ils ont [ilzɔ̃]",
+      "Con [s] es ils sont."
+     ]
+    ],
+    "picture": {
+     "type": "scheme",
+     "items": [
+      {
+       "pieces": [
+        [
+         "le",
+         ""
+        ],
+        [
+         "s",
+         "muda",
+         true
+        ],
+        [
+         "parents",
+         ""
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "le",
+         ""
+        ],
+        [
+         "s",
+         "[z]",
+         true
+        ],
+        [
+         "amis",
+         "vocal",
+         true
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "gran",
+         ""
+        ],
+        [
+         "d",
+         "[t]",
+         true
+        ],
+        [
+         "homme",
+         "vocal",
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "¿Suena la última consonante? «oui» o «non».",
+      "items": [
+       {
+        "q": "sac",
+        "a": "oui"
+       },
+       {
+        "q": "trop",
+        "a": "non"
+       },
+       {
+        "q": "chez",
+        "a": "non"
+       },
+       {
+        "q": "avril",
+        "a": "oui"
+       },
+       {
+        "q": "parler",
+        "a": "non"
+       },
+       {
+        "q": "bus",
+        "a": "oui"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Qué sonido aparece en el enlace: [z], [t], [n] o ninguno (0)?",
+      "items": [
+       {
+        "q": "les amis",
+        "a": "[z]"
+       },
+       {
+        "q": "un ami",
+        "a": "[n]"
+       },
+       {
+        "q": "un grand arbre",
+        "a": "[t]"
+       },
+       {
+        "q": "et alors",
+        "a": "0"
+       },
+       {
+        "q": "deux heures",
+        "a": "[z]"
+       },
+       {
+        "q": "c'est ici",
+        "a": "[t]"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Ils sont o ils ont?",
+      "items": [
+       {
+        "q": "___ faim.",
+        "a": "Ils ont"
+       },
+       {
+        "q": "___ fatigués.",
+        "a": "Ils sont"
+       },
+       {
+        "q": "___ une grande maison.",
+        "a": "Ils ont"
+       },
+       {
+        "q": "___ à Paris.",
+        "a": "Ils sont"
+       }
+      ]
+     }
     ]
-   }
+   },
+   "more": [
+    {
+     "title": "Які літери чути",
+     "paragraphs": [
+      "Зазвичай німі: s, t, d, x, z, p, e: grand, prix, chez, trop. Зазвичай чути c, r, f, l (підказка: приголосні слова CaReFuL): sac, mer, neuf, avril. Є винятки: r мовчить у parler, papier; c у blanc, tabac; чути s у bus, fils, t у huit, est (схід)."
+     ],
+     "examples": [
+      [
+       "Mon fils arrive par le bus de neuf heures.",
+       "Мій син приїде автобусом о дев'ятій."
+      ]
+     ]
+    },
+    {
+     "title": "Коли зв'язувати",
+     "table": {
+      "head": [
+       "Обов'язково",
+       "Ніколи"
+      ],
+      "lang_columns": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "les amis, un grand homme",
+        "Jean / arrive"
+       ],
+       [
+        "nous avons, ils ont",
+        "un enfant / aimable"
+       ],
+       [
+        "chez elle, dans un sac, très utile",
+        "Paul et / Anne"
+       ],
+       [
+        "c'est ici, quand il pleut",
+        "les / héros"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "У зв'язуванні s, x, z звучать [z], d звучить [t]: grand homme [ɡʁɑ̃tɔm]. Після et зв'язування немає ніколи."
+     ],
+     "examples": [
+      [
+       "Ils ont deux enfants et un chat.",
+       "У них двоє дітей і кіт."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Ils sont ici?",
+       "Вони тут?"
+      ],
+      [
+       "Non, ils ont un chien.",
+       "Ні, в них є собака."
+      ],
+      [
+       "Ils sont ou ils ont?",
+       "«Є» чи «мають»?"
+      ],
+      [
+       "Écoute bien: [s], ils sont; [z], ils ont!",
+       "Слухай: [s]: ils sont; [z]: ils ont!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "petit [pətit]",
+     "petit [pəti]",
+     "T німе."
+    ],
+    [
+     "et / elle [etɛl]",
+     "et / elle [e ɛl]",
+     "Після et не зв'язують."
+    ],
+    [
+     "ils ont [ilsɔ̃]",
+     "ils ont [ilzɔ̃]",
+     "З [s] це вже ils sont."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "le",
+        ""
+       ],
+       [
+        "s",
+        "німа",
+        true
+       ],
+       [
+        "parents",
+        ""
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "le",
+        ""
+       ],
+       [
+        "s",
+        "[z]",
+        true
+       ],
+       [
+        "amis",
+        "голосна",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "gran",
+        ""
+       ],
+       [
+        "d",
+        "[t]",
+        true
+       ],
+       [
+        "homme",
+        "голосна",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   "exercises": [
+    {
+     "instruction": "Чи чути останній приголосний? «oui» або «non».",
+     "items": [
+      {
+       "q": "sac",
+       "a": "oui"
+      },
+      {
+       "q": "trop",
+       "a": "non"
+      },
+      {
+       "q": "chez",
+       "a": "non"
+      },
+      {
+       "q": "avril",
+       "a": "oui"
+      },
+      {
+       "q": "parler",
+       "a": "non"
+      },
+      {
+       "q": "bus",
+       "a": "oui"
+      }
+     ]
+    },
+    {
+     "instruction": "Який звук з'являється у зв'язуванні: [z], [t], [n] чи жодного (0)?",
+     "items": [
+      {
+       "q": "les amis",
+       "a": "[z]"
+      },
+      {
+       "q": "un ami",
+       "a": "[n]"
+      },
+      {
+       "q": "un grand arbre",
+       "a": "[t]"
+      },
+      {
+       "q": "et alors",
+       "a": "0"
+      },
+      {
+       "q": "deux heures",
+       "a": "[z]"
+      },
+      {
+       "q": "c'est ici",
+       "a": "[t]"
+      }
+     ]
+    },
+    {
+     "instruction": "Ils sont чи ils ont? Поставте те, що підходить.",
+     "items": [
+      {
+       "q": "___ faim.",
+       "a": "Ils ont"
+      },
+      {
+       "q": "___ fatigués.",
+       "a": "Ils sont"
+      },
+      {
+       "q": "___ une grande maison.",
+       "a": "Ils ont"
+      },
+      {
+       "q": "___ à Paris.",
+       "a": "Ils sont"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Голосні e, é, è",
@@ -272068,6 +273400,218 @@
       "Mon père est très gentil.",
       "El meu pare és molt amable."
      ]
+    ],
+    "more": [
+     {
+      "title": "On és cada e",
+      "table": {
+       "head": [
+        "So",
+        "Grafies",
+        "Paraules"
+       ],
+       "lang_columns": [
+        1
+       ],
+       "rows": [
+        [
+         "[e]",
+         "é, -er, -ez, -ed, les, des, mes",
+         "clé, manger, nez, pied, les"
+        ],
+        [
+         "[ɛ]",
+         "è, ê, ai, ei, -et, e + rr, ll, tt, ss",
+         "père, tête, lait, neige, billet, belle"
+        ],
+        [
+         "[ə]",
+         "e a final de síl·laba",
+         "je, me, regarder"
+        ],
+        [
+         "(ø)",
+         "e final",
+         "table, grande"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "La e final muda no sona, però «desperta» la consonant del davant: petit [pəti], petite [pətit]."
+      ],
+      "examples": [
+       [
+        "La petite fille mange une crêpe.",
+        "La nena petita menja una crep."
+       ]
+      ]
+     },
+     {
+      "title": "Per a què serveixen els accents",
+      "paragraphs": [
+       "L'accent marca el so, no la síl·laba tònica: a préférer l'accent de veu cau al final. Davant de dues consonants no se'n posa: belle, merci. En els verbs, é o e es torna è davant de consonant + e muda: je préfère, nous préférons; j'achète, nous achetons. Ë: vocals separades: Noël."
+      ],
+      "examples": [
+       [
+        "J'achète un vélo pour Noël.",
+        "Compro una bicicleta per Nadal."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Tu as pêché, mon fils?",
+        "Has pescat, fill meu? (pêcher: pescar, pécher: pecar)"
+       ],
+       [
+        "Oui, mon père, tous les samedis.",
+        "Sí, pare, cada dissabte."
+       ],
+       [
+        "C'est grave!",
+        "Això és greu!"
+       ],
+       [
+        "Mais non, le poisson était délicieux!",
+        "Que va, el peix era boníssim!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "bèlle",
+      "belle",
+      "Davant de dues consonants, sense accent."
+     ],
+     [
+      "le [le]",
+      "le [lə]",
+      "[le] és les, plural."
+     ],
+     [
+      "je préfére",
+      "je préfère",
+      "Davant de e muda, è."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "mood-smile",
+       "title": "é [e]",
+       "note": "boca gairebé tancada",
+       "items": [
+        "café",
+        "parler",
+        "nez"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "è [ɛ]",
+       "note": "boca oberta",
+       "items": [
+        "mère",
+        "fête",
+        "lait"
+       ]
+      },
+      {
+       "icon": "mood-silence",
+       "title": "e [ə]",
+       "note": "breu, llavis rodons",
+       "items": [
+        "le",
+        "petit",
+        "samedi"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "Quin so té la part en majúscula: [e], [ɛ] o [ə]?",
+      "items": [
+       {
+        "q": "clÉ",
+        "a": "[e]"
+       },
+       {
+        "q": "pÈre",
+        "a": "[ɛ]"
+       },
+       {
+        "q": "lE chat",
+        "a": "[ə]"
+       },
+       {
+        "q": "mangER",
+        "a": "[e]"
+       },
+       {
+        "q": "lAIt",
+        "a": "[ɛ]"
+       },
+       {
+        "q": "nEZ",
+        "a": "[e]"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa é, è, ê o e.",
+      "items": [
+       {
+        "q": "l'___cole",
+        "a": "é"
+       },
+       {
+        "q": "ma m___re",
+        "a": "è"
+       },
+       {
+        "q": "la f___te",
+        "a": "ê"
+       },
+       {
+        "q": "m___rci",
+        "a": "e"
+       },
+       {
+        "q": "un ___l___phant",
+        "a": "é, é"
+       },
+       {
+        "q": "tr___s bien",
+        "a": "è"
+       }
+      ]
+     },
+     {
+      "instruction": "Le o les? Escriu l'article.",
+      "items": [
+       {
+        "q": "___ chat dort.",
+        "a": "Le"
+       },
+       {
+        "q": "___ chats dorment.",
+        "a": "Les"
+       },
+       {
+        "q": "J'aime ___ gâteaux.",
+        "a": "les"
+       },
+       {
+        "q": "Je mange ___ gâteau.",
+        "a": "le"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -272103,8 +273647,432 @@
       "Mon père est très gentil.",
       "Mi padre es muy amable."
      ]
+    ],
+    "more": [
+     {
+      "title": "Dónde está cada e",
+      "table": {
+       "head": [
+        "Sonido",
+        "Grafías",
+        "Palabras"
+       ],
+       "lang_columns": [
+        1
+       ],
+       "rows": [
+        [
+         "[e]",
+         "é, -er, -ez, -ed, les, des, mes",
+         "clé, manger, nez, pied, les"
+        ],
+        [
+         "[ɛ]",
+         "è, ê, ai, ei, -et, e + rr, ll, tt, ss",
+         "père, tête, lait, neige, billet, belle"
+        ],
+        [
+         "[ə]",
+         "e al final de sílaba",
+         "je, me, regarder"
+        ],
+        [
+         "(ø)",
+         "e final",
+         "table, grande"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "La e final muda no suena, pero «despierta» la consonante de delante: petit [pəti], petite [pətit]."
+      ],
+      "examples": [
+       [
+        "La petite fille mange une crêpe.",
+        "La niña pequeña come una crepe."
+       ]
+      ]
+     },
+     {
+      "title": "Para qué sirven los acentos",
+      "paragraphs": [
+       "El acento marca el sonido, no la sílaba tónica: en préférer la voz sube al final. Delante de dos consonantes no se pone: belle, merci. En los verbos, é o e se vuelve è delante de consonante + e muda: je préfère, nous préférons; j'achète, nous achetons. Ë: vocales separadas: Noël."
+      ],
+      "examples": [
+       [
+        "J'achète un vélo pour Noël.",
+        "Compro una bici para Navidad."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Tu as pêché, mon fils?",
+        "¿Has pescado, hijo mío? (pêcher: pescar, pécher: pecar)"
+       ],
+       [
+        "Oui, mon père, tous les samedis.",
+        "Sí, padre, todos los sábados."
+       ],
+       [
+        "C'est grave!",
+        "¡Eso es grave!"
+       ],
+       [
+        "Mais non, le poisson était délicieux!",
+        "Que no, ¡el pescado estaba buenísimo!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "bèlle",
+      "belle",
+      "Delante de dos consonantes, sin acento."
+     ],
+     [
+      "le [le]",
+      "le [lə]",
+      "[le] es les, plural."
+     ],
+     [
+      "je préfére",
+      "je préfère",
+      "Delante de e muda, è."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "mood-smile",
+       "title": "é [e]",
+       "note": "boca casi cerrada",
+       "items": [
+        "café",
+        "parler",
+        "nez"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "è [ɛ]",
+       "note": "boca abierta",
+       "items": [
+        "mère",
+        "fête",
+        "lait"
+       ]
+      },
+      {
+       "icon": "mood-silence",
+       "title": "e [ə]",
+       "note": "breve, labios redondos",
+       "items": [
+        "le",
+        "petit",
+        "samedi"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "¿Qué sonido tiene la parte en mayúscula: [e], [ɛ] o [ə]?",
+      "items": [
+       {
+        "q": "clÉ",
+        "a": "[e]"
+       },
+       {
+        "q": "pÈre",
+        "a": "[ɛ]"
+       },
+       {
+        "q": "lE chat",
+        "a": "[ə]"
+       },
+       {
+        "q": "mangER",
+        "a": "[e]"
+       },
+       {
+        "q": "lAIt",
+        "a": "[ɛ]"
+       },
+       {
+        "q": "nEZ",
+        "a": "[e]"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon é, è, ê o e.",
+      "items": [
+       {
+        "q": "l'___cole",
+        "a": "é"
+       },
+       {
+        "q": "ma m___re",
+        "a": "è"
+       },
+       {
+        "q": "la f___te",
+        "a": "ê"
+       },
+       {
+        "q": "m___rci",
+        "a": "e"
+       },
+       {
+        "q": "un ___l___phant",
+        "a": "é, é"
+       },
+       {
+        "q": "tr___s bien",
+        "a": "è"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Le o les? Escribe el artículo.",
+      "items": [
+       {
+        "q": "___ chat dort.",
+        "a": "Le"
+       },
+       {
+        "q": "___ chats dorment.",
+        "a": "Les"
+       },
+       {
+        "q": "J'aime ___ gâteaux.",
+        "a": "les"
+       },
+       {
+        "q": "Je mange ___ gâteau.",
+        "a": "le"
+       }
+      ]
+     }
     ]
-   }
+   },
+   "more": [
+    {
+     "title": "Де яке e",
+     "table": {
+      "head": [
+       "Звук",
+       "Написання",
+       "Слова"
+      ],
+      "lang_columns": [
+       1
+      ],
+      "rows": [
+       [
+        "[e]",
+        "é, -er, -ez, -ed, les, des, mes",
+        "clé, manger, nez, pied, les"
+       ],
+       [
+        "[ɛ]",
+        "è, ê, ai, ei, -et, e + rr, ll, tt, ss",
+        "père, tête, lait, neige, billet, belle"
+       ],
+       [
+        "[ə]",
+        "e в кінці складу",
+        "je, me, regarder"
+       ],
+       [
+        "(ø)",
+        "кінцеве e",
+        "table, grande"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Кінцеве німе e не чути, але воно «будить» приголосний перед собою: petit [pəti], petite [pətit]."
+     ],
+     "examples": [
+      [
+       "La petite fille mange une crêpe.",
+       "Маленька дівчинка їсть млинець."
+      ]
+     ]
+    },
+    {
+     "title": "Навіщо знаки",
+     "paragraphs": [
+      "Знак показує звук, а не наголос: у préférer наголос на останньому складі. Перед двома приголосними знака не ставлять: belle, merci. У дієсловах é чи e стає è, коли після приголосного йде німе e: je préfère, nous préférons; j'achète, nous achetons. Ë: голосні читаються окремо: Noël."
+     ],
+     "examples": [
+      [
+       "J'achète un vélo pour Noël.",
+       "Я купую велосипед на Різдво."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Tu as pêché, mon fils?",
+       "Ти рибалив, сину мій? (pêcher: рибалити, pécher: грішити)"
+      ],
+      [
+       "Oui, mon père, tous les samedis.",
+       "Так, отче, щосуботи."
+      ],
+      [
+       "C'est grave!",
+       "Це тяжко!"
+      ],
+      [
+       "Mais non, le poisson était délicieux!",
+       "Та ні, риба була смачна!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "bèlle",
+     "belle",
+     "Перед двома приголосними знака немає."
+    ],
+    [
+     "le [le]",
+     "le [lə]",
+     "[le] це les, множина."
+    ],
+    [
+     "je préfére",
+     "je préfère",
+     "Перед німим e пишемо è."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "mood-smile",
+      "title": "é [e]",
+      "note": "рот майже закритий",
+      "items": [
+       "café",
+       "parler",
+       "nez"
+      ]
+     },
+     {
+      "icon": "mood-surprised",
+      "title": "è [ɛ]",
+      "note": "рот відкритий",
+      "items": [
+       "mère",
+       "fête",
+       "lait"
+      ]
+     },
+     {
+      "icon": "mood-silence",
+      "title": "e [ə]",
+      "note": "коротке, губи округлені",
+      "items": [
+       "le",
+       "petit",
+       "samedi"
+      ]
+     }
+    ]
+   },
+   "exercises": [
+    {
+     "instruction": "Який звук передає велика літера: [e], [ɛ] чи [ə]?",
+     "items": [
+      {
+       "q": "clÉ",
+       "a": "[e]"
+      },
+      {
+       "q": "pÈre",
+       "a": "[ɛ]"
+      },
+      {
+       "q": "lE chat",
+       "a": "[ə]"
+      },
+      {
+       "q": "mangER",
+       "a": "[e]"
+      },
+      {
+       "q": "lAIt",
+       "a": "[ɛ]"
+      },
+      {
+       "q": "nEZ",
+       "a": "[e]"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте é, è, ê або e.",
+     "items": [
+      {
+       "q": "l'___cole",
+       "a": "é"
+      },
+      {
+       "q": "ma m___re",
+       "a": "è"
+      },
+      {
+       "q": "la f___te",
+       "a": "ê"
+      },
+      {
+       "q": "m___rci",
+       "a": "e"
+      },
+      {
+       "q": "un ___l___phant",
+       "a": "é, é"
+      },
+      {
+       "q": "tr___s bien",
+       "a": "è"
+      }
+     ]
+    },
+    {
+     "instruction": "Le чи les? Однина чи множина: напишіть артикль.",
+     "items": [
+      {
+       "q": "___ chat dort.",
+       "a": "Le"
+      },
+      {
+       "q": "___ chats dorment.",
+       "a": "Les"
+      },
+      {
+       "q": "J'aime ___ gâteaux.",
+       "a": "les"
+      },
+      {
+       "q": "Je mange ___ gâteau.",
+       "a": "le"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Голосні eu: [ø] та [œ]",
@@ -272166,6 +274134,180 @@
       "Ma sœur a deux enfants.",
       "La meva germana té dos fills."
      ]
+    ],
+    "more": [
+     {
+      "title": "Com s'aprèn",
+      "paragraphs": [
+       "Digues una é llarga, no moguis la llengua i arrodoneix els llavis a poc a poc: ja tens [ø]. Ara obre una mica la boca: [œ]. Un mirall ajuda. No el canviïs per «e» ni per «o»: deux no és ni «de» ni «do»."
+      ],
+      "examples": [
+       [
+        "Il pleut un peu sur mes cheveux.",
+        "Plou una mica sobre els meus cabells."
+       ]
+      ]
+     },
+     {
+      "title": "Singular i plural",
+      "paragraphs": [
+       "Alguns mots canvien de so: un œuf [œf], des œufs [ø]; un bœuf [bœf], des bœufs [bø]. També en verbs: il peut [pø], ils peuvent [pœv]; il veut, ils veulent. A avoir, eu sona [y]: j'ai eu [y]. Després de c i g s'escriu ue: accueil, orgueil."
+      ],
+      "examples": [
+       [
+        "Je voudrais deux œufs, pas un œuf.",
+        "Voldria dos ous, no un."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Tu veux un œuf?",
+        "Vols un ou?"
+       ],
+       [
+        "Deux! Je suis un peu nerveuse.",
+        "Dos! Estic una mica nerviosa."
+       ],
+       [
+        "Tu as peur?",
+        "Tens por?"
+       ],
+       [
+        "Oui: c'est ma sœur qui les fait cuire!",
+        "Sí: els cou la meva germana!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "des œufs [dezœf]",
+      "des œufs [dezø]",
+      "En plural la f calla."
+     ],
+     [
+      "j'ai eu [ʒe ø]",
+      "j'ai eu [ʒe y]",
+      "Participi d'avoir: [y]."
+     ],
+     [
+      "deux [du]",
+      "deux [dø]",
+      "[du] és doux, suau."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "circle",
+       "title": "[ø]",
+       "note": "tancat: final de mot",
+       "items": [
+        "deux",
+        "peu",
+        "des œufs"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "[œ]",
+       "note": "obert: davant de consonant",
+       "items": [
+        "peur",
+        "sœur",
+        "un œuf"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "[ø] o [œ]?",
+      "items": [
+       {
+        "q": "bleu",
+        "a": "[ø]"
+       },
+       {
+        "q": "fleur",
+        "a": "[œ]"
+       },
+       {
+        "q": "heure",
+        "a": "[œ]"
+       },
+       {
+        "q": "monsieur",
+        "a": "[ø]"
+       },
+       {
+        "q": "neuf",
+        "a": "[œ]"
+       },
+       {
+        "q": "heureuse",
+        "a": "[ø]"
+       }
+      ]
+     },
+     {
+      "instruction": "Quina vocal: [u], [y] o [ø]?",
+      "items": [
+       {
+        "q": "roue",
+        "a": "[u]"
+       },
+       {
+        "q": "rue",
+        "a": "[y]"
+       },
+       {
+        "q": "peu",
+        "a": "[ø]"
+       },
+       {
+        "q": "pour",
+        "a": "[u]"
+       },
+       {
+        "q": "j'ai eu",
+        "a": "[y]"
+       },
+       {
+        "q": "cheveux",
+        "a": "[ø]"
+       }
+      ]
+     },
+     {
+      "instruction": "Completa: eu, œu o ue.",
+      "items": [
+       {
+        "q": "ma s___r",
+        "a": "œu"
+       },
+       {
+        "q": "une fl___r",
+        "a": "eu"
+       },
+       {
+        "q": "l'acc___il",
+        "a": "ue"
+       },
+       {
+        "q": "d___x",
+        "a": "eu"
+       },
+       {
+        "q": "un ___f",
+        "a": "œu"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -272197,8 +274339,356 @@
       "Ma sœur a deux enfants.",
       "Mi hermana tiene dos hijos."
      ]
+    ],
+    "more": [
+     {
+      "title": "Cómo se aprende",
+      "paragraphs": [
+       "Di una e larga, no muevas la lengua y redondea los labios poco a poco: ya tienes [ø]. Ahora abre un poco la boca: [œ]. Un espejo ayuda. No lo cambies por «e» ni por «o»: deux no es ni «de» ni «do»."
+      ],
+      "examples": [
+       [
+        "Il pleut un peu sur mes cheveux.",
+        "Llueve un poco sobre mi pelo."
+       ]
+      ]
+     },
+     {
+      "title": "Singular y plural",
+      "paragraphs": [
+       "Algunas palabras cambian de sonido: un œuf [œf], des œufs [ø]; un bœuf [bœf], des bœufs [bø]. También en verbos: il peut [pø], ils peuvent [pœv]; il veut, ils veulent. En avoir, eu suena [y]: j'ai eu [y]. Después de c y g se escribe ue: accueil, orgueil."
+      ],
+      "examples": [
+       [
+        "Je voudrais deux œufs, pas un œuf.",
+        "Querría dos huevos, no uno."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Tu veux un œuf?",
+        "¿Quieres un huevo?"
+       ],
+       [
+        "Deux! Je suis un peu nerveuse.",
+        "¡Dos! Estoy un poco nerviosa."
+       ],
+       [
+        "Tu as peur?",
+        "¿Tienes miedo?"
+       ],
+       [
+        "Oui: c'est ma sœur qui les fait cuire!",
+        "Sí: ¡los cocina mi hermana!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "des œufs [dezœf]",
+      "des œufs [dezø]",
+      "En plural la f calla."
+     ],
+     [
+      "j'ai eu [ʒe ø]",
+      "j'ai eu [ʒe y]",
+      "Participio de avoir: [y]."
+     ],
+     [
+      "deux [du]",
+      "deux [dø]",
+      "[du] es doux, suave."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "circle",
+       "title": "[ø]",
+       "note": "cerrado: final de palabra",
+       "items": [
+        "deux",
+        "peu",
+        "des œufs"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "[œ]",
+       "note": "abierto: delante de consonante",
+       "items": [
+        "peur",
+        "sœur",
+        "un œuf"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "¿[ø] o [œ]?",
+      "items": [
+       {
+        "q": "bleu",
+        "a": "[ø]"
+       },
+       {
+        "q": "fleur",
+        "a": "[œ]"
+       },
+       {
+        "q": "heure",
+        "a": "[œ]"
+       },
+       {
+        "q": "monsieur",
+        "a": "[ø]"
+       },
+       {
+        "q": "neuf",
+        "a": "[œ]"
+       },
+       {
+        "q": "heureuse",
+        "a": "[ø]"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Qué vocal: [u], [y] o [ø]?",
+      "items": [
+       {
+        "q": "roue",
+        "a": "[u]"
+       },
+       {
+        "q": "rue",
+        "a": "[y]"
+       },
+       {
+        "q": "peu",
+        "a": "[ø]"
+       },
+       {
+        "q": "pour",
+        "a": "[u]"
+       },
+       {
+        "q": "j'ai eu",
+        "a": "[y]"
+       },
+       {
+        "q": "cheveux",
+        "a": "[ø]"
+       }
+      ]
+     },
+     {
+      "instruction": "Completa: eu, œu o ue.",
+      "items": [
+       {
+        "q": "ma s___r",
+        "a": "œu"
+       },
+       {
+        "q": "une fl___r",
+        "a": "eu"
+       },
+       {
+        "q": "l'acc___il",
+        "a": "ue"
+       },
+       {
+        "q": "d___x",
+        "a": "eu"
+       },
+       {
+        "q": "un ___f",
+        "a": "œu"
+       }
+      ]
+     }
     ]
-   }
+   },
+   "more": [
+    {
+     "title": "Як навчитися",
+     "paragraphs": [
+      "Скажіть довге «е», не рухайте язиком і повільно округліть губи: вийде [ø]. Тепер трохи відкрийте рот: [œ]. Дзеркало допомагає: губи мають бути кружечком. Не замінюйте звук на «йо» чи «е»: deux не «дьо» і не «де»."
+     ],
+     "examples": [
+      [
+       "Il pleut un peu sur mes cheveux.",
+       "На моє волосся накрапає дощ."
+      ]
+     ]
+    },
+    {
+     "title": "Однина й множина",
+     "paragraphs": [
+      "Кілька слів змінюють звук: un œuf [œf], des œufs [ø]; un bœuf [bœf], des bœufs [bø]. Те саме в дієсловах: il peut [pø], ils peuvent [pœv]; il veut, ils veulent. Літери eu у дієслові avoir звучать [y]: j'ai eu [y]. Після c та g пишемо ue: accueil, orgueil."
+     ],
+     "examples": [
+      [
+       "Je voudrais deux œufs, pas un œuf.",
+       "Я хотів би два яйця, а не одне."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Tu veux un œuf?",
+       "Хочеш яйце?"
+      ],
+      [
+       "Deux! Je suis un peu nerveuse.",
+       "Два! Я трохи нервую."
+      ],
+      [
+       "Tu as peur?",
+       "Тобі страшно?"
+      ],
+      [
+       "Oui: c'est ma sœur qui les fait cuire!",
+       "Так: варити їх буде моя сестра!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "des œufs [dezœf]",
+     "des œufs [dezø]",
+     "У множині f мовчить."
+    ],
+    [
+     "j'ai eu [ʒe ø]",
+     "j'ai eu [ʒe y]",
+     "Дієприкметник від avoir: [y]."
+    ],
+    [
+     "deux [du]",
+     "deux [dø]",
+     "[du] це doux, м'який."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle",
+      "title": "[ø]",
+      "note": "закритий: кінець слова",
+      "items": [
+       "deux",
+       "peu",
+       "des œufs"
+      ]
+     },
+     {
+      "icon": "mood-surprised",
+      "title": "[œ]",
+      "note": "відкритий: перед приголосним",
+      "items": [
+       "peur",
+       "sœur",
+       "un œuf"
+      ]
+     }
+    ]
+   },
+   "exercises": [
+    {
+     "instruction": "[ø] чи [œ]?",
+     "items": [
+      {
+       "q": "bleu",
+       "a": "[ø]"
+      },
+      {
+       "q": "fleur",
+       "a": "[œ]"
+      },
+      {
+       "q": "heure",
+       "a": "[œ]"
+      },
+      {
+       "q": "monsieur",
+       "a": "[ø]"
+      },
+      {
+       "q": "neuf",
+       "a": "[œ]"
+      },
+      {
+       "q": "heureuse",
+       "a": "[ø]"
+      }
+     ]
+    },
+    {
+     "instruction": "Який голосний: [u], [y] чи [ø]?",
+     "items": [
+      {
+       "q": "roue",
+       "a": "[u]"
+      },
+      {
+       "q": "rue",
+       "a": "[y]"
+      },
+      {
+       "q": "peu",
+       "a": "[ø]"
+      },
+      {
+       "q": "pour",
+       "a": "[u]"
+      },
+      {
+       "q": "j'ai eu",
+       "a": "[y]"
+      },
+      {
+       "q": "cheveux",
+       "a": "[ø]"
+      }
+     ]
+    },
+    {
+     "instruction": "Доповніть: eu, œu чи ue.",
+     "items": [
+      {
+       "q": "ma s___r",
+       "a": "œu"
+      },
+      {
+       "q": "une fl___r",
+       "a": "eu"
+      },
+      {
+       "q": "l'acc___il",
+       "a": "ue"
+      },
+      {
+       "q": "d___x",
+       "a": "eu"
+      },
+      {
+       "q": "un ___f",
+       "a": "œu"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Le poisson, le jambon: ch, j, gn",
@@ -272256,6 +274746,64 @@
       {
        "q": "GIlet: ___",
        "a": "[ʒ]"
+      }
+     ]
+    },
+    {
+     "instruction": "Ch: [ʃ] чи [k]?",
+     "items": [
+      {
+       "q": "une CHemise",
+       "a": "[ʃ]"
+      },
+      {
+       "q": "une CHorale",
+       "a": "[k]"
+      },
+      {
+       "q": "la teCHnique",
+       "a": "[k]"
+      },
+      {
+       "q": "une maCHine",
+       "a": "[ʃ]"
+      },
+      {
+       "q": "l'éCHo",
+       "a": "[k]"
+      },
+      {
+       "q": "du CHrome",
+       "a": "[k]"
+      }
+     ]
+    },
+    {
+     "instruction": "Вставте ch, j, g, ge чи gn.",
+     "items": [
+      {
+       "q": "une monta___e",
+       "a": "gn"
+      },
+      {
+       "q": "un ___eval",
+       "a": "ch"
+      },
+      {
+       "q": "un pi___on",
+       "a": "ge"
+      },
+      {
+       "q": "un ___irafon",
+       "a": "g"
+      },
+      {
+       "q": "bon___our",
+       "a": "j"
+      },
+      {
+       "q": "la campa___e",
+       "a": "gn"
       }
      ]
     }
@@ -272319,8 +274867,183 @@
         "a": "[ʒ]"
        }
       ]
+     },
+     {
+      "instruction": "Ch: [ʃ] o [k]?",
+      "items": [
+       {
+        "q": "une CHemise",
+        "a": "[ʃ]"
+       },
+       {
+        "q": "une CHorale",
+        "a": "[k]"
+       },
+       {
+        "q": "la teCHnique",
+        "a": "[k]"
+       },
+       {
+        "q": "une maCHine",
+        "a": "[ʃ]"
+       },
+       {
+        "q": "l'éCHo",
+        "a": "[k]"
+       },
+       {
+        "q": "du CHrome",
+        "a": "[k]"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa ch, j, g, ge o gn.",
+      "items": [
+       {
+        "q": "une monta___e",
+        "a": "gn"
+       },
+       {
+        "q": "un ___eval",
+        "a": "ch"
+       },
+       {
+        "q": "un pi___on",
+        "a": "ge"
+       },
+       {
+        "q": "un ___irafon",
+        "a": "g"
+       },
+       {
+        "q": "bon___our",
+        "a": "j"
+       },
+       {
+        "q": "la campa___e",
+        "a": "gn"
+       }
+      ]
      }
-    ]
+    ],
+    "more": [
+     {
+      "title": "On es troben",
+      "table": {
+       "head": [
+        "So",
+        "Grafies",
+        "Paraules"
+       ],
+       "lang_columns": [
+        1,
+        2
+       ],
+       "rows": [
+        [
+         "[ʃ]",
+         "ch, sch, sh",
+         "chaise, schéma, shampoing"
+        ],
+        [
+         "[ʒ]",
+         "j; g + e, i, y; ge + a, o",
+         "joli, rouge, girafe, pigeon"
+        ],
+        [
+         "[ɲ]",
+         "gn",
+         "ligne, oignon"
+        ],
+        [
+         "[k]",
+         "ch",
+         "chorale, écho, orchestre, technique"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "En paraules d'origen grec, ch sovint sona [k]: psychologue, chronomètre; davant de r, sempre."
+      ],
+      "examples": [
+       [
+        "Le chien de la chorale mange un oignon.",
+        "El gos de la coral es menja una ceba."
+       ]
+      ]
+     },
+     {
+      "title": "Sord o sonor",
+      "paragraphs": [
+       "Per a [ʒ] vibra la gola, per a [ʃ] no: posa-hi els dits. No l'ensordeixis al final: rouge [ʁuʒ], no [ʁuʃ], tot i que en català «roig» sona sord. Parells: joue (galta) i chou (col), bouger i boucher. No hi afegeixis una d: jour, com «jardí» i no com «adjunt»."
+      ],
+      "examples": [
+       [
+        "J'ai une joue rouge comme un chou rouge.",
+        "Tinc una galta vermella com una col llombarda."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Où est ma chemise?",
+        "On és la meva camisa?"
+       ],
+       [
+        "Le chien l'a mangée.",
+        "Se l'ha menjada el gos."
+       ],
+       [
+        "Et mon jambon?",
+        "I el meu pernil?"
+       ],
+       [
+        "Il n'y a pas touché: il est au régime!",
+        "No l'ha tocat: fa règim!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "chat [tʃa]",
+      "chat [ʃa]",
+      "Sense t al principi."
+     ],
+     [
+      "jour [dʒuʁ]",
+      "jour [ʒuʁ]",
+      "Sense d al principi."
+     ],
+     [
+      "orchestre [ɔʁʃɛstʁ]",
+      "orchestre [ɔʁkɛstʁ]",
+      "Paraula grega: [k]."
+     ]
+    ],
+    "picture": {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "cat",
+       "text": "chat [ʃ]",
+       "note": "sense veu"
+      },
+      {
+       "icon": "sun",
+       "text": "jour [ʒ]",
+       "note": "amb veu"
+      },
+      {
+       "icon": "mountain",
+       "text": "montagne [ɲ]",
+       "note": "«ny»"
+      }
+     ]
+    }
    },
    "es": {
     "title": "Le poisson, le jambon: ch, j, gn",
@@ -272380,6 +275103,298 @@
         "a": "[ʒ]"
        }
       ]
+     },
+     {
+      "instruction": "Ch: ¿[ʃ] o [k]?",
+      "items": [
+       {
+        "q": "une CHemise",
+        "a": "[ʃ]"
+       },
+       {
+        "q": "une CHorale",
+        "a": "[k]"
+       },
+       {
+        "q": "la teCHnique",
+        "a": "[k]"
+       },
+       {
+        "q": "une maCHine",
+        "a": "[ʃ]"
+       },
+       {
+        "q": "l'éCHo",
+        "a": "[k]"
+       },
+       {
+        "q": "du CHrome",
+        "a": "[k]"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon ch, j, g, ge o gn.",
+      "items": [
+       {
+        "q": "une monta___e",
+        "a": "gn"
+       },
+       {
+        "q": "un ___eval",
+        "a": "ch"
+       },
+       {
+        "q": "un pi___on",
+        "a": "ge"
+       },
+       {
+        "q": "un ___irafon",
+        "a": "g"
+       },
+       {
+        "q": "bon___our",
+        "a": "j"
+       },
+       {
+        "q": "la campa___e",
+        "a": "gn"
+       }
+      ]
+     }
+    ],
+    "more": [
+     {
+      "title": "Dónde se encuentran",
+      "table": {
+       "head": [
+        "Sonido",
+        "Grafías",
+        "Palabras"
+       ],
+       "lang_columns": [
+        1,
+        2
+       ],
+       "rows": [
+        [
+         "[ʃ]",
+         "ch, sch, sh",
+         "chaise, schéma, shampoing"
+        ],
+        [
+         "[ʒ]",
+         "j; g + e, i, y; ge + a, o",
+         "joli, rouge, girafe, pigeon"
+        ],
+        [
+         "[ɲ]",
+         "gn",
+         "ligne, oignon"
+        ],
+        [
+         "[k]",
+         "ch",
+         "chorale, écho, orchestre, technique"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "En palabras de origen griego, ch suena a menudo [k]: psychologue, chronomètre; delante de r, siempre."
+      ],
+      "examples": [
+       [
+        "Le chien de la chorale mange un oignon.",
+        "El perro del coro se come una cebolla."
+       ]
+      ]
+     },
+     {
+      "title": "Sordo o sonoro",
+      "paragraphs": [
+       "Para [ʒ] vibra la garganta, para [ʃ] no: pon los dedos. El español no tiene ninguno de los dos: [ʃ] es el sonido de pedir silencio, «shhh»; [ʒ] es lo mismo con voz. No digas «ch» de «chico» en chat. Pares: joue (mejilla) y chou (col), bouger y boucher."
+      ],
+      "examples": [
+       [
+        "J'ai une joue rouge comme un chou rouge.",
+        "Tengo una mejilla roja como una lombarda."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Où est ma chemise?",
+        "¿Dónde está mi camisa?"
+       ],
+       [
+        "Le chien l'a mangée.",
+        "Se la ha comido el perro."
+       ],
+       [
+        "Et mon jambon?",
+        "¿Y mi jamón?"
+       ],
+       [
+        "Il n'y a pas touché: il est au régime!",
+        "No lo ha tocado: ¡está a dieta!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "chat [tʃa]",
+      "chat [ʃa]",
+      "Sin t al principio."
+     ],
+     [
+      "jour [dʒuʁ]",
+      "jour [ʒuʁ]",
+      "Sin d al principio."
+     ],
+     [
+      "orchestre [ɔʁʃɛstʁ]",
+      "orchestre [ɔʁkɛstʁ]",
+      "Palabra griega: [k]."
+     ]
+    ],
+    "picture": {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "cat",
+       "text": "chat [ʃ]",
+       "note": "sin voz"
+      },
+      {
+       "icon": "sun",
+       "text": "jour [ʒ]",
+       "note": "con voz"
+      },
+      {
+       "icon": "mountain",
+       "text": "montagne [ɲ]",
+       "note": "«ñ»"
+      }
+     ]
+    }
+   },
+   "more": [
+    {
+     "title": "Де їх знайти",
+     "table": {
+      "head": [
+       "Звук",
+       "Написання",
+       "Слова"
+      ],
+      "lang_columns": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "[ʃ]",
+        "ch, sch, sh",
+        "chaise, schéma, shampoing"
+       ],
+       [
+        "[ʒ]",
+        "j; g + e, i, y; ge + a, o",
+        "joli, rouge, girafe, pigeon"
+       ],
+       [
+        "[ɲ]",
+        "gn",
+        "ligne, oignon"
+       ],
+       [
+        "[k]",
+        "ch",
+        "chorale, écho, orchestre, technique"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "У словах грецького походження ch часто звучить [k]: psychologue, chronomètre; перед r завжди."
+     ],
+     "examples": [
+      [
+       "Le chien de la chorale mange un oignon.",
+       "Собака хору їсть цибулину."
+      ]
+     ]
+    },
+    {
+     "title": "Глухий чи дзвінкий",
+     "paragraphs": [
+      "Для [ʒ] голос дзвенить, для [ʃ] ні: прикладіть пальці до горла. У кінці слова не оглушуйте: rouge [ʁuʒ], а не [ʁuʃ]. Українською ж і ш у кінці теж різні: «ніж», «ніш». Пари: joue (щока) і chou (капуста), bouger і boucher. Не додавайте «д»: jour не «джур»."
+     ],
+     "examples": [
+      [
+       "J'ai une joue rouge comme un chou rouge.",
+       "У мене щока червона, як червона капуста."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Où est ma chemise?",
+       "Де моя сорочка?"
+      ],
+      [
+       "Le chien l'a mangée.",
+       "Собака з'їв."
+      ],
+      [
+       "Et mon jambon?",
+       "А моя шинка?"
+      ],
+      [
+       "Il n'y a pas touché: il est au régime!",
+       "Шинки він не торкнувся: він на дієті!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "chat [tʃa]",
+     "chat [ʃa]",
+     "Без «т» на початку."
+    ],
+    [
+     "jour [dʒuʁ]",
+     "jour [ʒuʁ]",
+     "Без «д» на початку."
+    ],
+    [
+     "orchestre [ɔʁʃɛstʁ]",
+     "orchestre [ɔʁkɛstʁ]",
+     "Грецьке слово: [k]."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "cat",
+      "text": "chat [ʃ]",
+      "note": "голос мовчить"
+     },
+     {
+      "icon": "sun",
+      "text": "jour [ʒ]",
+      "note": "голос дзвенить"
+     },
+     {
+      "icon": "mountain",
+      "text": "montagne [ɲ]",
+      "note": "«нь»"
      }
     ]
    }
@@ -272440,6 +275455,64 @@
       {
        "q": "___ huit mai",
        "a": "le"
+      }
+     ]
+    },
+    {
+     "instruction": "Ce чи cet?",
+     "items": [
+      {
+       "q": "___ hôtel",
+       "a": "cet"
+      },
+      {
+       "q": "___ homard",
+       "a": "ce"
+      },
+      {
+       "q": "___ hiver",
+       "a": "cet"
+      },
+      {
+       "q": "___ héros",
+       "a": "ce"
+      },
+      {
+       "q": "___ hôpital",
+       "a": "cet"
+      },
+      {
+       "q": "___ hibou",
+       "a": "ce"
+      }
+     ]
+    },
+    {
+     "instruction": "Чи є зв'язування? «oui» або «non».",
+     "items": [
+      {
+       "q": "les hommes",
+       "a": "oui"
+      },
+      {
+       "q": "les haricots",
+       "a": "non"
+      },
+      {
+       "q": "deux heures",
+       "a": "oui"
+      },
+      {
+       "q": "en haut",
+       "a": "non"
+      },
+      {
+       "q": "des histoires",
+       "a": "oui"
+      },
+      {
+       "q": "les Hollandais",
+       "a": "non"
       }
      ]
     }
@@ -272503,8 +275576,187 @@
         "a": "le"
        }
       ]
+     },
+     {
+      "instruction": "Ce o cet?",
+      "items": [
+       {
+        "q": "___ hôtel",
+        "a": "cet"
+       },
+       {
+        "q": "___ homard",
+        "a": "ce"
+       },
+       {
+        "q": "___ hiver",
+        "a": "cet"
+       },
+       {
+        "q": "___ héros",
+        "a": "ce"
+       },
+       {
+        "q": "___ hôpital",
+        "a": "cet"
+       },
+       {
+        "q": "___ hibou",
+        "a": "ce"
+       }
+      ]
+     },
+     {
+      "instruction": "Hi ha enllaç? «oui» o «non».",
+      "items": [
+       {
+        "q": "les hommes",
+        "a": "oui"
+       },
+       {
+        "q": "les haricots",
+        "a": "non"
+       },
+       {
+        "q": "deux heures",
+        "a": "oui"
+       },
+       {
+        "q": "en haut",
+        "a": "non"
+       },
+       {
+        "q": "des histoires",
+        "a": "oui"
+       },
+       {
+        "q": "les Hollandais",
+        "a": "non"
+       }
+      ]
      }
-    ]
+    ],
+    "more": [
+     {
+      "title": "Dues lletres invisibles",
+      "table": {
+       "head": [
+        "H muda",
+        "H aspiré"
+       ],
+       "lang_columns": [
+        0,
+        1
+       ],
+       "rows": [
+        [
+         "l'homme",
+         "le héros"
+        ],
+        [
+         "les hôtels [lezotɛl]",
+         "les haricots [le aʁiko]"
+        ],
+        [
+         "un ami d'hier",
+         "un sac de haricots"
+        ],
+        [
+         "cet hiver",
+         "ce hibou"
+        ],
+        [
+         "j'habite",
+         "je hais"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Totes dues callen. Canvia només el que passa davant: apòstrof, enllaç, cet o ce, mon o ma: mon histoire, però ma hache."
+      ],
+      "examples": [
+       [
+        "Cet homme a mangé tous les haricots.",
+        "Aquest home s'ha menjat totes les mongetes."
+       ]
+      ]
+     },
+     {
+      "title": "Com recordar-ho",
+      "paragraphs": [
+       "No hi ha regla, però la h aspirada sol venir de paraules no llatines: la haine, la honte, le hasard, haut, huit, le homard, le hibou, la Hollande, le handicap. Una excepció divertida: le héros, però l'héroïne: si no, les héros sonaria com les zéros."
+      ],
+      "examples": [
+       [
+        "L'héroïne du film sauve le héros.",
+        "L'heroïna de la pel·lícula salva l'heroi."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Les héros sont fatigués.",
+        "Els herois estan cansats."
+       ],
+       [
+        "Les zéros? Quels zéros?",
+        "Els zeros? Quins zeros?"
+       ],
+       [
+        "Sans liaison: les héros!",
+        "Sense enllaç: les héros!"
+       ],
+       [
+        "Ah! J'ai cru que tu parlais de mes notes.",
+        "Ah! Em pensava que parlaves de les meves notes."
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "l'héros",
+      "le héros",
+      "H aspirada: sense apòstrof."
+     ],
+     [
+      "les haricots [lezaʁiko]",
+      "les haricots [le aʁiko]",
+      "Sense enllaç."
+     ],
+     [
+      "ce homme",
+      "cet homme",
+      "H muda: com davant de vocal."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "link",
+       "title": "l'homme",
+       "note": "muda: s'enllaça",
+       "items": [
+        "l'hôtel",
+        "les heures",
+        "cet hiver"
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "le héros",
+       "note": "aspirada: no s'enllaça",
+       "items": [
+        "la honte",
+        "les haricots",
+        "ce hibou"
+       ]
+      }
+     ]
+    }
    },
    "es": {
     "title": "L'homme, le héros: la h muda y la h aspirada",
@@ -272563,6 +275815,306 @@
         "q": "___ huit mai",
         "a": "le"
        }
+      ]
+     },
+     {
+      "instruction": "¿Ce o cet?",
+      "items": [
+       {
+        "q": "___ hôtel",
+        "a": "cet"
+       },
+       {
+        "q": "___ homard",
+        "a": "ce"
+       },
+       {
+        "q": "___ hiver",
+        "a": "cet"
+       },
+       {
+        "q": "___ héros",
+        "a": "ce"
+       },
+       {
+        "q": "___ hôpital",
+        "a": "cet"
+       },
+       {
+        "q": "___ hibou",
+        "a": "ce"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Hay enlace? «oui» o «non».",
+      "items": [
+       {
+        "q": "les hommes",
+        "a": "oui"
+       },
+       {
+        "q": "les haricots",
+        "a": "non"
+       },
+       {
+        "q": "deux heures",
+        "a": "oui"
+       },
+       {
+        "q": "en haut",
+        "a": "non"
+       },
+       {
+        "q": "des histoires",
+        "a": "oui"
+       },
+       {
+        "q": "les Hollandais",
+        "a": "non"
+       }
+      ]
+     }
+    ],
+    "more": [
+     {
+      "title": "Dos letras invisibles",
+      "table": {
+       "head": [
+        "H muda",
+        "H aspiré"
+       ],
+       "lang_columns": [
+        0,
+        1
+       ],
+       "rows": [
+        [
+         "l'homme",
+         "le héros"
+        ],
+        [
+         "les hôtels [lezotɛl]",
+         "les haricots [le aʁiko]"
+        ],
+        [
+         "un ami d'hier",
+         "un sac de haricots"
+        ],
+        [
+         "cet hiver",
+         "ce hibou"
+        ],
+        [
+         "j'habite",
+         "je hais"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Las dos callan. Cambia solo lo que pasa delante: apóstrofo, enlace, cet o ce, mon o ma: mon histoire, pero ma hache."
+      ],
+      "examples": [
+       [
+        "Cet homme a mangé tous les haricots.",
+        "Este hombre se ha comido todas las judías."
+       ]
+      ]
+     },
+     {
+      "title": "Cómo recordarlo",
+      "paragraphs": [
+       "No hay regla, pero la h aspirada suele venir de palabras no latinas: la haine, la honte, le hasard, haut, huit, le homard, le hibou, la Hollande, le handicap. Una excepción divertida: le héros, pero l'héroïne: si no, les héros sonaría como les zéros."
+      ],
+      "examples": [
+       [
+        "L'héroïne du film sauve le héros.",
+        "La heroína de la película salva al héroe."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Les héros sont fatigués.",
+        "Los héroes están cansados."
+       ],
+       [
+        "Les zéros? Quels zéros?",
+        "¿Los ceros? ¿Qué ceros?"
+       ],
+       [
+        "Sans liaison: les héros!",
+        "Sin enlace: ¡les héros!"
+       ],
+       [
+        "Ah! J'ai cru que tu parlais de mes notes.",
+        "¡Ah! Creía que hablabas de mis notas."
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "l'héros",
+      "le héros",
+      "H aspirada: sin apóstrofo."
+     ],
+     [
+      "les haricots [lezaʁiko]",
+      "les haricots [le aʁiko]",
+      "Sin enlace."
+     ],
+     [
+      "ce homme",
+      "cet homme",
+      "H muda: como delante de vocal."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "link",
+       "title": "l'homme",
+       "note": "muda: se enlaza",
+       "items": [
+        "l'hôtel",
+        "les heures",
+        "cet hiver"
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "le héros",
+       "note": "aspirada: no se enlaza",
+       "items": [
+        "la honte",
+        "les haricots",
+        "ce hibou"
+       ]
+      }
+     ]
+    }
+   },
+   "more": [
+    {
+     "title": "Дві невидимі літери",
+     "table": {
+      "head": [
+       "H німе",
+       "H aspiré"
+      ],
+      "lang_columns": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "l'homme",
+        "le héros"
+       ],
+       [
+        "les hôtels [lezotɛl]",
+        "les haricots [le aʁiko]"
+       ],
+       [
+        "un ami d'hier",
+        "un sac de haricots"
+       ],
+       [
+        "cet hiver",
+        "ce hibou"
+       ],
+       [
+        "j'habite",
+        "je hais"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Обидва h мовчать. Різниться лише те, що відбувається перед ними: апостроф, зв'язування, cet чи ce, mon чи ma: mon histoire, але ma hache."
+     ],
+     "examples": [
+      [
+       "Cet homme a mangé tous les haricots.",
+       "Цей чоловік з'їв усю квасолю."
+      ]
+     ]
+    },
+    {
+     "title": "Як запам'ятати",
+     "paragraphs": [
+      "Правила немає, але h aspiré часто мають слова не латинського походження: la haine, la honte, le hasard, haut, huit, le homard, le hibou, les Halles, la Hollande, le handicap, le hockey. Кумедний виняток: le héros, але l'héroïne: інакше les héros звучали б як les zéros (нулі)."
+     ],
+     "examples": [
+      [
+       "L'héroïne du film sauve le héros.",
+       "Героїня фільму рятує героя."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Les héros sont fatigués.",
+       "Герої втомлені."
+      ],
+      [
+       "Les zéros? Quels zéros?",
+       "Нулі? Які нулі?"
+      ],
+      [
+       "Sans liaison: les héros!",
+       "Без зв'язування: les héros!"
+      ],
+      [
+       "Ah! J'ai cru que tu parlais de mes notes.",
+       "А! Я думав, ти про мої оцінки."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "l'héros",
+     "le héros",
+     "H aspiré: без апострофа."
+    ],
+    [
+     "les haricots [lezaʁiko]",
+     "les haricots [le aʁiko]",
+     "Без зв'язування."
+    ],
+    [
+     "ce homme",
+     "cet homme",
+     "H німе: як перед голосною."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "link",
+      "title": "l'homme",
+      "note": "h німе: зв'язуємо",
+      "items": [
+       "l'hôtel",
+       "les heures",
+       "cet hiver"
+      ]
+     },
+     {
+      "icon": "ban",
+      "title": "le héros",
+      "note": "h aspiré: не зв'язуємо",
+      "items": [
+       "la honte",
+       "les haricots",
+       "ce hibou"
       ]
      }
     ]
@@ -272656,6 +276208,60 @@
        "a": "0"
       }
      ]
+    },
+    {
+     "instruction": "Чи чути останній приголосний числа? «oui» або «non».",
+     "items": [
+      {
+       "q": "huit jours",
+       "a": "non"
+      },
+      {
+       "q": "sept jours",
+       "a": "oui"
+      },
+      {
+       "q": "vingt-trois",
+       "a": "oui"
+      },
+      {
+       "q": "quatre-vingts",
+       "a": "non"
+      },
+      {
+       "q": "six mois",
+       "a": "non"
+      },
+      {
+       "q": "cent euros",
+       "a": "oui"
+      }
+     ]
+    },
+    {
+     "instruction": "Напишіть число словом.",
+     "items": [
+      {
+       "q": "[nœf]",
+       "a": "neuf"
+      },
+      {
+       "q": "[sɛ̃k]",
+       "a": "cinq"
+      },
+      {
+       "q": "[dis]",
+       "a": "dix"
+      },
+      {
+       "q": "[vɛ̃]",
+       "a": "vingt"
+      },
+      {
+       "q": "[ɥit]",
+       "a": "huit"
+      }
+     ]
     }
    ],
    "level": "A1",
@@ -272747,8 +276353,208 @@
         "a": "0"
        }
       ]
+     },
+     {
+      "instruction": "Sona l'última consonant del nombre? «oui» o «non».",
+      "items": [
+       {
+        "q": "huit jours",
+        "a": "non"
+       },
+       {
+        "q": "sept jours",
+        "a": "oui"
+       },
+       {
+        "q": "vingt-trois",
+        "a": "oui"
+       },
+       {
+        "q": "quatre-vingts",
+        "a": "non"
+       },
+       {
+        "q": "six mois",
+        "a": "non"
+       },
+       {
+        "q": "cent euros",
+        "a": "oui"
+       }
+      ]
+     },
+     {
+      "instruction": "Escriu el nombre en lletres.",
+      "items": [
+       {
+        "q": "[nœf]",
+        "a": "neuf"
+       },
+       {
+        "q": "[sɛ̃k]",
+        "a": "cinq"
+       },
+       {
+        "q": "[dis]",
+        "a": "dix"
+       },
+       {
+        "q": "[vɛ̃]",
+        "a": "vingt"
+       },
+       {
+        "q": "[ɥit]",
+        "a": "huit"
+       }
+      ]
      }
-    ]
+    ],
+    "more": [
+     {
+      "title": "Els altres nombres",
+      "table": {
+       "head": [
+        "Nombre",
+        "Sol",
+        "Davant de vocal"
+       ],
+       "lang_columns": [
+        0,
+        2
+       ],
+       "rows": [
+        [
+         "un",
+         "[œ̃]",
+         "un an [œ̃nɑ̃]"
+        ],
+        [
+         "deux",
+         "[dø]",
+         "deux ans [døzɑ̃]"
+        ],
+        [
+         "trois",
+         "[tʁwa]",
+         "trois ans [tʁwazɑ̃]"
+        ],
+        [
+         "cinq",
+         "[sɛ̃k]",
+         "cinq ans [sɛ̃kɑ̃]"
+        ],
+        [
+         "sept",
+         "[sɛt]",
+         "sept ans [sɛtɑ̃]"
+        ],
+        [
+         "neuf",
+         "[nœf]",
+         "neuf ans [nœvɑ̃]"
+        ],
+        [
+         "vingt",
+         "[vɛ̃]",
+         "vingt ans [vɛ̃tɑ̃]"
+        ],
+        [
+         "cent",
+         "[sɑ̃]",
+         "cent ans [sɑ̃tɑ̃]"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "A sept la p és muda; a cinq la q sona, tot i que davant de consonant alguns se la mengen: cinq minutes."
+      ],
+      "examples": [
+       [
+        "Ma fille a cinq ans et mon chat en a neuf.",
+        "La meva filla té cinc anys i el meu gat, nou."
+       ]
+      ]
+     },
+     {
+      "title": "Dates, preus, paranys",
+      "paragraphs": [
+       "Davant de huit i onze no hi ha ni apòstrof ni enllaç: le huit mai, le onze juin, les / onze joueurs. A quatre-vingts i quatre-vingt-un la t no sona; a vingt et un, vingt-deux, sí. A les dates valen totes dues: le six mai [si] o [sis]."
+      ],
+      "examples": [
+       [
+        "Rendez-vous le onze à dix heures dix!",
+        "Ens veiem l'onze a les deu i deu!"
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Combien de croissants? Six ou dix?",
+        "Quants croissants? Sis o deu?"
+       ],
+       [
+        "Six croissants... non, dix!",
+        "Sis... no, deu!"
+       ],
+       [
+        "Pour combien de personnes?",
+        "Per a quantes persones?"
+       ],
+       [
+        "Pour une: moi. J'ai dix ans aujourd'hui!",
+        "Per a una: jo. Avui faig deu anys!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "six ans [sisɑ̃]",
+      "six ans [sizɑ̃]",
+      "Davant de vocal, [z]."
+     ],
+     [
+      "l'onze mai",
+      "le onze mai",
+      "Davant d'onze no hi ha apòstrof."
+     ],
+     [
+      "sept [sɛpt]",
+      "sept [sɛt]",
+      "La p és muda."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "user",
+       "title": "[sis]",
+       "note": "sol",
+       "items": [
+        "J'en ai six."
+       ]
+      },
+      {
+       "icon": "package",
+       "title": "[si]",
+       "note": "davant de consonant",
+       "items": [
+        "six livres"
+       ]
+      },
+      {
+       "icon": "clock",
+       "title": "[siz]",
+       "note": "davant de vocal",
+       "items": [
+        "six heures"
+       ]
+      }
+     ]
+    }
    },
    "es": {
     "title": "Six, dix, huit: cómo suenan los números",
@@ -272838,6 +276644,352 @@
         "a": "0"
        }
       ]
+     },
+     {
+      "instruction": "¿Suena la última consonante del número? «oui» o «non».",
+      "items": [
+       {
+        "q": "huit jours",
+        "a": "non"
+       },
+       {
+        "q": "sept jours",
+        "a": "oui"
+       },
+       {
+        "q": "vingt-trois",
+        "a": "oui"
+       },
+       {
+        "q": "quatre-vingts",
+        "a": "non"
+       },
+       {
+        "q": "six mois",
+        "a": "non"
+       },
+       {
+        "q": "cent euros",
+        "a": "oui"
+       }
+      ]
+     },
+     {
+      "instruction": "Escribe el número con letras.",
+      "items": [
+       {
+        "q": "[nœf]",
+        "a": "neuf"
+       },
+       {
+        "q": "[sɛ̃k]",
+        "a": "cinq"
+       },
+       {
+        "q": "[dis]",
+        "a": "dix"
+       },
+       {
+        "q": "[vɛ̃]",
+        "a": "vingt"
+       },
+       {
+        "q": "[ɥit]",
+        "a": "huit"
+       }
+      ]
+     }
+    ],
+    "more": [
+     {
+      "title": "Los demás números",
+      "table": {
+       "head": [
+        "Número",
+        "Solo",
+        "Delante de vocal"
+       ],
+       "lang_columns": [
+        0,
+        2
+       ],
+       "rows": [
+        [
+         "un",
+         "[œ̃]",
+         "un an [œ̃nɑ̃]"
+        ],
+        [
+         "deux",
+         "[dø]",
+         "deux ans [døzɑ̃]"
+        ],
+        [
+         "trois",
+         "[tʁwa]",
+         "trois ans [tʁwazɑ̃]"
+        ],
+        [
+         "cinq",
+         "[sɛ̃k]",
+         "cinq ans [sɛ̃kɑ̃]"
+        ],
+        [
+         "sept",
+         "[sɛt]",
+         "sept ans [sɛtɑ̃]"
+        ],
+        [
+         "neuf",
+         "[nœf]",
+         "neuf ans [nœvɑ̃]"
+        ],
+        [
+         "vingt",
+         "[vɛ̃]",
+         "vingt ans [vɛ̃tɑ̃]"
+        ],
+        [
+         "cent",
+         "[sɑ̃]",
+         "cent ans [sɑ̃tɑ̃]"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "En sept la p es muda; en cinq la q suena, aunque delante de consonante algunos se la comen: cinq minutes."
+      ],
+      "examples": [
+       [
+        "Ma fille a cinq ans et mon chat en a neuf.",
+        "Mi hija tiene cinco años y mi gato, nueve."
+       ]
+      ]
+     },
+     {
+      "title": "Fechas, precios, trampas",
+      "paragraphs": [
+       "Delante de huit y onze no hay ni apóstrofo ni enlace: le huit mai, le onze juin, les / onze joueurs. En quatre-vingts y quatre-vingt-un la t no suena; en vingt et un, vingt-deux, sí. En las fechas valen las dos: le six mai [si] o [sis]."
+      ],
+      "examples": [
+       [
+        "Rendez-vous le onze à dix heures dix!",
+        "¡Nos vemos el once a las diez y diez!"
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Combien de croissants? Six ou dix?",
+        "¿Cuántos cruasanes? ¿Seis o diez?"
+       ],
+       [
+        "Six croissants... non, dix!",
+        "Seis... no, ¡diez!"
+       ],
+       [
+        "Pour combien de personnes?",
+        "¿Para cuántas personas?"
+       ],
+       [
+        "Pour une: moi. J'ai dix ans aujourd'hui!",
+        "Para una: yo. ¡Hoy cumplo diez años!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "six ans [sisɑ̃]",
+      "six ans [sizɑ̃]",
+      "Delante de vocal, [z]."
+     ],
+     [
+      "l'onze mai",
+      "le onze mai",
+      "Delante de onze no hay apóstrofo."
+     ],
+     [
+      "sept [sɛpt]",
+      "sept [sɛt]",
+      "La p es muda."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "user",
+       "title": "[sis]",
+       "note": "solo",
+       "items": [
+        "J'en ai six."
+       ]
+      },
+      {
+       "icon": "package",
+       "title": "[si]",
+       "note": "delante de consonante",
+       "items": [
+        "six livres"
+       ]
+      },
+      {
+       "icon": "clock",
+       "title": "[siz]",
+       "note": "delante de vocal",
+       "items": [
+        "six heures"
+       ]
+      }
+     ]
+    }
+   },
+   "more": [
+    {
+     "title": "Решта чисел",
+     "table": {
+      "head": [
+       "Число",
+       "Саме",
+       "Перед голосним"
+      ],
+      "lang_columns": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "un",
+        "[œ̃]",
+        "un an [œ̃nɑ̃]"
+       ],
+       [
+        "deux",
+        "[dø]",
+        "deux ans [døzɑ̃]"
+       ],
+       [
+        "trois",
+        "[tʁwa]",
+        "trois ans [tʁwazɑ̃]"
+       ],
+       [
+        "cinq",
+        "[sɛ̃k]",
+        "cinq ans [sɛ̃kɑ̃]"
+       ],
+       [
+        "sept",
+        "[sɛt]",
+        "sept ans [sɛtɑ̃]"
+       ],
+       [
+        "neuf",
+        "[nœf]",
+        "neuf ans [nœvɑ̃]"
+       ],
+       [
+        "vingt",
+        "[vɛ̃]",
+        "vingt ans [vɛ̃tɑ̃]"
+       ],
+       [
+        "cent",
+        "[sɑ̃]",
+        "cent ans [sɑ̃tɑ̃]"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "У sept літера p німа, у cinq q чути, хоч перед приголосним дехто її пропускає: cinq minutes."
+     ],
+     "examples": [
+      [
+       "Ma fille a cinq ans et mon chat en a neuf.",
+       "Моїй доньці п'ять років, а котові дев'ять."
+      ]
+     ]
+    },
+    {
+     "title": "Дати, ціни, пастки",
+     "paragraphs": [
+      "Перед huit, onze немає ні апострофа, ні зв'язування: le huit mai, le onze juin, les / onze joueurs. У quatre-vingts та quatre-vingt-un t не чути, а в vingt et un, vingt-deux чути. У датах можна обидва: le six mai [si] або [sis]."
+     ],
+     "examples": [
+      [
+       "Rendez-vous le onze à dix heures dix!",
+       "Зустрічаємося одинадцятого о десятій десять!"
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Combien de croissants? Six ou dix?",
+       "Скільки круасанів? Шість чи десять?"
+      ],
+      [
+       "Six croissants... non, dix!",
+       "Шість... ні, десять!"
+      ],
+      [
+       "Pour combien de personnes?",
+       "На скількох людей?"
+      ],
+      [
+       "Pour une: moi. J'ai dix ans aujourd'hui!",
+       "На одну: для мене. Мені сьогодні десять років!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "six ans [sisɑ̃]",
+     "six ans [sizɑ̃]",
+     "Перед голосним [z]."
+    ],
+    [
+     "l'onze mai",
+     "le onze mai",
+     "Перед onze апострофа немає."
+    ],
+    [
+     "sept [sɛpt]",
+     "sept [sɛt]",
+     "P німе."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "user",
+      "title": "[sis]",
+      "note": "саме",
+      "items": [
+       "J'en ai six."
+      ]
+     },
+     {
+      "icon": "package",
+      "title": "[si]",
+      "note": "перед приголосним",
+      "items": [
+       "six livres"
+      ]
+     },
+     {
+      "icon": "clock",
+      "title": "[siz]",
+      "note": "перед голосним",
+      "items": [
+       "six heures"
+      ]
      }
     ]
    }
@@ -272890,6 +277042,64 @@
       {
        "q": "métro: ___",
        "a": "[o]"
+      }
+     ]
+    },
+    {
+     "instruction": "[o] чи [ɔ]?",
+     "items": [
+      {
+       "q": "pomme",
+       "a": "[ɔ]"
+      },
+      {
+       "q": "jaune",
+       "a": "[o]"
+      },
+      {
+       "q": "piano",
+       "a": "[o]"
+      },
+      {
+       "q": "poste",
+       "a": "[ɔ]"
+      },
+      {
+       "q": "drôle",
+       "a": "[o]"
+      },
+      {
+       "q": "donner",
+       "a": "[ɔ]"
+      }
+     ]
+    },
+    {
+     "instruction": "Вставте o, ô, au чи eau.",
+     "items": [
+      {
+       "q": "un gât___",
+       "a": "eau"
+      },
+      {
+       "q": "un h___tel",
+       "a": "ô"
+      },
+      {
+       "q": "à g___che",
+       "a": "au"
+      },
+      {
+       "q": "une ___range",
+       "a": "o"
+      },
+      {
+       "q": "un chap___",
+       "a": "eau"
+      },
+      {
+       "q": "un vél___",
+       "a": "o"
       }
      ]
     }
@@ -272945,8 +277155,183 @@
         "a": "[o]"
        }
       ]
+     },
+     {
+      "instruction": "[o] o [ɔ]?",
+      "items": [
+       {
+        "q": "pomme",
+        "a": "[ɔ]"
+       },
+       {
+        "q": "jaune",
+        "a": "[o]"
+       },
+       {
+        "q": "piano",
+        "a": "[o]"
+       },
+       {
+        "q": "poste",
+        "a": "[ɔ]"
+       },
+       {
+        "q": "drôle",
+        "a": "[o]"
+       },
+       {
+        "q": "donner",
+        "a": "[ɔ]"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa o, ô, au o eau.",
+      "items": [
+       {
+        "q": "un gât___",
+        "a": "eau"
+       },
+       {
+        "q": "un h___tel",
+        "a": "ô"
+       },
+       {
+        "q": "à g___che",
+        "a": "au"
+       },
+       {
+        "q": "une ___range",
+        "a": "o"
+       },
+       {
+        "q": "un chap___",
+        "a": "eau"
+       },
+       {
+        "q": "un vél___",
+        "a": "o"
+       }
+      ]
      }
-    ]
+    ],
+    "more": [
+     {
+      "title": "Reconèixer-les escrites",
+      "table": {
+       "head": [
+        "[o] tancada",
+        "[ɔ] oberta"
+       ],
+       "lang_columns": [
+        0
+       ],
+       "rows": [
+        [
+         "eau: l'eau, un gâteau",
+         "o + consonant que sona: la poste"
+        ],
+        [
+         "au: jaune, gauche",
+         "au davant de r: aurore"
+        ],
+        [
+         "ô: drôle, côte",
+         "um llatí: un album"
+        ],
+        [
+         "o final: piano, trop",
+         "consonant doble: pomme, donner"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Parells que només canvien per la o: côte [kot] (costa) i cote [kɔt] (cotització), saute i sotte, le nôtre i notre."
+      ],
+      "examples": [
+       [
+        "Il fait trop chaud dans ce bureau.",
+        "Fa massa calor en aquest despatx."
+       ]
+      ]
+     },
+     {
+      "title": "Llavis i llengua",
+      "paragraphs": [
+       "Per a [o], llavis petits i rodons, com si xiulessis. Per a [ɔ], abaixa la mandíbula, com a «porta». El català també distingeix ós i os. Compte: un os [ɔs] (un os), des os [o]. Al sud de França, rose es diu sovint amb la o oberta."
+      ],
+      "examples": [
+       [
+        "Le chien a un gros os.",
+        "El gos té un os gros."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Il est beau, ton bateau!",
+        "Que maco, el teu vaixell!"
+       ],
+       [
+        "Merci. Il prend un peu l'eau.",
+        "Gràcies. Hi entra una mica d'aigua."
+       ],
+       [
+        "De l'eau? Où ça?",
+        "Aigua? On?"
+       ],
+       [
+        "Oh, pas trop: seulement jusqu'à la porte!",
+        "Oh, no gaire: només fins a la porta!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "l'eau [leo]",
+      "l'eau [lo]",
+      "Tres lletres, un sol so."
+     ],
+     [
+      "des os [dezɔs]",
+      "des os [dezo]",
+      "En plural la s calla i la o es tanca."
+     ],
+     [
+      "porte [pot]",
+      "porte [pɔʁt]",
+      "O oberta, i la r sona."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "circle",
+       "title": "[o]",
+       "note": "cercle petit",
+       "items": [
+        "beau",
+        "chaud",
+        "hôtel",
+        "rose"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "[ɔ]",
+       "note": "boca oberta",
+       "items": [
+        "porte",
+        "école",
+        "pomme"
+       ]
+      }
+     ]
+    }
    },
    "es": {
     "title": "Las vocales o: beau y porte",
@@ -272998,6 +277383,298 @@
         "a": "[o]"
        }
       ]
+     },
+     {
+      "instruction": "¿[o] o [ɔ]?",
+      "items": [
+       {
+        "q": "pomme",
+        "a": "[ɔ]"
+       },
+       {
+        "q": "jaune",
+        "a": "[o]"
+       },
+       {
+        "q": "piano",
+        "a": "[o]"
+       },
+       {
+        "q": "poste",
+        "a": "[ɔ]"
+       },
+       {
+        "q": "drôle",
+        "a": "[o]"
+       },
+       {
+        "q": "donner",
+        "a": "[ɔ]"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon o, ô, au o eau.",
+      "items": [
+       {
+        "q": "un gât___",
+        "a": "eau"
+       },
+       {
+        "q": "un h___tel",
+        "a": "ô"
+       },
+       {
+        "q": "à g___che",
+        "a": "au"
+       },
+       {
+        "q": "une ___range",
+        "a": "o"
+       },
+       {
+        "q": "un chap___",
+        "a": "eau"
+       },
+       {
+        "q": "un vél___",
+        "a": "o"
+       }
+      ]
+     }
+    ],
+    "more": [
+     {
+      "title": "Reconocerlas escritas",
+      "table": {
+       "head": [
+        "[o] cerrada",
+        "[ɔ] abierta"
+       ],
+       "lang_columns": [
+        0
+       ],
+       "rows": [
+        [
+         "eau: l'eau, un gâteau",
+         "o + consonante que suena: la poste"
+        ],
+        [
+         "au: jaune, gauche",
+         "au delante de r: aurore"
+        ],
+        [
+         "ô: drôle, côte",
+         "um latino: un album"
+        ],
+        [
+         "o final: piano, trop",
+         "consonante doble: pomme, donner"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Pares que solo cambian por la o: côte [kot] (costa) y cote [kɔt] (cotización), saute y sotte, le nôtre y notre."
+      ],
+      "examples": [
+       [
+        "Il fait trop chaud dans ce bureau.",
+        "Hace demasiado calor en este despacho."
+       ]
+      ]
+     },
+     {
+      "title": "Labios y lengua",
+      "paragraphs": [
+       "Para [o], labios pequeños y redondos, como si silbaras. Para [ɔ], baja la mandíbula: el español no la distingue, así que exagera la diferencia. Ojo: un os [ɔs] (un hueso), des os [o]. En el sur de Francia, rose se dice a menudo con o abierta."
+      ],
+      "examples": [
+       [
+        "Le chien a un gros os.",
+        "El perro tiene un hueso grande."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Il est beau, ton bateau!",
+        "¡Qué bonito es tu barco!"
+       ],
+       [
+        "Merci. Il prend un peu l'eau.",
+        "Gracias. Hace un poco de agua."
+       ],
+       [
+        "De l'eau? Où ça?",
+        "¿Agua? ¿Dónde?"
+       ],
+       [
+        "Oh, pas trop: seulement jusqu'à la porte!",
+        "Oh, no mucha: ¡solo hasta la puerta!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "l'eau [leo]",
+      "l'eau [lo]",
+      "Tres letras, un solo sonido."
+     ],
+     [
+      "des os [dezɔs]",
+      "des os [dezo]",
+      "En plural la s calla y la o se cierra."
+     ],
+     [
+      "porte [pot]",
+      "porte [pɔʁt]",
+      "O abierta, y la r suena."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "circle",
+       "title": "[o]",
+       "note": "círculo pequeño",
+       "items": [
+        "beau",
+        "chaud",
+        "hôtel",
+        "rose"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "[ɔ]",
+       "note": "boca abierta",
+       "items": [
+        "porte",
+        "école",
+        "pomme"
+       ]
+      }
+     ]
+    }
+   },
+   "more": [
+    {
+     "title": "Як упізнати за написанням",
+     "table": {
+      "head": [
+       "[o] закрите",
+       "[ɔ] відкрите"
+      ],
+      "lang_columns": [
+       0
+      ],
+      "rows": [
+       [
+        "eau: l'eau, un gâteau",
+        "o + приголосний, який чути: la poste"
+       ],
+       [
+        "au: jaune, gauche",
+        "au перед r: aurore"
+       ],
+       [
+        "ô: drôle, côte",
+        "um у словах з латини: un album"
+       ],
+       [
+        "кінцеве o: piano, trop",
+        "подвійна приголосна: pomme, donner"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Пари, де змінюється лише o: côte [kot] (берег) і cote [kɔt] (рейтинг), saute і sotte, le nôtre і notre."
+     ],
+     "examples": [
+      [
+       "Il fait trop chaud dans ce bureau.",
+       "У цьому кабінеті занадто жарко."
+      ]
+     ]
+    },
+    {
+     "title": "Губи й язик",
+     "paragraphs": [
+      "Для [o] губи маленьким кружечком, наче свистите; звук не ковзає до «у». Для [ɔ] щелепа опущена. Українське «о» посередині між ними. Обережно: un os [ɔs] (кістка), des os [o] (кістки). Дехто каже rose з відкритим o: це південний акцент."
+     ],
+     "examples": [
+      [
+       "Le chien a un gros os.",
+       "У собаки велика кістка."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Il est beau, ton bateau!",
+       "Гарний у тебе корабель!"
+      ],
+      [
+       "Merci. Il prend un peu l'eau.",
+       "Дякую. Він трохи протікає."
+      ],
+      [
+       "De l'eau? Où ça?",
+       "Вода? Де?"
+      ],
+      [
+       "Oh, pas trop: seulement jusqu'à la porte!",
+       "О, небагато: лише по двері!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "l'eau [leo]",
+     "l'eau [lo]",
+     "Три літери, один звук."
+    ],
+    [
+     "des os [dezɔs]",
+     "des os [dezo]",
+     "У множині s мовчить, o закрите."
+    ],
+    [
+     "porte [pot]",
+     "porte [pɔʁt]",
+     "O відкрите, r чути."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "circle",
+      "title": "[o]",
+      "note": "маленький кружечок",
+      "items": [
+       "beau",
+       "chaud",
+       "hôtel",
+       "rose"
+      ]
+     },
+     {
+      "icon": "mood-surprised",
+      "title": "[ɔ]",
+      "note": "рот відкритий",
+      "items": [
+       "porte",
+       "école",
+       "pomme"
+      ]
      }
     ]
    }
@@ -273034,6 +277711,180 @@
       "rue – roue",
       "carrer – roda"
      ]
+    ],
+    "more": [
+     {
+      "title": "U contra ou",
+      "paragraphs": [
+       "Digues una i, aguanta-la i arrodoneix els llavis com per xiular: [y]. La llengua no es mou. Ou és la u catalana. L'error canvia la paraula: dessus (damunt) i dessous (davall), bu (begut) i boue (fang), pur (pur) i pour (per). No diguis «iu»: és un sol so."
+      ],
+      "examples": [
+       [
+        "Tu as vu la lune au-dessus de la rue?",
+        "Has vist la lluna damunt del carrer?"
+       ]
+      ]
+     },
+     {
+      "title": "La r francesa",
+      "paragraphs": [
+       "La punta de la llengua reposa a baix, darrere de les dents, i no vibra. La part de darrere s'aixeca i l'aire frega suaument, com una j castellana molt suau. Comença per ar, or, després ra, tr, pr: Paris, trois. Al final és feble, però sona: mer, pour. A l'-er dels verbs no hi és."
+      ],
+      "examples": [
+       [
+        "Trois gros rats rouges courent dans la rue.",
+        "Tres rates grosses i vermelles corren pel carrer."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Le chat est dessus ou dessous?",
+        "El gat és a sobre o a sota?"
+       ],
+       [
+        "Dessus!",
+        "A sobre!"
+       ],
+       [
+        "Dessous?",
+        "A sota?"
+       ],
+       [
+        "Dessus, avec un u... Trop tard, tu l'as réveillé!",
+        "A sobre, amb u... Massa tard, ja l'has despertat!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "tu [tu]",
+      "tu [ty]",
+      "[tu] és tout (tot)."
+     ],
+     [
+      "rue [ʁju]",
+      "rue [ʁy]",
+      "Un sol so, sense i."
+     ],
+     [
+      "parler [paʁleʁ]",
+      "parler [paʁle]",
+      "A l'-er dels verbs la r calla."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "mood-smile",
+       "title": "u [y]",
+       "note": "llengua de i, llavis rodons",
+       "items": [
+        "tu",
+        "rue",
+        "vu"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "ou [u]",
+       "note": "com la u catalana",
+       "items": [
+        "tout",
+        "roue",
+        "vous"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "[y] o [u]?",
+      "items": [
+       {
+        "q": "lune",
+        "a": "[y]"
+       },
+       {
+        "q": "jour",
+        "a": "[u]"
+       },
+       {
+        "q": "sucre",
+        "a": "[y]"
+       },
+       {
+        "q": "rouge",
+        "a": "[u]"
+       },
+       {
+        "q": "bu",
+        "a": "[y]"
+       },
+       {
+        "q": "dessous",
+        "a": "[u]"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa u o ou segons el sentit.",
+      "items": [
+       {
+        "q": "Le chat est s___r la table.",
+        "a": "u"
+       },
+       {
+        "q": "Bonj___r!",
+        "a": "ou"
+       },
+       {
+        "q": "Il a tr___vé dix euros dans la r___e.",
+        "a": "ou, u"
+       },
+       {
+        "q": "J'ai v___ un film.",
+        "a": "u"
+       },
+       {
+        "q": "La s___pe est chaude.",
+        "a": "ou"
+       },
+       {
+        "q": "N___s sommes ici.",
+        "a": "ou"
+       }
+      ]
+     },
+     {
+      "instruction": "Sona la r? «oui» o «non».",
+      "items": [
+       {
+        "q": "la mer",
+        "a": "oui"
+       },
+       {
+        "q": "manger",
+        "a": "non"
+       },
+       {
+        "q": "bonjour",
+        "a": "oui"
+       },
+       {
+        "q": "premier",
+        "a": "non"
+       },
+       {
+        "q": "hiver",
+        "a": "oui"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -273051,8 +277902,356 @@
       "rue – roue",
       "calle – rueda"
      ]
+    ],
+    "more": [
+     {
+      "title": "U contra ou",
+      "paragraphs": [
+       "Di una i, mantenla y redondea los labios como para silbar: [y]. La lengua no se mueve. Ou es la u española. El error cambia la palabra: dessus (encima) y dessous (debajo), bu (bebido) y boue (barro), pur (puro) y pour (para). No digas «iu»: es un solo sonido."
+      ],
+      "examples": [
+       [
+        "Tu as vu la lune au-dessus de la rue?",
+        "¿Has visto la luna encima de la calle?"
+       ]
+      ]
+     },
+     {
+      "title": "La r francesa",
+      "paragraphs": [
+       "La punta de la lengua descansa abajo, detrás de los dientes, y no vibra. La parte de atrás se levanta y el aire roza suavemente, como una j muy suave. Empieza por ar, or, luego ra, tr, pr: Paris, trois. Al final es débil, pero suena: mer, pour. En el -er de los verbos no está."
+      ],
+      "examples": [
+       [
+        "Trois gros rats rouges courent dans la rue.",
+        "Tres ratas gordas y rojas corren por la calle."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Le chat est dessus ou dessous?",
+        "¿El gato está encima o debajo?"
+       ],
+       [
+        "Dessus!",
+        "¡Encima!"
+       ],
+       [
+        "Dessous?",
+        "¿Debajo?"
+       ],
+       [
+        "Dessus, avec un u... Trop tard, tu l'as réveillé!",
+        "Encima, con u... Demasiado tarde, ¡lo has despertado!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "tu [tu]",
+      "tu [ty]",
+      "[tu] es tout (todo)."
+     ],
+     [
+      "rue [ʁju]",
+      "rue [ʁy]",
+      "Un solo sonido, sin i."
+     ],
+     [
+      "parler [paʁleʁ]",
+      "parler [paʁle]",
+      "En el -er de los verbos la r calla."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "mood-smile",
+       "title": "u [y]",
+       "note": "lengua de i, labios redondos",
+       "items": [
+        "tu",
+        "rue",
+        "vu"
+       ]
+      },
+      {
+       "icon": "mood-surprised",
+       "title": "ou [u]",
+       "note": "como la u española",
+       "items": [
+        "tout",
+        "roue",
+        "vous"
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "¿[y] o [u]?",
+      "items": [
+       {
+        "q": "lune",
+        "a": "[y]"
+       },
+       {
+        "q": "jour",
+        "a": "[u]"
+       },
+       {
+        "q": "sucre",
+        "a": "[y]"
+       },
+       {
+        "q": "rouge",
+        "a": "[u]"
+       },
+       {
+        "q": "bu",
+        "a": "[y]"
+       },
+       {
+        "q": "dessous",
+        "a": "[u]"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon u o ou según el sentido.",
+      "items": [
+       {
+        "q": "Le chat est s___r la table.",
+        "a": "u"
+       },
+       {
+        "q": "Bonj___r!",
+        "a": "ou"
+       },
+       {
+        "q": "Il a tr___vé dix euros dans la r___e.",
+        "a": "ou, u"
+       },
+       {
+        "q": "J'ai v___ un film.",
+        "a": "u"
+       },
+       {
+        "q": "La s___pe est chaude.",
+        "a": "ou"
+       },
+       {
+        "q": "N___s sommes ici.",
+        "a": "ou"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Suena la r? «oui» o «non».",
+      "items": [
+       {
+        "q": "la mer",
+        "a": "oui"
+       },
+       {
+        "q": "manger",
+        "a": "non"
+       },
+       {
+        "q": "bonjour",
+        "a": "oui"
+       },
+       {
+        "q": "premier",
+        "a": "non"
+       },
+       {
+        "q": "hiver",
+        "a": "oui"
+       }
+      ]
+     }
     ]
-   }
+   },
+   "more": [
+    {
+     "title": "U проти ou",
+     "paragraphs": [
+      "Скажіть «і», потримайте й округліть губи, ніби свистите: [y]. Язик не рухається. Ou навпаки: язик назад, як українське «у». Помилка змінює слово: dessus (згори) і dessous (знизу), bu (випитий) і boue (болото), pur (чистий) і pour (для). Не кажіть «ю»: звук один."
+     ],
+     "examples": [
+      [
+       "Tu as vu la lune au-dessus de la rue?",
+       "Ти бачив місяць над вулицею?"
+      ]
+     ]
+    },
+    {
+     "title": "Французьке r",
+     "paragraphs": [
+      "Кінчик язика лежить унизу, за нижніми зубами, і не дрижить. Задня частина піднімається, повітря легко треться, як для дуже м'якого «г» чи «х». Починайте з ar, or, потім ra, далі tr, pr: Paris, trois. У кінці слова r слабке, але його чути: mer, pour. В -er дієслів його немає."
+     ],
+     "examples": [
+      [
+       "Trois gros rats rouges courent dans la rue.",
+       "Три великі руді щури біжать вулицею."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Le chat est dessus ou dessous?",
+       "Кіт зверху чи знизу?"
+      ],
+      [
+       "Dessus!",
+       "Зверху!"
+      ],
+      [
+       "Dessous?",
+       "Знизу?"
+      ],
+      [
+       "Dessus, avec un u... Trop tard, tu l'as réveillé!",
+       "Зверху, з u... Запізно, ти його розбудив!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "tu [tu]",
+     "tu [ty]",
+     "[tu] це tout (усе)."
+    ],
+    [
+     "rue [ʁju]",
+     "rue [ʁy]",
+     "Один звук, без «й»."
+    ],
+    [
+     "parler [paʁleʁ]",
+     "parler [paʁle]",
+     "В -er дієслів r мовчить."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "mood-smile",
+      "title": "u [y]",
+      "note": "язик як для «і», губи кружечком",
+      "items": [
+       "tu",
+       "rue",
+       "vu"
+      ]
+     },
+     {
+      "icon": "mood-surprised",
+      "title": "ou [u]",
+      "note": "як «у»",
+      "items": [
+       "tout",
+       "roue",
+       "vous"
+      ]
+     }
+    ]
+   },
+   "exercises": [
+    {
+     "instruction": "[y] чи [u]?",
+     "items": [
+      {
+       "q": "lune",
+       "a": "[y]"
+      },
+      {
+       "q": "jour",
+       "a": "[u]"
+      },
+      {
+       "q": "sucre",
+       "a": "[y]"
+      },
+      {
+       "q": "rouge",
+       "a": "[u]"
+      },
+      {
+       "q": "bu",
+       "a": "[y]"
+      },
+      {
+       "q": "dessous",
+       "a": "[u]"
+      }
+     ]
+    },
+    {
+     "instruction": "Вставте u чи ou за змістом.",
+     "items": [
+      {
+       "q": "Le chat est s___r la table.",
+       "a": "u"
+      },
+      {
+       "q": "Bonj___r!",
+       "a": "ou"
+      },
+      {
+       "q": "Il a tr___vé dix euros dans la r___e.",
+       "a": "ou, u"
+      },
+      {
+       "q": "J'ai v___ un film.",
+       "a": "u"
+      },
+      {
+       "q": "La s___pe est chaude.",
+       "a": "ou"
+      },
+      {
+       "q": "N___s sommes ici.",
+       "a": "ou"
+      }
+     ]
+    },
+    {
+     "instruction": "Чи чути r? «oui» або «non».",
+     "items": [
+      {
+       "q": "la mer",
+       "a": "oui"
+      },
+      {
+       "q": "manger",
+       "a": "non"
+      },
+      {
+       "q": "bonjour",
+       "a": "oui"
+      },
+      {
+       "q": "premier",
+       "a": "non"
+      },
+      {
+       "q": "hiver",
+       "a": "oui"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Наголос і злите читання",
@@ -273114,6 +278313,199 @@
       "C'est une amie.",
       "sè-tu-na-MI: és una amiga"
      ]
+    ],
+    "more": [
+     {
+      "title": "On fer la pausa",
+      "paragraphs": [
+       "Un grup és un tros de sentit: Ma sœur / habite à Lyon / depuis trois ans. A dins no hi ha pauses; l'accent cau a l'última síl·laba. Si afegeixes un mot, l'accent es mou: un caFÉ, un café NOIR. La e muda no rep accent: une TAble. Per destacar un mot es canvia la frase: C'est PAUL qui paie."
+      ],
+      "examples": [
+       [
+        "Ma sœur habite à Lyon depuis trois ans.",
+        "La meva germana viu a Lió des de fa tres anys."
+       ]
+      ]
+     },
+     {
+      "title": "La veu puja, la veu baixa",
+      "paragraphs": [
+       "Grup no acabat: la veu puja. Final d'afirmació: baixa. Pregunta de sí o no: puja: Tu viens? Pregunta amb mot interrogatiu: sol baixar: Où vas-tu? Llista: puja, puja, baixa: du pain, du lait, des œufs. Ordre: baixa de cop: Viens ici!"
+      ],
+      "examples": [
+       [
+        "Il faut du pain, du lait et des œufs.",
+        "Cal pa, llet i ous."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Tu viens?",
+        "Vens?"
+       ],
+       [
+        "Tu viens.",
+        "Vens."
+       ],
+       [
+        "C'est une question ou un ordre?",
+        "És una pregunta o una ordre?"
+       ],
+       [
+        "Avec ma mère, c'est toujours un ordre!",
+        "Amb la meva mare sempre és una ordre!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "UN café, S'IL vous plaît",
+      "un caFÉ, s'il vous PLAÎT",
+      "L'accent, al final del grup."
+     ],
+     [
+      "il / habite / à / Paris",
+      "il habite à Paris",
+      "Sense pauses dins del grup."
+     ],
+     [
+      "elle arrive [ɛl / aʁiv]",
+      "elle arrive [ɛ-la-ʁiv]",
+      "La consonant passa endavant."
+     ]
+    ],
+    "picture": {
+     "type": "scheme",
+     "items": [
+      {
+       "pieces": [
+        [
+         "Ma",
+         ""
+        ],
+        [
+         "sœur",
+         "puja",
+         true
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "habite à",
+         ""
+        ],
+        [
+         "Lyon",
+         "puja",
+         true
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "depuis trois",
+         ""
+        ],
+        [
+         "ans",
+         "baixa",
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "Quantes síl·labes se senten? Escriu la xifra.",
+      "items": [
+       {
+        "q": "une table",
+        "a": "2"
+       },
+       {
+        "q": "chocolat",
+        "a": "3"
+       },
+       {
+        "q": "elle arrive",
+        "a": "3"
+       },
+       {
+        "q": "un ami",
+        "a": "3"
+       },
+       {
+        "q": "il habite à Rome",
+        "a": "5"
+       },
+       {
+        "q": "bonjour",
+        "a": "2"
+       }
+      ]
+     },
+     {
+      "instruction": "Al final, la veu monte o descend?",
+      "items": [
+       {
+        "q": "Tu es prêt?",
+        "a": "monte"
+       },
+       {
+        "q": "Je suis prêt.",
+        "a": "descend"
+       },
+       {
+        "q": "Où habites-tu?",
+        "a": "descend"
+       },
+       {
+        "q": "Vous avez des enfants?",
+        "a": "monte"
+       },
+       {
+        "q": "Ferme la porte!",
+        "a": "descend"
+       },
+       {
+        "q": "Il pleut encore?",
+        "a": "monte"
+       }
+      ]
+     },
+     {
+      "instruction": "Quina síl·laba porta l'accent? Escriu-la.",
+      "items": [
+       {
+        "q": "un ca-fé",
+        "a": "fé"
+       },
+       {
+        "q": "un ca-fé noir",
+        "a": "noir"
+       },
+       {
+        "q": "mer-ci",
+        "a": "ci"
+       },
+       {
+        "q": "mer-ci beau-coup",
+        "a": "coup"
+       },
+       {
+        "q": "l'a-ni-mal",
+        "a": "mal"
+       }
+      ]
+     }
     ]
    },
    "es": {
@@ -273145,8 +278537,394 @@
       "C'est une amie.",
       "sè-tu-na-MI: es una amiga"
      ]
+    ],
+    "more": [
+     {
+      "title": "Dónde hacer la pausa",
+      "paragraphs": [
+       "Un grupo es un trozo de sentido: Ma sœur / habite à Lyon / depuis trois ans. Dentro no hay pausas; el acento cae en la última sílaba. Si añades una palabra, el acento se mueve: un caFÉ, un café NOIR. La e muda no recibe acento: une TAble. Para destacar una palabra se cambia la frase: C'est PAUL qui paie."
+      ],
+      "examples": [
+       [
+        "Ma sœur habite à Lyon depuis trois ans.",
+        "Mi hermana vive en Lyon desde hace tres años."
+       ]
+      ]
+     },
+     {
+      "title": "La voz sube, la voz baja",
+      "paragraphs": [
+       "Grupo sin acabar: la voz sube. Final de afirmación: baja. Pregunta de sí o no: sube: Tu viens? Pregunta con palabra interrogativa: suele bajar: Où vas-tu? Lista: sube, sube, baja: du pain, du lait, des œufs. Orden: baja de golpe: Viens ici!"
+      ],
+      "examples": [
+       [
+        "Il faut du pain, du lait et des œufs.",
+        "Hace falta pan, leche y huevos."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Tu viens?",
+        "¿Vienes?"
+       ],
+       [
+        "Tu viens.",
+        "Vienes."
+       ],
+       [
+        "C'est une question ou un ordre?",
+        "¿Es una pregunta o una orden?"
+       ],
+       [
+        "Avec ma mère, c'est toujours un ordre!",
+        "¡Con mi madre siempre es una orden!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "UN café, S'IL vous plaît",
+      "un caFÉ, s'il vous PLAÎT",
+      "El acento, al final del grupo."
+     ],
+     [
+      "il / habite / à / Paris",
+      "il habite à Paris",
+      "Sin pausas dentro del grupo."
+     ],
+     [
+      "elle arrive [ɛl / aʁiv]",
+      "elle arrive [ɛ-la-ʁiv]",
+      "La consonante pasa adelante."
+     ]
+    ],
+    "picture": {
+     "type": "scheme",
+     "items": [
+      {
+       "pieces": [
+        [
+         "Ma",
+         ""
+        ],
+        [
+         "sœur",
+         "sube",
+         true
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "habite à",
+         ""
+        ],
+        [
+         "Lyon",
+         "sube",
+         true
+        ]
+       ]
+      },
+      {
+       "pieces": [
+        [
+         "depuis trois",
+         ""
+        ],
+        [
+         "ans",
+         "baja",
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    "exercises": [
+     {
+      "instruction": "¿Cuántas sílabas se oyen? Escribe la cifra.",
+      "items": [
+       {
+        "q": "une table",
+        "a": "2"
+       },
+       {
+        "q": "chocolat",
+        "a": "3"
+       },
+       {
+        "q": "elle arrive",
+        "a": "3"
+       },
+       {
+        "q": "un ami",
+        "a": "3"
+       },
+       {
+        "q": "il habite à Rome",
+        "a": "5"
+       },
+       {
+        "q": "bonjour",
+        "a": "2"
+       }
+      ]
+     },
+     {
+      "instruction": "Al final, ¿la voz monte o descend?",
+      "items": [
+       {
+        "q": "Tu es prêt?",
+        "a": "monte"
+       },
+       {
+        "q": "Je suis prêt.",
+        "a": "descend"
+       },
+       {
+        "q": "Où habites-tu?",
+        "a": "descend"
+       },
+       {
+        "q": "Vous avez des enfants?",
+        "a": "monte"
+       },
+       {
+        "q": "Ferme la porte!",
+        "a": "descend"
+       },
+       {
+        "q": "Il pleut encore?",
+        "a": "monte"
+       }
+      ]
+     },
+     {
+      "instruction": "¿Qué sílaba lleva el acento? Escríbela.",
+      "items": [
+       {
+        "q": "un ca-fé",
+        "a": "fé"
+       },
+       {
+        "q": "un ca-fé noir",
+        "a": "noir"
+       },
+       {
+        "q": "mer-ci",
+        "a": "ci"
+       },
+       {
+        "q": "mer-ci beau-coup",
+        "a": "coup"
+       },
+       {
+        "q": "l'a-ni-mal",
+        "a": "mal"
+       }
+      ]
+     }
     ]
-   }
+   },
+   "more": [
+    {
+     "title": "Де ставити паузу",
+     "paragraphs": [
+      "Група це шматок змісту: Ma sœur / habite à Lyon / depuis trois ans. Усередині групи пауз немає, наголос на останньому складі. Додали слово, наголос перейшов: un caFÉ, un café NOIR. Німе e наголосу не має: une TAble. Щоб вирізнити слово, француз радше перебудує речення: C'est PAUL qui paie."
+     ],
+     "examples": [
+      [
+       "Ma sœur habite à Lyon depuis trois ans.",
+       "Моя сестра живе в Ліоні вже три роки."
+      ]
+     ]
+    },
+    {
+     "title": "Голос угору, голос униз",
+     "paragraphs": [
+      "Незакінчена група: голос угору. Кінець твердження: вниз. Питання так/ні: угору: Tu viens? Питання з питальним словом: зазвичай униз: Où vas-tu? Перелік: угору, угору, вниз: du pain, du lait, des œufs. Наказ і вигук: різко вниз: Viens ici!"
+     ],
+     "examples": [
+      [
+       "Il faut du pain, du lait et des œufs.",
+       "Потрібні хліб, молоко та яйця."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Tu viens?",
+       "Ти йдеш?"
+      ],
+      [
+       "Tu viens.",
+       "Ти йдеш."
+      ],
+      [
+       "C'est une question ou un ordre?",
+       "Це питання чи наказ?"
+      ],
+      [
+       "Avec ma mère, c'est toujours un ordre!",
+       "З моєю мамою це завжди наказ!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "UN café, S'IL vous plaît",
+     "un caFÉ, s'il vous PLAÎT",
+     "Наголос у кінці групи."
+    ],
+    [
+     "il / habite / à / Paris",
+     "il habite à Paris",
+     "Без пауз усередині групи."
+    ],
+    [
+     "elle arrive [ɛl / aʁiv]",
+     "elle arrive [ɛ-la-ʁiv]",
+     "Приголосний переходить уперед."
+    ]
+   ],
+   "picture": {
+    "type": "scheme",
+    "items": [
+     {
+      "pieces": [
+       [
+        "Ma",
+        ""
+       ],
+       [
+        "sœur",
+        "вгору",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "habite à",
+        ""
+       ],
+       [
+        "Lyon",
+        "вгору",
+        true
+       ]
+      ]
+     },
+     {
+      "pieces": [
+       [
+        "depuis trois",
+        ""
+       ],
+       [
+        "ans",
+        "вниз",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   "exercises": [
+    {
+     "instruction": "Скільки складів чути? Напишіть цифру.",
+     "items": [
+      {
+       "q": "une table",
+       "a": "2"
+      },
+      {
+       "q": "chocolat",
+       "a": "3"
+      },
+      {
+       "q": "elle arrive",
+       "a": "3"
+      },
+      {
+       "q": "un ami",
+       "a": "3"
+      },
+      {
+       "q": "il habite à Rome",
+       "a": "5"
+      },
+      {
+       "q": "bonjour",
+       "a": "2"
+      }
+     ]
+    },
+    {
+     "instruction": "Голос угору чи вниз наприкінці: monte чи descend?",
+     "items": [
+      {
+       "q": "Tu es prêt?",
+       "a": "monte"
+      },
+      {
+       "q": "Je suis prêt.",
+       "a": "descend"
+      },
+      {
+       "q": "Où habites-tu?",
+       "a": "descend"
+      },
+      {
+       "q": "Vous avez des enfants?",
+       "a": "monte"
+      },
+      {
+       "q": "Ferme la porte!",
+       "a": "descend"
+      },
+      {
+       "q": "Il pleut encore?",
+       "a": "monte"
+      }
+     ]
+    },
+    {
+     "instruction": "Який склад має наголос? Напишіть його.",
+     "items": [
+      {
+       "q": "un ca-fé",
+       "a": "fé"
+      },
+      {
+       "q": "un ca-fé noir",
+       "a": "noir"
+      },
+      {
+       "q": "mer-ci",
+       "a": "ci"
+      },
+      {
+       "q": "mer-ci beau-coup",
+       "a": "coup"
+      },
+      {
+       "q": "l'a-ni-mal",
+       "a": "mal"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Fille, oui, nuit: напівголосні",
@@ -273205,6 +278983,64 @@
       {
        "q": "soleil (eil): ___",
        "a": "[j]"
+      }
+     ]
+    },
+    {
+     "instruction": "Ill: [j] чи [l]?",
+     "items": [
+      {
+       "q": "famille",
+       "a": "[j]"
+      },
+      {
+       "q": "village",
+       "a": "[l]"
+      },
+      {
+       "q": "bouteille",
+       "a": "[j]"
+      },
+      {
+       "q": "mille",
+       "a": "[l]"
+      },
+      {
+       "q": "juillet",
+       "a": "[j]"
+      },
+      {
+       "q": "papillon",
+       "a": "[j]"
+      }
+     ]
+    },
+    {
+     "instruction": "Вставте oi, ui чи ou.",
+     "items": [
+      {
+       "q": "la n___t (la lune brille)",
+       "a": "ui"
+      },
+      {
+       "q": "un p___sson",
+       "a": "oi"
+      },
+      {
+       "q": "h___t (8)",
+       "a": "ui"
+      },
+      {
+       "q": "j___er au ballon",
+       "a": "ou"
+      },
+      {
+       "q": "n___r (couleur)",
+       "a": "oi"
+      },
+      {
+       "q": "la pl___e tombe",
+       "a": "ui"
       }
      ]
     }
@@ -273269,8 +279105,177 @@
         "a": "[j]"
        }
       ]
+     },
+     {
+      "instruction": "Ill: [j] o [l]?",
+      "items": [
+       {
+        "q": "famille",
+        "a": "[j]"
+       },
+       {
+        "q": "village",
+        "a": "[l]"
+       },
+       {
+        "q": "bouteille",
+        "a": "[j]"
+       },
+       {
+        "q": "mille",
+        "a": "[l]"
+       },
+       {
+        "q": "juillet",
+        "a": "[j]"
+       },
+       {
+        "q": "papillon",
+        "a": "[j]"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa oi, ui o ou.",
+      "items": [
+       {
+        "q": "la n___t (la lune brille)",
+        "a": "ui"
+       },
+       {
+        "q": "un p___sson",
+        "a": "oi"
+       },
+       {
+        "q": "h___t (8)",
+        "a": "ui"
+       },
+       {
+        "q": "j___er au ballon",
+        "a": "ou"
+       },
+       {
+        "q": "n___r (couleur)",
+        "a": "oi"
+       },
+       {
+        "q": "la pl___e tombe",
+        "a": "ui"
+       }
+      ]
      }
-    ]
+    ],
+    "more": [
+     {
+      "title": "On es troben",
+      "table": {
+       "head": [
+        "So",
+        "Grafies",
+        "Paraules"
+       ],
+       "lang_columns": [
+        2
+       ],
+       "rows": [
+        [
+         "[j]",
+         "-il, -ill-, i / y + vocal",
+         "travail, abeille, ciel, yeux"
+        ],
+        [
+         "[w]",
+         "oi [wa], ou + vocal, oin [wɛ̃]",
+         "noir, jouer, loin"
+        ],
+        [
+         "[ɥ]",
+         "u + vocal",
+         "huit, nuage, cuisine"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "La y entre vocals val per dues i: payer [pɛje], voyage [vwajaʒ]."
+      ],
+      "examples": [
+       [
+        "J'ai trois yeux! Non, deux, mais je vois loin.",
+        "Tinc tres ulls! No, dos, però hi veig lluny."
+       ]
+      ]
+     },
+     {
+      "title": "Il, ill: el parany",
+      "paragraphs": [
+       "Després de vocal, -il i -ill- sempre són [j]: soleil [sɔlɛj], travail [tʁavaj], feuille [fœj]. Després de consonant, -ill- sol ser [ij]: fille, billet. Excepcions amb [il]: ville, village, mille, tranquille. Només -il: [il] (avril) o [i] (gentil, outil)."
+      ],
+      "examples": [
+       [
+        "La vieille dame du village cueille des feuilles.",
+        "La vella del poble cull fulles."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Louis, c'est lui?",
+        "Louis és ell?"
+       ],
+       [
+        "Oui, c'est lui, Louis.",
+        "Sí, és ell, Louis."
+       ],
+       [
+        "Et la nuit, il fait du bruit?",
+        "I a la nit fa soroll?"
+       ],
+       [
+        "Oui! Depuis huit nuits, il cuisine à minuit.",
+        "Sí! Fa vuit nits que cuina a mitjanit."
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "lui [lwi]",
+      "lui [lɥi]",
+      "Llavis de u francesa; [lwi] és Louis."
+     ],
+     [
+      "ville [vij]",
+      "ville [vil]",
+      "Excepció, com mille."
+     ],
+     [
+      "travail [tʁavail]",
+      "travail [tʁavaj]",
+      "Després de vocal, -il és [j]."
+     ]
+    ],
+    "picture": {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "users",
+       "text": "fille [j]",
+       "note": "com la i de «iaia»"
+      },
+      {
+       "icon": "eye",
+       "text": "moi [w]",
+       "note": "u molt breu"
+      },
+      {
+       "icon": "moon",
+       "text": "nuit [ɥ]",
+       "note": "u francesa + i"
+      }
+     ]
+    }
    },
    "es": {
     "title": "Fille, oui, nuit: las semivocales",
@@ -273331,6 +279336,286 @@
         "a": "[j]"
        }
       ]
+     },
+     {
+      "instruction": "Ill: ¿[j] o [l]?",
+      "items": [
+       {
+        "q": "famille",
+        "a": "[j]"
+       },
+       {
+        "q": "village",
+        "a": "[l]"
+       },
+       {
+        "q": "bouteille",
+        "a": "[j]"
+       },
+       {
+        "q": "mille",
+        "a": "[l]"
+       },
+       {
+        "q": "juillet",
+        "a": "[j]"
+       },
+       {
+        "q": "papillon",
+        "a": "[j]"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon oi, ui o ou.",
+      "items": [
+       {
+        "q": "la n___t (la lune brille)",
+        "a": "ui"
+       },
+       {
+        "q": "un p___sson",
+        "a": "oi"
+       },
+       {
+        "q": "h___t (8)",
+        "a": "ui"
+       },
+       {
+        "q": "j___er au ballon",
+        "a": "ou"
+       },
+       {
+        "q": "n___r (couleur)",
+        "a": "oi"
+       },
+       {
+        "q": "la pl___e tombe",
+        "a": "ui"
+       }
+      ]
+     }
+    ],
+    "more": [
+     {
+      "title": "Dónde se encuentran",
+      "table": {
+       "head": [
+        "Sonido",
+        "Grafías",
+        "Palabras"
+       ],
+       "lang_columns": [
+        2
+       ],
+       "rows": [
+        [
+         "[j]",
+         "-il, -ill-, i / y + vocal",
+         "travail, abeille, ciel, yeux"
+        ],
+        [
+         "[w]",
+         "oi [wa], ou + vocal, oin [wɛ̃]",
+         "noir, jouer, loin"
+        ],
+        [
+         "[ɥ]",
+         "u + vocal",
+         "huit, nuage, cuisine"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "La y entre vocales vale por dos i: payer [pɛje], voyage [vwajaʒ]."
+      ],
+      "examples": [
+       [
+        "J'ai trois yeux! Non, deux, mais je vois loin.",
+        "¡Tengo tres ojos! No, dos, pero veo lejos."
+       ]
+      ]
+     },
+     {
+      "title": "Il, ill: la trampa",
+      "paragraphs": [
+       "Después de vocal, -il e -ill- siempre son [j]: soleil [sɔlɛj], travail [tʁavaj], feuille [fœj]. Después de consonante, -ill- suele ser [ij]: fille, billet. Excepciones con [il]: ville, village, mille, tranquille. Solo -il: [il] (avril) o [i] (gentil, outil)."
+      ],
+      "examples": [
+       [
+        "La vieille dame du village cueille des feuilles.",
+        "La vieja del pueblo coge hojas."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Louis, c'est lui?",
+        "¿Louis es él?"
+       ],
+       [
+        "Oui, c'est lui, Louis.",
+        "Sí, es él, Louis."
+       ],
+       [
+        "Et la nuit, il fait du bruit?",
+        "¿Y de noche hace ruido?"
+       ],
+       [
+        "Oui! Depuis huit nuits, il cuisine à minuit.",
+        "¡Sí! Lleva ocho noches cocinando a medianoche."
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "lui [lwi]",
+      "lui [lɥi]",
+      "Labios de u francesa; [lwi] es Louis."
+     ],
+     [
+      "ville [vij]",
+      "ville [vil]",
+      "Excepción, como mille."
+     ],
+     [
+      "travail [tʁavail]",
+      "travail [tʁavaj]",
+      "Después de vocal, -il es [j]."
+     ]
+    ],
+    "picture": {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "users",
+       "text": "fille [j]",
+       "note": "como la y de «yo»"
+      },
+      {
+       "icon": "eye",
+       "text": "moi [w]",
+       "note": "u muy breve"
+      },
+      {
+       "icon": "moon",
+       "text": "nuit [ɥ]",
+       "note": "u francesa + i"
+      }
+     ]
+    }
+   },
+   "more": [
+    {
+     "title": "Де їх шукати",
+     "table": {
+      "head": [
+       "Звук",
+       "Написання",
+       "Слова"
+      ],
+      "lang_columns": [
+       2
+      ],
+      "rows": [
+       [
+        "[j]",
+        "-il, -ill-, i / y + голосна",
+        "travail, abeille, ciel, yeux"
+       ],
+       [
+        "[w]",
+        "oi [wa], ou + голосна, oin [wɛ̃]",
+        "noir, jouer, loin"
+       ],
+       [
+        "[ɥ]",
+        "u + голосна",
+        "huit, nuage, cuisine"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Y між двома голосними працює за два i: payer [pɛje], voyage [vwajaʒ]."
+     ],
+     "examples": [
+      [
+       "J'ai trois yeux! Non, deux, mais je vois loin.",
+       "У мене три ока! Ні, два, зате я бачу далеко."
+      ]
+     ]
+    },
+    {
+     "title": "Il, ill: пастка",
+     "paragraphs": [
+      "Після голосної -il та -ill- завжди [j]: soleil [sɔlɛj], travail [tʁavaj], feuille [fœj]. Після приголосної -ill- зазвичай [ij]: fille, billet. Винятки з [il]: ville, village, mille, tranquille. Просто -il після приголосної: [il] (avril) або [i] (gentil, outil)."
+     ],
+     "examples": [
+      [
+       "La vieille dame du village cueille des feuilles.",
+       "Бабуся з села збирає листя."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Louis, c'est lui?",
+       "Луї: це він?"
+      ],
+      [
+       "Oui, c'est lui, Louis.",
+       "Так, це він, Луї."
+      ],
+      [
+       "Et la nuit, il fait du bruit?",
+       "А вночі він шумить?"
+      ],
+      [
+       "Oui! Depuis huit nuits, il cuisine à minuit.",
+       "Так! Уже вісім ночей готує опівночі."
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "lui [lwi]",
+     "lui [lɥi]",
+     "Губи як для u; [lwi] це Louis."
+    ],
+    [
+     "ville [vij]",
+     "ville [vil]",
+     "Виняток, як mille."
+    ],
+    [
+     "travail [tʁavail]",
+     "travail [tʁavaj]",
+     "Після голосної -il це [j]."
+    ]
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "users",
+      "text": "fille [j]",
+      "note": "«й»"
+     },
+     {
+      "icon": "eye",
+      "text": "moi [w]",
+      "note": "губи кружечком"
+     },
+     {
+      "icon": "moon",
+      "text": "nuit [ɥ]",
+      "note": "u + і дуже швидко"
      }
     ]
    }
@@ -273387,6 +279672,64 @@
       {
        "q": "un ___âteau",
        "a": "g"
+      }
+     ]
+    },
+    {
+     "instruction": "C: [k] чи [s]?",
+     "items": [
+      {
+       "q": "cinéma",
+       "a": "[s]"
+      },
+      {
+       "q": "couleur",
+       "a": "[k]"
+      },
+      {
+       "q": "français",
+       "a": "[s]"
+      },
+      {
+       "q": "place",
+       "a": "[s]"
+      },
+      {
+       "q": "avec",
+       "a": "[k]"
+      },
+      {
+       "q": "cadeau",
+       "a": "[k]"
+      }
+     ]
+    },
+    {
+     "instruction": "Поставте дієслово в теперішньому часі.",
+     "items": [
+      {
+       "q": "(commencer) Nous ___ à huit heures.",
+       "a": "commençons"
+      },
+      {
+       "q": "(manger) Nous ___ à midi.",
+       "a": "mangeons"
+      },
+      {
+       "q": "(nager) Nous ___ dans le lac.",
+       "a": "nageons"
+      },
+      {
+       "q": "(placer) Nous ___ les chaises.",
+       "a": "plaçons"
+      },
+      {
+       "q": "(changer) Nous ___ de train.",
+       "a": "changeons"
+      },
+      {
+       "q": "(lancer) Nous ___ la balle.",
+       "a": "lançons"
       }
      ]
     }
@@ -273446,8 +279789,189 @@
         "a": "g"
        }
       ]
+     },
+     {
+      "instruction": "C: [k] o [s]?",
+      "items": [
+       {
+        "q": "cinéma",
+        "a": "[s]"
+       },
+       {
+        "q": "couleur",
+        "a": "[k]"
+       },
+       {
+        "q": "français",
+        "a": "[s]"
+       },
+       {
+        "q": "place",
+        "a": "[s]"
+       },
+       {
+        "q": "avec",
+        "a": "[k]"
+       },
+       {
+        "q": "cadeau",
+        "a": "[k]"
+       }
+      ]
+     },
+     {
+      "instruction": "Posa el verb en present.",
+      "items": [
+       {
+        "q": "(commencer) Nous ___ à huit heures.",
+        "a": "commençons"
+       },
+       {
+        "q": "(manger) Nous ___ à midi.",
+        "a": "mangeons"
+       },
+       {
+        "q": "(nager) Nous ___ dans le lac.",
+        "a": "nageons"
+       },
+       {
+        "q": "(placer) Nous ___ les chaises.",
+        "a": "plaçons"
+       },
+       {
+        "q": "(changer) Nous ___ de train.",
+        "a": "changeons"
+       },
+       {
+        "q": "(lancer) Nous ___ la balle.",
+        "a": "lançons"
+       }
+      ]
      }
-    ]
+    ],
+    "more": [
+     {
+      "title": "Tota la taula",
+      "table": {
+       "head": [
+        "So",
+        "+ a, o, u",
+        "+ e, i, y"
+       ],
+       "lang_columns": [
+        1,
+        2
+       ],
+       "rows": [
+        [
+         "[k]",
+         "ca, co, cu: café",
+         "que, qui: qui"
+        ],
+        [
+         "[s]",
+         "ça, ço, çu: garçon",
+         "ce, ci, cy: merci"
+        ],
+        [
+         "[g]",
+         "ga, go, gu: gare",
+         "gue, gui: guitare"
+        ],
+        [
+         "[ʒ]",
+         "gea, geo: pigeon",
+         "ge, gi, gy: rouge"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Les lletres que ajuden (u i e després de g) no sonen: guitare [ɡitaʁ], mangeons [mɑ̃ʒɔ̃]."
+      ],
+      "examples": [
+       [
+        "Le garçon a reçu une guitare en cadeau.",
+        "El noi va rebre una guitarra de regal."
+       ]
+      ]
+     },
+     {
+      "title": "En els verbs i excepcions",
+      "paragraphs": [
+       "Verbs en -cer: nous plaçons, je commençais. En -ger: nous nageons, il mangeait. Es tracta de conservar el so de l'infinitiu. Cc davant de e, i: [ks]: accident, accent; si no, [k]: accord. Cas estrany: second [səɡɔ̃] (c com g). La c final sovint sona: avec, sac, però no a blanc."
+      ],
+      "examples": [
+       [
+        "C'est mon second accident cette semaine.",
+        "És el meu segon accident aquesta setmana."
+       ]
+      ]
+     },
+     {
+      "title": "En conversa",
+      "examples": [
+       [
+        "Vous avez reçu la leçon?",
+        "Heu rebut la lliçó?"
+       ],
+       [
+        "Oui, mais sans cédille: «lecon»!",
+        "Sí, però sense trencada: «lecon»!"
+       ],
+       [
+        "Ça se prononce «lekon»...",
+        "Llavors es llegeix «lekon»..."
+       ],
+       [
+        "Une petite virgule, et tout change!",
+        "Una petita coma, i tot canvia!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "nous commencons",
+      "nous commençons",
+      "Sense ç sonaria [k]."
+     ],
+     [
+      "nous mangons",
+      "nous mangeons",
+      "Sense e sonaria [ɡ]."
+     ],
+     [
+      "merçi",
+      "merci",
+      "Davant de i, la trencada sobra."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "music",
+       "title": "[k], [ɡ]",
+       "note": "durs",
+       "items": [
+        "café",
+        "guitare",
+        "gare"
+       ]
+      },
+      {
+       "icon": "feather",
+       "title": "[s], [ʒ]",
+       "note": "suaus",
+       "items": [
+        "merci",
+        "garçon",
+        "pigeon",
+        "rouge"
+       ]
+      }
+     ]
+    }
    },
    "es": {
     "title": "C, ç, g, gu: dos letras, dos sonidos",
@@ -273502,6 +280026,310 @@
         "q": "un ___âteau",
         "a": "g"
        }
+      ]
+     },
+     {
+      "instruction": "C: ¿[k] o [s]?",
+      "items": [
+       {
+        "q": "cinéma",
+        "a": "[s]"
+       },
+       {
+        "q": "couleur",
+        "a": "[k]"
+       },
+       {
+        "q": "français",
+        "a": "[s]"
+       },
+       {
+        "q": "place",
+        "a": "[s]"
+       },
+       {
+        "q": "avec",
+        "a": "[k]"
+       },
+       {
+        "q": "cadeau",
+        "a": "[k]"
+       }
+      ]
+     },
+     {
+      "instruction": "Pon el verbo en presente.",
+      "items": [
+       {
+        "q": "(commencer) Nous ___ à huit heures.",
+        "a": "commençons"
+       },
+       {
+        "q": "(manger) Nous ___ à midi.",
+        "a": "mangeons"
+       },
+       {
+        "q": "(nager) Nous ___ dans le lac.",
+        "a": "nageons"
+       },
+       {
+        "q": "(placer) Nous ___ les chaises.",
+        "a": "plaçons"
+       },
+       {
+        "q": "(changer) Nous ___ de train.",
+        "a": "changeons"
+       },
+       {
+        "q": "(lancer) Nous ___ la balle.",
+        "a": "lançons"
+       }
+      ]
+     }
+    ],
+    "more": [
+     {
+      "title": "Toda la tabla",
+      "table": {
+       "head": [
+        "Sonido",
+        "+ a, o, u",
+        "+ e, i, y"
+       ],
+       "lang_columns": [
+        1,
+        2
+       ],
+       "rows": [
+        [
+         "[k]",
+         "ca, co, cu: café",
+         "que, qui: qui"
+        ],
+        [
+         "[s]",
+         "ça, ço, çu: garçon",
+         "ce, ci, cy: merci"
+        ],
+        [
+         "[g]",
+         "ga, go, gu: gare",
+         "gue, gui: guitare"
+        ],
+        [
+         "[ʒ]",
+         "gea, geo: pigeon",
+         "ge, gi, gy: rouge"
+        ]
+       ]
+      },
+      "paragraphs": [
+       "Las letras que ayudan (u y e después de g) no suenan: guitare [ɡitaʁ], mangeons [mɑ̃ʒɔ̃]."
+      ],
+      "examples": [
+       [
+        "Le garçon a reçu une guitare en cadeau.",
+        "El chico recibió una guitarra de regalo."
+       ]
+      ]
+     },
+     {
+      "title": "En los verbos y excepciones",
+      "paragraphs": [
+       "Verbos en -cer: nous plaçons, je commençais. En -ger: nous nageons, il mangeait. Se trata de conservar el sonido del infinitivo. Cc delante de e, i: [ks]: accident, accent; si no, [k]: accord. Caso raro: second [səɡɔ̃] (c como g). La c final suena a menudo: avec, sac, pero no en blanc."
+      ],
+      "examples": [
+       [
+        "C'est mon second accident cette semaine.",
+        "Es mi segundo accidente esta semana."
+       ]
+      ]
+     },
+     {
+      "title": "En conversación",
+      "examples": [
+       [
+        "Vous avez reçu la leçon?",
+        "¿Han recibido la lección?"
+       ],
+       [
+        "Oui, mais sans cédille: «lecon»!",
+        "Sí, pero sin cedilla: ¡«lecon»!"
+       ],
+       [
+        "Ça se prononce «lekon»...",
+        "Entonces se lee «lekon»..."
+       ],
+       [
+        "Une petite virgule, et tout change!",
+        "Una pequeña coma, ¡y todo cambia!"
+       ]
+      ]
+     }
+    ],
+    "mistakes": [
+     [
+      "nous commencons",
+      "nous commençons",
+      "Sin ç sonaría [k]."
+     ],
+     [
+      "nous mangons",
+      "nous mangeons",
+      "Sin e sonaría [ɡ]."
+     ],
+     [
+      "merçi",
+      "merci",
+      "Delante de i, la cedilla sobra."
+     ]
+    ],
+    "picture": {
+     "type": "compare",
+     "items": [
+      {
+       "icon": "music",
+       "title": "[k], [ɡ]",
+       "note": "duros",
+       "items": [
+        "café",
+        "guitare",
+        "gare"
+       ]
+      },
+      {
+       "icon": "feather",
+       "title": "[s], [ʒ]",
+       "note": "suaves",
+       "items": [
+        "merci",
+        "garçon",
+        "pigeon",
+        "rouge"
+       ]
+      }
+     ]
+    }
+   },
+   "more": [
+    {
+     "title": "Уся таблиця",
+     "table": {
+      "head": [
+       "Звук",
+       "+ a, o, u",
+       "+ e, i, y"
+      ],
+      "lang_columns": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "[k]",
+        "ca, co, cu: café",
+        "que, qui: qui"
+       ],
+       [
+        "[s]",
+        "ça, ço, çu: garçon",
+        "ce, ci, cy: merci"
+       ],
+       [
+        "[g]",
+        "ga, go, gu: gare",
+        "gue, gui: guitare"
+       ],
+       [
+        "[ʒ]",
+        "gea, geo: pigeon",
+        "ge, gi, gy: rouge"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Допоміжні літери (u після g, e після g) самі не звучать: guitare [ɡitaʁ], mangeons [mɑ̃ʒɔ̃]."
+     ],
+     "examples": [
+      [
+       "Le garçon a reçu une guitare en cadeau.",
+       "Хлопець отримав у подарунок гітару."
+      ]
+     ]
+    },
+    {
+     "title": "У дієсловах і винятках",
+     "paragraphs": [
+      "Дієслова на -cer: nous plaçons, je commençais. На -ger: nous nageons, il mangeait. Мета: зберегти звук інфінітива. Cc перед e, i: [ks]: accident, accent; інакше [k]: accord. Незвичне: second [səɡɔ̃] (c як g). C у кінці часто чути: avec, sac, але не в blanc."
+     ],
+     "examples": [
+      [
+       "C'est mon second accident cette semaine.",
+       "Це вже друга моя аварія за тиждень."
+      ]
+     ]
+    },
+    {
+     "title": "У розмові",
+     "examples": [
+      [
+       "Vous avez reçu la leçon?",
+       "Ви отримали урок?"
+      ],
+      [
+       "Oui, mais sans cédille: «lecon»!",
+       "Так, але без седиля: «lecon»!"
+      ],
+      [
+       "Ça se prononce «lekon»...",
+       "То читається «лекон»..."
+      ],
+      [
+       "Une petite virgule, et tout change!",
+       "Одна маленька кома, і все міняється!"
+      ]
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "nous commencons",
+     "nous commençons",
+     "Без ç буде [k]."
+    ],
+    [
+     "nous mangons",
+     "nous mangeons",
+     "Без e буде [ɡ]."
+    ],
+    [
+     "merçi",
+     "merci",
+     "Перед i седиль зайвий."
+    ]
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "music",
+      "title": "[k], [ɡ]",
+      "note": "тверді",
+      "items": [
+       "café",
+       "guitare",
+       "gare"
+      ]
+     },
+     {
+      "icon": "feather",
+      "title": "[s], [ʒ]",
+      "note": "м'які",
+      "items": [
+       "merci",
+       "garçon",
+       "pigeon",
+       "rouge"
       ]
      }
     ]
