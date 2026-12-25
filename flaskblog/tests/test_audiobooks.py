@@ -2,6 +2,8 @@
 
 import io
 import json
+import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -110,6 +112,22 @@ class AudiobookTextTests(AppTestCase):
         scene = audiobook_text.pieces('ca', 'othello', 1)
         self.assertTrue(scene[0].startswith('Acte 1, escena 1'))
         self.assertIsNone(audiobook_text.pieces('uk', 'martin-eden', 99))
+
+    def test_a_recording_of_another_text_is_made_again(self):
+        from flaskblog import audiobook_text
+        pieces = ['Розділ 1.', 'Він прийшов. «Хто там?»', '…']
+        info = {'text': audiobook_text.fingerprint(pieces)}
+        self.assertTrue(audiobook_text.recorded_as_now(info, 'uk-x-01.mp3', pieces))
+        self.assertFalse(audiobook_text.recorded_as_now(info, 'uk-x-01.mp3', pieces[:1] + ['Він пришов. «Хто там?»', '…']))
+        # Made before the fingerprints: by the places of its sentences.
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(audiobook_text, 'ROOT', root):
+            self.assertTrue(audiobook_text.recorded_as_now({}, 'uk-x-01.mp3', pieces))  # nothing to judge by
+            os.mkdir(os.path.join(root, 'audiobook_timings'))
+            with open(os.path.join(root, 'audiobook_timings', 'uk-x-01.json'), 'w') as handle:
+                json.dump({'sentences': [[0, 0, 9, 0, 1], [1, 0, 12, 1, 2], [1, 13, 23, 2, 3]]}, handle)
+            self.assertTrue(audiobook_text.recorded_as_now({}, 'uk-x-01.mp3', pieces))
+            for changed in (pieces[:1] + ['Він пішов. «Хто там?»', '…'], pieces[:1], pieces + ['Кінець.']):
+                self.assertFalse(audiobook_text.recorded_as_now({}, 'uk-x-01.mp3', changed))
 
     def test_text_of_a_part(self):
         timings = [[0, 0, 9, 0.0, 1.25], [1, 0, 115, 1.95, 9.87]]
@@ -222,6 +240,17 @@ class VoicesTests(AppTestCase):
         self.assertEqual(BASE + 'uk-martin-eden-azure-01.mp3', found[0]['parts'][1]['url'])
         self.assertEqual(['default'], [item['id'] for item in audiobooks.editions('ca', 'othello')])
 
+    def test_a_voice_is_offered_only_for_a_whole_book(self):
+        two = [{'file': 'uk-martin-eden-%02d.mp3' % n, 'seconds': 1700, 'bytes': 1} for n in (1, 2)]
+        manifest = dict(audiobooks.manifest())
+        manifest['works'] = dict(manifest['works'], uk={'martin-eden': two})
+        with mock.patch.object(audiobooks, 'manifest', return_value=manifest):  # Azure has read one of two
+            self.assertEqual(['default'], [item['id'] for item in audiobooks.editions('uk', 'martin-eden')])
+            self.assertEqual('default', audiobooks.preferred_voice('uk', 'martin-eden'))
+            body = self.client.get('/ukrainian/reading/martin-eden/listen').get_data(as_text=True)
+        self.assertNotIn('id="ab-voice"', body)
+        self.assertEqual('default', self.config(body)['preferred'])
+
     def test_picker_on_the_page(self):
         body = self.client.get('/ukrainian/reading/martin-eden/listen').get_data(as_text=True)
         self.assertIn('id="ab-voice"', body)
@@ -326,16 +355,16 @@ class AzureScriptTests(unittest.TestCase):
         self.assertIn('<voice name="uk-UA-PolinaNeural">Він &amp; вона</voice>', document)
         self.assertEqual('uk-martin-eden-azure-01.mp3', module.file_name('uk', 'martin-eden', 1))
         settings = module.config()
-        self.assertEqual(set(settings['order']) | set(settings['alternate']), set(settings['voices']))
-        # Short works first, then a Catalan part and an English part in turn.
+        self.assertEqual(set(settings['order']), set(settings['voices']))
+        # A work to its end before the next one: a voice is offered for whole works.
         order = [(lang, slug, number) for lang, slug, number, _title, _pieces in module.queue(settings)]
         self.assertEqual(('uk', 'martin-eden', 1), order[0])
         start = [item[0] for item in order].index('ca')
         self.assertEqual({'uk', 'es', 'fr', 'de'}, {item[0] for item in order[:start]})
-        self.assertEqual(['ca', 'en', 'ca', 'en'], [item[0] for item in order[start:start + 4]])
+        turns = [item[:2] for item, before in zip(order, [None] + order) if not before or item[:2] != before[:2]]
+        self.assertEqual(len(turns), len(set(turns)))
         # The short story collections before the novels.
         self.assertEqual(('ca', 'primeres-histories', 1), order[start])
-        self.assertEqual(('en', 'first-stories', 1), order[start + 1])
         catalan = [item[1] for item in order if item[0] == 'ca']
         self.assertLess(catalan.index('primeres-histories'), catalan.index('martin-eden'))
         # Winnie-the-Pooh is recorded before its text is shown ("record_now").

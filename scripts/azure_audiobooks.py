@@ -4,7 +4,8 @@ Every part is made again with the Azure voice of its language
 (scripts/azure_voices.json) and published as a second "voice" of the work:
 files ``<lang>-<slug>-azure-<NN>.mp3`` with their ``.mp3.json`` (``"voice":
 "azure"``) and ``.timing.json``. The recordings already published stay as
-they are; the player lets the listener choose (flaskblog/audiobooks.py).
+they are, unless their text has changed since; the player offers the voice
+once it has read all of a work (flaskblog/audiobooks.py).
 
 Azure tells the time of every word it says (word boundary events), so the
 text lights up exactly the word being read: those words are matched to the
@@ -142,20 +143,23 @@ def synthesize(synthesizer, voice, pieces, out_path):
     return round(samples / float(RATE)), len(data), match(pieces, heard), sent
 
 
-def done(out, name):
+def done(out, name, pieces):
+    """Whether the part is there, made this way and from this text."""
+    from flaskblog import audiobook_text
+
     path = os.path.join(out, name + '.json')
     if not os.path.exists(path):
         return False
     with io.open(path, encoding='utf-8') as handle:
-        return json.load(handle).get('version') == VERSION
+        info = json.load(handle)
+    return info.get('version') == VERSION and audiobook_text.recorded_as_now(info, name, pieces)
 
 
 def queue(settings, langs=None):
-    """[(lang, slug, number, title, pieces)] in the order to read them:
-    every part of the languages in "order", then the languages in
-    "alternate" one part each in turn (ca 1, en 1, ca 2, en 2, ...); in each
-    language the shortest works first, so that new short stories do not
-    wait behind a whole novel."""
+    """[(lang, slug, number, title, pieces)] in the order to read them: the
+    languages as "order" has them, a work to its end before the next one (a
+    voice is offered only for a whole work); in each language the shortest
+    works first, so that new short stories do not wait behind a novel."""
     from flaskblog import audiobook_text
 
     def wanted(lang):
@@ -174,16 +178,13 @@ def queue(settings, langs=None):
     for lang in settings['order']:
         if wanted(lang):
             found.extend(short_first(lang))
-    lists = [short_first(lang) for lang in settings.get('alternate', []) if wanted(lang)]
-    for position in range(max((len(items) for items in lists), default=0)):
-        for items in lists:
-            if position < len(items):
-                found.append(items[position])
     return found
 
 
 def run(out, langs=None, budget=None):
     import azure.cognitiveservices.speech as speechsdk
+
+    from flaskblog import audiobook_text
 
     settings = config()
     speech = speechsdk.SpeechConfig(subscription=os.environ['AZURE_SPEECH_KEY'],
@@ -195,7 +196,7 @@ def run(out, langs=None, budget=None):
     for lang, slug, number, title, pieces in queue(settings, langs):
         voice = settings['voices'][lang]
         name = file_name(lang, slug, number)
-        if done(out, name):
+        if done(out, name, pieces):
             continue
         size = sum(len(piece) for piece in pieces)
         if budget and used + size > budget:
@@ -213,6 +214,7 @@ def run(out, langs=None, budget=None):
         used += sent
         info = {'lang': lang, 'slug': slug, 'number': number, 'title': title, 'seconds': seconds,
                 'bytes': length, 'version': VERSION, 'source': SOURCE, 'voice': VOICE_ID,
+                'text': audiobook_text.fingerprint(pieces),
                 'label': voice['label'],
                 'credit': 'Microsoft Azure neural voice "{}"'.format(voice['voice'])}
         with io.open(path + '.json', 'w', encoding='utf-8') as handle:

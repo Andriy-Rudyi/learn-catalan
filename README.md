@@ -1417,8 +1417,11 @@ MP3s become assets of the release `audiobooks` (GitHub serves them, with
 seeking; the site stores nothing), and the last job commits
 `flaskblog/audiobooks.json`, the list of parts with their length
 (`flaskblog/audiobooks.py`). Without that file the pages and links are not
-shown. Parts already in the release are not made again; to remake one,
-delete its `.mp3` and `.mp3.json` from the release.
+shown. Parts already in the release are made again only when their text
+has changed: each recording keeps a fingerprint of the text it read
+(`"text"` in its `.mp3.json`); an older one without it is judged by the
+places of its sentences in `audiobook_timings/`. LibriVox recordings are
+never remade for a changed text.
 
 **Text while listening.** Below the player the part's text is shown and
 the word being read lights up; tapping a word plays from there, and the
@@ -1457,8 +1460,10 @@ files `<lang>-<slug>-azure-<NN>.mp3` with `"voice": "azure"`, listed under
 stay. Azure gives the time of every word it says, so the highlighting is
 exact (the words are matched as for LibriVox). The player shows a "Voice"
 picker when a work has more than one: switching goes on with the sentence
-being read, the choice is kept in the browser, and a part not yet read in
-the chosen voice plays in the work's own voice, with a note. Which voice a
+being read and the choice is kept in the browser. **A book is heard in one
+voice from beginning to end**: a voice is offered only when it has read
+every part of the work; until then (a new chapter was added, or the monthly
+characters ran out) the whole work plays in its own voice. Which voice a
 new listener hears first is decided by the listeners: a part heard for a
 minute counts as a listen of its voice (`POST /audio/listened`, table
 `voice_listen`, counts only, once a session per part), and after
@@ -1468,7 +1473,9 @@ default there; until then it is Azure where a work has it. For now
 comes first in the picker and plays first wherever a work has it (a
 listener's own choice in the picker is still kept); set it to None to let
 the listens decide. Within each language the shortest works are read first
-by Azure (a story collection before a novel). The names shown
+by Azure (a story collection before a novel), each to its end before the
+next. A part whose text has changed is read again by the next monthly run;
+until then its old Azure recording stays. The names shown
 come from `scripts/azure_voices.json` ("Azure-Polina"). The
 workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
 `AZURE_SPEECH_REGION` (none: it does nothing), shortest works first; the

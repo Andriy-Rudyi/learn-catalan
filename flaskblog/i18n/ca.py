@@ -616,7 +616,6 @@ MESSAGES = {
     'Голос': 'Veu',
     'Жива людина (LibriVox)': 'Llegit per una persona (LibriVox)',
     'Синтезатор (Piper)': 'Sintetitzador de veu (Piper)',
-    'Цю частину цим голосом ще не озвучено: звучить {voice}.': 'Aquesta part encara no està llegida amb aquesta veu: sents {voice}.',
     'Стежити за текстом': 'Segueix el text',
     'Текст: натисніть слово, щоб слухати з нього': "Text: toca una paraula per escoltar des d'allà",
     'Натисніть слово, щоб слухати з нього.': "Toca una paraula per escoltar des d'allà.",

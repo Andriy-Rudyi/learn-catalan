@@ -1,10 +1,12 @@
 {
- "_about": "Azure neural voices for the audiobooks (scripts/azure_audiobooks.py). Read first every part of the languages in \"order\" (the short works), then the languages in \"alternate\" one part each in turn (a Catalan part, an English part, a Catalan part, ...), so that every language moves on each month within the free quota.",
+ "_about": "Azure neural voices for the audiobooks (scripts/azure_audiobooks.py). The languages are read in this order, each work to its end before the next: the player offers a voice only when it has read all of a work.",
  "order": [
   "uk",
   "es",
   "fr",
-  "de"
+  "de",
+  "ca",
+  "en"
  ],
  "voices": {
   "uk": {
@@ -31,9 +33,5 @@
    "voice": "en-US-JennyNeural",
    "label": "Azure-Jenny"
   }
- },
- "alternate": [
-  "ca",
-  "en"
- ]
+ }
 }

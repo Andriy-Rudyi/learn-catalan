@@ -4,14 +4,14 @@
 # of the site's works with an open Piper voice (downloaded from Hugging Face)
 # and the MP3s go to the GitHub release "audiobooks", which serves them to
 # the site's player (flaskblog/audiobooks.py). Parts already in the release
-# are not made again. The last job writes flaskblog/audiobooks.json (the list
+# are made again only when their text has changed. The last job writes flaskblog/audiobooks.json (the list
 # of parts, with their length) and flaskblog/audiobook_timings/ (when each
 # sentence is read, for the text shown while listening) and commits them to
 # dev, which redeploys the site with the new audio.
 #
 # Runs when the texts or the script change on dev, and on demand
-# (Actions → Audiobooks → Run workflow). To make a part again, delete its
-# .mp3 and .mp3.json from the release first.
+# (Actions → Audiobooks → Run workflow). To make a part again with the same
+# text, delete its .mp3 and .mp3.json from the release first.
 name: Audiobooks
 
 on:

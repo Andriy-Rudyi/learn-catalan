@@ -71,8 +71,8 @@ def parts(lang, slug):
 def editions(lang, slug):
     """The voices of a work: [{id, label, credit, parts: {number: part}}],
     its own audio ("default": Piper or LibriVox), then the other voices
-    (scripts/azure_audiobooks.py), which may not have every part; ALWAYS_FIRST
-    leads."""
+    (scripts/azure_audiobooks.py) that have read all of it: a book is heard
+    in one voice from beginning to end. ALWAYS_FIRST leads."""
     from flaskblog.i18n import gettext as _
 
     data = manifest()
@@ -87,7 +87,7 @@ def editions(lang, slug):
         numbered = {}
         for part in edition.get('parts', []):
             numbered[part['number']] = dict(part, url=base + part['file'])
-        if numbered:
+        if numbered and all(part['number'] in numbered for part in own):
             found.append({'id': voice_id, 'label': edition.get('label', voice_id),
                           'credit': edition.get('credit', ''), 'parts': numbered})
     found.sort(key=lambda edition: edition['id'] != ALWAYS_FIRST)  # stable: the rest keep their order
@@ -276,13 +276,12 @@ def page(lang, slug, title, author, labels, read_urls, text_urls=()):
     book = {'lang': lang, 'title': title, 'author': author, 'parts': items,
             'duration': clock(sum(item['seconds'] for item in items)), 'voice': voice(lang, slug),
             'human': bool(manifest().get('credits', {}).get(lang, {}).get(slug))}
-    # The voices: for each, the part at each place of the list (or None).
+    # The voices: for each, the part at each place of the list.
     voices = []
     for edition in editions(lang, slug):
         voices.append({'id': edition['id'], 'label': edition['label'], 'credit': edition['credit'], 'parts': [
             {'url': edition['parts'][index + 1]['url'], 'seconds': edition['parts'][index + 1].get('seconds', 0),
              'proxy': url_for('audiobooks.audio', name=edition['parts'][index + 1]['file'])}
-            if index + 1 in edition['parts'] else None
             for index in range(len(items))]})
     book['voices'] = voices
     config = {'title': title, 'author': author, 'store': 'audiobook:{}:{}'.format(lang, slug),
@@ -295,6 +294,5 @@ def page(lang, slug, title, author, labels, read_urls, text_urls=()):
                           'resume': _('Ви зупинилися на «{part}», {time}. Натисніть ▶, щоб продовжити.'),
                           'error': _('Не вдалося завантажити звук. Перевірте інтернет і натисніть ▶ ще раз.'),
                           'loading': _('Завантаження тексту…'),
-                          'no_text': _('Текст цієї частини не вдалося завантажити.'),
-                          'other_voice': _('Цю частину цим голосом ще не озвучено: звучить {voice}.')}}
+                          'no_text': _('Текст цієї частини не вдалося завантажити.')}}
     return book, config
