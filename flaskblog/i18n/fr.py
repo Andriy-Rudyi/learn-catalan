@@ -626,7 +626,6 @@ MESSAGES = {
     'Голос': 'Voix',
     'Жива людина (LibriVox)': 'Voix humaine (LibriVox)',
     'Синтезатор (Piper)': 'Synthèse vocale (Piper)',
-    'Цю частину цим голосом ще не озвучено: звучить {voice}.': "Cette partie n'est pas encore lue avec cette voix : vous entendez {voice}.",
     'Стежити за текстом': 'Suivre le texte',
     'Текст: натисніть слово, щоб слухати з нього': 'Texte : touchez un mot pour écouter à partir de là',
     'Натисніть слово, щоб слухати з нього.': 'Touchez un mot pour écouter à partir de là.',

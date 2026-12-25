@@ -59,8 +59,8 @@
   }
   if (!voiceById(chosen)) { chosen = 'default'; }
 
-  // The part as it is heard: in the chosen voice if it has this part yet,
-  // otherwise in the work's own voice.
+  // The part as it is heard: in the chosen voice (each has read all of the
+  // work), else in the work's own.
   function partOf(index) {
     var voice = voiceById(chosen);
     var own = voice && voice.parts && voice.parts[index];
@@ -124,7 +124,6 @@
     els.title.textContent = parts[index].title;
     els.seek.max = partOf(index).seconds || 0;
     els.total.textContent = clock(partOf(index).seconds);
-    noteVoice(index);
     mark();
     metadata();
     showText(index);
@@ -284,18 +283,6 @@
 
   // -- the voice picker ------------------------------------------------------------------------
   var voicePicker = document.getElementById('ab-voice');
-  var voiceNote = document.getElementById('ab-voice-note');
-  function noteVoice(index) {
-    if (!voiceNote) { return; }
-    var heard = partOf(index).voice;
-    if (chosen !== 'default' && heard === 'default') {
-      var own = voiceById('default');
-      voiceNote.textContent = S.other_voice.replace('{voice}', own ? own.label : '');
-      voiceNote.hidden = false;
-    } else {
-      voiceNote.hidden = true;
-    }
-  }
   if (voicePicker) {
     voicePicker.value = chosen;
     voicePicker.addEventListener('change', function () {
@@ -479,7 +466,10 @@
     els.resume.hidden = false;
     els.resume.textContent = S.resume.replace('{part}', parts[saved.part].title).replace('{time}', clock(saved.time));
   } else {
-    if (throughSite) { audio.src = urlOf(0); }
+    // The page itself names the work's own voice: begin in the chosen one.
+    if (throughSite || partOf(0).voice !== 'default') { audio.src = urlOf(0); }
+    els.seek.max = partOf(0).seconds || 0;
+    els.total.textContent = clock(partOf(0).seconds);
     mark();
     metadata();
     showText(0);

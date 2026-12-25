@@ -13,6 +13,7 @@ then the stage directions and the speeches, each with the speaker's name.
 
 import functools
 import glob
+import hashlib
 import io
 import json
 import os
@@ -124,3 +125,27 @@ def sentences(piece):
 def spoken(text):
     """What the voice gets for a sentence: without quotation marks."""
     return _tidy(_UNSPOKEN.sub(' ', text))
+
+
+def fingerprint(pieces):
+    """A short code of a part's text, kept with its recording ("text")."""
+    return hashlib.sha1('\n'.join(pieces).encode('utf-8')).hexdigest()[:16]
+
+
+def recorded_as_now(info, name, pieces):
+    """Whether the recording *name* (its .mp3.json is *info*) reads the text
+    as it is now. A recording made before the fingerprints is judged by its
+    timings: the places of its sentences in the text."""
+    if info.get('text'):
+        return info['text'] == fingerprint(pieces)
+    path = os.path.join(ROOT, 'audiobook_timings', name[:-len('.mp3')] + '.json')
+    if not os.path.exists(path):
+        return True  # nothing to judge by: left as it is
+    with io.open(path, encoding='utf-8') as handle:
+        read = {tuple(item[:3]) for item in json.load(handle)['sentences']}
+    now = {(index, start, end) for index, piece in enumerate(pieces)
+           for start, end in sentences(piece) if re.search(r'\w', piece[start:end])}
+    # A sentence of marks alone ("...") is in some timings and not in others.
+    read = {(index, start, end) for index, start, end in read
+            if index >= len(pieces) or re.search(r'\w', pieces[index][start:end]) or end > len(pieces[index])}
+    return read == now

@@ -13,8 +13,8 @@ text shown while listening.
     python scripts/make_audiobooks.py --out <folder> --manifest
 
 .github/workflows/audiobooks.yml does all of it on GitHub: it downloads the
-voices, makes the parts the release does not have yet, uploads them and
-commits the new flaskblog/audiobooks.json to dev.
+voices, makes the parts the release does not have yet and those whose text
+has changed since, uploads them and commits the new flaskblog/audiobooks.json to dev.
 
 The texts are the site's own, as flaskblog/audiobook_text.py lays them
 out (the same text the listening page shows). They are read sentence by
@@ -211,6 +211,7 @@ def main():
     from piper import PiperVoice
 
     import librivox_audiobooks
+    from flaskblog import audiobook_text
     os.makedirs(args.out, exist_ok=True)
     for lang in args.langs.split(','):
         name, _credit = VOICES[lang]
@@ -224,12 +225,14 @@ def main():
             if os.path.exists(path + '.json'):
                 with io.open(path + '.json', encoding='utf-8') as handle:
                     made = json.load(handle)
-                if made.get('version') == VERSION:
+                if made.get('version') == VERSION and audiobook_text.recorded_as_now(
+                        made, file_name(lang, slug, number), pieces):
                     listing[file_name(lang, slug, number)] = made
                     continue
             seconds, size, timings = synthesize(voice, pieces, path)
             info = {'lang': lang, 'slug': slug, 'number': number, 'title': title,
-                    'seconds': seconds, 'bytes': size, 'version': VERSION}
+                    'seconds': seconds, 'bytes': size, 'version': VERSION,
+                    'text': audiobook_text.fingerprint(pieces)}
             with io.open(path + '.json', 'w', encoding='utf-8') as handle:
                 json.dump(info, handle, ensure_ascii=False)
             with io.open(timing_path(path), 'w', encoding='utf-8') as handle:
