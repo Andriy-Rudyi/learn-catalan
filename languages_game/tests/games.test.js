@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, clue, seeded,
+  FIRST_DAY, dailyIndex, isOver, judge, mixed, plain, splitSentence, squares, verbQuestions, isKnown, nextHint, seeded,
 } from '../dist/logic.js';
 import { LEARNED } from '../dist/languages.js';
 import { LEARNED_NAMES, gameTitle, pageLanguage } from '../dist/names.js';
@@ -16,6 +16,7 @@ const folder = new URL('../dist/data/', import.meta.url);
 // { 'de-uk': { daily, nouns, sentences, credit } }
 const data = Object.fromEntries(readdirSync(folder).map((name) =>
   [name.replace('.json', ''), JSON.parse(readFileSync(new URL(name, folder)))]));
+const known = (code) => JSON.parse(readFileSync(new URL(`../words/${code}.json`, folder))).words;
 const rows = (code) => LEARNED[code].rows;
 
 test('accents do not count, but a letter with a key of its own does', () => {
@@ -60,7 +61,7 @@ test('every daily word can be typed, and each day has the next one', () => {
       assert.equal(answer.length, 5, answer);
       assert.ok([...answer].every((letter) => rows(code).join('').includes(letter)), answer);
       // The server keeps it as it was typed.
-      const saved = { [code]: { day: 1, guesses: [answer], hint: false } };
+      const saved = { [code]: { day: 1, guesses: [answer], hints: [] } };
       assert.deepEqual(clean({ daily: saved }).daily, saved);
     }
     assert.equal(new Set(answers).size, daily.length, pair);
@@ -106,18 +107,26 @@ test('the same seed asks the same questions, on pages with fewer words too', () 
   assert.deepEqual(fewer, mine.filter((word) => fewer.includes(word)));
 });
 
-test('the hint in one\'s own language hides the word in every form', () => {
-  assert.equal(clue('Цієї ночі буде гроза.', 'гроза', rows('uk')), 'Цієї ночі буде ____.');
-  assert.equal(clue('Я боюся грози.', 'гроза', rows('uk')), 'Я боюся ____.');
-  assert.equal(clue('', 'playa', rows('es')), 'P____');
-  for (const [pair, { daily }] of Object.entries(data)) {
-    const [code, page] = pair.split('-');
-    if (code !== page) continue;
-    for (const [word, example] of daily) {
-      const answer = plain(word, rows(code));
-      assert.ok(!plain(clue(example, answer, rows(code)), rows(code)).includes(answer), `${pair}: ${word}`);
-    }
+test('only a word that exists counts as a guess', () => {
+  const small = { ab: 'acsans' };
+  assert.deepEqual(['abacs', 'abans', 'abcsa', 'abxxx', 'zzzzz'].map((word) => isKnown(small, word)), [true, true, false, false, false]);
+  const real = { ca: ['clons', 'taula', 'canço'], es: ['mesas', 'niños'], fr: ['aimer', 'ecole'], de: ['küche', 'login'],
+    en: ['books', 'asked'], uk: ['сорти', 'гриби', 'земля'] };
+  for (const [code, list] of Object.entries(real)) {
+    const words = known(code);
+    for (const word of list) assert.ok(isKnown(words, word), `${code}: ${word}`);
+    for (const word of ['aaaaa', 'qwert', 'ааааа', 'йцуке']) assert.ok(!isKnown(words, word), `${code}: ${word}`);
+    for (const [answer] of data[`${code}-uk`].daily) assert.ok(isKnown(words, plain(answer, rows(code))), `${code}: ${answer}`);
   }
+});
+
+test('a hint shows one more letter, never one that is already known', () => {
+  const hints = [];
+  for (let i = 0; i < 4; i += 1) hints.push(nextHint('casar', ['cosir'], hints));
+  assert.deepEqual(hints.slice(0, 2).sort(), [1, 3]);
+  assert.deepEqual(hints.slice(2), [undefined, undefined]);
+  const places = new Set(Array.from({ length: 200 }, () => nextHint('casar', [], [])));
+  assert.equal(places.size, 5);
 });
 
 test('every question about a verb has three forms, one of them right', () => {
@@ -157,16 +166,18 @@ test('days in a row', () => {
 test('two copies of the progress go together without losing anything', () => {
   const phone = {
     settings: { lang: 'uk', learn: 'ca', level: 1, at: 100 }, days: [1, 2], best: { 'ca-gender1': 20 },
-    daily: { ca: { day: 2, guesses: ['casar', 'cosir'], hint: false } },
+    daily: { ca: { day: 2, guesses: ['casar', 'cosir'], hints: [3] } }, more: { ca: { n: 4, guesses: ['casar'], hints: [] } },
   };
   const tablet = {
     settings: { lang: 'fr', learn: 'de', level: 2, at: 200 }, days: [2, 3], best: { 'ca-gender1': 12, 'de-order2': 4 },
-    daily: { ca: { day: 2, guesses: ['casar'], hint: true }, de: { day: 1, guesses: ['küche'], hint: false } },
+    daily: { ca: { day: 2, guesses: ['casar'], hints: [0, 3] }, de: { day: 1, guesses: ['küche'], hints: [] } },
+    more: { ca: { n: 3, guesses: ['casar', 'cosir'], hints: [1] }, de: { n: 0, guesses: [], hints: [2] } },
   };
   const both = merge(phone, tablet);
   assert.deepEqual(both, {
     settings: { lang: 'fr', learn: 'de', level: 2, at: 200 }, days: [1, 2, 3], best: { 'ca-gender1': 20, 'de-order2': 4 },
-    daily: { ca: { day: 2, guesses: ['casar', 'cosir'], hint: true }, de: { day: 1, guesses: ['küche'], hint: false } },
+    daily: { ca: { day: 2, guesses: ['casar', 'cosir'], hints: [0, 3] }, de: { day: 1, guesses: ['küche'], hints: [] } },
+    more: { ca: { n: 4, guesses: ['casar'], hints: [] }, de: { n: 0, guesses: [], hints: [2] } },
   });
   assert.deepEqual(merge(tablet, phone), both);
   assert.deepEqual(merge(both, null), both);
@@ -174,17 +185,19 @@ test('two copies of the progress go together without losing anything', () => {
 });
 
 test('what is not progress is thrown away', () => {
-  const empty = { settings: { lang: null, learn: null, level: null, at: 0 }, days: [], best: {}, daily: {} };
-  for (const raw of [null, undefined, 'x', 7, [], { days: 'x', best: 7, daily: 1, settings: 1 }]) {
+  const empty = { settings: { lang: null, learn: null, level: null, at: 0 }, days: [], best: {}, daily: {}, more: {} };
+  for (const raw of [null, undefined, 'x', 7, [], { days: 'x', best: 7, daily: 1, more: 'x', settings: 1 }]) {
     assert.deepEqual(clean(raw), empty);
   }
   const odd = clean({
     settings: { lang: 'xx', learn: 'xx', level: 9, at: -1 }, days: [5, -1, 2.5, '3', 99, 5],
     best: { 'ca-gender1': 1e9, 'es-order1': 3, x: 1 },
-    daily: { ca: { day: 5, guesses: ['<b>', 'casar', 7] }, es: { day: 51 }, xx: { day: 5 } },
+    daily: { ca: { day: 5, guesses: ['<b>', 'casar', 7], hints: [4, 9, 'x', 4, 1] }, es: { day: 51 }, xx: { day: 5 } },
+    more: { ca: { n: -1 }, es: { n: 2, hint: true } },
   }, 50);
   assert.deepEqual(odd, {
-    ...empty, days: [5], best: { 'es-order1': 3 }, daily: { ca: { day: 5, guesses: ['casar'], hint: false } },
+    ...empty, days: [5], best: { 'es-order1': 3 }, daily: { ca: { day: 5, guesses: ['casar'], hints: [1, 4] } },
+    more: { es: { n: 2, guesses: [], hints: [] } },
   });
 });
 

@@ -30,11 +30,23 @@ async function load(code) {
   data = { ...await response.json(), language: lang, code };
 }
 
+// The words that count as a guess of the word of the day: a big file, so only
+// for those who play it.
+const known = {};
+async function knownWords(code) {
+  if (!known[code]) {
+    const response = await fetch(`words/${code}.json`);
+    if (!response.ok) throw new Error(response.status);
+    known[code] = (await response.json()).words;
+  }
+  return known[code];
+}
+
 // Shows a screen that needs the words of a language, or what went wrong.
 async function start(code, screen) {
   try {
     await load(code);
-    screen();
+    await screen();
   } catch {
     show([el('section', { class: 'answer' }, el('p', {}, t('failed')),
       el('button', { class: 'main', onclick: () => start(code, screen) }, t('retry')))]);
@@ -78,18 +90,26 @@ function streakLine() {
     !progress.days.includes(now) && ` · ${t('streakRisk')}`);
 }
 
+const playDaily = (more) => {
+  leaveMenu();
+  start(data.code, async () => daily(data, await knownWords(data.code), menu, more));
+};
+
 function dailyCard() {
   const state = dailyState(data);
-  const last = state.guesses.at(-1) || '';
+  const { guesses } = state.game;
+  const last = guesses.at(-1) || '';
   const marks = last ? judge(last, state.answer) : [];
   const about = !state.over ? t('dailyAbout')
-    : last === state.answer ? t('dailyWon', { n: state.guesses.length }) : t('dailyLost');
-  const label = state.over ? t('result') : last ? t('goOn') : t('play');
+    : last === state.answer ? t('dailyWon', { n: guesses.length }) : t('dailyLost');
   return el('section', { class: 'daily' },
     el('div', { class: 'sample', 'aria-hidden': 'true' }, ...Array.from({ length: LENGTH }, (_none, i) =>
       el('span', { class: `cell ${marks[i] || ''}` }, last[i] || ''))),
     el('h2', {}, t('daily')), el('p', {}, about),
-    el('button', { class: 'main', onclick: () => { leaveMenu(); daily(data, menu); } }, label));
+    el('div', { class: 'actions' },
+      el('button', { class: 'main', onclick: () => playDaily(state.over) },
+        t(state.over ? 'anotherWord' : last ? 'goOn' : 'play')),
+      state.over && el('button', { onclick: () => playDaily(false) }, t('result'))));
 }
 
 const ICONS = {

@@ -62,10 +62,11 @@ export function learned(language) {
   return progress.settings.learn || LEARNED.find((code) => code !== language);
 }
 
-export function saveDaily(code, daily, over) {
+// `part`: "daily" for the word of the day, "more" for those after it.
+export function saveWord(part, code, game, over) {
   change({
-    daily: { ...progress.daily, [code]: daily },
-    days: over ? [...progress.days, daily.day] : progress.days,
+    [part]: { ...progress[part], [code]: game },
+    days: over ? [...progress.days, game.day || today()] : progress.days,
   });
 }
 
