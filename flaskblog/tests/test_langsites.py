@@ -220,7 +220,7 @@ class SectionTests(AppTestCase):
 
     #: How many French grammar lessons, from the first one, are explained in
     #: detail so far; the rest follow in batches.
-    FRENCH_IN_DETAIL = 24
+    FRENCH_IN_DETAIL = 75
 
     def test_french_lessons_in_detail(self):
         """The detailed French lessons have their picture, further parts and
@@ -234,7 +234,9 @@ class SectionTests(AppTestCase):
                 self.assertEqual([[row[0] for row in part.get('examples', ())] for part in block['more']],
                                  [[row[0] for row in part.get('examples', ())] for part in item['more']])
                 self.assertGreaterEqual(len(block['mistakes']), 3, item['title'])
-                self.assertGreaterEqual(len(block['exercises']), 2, item['title'])
+                self.assertGreaterEqual(len(block['exercises']), 3, item['title'])
+                self.assertGreaterEqual(sum(len(part['items']) for part in block['exercises']), 16,
+                                        item['title'])
         for code, block in (('uk', lessons[0]), ('ca', lessons[0]['ca']), ('es', lessons[0]['es'])):
             page = self.client.get(f'/french/grammar/1?lang={code}').get_data(as_text=True)
             self.assertIn('lesson-picture', page)
