@@ -219,14 +219,14 @@ class SectionTests(AppTestCase):
             self.assertNotIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
 
     #: How many French grammar lessons, from the first one, are explained in
-    #: detail so far; the rest follow in batches.
-    FRENCH_IN_DETAIL = 274
+    #: detail: all of A1 to B2.
+    FRENCH_IN_DETAIL = 411
 
     def test_french_lessons_in_detail(self):
         """The detailed French lessons have their picture, further parts and
         mistakes in Ukrainian, Catalan and Spanish, about the same French."""
         lessons = content_of('fr')['grammar'][:self.FRENCH_IN_DETAIL]
-        for item in lessons:
+        for item in lessons + content_of('fr')['phonetics']:
             for block in (item, item['ca'], item['es']):
                 self.assertEqual(block['picture']['type'], item['picture']['type'], item['title'])
                 self.assertEqual(len(block['picture']['items']), len(item['picture']['items']), item['title'])
