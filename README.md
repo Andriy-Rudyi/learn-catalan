@@ -1131,9 +1131,10 @@ look (same templates' markup and CSS classes, the same word panel,
   Ukrainian, Catalan and Spanish, each with examples and
   exercises, the same in every language but for their instructions. The same
   rule holds: only the choice of topics was checked against published grammars.
-  The first lessons (24 so far, `FRENCH_IN_DETAIL` in the tests) are also
-  explained in detail in all three languages, with a picture and the usual
-  mistakes; the rest follow level by level.
+  The first lessons (75 so far, all of A1; `FRENCH_IN_DETAIL` in the tests) are
+  also explained in detail in all three languages, with a picture, a short
+  dialogue, the usual mistakes and three or four exercises; the rest follow
+  level by level.
   Its course part has reviews, a final test of 20 questions for each level and
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
