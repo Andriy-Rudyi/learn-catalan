@@ -44,7 +44,7 @@ jobs:
             echo "=== DRAFT $f"
             base64 -w0 "$f"; echo
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lesson-drafts
