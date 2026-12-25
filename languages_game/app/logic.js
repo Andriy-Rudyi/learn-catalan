@@ -95,14 +95,17 @@ export function verbQuestions([base, past, participle, wrong, _group, translatio
   }));
 }
 
-// The hint for those who play in their own language, where a translation would
-// give the word away: its example with a gap, whatever form the word has there
-// (known by its first three letters), or else its first letter.
-export function clue(example, answer, rows) {
-  const gap = '____';
-  const hide = (hidden) => example.replace(/\p{L}+/gu, (word) => (hidden(plain(word, rows)) ? gap : word));
-  const exact = hide((word) => word.startsWith(answer));
-  const text = exact !== example ? exact
-    : hide((word) => word.length <= answer.length + 3 && word.startsWith(answer.slice(0, 3)));
-  return text === example ? answer[0].toUpperCase() + gap : text;
+// The words that count as a guess: { "ab": "acsans" } is "abacs" and "abans".
+export function isKnown(words, guess) {
+  const ends = words[guess.slice(0, 2)] || '';
+  for (let i = 0; i < ends.length; i += 3) if (ends.startsWith(guess.slice(2), i)) return true;
+  return false;
+}
+
+// The place of one more letter to show, none of those already known; undefined
+// when there is nothing left to show.
+export function nextHint(answer, guesses, hints, random = Math.random) {
+  const left = [...answer].map((_letter, i) => i)
+    .filter((i) => !hints.includes(i) && !guesses.some((guess) => guess[i] === answer[i]));
+  return left[Math.floor(random() * left.length)];
 }

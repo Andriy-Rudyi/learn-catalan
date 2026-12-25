@@ -27,6 +27,7 @@ class LanguagesGameTests(unittest.TestCase):
             cls.target = os.path.join(folder, 'dist')
             cls.script.build(cls.target)
             cls.files = set(os.listdir(cls.target))
+            cls.words = set(os.listdir(os.path.join(cls.target, 'words')))
             cls.data = {}
             for name in os.listdir(os.path.join(cls.target, 'data')):
                 with open(os.path.join(cls.target, 'data', name), encoding='utf-8') as handle:
@@ -62,6 +63,16 @@ class LanguagesGameTests(unittest.TestCase):
             self.assertLess(sum(not line[1] for line in daily), 5, code)
         words = {line[0] for line in self.data['es-es']['daily']}
         self.assertLessEqual({line[0] for line in self.script.read_list('es', 'examples.tsv')}, words)
+
+    def test_guesses_are_real_words_and_name_their_source(self):
+        for code in self.script.LEARNED:
+            parts = self.script.guesses(code)
+            self.assertRegex(parts['credit'], r'^\w.*\(.*\)', code)
+            words = [start + ends[i:i + 3] for start, ends in parts['words'].items() for i in range(0, len(ends), 3)]
+            self.assertGreater(len(words), 6000, code)
+            self.assertEqual(len(words), len(set(words)), code)
+            self.assertFalse([word for word in words if len(word) != 5], code)
+            self.assertIn(code + '.json', self.words)
 
     def test_nothing_is_left_untranslated(self):
         for pair, parts in self.data.items():

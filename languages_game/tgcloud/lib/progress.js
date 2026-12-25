@@ -4,11 +4,13 @@
 //   settings: { lang, learn, level, at }      what the player chose, and when (ms)
 //   days:     [20810, 20811]                  the days played, as day numbers
 //   best:     { "de-gender1": 24 }            best result of a game at a level
-//   daily:    { de: { day, guesses, hint } }  the word of the day, as far as it got
+//   daily:    { de: { day, guesses, hints } } the word of the day, as far as it got:
+//                                             `hints` are the places of the letters shown
+//   more:     { de: { n, guesses, hints } }   the same for the n-th word after it
 //
 // `lang` is the language of the page, `learn` the one the player learns. Both
 // sides change it on their own, so merge() never loses anything: days add up,
-// the better result stays, and so does the longer game of the later day.
+// the better result stays, and so does the longer game of the later word.
 // The build copies this file next to the page (scripts/build_languages_game.py).
 
 const LANGS = ['uk', 'en', 'es', 'fr', 'ca'];
@@ -25,6 +27,15 @@ export function dayNumber(date) {
 
 const isCount = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
 
+function cleanGame({ guesses, hints }) {
+  return {
+    guesses: (Array.isArray(guesses) ? guesses : [])
+      .filter((guess) => typeof guess === 'string' && /^[a-zçñäöüа-яєії]{5}$/.test(guess))
+      .slice(0, MAX_GUESSES),
+    hints: [0, 1, 2, 3, 4].filter((place) => Array.isArray(hints) && hints.includes(place)),
+  };
+}
+
 // Only what the games themselves write: this comes from the network. `lastDay`
 // is the latest day that can have begun anywhere (none are played ahead).
 export function clean(raw, lastDay = Infinity) {
@@ -37,13 +48,12 @@ export function clean(raw, lastDay = Infinity) {
     if (BEST.test(key) && isCount(value, 1000)) best[key] = value;
   }
   const daily = {};
+  const more = {};
   for (const code of LEARNED) {
-    const game = from.daily?.[code];
-    if (!isDay(game?.day)) continue;
-    const guesses = (Array.isArray(game.guesses) ? game.guesses : [])
-      .filter((guess) => typeof guess === 'string' && /^[a-zçñäöüа-яєії]{5}$/.test(guess))
-      .slice(0, MAX_GUESSES);
-    daily[code] = { day: game.day, guesses, hint: game.hint === true };
+    const today = from.daily?.[code];
+    if (isDay(today?.day)) daily[code] = { day: today.day, ...cleanGame(today) };
+    const later = from.more?.[code];
+    if (isCount(later?.n, 1e6)) more[code] = { n: later.n, ...cleanGame(later) };
   }
 
   return {
@@ -57,14 +67,20 @@ export function clean(raw, lastDay = Infinity) {
       .sort((a, b) => a - b).slice(-MAX_DAYS),
     best,
     daily,
+    more,
   };
 }
 
-function mergeDaily(a, b) {
-  if (!a || !b) return a || b;
-  if (a.day !== b.day) return a.day > b.day ? a : b;
-  const longer = b.guesses.length > a.guesses.length ? b : a;
-  return { ...longer, hint: a.hint || b.hint };
+// `count` tells the words apart: "day" or "n".
+function mergeGames(first, second, count) {
+  return Object.fromEntries(LEARNED.map((code) => {
+    const a = first[code];
+    const b = second[code];
+    if (!a || !b) return [code, a || b];
+    if (a[count] !== b[count]) return [code, a[count] > b[count] ? a : b];
+    const longer = b.guesses.length > a.guesses.length ? b : a;
+    return [code, { ...longer, hints: [...a.hints, ...b.hints] }];
+  }));
 }
 
 export function merge(first, second, lastDay = Infinity) {
@@ -76,7 +92,8 @@ export function merge(first, second, lastDay = Infinity) {
     settings: b.settings.at > a.settings.at ? b.settings : a.settings,
     days: [...a.days, ...b.days],
     best,
-    daily: Object.fromEntries(LEARNED.map((code) => [code, mergeDaily(a.daily[code], b.daily[code])])),
+    daily: mergeGames(a.daily, b.daily, 'day'),
+    more: mergeGames(a.more, b.more, 'n'),
   }, lastDay);
 }
 

@@ -2,7 +2,8 @@
 
 Copies languages_game/app/ into languages_game/dist/ and writes next to it the
 words and sentences of the games: data/<learned>-<explained>.json for each
-language to learn and each language of the page. Everything goes through the
+language to learn and each language of the page, and words/<learned>.json, what
+counts as a guess of the word of the day. Everything goes through the
 site's Catalan dictionary (flaskblog/vocabulary/data/), which has translations
 and examples in the others; what it lacks is in languages_game/data/. Only the
 standard library is used, so the workflow "Languages Game" needs no packages.
@@ -219,6 +220,20 @@ def collect():
     return out
 
 
+def guesses(code):
+    """What counts as a guess of the word of the day: every form of five letters,
+    without accents, as the page types it. {first two letters: the other three
+    of each word, joined}: the file is a third smaller that way."""
+    path = os.path.join(GAME, 'data', 'guesses', code + '.txt')
+    with open(path, encoding='utf-8') as handle:
+        credit = handle.readline().strip('# \n')
+        words = handle.read().split()
+    out = {}
+    for word in words:
+        out[word[:2]] = out.get(word[:2], '') + word[2:]
+    return {'credit': credit, 'words': out}
+
+
 def build(target=os.path.join(GAME, 'dist')):
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(os.path.join(GAME, 'app'), target)
@@ -232,6 +247,10 @@ def build(target=os.path.join(GAME, 'dist')):
     for pair, content in data.items():
         with open(os.path.join(target, 'data', '-'.join(pair) + '.json'), 'w', encoding='utf-8') as handle:
             json.dump(content, handle, ensure_ascii=False, separators=(',', ':'))
+    os.makedirs(os.path.join(target, 'words'))
+    for code in LEARNED:
+        with open(os.path.join(target, 'words', code + '.json'), 'w', encoding='utf-8') as handle:
+            json.dump(guesses(code), handle, ensure_ascii=False, separators=(',', ':'))
     return data
 
 

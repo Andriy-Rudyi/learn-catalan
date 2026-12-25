@@ -1721,15 +1721,16 @@ Serverless](https://core.telegram.org/bots/serverless), so it works whatever
 happens to the site or the laptop.
 
 The menu puts the **word of the day** first (five letters, six tries, the same
-word for everyone, accents aside, a translation as a hint, a result to share as
-coloured squares); under it are the **articles** (el or la, le or la, der, die
-or das, in Ukrainian мій, моя or моє; 60 seconds), in English the **irregular
-verbs** instead (the past simple or the participle, 60 seconds), and **Build
-the sentence** (five sentences, the first word given), all at the level the
-player chooses. Any game counts for the days in a row. One may also play in the
-language of the page itself: there are no translations then, and the hint of
-the word of the day is its example with a gap (or its first letter). After any
-other game one can **challenge a friend**: the link
+word for everyone, accents aside, a result to share as coloured squares). A
+hint shows one letter at random, as often as one asks; a word that does not
+exist is not counted as a try; and after the word of the day one may go on with
+others, as many as one likes. Under it are the **articles** (el or la, le or
+la, der, die or das, in Ukrainian мій, моя or моє; 60 seconds), in English the
+**irregular verbs** instead (the past simple or the participle, 60 seconds),
+and **Build the sentence** (five sentences, the first word given), all at the
+level the player chooses. Any game counts for the days in a row. One may also
+play in the language of the page itself: there are no translations then. After
+any other game one can **challenge a friend**: the link
 `t.me/languages_game?start=de-gender1-k3x9qa-17` holds the language, game,
 level, the seed that puts the questions in the same order and the score to
 beat, so nothing about a duel is stored (`tgcloud/lib/duel.js`). The look is
@@ -1766,6 +1767,10 @@ cannot tell our server who plays.
   stress), chosen once from the dictionaries of the language sections
   (Wiktionary) and looked through by hand; `data/ca/nouns_left_out.txt` lists
   the Catalan nouns not asked (both genders right, plurals).
+- `data/guesses/<language>.txt` is what counts as a guess: every form of five
+  letters without accents, from the site's own dictionaries and open spelling
+  dictionaries (named with their licences in its first line, which the build
+  hands on). A real word is missing: add a line.
 - Catalan, French and English sentences are the dictionary's examples, chosen
   by rules that leave out words that could stand elsewhere. The dictionary has
   no Spanish or German examples: `data/sentences.tsv` has 130, written for the
