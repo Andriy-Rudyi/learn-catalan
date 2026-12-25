@@ -1154,10 +1154,12 @@ look (same templates' markup and CSS classes, the same word panel,
   the vowels with the Merriam-Webster symbols beside the IPA (checked
   against Merriam-Webster's own pronunciation guide), the "a", "e" and "o"
   sounds, the r vowels, the consonants, word stress, suffixes and compounds.
-  Another 107 lessons (single sounds, endings, spelling and sound, weak forms,
-  linking, stress in the sentence, intonation), each with exercises, are in
-  Ukrainian only for now; the translations come after all the material. All 119
-  have detailed explanations, pictures and usual mistakes, in Ukrainian too.
+  Another 176 lessons (single sounds and pairs of sounds, endings, spelling and
+  sound, stress in long words, weak forms, linking and fast speech, stress in
+  the sentence, intonation, speaking to an audience) are in Ukrainian only for
+  now; the translations come after all the material. All 188 have exercises,
+  detailed explanations, pictures and usual mistakes, the last three in
+  Ukrainian only.
   English also has a part "Лексика" (`"vocabulary"` in content.json):
   1175 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English: management,

@@ -218,6 +218,22 @@ class SectionTests(AppTestCase):
             self.assertNotIn('lesson-picture', page)
             self.assertNotIn(html.escape(lessons[0]['more'][0]['title'], quote=False), page)
 
+    def test_english_pronunciation_has_exercises(self):
+        """Every lesson of English pronunciation has exercises and a page,
+        also in the languages it is translated into."""
+        raw = content_of('en')['phonetics']
+        levels = [item['level'] for item in raw]
+        self.assertEqual(sorted(levels), levels)
+        self.assertEqual(len(raw), len({item['title'] for item in raw}))
+        for number, item in enumerate(raw, 1):
+            self.check_exercises(item)
+            for code in ('ca', 'es'):
+                if code in item:
+                    self.assertEqual([len(part['items']) for part in item['exercises']],
+                                     [len(part['items']) for part in item[code]['exercises']], item['title'])
+            self.assertEqual(200, self.client.get(f'/english/phonetics/{number}').status_code, number)
+        self.assertEqual(404, self.client.get(f'/english/phonetics/{len(raw) + 1}').status_code)
+
     #: How many French grammar lessons, from the first one, are explained in
     #: detail: all of A1 to B2.
     FRENCH_IN_DETAIL = 411
