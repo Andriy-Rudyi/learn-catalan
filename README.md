@@ -1148,9 +1148,10 @@ look (same templates' markup and CSS classes, the same word panel,
   in Deutsch 2): its structure, an overview of reading and of listening and a
   lesson for each of their four parts (what is asked, a strategy in steps, a
   text or recordings, exercises), the short message, the e-mail, the three
-  parts of speaking, and a whole mock exam in four lessons. The format was
-  checked against a published exam trainer; every text, dialogue, question and
-  tip was written for this site. The new lessons are in Catalan and Spanish.
+  parts of speaking, and five whole mock exams of four lessons each. The
+  format was checked against a published exam trainer; every text, dialogue,
+  question and tip was written for this site. The new lessons are in Catalan
+  and Spanish.
   A part of `more` can have a `text` in the language learnt, a `picture` of its
   own and recordings to `listen` to: the browser reads them line by line, a
   dialogue in two pitches, and the words stay under a fold. A line break in

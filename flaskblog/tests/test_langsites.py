@@ -530,12 +530,14 @@ class SectionTests(AppTestCase):
 
     def test_german_a2_exam(self):
         """Each part of reading and listening has a lesson of its own and the
-        mock exam has every part, the same German in Catalan and Spanish."""
+        five mock exams have every part, the same German in Catalan and Spanish."""
         course = content_of('de')['course']
         numbers = {item['ca']['title']: number for number, item in enumerate(course, 1)}
         parts = [title for title in numbers if title.startswith(('Lesen, part', 'Hören, part'))]
-        mock_exam = [title for title in numbers if title.startswith('Examen de prova A2')]
-        self.assertEqual((8, 4), (len(parts), len(mock_exam)))
+        mock_exams = ['Examen de prova {} (A2): {}'.format(n, part) for n in range(1, 6)
+                      for part in ('Lesen', 'Hören', 'Schreiben', 'Sprechen')]
+        self.assertEqual(8, len(parts))
+        self.assertEqual(mock_exams, [title for title in numbers if title.startswith('Examen de prova')])
         german = lambda block: [(part.get('text'), part.get('listen')) for part in block.get('more', ())]
         for item in course:
             name = item['ca']['title']
@@ -546,9 +548,14 @@ class SectionTests(AppTestCase):
                                  [block['items'] for block in version.get('exercises', ())], name)
             if item['ca'].get('exercises'):
                 self.check_exercises(item['ca'])
-        for title in mock_exam[:2]:  # Lesen and Hören: 20 questions, the examples apart
+        for title in mock_exams:  # Lesen and Hören: 20 questions, the examples apart
+            if not title.endswith(('Lesen', 'Hören')):
+                continue
             questions = [task['q'] for block in course[numbers[title] - 1]['ca']['exercises'] for task in block['items']]
-            self.assertEqual(list(range(1, 21)), [int(q.split('.')[0]) for q in questions if not q.startswith('Beispiel')])
+            self.assertEqual(list(range(1, 21)), [int(q.split('.')[0]) for q in questions if not q.startswith('Beispiel')], title)
+            adverts = [task['a'][0] for task in course[numbers[title] - 1]['ca']['exercises'][3]['items']]
+            if title.endswith('Lesen'):  # nobody fits one person, and no advert fits two
+                self.assertEqual((6, 1), (len(set(adverts)), adverts.count('X')), title)
         for number in numbers.values():
             self.assertEqual(200, self.client.get(f'/german/course/{number}?lang=ca').status_code, number)
 
