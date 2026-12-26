@@ -206,7 +206,7 @@
           <span></span><span></span><span></span>
         </button>
         {% if in_section %}
-        <a class="lc-logo" href="{{ url_for('langsites.home', slug=lang_site.slug) }}">LangWave · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></a>
+        <a class="lc-logo" href="{{ url_for('langsites.home', slug=lang_site.slug) }}">LangWave <span class="lc-logo-lang" lang="{{ lang_site.code }}">{{ lang_site.native }}</span></a>
         <form class="lc-search" method="get" action="{{ url_for('langsites.dictionary_page', slug=lang_site.slug) }}" role="search">
         {% else %}
         <a class="lc-logo" href="{{ url_for('main.home') }}">Learn Catalan</a>
