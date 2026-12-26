@@ -944,6 +944,41 @@ class SectionDictionaryListTests(AppTestCase):
         self.assertEqual(302, self.client.post('/english/my-dictionary/save', data={'word': 'house'}).status_code)
 
 
+class AccountInSectionTests(AppTestCase):
+    """The account pages belong to no language: they wear the header of
+    the section the visitor was last in."""
+
+    def setUp(self):
+        super().setUp()
+        self.login_as(self.create_user())
+
+    def header_language(self, url):
+        page = self.client.get(url).get_data(as_text=True)
+        if 'lc-logo-lang' not in page:
+            return None
+        return page.split('lc-logo-lang', 1)[1].split('>', 1)[1].split('<', 1)[0]
+
+    def test_the_account_follows_the_section(self):
+        self.assertIsNone(self.header_language('/account'))
+        self.client.get('/german/')
+        self.assertEqual('Deutsch', self.header_language('/account'))
+        self.assertEqual('Deutsch', self.header_language('/account/ai-keys'))
+        # A request of a page's own script does not change it, nor do the privacy pages.
+        self.client.get('/api/v1/')
+        self.client.get('/privacy')
+        self.assertEqual('Deutsch', self.header_language('/account'))
+        self.client.get('/english/')
+        self.assertEqual('English', self.header_language('/account'))
+        # Back on the main site: the main site's header.
+        self.client.get('/')
+        self.assertIsNone(self.header_language('/account'))
+
+    def test_logging_in_in_the_section(self):
+        self.client.get('/logout')
+        self.client.get('/french/')
+        self.assertEqual('Français', self.header_language('/login'))
+
+
 class HiddenSectionTests(AppTestCase):
     """A switched-off section: only the editor sees it."""
 
