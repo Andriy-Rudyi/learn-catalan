@@ -1145,9 +1145,16 @@ look (same templates' markup and CSS classes, the same word panel,
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
-  in Deutsch 2): its structure, then one lesson for each part (reading,
-  listening, the short message, the e-mail, the three parts of speaking),
-  with tips, phrases and examples written for this site.
+  in Deutsch 2): its structure, an overview of reading and of listening and a
+  lesson for each of their four parts (what is asked, a strategy in steps, a
+  text or recordings, exercises), the short message, the e-mail, the three
+  parts of speaking, and a whole mock exam in four lessons. The format was
+  checked against a published exam trainer; every text, dialogue, question and
+  tip was written for this site. The new lessons are in Catalan and Spanish.
+  A part of `more` can have a `text` in the language learnt, a `picture` of its
+  own and recordings to `listen` to: the browser reads them line by line, a
+  dialogue in two pitches, and the words stay under a fold. A line break in
+  an exercise's question is shown (the options a, b, c).
   English grammar goes from A1 to C1 (480 lessons: 28 A1, 65 A2, 113 B1, 157 B2
   and 117 C1, one topic to a lesson; a lesson on two topics, such as "Past
   Simple or Present Perfect", only compares them), in Ukrainian; 148 of them
