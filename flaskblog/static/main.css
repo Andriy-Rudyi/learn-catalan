@@ -1506,6 +1506,13 @@ button.course-chip:hover {
   white-space: nowrap;
 }
 
+/* The language of a section, after the site's name: lighter, no dot between. */
+.lc-logo-lang {
+  margin-left: .35rem;
+  font-weight: 500;
+  color: var(--muted-text);
+}
+
 .lc-logo:hover {
   color: #fff;
   text-decoration: none;
@@ -3076,6 +3083,8 @@ button.course-chip:hover {
   top: 72px;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
+  /* The panel has the text's colours: a brand line on top tells it apart. */
+  border-top: 3px solid var(--brand);
 }
 
 .reader-panel-close {
@@ -3295,8 +3304,11 @@ button.course-chip:hover {
     margin: 0;
     padding-top: 1.75rem;
     padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    border: 1px solid var(--border-soft);
+    border-top: 3px solid var(--brand);
+    border-bottom: 0;
     border-radius: 18px 18px 0 0;
-    box-shadow: 0 -8px 30px rgba(15, 30, 50, .18);
+    box-shadow: 0 -10px 36px rgba(15, 30, 50, .32);
     transform: translateY(105%);
     transition: transform .22s ease;
     overscroll-behavior: contain;
@@ -3311,7 +3323,12 @@ button.course-chip:hover {
     height: 4px;
     margin-left: -20px;
     border-radius: 2px;
-    background: var(--border-soft);
+    background: var(--muted-text);
+  }
+
+  html[data-bs-theme="dark"] .reader-panel {
+    background: var(--menu-hover);
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, .7);
   }
 
   .reader-panel.is-open {

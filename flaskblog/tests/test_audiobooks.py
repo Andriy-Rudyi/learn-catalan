@@ -66,6 +66,12 @@ class AudiobookTests(AppTestCase):
         self.assertIn('/reading/martin-eden/listen', self.client.get('/reading/martin-eden').get_data(as_text=True))
         self.assertIn('/reading/martin-eden/listen?part=3', self.client.get('/reading/martin-eden/3').get_data(as_text=True))
         self.assertIn('/reading/othello/listen?part=1', self.client.get('/reading/othello/1/1').get_data(as_text=True))
+        # The crumbs above the text and the section's logo have no dots between links.
+        for url in ('/reading/martin-eden/3', '/reading/othello/1/1', '/english/reading/othello/2'):
+            body = self.client.get(url).get_data(as_text=True)
+            crumbs = body.split('reading-crumbs', 1)[1].split('</p>', 1)[0]
+            self.assertNotIn(' · ', crumbs, url)  # Otel·lo keeps its own
+            self.assertNotIn('LangWave ·', body, url)
 
     def test_sections(self):
         body = self.client.get('/ukrainian/reading/martin-eden/listen').get_data(as_text=True)
