@@ -86,3 +86,38 @@ class TwistersPageTests(AppTestCase):
         self.assertEqual(404, self.client.get('/tongue-twisters').status_code)
         for url in ('/', '/phonetics', '/phonetics/r-rr', '/sitemap.xml'):
             self.assertNotIn('/tongue-twisters', self._page(url), url)
+
+
+class RecordAndCompareTests(AppTestCase):
+    """The button "record yourself and compare": on every tongue twister and
+    in the phonetics lessons of every language section."""
+
+    def _page(self, url):
+        response = self.client.get(url)
+        self.assertEqual(200, response.status_code, url)
+        return html.unescape(response.get_data(as_text=True))
+
+    def _assert_scripts(self, body, url):
+        self.assertIn('id="record-strings"', body, url)
+        # recorder.js defines what record-compare.js uses.
+        self.assertLess(body.index('/recorder.js'), body.index('/record-compare.js'), url)
+
+    def test_tongue_twisters(self):
+        body = self._page('/tongue-twisters')
+        self.assertEqual(len(twisters.load()), body.count('class="btn-record '))
+        self._assert_scripts(body, '/tongue-twisters')
+
+    def test_every_language_section(self):
+        for section, voice in (('english', 'en-US'), ('spanish', 'es'), ('french', 'fr'),
+                               ('german', 'de'), ('ukrainian', 'uk')):
+            url = '/{}/phonetics/2'.format(section)
+            for lang in LANGUAGES:
+                body = self._page(url + '?lang=' + lang)
+                self.assertRegex(body, r'class="btn-record [^>]*data-lang="{}"'.format(voice), url)
+                self._assert_scripts(body, url)
+            # Only pronunciation is recorded, not grammar examples.
+            self.assertNotIn('btn-record', self._page('/{}/grammar/1'.format(section)))
+
+    def test_the_monologue_uses_the_same_recorder(self):
+        body = self._page('/c1/monologue')
+        self.assertLess(body.index('/recorder.js'), body.index('/course-monologue.js'))

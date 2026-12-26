@@ -1,0 +1,11 @@
+{#- The scripts and strings of "record yourself and compare"
+    (static/record-compare.js), for the scripts block of a page. -#}
+<script type="application/json" id="record-strings">{{ {
+  'record': _('Запиши себе й порівняй'),
+  'stop': _('Зупинити запис'),
+  'sample': _('Зразок'),
+  'yours': _('Ваш запис'),
+  'noMic': _('Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.'),
+} | tojson }}</script>
+<script src="{{ url_for('static', filename='recorder.js') }}"></script>
+<script src="{{ url_for('static', filename='record-compare.js') }}"></script>

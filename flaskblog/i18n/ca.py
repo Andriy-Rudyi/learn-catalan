@@ -1062,7 +1062,7 @@ MESSAGES = {
     'Скоромовки': 'Embarbussaments',
     'Скоромовки до цього уроку': 'Embarbussaments d’aquesta lliçó',
     'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Embarbussaments catalans amb traducció i àudio a dues velocitats: cadascun entrena un sol so.',
-    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Cada embarbussament entrena un so. Escolteu-lo a poc a poc, repetiu-lo i després accelereu.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Cada embarbussament entrena un so. Escolta’l a poc a poc, repeteix-lo i després accelera.',
     'Повільно': 'A poc a poc',
     'Звичайний темп': 'Velocitat normal',
     'легка': 'fàcil',
@@ -1071,4 +1071,11 @@ MESSAGES = {
     'народна': 'popular',
     'написана для сайту': 'escrit per a aquest web',
     'Урок:': 'Lliçó:',
+    # Record yourself and compare
+    'Запиши себе й порівняй': 'Enregistra’t i compara',
+    'Зупинити запис': 'Atura l’enregistrament',
+    'Зразок': 'Model',
+    'Ваш запис': 'El teu enregistrament',
+    'Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.': 'El micròfon no està disponible. Permet-hi l’accés a la configuració del navegador.',
+    'Запис вашого голосу залишається тільки на вашому пристрої.': 'L’enregistrament de la teva veu es queda només al teu dispositiu.',
 }

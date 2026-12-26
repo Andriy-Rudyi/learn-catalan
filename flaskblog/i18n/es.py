@@ -1063,7 +1063,7 @@ MESSAGES = {
     'Скоромовки': 'Trabalenguas',
     'Скоромовки до цього уроку': 'Trabalenguas de esta lección',
     'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Trabalenguas en catalán con traducción y audio a dos velocidades: cada uno entrena un solo sonido.',
-    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Cada trabalenguas entrena un sonido. Escúchelo despacio, repítalo y luego acelere.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Cada trabalenguas entrena un sonido. Escúchalo despacio, repítelo y luego acelera.',
     'Повільно': 'Despacio',
     'Звичайний темп': 'Velocidad normal',
     'легка': 'fácil',
@@ -1072,4 +1072,11 @@ MESSAGES = {
     'народна': 'popular',
     'написана для сайту': 'escrito para este sitio',
     'Урок:': 'Lección:',
+    # Record yourself and compare
+    'Запиши себе й порівняй': 'Grábate y compara',
+    'Зупинити запис': 'Detener la grabación',
+    'Зразок': 'Modelo',
+    'Ваш запис': 'Tu grabación',
+    'Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.': 'El micrófono no está disponible. Permite el acceso en los ajustes del navegador.',
+    'Запис вашого голосу залишається тільки на вашому пристрої.': 'La grabación de tu voz se queda solo en tu dispositivo.',
 }

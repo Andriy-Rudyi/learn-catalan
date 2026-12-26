@@ -1207,4 +1207,11 @@ MESSAGES = {
     'народна': 'traditional',
     'написана для сайту': 'written for this site',
     'Урок:': 'Lesson:',
+    # Record yourself and compare
+    'Запиши себе й порівняй': 'Record yourself and compare',
+    'Зупинити запис': 'Stop recording',
+    'Зразок': 'Sample',
+    'Ваш запис': 'Your recording',
+    'Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.': 'The microphone is not available. Allow access to it in the browser settings.',
+    'Запис вашого голосу залишається тільки на вашому пристрої.': 'The recording of your voice stays on your device only.',
 }

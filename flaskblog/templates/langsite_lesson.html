@@ -27,9 +27,13 @@
         {% for original, translation in examples %}
           <tr>
             <td class="ca-cell">
-              <div class="d-flex align-items-start gap-2">
+              <div class="d-flex align-items-start gap-2 record-row">
                 <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
                         aria-label="{{ _('Прослухати') }}">🔊</button>
+                {% if page_key == 'phonetics' %}
+                <button class="btn-record btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
+                        title="{{ _('Запиши себе й порівняй') }}" aria-label="{{ _('Запиши себе й порівняй') }}: {{ original }}"><span class="btn-record-icon">🎙</span></button>
+                {% endif %}
                 <span lang="{{ lang_site.code }}">{{ original }}</span>
               </div>
             </td>
@@ -68,6 +72,7 @@
     {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
   </div>
   <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% if page_key == 'phonetics' %}<p class="small text-muted record-hint">🎙 {{ _('Запиши себе й порівняй') }}. {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}</p>{% endif %}
   {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
 
   <div class="content-section explanation" lang="{{ explained_in }}">
@@ -134,4 +139,7 @@
     {% endif %}
   </nav>
 </div>
+{% endblock %}
+{% block scripts %}
+{% if page_key == 'phonetics' %}{% include "partials/record_compare.html" %}{% endif %}
 {% endblock %}

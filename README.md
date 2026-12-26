@@ -835,7 +835,14 @@ voice as everywhere (`data-rate` in `static/speak.js`). Each links to the
 pronunciation lesson of its sound, and the lesson lists its twisters at the
 bottom.
 
-They live in `flaskblog/phonetics/data/tongue_twisters.json` (fields in
+"Запиши себе й порівняй" (`static/record-compare.js`) records the learner and
+shows the recording next to the sample. It is on this page and beside every
+example of the phonetics lessons of the language sections (`/english/phonetics/2`
+and so on). The recorder (`static/recorder.js`) is the one of the C1 monologue
+trainer; recordings stay in the browser. A button is hidden where the browser
+cannot record.
+
+The twisters live in `flaskblog/phonetics/data/tongue_twisters.json` (fields in
 `flaskblog/phonetics/twisters.py`). `"origin"` is `folk` for traditional ones,
 shown as such, or `site` for those written for this site; nothing is copied
 from books or other sites. `TONGUE_TWISTERS=False`, or the switch

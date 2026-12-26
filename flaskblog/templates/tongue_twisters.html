@@ -9,6 +9,7 @@
     {% if feature('faq') %}
       <a href="{{ url_for('main.faq', _anchor='sound') }}">{{ _('Не чути звуку?') }}</a>
     {% endif %}
+    {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}
   </p>
 
   {% for item in twisters %}
@@ -22,12 +23,17 @@
       </div>
       <p class="twister-text mb-1" lang="ca">{{ item.text }}</p>
       {% if item[locale] %}<p class="text-muted mb-2">{{ item[locale] }}</p>{% endif %}
-      <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2 record-row">
         <button class="btn-speak btn-speak-text" type="button" data-say="{{ item.text }}" data-rate="{{ slow }}">🐢 {{ _('Повільно') }}</button>
         <button class="btn-speak btn-speak-text" type="button" data-say="{{ item.text }}" data-rate="{{ normal }}">🔊 {{ _('Звичайний темп') }}</button>
+        <button class="btn-record btn-speak-text" type="button" data-say="{{ item.text }}"
+                aria-label="{{ _('Запиши себе й порівняй') }}: {{ item.text }}"><span class="btn-record-icon">🎙</span> <span class="btn-record-label">{{ _('Запиши себе й порівняй') }}</span></button>
         <span class="small">{{ _('Урок:') }} <a href="{{ url_for('phonetics.lesson', slug=lesson.slug) }}">{{ lesson.title }}</a></span>
       </div>
     </article>
   {% endfor %}
 </div>
 {% endblock content %}
+{% block scripts %}
+{% include "partials/record_compare.html" %}
+{% endblock %}
