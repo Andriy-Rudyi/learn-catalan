@@ -1049,7 +1049,8 @@ language, every translation the notes give; "gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's
-dictionary of its language or new, and the ticked ones go into "My
+dictionary of its language or new ("el cuello" is looked up as "cuello", and
+an unknown word is suggested without its article), and the ticked ones go into "My
 dictionary" of their language (Catalan or a section's). Words no dictionary
 of the site has are counted in `word_suggestion` (admin panel, the commonest
 first): the candidates for enriching the dictionaries once an editor has
