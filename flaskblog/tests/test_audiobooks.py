@@ -71,6 +71,7 @@ class AudiobookTests(AppTestCase):
             body = self.client.get(url).get_data(as_text=True)
             crumbs = body.split('reading-crumbs', 1)[1].split('</p>', 1)[0]
             self.assertNotIn(' · ', crumbs, url)  # Otel·lo keeps its own
+            self.assertIn('nav-divider', crumbs, url)
             self.assertNotIn('LangWave ·', body, url)
 
     def test_sections(self):
