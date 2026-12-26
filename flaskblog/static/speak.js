@@ -53,13 +53,27 @@
     // The hint explains how to install a Catalan voice; other languages have
     // a voice on almost every device, so the browser picks one.
     if (!voice && lang === 'ca') { showHint(); return; }
+    // A text of several lines (a dialogue to listen to) is read line by line:
+    // browsers stop in the middle of a long one. Pressed again, it stops.
+    var lines = button.getAttribute('data-say').split('\n')
+      .filter(function (line) { return line.trim(); });
+    if (!lines.length) { return; }
+    var stop = lines.length > 1 && button.classList.contains('speaking');
+    var finish = function () { button.classList.remove('speaking'); };
     window.speechSynthesis.cancel();
-    var utterance = new SpeechSynthesisUtterance(button.getAttribute('data-say'));
-    if (voice) { utterance.voice = voice; }
-    utterance.lang = voice ? voice.lang : lang;
-    utterance.rate = 0.85;
+    finish();
+    if (stop) { return; }
     button.classList.add('speaking');
-    utterance.onend = utterance.onerror = function () { button.classList.remove('speaking'); };
-    window.speechSynthesis.speak(utterance);
+    lines.forEach(function (line, n) {
+      var utterance = new SpeechSynthesisUtterance(line);
+      if (voice) { utterance.voice = voice; }
+      utterance.lang = voice ? voice.lang : lang;
+      utterance.rate = 0.85;
+      // The two speakers take turns, one higher, one lower.
+      if (button.hasAttribute('data-dialogue')) { utterance.pitch = n % 2 ? 0.75 : 1.2; }
+      if (n === lines.length - 1) { utterance.onend = finish; }
+      utterance.onerror = finish;
+      window.speechSynthesis.speak(utterance);
+    });
   });
 })();

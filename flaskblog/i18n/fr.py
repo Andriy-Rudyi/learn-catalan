@@ -232,6 +232,7 @@ MESSAGES = {
     'Вправи': 'Exercices',
     'Показати відповіді': 'Afficher les réponses',
     'Приховати відповіді': 'Masquer les réponses',
+    'Показати текст': 'Afficher le texte',
     'Дієслово: основи': 'Les bases du verbe',
     'Іменник, артикль, прикметник': 'Noms, articles et adjectifs',
     'Займенники та означники': 'Pronoms et déterminants',

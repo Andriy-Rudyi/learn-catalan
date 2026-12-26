@@ -299,6 +299,7 @@ MESSAGES = {
     'Вправи': 'Exercises',
     'Показати відповіді': 'Show answers',
     'Приховати відповіді': 'Hide answers',
+    'Показати текст': 'Show the text',
     # sections
     'Дієслово: основи': 'Verb basics',
     'Іменник, артикль, прикметник': 'Nouns, articles and adjectives',

@@ -1,6 +1,7 @@
 {#- Exercises with their answer key: of a Catalan grammar unit
     (grammar_unit.html) and of a language section's lesson
-    (langsite_lesson.html). Takes exercises ([{instruction, items: [{q, a}]}]),
+    (langsite_lesson.html). Takes exercises ([{instruction, items: [{q, a}],
+    numbered: the questions bring their own numbers}]),
     show_answers and, in a section, exercise_lang (the questions' language) and
     explained_in (the instructions'). -#}
 {% if exercises %}
@@ -8,7 +9,7 @@
   {% for block in exercises %}
     <div class="exercise-block">
       <p class="exercise-instruction"{% if exercise_lang %} lang="{{ explained_in }}"{% endif %}>{{ loop.index }}. {{ block.instruction }}</p>
-      <ol class="exercise-items">
+      <ol class="exercise-items{% if block.numbered %} exercise-numbered{% endif %}">
         {% for item in block['items'] %}
           <li>
             <span class="exercise-question"{% if exercise_lang %} lang="{{ exercise_lang }}"{% endif %}>{{ item.q }}</span>

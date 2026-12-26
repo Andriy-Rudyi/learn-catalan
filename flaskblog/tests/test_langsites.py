@@ -275,9 +275,18 @@ class SectionTests(AppTestCase):
         self.assertIn('<span class="pic-step" aria-hidden="true">5</span>', page)
 
     def check_parts(self, item, name):
+        from flaskblog.langsites import content
         for section in item.get('more', ()):
             self.assertTrue(section['title'], name)
-            self.assertTrue(section.get('paragraphs') or section.get('table') or section.get('examples'), name)
+            self.assertTrue(any(section.get(key) for key in ('paragraphs', 'table', 'examples', 'text', 'listen')), name)
+            if 'picture' in section:
+                self.check_picture(section['picture'], content, name)
+            for recording in section.get('listen', ()):
+                speakers = [speaker for speaker, words in recording['lines'] if words]
+                self.assertEqual(len(recording['lines']), len(speakers), name)
+                # Two voices take turns; a single one has no name.
+                self.assertTrue(speakers == [''] or len(set(speakers)) == 2, name)
+                self.assertTrue(all(one != two for one, two in zip(speakers, speakers[1:])), name)
             if 'table' in section:
                 table = section['table']
                 self.assertEqual({len(table['head'])}, {len(row) for row in table['rows']}, name)
@@ -371,7 +380,7 @@ class SectionTests(AppTestCase):
         self.assertIn('Курс та іспити', body)
         self.assertNotIn('Курс C1/C2', body)
         self.assertIn('Fit in Deutsch 2', body)
-        lesson = self.client.get('/german/course/5').get_data(as_text=True)
+        lesson = self.client.get('/german/course/13').get_data(as_text=True)
         self.assertIn('Ich komme zwanzig Minuten später.', lesson)
         self.assertIn('data-lang="de"', lesson)
         self.assertIn('Course and exams', self.client.get('/german/course?lang=en').get_data(as_text=True))
@@ -383,7 +392,7 @@ class SectionTests(AppTestCase):
         explained in Catalan, in the same order as in Ukrainian."""
         from flaskblog.tests.test_i18n import cyrillic_snippets
         cases = (('/german/grammar/1', 'Gènere i articles'), ('/german/phonetics/1', 'Umlauts'),
-                 ('/german/course/5', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
+                 ('/german/course/13', 'Arribaré vint minuts més tard.'), ('/german/conjugator', 'ser, estar'),
                  ('/french/grammar/101', 'El passé composé amb avoir'), ('/french/phonetics/1', 'vocals nasals'),
                  ('/french/course', 'Exàmens dels nivells C1 i C2'), ('/german/grammar', 'El plural'))
         for url, text in cases:
@@ -394,7 +403,7 @@ class SectionTests(AppTestCase):
         self.assertIn('<td lang="de">den</td>', self.client.get('/german/grammar/2?lang=ca').get_data(as_text=True))
         self.assertIn('<td lang="de">bin</td>', self.client.get('/german/conjugator?lang=ca').get_data(as_text=True))
         # German stays German: the lesson numbers and the examples are those of the Ukrainian version.
-        uk = self.client.get('/german/course/5?lang=uk').get_data(as_text=True)
+        uk = self.client.get('/german/course/13?lang=uk').get_data(as_text=True)
         self.assertIn('Письмо 1', uk)
         self.assertIn('Ich komme zwanzig Minuten später.', uk)
         # Ukrainian keeps the section's own explanations.
@@ -518,6 +527,50 @@ class SectionTests(AppTestCase):
         for path in ('grammar/404', 'course/47', 'phonetics/12'):
             body = self.client.get('/french/{}?lang=uk'.format(path)).get_data(as_text=True)
             self.assertNotIn('Цього уроку ще немає вашою мовою.', body, path)
+
+    def test_german_a2_exam(self):
+        """Each part of reading and listening has a lesson of its own and the
+        mock exam has every part, the same German in Catalan and Spanish."""
+        course = content_of('de')['course']
+        numbers = {item['ca']['title']: number for number, item in enumerate(course, 1)}
+        parts = [title for title in numbers if title.startswith(('Lesen, part', 'Hören, part'))]
+        mock_exam = [title for title in numbers if title.startswith('Examen de prova A2')]
+        self.assertEqual((8, 4), (len(parts), len(mock_exam)))
+        german = lambda block: [(part.get('text'), part.get('listen')) for part in block.get('more', ())]
+        for item in course:
+            name = item['ca']['title']
+            versions = [item['ca'], item['es']] + ([item] if item.get('title') else [])
+            for version in versions[1:]:
+                self.assertEqual(german(versions[0]), german(version), name)
+                self.assertEqual([block['items'] for block in versions[0].get('exercises', ())],
+                                 [block['items'] for block in version.get('exercises', ())], name)
+            if item['ca'].get('exercises'):
+                self.check_exercises(item['ca'])
+        for title in mock_exam[:2]:  # Lesen and Hören: 20 questions, the examples apart
+            questions = [task['q'] for block in course[numbers[title] - 1]['ca']['exercises'] for task in block['items']]
+            self.assertEqual(list(range(1, 21)), [int(q.split('.')[0]) for q in questions if not q.startswith('Beispiel')])
+        for number in numbers.values():
+            self.assertEqual(200, self.client.get(f'/german/course/{number}?lang=ca').status_code, number)
+
+    def test_text_and_recordings_of_a_lesson(self):
+        """A text is in the language learnt; the words of a recording are under
+        a fold, and a dialogue goes to the speaker line by line."""
+        numbers = {item['ca']['title']: number for number, item in enumerate(content_of('de')['course'], 1)}
+        page = self.client.get('/german/course/{}?lang=es'.format(
+            numbers['Lesen, part 1: un article de revista'])).get_data(as_text=True)
+        self.assertIn('<div class="lesson-text" lang="de"><p>Eine Nacht im Naturkundemuseum</p>', page)
+        self.assertNotIn('lesson-listen', page)
+        self.assertEqual(1, page.count('exercise-items exercise-numbered'))  # not "2. 1. Die Museumsnacht"
+        page = self.client.get('/german/course/{}?lang=es'.format(
+            numbers['Hören, part 3: cinc diàlegs amb dibuixos'])).get_data(as_text=True)
+        self.assertEqual(5, page.count('data-dialogue="yes"'))
+        self.assertIn('Guten Tag, was möchtest du?\nEin Kilo Äpfel, bitte.\n', page)
+        self.assertIn('<summary>Mostrar el texto</summary>', page)
+        self.assertEqual(5, page.count('class="pic-cards"'))
+        page = self.client.get('/german/course/{}?lang=ca'.format(
+            numbers['Hören, part 1: cinc missatges breus'])).get_data(as_text=True)
+        self.assertEqual(5, page.count('class="lesson-listen"'))
+        self.assertNotIn('data-dialogue', page)
 
     def test_french_course_with_reviews_tests_and_situations(self):
         """Each level of the French course has reviews, a final test of 20
