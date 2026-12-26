@@ -1,10 +1,12 @@
-"""/admin/books/: the books planned for /reading, titles only.
+"""/admin/books/: the books planned for /reading.
 
 The list (book_list.json) comes from the owner's school reading lists. It is
 shown only on the test site (TEST_SITE) and only to the editors. A book whose
 copyright still runs is marked with a warning, worked out from the author's
 death and the first publication, so that a warning goes by itself in the year
-the book becomes free. Russian literature is not on the list (the owner's
+the book becomes free. Originals come before translations: "language" is the
+language the author wrote in, "texts" where the original was found, "read" the
+work's slug once it is in the English section. Russian literature is not on the list (the owner's
 rule: it is not added to the site).
 """
 
