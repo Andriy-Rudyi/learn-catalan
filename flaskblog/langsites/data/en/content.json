@@ -323144,6 +323144,420 @@
    ]
   },
   {
+   "title": "Різне: риба, цокіт, телефони",
+   "level": "B2",
+   "summary": "Plaice, clip-clop, a high-rise, a disk drive, seriously rich: маленькі слова з усіх полиць.",
+   "paragraphs": [
+    "Seriously у розмові підсилює: seriously rich, seriously good."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "plaice",
+      "камбала"
+     ],
+     [
+      "clip-clop",
+      "цок-цок (копита)"
+     ],
+     [
+      "high-rise",
+      "висотний будинок"
+     ],
+     [
+      "random access memory",
+      "оперативна пам'ять (RAM)"
+     ],
+     [
+      "disk drive",
+      "дисковод"
+     ],
+     [
+      "touchscreen",
+      "сенсорний екран"
+     ],
+     [
+      "hi-tech",
+      "високотехнологічний"
+     ],
+     [
+      "genetically modified food",
+      "генетично змінені продукти (GM food)"
+     ],
+     [
+      "cleavage",
+      "виїмка на грудях (у сукні)"
+     ],
+     [
+      "saleswoman",
+      "продавчиня"
+     ],
+     [
+      "unsupportive",
+      "який не підтримує"
+     ],
+     [
+      "stress level",
+      "рівень напруги"
+     ],
+     [
+      "seriously rich",
+      "страшенно багатий"
+     ],
+     [
+      "a nice figure",
+      "гарна постать"
+     ],
+     [
+      "to establish a connection",
+      "установити зв'язок"
+     ],
+     [
+      "to reopen a debate",
+      "знову почати суперечку"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The clip-clop of horses woke me.",
+     "Мене розбудив цокіт копит."
+    ],
+    [
+     "She lives on the 20th floor of a high-rise.",
+     "Вона живе на двадцятому поверсі висотки."
+    ],
+    [
+     "Yoga lowers my stress level.",
+     "Йога знижує мою напругу."
+    ],
+    [
+     "The saleswoman found me a smaller size.",
+     "Продавчиня знайшла мені менший розмір."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "He owns two islands: he's ___.",
+       "a": "seriously rich"
+      },
+      {
+       "q": "The laptop is slow, it needs more ___.",
+       "a": "random access memory"
+      },
+      {
+       "q": "___ is a flat fish.",
+       "a": "Plaice"
+      },
+      {
+       "q": "The new study ___ about coffee and health.",
+       "a": "reopened the debate"
+      },
+      {
+       "q": "Her parents were ___: \"Singing isn't a job!\"",
+       "a": "unsupportive"
+      },
+      {
+       "q": "The router can't ___ to the server.",
+       "a": "establish a connection"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "цок-цок (копита)",
+       "a": "clip-clop"
+      },
+      {
+       "q": "дисковод",
+       "a": "disk drive"
+      },
+      {
+       "q": "виїмка на грудях (у сукні)",
+       "a": "cleavage"
+      },
+      {
+       "q": "рівень напруги",
+       "a": "stress level"
+      },
+      {
+       "q": "установити зв'язок",
+       "a": "to establish a connection"
+      }
+     ]
+    }
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "fish",
+      "text": "plaice",
+      "note": "камбала"
+     },
+     {
+      "icon": "horse",
+      "text": "clip-clop",
+      "note": "цокіт"
+     },
+     {
+      "icon": "building-skyscraper",
+      "text": "high-rise",
+      "note": "висотка"
+     },
+     {
+      "icon": "cpu",
+      "text": "memory",
+      "note": "пам'ять"
+     }
+    ],
+    "caption": "По одному з полиці."
+   },
+   "more": [
+    {
+     "title": "Plaice, place",
+     "paragraphs": [
+      "Вимовляються однаково: /pleɪs/. На письмі різні."
+     ]
+    },
+    {
+     "title": "Звуки словом",
+     "paragraphs": [
+      "Clip-clop: кінь. Tick-tock: годинник. Ding-dong: дзвін. Голосна змінюється з i на o."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "The memory of random access is full.",
+     "The RAM is full.",
+     "У розмові RAM."
+    ],
+    [
+     "He is serious rich.",
+     "He's seriously rich.",
+     "Прислівник."
+    ]
+   ]
+  },
+  {
+   "title": "Майстерня: дії й міри",
+   "level": "B2",
+   "summary": "Drill into, square off, join together, low revs, a pascal: останнє з цеху.",
+   "paragraphs": [
+    "Прийменник показує рух: drill into, slot through, measure along."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "to drill into",
+      "свердлити в"
+     ],
+     [
+      "to square off",
+      "зробити край рівним, прямокутним"
+     ],
+     [
+      "to join together",
+      "з'єднати разом"
+     ],
+     [
+      "to fix together",
+      "скріпити"
+     ],
+     [
+      "to measure along",
+      "міряти вздовж"
+     ],
+     [
+      "to slot through",
+      "просунути крізь проріз"
+     ],
+     [
+      "inclined at an angle",
+      "нахилений під кутом"
+     ],
+     [
+      "low revs",
+      "малі оберти"
+     ],
+     [
+      "to rev up",
+      "піддати газу"
+     ],
+     [
+      "pascal",
+      "паскаль (одиниця тиску)"
+     ],
+     [
+      "metric",
+      "метричний"
+     ],
+     [
+      "manmade",
+      "штучний, рукотворний"
+     ],
+     [
+      "styrene",
+      "стирол"
+     ],
+     [
+      "heat treating",
+      "гартування, обробка теплом"
+     ],
+     [
+      "large section",
+      "великий переріз"
+     ],
+     [
+      "wear",
+      "зношення"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Drill into the wall, not into the pipe!",
+     "Свердли в стіну, а не в трубу!"
+    ],
+    [
+     "At low revs the engine is quiet.",
+     "На малих обертах двигун тихий."
+    ],
+    [
+     "Measure along the edge.",
+     "Міряй уздовж краю."
+    ],
+    [
+     "Nylon is a manmade fiber.",
+     "Нейлон це штучне волокно."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "___ the end of the board with a saw.",
+       "a": "Square off"
+      },
+      {
+       "q": "Pressure is measured in ___.",
+       "a": "pascals"
+      },
+      {
+       "q": "He likes to ___ his motorcycle at midnight.",
+       "a": "rev up"
+      },
+      {
+       "q": "The tires show signs of ___.",
+       "a": "wear"
+      },
+      {
+       "q": "Glue ___ the two pieces.",
+       "a": "joins together"
+      },
+      {
+       "q": "Meters and kilograms are ___ units.",
+       "a": "metric"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "зробити край рівним, прямокутним",
+       "a": "to square off"
+      },
+      {
+       "q": "міряти вздовж",
+       "a": "to measure along"
+      },
+      {
+       "q": "піддати газу",
+       "a": "to rev up"
+      },
+      {
+       "q": "штучний, рукотворний",
+       "a": "manmade"
+      },
+      {
+       "q": "великий переріз",
+       "a": "large section"
+      }
+     ]
+    }
+   ],
+   "picture": {
+    "type": "steps",
+    "items": [
+     {
+      "text": "measure along",
+      "note": "виміряти"
+     },
+     {
+      "text": "square off",
+      "note": "підрівняти"
+     },
+     {
+      "text": "drill into",
+      "note": "просвердлити"
+     },
+     {
+      "text": "fix together",
+      "note": "скріпити"
+     }
+    ],
+    "caption": "Полиця."
+   },
+   "more": [
+    {
+     "title": "Revs",
+     "paragraphs": [
+      "Revs: revolutions per minute, rpm. На приладі в машині: 2 означає 2000 обертів."
+     ]
+    },
+    {
+     "title": "Wear and tear",
+     "paragraphs": [
+      "Звичайне зношення речей: wear and tear. Його гарантія не покриває."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Drill in to the wall inside.",
+     "Drill into the wall.",
+     "Into."
+    ],
+    [
+     "The engine has small turns.",
+     "The engine is at low revs.",
+     "Low revs."
+    ]
+   ]
+  },
+  {
    "title": "Характер: тонкі відтінки",
    "level": "C1",
    "summary": "Thrifty чи stingy, determined чи stubborn.",
@@ -470833,6 +471247,621 @@
      "I progressed in the next level.",
      "I progressed to the next level.",
      "Progress to."
+    ]
+   ]
+  },
+  {
+   "title": "Влучні слова: на кону, сірі клітини, присяга",
+   "level": "C1",
+   "summary": "At stake, better off, gray matter, under oath, a law unto himself: вирази з газет і розмов.",
+   "paragraphs": [
+    "Stake: ставка у грі. At stake: те, що можна втратити."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "at stake",
+      "на кону, під загрозою"
+     ],
+     [
+      "better off",
+      "у кращому становищі, заможніший"
+     ],
+     [
+      "gray matter",
+      "сіра речовина, розум"
+     ],
+     [
+      "to use your gray cells",
+      "поворушити звивинами"
+     ],
+     [
+      "to bulk up",
+      "набрати м'язів, збільшити обсяг"
+     ],
+     [
+      "to tower above",
+      "височіти над"
+     ],
+     [
+      "to put under oath",
+      "привести до присяги"
+     ],
+     [
+      "to swear an oath",
+      "скласти присягу"
+     ],
+     [
+      "a law unto himself",
+      "сам собі закон"
+     ],
+     [
+      "to weigh in",
+      "втрутитися в суперечку вагомим словом"
+     ],
+     [
+      "an encouraging sign",
+      "обнадійливий знак"
+     ],
+     [
+      "no offense intended",
+      "не хотів образити"
+     ],
+     [
+      "with the compliments of",
+      "з повагою від (на подарунку)"
+     ],
+     [
+      "all your born days",
+      "за все життя"
+     ],
+     [
+      "to leave others standing",
+      "лишити всіх далеко позаду"
+     ],
+     [
+      "to not be able to put it down",
+      "не могти відірватися (від книжки)"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Two hundred jobs are at stake.",
+     "На кону двісті робочих місць."
+    ],
+    [
+     "You'd be better off without him.",
+     "Без нього тобі було б краще."
+    ],
+    [
+     "The cathedral towers above the old town.",
+     "Собор височіє над старим містом."
+    ],
+    [
+     "I couldn't put the novel down.",
+     "Я не могла відірватися від роману."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The witness was ___ before she spoke.",
+       "a": "put under oath"
+      },
+      {
+       "q": "My boss follows no rules, he's ___.",
+       "a": "a law unto himself"
+      },
+      {
+       "q": "Come on, use your ___!",
+       "a": "gray cells"
+      },
+      {
+       "q": "He eats six eggs a day to ___.",
+       "a": "bulk up"
+      },
+      {
+       "q": "The baby is eating again, that's an ___.",
+       "a": "encouraging sign"
+      },
+      {
+       "q": "I don't like the hat, ___.",
+       "a": "no offense intended"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "у кращому становищі, заможніший",
+       "a": "better off"
+      },
+      {
+       "q": "набрати м'язів, збільшити обсяг",
+       "a": "to bulk up"
+      },
+      {
+       "q": "сам собі закон",
+       "a": "a law unto himself"
+      },
+      {
+       "q": "не хотів образити",
+       "a": "no offense intended"
+      },
+      {
+       "q": "лишити всіх далеко позаду",
+       "a": "to leave others standing"
+      }
+     ]
+    }
+   ],
+   "picture": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "brain",
+      "text": "gray matter",
+      "note": "розум"
+     },
+     {
+      "icon": "building-skyscraper",
+      "text": "tower above",
+      "note": "височіти"
+     },
+     {
+      "icon": "scale",
+      "text": "under oath",
+      "note": "присяга"
+     },
+     {
+      "icon": "book",
+      "text": "can't put it down",
+      "note": "цікаво"
+     }
+    ],
+    "caption": "Одним образом."
+   },
+   "more": [
+    {
+     "title": "Better off",
+     "paragraphs": [
+      "Be better off + -ing: You'd be better off taking the train. The better off: заможні люди."
+     ]
+    },
+    {
+     "title": "Weigh in",
+     "paragraphs": [
+      "Також «зважуватися перед боєм». Weigh in on the debate: сказати своє слово."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "Many money is on stake.",
+     "A lot of money is at stake.",
+     "At stake."
+    ],
+    [
+     "You're better of here.",
+     "You're better off here.",
+     "Off, дві f."
+    ]
+   ]
+  },
+  {
+   "title": "Бізнес: вкладення, частини фірми, зони уваги",
+   "level": "C1",
+   "summary": "Inward investment, a foreign subsidiary, a virtual organization, a key area: останні терміни.",
+   "paragraphs": [
+    "Inward: усередину країни. Outward: назовні."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "inward investment",
+      "вкладення з-за кордону"
+     ],
+     [
+      "foreign subsidiary",
+      "закордонна дочірня фірма"
+     ],
+     [
+      "virtual organization",
+      "фірма без спільного офісу"
+     ],
+     [
+      "Fairtrade mark",
+      "знак чесної торгівлі"
+     ],
+     [
+      "key area",
+      "головна ділянка"
+     ],
+     [
+      "cost position",
+      "становище за витратами"
+     ],
+     [
+      "design fault",
+      "вада конструкції"
+     ],
+     [
+      "shopping center",
+      "торговий центр"
+     ],
+     [
+      "vacation time",
+      "дні відпустки"
+     ],
+     [
+      "capital efficiency",
+      "віддача від капіталу"
+     ],
+     [
+      "existing firms",
+      "фірми, що вже є на ринку"
+     ],
+     [
+      "skills update",
+      "оновлення вмінь"
+     ],
+     [
+      "social value",
+      "користь для суспільства"
+     ],
+     [
+      "sales area",
+      "торговельна площа, ділянка продажу"
+     ],
+     [
+      "direct approach",
+      "прямий підхід"
+     ],
+     [
+      "insider dealing",
+      "торгівля з таємними відомостями (insider trading)"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "The region needs inward investment.",
+     "Краю потрібні вкладення з-за кордону."
+    ],
+    [
+     "I have six days of vacation time left.",
+     "У мене лишилося шість днів відпустки."
+    ],
+    [
+     "She prefers a direct approach.",
+     "Їй більше до вподоби прямий підхід."
+    ],
+    [
+     "Look for the Fairtrade mark on the coffee.",
+     "Шукай на каві знак чесної торгівлі."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "Our ___ in Poland has its own director.",
+       "a": "foreign subsidiary"
+      },
+      {
+       "q": "A broker went to prison for ___.",
+       "a": "insider dealing"
+      },
+      {
+       "q": "Everyone works from home: we're a ___.",
+       "a": "virtual organization"
+      },
+      {
+       "q": "New rivals worry the ___.",
+       "a": "existing firms"
+      },
+      {
+       "q": "The brakes failed because of a ___.",
+       "a": "design fault"
+      },
+      {
+       "q": "Safety is the ___ of this report.",
+       "a": "key area"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "закордонна дочірня фірма",
+       "a": "foreign subsidiary"
+      },
+      {
+       "q": "головна ділянка",
+       "a": "key area"
+      },
+      {
+       "q": "дні відпустки",
+       "a": "vacation time"
+      },
+      {
+       "q": "оновлення вмінь",
+       "a": "skills update"
+      },
+      {
+       "q": "прямий підхід",
+       "a": "direct approach"
+      }
+     ]
+    }
+   ],
+   "picture": {
+    "type": "compare",
+    "items": [
+     {
+      "icon": "login",
+      "title": "inward",
+      "note": "у країну",
+      "items": [
+       "a foreign firm builds here"
+      ]
+     },
+     {
+      "icon": "logout",
+      "title": "outward",
+      "note": "з країни",
+      "items": [
+       "our firm builds abroad"
+      ]
+     }
+    ],
+    "caption": "Куди течуть гроші?"
+   },
+   "more": [
+    {
+     "title": "Економічні спілки",
+     "paragraphs": [
+      "BRIC: Brazil, Russia, India, China. Mercosur: спілка країн Південної Америки."
+     ]
+    },
+    {
+     "title": "Subsidiary",
+     "paragraphs": [
+      "Parent company: головна фірма. Subsidiary: дочірня, належить головній."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "We are a daughter company.",
+     "We are a subsidiary.",
+     "Дочірня фірма: subsidiary."
+    ],
+    [
+     "I have six days vacations.",
+     "I have six days of vacation time.",
+     "Vacation time."
+    ]
+   ]
+  },
+  {
+   "title": "Право: вислови договорів і навчання юриста",
+   "level": "C1",
+   "summary": "In curia, IP rights, a potential claim, keep terms, specified in: дрібний шрифт.",
+   "paragraphs": [
+    "У договорах as specified in: «як зазначено в»."
+   ],
+   "table": {
+    "head": [
+     "Англійською",
+     "Українською"
+    ],
+    "lang_columns": [
+     0
+    ],
+    "rows": [
+     [
+      "IP rights",
+      "права інтелектуальної власності"
+     ],
+     [
+      "potential claim",
+      "можливий позов"
+     ],
+     [
+      "specified in",
+      "зазначений у"
+     ],
+     [
+      "in curia",
+      "у судовому засіданні"
+     ],
+     [
+      "multi-track",
+      "шлях для великих справ (Англія)"
+     ],
+     [
+      "to keep terms",
+      "відбути семестри в юридичній палаті"
+     ],
+     [
+      "to obtain a degree",
+      "здобути ступінь"
+     ],
+     [
+      "specialism",
+      "вузький фах"
+     ],
+     [
+      "per pro",
+      "від імені (p.p. при підписі)"
+     ],
+     [
+      "lay client",
+      "клієнт, що не юрист"
+     ],
+     [
+      "service contract",
+      "договір про послуги, трудова угода директора"
+     ],
+     [
+      "to take the lease",
+      "узяти в довгу оренду"
+     ],
+     [
+      "non-obvious",
+      "неочевидний (вимога до винаходу)"
+     ],
+     [
+      "Hansard",
+      "записи засідань британського парламенту"
+     ],
+     [
+      "to regulate",
+      "впорядковувати законом"
+     ],
+     [
+      "trade union representation",
+      "представництво профспілки"
+     ]
+    ]
+   },
+   "examples": [
+    [
+     "Pay on the date specified in the contract.",
+     "Платіть у день, зазначений у договорі."
+    ],
+    [
+     "She obtained a degree in law.",
+     "Вона здобула ступінь із права."
+    ],
+    [
+     "The secretary signed the letter per pro.",
+     "Секретар підписав лист від імені керівника."
+    ],
+    [
+     "An invention must be non-obvious.",
+     "Винахід має бути неочевидним."
+    ]
+   ],
+   "exercises": [
+    {
+     "instruction": "Поставте слово або вислів з таблиці в потрібній формі.",
+     "items": [
+      {
+       "q": "The barrister explained the case to the ___.",
+       "a": "lay client"
+      },
+      {
+       "q": "Who owns the ___ to the song?",
+       "a": "IP rights"
+      },
+      {
+       "q": "Every speech in Parliament is printed in ___.",
+       "a": "Hansard"
+      },
+      {
+       "q": "We ___ of the shop for ten years.",
+       "a": "took the lease"
+      },
+      {
+       "q": "Tax law is her ___.",
+       "a": "specialism"
+      },
+      {
+       "q": "New rules ___ the use of drones.",
+       "a": "regulate"
+      }
+     ]
+    },
+    {
+     "instruction": "Перекладіть англійською.",
+     "items": [
+      {
+       "q": "можливий позов",
+       "a": "potential claim"
+      },
+      {
+       "q": "шлях для великих справ (Англія)",
+       "a": "multi-track"
+      },
+      {
+       "q": "від імені (p.p. при підписі)",
+       "a": "per pro"
+      },
+      {
+       "q": "узяти в довгу оренду",
+       "a": "to take the lease"
+      },
+      {
+       "q": "впорядковувати законом",
+       "a": "to regulate"
+      }
+     ]
+    }
+   ],
+   "picture": {
+    "type": "steps",
+    "items": [
+     {
+      "text": "small claims track",
+      "note": "дрібні"
+     },
+     {
+      "text": "fast track",
+      "note": "середні"
+     },
+     {
+      "text": "multi-track",
+      "note": "великі, складні"
+     }
+    ],
+    "caption": "Шляхи позову в Англії."
+   },
+   "more": [
+    {
+     "title": "P.p.",
+     "paragraphs": [
+      "P.p. перед підписом: підписав хтось інший від імені автора листа."
+     ]
+    },
+    {
+     "title": "Specialism, specialty",
+     "paragraphs": [
+      "Specialism: британське. Американці кажуть specialty."
+     ]
+    }
+   ],
+   "mistakes": [
+    [
+     "as it's specified by the contract in",
+     "as specified in the contract",
+     "Specified in."
+    ],
+    [
+     "She received the degree of law.",
+     "She obtained a degree in law.",
+     "A degree in."
     ]
    ]
   }
