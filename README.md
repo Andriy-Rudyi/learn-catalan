@@ -1127,10 +1127,11 @@ look (same templates' markup and CSS classes, the same word panel,
   `flask langsites icons package/icons/outline apple bread`. A translation
   (`ca`, `es`... block) brings its own three; those of another language are not
   shown in it.
-  French grammar goes from A1 to B2: 411 lessons, one topic to a lesson, in
+  French grammar goes from A1 to B2: 415 lessons, one topic to a lesson, in
   Ukrainian, Catalan and Spanish, each with examples and
   exercises, the same in every language but for their instructions. The same
-  rule holds: only the choice of topics was checked against published grammars.
+  rule holds: only the topics and the rules were checked against published
+  grammars, the texts and examples are our own.
   All of them (`FRENCH_IN_DETAIL` in the tests) and the 12 phonetics lessons
   are explained in detail in all three languages, with a picture, a short
   dialogue, the usual mistakes and three or four exercises.
