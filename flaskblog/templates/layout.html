@@ -281,8 +281,12 @@
                    href="{{ url_for('vocabulary.dictionary') }}">{{ icon('dictionary') }}<span>{{ _('Словник') }}</span></a></li>
             <li><a class="lc-menu-link{% if endpoint == 'main.conjugator' %} active{% endif %}"
                    href="{{ url_for('main.conjugator') }}">{{ icon('conjugator') }}<span>{{ _('Дієвідміна') }}</span></a></li>
-            <li><a class="lc-menu-link{% if section == 'phonetics' %} active{% endif %}"
+            <li><a class="lc-menu-link{% if section == 'phonetics' and endpoint != 'phonetics.tongue_twisters' %} active{% endif %}"
                    href="{{ url_for('phonetics.index') }}">{{ icon('phonetics') }}<span>{{ _('Фонетика') }}</span></a></li>
+            {% if feature('tongue_twisters') %}
+            <li><a class="lc-menu-link{% if endpoint == 'phonetics.tongue_twisters' %} active{% endif %}"
+                   href="{{ url_for('phonetics.tongue_twisters') }}">{{ icon('tongue-twisters') }}<span>{{ _('Скоромовки') }}</span><span class="beta-badge">Beta</span></a></li>
+            {% endif %}
             {% if feature('course_c1') %}
             <li><a class="lc-menu-link{% if endpoint and endpoint.startswith('course.') %} active{% endif %}"
                    href="{{ url_for('course.index') }}">{{ icon('course') }}<span>{{ _('Курс C1/C2') }}</span><span class="beta-badge">Beta</span></a></li>

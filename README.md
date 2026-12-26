@@ -27,6 +27,8 @@ A Flask-based blog platform for learning and teaching the Catalan language.
 - **Pronunciation trainer** at `/phonetics/trainer`: self-checking rounds for
   every lesson, with an on-screen IPA keyboard. See
   [Pronunciation trainer](#pronunciation-trainer)
+- **Tongue twisters** at `/tongue-twisters`: one sound each, read aloud slowly
+  and at normal speed. See [Tongue twisters](#tongue-twisters)
 - Database-driven content management
 - Chronological and category-based post navigation
 - **Three interface languages: English (the default), Ukrainian and French**
@@ -824,6 +826,29 @@ tasks of each phonetics lesson with a `slug`, with the transcriptions and
 the meanings in every interface language (`flaskblog/langsites/trainer.py`).
 The page and its links follow `PHONETICS_TRAINER` too.
 
+## Tongue twisters
+
+`/tongue-twisters` has Catalan tongue twisters (embarbussaments), each for
+one sound, with a translation in the interface language (none in Catalan), a
+level and two 🔊 buttons: slow and normal speed, the device's own Catalan
+voice as everywhere (`data-rate` in `static/speak.js`). Each links to the
+pronunciation lesson of its sound, and the lesson lists its twisters at the
+bottom.
+
+"Запиши себе й порівняй" (`static/record-compare.js`) records the learner and
+shows the recording next to the sample. It is on this page and beside every
+example of the phonetics lessons of the language sections (`/english/phonetics/2`
+and so on). The recorder (`static/recorder.js`) is the one of the C1 monologue
+trainer; recordings stay in the browser. A button is hidden where the browser
+cannot record.
+
+The twisters live in `flaskblog/phonetics/data/tongue_twisters.json` (fields in
+`flaskblog/phonetics/twisters.py`). `"origin"` is `folk` for traditional ones,
+shown as such, or `site` for those written for this site; nothing is copied
+from books or other sites. `TONGUE_TWISTERS=False`, or the switch
+`tongue_twisters`, removes the page, its menu item, the links and the
+sitemap entry; by default it is on only on the test site.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -1305,6 +1330,7 @@ READER=True                  # set to False to take away the /text page (default
 READING=True                 # set to False to take away the /reading section (it does not need READER)
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
+TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
@@ -1361,8 +1387,8 @@ authors who died before 7 December 1987, 95 after publication in the United
 States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
-**Beta parts.** The translator, the /text page, the C1/C2 course and the
-sections of the other languages are still being tried out: without their
+**Beta parts.** The translator, the /text page, the C1/C2 course, the
+tongue twisters and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1371,7 +1397,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a

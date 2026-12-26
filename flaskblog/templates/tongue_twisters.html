@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block meta_description %}{{ _('Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.') }}{% endblock %}
+{% block content %}
+<div class="grammar phonetics">
+  <h1>{{ _('Скоромовки') }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
+  <p class="text-muted">
+    {{ _('Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.') }}
+    {{ _('Озвучення використовує каталонський голос вашого браузера або телефона.') }}
+    {% if feature('faq') %}
+      <a href="{{ url_for('main.faq', _anchor='sound') }}">{{ _('Не чути звуку?') }}</a>
+    {% endif %}
+    {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}
+  </p>
+
+  {% for item in twisters %}
+    {% set lesson = lessons[item.lesson] %}
+    <article class="content-section twister" id="{{ item.slug }}">
+      <div class="d-flex flex-wrap align-items-center gap-2 small mb-2">
+        <strong lang="ca">{{ item.spelling }}</strong>
+        <span class="ipa">[{{ item.ipa }}]</span>
+        <span class="badge bg-body-secondary text-body-secondary">{{ _(levels[item.level]) }}</span>
+        <span class="text-muted">{{ _('народна') if item.origin == 'folk' else _('написана для сайту') }}</span>
+      </div>
+      <p class="twister-text mb-1" lang="ca">{{ item.text }}</p>
+      {% if item[locale] %}<p class="text-muted mb-2">{{ item[locale] }}</p>{% endif %}
+      <div class="d-flex flex-wrap align-items-center gap-2 record-row">
+        <button class="btn-speak btn-speak-text" type="button" data-say="{{ item.text }}" data-rate="{{ slow }}">🐢 {{ _('Повільно') }}</button>
+        <button class="btn-speak btn-speak-text" type="button" data-say="{{ item.text }}" data-rate="{{ normal }}">🔊 {{ _('Звичайний темп') }}</button>
+        <button class="btn-record btn-speak-text" type="button" data-say="{{ item.text }}"
+                aria-label="{{ _('Запиши себе й порівняй') }}: {{ item.text }}"><span class="btn-record-icon">🎙</span> <span class="btn-record-label">{{ _('Запиши себе й порівняй') }}</span></button>
+        <span class="small">{{ _('Урок:') }} <a href="{{ url_for('phonetics.lesson', slug=lesson.slug) }}">{{ lesson.title }}</a></span>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% endblock content %}
+{% block scripts %}
+{% include "partials/record_compare.html" %}
+{% endblock %}

@@ -160,6 +160,11 @@ class Config:
     # and its links away.
     PHONETICS_TRAINER = os.getenv('PHONETICS_TRAINER', 'True') == 'True'
 
+    # /tongue-twisters: Catalan tongue twisters, one sound each
+    # (flaskblog/phonetics/twisters.py). TONGUE_TWISTERS=False takes the page,
+    # its menu item and the links from the pronunciation lessons away.
+    TONGUE_TWISTERS = os.getenv('TONGUE_TWISTERS', BETA_DEFAULT) == 'True'
+
     # Cards for the words of "My dictionary" (flaskblog/vocabulary/review.py).
     # WORD_REVIEW=False takes the pages and the button away.
     WORD_REVIEW = os.getenv('WORD_REVIEW', BETA_DEFAULT) == 'True'
@@ -231,6 +236,7 @@ class TestConfig(Config):
     READING = True
     TRANSLATOR = True
     PHONETICS_TRAINER = True
+    TONGUE_TWISTERS = True
     WORD_REVIEW = True
     ADMIN_PANEL = True
     COURSE_C1 = True
