@@ -3,8 +3,9 @@
 {% block body %}
 <h1 class="h3 mt-3">Список книжок</h1>
 <p class="text-muted">
-  Книжки зі шкільних списків, які плануємо для читання. Тут лише назви, самих
-  текстів ще немає. Сторінку бачать тільки адміни на тестовому сайті.
+  Книжки зі шкільних списків, які плануємо для читання. Спершу беремо
+  оригінали, а вже потім переклади або перекладаємо самі. «Текст ↗» веде до
+  знайденого оригіналу. Сторінку бачать тільки адміни на тестовому сайті.
   Попередження рахується з року смерті автора і року видання й зникає саме,
   коли права скінчаться. «Пропозиція» означає, що у списку був лише автор, а
   твір запропонував Claude.
@@ -13,16 +14,19 @@
 <h2 class="h5 mt-4">{{ label }} ({{ items|length }})</h2>
 <table class="table table-striped book-table">
   <thead>
-    <tr><th>Назва</th><th>Автор</th><th>Клас</th><th>Авторські права</th></tr>
+    <tr><th>Назва</th><th>Автор</th><th>Клас</th><th>Мова оригіналу</th><th>Авторські права</th></tr>
   </thead>
   <tbody>
   {% for item in items %}
     <tr>
       <td><strong>{{ item.book.title }}</strong>
         {% if item.book.proposed %}<span class="badge badge-secondary">пропозиція</span>{% endif %}
-        {% if item.book.original %}<div class="small text-muted" lang="en">{{ item.book.original }}</div>{% endif %}</td>
+        {% if item.book.original %}<div class="small text-muted" lang="en">{{ item.book.original }}</div>{% endif %}
+        {% if item.book.read %}<div class="small"><a href="{{ url_for('langsites.work_page', slug='english', work_slug=item.book.read) }}">Вже на сайті</a></div>{% endif %}</td>
       <td>{{ item.book.author }}</td>
       <td class="text-nowrap">{{ item.book.grade }}</td>
+      <td>{% if item.book.language %}{{ item.book.language }}
+          {% for link in item.book.texts %}<a class="small text-nowrap" href="{{ link }}" target="_blank" rel="noopener noreferrer">текст{% if item.book.texts|length > 1 %} {{ loop.index }}{% endif %} ↗</a>{{ ' ' }}{% endfor %}{% endif %}</td>
       <td>
         {% if state == 'free' %}<span class="book-state free">вільна</span>
         {% else %}<span class="book-state {{ state }}">⚠ {{ 'Публікувати ще не скрізь можна' if state == 'partly' else 'Публікувати ще не можна' }}</span>
