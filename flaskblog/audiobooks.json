@@ -412,6 +412,68 @@
    ]
   },
   "en": {
+   "alice-in-wonderland": [
+    {
+     "file": "en-alice-in-wonderland-01.mp3",
+     "seconds": 656,
+     "bytes": 3281110
+    },
+    {
+     "file": "en-alice-in-wonderland-02.mp3",
+     "seconds": 684,
+     "bytes": 3420604
+    },
+    {
+     "file": "en-alice-in-wonderland-03.mp3",
+     "seconds": 595,
+     "bytes": 2976000
+    },
+    {
+     "file": "en-alice-in-wonderland-04.mp3",
+     "seconds": 841,
+     "bytes": 4205322
+    },
+    {
+     "file": "en-alice-in-wonderland-05.mp3",
+     "seconds": 755,
+     "bytes": 3777045
+    },
+    {
+     "file": "en-alice-in-wonderland-06.mp3",
+     "seconds": 873,
+     "bytes": 4367412
+    },
+    {
+     "file": "en-alice-in-wonderland-07.mp3",
+     "seconds": 806,
+     "bytes": 4030694
+    },
+    {
+     "file": "en-alice-in-wonderland-08.mp3",
+     "seconds": 852,
+     "bytes": 4259265
+    },
+    {
+     "file": "en-alice-in-wonderland-09.mp3",
+     "seconds": 813,
+     "bytes": 4064784
+    },
+    {
+     "file": "en-alice-in-wonderland-10.mp3",
+     "seconds": 727,
+     "bytes": 3637290
+    },
+    {
+     "file": "en-alice-in-wonderland-11.mp3",
+     "seconds": 660,
+     "bytes": 3299526
+    },
+    {
+     "file": "en-alice-in-wonderland-12.mp3",
+     "seconds": 726,
+     "bytes": 3628016
+    }
+   ],
    "first-stories": [
     {
      "file": "en-first-stories-01.mp3",
@@ -751,6 +813,27 @@
      "file": "en-othello-15.mp3",
      "seconds": 1370,
      "bytes": 6852300
+    }
+   ],
+   "rikki-tikki-tavi": [
+    {
+     "file": "en-rikki-tikki-tavi-01.mp3",
+     "seconds": 2013,
+     "bytes": 10064065
+    }
+   ],
+   "the-gift-of-the-magi": [
+    {
+     "file": "en-the-gift-of-the-magi-01.mp3",
+     "seconds": 709,
+     "bytes": 3545077
+    }
+   ],
+   "the-last-leaf": [
+    {
+     "file": "en-the-last-leaf-01.mp3",
+     "seconds": 830,
+     "bytes": 4150988
     }
    ],
    "winnie-the-pooh": [
