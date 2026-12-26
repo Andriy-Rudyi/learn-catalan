@@ -9,7 +9,9 @@
                   "exercises": [{"instruction": "...",
                                  "items": [{"q": "a sentence with ___", "a": "the answer"}]}],
                   "picture": {...},
-                  "more": [{"title": "...", "paragraphs": ["..."], "table": {...}, "examples": [...]}],
+                  "more": [{"title": "...", "paragraphs": ["..."], "table": {...}, "examples": [...],
+                            "text": ["..."], "listen": [{"title": "...", "lines": [["Anna", "..."]]}],
+                            "picture": {...}}],
                   "mistakes": [["the wrong sentence", "the right one", "why"]]}],
      "vocabulary": [... the same, words by topic; not every section has it ...],
      "phonetics": [... the same ...],
@@ -23,7 +25,11 @@ colours (``templates/partials/lesson_picture.html``), so that the pictures of
 every lesson look alike, on both themes. ``PICTURES`` lists the kinds and the
 fields of their items; ``text``, ``title`` and ``items`` are in the language
 being learnt, ``note`` and the roles of a scheme in the explaining one, and a
-picture may have a ``caption``. Icons are named in ``data/icons.json``
+picture may have a ``caption``. A part of ``more`` can also have a ``text`` to
+read in the language being learnt, a picture of its own and recordings to
+``listen`` to: lines of a speaker and words (no name: one voice), read by the
+browser, the words hidden until asked for.
+``"numbered": true`` in an exercise: its questions bring their own numbers. Icons are named in ``data/icons.json``
 (``flask langsites icons`` adds more).
 
 ``explained_in`` is the language the explanations are written in:

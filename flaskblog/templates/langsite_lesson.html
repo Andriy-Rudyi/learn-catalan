@@ -40,6 +40,23 @@
     </table>
     {% endif %}
 {% endmacro %}
+{#- Something to hear before it is read: the words are under a fold. The turns
+    of a dialogue go to speak.js on lines of their own (two voices). -#}
+{% macro lesson_listen(recordings) %}
+    {% for recording in recordings or () %}
+      {%- set turns = recording.lines %}
+      <div class="lesson-listen">
+        <button class="btn-speak btn-speak-text" type="button" data-lang="{{ say_lang }}"
+                data-say="{{ turns|map(attribute=1)|join('\n') }}"{% if turns[0][0] %} data-dialogue="yes"{% endif %}>🔊 {{ _('Прослухати') }}{% if recording.title %}: <span lang="{{ lang_site.code }}">{{ recording.title }}</span>{% endif %}</button>
+        <details>
+          <summary>{{ _('Показати текст') }}</summary>
+          <div lang="{{ lang_site.code }}">
+            {% for speaker, words in turns %}<p>{% if speaker %}<strong>{{ speaker }}:</strong> {% endif %}{{ words }}</p>{% endfor %}
+          </div>
+        </details>
+      </div>
+    {% endfor %}
+{% endmacro %}
 {% block content %}
 {% include "partials/langsite_header.html" %}
 <div class="grammar-unit">
@@ -64,6 +81,11 @@
     <div class="content-section explanation lesson-part" lang="{{ explained_in }}">
       <h2>{{ part.title }}</h2>
       {% for paragraph in part.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
+      {% if part.text %}
+        <div class="lesson-text" lang="{{ lang_site.code }}">{% for paragraph in part.text %}<p>{{ paragraph }}</p>{% endfor %}</div>
+      {% endif %}
+      {% if part.picture %}{% with item = part %}{% include "partials/lesson_picture.html" %}{% endwith %}{% endif %}
+      {{ lesson_listen(part.listen) }}
       {{ lesson_table(part.table) }}
       {{ lesson_examples(part.examples) }}
     </div>
