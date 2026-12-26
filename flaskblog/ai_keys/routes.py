@@ -12,10 +12,11 @@ from collections import defaultdict, deque
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
-from flaskblog import db
+from flaskblog import db, sites
 from flaskblog.ai_keys import providers
 from flaskblog.i18n import gettext as _
 from flaskblog.models import UserAIKey
+from flaskblog.permissions import is_admin
 from flaskblog.vocabulary.forms import ActionForm
 
 ai_keys = Blueprint('ai_keys', __name__)
@@ -40,6 +41,19 @@ def _next_url():
     if target.startswith('/') and not target.startswith('//') and '\\' not in target:
         return target
     return ''
+
+
+def _section_context(back):
+    """The header of the language section the visitor came from (the page
+    is the same for every language), or none: the main site's."""
+    first = back.split('/')[1] if back.startswith('/') else ''
+    if not any(section.slug == first for section in sites.SECTIONS):
+        return {}
+    site = sites.BY_SLUG[first]
+    if not sites.shown(site) and not is_admin():
+        return {}
+    from flaskblog.langsites.routes import _common
+    return _common(site)
 
 
 def problem_text(reason, key):
@@ -114,7 +128,7 @@ def settings():
     keys = UserAIKey.query.filter_by(user_id=current_user.id).order_by(UserAIKey.id).all()
     return render_template('ai_keys.html', title=_('Мої ключі ШІ'), form=form, keys=keys,
                            providers=providers.PROVIDERS, draft=draft, back=back,
-                           problem_text=problem_text)
+                           problem_text=problem_text, **_section_context(back))
 
 
 @ai_keys.route('/account/ai-keys/<int:key_id>/delete', methods=['POST'])
@@ -125,10 +139,11 @@ def delete(key_id):
         abort(404)
     if key.user_id != current_user.id:
         abort(403)
+    settings_url = url_for('ai_keys.settings', next=_next_url() or None)
     if not ActionForm().validate_on_submit():
         flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
-        return redirect(url_for('ai_keys.settings'))
+        return redirect(settings_url)
     db.session.delete(key)
     db.session.commit()
     flash(_('Ключ вилучено.'), 'success')
-    return redirect(url_for('ai_keys.settings'))
+    return redirect(settings_url)

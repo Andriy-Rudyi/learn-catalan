@@ -183,6 +183,23 @@ class KeySettingsTests(AppTestCase):
         response, _checked = self._add(next='//evil.example/x')
         self.assertTrue(response.headers['Location'].endswith('/account/ai-keys'))
 
+    def test_the_header_of_the_section_the_visitor_came_from(self):
+        # The page is one for every language: from the German section it has German's header.
+        page = self.client.get('/account/ai-keys?next=/german/my-notes/photo').get_data(as_text=True)
+        self.assertIn('lc-logo-lang', page)
+        self.assertIn('Deutsch', page.split('lc-logo-lang', 1)[1][:80])
+        self.assertIn('action="/german/', page)  # the section's own search
+        # From the main site, or from nowhere: the main site's header.
+        for url in ('/account/ai-keys', '/account/ai-keys?next=/reading/martin-eden/1',
+                    '/account/ai-keys?next=/nowhere/x'):
+            self.assertNotIn('lc-logo-lang', self.client.get(url).get_data(as_text=True), url)
+        # After deleting a key the page keeps the section.
+        self._add()
+        key = UserAIKey.query.one()
+        response = self.client.post('/account/ai-keys/{}/delete'.format(key.id),
+                                    data={'next': '/german/my-notes/photo'})
+        self.assertIn('next=/german/my-notes/photo', response.headers['Location'].replace('%2F', '/'))
+
     def test_delete_own_key_only(self):
         self._add()
         key = UserAIKey.query.one()

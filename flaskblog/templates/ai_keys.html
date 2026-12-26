@@ -24,6 +24,7 @@
         <form method="POST" action="{{ url_for('ai_keys.delete', key_id=key.id) }}"
               onsubmit='return confirm({{ _('Вилучити цей ключ?') | tojson }});'>
           {{ form.hidden_tag() }}
+          {% if back %}<input type="hidden" name="next" value="{{ back }}">{% endif %}
           <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
         </form>
       </li>
