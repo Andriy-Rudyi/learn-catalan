@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 
 from flask import (Blueprint, Response, abort, flash, jsonify, redirect, render_template, request,
-                   url_for)
+                   session, url_for)
 from flask_login import current_user, login_required
 from flask_sqlalchemy.pagination import Pagination
 
@@ -76,6 +76,44 @@ def inject_sections():
                           'hidden': not sites.shown(site)})
         return items
     return {'language_sections': visible, 'learning_languages': learning}
+
+
+# Pages that belong to no language (the account, its AI keys, logging in):
+# they wear the header of the section the visitor was last in.
+_NEUTRAL = ('users.', 'ai_keys.')
+_SECTION_SLUGS = {site.slug for site in sites.SECTIONS}
+
+
+@langsites.after_app_request
+def remember_section(response):
+    """Note the section of every page seen (none on the main site's), so
+    that the account pages can follow it. Only whole pages count: the
+    requests a page's own scripts make leave it as it is."""
+    endpoint = request.endpoint or ''
+    if (request.method != 'GET' or response.status_code != 200 or response.mimetype != 'text/html'
+            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'static')):
+        return response
+    slug = (request.view_args or {}).get('slug')
+    if slug in _SECTION_SLUGS:
+        if session.get('section') != slug:
+            session['section'] = slug
+    elif 'section' in session:
+        session.pop('section')
+    return response
+
+
+@langsites.app_context_processor
+def account_pages_in_section():
+    """The header of the visitor's section on the pages of no language."""
+    if not (request.endpoint or '').startswith(_NEUTRAL):
+        return {}
+    slug = session.get('section')
+    if slug not in _SECTION_SLUGS:
+        return {}
+    site = sites.BY_SLUG[slug]
+    if not sites.shown(site) and not is_admin():
+        return {}
+    return _common(site)
 
 
 def _section(slug):
