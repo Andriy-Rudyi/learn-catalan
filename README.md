@@ -1335,6 +1335,15 @@ put anything copied from a book into it. Its lesson numbers are the places of
 the lessons in the French grammar: a lesson added in the middle moves them
 (`test_shelf_books.py` notices).
 
+**The list of books** (`/admin/books/`, `flaskblog/admin/books_view.py`): the
+titles planned for /reading, from the owner's school reading lists, without
+any text; only on the test site and only for editors. A book still under
+copyright has a warning, worked out from the author's death and the year of
+publication in `book_list.json` (70 years in most of Europe, 80 in Spain for
+authors who died before 7 December 1987, 95 after publication in the United
+States), so it goes by itself when the book becomes free. Russian literature
+is not added.
+
 **Beta parts.** The translator, the /text page, the C1/C2 course and the
 sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the

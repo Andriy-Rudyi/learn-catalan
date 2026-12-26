@@ -48,5 +48,7 @@ def init_admin(app):
         # Never on the main site, whatever ADMIN_PANEL says.
         from flaskblog.admin.shelf_view import ShelfView
         admin.add_view(ShelfView(name='Закрита полиця', endpoint='shelf', url='shelf'))
+        from flaskblog.admin.books_view import BooksView
+        admin.add_view(BooksView(name='Список книжок', endpoint='books', url='books'))
     admin.init_app(app)
     return admin
