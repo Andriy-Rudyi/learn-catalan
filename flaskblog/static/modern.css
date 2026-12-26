@@ -126,6 +126,7 @@ html[data-design="modern"] .lc-logo:hover {
 
 html[data-design="modern"] .lc-logo-lang {
   margin-left: 0;
+  padding-left: 10px;
 }
 
 html[data-design="modern"] .lc-logo::before {
