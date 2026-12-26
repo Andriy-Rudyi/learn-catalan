@@ -124,6 +124,10 @@ html[data-design="modern"] .lc-logo:hover {
   gap: 10px;
 }
 
+html[data-design="modern"] .lc-logo-lang {
+  margin-left: 0;
+}
+
 html[data-design="modern"] .lc-logo::before {
   content: "LC";
   display: inline-flex;
@@ -1038,5 +1042,26 @@ html[data-design="modern"] .lc-menu-heading {
     min-width: 0;
     height: 36px;
     padding: 0 10px;
+  }
+}
+
+/* ---------- The word panel of the reader: told apart from the text ---------- */
+/* It has the text's colours, so without a line and a shadow it is lost. */
+html[data-design="modern"] .reader-panel {
+  border-top: 3px solid var(--brand);
+}
+
+@media (max-width: 991.98px) {
+  html[data-design="modern"] .reader-panel {
+    border: 1px solid var(--border-soft);
+    border-top: 3px solid var(--brand);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 36px rgba(15, 30, 50, .32);
+  }
+
+  html[data-design="modern"][data-bs-theme="dark"] .reader-panel {
+    background: var(--menu-hover);
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, .7);
   }
 }
