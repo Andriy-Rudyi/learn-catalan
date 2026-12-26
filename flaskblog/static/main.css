@@ -1506,11 +1506,24 @@ button.course-chip:hover {
   white-space: nowrap;
 }
 
-/* The language of a section, after the site's name: lighter, no dot between. */
+/* The language of a section, after the site's name: lighter, after a thin line. */
 .lc-logo-lang {
-  margin-left: .35rem;
+  margin-left: .6rem;
+  padding-left: .6rem;
+  border-left: 1px solid var(--muted-text);
   font-weight: 500;
   color: var(--muted-text);
+}
+
+/* A thin upright line between links of a row, in place of a dot. */
+.nav-divider {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin: 0 .6rem;
+  vertical-align: -.15em;
+  background: var(--muted-text);
+  opacity: .6;
 }
 
 .lc-logo:hover {
