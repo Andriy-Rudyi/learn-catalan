@@ -48,6 +48,34 @@ class StoryCollectionsTests(AppTestCase):
         self.assertEqual('Capítol I', works.chapter_label(martin['chapters'][0]))
 
 
+class SchoolReadingTests(AppTestCase):
+    """English originals from the school reading lists."""
+
+    WORKS = {'alice-in-wonderland': (12, 26000, 'Alice was beginning to get very tired', 'happy summer days.'),
+             'the-gift-of-the-magi': (1, 2000, 'One dollar and eighty-seven cents.', 'They are the magi.'),
+             'the-last-leaf': (1, 2300, 'In a little district west of Washington', 'the last leaf fell."'),
+             'rikki-tikki-tavi': (1, 5800, 'At the hole where he went in / Red-Eye', 'the song is lost.)')}
+
+    def test_whole_and_clean(self):
+        for slug, (parts, words, start, end) in self.WORKS.items():
+            work = reading.work('en', slug)
+            self.assertEqual(parts, len(work['parts']), slug)
+            self.assertGreater(work['words'], words, slug)
+            paragraphs = [text for number in range(1, parts + 1) for text in reading.part(work, number)['paragraphs']]
+            self.assertTrue(paragraphs[0].startswith(start), slug)
+            self.assertTrue(paragraphs[-1].endswith(end), slug)
+            self.assertNotRegex(' '.join(paragraphs), r'[_*\[\]“”‘’]|--|Gutenberg|Illustration')
+
+    def test_pages(self):
+        library = self.client.get('/english/reading').get_data(as_text=True)
+        for slug, (parts, _words, _start, _end) in self.WORKS.items():
+            self.assertIn('/english/reading/' + slug, library)
+            self.assertEqual(200, self.client.get('/english/reading/{}/{}'.format(slug, parts)).status_code)
+            self.assertEqual(404, self.client.get('/english/reading/{}/{}'.format(slug, parts + 1)).status_code)
+        contents = self.client.get('/english/reading/alice-in-wonderland').get_data(as_text=True)
+        self.assertIn('VII. A Mad Tea-Party', contents)
+
+
 class PoohTests(AppTestCase):
 
     def test_the_original_and_the_retellings(self):

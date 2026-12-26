@@ -236,7 +236,7 @@ class SectionTests(AppTestCase):
 
     #: How many French grammar lessons, from the first one, are explained in
     #: detail: all of A1 to B2.
-    FRENCH_IN_DETAIL = 415
+    FRENCH_IN_DETAIL = 439
 
     def test_french_lessons_in_detail(self):
         """The detailed French lessons have their picture, further parts and
