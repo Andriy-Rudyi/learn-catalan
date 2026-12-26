@@ -655,6 +655,12 @@ here: the text is the author's).
   written afresh in each language rather than translated word for word,
   are in the English, French and German sections (*First Stories*,
   *Premières histoires*, *Erste Geschichten*).
+- Works for school reading in the English section, originals from Project
+  Gutenberg: *Alice's Adventures in Wonderland* (#11, twelve chapters),
+  O. Henry's *The Gift of the Magi* (#7256) and *The Last Leaf* (from #3707),
+  Kipling's *Rikki-Tikki-Tavi* (from #236). A poem is one paragraph, its lines
+  joined with " / "; the lines of later editions that #11 gives in brackets
+  are left out.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -1337,8 +1343,9 @@ the lessons in the French grammar: a lesson added in the middle moves them
 (`test_shelf_books.py` notices).
 
 **The list of books** (`/admin/books/`, `flaskblog/admin/books_view.py`): the
-titles planned for /reading, from the owner's school reading lists, without
-any text; only on the test site and only for editors. A book still under
+books planned for /reading, from the owner's school reading lists, with the
+language of the original and links to the texts found (originals are taken
+before translations); only on the test site and only for editors. A book still under
 copyright has a warning, worked out from the author's death and the year of
 publication in `book_list.json` (70 years in most of Europe, 80 in Spain for
 authors who died before 7 December 1987, 95 after publication in the United

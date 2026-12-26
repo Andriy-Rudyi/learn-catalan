@@ -5,6 +5,7 @@ the test site only and for the editors only, with copyright warnings."""
 import unittest
 
 from flaskblog.admin import books_view
+from flaskblog.langsites import reading
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.tests.test_shelf import ShelfCase
 
@@ -27,6 +28,7 @@ class BooksPageTests(ShelfCase):
         alice = page.split('<strong>Аліса в Країні Чудес</strong>')[1].split('</tr>')[0]
         self.assertIn('вільна', alice)
         self.assertNotIn('⚠', alice)
+        self.assertIn('href="/english/reading/alice-in-wonderland"', alice)
         self.assertIn('/admin/books/', self.client.get('/admin/').get_data(as_text=True))
 
 
@@ -58,9 +60,14 @@ class CopyrightTests(unittest.TestCase):
         self.assertEqual(len(titles), len(set(titles)))
         for row in rows:
             book = row.book
+            if row.state == 'free':
+                self.assertIn('language', book, book['title'])
+            if 'read' in book:
+                self.assertEqual('free', row.state)
+                self.assertIsNotNone(reading.work('en', book['read']), book['title'])
             self.assertLessEqual({'title', 'original', 'author', 'grade'}, set(book))
             self.assertLessEqual(set(book), {'title', 'original', 'author', 'grade', 'died', 'published',
-                                             'living', 'proposed', 'note'}, book['title'])
+                                             'living', 'proposed', 'note', 'language', 'texts', 'read'}, book['title'])
             if book.get('published', 0) >= 1900:
                 self.assertTrue(book.get('died') or book.get('living'), book['title'])
 

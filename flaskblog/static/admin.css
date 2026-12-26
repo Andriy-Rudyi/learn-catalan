@@ -59,7 +59,7 @@ html[data-theme="dark"] .feature-state.off { color: #f08a82; }
 .feature-actions form { display: inline; }
 
 /* /admin/books/ */
-.book-table td:first-child { width: 38%; }
+.book-table td:first-child { width: 30%; }
 .book-state { font-weight: 600; }
 .book-state.free { color: #2a7f62; }
 .book-state.partly { color: #96650a; }
