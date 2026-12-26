@@ -119,6 +119,20 @@
     </div>
   {% endif %}
 
+  {% if twisters %}
+    <div class="content-section mt-3" id="tongue-twisters">
+      <h4 class="grammar-heading mt-0">{{ _('Скоромовки до цього уроку') }}</h4>
+      <ul class="list-unstyled mb-0">
+        {% for item in twisters %}
+          <li class="mb-1">
+            <span class="ipa small">[{{ item.ipa }}]</span>
+            <a href="{{ url_for('phonetics.tongue_twisters', _anchor=item.slug) }}" lang="ca">{{ item.text }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
   <nav class="d-flex justify-content-between gap-2 mt-4">
     {% if previous %}
       <a class="btn btn-outline-link" href="{{ url_for('phonetics.lesson', slug=previous.slug) }}">

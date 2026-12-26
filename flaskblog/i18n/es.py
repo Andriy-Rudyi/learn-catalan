@@ -1059,4 +1059,17 @@ MESSAGES = {
     'умовами користування': 'condiciones de uso',
     'політикою приватності': 'política de privacidad',
     'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'Al entrar por primera vez con Google o Telegram creas una cuenta y aceptas las {terms} y la {privacy}.',
+    # Tongue twisters
+    'Скоромовки': 'Trabalenguas',
+    'Скоромовки до цього уроку': 'Trabalenguas de esta lección',
+    'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Trabalenguas en catalán con traducción y audio a dos velocidades: cada uno entrena un solo sonido.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Cada trabalenguas entrena un sonido. Escúchelo despacio, repítalo y luego acelere.',
+    'Повільно': 'Despacio',
+    'Звичайний темп': 'Velocidad normal',
+    'легка': 'fácil',
+    'середня': 'medio',
+    'складна': 'difícil',
+    'народна': 'popular',
+    'написана для сайту': 'escrito para este sitio',
+    'Урок:': 'Lección:',
 }

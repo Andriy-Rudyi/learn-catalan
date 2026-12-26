@@ -34,6 +34,7 @@ FEATURES = (
     Feature('reading', 'READING', 'Читання', 'Книжки й сцени (/reading) і пункт меню.'),
     Feature('course_c1', 'COURSE_C1', 'Курс C1/C2', 'Сторінки курсу (/c1) і пункт меню.'),
     Feature('phonetics_trainer', 'PHONETICS_TRAINER', 'Тренажер вимови', 'Сторінки /phonetics/trainer і /<розділ>/phonetics/trainer (англійська) і посилання на них.'),
+    Feature('tongue_twisters', 'TONGUE_TWISTERS', 'Скоромовки', 'Сторінка /tongue-twisters, пункт меню і посилання з уроків фонетики.'),
     Feature('word_review', 'WORD_REVIEW', 'Картки', 'Повторення слів «Мого словника» картками (/my-dictionary/review і /<розділ>/my-dictionary/review) і кнопка на них.'),
     Feature('faq', 'SHOW_FAQ', 'FAQ', 'Сторінка /faq, пункт меню і посилання на неї.'),
     Feature('senses', 'SENSES', 'Значення слів', 'Кілька значень слова на його сторінці й в API; вимкнено — один переклад.'),

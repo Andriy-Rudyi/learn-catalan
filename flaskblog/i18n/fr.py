@@ -1062,4 +1062,17 @@ MESSAGES = {
     'умовами користування': 'conditions d’utilisation',
     'політикою приватності': 'politique de confidentialité',
     'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'En vous connectant pour la première fois avec Google ou Telegram, vous créez un compte et acceptez les {terms} et la {privacy}.',
+    # Tongue twisters
+    'Скоромовки': 'Virelangues',
+    'Скоромовки до цього уроку': 'Virelangues de cette leçon',
+    'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Virelangues catalans avec traduction et audio à deux vitesses : chacun entraîne un seul son.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Chaque virelangue entraîne un son. Écoutez-le lentement, répétez-le, puis accélérez.',
+    'Повільно': 'Lentement',
+    'Звичайний темп': 'Vitesse normale',
+    'легка': 'facile',
+    'середня': 'moyen',
+    'складна': 'difficile',
+    'народна': 'traditionnel',
+    'написана для сайту': 'écrit pour ce site',
+    'Урок:': 'Leçon :',
 }

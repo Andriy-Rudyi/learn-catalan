@@ -1058,4 +1058,17 @@ MESSAGES = {
     'умовами користування': 'condicions d’ús',
     'політикою приватності': 'política de privacitat',
     'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'En entrar per primer cop amb Google o Telegram crees un compte i acceptes les {terms} i la {privacy}.',
+    # Tongue twisters
+    'Скоромовки': 'Embarbussaments',
+    'Скоромовки до цього уроку': 'Embarbussaments d’aquesta lliçó',
+    'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Embarbussaments catalans amb traducció i àudio a dues velocitats: cadascun entrena un sol so.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Cada embarbussament entrena un so. Escolteu-lo a poc a poc, repetiu-lo i després accelereu.',
+    'Повільно': 'A poc a poc',
+    'Звичайний темп': 'Velocitat normal',
+    'легка': 'fàcil',
+    'середня': 'mitjà',
+    'складна': 'difícil',
+    'народна': 'popular',
+    'написана для сайту': 'escrit per a aquest web',
+    'Урок:': 'Lliçó:',
 }

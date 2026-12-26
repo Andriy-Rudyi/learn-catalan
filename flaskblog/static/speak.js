@@ -1,6 +1,6 @@
 /* "Listen" buttons: <button class="btn-speak" data-say="text">, with
  * data-lang="en" (es, fr, de, uk...) for a word of another language section;
- * Catalan by default.
+ * Catalan by default. data-rate="0.6" reads slower or faster than usual (0.85).
  *
  * Uses the browser's own speech synthesis with a Catalan voice, so nothing is
  * sent to an outside service. Without a Catalan voice on the device we do not
@@ -68,7 +68,7 @@
       var utterance = new SpeechSynthesisUtterance(line);
       if (voice) { utterance.voice = voice; }
       utterance.lang = voice ? voice.lang : lang;
-      utterance.rate = 0.85;
+      utterance.rate = Number(button.getAttribute('data-rate')) || 0.85;
       // The two speakers take turns, one higher, one lower.
       if (button.hasAttribute('data-dialogue')) { utterance.pitch = n % 2 ? 0.75 : 1.2; }
       if (n === lines.length - 1) { utterance.onend = finish; }

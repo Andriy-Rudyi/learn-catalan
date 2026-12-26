@@ -1234,6 +1234,16 @@ a.article-title:hover {
   font-size: 1rem;
 }
 
+/* Tongue twisters: a link to one stops below the pinned header. */
+.twister {
+  scroll-margin-top: 5rem;
+}
+
+.twister-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
 .trainer-cta {
   display: flex;
   flex-wrap: wrap;

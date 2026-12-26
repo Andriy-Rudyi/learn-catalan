@@ -1194,4 +1194,17 @@ MESSAGES = {
     'умовами користування': 'terms of use',
     'політикою приватності': 'privacy policy',
     'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'By logging in with Google or Telegram for the first time you create an account and agree to the {terms} and the {privacy}.',
+    # Tongue twisters
+    'Скоромовки': 'Tongue twisters',
+    'Скоромовки до цього уроку': 'Tongue twisters for this lesson',
+    'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Catalan tongue twisters with a translation and audio at two speeds: each one trains a single sound.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Each tongue twister trains one sound. Listen to it slowly, repeat it, then speed up.',
+    'Повільно': 'Slow',
+    'Звичайний темп': 'Normal speed',
+    'легка': 'easy',
+    'середня': 'medium',
+    'складна': 'hard',
+    'народна': 'traditional',
+    'написана для сайту': 'written for this site',
+    'Урок:': 'Lesson:',
 }
