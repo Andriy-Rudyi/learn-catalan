@@ -1161,7 +1161,7 @@ look (same templates' markup and CSS classes, the same word panel,
   detailed explanations, pictures and usual mistakes, the last three in
   Ukrainian only.
   English also has a part "Лексика" (`"vocabulary"` in content.json):
-  1394 lessons from A1 to C1 (everyday topics, word formation, collocations,
+  1417 lessons from A1 to C1 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English: management,
   finance, medicine, marketing, law, engineering, computers), one
   topic to a lesson, a table of words with listen buttons, examples and
