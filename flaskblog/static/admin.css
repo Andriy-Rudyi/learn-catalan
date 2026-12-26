@@ -58,6 +58,23 @@ html[data-theme="dark"] .feature-state.on { color: #6fd1a8; }
 html[data-theme="dark"] .feature-state.off { color: #f08a82; }
 .feature-actions form { display: inline; }
 
+/* /admin/books/ */
+.book-table td:first-child { width: 38%; }
+.book-state { font-weight: 600; }
+.book-state.free { color: #2a7f62; }
+.book-state.partly { color: #96650a; }
+.book-state.closed { color: #b4433c; }
+@media (max-width: 600px) {
+  .book-table thead { display: none; }
+  .book-table tr, .book-table td, .book-table td:first-child { display: block; width: auto; }
+  .book-table td { border: 0; padding: .15rem .5rem; }
+  .book-table tr { padding: .4rem 0; border-top: 1px solid var(--admin-border); }
+  .book-table td:nth-child(3)::before { content: "Клас "; }
+}
+html[data-theme="dark"] .book-state.free { color: #6fd1a8; }
+html[data-theme="dark"] .book-state.partly { color: #e5b657; }
+html[data-theme="dark"] .book-state.closed { color: #f08a82; }
+
 /* /admin/shelf/ */
 .shelf-upload { max-width: 34rem; margin-bottom: 1.5rem; }
 .shelf-upload label { display: block; }

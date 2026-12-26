@@ -1,0 +1,41 @@
+{% extends 'admin/master.html' %}
+{#- /admin/books/ (flaskblog/admin/books_view.py). -#}
+{% block body %}
+<h1 class="h3 mt-3">Список книжок</h1>
+<p class="text-muted">
+  Книжки зі шкільних списків, які плануємо для читання. Тут лише назви, самих
+  текстів ще немає. Сторінку бачать тільки адміни на тестовому сайті.
+  Попередження рахується з року смерті автора і року видання й зникає саме,
+  коли права скінчаться. «Пропозиція» означає, що у списку був лише автор, а
+  твір запропонував Claude.
+</p>
+{% for state, label, items in groups %}
+<h2 class="h5 mt-4">{{ label }} ({{ items|length }})</h2>
+<table class="table table-striped book-table">
+  <thead>
+    <tr><th>Назва</th><th>Автор</th><th>Клас</th><th>Авторські права</th></tr>
+  </thead>
+  <tbody>
+  {% for item in items %}
+    <tr>
+      <td><strong>{{ item.book.title }}</strong>
+        {% if item.book.proposed %}<span class="badge badge-secondary">пропозиція</span>{% endif %}
+        {% if item.book.original %}<div class="small text-muted" lang="en">{{ item.book.original }}</div>{% endif %}</td>
+      <td>{{ item.book.author }}</td>
+      <td class="text-nowrap">{{ item.book.grade }}</td>
+      <td>
+        {% if state == 'free' %}<span class="book-state free">вільна</span>
+        {% else %}<span class="book-state {{ state }}">⚠ {{ 'Публікувати ще не скрізь можна' if state == 'partly' else 'Публікувати ще не можна' }}</span>
+          <div class="small">
+            {% if item.book.living %}Твір сучасний, права діятимуть ще довго.
+            {% else %}Стане вільною 1 січня: {% for place, start in item.places %}{{ place }} {{ start }}{{ '; ' if not loop.last }}{% endfor %}.{% endif %}
+          </div>
+        {% endif %}
+        {% if item.book.note %}<div class="small text-muted">{{ item.book.note }}</div>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+{% endblock %}
