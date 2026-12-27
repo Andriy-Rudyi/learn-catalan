@@ -31,7 +31,7 @@
           var user = data && JSON.parse(new URLSearchParams(data).get('user') || 'null');
           var code = user && String(user.language_code || '').toLowerCase().split('-')[0];
           if (code && !root.hasAttribute('data-lang-chosen')) {
-            var wanted = {uk: 'uk', ru: 'uk', en: 'en', es: 'es', fr: 'fr', ca: 'es'}[code] || 'en';
+            var wanted = {uk: 'uk', ru: 'uk', en: 'en', es: 'es', fr: 'fr', de: 'de', ca: 'es'}[code] || 'en';
             if (wanted !== root.lang) {
               var query = new URLSearchParams(window.location.search);
               query.set('lang', wanted);
@@ -281,8 +281,12 @@
                    href="{{ url_for('vocabulary.dictionary') }}">{{ icon('dictionary') }}<span>{{ _('Словник') }}</span></a></li>
             <li><a class="lc-menu-link{% if endpoint == 'main.conjugator' %} active{% endif %}"
                    href="{{ url_for('main.conjugator') }}">{{ icon('conjugator') }}<span>{{ _('Дієвідміна') }}</span></a></li>
-            <li><a class="lc-menu-link{% if section == 'phonetics' %} active{% endif %}"
+            <li><a class="lc-menu-link{% if section == 'phonetics' and endpoint != 'phonetics.tongue_twisters' %} active{% endif %}"
                    href="{{ url_for('phonetics.index') }}">{{ icon('phonetics') }}<span>{{ _('Фонетика') }}</span></a></li>
+            {% if feature('tongue_twisters') %}
+            <li><a class="lc-menu-link{% if endpoint == 'phonetics.tongue_twisters' %} active{% endif %}"
+                   href="{{ url_for('phonetics.tongue_twisters') }}">{{ icon('tongue-twisters') }}<span>{{ _('Скоромовки') }}</span><span class="beta-badge">Beta</span></a></li>
+            {% endif %}
             {% if feature('course_c1') %}
             <li><a class="lc-menu-link{% if endpoint and endpoint.startswith('course.') %} active{% endif %}"
                    href="{{ url_for('course.index') }}">{{ icon('course') }}<span>{{ _('Курс C1/C2') }}</span><span class="beta-badge">Beta</span></a></li>
@@ -332,22 +336,37 @@
           {% if config.TEST_SITE %}
           <div class="alert alert-warning py-2 small" role="note">{{ _('Тестова версія сайту: тут перевіряють нове. Дані окремі від основного сайту й можуть зникнути.') }}</div>
           {% endif %}
-          {% with messages = get_flashed_messages(with_categories=true) %}
-              {% if messages %}
-                  {% for category, message in messages %}
-                      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                          {{ message }}
-                          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ _('Закрити') }}"></button>
-                      </div>
-                  {% endfor %}
-              {% endif %}
-          {% endwith %}
           {% block content %}{% endblock %}
         </div>
       </main>
     </div>
 
+    {#- Messages and reminders: small cards in the bottom right corner
+        (static/popups.js closes them, and fetches the reminder to repeat words). #}
+    {%- set reminds = current_user.is_authenticated and feature('word_review')
+        and request.endpoint not in ('vocabulary.review_page', 'langsites.review') %}
+    <div class="popups" id="popups"
+         {%- if reminds %} data-reminder="{{ url_for('vocabulary.review_reminder') }}" data-user="{{ current_user.id }}"{% endif %}>
+      {%- for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="popup popup-{{ category }}" role="{{ 'alert' if category in ('danger', 'error', 'warning') else 'status' }}">
+        <div class="popup-body">{{ message }}</div>
+        <button type="button" class="btn-close" data-popup-close aria-label="{{ _('Закрити') }}"></button>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if reminds %}
+    <template id="popup-reminder">
+      <div class="popup popup-reminder" role="status">
+        <div class="popup-body">
+          <div class="popup-title">{{ _('Час повторити слова') }}</div>
+        </div>
+        <button type="button" class="btn-close" data-popup-close aria-label="{{ _('Закрити') }}"></button>
+      </div>
+    </template>
+    {%- endif %}
+
       <script src="{{ url_for('static', filename='vendor/bootstrap-5.3.3/bootstrap.bundle.min.js') }}"></script>
+      <script src="{{ url_for('static', filename='popups.js') }}"></script>
       <script>
         (function () {
           var root = document.documentElement;

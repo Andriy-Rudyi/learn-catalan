@@ -392,11 +392,92 @@ CA = [
      'lloc.</p>'),
 ]
 
-BY_LANGUAGE = {'uk': UK, 'en': EN, 'es': ES, 'fr': FR, 'ca': CA}
+DE = [
+    ('who', 'Wer für Ihre Daten verantwortlich ist',
+     '<p>Die Website wird von {name} betrieben. Bei allen Fragen zu Ihren Daten schreiben Sie an '
+     '<a href="mailto:{email}">{email}</a>.</p>'),
+    ('what', 'Was wir speichern und wozu',
+     '<ul>'
+     '<li><strong>Konto:</strong> Benutzername, E-Mail-Adresse, Passwort (nur als nicht umkehrbarer '
+     'bcrypt-Hash) und ein Profilbild, falls Sie eines hochgeladen haben. Nötig, damit Sie sich anmelden und '
+     'Ihr Wörterbuch führen können.</li>'
+     '<li><strong>Anmeldung mit Telegram oder Google:</strong> die Nummer Ihres Telegram- oder Google-Kontos, '
+     'der Name und Benutzername, die diese Dienste übermitteln, und die E-Mail-Adresse von Google. Nur, um Sie '
+     'bei der Anmeldung wiederzuerkennen.</li>'
+     '<li><strong>Lernen:</strong> die Wörter in „Mein Wörterbuch“, ihr Wiederholungsplan, Ihre Notizen (Text '
+     'und Wörter). Das sind Ihre Materialien: Nur Sie sehen sie.</li>'
+     '<li><strong>Ihre KI-Schlüssel:</strong> Wenn Sie einen eigenen Schlüssel für einen KI-Dienst hinzugefügt '
+     'haben, speichern wir ihn verschlüsselt und zeigen nur seine letzten Zeichen an.</li>'
+     '<li><strong>Was Sie an die Website senden:</strong> vorgeschlagene Wörter und Übersetzungen, Kommentare. '
+     'Andere können sie sehen.</li>'
+     '<li><strong>Technische Daten:</strong> die IP-Adresse und die Seitenadresse in den Serverprotokollen, die '
+     'Zahl fehlgeschlagener Anmeldeversuche (im Arbeitsspeicher des Servers, für einige Minuten). Nötig für die '
+     'Sicherheit und die Fehlersuche.</li>'
+     '</ul>'
+     '<p>Fotos von Notizen speichern wir nicht: Sie werden an den KI-Dienst gesendet, der Text kommt zurück, '
+     'und das Foto ist weg.</p>'),
+    ('basis', 'Auf welcher Grundlage',
+     '<p>Konto und Lernfunktionen: ein Dienst, den Sie anfordern (Erfüllung eines Vertrags, Art. 6 Abs. 1 '
+     'Buchst. b DSGVO). Sicherheit und Serverprotokolle: unser berechtigtes Interesse am Schutz der Website '
+     '(Art. 6 Abs. 1 Buchst. f). Anmeldung mit Telegram oder Google und das Senden von Text oder Fotos an einen '
+     'KI-Dienst: nur, wenn Sie es selbst tun.</p>'),
+    ('share', 'Wer Daten erhält',
+     '<p>Wir verkaufen keine Daten, zeigen keine Werbung und verwenden keine Werbe- oder Analyse-Tracker. Daten '
+     'verarbeiten nur die Dienste, ohne die die Website nicht funktioniert:</p>'
+     '<ul>'
+     '<li><strong>Render</strong> (der Server der Website) und <strong>Supabase</strong> (die Datenbank): beide '
+     'in Frankfurt, EU.</li>'
+     '<li><strong>Cloudflare</strong> und <strong>GitHub</strong>: liefern die Audiodateien; GitHub bewahrt '
+     'außerdem verschlüsselte nächtliche Kopien der Datenbank auf (90 Tage).</li>'
+     '<li><strong>Google</strong> und <strong>Telegram</strong>: nur, wenn Sie sich damit anmelden oder die '
+     'Website in Telegram öffnen.</li>'
+     '<li><strong>YouTube</strong> (Google): nur, wenn Sie in einer Lektion ein Video abspielen; vorher wird von '
+     'dort nichts geladen.</li>'
+     '<li><strong>Der KI-Dienst, dessen Schlüssel Sie hinzugefügt haben</strong> (zum Beispiel Google Gemini, '
+     'OpenAI, Anthropic): erhält ein Foto der Notizen oder den markierten Text, nur wenn Sie die Schaltfläche '
+     'drücken, und verarbeitet sie nach seinen eigenen Bedingungen.</li>'
+     '<li><strong>Ein E-Mail-Dienst:</strong> verschickt die Nachrichten zur Bestätigung Ihrer E-Mail-Adresse '
+     'und zur Änderung des Passworts.</li>'
+     '</ul>'
+     '<p>Einige dieser Dienste befinden sich außerhalb der EU (auch in den USA). Solche Übermittlungen stützen '
+     'sich auf den Angemessenheitsbeschluss der Europäischen Kommission (EU-US Data Privacy Framework) oder auf '
+     'Standardvertragsklauseln.</p>'),
+    ('cookies', 'Cookies',
+     '<p>Die Website setzt nur Cookies, die sie zum Funktionieren braucht: die Anmeldesitzung, „Angemeldet '
+     'bleiben“ (bis zu einem Jahr) und die gewählte Sprache der Oberfläche (ein Jahr). Im Speicher des Browsers '
+     'merkt sie sich das gewählte Design und dass die Website in Telegram geöffnet wurde. Es gibt keine Werbe- '
+     'oder Analyse-Cookies, deshalb ist dafür keine Einwilligung nötig. Auf den Anmeldeseiten werden die '
+     'Schaltflächen von Google und Telegram von deren Servern geladen.</p>'),
+    ('keep', 'Wie lange wir sie speichern',
+     '<p>Das Konto und alles, was dazugehört: bis Sie es löschen. Danach verschwinden die Daten sofort aus der '
+     'Datenbank und innerhalb von 90 Tagen aus den verschlüsselten Kopien. Serverprotokolle werden nur kurz '
+     'aufbewahrt, so wie es der Hosting-Anbieter festlegt.</p>'),
+    ('rights', 'Ihre Rechte',
+     '<p>Sie können eine Kopie Ihrer Daten erhalten, sie berichtigen oder löschen, ihre Verarbeitung '
+     'einschränken oder ihr widersprechen, Ihre Daten mitnehmen (Ihr Wörterbuch lässt sich als '
+     '<a href="{export}">CSV</a> herunterladen) und eine Einwilligung widerrufen. Das meiste ändern Sie auf der '
+     'Seite <a href="{account}">„Mein Konto“</a>, dort ist auch die Schaltfläche „Konto löschen“. Für alles '
+     'Übrige schreiben Sie an <a href="mailto:{email}">{email}</a>. Wenn Sie meinen, dass wir Ihre Rechte '
+     'verletzen, können Sie sich bei der spanischen Datenschutzbehörde beschweren (AEPD, '
+     '<a href="{aepd}" rel="noopener">aepd.es</a>).</p>'),
+    ('security', 'Sicherheit',
+     '<p>Die Verbindung zur Website ist verschlüsselt (HTTPS), Passwörter werden nur als Hash gespeichert, '
+     'KI-Schlüssel und Datenbankkopien sind verschlüsselt, und Anmeldungen mit Telegram und Google werden '
+     'anhand ihrer Signatur geprüft.</p>'),
+    ('children', 'Kinder',
+     '<p>Um ein Konto zu erstellen, müssen Sie mindestens 14 Jahre alt sein; Jüngere nur mit Einwilligung der '
+     'Eltern.</p>'),
+    ('changes', 'Änderungen',
+     '<p>Wenn sich diese Erklärung ändert, aktualisieren wir das Datum unten; wichtige Änderungen kündigen wir '
+     'auf der Website an.</p>'),
+]
+
+BY_LANGUAGE = {'uk': UK, 'en': EN, 'es': ES, 'fr': FR, 'ca': CA, 'de': DE}
 
 # Who runs the site when LEGAL_NAME is not set: the project, not a person.
 TEAM = {'uk': 'команда Learn Catalan', 'en': 'the Learn Catalan team', 'es': 'el equipo de Learn Catalan',
-        'fr': 'l’équipe de Learn Catalan', 'ca': 'l’equip de Learn Catalan'}
+        'fr': 'l’équipe de Learn Catalan', 'ca': 'l’equip de Learn Catalan',
+        'de': 'dem Team von Learn Catalan'}
 
 
 def values(locale):

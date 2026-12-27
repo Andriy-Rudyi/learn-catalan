@@ -28,6 +28,11 @@
       "name": "Langs : apprendre le catalan",
       "short_description": "Le catalan en français : grammaire A1–C1, dictionnaire, conjugueur, prononciation avec audio. Gratuit.",
       "description": "Apprenez le catalan dans Telegram : un cours de grammaire de A1 à C1 avec exercices, un dictionnaire catalan traduit en français et en anglais, un conjugueur de plus de 8 000 verbes, des leçons de prononciation avec audio et des textes à lire. Gratuit. Pour commencer, ouvrez l'application."
+    },
+    "de": {
+      "name": "Langs: Katalanisch lernen",
+      "short_description": "Katalanisch lernen: Grammatik A1–C1, Wörterbuch, Verbkonjugation, Aussprache mit Ton. Kostenlos.",
+      "description": "Lernen Sie Katalanisch direkt in Telegram: ein Grammatikkurs von A1 bis C1 mit Übungen, ein Katalanisch-Wörterbuch mit englischen Übersetzungen, die Konjugation von über 8.000 Verben, Aussprachelektionen mit Ton und Texte zum Lesen. Kostenlos. Öffnen Sie zum Starten die App."
     }
   }
 }

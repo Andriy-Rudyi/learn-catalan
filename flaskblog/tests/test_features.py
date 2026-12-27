@@ -168,7 +168,7 @@ class MainSiteDefaultsTests(AppTestCase):
             os.path.dirname(features.__file__), 'config.py'))
         module = importlib.util.module_from_spec(spec)
         names = ('TEST_SITE', 'TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS', 'READING', 'WORD_REVIEW',
-                 'ADMIN_PANEL')
+                 'TONGUE_TWISTERS',                 'ADMIN_PANEL')
         clean = {key: value for key, value in os.environ.items() if key not in names}
         with mock.patch.dict(os.environ, dict(clean, **environ), clear=True):
             spec.loader.exec_module(module)
@@ -181,8 +181,10 @@ class MainSiteDefaultsTests(AppTestCase):
         self.assertTrue(main.READING)
         self.assertTrue(main.PHONETICS_TRAINER)
         self.assertFalse(main.WORD_REVIEW)
+        self.assertFalse(main.TONGUE_TWISTERS)
         test = self._config(TEST_SITE='True')
         self.assertTrue(test.WORD_REVIEW)
+        self.assertTrue(test.TONGUE_TWISTERS)
         self.assertEqual((True, True, True, True),
                          (test.TRANSLATOR, test.READER, test.COURSE_C1, test.LANGUAGE_SECTIONS))
         self.assertTrue(self._config(TRANSLATOR='True').TRANSLATOR)  # a variable still wins

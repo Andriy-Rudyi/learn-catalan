@@ -183,6 +183,78 @@ class CardsTests(AppTestCase):
         self.assertIn('reviendront demain', self.page())
 
 
+class ReminderTests(AppTestCase):
+    """The card in the corner of the page: words wait to be repeated."""
+
+    URL = '/my-dictionary/reminder'
+
+    def setUp(self):
+        super().setUp()
+        self.user = self.create_user()
+        self.login_as(self.user)
+        self.now = datetime.utcnow()
+
+    def add(self, lang=None, user=None, **kwargs):
+        db.session.add(UserWord(user_id=(user or self.user).id, term='mot', translation='слово', lang=lang, **kwargs))
+        db.session.commit()
+
+    def ask(self, url=URL):
+        response = self.client.get(url)
+        self.assertEqual(200, response.status_code)
+        self.assertEqual('no-store', response.headers['Cache-Control'])
+        return response.get_json()
+
+    def test_words_of_each_language(self):
+        hour = timedelta(hours=1)
+        self.add(due_at=self.now - hour)
+        self.add(due_at=self.now - hour)
+        self.add('en', due_at=self.now - hour)
+        self.add('fr', due_at=self.now + 2 * hour)
+        self.add('es', due_at=self.now - hour, status=UserWord.STATUS_KNOWN)
+        self.add('de', due_at=self.now - hour, user=self.create_user('other'))
+        answer = self.ask()
+        self.assertEqual([
+            {'language': 'Каталанська', 'words': '2 слова', 'url': '/my-dictionary/review'},
+            {'language': 'Англійська', 'words': '1 слово', 'url': '/english/my-dictionary/review'},
+        ], answer['items'])
+        self.assertAlmostEqual(7200, answer['ask_in'], delta=60)
+        self.assertEqual('2 words', self.ask(self.URL + '?lang=en')['items'][0]['words'])
+
+    def test_a_word_just_saved_is_not_a_reminder(self):
+        self.add()
+        self.assertEqual({'items': [], 'ask_in': None}, self.ask())
+        self.add(date_added=self.now - timedelta(days=2))
+        self.assertEqual(['1 слово'], [item['words'] for item in self.ask()['items']])
+
+    def test_a_hidden_section_is_left_out(self):
+        self.add('en', due_at=self.now - timedelta(hours=1))
+        features.set_override('sections', False)
+        self.assertEqual([], self.ask()['items'])
+
+    def test_where_the_page_asks(self):
+        asks = 'data-reminder="{}"'.format(self.URL)
+        self.assertIn(asks, self.client.get('/').get_data(as_text=True))
+        self.assertIn('Час повторити слова', self.client.get('/my-dictionary').get_data(as_text=True))
+        # Not over the cards themselves, nor with the cards off, nor for a visitor.
+        self.assertNotIn(asks, self.client.get('/my-dictionary/review').get_data(as_text=True))
+        self.assertNotIn(asks, self.client.get('/english/my-dictionary/review').get_data(as_text=True))
+        self.add(due_at=self.now - timedelta(hours=1))
+        features.set_override('word_review', False)
+        self.assertNotIn(asks, self.client.get('/').get_data(as_text=True))
+        self.assertEqual([], self.ask()['items'])
+        features.set_override('word_review', True)
+        self.client.get('/logout')
+        self.assertNotIn(asks, self.client.get('/').get_data(as_text=True))
+        self.assertEqual([], self.ask()['items'])
+
+    def test_messages_are_cards_too(self):
+        self.client.post('/my-dictionary/add', data={'term': 'poma', 'translation': 'яблуко'})
+        body = self.client.get('/my-dictionary').get_data(as_text=True)
+        self.assertRegex(body, r'<div class="popup popup-success" role="status">\s*'
+                               r'<div class="popup-body">«poma» додано')
+        self.assertNotIn('popup-success', self.client.get('/my-dictionary').get_data(as_text=True))
+
+
 class CardsWithCsrfTests(AppTestCase):
     """The answer is a form post: it must carry the page's token."""
 

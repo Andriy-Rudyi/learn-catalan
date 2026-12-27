@@ -80,5 +80,6 @@
 } | tojson }}</script>
 {% endblock content %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='recorder.js') }}"></script>
 <script src="{{ url_for('static', filename='course-monologue.js') }}"></script>
 {% endblock %}

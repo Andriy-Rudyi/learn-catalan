@@ -154,6 +154,14 @@ def _list(slug=None):
                            **context)
 
 
+def _keep_mistakes(note, dismissed):
+    """The suggested corrections still to look at: neither dismissed nor
+    (corrected by the button or by hand) gone from the text."""
+    left = [item for item in note.mistakes()
+            if item['written'] not in dismissed and scan.in_text(item['written'], note.body)]
+    note.mistakes_json = json.dumps(left, ensure_ascii=False) if left else None
+
+
 def _edit(slug=None, note_id=None):
     lang, context = _place(slug)
     note = _own(note_id, lang) if note_id is not None else None
@@ -172,6 +180,7 @@ def _edit(slug=None, note_id=None):
             else:
                 note.title, note.body, note.body_html = title, body, html
                 note.date_updated = datetime.utcnow()
+                _keep_mistakes(note, set(request.form.getlist('dismissed')))
             db.session.commit()
             flash(_('Конспект збережено.'), 'success')
             return redirect(_url('edit_note', slug, note_id=note.id))
@@ -184,6 +193,7 @@ def _edit(slug=None, note_id=None):
                            draft=draft, form=form, list_url=_url('my_notes', slug),
                            action=_url('edit_note', slug, note_id=note.id) if note else _url('new_note', slug),
                            delete_url=_url('delete_note', slug, note_id=note.id) if note else None,
+                           mistakes=note.mistakes() if note else [],
                            found_words=note_words.describe(note.words()) if note else [],
                            words_url=_url('save_words', slug, note_id=note.id) if note else None,
                            title_length=UserNote.TITLE_LENGTH, editor=_editor(lang),
@@ -243,7 +253,9 @@ def _photo(slug=None):
                                 body_html=found['html'] if len(found['html']) <= rich.HTML_LENGTH else None,
                                 source='photo',
                                 words_json=json.dumps(found['words'], ensure_ascii=False)
-                                if found['words'] else None)
+                                if found['words'] else None,
+                                mistakes_json=json.dumps(found['mistakes'], ensure_ascii=False)
+                                if found['mistakes'] else None)
                 db.session.add(note)
                 note_words.suggest(found['words'])
                 db.session.commit()

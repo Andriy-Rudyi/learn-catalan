@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{#- The tongue twisters of a language section (phonetics/twisters.py). -#}
+{% block meta_description %}{{ _('Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.') }}{% endblock %}
+{% block content %}
+{% include "partials/langsite_header.html" %}
+{% with lang = lang_site.code, say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}{% include "partials/tongue_twisters_body.html" %}{% endwith %}
+{% endblock content %}
+{% block scripts %}
+{% include "partials/record_compare.html" %}
+{% endblock %}

@@ -32,6 +32,9 @@ browser, the words hidden until asked for.
 ``"numbered": true`` in an exercise: its questions bring their own numbers. Icons are named in ``data/icons.json``
 (``flask langsites icons`` adds more).
 
+``"sound"`` names a phonetics lesson for the tongue twisters of its sound
+(phonetics/twisters.py).
+
 ``explained_in`` is the language the explanations are written in:
 Ukrainian for the sections learnt from Ukrainian, English for the
 Ukrainian section (learnt by people who do not speak it yet).

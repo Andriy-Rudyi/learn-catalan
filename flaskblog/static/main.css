@@ -581,7 +581,8 @@ a.article-title:hover {
 }
 
 /* The round button of a word, stretched for its label. */
-.btn-speak.btn-speak-text {
+.btn-speak.btn-speak-text,
+.btn-record.btn-speak-text {
   gap: .35rem;
   width: auto;
   height: auto;
@@ -926,7 +927,8 @@ a.article-title:hover {
 }
 
 /* ---------- Listen buttons ---------- */
-.btn-speak {
+.btn-speak,
+.btn-record {
   border: 1px solid var(--border-soft);
   background: var(--surface);
   color: var(--brand-strong);
@@ -943,10 +945,37 @@ a.article-title:hover {
 }
 
 .btn-speak:hover,
-.btn-speak.speaking {
+.btn-speak.speaking,
+.btn-record:hover {
   border-color: var(--brand);
   background: var(--brand);
   color: var(--brand-contrast);
+}
+
+/* Record yourself and compare (record-compare.js). */
+.btn-record.recording {
+  border-color: #dc3545;
+  background: #dc3545;
+  color: #fff;
+}
+
+.record-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+
+.record-result:empty,
+.no-record .btn-record,
+.no-record .record-hint {
+  display: none;
+}
+
+.record-result audio {
+  max-width: 100%;
+  height: 2.2rem;
 }
 
 .btn-speak-sm {
@@ -1279,6 +1308,16 @@ a.article-title:hover {
   border-radius: 999px;
   padding: .4rem 1rem;
   font-size: 1rem;
+}
+
+/* Tongue twisters: a link to one stops below the pinned header. */
+.twister {
+  scroll-margin-top: 5rem;
+}
+
+.twister-text {
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .trainer-cta {
@@ -3915,4 +3954,86 @@ a.translator-gloss:hover {
 .lesson-pdf[aria-expanded="true"] {
   background: var(--menu-hover);
   color: var(--accent-text);
+
+/* Messages and reminders: cards in the bottom right corner (popups.js), under
+   the reader's word panel (1040) and the dialogs. */
+.popups {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1030;
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.popup {
+  display: flex;
+  align-items: flex-start;
+  margin-top: .6rem;
+  padding: .75rem .85rem;
+  background: var(--surface);
+  color: var(--bs-body-color);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 30, 50, .22);
+  font-size: .92rem;
+  animation: popup-in .25s ease-out;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+/* A little lighter than the panels under it. */
+html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
+
+.popup-success { border-left-color: #2e9e6b; }
+.popup-warning { border-left-color: #e0a100; }
+.popup-danger, .popup-error { border-left-color: #d64545; }
+
+.popup-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.popup-title { font-weight: 600; }
+
+.popup-link {
+  display: block;
+  padding: .3rem 0;
+}
+
+.popup .btn-close {
+  flex: none;
+  margin-left: .75rem;
+  padding: .3rem;
+  font-size: .75rem;
+}
+
+.popup-leaving {
+  opacity: 0;
+  transform: translateX(1.5rem);
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+@media (max-width: 575.98px) {
+  .popups {
+    left: .75rem;
+    right: .75rem;
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup { animation: none; transition: none; }
+}
+
+@media print {
+  .popups { display: none; }
 }

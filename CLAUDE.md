@@ -37,9 +37,9 @@ comparison of the two (por / para) is one more lesson, not a replacement.
 - Tests run with CSRF off (`TestConfig`); a form or `fetch` POST that the
   real site must accept needs a test with `WTF_CSRF_ENABLED = True`.
 - Every visible string is Ukrainian in the code, wrapped in `_()`, with its
-  English, Spanish, French and Catalan entries in
-  `flaskblog/i18n/{en,es,fr,ca}.py` (the tests check that the catalogues
-  have the same keys and that English, French and Catalan pages have no
+  English, Spanish, French, Catalan and German entries in
+  `flaskblog/i18n/{en,es,fr,ca,de}.py` (the tests check that the catalogues
+  have the same keys and that English, French, Catalan and German pages have no
   Cyrillic).
 - Database changes: a new Alembic migration in `migrations/versions/`.
   Never edit or delete a migration that may have run (the test site and

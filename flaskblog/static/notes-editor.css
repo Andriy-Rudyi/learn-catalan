@@ -45,3 +45,16 @@
 }
 [data-bs-theme=dark] .jodit-popup .jodit-popup__content { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
 [data-bs-theme=dark] .jodit-popup .jodit-tabs__buttons { background: var(--bs-body-bg); }
+
+/* Corrections suggested for a note read from a photo. */
+.note-mistake {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 0;
+  border-top: 1px solid var(--bs-border-color);
+}
+.note-mistake-text { flex: 1 1 16rem; min-width: 0; margin-right: 1rem; overflow-wrap: anywhere; }
+.note-mistake-text .btn-link { text-align: left; vertical-align: baseline; }
+.note-mistake-buttons { margin: .25rem 0; }

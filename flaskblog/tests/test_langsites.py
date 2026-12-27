@@ -517,7 +517,7 @@ class SectionTests(AppTestCase):
             for item in content_of('fr')[part]:
                 name = item['ca']['title']
                 self.assertTrue(item.get('title'), name)
-                self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+                self.assertEqual(set(item['ca']), set(item) - {'level', 'sound', 'ca', 'es'}, name)
                 self.assertEqual(len(item['ca'].get('paragraphs', ())), len(item.get('paragraphs', ())), name)
                 texts = [item.get('summary', '') + ' '.join(item['paragraphs'])] if item.get('paragraphs') else []
                 texts += [pair[1] for pair in item.get('examples', ())]
@@ -725,7 +725,7 @@ class SectionTests(AppTestCase):
 
         def compare(ours, theirs, name):
             if isinstance(ours, dict):
-                keys = set(ours) - {'level', 'en', 'lang_columns'}
+                keys = set(ours) - {'level', 'sound', 'en', 'lang_columns'}
                 self.assertEqual(keys, set(theirs) - {'lang_columns'}, name)
                 for key in keys:
                     compare(ours[key], theirs[key], name)
@@ -855,7 +855,7 @@ class LessonVideoTests(AppTestCase):
 
     def test_shown_in_the_lesson_without_loading_youtube(self):
         from flaskblog.langsites import content
-        for lang, heading in (('uk', 'Відео до теми'), ('en', 'Videos on the topic')):
+        for lang, heading in (('uk', 'Відео до теми'), ('en', 'Videos on the topic'), ('de', 'Videos zum Thema')):
             for part, lessons in content.videos('en').items():
                 title = next(iter(lessons))
                 number = [item['title'] for item in content_of('en')[part]].index(title) + 1
