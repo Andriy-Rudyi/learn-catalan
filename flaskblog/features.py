@@ -42,6 +42,7 @@ FEATURES = (
     Feature('dacco', 'DACCO', 'Словник DACCO', 'Статті DACCO на сторінках слів і слова з DACCO у словнику.'),
     Feature('apertium_words', 'APERTIUM_WORDS', 'Слова Apertium', 'Слова, взяті з Apertium, у словнику.'),
     Feature('sections', 'LANGUAGE_SECTIONS', 'Секції інших мов', 'Англійська, іспанська та інші секції (/english...): вимкнено — лише каталанська.'),
+    Feature('lesson_pdf', 'LESSON_PDF', 'PDF уроків', 'Кнопки «PDF» на уроках граматики (каталанської й розділів) і книги PDF на сторінках їхніх списків.'),
     Feature('seo', 'SEO', 'Пошукові системи', 'sitemap.xml, robots.txt і мітки для пошуковиків.'),
 )
 BY_KEY = {feature.key: feature for feature in FEATURES}

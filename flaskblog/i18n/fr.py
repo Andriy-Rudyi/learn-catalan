@@ -1083,4 +1083,16 @@ MESSAGES = {
     'Ваш запис': 'Votre enregistrement',
     'Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.': 'Le micro n’est pas disponible. Autorisez-le dans les réglages du navigateur.',
     'Запис вашого голосу залишається тільки на вашому пристрої.': 'L’enregistrement de votre voix reste uniquement sur votre appareil.',
+    # Lessons as PDF
+    'Юніт': 'Unité',
+    'Відповіді': 'Réponses',
+    'Каталанська граматика': 'Grammaire catalane',
+    'Пояснення і вправи, рівень {level}': 'Explications et exercices, niveau {level}',
+    'Пояснення і вправи, рівні {first}–{last}': 'Explications et exercices, niveaux {first}–{last}',
+    'Пояснення і вправи': 'Explications et exercices',
+    'частина {volume} з {total}': 'volume {volume} sur {total}',
+    'Уся книга': 'Livre entier',
+    'Завантажити PDF': 'Télécharger le PDF',
+    'Книга PDF для друку': 'Livre PDF à imprimer',
+    '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Vous pouvez l’imprimer et le distribuer pour apprendre et en classe, mais pas le vendre.',
 }

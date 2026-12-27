@@ -11,7 +11,7 @@ code, and the date: UPDATED. Placeholders as in privacy.values().
 
 from flaskblog.main import privacy
 
-UPDATED = '2026-12-24'
+UPDATED = '2026-12-27'
 
 UK = [
     ('about', 'Про сайт',
@@ -36,7 +36,9 @@ UK = [
      '</ul>'),
     ('content', 'Чий контент',
      '<p>Уроки, вправи, тексти, переклади, озвучка, дизайн і код сайту належать проєкту: їх не можна '
-     'копіювати чи поширювати без дозволу. Частина даних (наприклад, слова й переклади з Вікісловника, '
+     'копіювати чи поширювати без дозволу. Уроки, які сайт пропонує завантажити в PDF, можна друкувати '
+     'й роздавати для навчання і занять у класі, безкоштовно й з указанням джерела; продавати їх чи '
+     'викладати на інших сайтах не можна. Частина даних (наприклад, слова й переклади з Вікісловника, '
      'Apertium, Softcatalà, дієвідміна) походить з відкритих джерел: вони лишаються під своїми ліцензіями, '
      'і ці частини можна використовувати за їхніми умовами. Перелік джерел — на сторінці '
      '<a href="{developers}">API для розробників</a>.</p>'),
@@ -88,7 +90,9 @@ EN = [
      '</ul>'),
     ('content', 'Whose content',
      '<p>The lessons, exercises, texts, translations, audio, design and code of the site belong to the '
-     'project: they may not be copied or shared without permission. Some data (for example words and '
+     'project: they may not be copied or shared without permission. Lessons the site offers as PDF may be '
+     'printed and handed out for learning and in class, free of charge and naming the source; they may not '
+     'be sold or put on other websites. Some data (for example words and '
      'translations from Wiktionary, Apertium, Softcatalà, the verb conjugations) comes from open sources: it '
      'keeps its own licences, and those parts may be used under their terms. The sources are listed on the '
      '<a href="{developers}">developer API</a> page.</p>'),
@@ -140,7 +144,9 @@ ES = [
      '</ul>'),
     ('content', 'De quién es el contenido',
      '<p>Las lecciones, ejercicios, textos, traducciones, audio, diseño y código del sitio pertenecen al '
-     'proyecto: no se pueden copiar ni difundir sin permiso. Algunos datos (por ejemplo palabras y '
+     'proyecto: no se pueden copiar ni difundir sin permiso. Las lecciones que el sitio ofrece en PDF se '
+     'pueden imprimir y repartir para aprender y en clase, gratis y citando la fuente; no se pueden vender '
+     'ni publicar en otros sitios web. Algunos datos (por ejemplo palabras y '
      'traducciones de Wikcionario, Apertium, Softcatalà, la conjugación de verbos) proceden de fuentes '
      'abiertas: conservan sus licencias, y esas partes pueden usarse según sus condiciones. Las fuentes '
      'figuran en la página de la <a href="{developers}">API para desarrolladores</a>.</p>'),
@@ -193,7 +199,9 @@ FR = [
      '</ul>'),
     ('content', 'À qui appartient le contenu',
      '<p>Les leçons, exercices, textes, traductions, enregistrements audio, la conception et le code du site '
-     'appartiennent au projet : ils ne peuvent être copiés ni diffusés sans autorisation. Certaines données '
+     'appartiennent au projet : ils ne peuvent être copiés ni diffusés sans autorisation. Les leçons que le '
+     'site propose en PDF peuvent être imprimées et distribuées pour apprendre et en classe, gratuitement '
+     'et en citant la source ; elles ne peuvent être ni vendues ni publiées sur d’autres sites. Certaines données '
      '(par exemple des mots et traductions du Wiktionnaire, d’Apertium, de Softcatalà, la conjugaison des '
      'verbes) proviennent de sources ouvertes : elles gardent leurs licences, et ces parties peuvent être '
      'utilisées selon leurs conditions. Les sources sont indiquées sur la page de l’'
@@ -249,7 +257,9 @@ CA = [
      '</ul>'),
     ('content', 'De qui és el contingut',
      '<p>Les lliçons, exercicis, textos, traduccions, àudio, disseny i codi del lloc són del projecte: no es '
-     'poden copiar ni difondre sense permís. Algunes dades (per exemple paraules i traduccions del '
+     'poden copiar ni difondre sense permís. Les lliçons que el lloc ofereix en PDF es poden imprimir i '
+     'repartir per aprendre i a classe, de franc i citant la font; no es poden vendre ni publicar en altres '
+     'llocs web. Algunes dades (per exemple paraules i traduccions del '
      'Viccionari, Apertium, Softcatalà, la conjugació verbal) provenen de fonts obertes: conserven les seves '
      'llicències, i aquestes parts es poden fer servir segons les seves condicions. Les fonts es detallen a '
      'la pàgina de l’<a href="{developers}">API per a desenvolupadors</a>.</p>'),

@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "partials/pdf.html" import pdf_button, pdf_script with context %}
 {% set say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}
 {#- One lesson of a language section's grammar, vocabulary, phonetics or course
     (langsites/data/<code>/content.json), laid out like a Catalan grammar unit. -#}
@@ -70,6 +71,7 @@
     <span class="unit-number-big">{{ number }}</span>
     <h1 class="mb-0">{{ item.title }}</h1>
     {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
+    {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number)) }}</span>{{ pdf_script() }}{% endif %}
   </div>
   <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
   {% if page_key == 'phonetics' %}<p class="small text-muted record-hint">🎙 {{ _('Запиши себе й порівняй') }}. {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}</p>{% endif %}

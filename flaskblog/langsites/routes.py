@@ -724,9 +724,13 @@ def content_page(slug, page):
     content = sections_content.load(site.code, get_locale())
     name = next(_(label) for key, label, _icon in PAGES if key == page)
     items = [dict(item, summary=_summary(item)) for item in content.get(page, ())]
+    pdf_choices = []
+    if items and features.enabled('lesson_pdf'):
+        from flaskblog.lesson_pdf import book_choices
+        pdf_choices = book_choices([item.get('level') for item in items])
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
                            items=items, explained_in=content.get('explained_in', 'uk'),
-                           trainer_url=_trainer_url(site, page), **_common(site))
+                           trainer_url=_trainer_url(site, page), pdf_choices=pdf_choices, **_common(site))
 
 
 @langsites.route(_PREFIX + '/<any({}):page>/<int:number>'.format(_LESSON_PAGES))
