@@ -576,6 +576,8 @@ MESSAGES = {
     'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'L’IA recopie les notes telles qu’elles sont écrites et ne corrige rien d’elle-même. Voici ce qui lui a semblé être une erreur. L’IA se trompe aussi : décidez vous-même, puis cliquez sur « Enregistrer ».',
     'Показати в тексті': 'Montrer dans le texte',
     'Виправити': 'Corriger',
+    'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Vos notes disent peut-être cela et l’IA l’a changé d’elle-même. Comparez avec votre page.',
+    'Змінити': 'Changer',
     'Лишити як є': 'Laisser tel quel',
     'У тексті цього вже немає.': 'Cela n’est plus dans le texte.',
     'Можливо, правильно: {word}': 'Peut-être : {word}',

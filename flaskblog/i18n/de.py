@@ -1089,6 +1089,8 @@ MESSAGES = {
     'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'Die KI schreibt die Notizen so ab, wie sie dastehen, und verbessert nichts von selbst. Das hier hielt sie für einen Fehler. Auch die KI kann sich irren, entscheiden Sie also selbst und klicken Sie dann auf „Speichern“.',
     'Показати в тексті': 'Im Text zeigen',
     'Виправити': 'Verbessern',
+    'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Vielleicht steht es so in Ihren Notizen und die KI hat es von sich aus geändert. Vergleichen Sie mit Ihrer Seite.',
+    'Змінити': 'Ändern',
     'Лишити як є': 'So lassen',
     'У тексті цього вже немає.': 'Das steht nicht mehr im Text.',
     'Можливо, правильно: {word}': 'Vielleicht richtig: {word}',
