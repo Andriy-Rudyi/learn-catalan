@@ -159,7 +159,7 @@ test('the profile is set once, and then only what changed', async () => {
   const avatar = readFileSync(new URL('../../deploy/telegram/games-avatar.jpg', import.meta.url));
   const input = { avatar: avatar.toString('base64') };
   assert.ok(input.avatar.length < 60000, 'kv keeps up to 64 KB');
-  assert.equal((await profile(input)).changed.length, 15);
+  assert.equal((await profile(input)).changed.length, 17);
 
   const sent = (method) => calls.filter(([name]) => name === method).map(([, params]) => params);
   const [{ photo }] = sent('setMyProfilePhoto');

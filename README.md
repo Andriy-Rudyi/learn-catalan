@@ -1745,7 +1745,7 @@ not sign in from an app's built-in browser. Both logins share
 A second bot, @languages_game, is a Mini App of short language games
 (`languages_game/`): the languages of the site to learn (Catalan, Spanish,
 French, German, English and Ukrainian), the page in Ukrainian, English,
-Spanish, French or Catalan (by the player's Telegram, as in the Mini App
+Spanish, French, Catalan or German (by the player's Telegram, as in the Mini App
 above). It does not run on this site: its pages, its small server part and the
 players' progress live on [Telegram
 Serverless](https://core.telegram.org/bots/serverless), so it works whatever
@@ -1805,7 +1805,7 @@ cannot tell our server who plays.
 - Catalan, French and English sentences are the dictionary's examples, chosen
   by rules that leave out words that could stand elsewhere. The dictionary has
   no Spanish or German examples: `data/sentences.tsv` has 130, written for the
-  game, so a player whose page is in Spanish gets only these sentences. Now and
+  game, so a player whose page is in Spanish or German gets only these sentences. Now and
   then another order may still be right, so the game says that its example
   differs, not that the player is wrong.
 - `data/en/verbs.tsv` has the irregular verbs with their translations and a
@@ -1813,6 +1813,9 @@ cannot tell our server who plays.
   right forms (learnt, learned) are left out, or a right answer would be wrong.
 - `data/es/examples.tsv` has examples for the Spanish words of the day: the
   dictionary's Catalan ones in Spanish, so that their translations fit.
+- `data/de/translations.tsv` has the German of the Catalan entries the games
+  ask, for a page in German; an entry that is not there is told by its own
+  words in the German `nouns.tsv` and `daily.tsv`.
 - Ukrainian sentences are the dictionary's translations, chosen by hand
   (`data/uk/sentences.txt`), as Ukrainian words move about freely.
 - Spanish words come from Apertium (GPL-2.0) and `data/spanish_extra.csv`; the

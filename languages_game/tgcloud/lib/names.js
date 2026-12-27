@@ -9,6 +9,7 @@ export const LEARNED_NAMES = {
   es: { ca: 'Catalán', es: 'Español', fr: 'Francés', de: 'Alemán', en: 'Inglés', uk: 'Ucraniano' },
   fr: { ca: 'Catalan', es: 'Espagnol', fr: 'Français', de: 'Allemand', en: 'Anglais', uk: 'Ukrainien' },
   ca: { ca: 'Català', es: 'Castellà', fr: 'Francès', de: 'Alemany', en: 'Anglès', uk: 'Ucraïnès' },
+  de: { ca: 'Katalanisch', es: 'Spanisch', fr: 'Französisch', de: 'Deutsch', en: 'Englisch', uk: 'Ukrainisch' },
 };
 
 // Of the genders the nouns of a language have, in the order of the buttons (in
@@ -27,6 +28,7 @@ const GAMES = {
   es: { gender: '¿{list}?', or: 'o', verbs: 'Verbos irregulares', order: 'Ordena la frase' },
   fr: { gender: '{list} ?', or: 'ou', verbs: 'Verbes irréguliers', order: 'La phrase en ordre' },
   ca: { gender: '{list}?', or: 'o', verbs: 'Verbs irregulars', order: 'Ordena la frase' },
+  de: { gender: '{list}?', or: 'oder', verbs: 'Unregelmäßige Verben', order: 'Satz bauen' },
 };
 
 // "Der, die чи das?", "Збери речення"

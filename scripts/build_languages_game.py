@@ -23,7 +23,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 GAME = os.path.join(ROOT, 'languages_game')
 VOCABULARY = os.path.join(ROOT, 'flaskblog', 'vocabulary', 'data')
 LEARNED = ('ca', 'es', 'fr', 'de', 'en', 'uk')
-EXPLAINED = ('uk', 'en', 'es', 'fr', 'ca')
+EXPLAINED = ('uk', 'en', 'es', 'fr', 'ca', 'de')
 
 # The three levels a player chooses from.
 GROUPS = {'A1': 1, 'A2': 1, 'B1': 2, 'B2': 2, 'C1': 3}
@@ -86,6 +86,17 @@ def spanish_words():
     return found
 
 
+def german_words():
+    """{Catalan entry: German words}: written for the games, or else the
+    entry's own German nouns and words of the day."""
+    found = {}
+    for word, *_rest, term in read_list('de', 'nouns.tsv') + read_list('de', 'daily.tsv'):
+        words = found.setdefault(term, [])
+        if word not in words:
+            words.append(word)
+    return {**{term: ', '.join(words) for term, words in found.items()}, **dict(read_list('de', 'translations.tsv'))}
+
+
 def dictionary():
     """{language: {Catalan entry: (word, example)}}, '' for what is missing."""
     rows = read_csv('words.csv')
@@ -94,7 +105,8 @@ def dictionary():
            for code in ('uk', 'en', 'fr')}
     out['ca'] = {row['term']: (row['term'], row['example_ca']) for row in rows}
     examples = {term: (spanish, german) for term, spanish, german in read_list('sentences.tsv')}
-    out['de'] = {term: ('', german) for term, (_spanish, german) in examples.items()}
+    german = german_words()
+    out['de'] = {row['term']: (german.get(row['term'], ''), examples.get(row['term'], ('', ''))[1]) for row in rows}
     apertium = spanish_words()
     own = {row['term']: row['translation'] for row in read_csv('spanish_extra.csv', folder=os.path.join(GAME, 'data'))}
     out['es'] = {}
@@ -180,7 +192,7 @@ def regular_past(verb):
 
 def irregular_verbs(explained):
     """[[verb, past simple, past participle, [wrong forms], group, translation]]"""
-    languages = ('uk', 'es', 'fr', 'ca')
+    languages = ('uk', 'es', 'fr', 'ca', 'de')
     out = []
     for verb, past, participle, wrong, group, *translations in read_list('en', 'verbs.tsv'):
         out.append([verb, past, participle, [form for form in (wrong, regular_past(verb)) if form != '-'],
