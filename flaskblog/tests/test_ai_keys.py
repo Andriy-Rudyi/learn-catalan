@@ -4,6 +4,7 @@ used for their photos of notes: the site has no key for them."""
 
 import io
 import json
+import time
 import urllib.error
 from unittest import mock
 
@@ -238,7 +239,8 @@ class OwnKeyPhotoTests(AppTestCase):
 
     def _upload(self, *answers, url='/my-notes/photo'):
         """The page after a photo, and [(provider, key, model)] that were asked."""
-        with mock.patch.object(providers, 'ask_json', side_effect=list(answers)) as asked:
+        with mock.patch.object(scan, 'upright', side_effect=lambda jpeg, keys: jpeg), \
+                mock.patch.object(providers, 'ask_json', side_effect=list(answers)) as asked:
             response = self.client.post(url, data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
                                         content_type='multipart/form-data')
         return response, [call[0][:3] for call in asked.call_args_list]
@@ -302,6 +304,38 @@ class OwnKeyPhotoTests(AppTestCase):
         db.session.commit()
         _response, asked = self._upload(providers.ProviderError('key', 'bad'))
         self.assertEqual(1, len(asked))
+
+    def test_how_the_page_is_turned_is_asked_first(self):
+        self._key('gemini', 'gemini-flash-latest')
+        with mock.patch.object(providers, 'ask_json', side_effect=[{'words': 'el gos', 'upright': 1}, ANSWER]) as asked:
+            self.client.post('/my-notes/photo', data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
+                             content_type='multipart/form-data')
+        self.assertEqual([(scan.TURN_MODELS[0], scan.TURN_PROMPT), ('gemini-flash-latest', scan.PROMPT)],
+                         [call[0][2:4] for call in asked.call_args_list])
+        self.assertEqual('Mots', UserNote.query.one().title)
+
+    def test_the_other_model_takes_the_second_look(self):
+        key = self._key('gemini', 'gemini-flash-latest')
+        with mock.patch.object(providers, 'ask_json', side_effect=[{'upright': 2}, {'upright': 1}]) as asked:
+            scan.upright(_photo_bytes(), [key])
+        self.assertEqual(scan.TURN_MODELS, tuple(call[0][2] for call in asked.call_args_list))
+
+    def test_who_says_how_the_page_is_turned(self):
+        """A busy model: the next one; a refused key: the next key."""
+        gemini, other = self._key('gemini', 'gemini-flash-latest'), self._key()
+        first, second = scan.TURN_MODELS
+        busy, refused = providers.ProviderError('busy', '503'), providers.ProviderError('key', '401')
+        for answers, models, number in (
+                ([busy, {'upright': 3}], [first, second], 3),
+                ([{'words': '?'}, {'upright': 7}, {'upright': 2}], [first, second, 'openrouter/auto'], 2),
+                ([refused, {'upright': 1}], [first, 'openrouter/auto'], 1),
+                ([busy, busy, busy], [first, second, 'openrouter/auto'], None)):
+            with mock.patch.object(providers, 'ask_json', side_effect=answers) as asked:
+                self.assertEqual(number, scan._upright_copy(b'', [gemini, other], time.monotonic() + 30))
+            self.assertEqual(models, [call[0][2] for call in asked.call_args_list])
+        with mock.patch.object(providers, 'ask_json') as asked:  # no time left
+            self.assertIsNone(scan._upright_copy(b'', [gemini, other], time.monotonic()))
+        self.assertFalse(asked.called)
 
     def test_unreadable_key(self):
         key = self._key()

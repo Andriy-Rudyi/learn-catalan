@@ -928,6 +928,7 @@ MESSAGES = {
     'Картки': 'Targetes',
     'Повторити слова картками': 'Repassa les paraules amb targetes',
     'Слова з «Мого словника» повертаються тоді, коли їх час повторити: ті, що ви пам’ятаєте, рідше, а забуті частіше.': 'Les paraules d’«El meu diccionari» tornen quan toca repassar-les: les que recordes, menys sovint, i les oblidades, més sovint.',
+    'Час повторити слова': 'És hora de repassar paraules',
     'До повторення: {count}': 'Per repassar: {count}',
     'Показати переклад': 'Mostra la traducció',
     'Не пам’ятаю': 'No me’n recordo',

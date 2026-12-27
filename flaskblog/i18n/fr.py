@@ -932,6 +932,7 @@ MESSAGES = {
     'Картки': 'Cartes',
     'Повторити слова картками': 'Réviser les mots avec des cartes',
     'Слова з «Мого словника» повертаються тоді, коли їх час повторити: ті, що ви пам’ятаєте, рідше, а забуті частіше.': 'Les mots de « Mon dictionnaire » reviennent quand il est temps de les réviser : ceux que vous retenez moins souvent, ceux que vous oubliez plus souvent.',
+    'Час повторити слова': 'C’est l’heure de réviser vos mots',
     'До повторення: {count}': 'À réviser : {count}',
     'Показати переклад': 'Afficher la traduction',
     'Не пам’ятаю': 'Oublié',
