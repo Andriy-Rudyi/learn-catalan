@@ -1,5 +1,7 @@
 # flaskblog/tests/test_notes.py
 
+import json
+
 from flaskblog import db
 from flaskblog.ai_keys import providers
 from flaskblog.models import UserAIKey, UserNote
@@ -32,9 +34,70 @@ class NotesTests(AppTestCase):
         self.client.post('/my-notes/{}/delete'.format(note.id))
         self.assertEqual(0, UserNote.query.count())
 
-    def test_title_required(self):
-        self.client.post('/my-notes/new', data={'title': '  ', 'body': 'x'})
+    def test_title_or_text_required(self):
+        self.client.post('/my-notes/new', data={'title': '  ', 'body': ' '})
         self.assertEqual(0, UserNote.query.count())
+        self.client.post('/my-notes/new', data={'title': '  ', 'body_html': '<table><tr><td>gos</td><td>пес</td></tr>'
+                                                                            '</table><p>x</p>'})
+        self.assertEqual('gos, пес', UserNote.query.one().title)  # called by its first line
+        self.client.post('/my-notes/new', data={'title': '', 'body': 'a' * 300})
+        self.assertEqual(80, max(len(note.title) for note in UserNote.query))
+
+    def script(self, url, **data):
+        """The editor's own way of saving (static/notes-editor.js)."""
+        return self.client.post(url, data=data, headers={'X-Requested-With': 'fetch'})
+
+    def test_saved_without_leaving_the_page(self):
+        answer = self.script('/my-notes/new', title='T', body_html='<p>a</p>', auto='1')
+        note = UserNote.query.one()
+        self.assertEqual('/my-notes/{}'.format(note.id), answer.json['url'])
+        self.assertEqual('/my-notes/{}/delete'.format(note.id), answer.json['delete_url'])
+        again = self.script(answer.json['url'], title='T', body_html='<p>b</p>', auto='1',
+                            version=answer.json['version']).json
+        self.assertNotEqual(answer.json['version'], again['version'])
+        self.assertEqual('<p>b</p>', db.session.get(UserNote, note.id).body_html)
+        # Nothing changed: the note does not come to the top of the list.
+        same = self.script(answer.json['url'], title='T', body_html='<p>b</p>', version=again['version']).json
+        self.assertEqual(again['version'], same['version'])
+        self.assertIn('name="version" value="{}"'.format(same['version']),
+                      self.client.get(answer.json['url']).get_data(as_text=True))
+        bad = self.script('/my-notes/new', title='', body_html='')
+        self.assertEqual((400, False), (bad.status_code, bad.json['ok']))
+        section = self.script('/english/my-notes/new', title='E', body_html='<p>a</p>').json
+        self.assertTrue(section['url'].startswith('/english/my-notes/'))
+
+    def test_changed_on_another_device(self):
+        """A page open since before does not write over the newer text by itself; the button does."""
+        first = self.script('/my-notes/new', title='T', body_html='<p>a</p>').json
+        self.script(first['url'], title='T', body_html='<p>phone</p>', auto='1', version=first['version'])
+        late = self.script(first['url'], title='T', body_html='<p>desk</p>', auto='1', version=first['version'])
+        self.assertEqual(409, late.status_code)
+        self.assertEqual('<p>phone</p>', UserNote.query.one().body_html)
+        self.assertTrue(self.script(first['url'], title='T', body_html='<p>desk</p>', version=first['version']).json['ok'])
+        self.assertEqual('<p>desk</p>', UserNote.query.one().body_html)
+
+    def test_old_token_is_renewed(self):
+        import re
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        page = self.client.get('/my-notes/new').get_data(as_text=True)
+        self.assertIsNotNone(re.search(r'name="csrf_token" type="hidden" value="([^"]+)"', page))
+        answer = self.script('/my-notes/new', title='T', body_html='<p>a</p>', csrf_token='old')
+        self.assertEqual(419, answer.status_code)
+        self.assertEqual(0, UserNote.query.count())
+        self.assertTrue(self.script('/my-notes/new', title='T', body_html='<p>a</p>',
+                                    csrf_token=answer.json['token']).json['ok'])
+
+    def test_logged_out_or_someone_elses(self):
+        url = self.script('/my-notes/new', title='T', body_html='<p>a</p>').json['url']
+        self.client.get('/logout')
+        self.assertEqual(302, self.script(url, title='X', body_html='<p>x</p>').status_code)
+        self.login_as(self.create_user('other'))
+        self.assertEqual(403, self.script(url, title='X', body_html='<p>x</p>').status_code)
+        self.assertEqual('T', UserNote.query.one().title)
+
+    def test_preview_in_the_list(self):
+        self.client.post('/my-notes/new', data={'title': 'T', 'body': 'gos | пес'})
+        self.assertIn('gos, пес', self.client.get('/my-notes').get_data(as_text=True))
 
     def test_sections_apart(self):
         self.client.post('/english/my-notes/new', data={'title': 'Phrasal verbs', 'body': 'give up'})
@@ -324,6 +387,23 @@ class PhotoNotesTests(AppTestCase):
         self.assertEqual([], note.mistakes())
         self.assertIn('Tu canta', note.body)
         self.assertNotIn('Можливі помилки', self.client.get(url).get_data(as_text=True))
+
+    def test_suggestions_and_saving_by_itself(self):
+        """Saved by itself, a word may be half-typed: a suggestion stays until it is dismissed."""
+        found = [{'written': 'som', 'suggested': 'soc', 'why': ''}, {'written': 'cassa', 'suggested': 'casa', 'why': ''}]
+        note = UserNote(user_id=self.user.id, title='T', body='som cassa', body_html='<p>som cassa</p>',
+                        mistakes_json=json.dumps(found))
+        db.session.add(note)
+        db.session.commit()
+        url = '/my-notes/{}'.format(note.id)
+        saved = self.client.post(url, headers={'X-Requested-With': 'fetch'}, data={
+            'title': 'T', 'body_html': '<p>som cass</p>', 'auto': '1', 'dismissed': 'som',
+            'version': note.date_updated.isoformat()})
+        self.assertTrue(saved.json['ok'])
+        self.assertEqual(['cassa'], [item['written'] for item in db.session.get(UserNote, note.id).mistakes()])
+        self.assertNotIn('data-written="cassa"', self.client.get(url).get_data(as_text=True))  # not in the text now
+        self.client.post(url, data={'title': 'T', 'body_html': '<p>som cassa</p>'})
+        self.assertIn('data-written="cassa"', self.client.get(url).get_data(as_text=True))
 
     def test_the_request_says_not_to_correct(self):
         """The reasons are asked for in the language of the interface."""
