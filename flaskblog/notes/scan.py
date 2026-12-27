@@ -85,8 +85,8 @@ TURN_SCHEMA = {
     'properties': {'words': {'type': 'STRING'}, 'upright': {'type': 'INTEGER'}},
     'required': ['words', 'upright'],
 }
-# With a Gemini key: quick, and right on the pages tried (the first a little
-# more often); the second when the first is busy or over its limit.
+# With a Gemini key. The second is asked when the first is busy or over its
+# limit, and first for the second look: the two are seldom wrong together.
 TURN_MODELS = ('gemini-3.5-flash-lite', 'gemini-3.1-flash-lite')
 TURN_SIDE = 900  # of each copy
 TURN_SECONDS = 12  # for one question
@@ -187,11 +187,11 @@ def _ask_turn(key, model, sheet, seconds):
                               TURN_SCHEMA if key.provider == 'gemini' else None, seconds)
 
 
-def _upright_copy(sheet, keys, deadline):
+def _upright_copy(sheet, keys, deadline, models=TURN_MODELS):
     """The number of the upright copy on *sheet* (1 to 4), from the first key
     and model that say; None when none does."""
     for key in keys:
-        for model in TURN_MODELS if key.provider == 'gemini' else (key.model,):
+        for model in models if key.provider == 'gemini' else (key.model,):
             left = deadline - time.monotonic()
             if left < 3:
                 return None
@@ -212,14 +212,14 @@ def _upright_copy(sheet, keys, deadline):
 def upright(jpeg, keys):
     """The photo turned so that its text can be read; as it is when that
     cannot be told (the reading itself then says what is wrong with a key).
-    A turned page is asked about once more: now and then the model takes an
-    upright page for one on its side, and sees it when shown the result."""
+    A turned page is asked about once more, the other model first: now and
+    then one takes an upright page for a page on its side."""
     from PIL import Image
     page = Image.open(io.BytesIO(jpeg))
     deadline = time.monotonic() + TURN_TOTAL_SECONDS
     turned = 0
-    for _attempt in range(2):
-        number = _upright_copy(_four_ways(page.rotate(turned, expand=True)), keys, deadline)
+    for models in (TURN_MODELS, TURN_MODELS[::-1]):
+        number = _upright_copy(_four_ways(page.rotate(turned, expand=True)), keys, deadline, models)
         if number in (None, 1):
             break
         turned = (turned + 90 * (number - 1)) % 360

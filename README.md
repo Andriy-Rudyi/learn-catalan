@@ -1065,16 +1065,16 @@ button; on a phone it opens the camera): handwritten or printed notes or a
 word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
 the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
 turns it upright (a small first request shows the model the page turned four
-ways and asks which copy can be read, and once more after turning it: models
-guess most of the words of a page lying on its side), sends it with the
-person's own AI key (below; the site has no key for this), asking for the text
-exactly as written, as HTML that keeps its look (a table for anything laid out
-in columns, merged cells, headings, lists, coloured ink and highlighter,
+ways and asks which copy can be read, and another model once more after turning
+it: models guess most of the words of a page lying on its side), sends it with
+the person's own AI key (below; the site has no key for this), asking for the
+text exactly as written, as HTML that keeps its look (a table for anything laid
+out in columns, merged cells, headings, lists, coloured ink and highlighter,
 crossed-out and underlined words, ✓ and ✗, the numbers of exercises as written;
 Claude gets 16,000 tokens for the answer instead of 8,000, and an answer cut at
 the length limit asks the person to photograph the page in parts), and the
-vocabulary items in it (word,
-language, every translation the notes give; "gaitero, -a" is one word,
+vocabulary items in it (word, language, every translation the notes give;
+"gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's

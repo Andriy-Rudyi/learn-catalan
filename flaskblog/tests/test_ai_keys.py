@@ -314,6 +314,12 @@ class OwnKeyPhotoTests(AppTestCase):
                          [call[0][2:4] for call in asked.call_args_list])
         self.assertEqual('Mots', UserNote.query.one().title)
 
+    def test_the_other_model_takes_the_second_look(self):
+        key = self._key('gemini', 'gemini-flash-latest')
+        with mock.patch.object(providers, 'ask_json', side_effect=[{'upright': 2}, {'upright': 1}]) as asked:
+            scan.upright(_photo_bytes(), [key])
+        self.assertEqual(scan.TURN_MODELS, tuple(call[0][2] for call in asked.call_args_list))
+
     def test_who_says_how_the_page_is_turned(self):
         """A busy model: the next one; a refused key: the next key."""
         gemini, other = self._key('gemini', 'gemini-flash-latest'), self._key()
