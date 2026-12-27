@@ -3868,6 +3868,7 @@ a.translator-gloss:hover {
 .lesson-pdf[aria-expanded="true"] {
   background: var(--menu-hover);
   color: var(--accent-text);
+}
 
 /* Messages and reminders: cards in the bottom right corner (popups.js), under
    the reader's word panel (1040) and the dialogs. */
