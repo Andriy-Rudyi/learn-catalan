@@ -416,7 +416,7 @@ MESSAGES = {
     'чернетки': 'Entwürfe',
     'Інтерфейс': 'Oberfläche',
     '{done}% перекладено': '{done} % übersetzt',
-    'Інтерфейс сайту написано цією мовою.': 'In dieser Sprache ist die Website geschrieben.',
+    'Словник сайту каталонський, тож каталонською перекладають лише інтерфейс.': 'Das Wörterbuch der Website ist katalanisch, daher wird ins Katalanische nur die Oberfläche übersetzt.',
     'Історія змін': 'Verlauf',
     'Останні зміни': 'Letzte Änderungen',
     'інтерфейс': 'Oberfläche',
@@ -1083,23 +1083,20 @@ MESSAGES = {
     'день': 'Tag',
     # only after a preposition ("in 5 Tagen"), so in the dative
     'днів': 'Tagen',
-    'Сфотографуйте свої нотатки або список слів, написані від руки чи надруковані, будь-якою з мов сайту. Сайт прочитає текст, а знайдені слова можна буде одразу додати до «Мого словника». Помилки в нотатках він не виправляє, а лише підказує.':
-        'Machen Sie ein Foto Ihrer Notizen oder einer Wortliste, handgeschrieben oder gedruckt, in einer beliebigen Sprache der Website. Die Website liest den Text, und die gefundenen Wörter können direkt in „Mein Wörterbuch“ übernommen werden. Fehler in den Notizen korrigiert sie nicht, sie weist nur darauf hin.',
+    # Notes from photos, tongue twisters, lessons as PDF
+    'Сфотографуйте свої нотатки або список слів, написані від руки чи надруковані, будь-якою з мов сайту. Сайт прочитає текст, а знайдені слова можна буде одразу додати до «Мого словника». Помилки в нотатках він не виправляє, а лише підказує.': 'Fotografieren Sie Ihre Notizen oder eine Wörterliste, von Hand geschrieben oder gedruckt, in einer beliebigen Sprache der Website. Die Website liest den Text, und die gefundenen Wörter können Sie gleich in „Mein Wörterbuch“ aufnehmen. Fehler in den Notizen verbessert sie nicht, sie weist nur darauf hin.',
     'Можливі помилки': 'Mögliche Fehler',
-    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».':
-        'Die KI schreibt die Notizen so ab, wie sie dastehen, und korrigiert nichts von selbst. Das hier hielt sie für Fehler. Auch die KI kann sich irren: Entscheiden Sie selbst und klicken Sie dann auf „Speichern“.',
+    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'Die KI schreibt die Notizen so ab, wie sie dastehen, und verbessert nichts von selbst. Das hier hielt sie für einen Fehler. Auch die KI kann sich irren, entscheiden Sie also selbst und klicken Sie dann auf „Speichern“.',
     'Показати в тексті': 'Im Text zeigen',
-    'Виправити': 'Korrigieren',
+    'Виправити': 'Verbessern',
     'Лишити як є': 'So lassen',
     'У тексті цього вже немає.': 'Das steht nicht mehr im Text.',
     'Можливо, правильно: {word}': 'Vielleicht richtig: {word}',
-    'Час повторити слова': 'Zeit, Ihre Wörter zu wiederholen',
+    'Час повторити слова': 'Zeit, die Wörter zu wiederholen',
     'Скоромовки': 'Zungenbrecher',
     'Скоромовки до цього уроку': 'Zungenbrecher zu dieser Lektion',
-    'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.':
-        'Katalanische Zungenbrecher mit Übersetzung und Ton in zwei Geschwindigkeiten: Jeder übt einen Laut.',
-    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.':
-        'Jeder Zungenbrecher übt einen Laut. Hören Sie ihn langsam, sprechen Sie ihn nach und werden Sie dann schneller.',
+    'Каталонські скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Katalanische Zungenbrecher mit Übersetzung und Audio in zwei Geschwindigkeiten: Jeder übt einen Laut.',
+    'Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.': 'Jeder Zungenbrecher übt einen Laut. Hören Sie ihn langsam an, sprechen Sie ihn nach und werden Sie dann schneller.',
     'Повільно': 'Langsam',
     'Звичайний темп': 'Normales Tempo',
     'легка': 'leicht',
@@ -1108,16 +1105,13 @@ MESSAGES = {
     'народна': 'traditionell',
     'написана для сайту': 'für diese Website geschrieben',
     'Урок:': 'Lektion:',
-    'Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.':
-        'Zungenbrecher mit Übersetzung und Ton in zwei Geschwindigkeiten: Jeder übt einen Laut.',
-    'Запиши себе й порівняй': 'Nehmen Sie sich auf und vergleichen Sie',
+    'Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Zungenbrecher mit Übersetzung und Audio in zwei Geschwindigkeiten: Jeder übt einen Laut.',
+    'Запиши себе й порівняй': 'Aufnehmen und vergleichen',
     'Зупинити запис': 'Aufnahme beenden',
-    'Зразок': 'Beispiel',
+    'Зразок': 'Vorlage',
     'Ваш запис': 'Ihre Aufnahme',
-    'Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.':
-        'Das Mikrofon ist nicht verfügbar. Erlauben Sie den Zugriff in den Browsereinstellungen.',
-    'Запис вашого голосу залишається тільки на вашому пристрої.':
-        'Die Aufnahme Ihrer Stimme bleibt nur auf Ihrem Gerät.',
+    'Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.': 'Das Mikrofon ist nicht verfügbar. Erlauben Sie den Zugriff in den Browsereinstellungen.',
+    'Запис вашого голосу залишається тільки на вашому пристрої.': 'Die Aufnahme Ihrer Stimme bleibt nur auf Ihrem Gerät.',
     'Юніт': 'Einheit',
     'Відповіді': 'Lösungen',
     'Каталанська граматика': 'Katalanische Grammatik',
@@ -1125,11 +1119,12 @@ MESSAGES = {
     'Пояснення і вправи, рівні {first}–{last}': 'Erklärungen und Übungen, Niveaus {first}–{last}',
     'Пояснення і вправи': 'Erklärungen und Übungen',
     'частина {volume} з {total}': 'Band {volume} von {total}',
-    'Уся книга': 'Ganzes Buch',
+    'Уся книга': 'Das ganze Buch',
     'Завантажити PDF': 'PDF herunterladen',
-    'Книга PDF для друку': 'PDF-Buch zum Ausdrucken',
-    '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.':
-        '© {year} {site}, {host}. Drucken und Weitergeben zum Lernen und im Unterricht ist erlaubt, Verkaufen nicht.',
+    'Книга PDF для друку': 'PDF-Buch zum Drucken',
+    '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Drucken und Verteilen zum Lernen und für den Unterricht ist erlaubt, der Verkauf nicht.',
+
+    # -- videos in lessons -----------------------------------------------
     'Відео до теми': 'Videos zum Thema',
     'Відео завантажується з YouTube лише після натискання.':
         'Das Video wird erst nach dem Anklicken von YouTube geladen.',

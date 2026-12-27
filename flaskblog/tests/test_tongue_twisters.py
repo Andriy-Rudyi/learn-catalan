@@ -62,6 +62,7 @@ class TwistersPageTests(AppTestCase):
             if lang != 'uk':
                 self.assertEqual([], cyrillic_snippets(body.replace('Українська', '')), lang)
         self.assertIn('Embarbussaments', self._page('/tongue-twisters?lang=ca'))
+        self.assertIn('Zungenbrecher', self._page('/tongue-twisters?lang=de'))
 
     def test_two_speeds(self):
         body = self._page('/tongue-twisters')

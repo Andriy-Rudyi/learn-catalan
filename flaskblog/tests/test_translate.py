@@ -5,6 +5,7 @@ import unittest
 
 from flaskblog import db
 from flaskblog.i18n import source_key
+from flaskblog.i18n.ca import MESSAGES as CA
 from flaskblog.i18n.fr import MESSAGES as FR
 from flaskblog.models import (TranslationChange, TranslationSuggestion, Translator,
                               UiTranslation, Word)
@@ -58,6 +59,45 @@ class TranslatePlatformTests(AppTestCase):
         self.assertIn('Français', body)
         self.assertIn('noindex', body)
         self.assertIn('Disallow: /translate/', self.client.get('/robots.txt').data.decode())
+
+    def test_czech_and_portuguese(self):
+        body = self.client.get('/translate/?lang=en').data.decode()
+        for lang, name in (('cs', 'Čeština'), ('pt', 'Português')):
+            self.assertIn(name, body)
+            for page in ('dictionary', 'interface', 'history'):
+                url = '/translate/{}/{}'.format(lang, page)
+                self.assertIn(url, body)
+                self.assertEqual(200, self.client.get(url).status_code, url)
+        self.login_as(self.user)
+        self.post_sense(self.word('casa').senses[0], 'dům', lang='cs')
+        self.assertEqual('cs', TranslationSuggestion.query.one().lang)
+
+    def test_ukrainian_shows_the_progress_of_the_interface(self):
+        (row,) = [row for row in service.progress() if row['language'].code == 'uk']
+        self.assertEqual(row['interface_total'], row['interface'])
+        body = self.client.get('/translate/?lang=es').data.decode()
+        self.assertNotIn('El sitio está escrito en este idioma', body)
+        card = body.split('Ukrainian · uk')[1].split('</section>')[0]
+        self.assertIn('<span>Interfaz</span>', card)
+        self.assertIn('100%', card)
+
+    def test_catalan_has_the_interface_only(self):
+        db.session.add(Translator(user_id=self.translator.id, lang='ca'))
+        service.suggest(service.Target('ui', 'ca', ui_source=MENU_STRING), 'Paraules', self.user)
+        db.session.commit()
+        self.login_as(self.translator)
+        body = self.client.get('/translate/?lang=en').data.decode()
+        self.assertIn('Català', body)
+        self.assertIn('only the interface is translated into Catalan', body)
+        self.assertIn('/translate/ca/interface?status=suggestions', body)
+        self.assertNotIn('/translate/ca/dictionary', body)
+        self.assertEqual(404, self.client.get('/translate/ca/dictionary').status_code)
+        self.client.post('/translate/ca/interface', data={
+            'key': source_key(MENU_STRING), 'text': 'Els meus mots', 'action': 'save',
+            'base': CA[MENU_STRING]})
+        self.assertEqual('Els meus mots', UiTranslation.query.filter_by(lang='ca').one().text)
+        self.assertIn('Els meus mots', self.client.get('/translate/ca/history').data.decode())
+        self.assertIn('Els meus mots', self.client.get('/translate/?lang=ca').data.decode())
 
     def test_dictionary_page_lists_what_needs_work(self):
         body = self.client.get('/translate/fr/dictionary').data.decode()
@@ -232,7 +272,7 @@ class TranslatePlatformTests(AppTestCase):
         rows = {row['language'].code: row for row in service.progress()}
         self.assertEqual(3, rows['fr']['senses_total'])
         self.assertEqual((2, 0), (rows['fr']['senses'], rows['fr']['checked']))
-        self.assertIsNone(rows['uk']['interface'])
+        self.assertEqual(rows['uk']['interface_total'], rows['uk']['interface'])
         exported = service.export_dictionary('fr')
         self.assertEqual([('tocar', 'toucher ; jouer', '0')],
                          [(row['term'], row['translation'], row['reviewed']) for row in exported])

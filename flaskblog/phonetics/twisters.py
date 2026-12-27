@@ -5,8 +5,7 @@ data/tongue_twisters.json is a list, in the order of the page::
 
     {"slug": "plou-poc", "text": "Plou poc...", "spelling": "o, ò", "ipa": "ɔ",
      "lesson": "<slug of a phonetics lesson>", "level": "easy|medium|hard",
-     "origin": "folk|site", "uk": "...", "en": "...", "es": "...", "fr": "...",
-     "de": "..."}
+     "origin": "folk|site", "uk": "...", "en": "...", "es": "...", "fr": "...", "de": "..."}
 
 "folk" is a traditional one (public domain), "site" one written for this
 site; texts from books or other sites do not belong here.

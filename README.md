@@ -305,7 +305,7 @@ language (translation, example in that language, notes). Adding a language
 therefore needs no database change:
 
 1. Add it to `flaskblog/languages.py` if it is not there (French, Italian,
-   Spanish, Polish, German, Arabic and Chinese already are).
+   Spanish, Portuguese, Polish, Czech, German, Arabic and Chinese already are).
 2. Put its translations in `flaskblog/vocabulary/data/translations/<code>.csv`
    with the columns `term, translation, example, notes` and optionally
    `reviewed` (rows matched to `data/words.csv` by `term`), or import a CSV with `translation_<code>`
@@ -471,7 +471,10 @@ its imperfective partner.
   that have no Ukrainian translation (the ones imported from DACCO) the
   proposals, meaning by meaning, as drafts: about 6,850 words. Their pages
   say the translation is automatic and unchecked, and they wait on the
-  translation platform. `pivot-import --remove` takes back the ones nobody
+  translation platform. Where the two routes find nothing it takes the draft
+  in `vocabulary/data/derived/uk-drafts.jsonl` (about 12,900 words, made with
+  a neural translator and checks; see the README there).
+  `pivot-import --remove` takes back the ones nobody
   has checked.
 * `flask vocabulary pivot-export` writes the derived Ukrainian-Catalan
   dictionary, `vocabulary/data/derived/uk-ca.jsonl` (14,865 Ukrainian
@@ -538,7 +541,8 @@ The limit is counted per server process. Errors are
 `/translate` (linked at the bottom of the menu as “Help translate”) is the
 site's own translation tool, in the same database. For every language in
 `flaskblog/languages.py` it shows how much of the dictionary and of the
-interface is translated and checked, and has three pages:
+interface is translated and checked (Catalan, the language of the dictionary,
+has the interface only), and has three pages:
 
 - **Dictionary**: each word as a card, every meaning with its English and
   Ukrainian, plus the example and notes; filters for what needs work, no

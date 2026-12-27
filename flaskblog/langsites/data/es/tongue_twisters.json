@@ -25,7 +25,7 @@
     "en": "Julián the boss leaves the red box of soap in the garden.",
     "fr": "Le chef Julián laisse la boîte rouge de savon dans le jardin.",
     "ca": "El cap Julián deixa la capsa vermella de sabó al jardí.",
-    "de": "Der Chef Julián lässt die rote Seifenschachtel im Garten."
+    "de": "Der Chef Julián lässt die rote Seifenkiste im Garten stehen."
   },
   {
     "slug": "cinco-cebras",
@@ -39,7 +39,7 @@
     "en": "Five zebras hunt twelve blue shoes in the square.",
     "fr": "Cinq zèbres chassent douze chaussures bleues sur la place.",
     "ca": "Cinc zebres cacen dotze sabates blaves a la plaça.",
-    "de": "Fünf Zebras jagen zwölf blaue Schuhe auf dem Platz."
+    "de": "Fünf Zebras jagen auf dem Platz zwölf blaue Schuhe."
   },
   {
     "slug": "gato-gustavo",
@@ -67,7 +67,7 @@
     "en": "Pablito hammered in a little nail. Which little nail did Pablito hammer in?",
     "fr": "Pablito a planté un petit clou. Quel petit clou Pablito a-t-il planté ?",
     "ca": "En Pablito va clavar un clauet. Quin clauet va clavar en Pablito?",
-    "de": "Pablito schlug einen kleinen Nagel ein. Welchen kleinen Nagel schlug Pablito ein?"
+    "de": "Pablito schlug ein Nägelchen ein. Welches Nägelchen schlug Pablito ein?"
   },
   {
     "slug": "cielo-enladrillado",
@@ -81,7 +81,7 @@
     "en": "The sky is bricked over. Who will unbrick it? The unbricker who unbricks it will be a good unbricker.",
     "fr": "Le ciel est couvert de briques. Qui enlèvera ses briques ? Celui qui les enlèvera sera un bon ouvrier.",
     "ca": "El cel està enrajolat. Qui el desenrajolarà? El desenrajolador que el desenrajoli, bon desenrajolador serà.",
-    "de": "Der Himmel ist zugemauert. Wer wird ihn aufmauern? Der Aufmaurer, der ihn aufmauert, wird ein guter Aufmaurer sein."
+    "de": "Der Himmel ist mit Ziegeln gepflastert. Wer wird die Ziegel entfernen? Wer sie entfernt, wird ein guter Ziegelentferner sein."
   },
   {
     "slug": "maria-y-dario",
@@ -137,6 +137,6 @@
     "en": "R and R cigar, R and R barrel. The railway wagons, loaded with sugar, run fast.",
     "fr": "R et R cigare, R et R baril. Les wagons du chemin de fer, chargés de sucre, roulent vite.",
     "ca": "Erra amb erra cigar, erra amb erra barril. Corren de pressa els vagons del ferrocarril, carregats de sucre.",
-    "de": "R und R Zigarre, R und R Fass. Schnell fahren die Eisenbahnwagen, beladen mit Zucker."
+    "de": "R und R Zigarre, R und R Fass. Schnell rollen die mit Zucker beladenen Wagen der Eisenbahn."
   }
 ]

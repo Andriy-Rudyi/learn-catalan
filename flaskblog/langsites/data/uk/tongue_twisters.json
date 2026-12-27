@@ -11,7 +11,7 @@
     "es": "Una paloma orgullosa se pasea orgullosa por la colina, y los gansos, por el huerto.",
     "fr": "Un pigeon fier se promène fièrement sur la colline, et les oies dans le potager.",
     "ca": "Un colom orgullós es passeja orgullosament pel turó, i les oques, per l’hort.",
-    "de": "Eine stolze Taube spaziert stolz über den Hügel und die Gänse durch den Gemüsegarten."
+    "de": "Eine stolze Taube spaziert stolz über den Hügel, und die Gänse durch den Gemüsegarten."
   },
   {
     "slug": "gava-na-ganku",
@@ -65,7 +65,7 @@
     "es": "Un escarabajo amarillo mastica una bellota y es amigo de una rana.",
     "fr": "Un scarabée jaune mâche un gland et est ami avec une grenouille.",
     "ca": "Un escarabat groc mastega una gla i és amic d’una granota.",
-    "de": "Ein gelber Käfer kaut eine Eichel und ist mit einer Kröte befreundet."
+    "de": "Ein gelber Käfer kaut eine Eichel und ist mit einem Frosch befreundet."
   },
   {
     "slug": "shchedryi-shchyhol",
@@ -91,7 +91,7 @@
     "es": "Un chico descalzo siega heno, el rocío le moja los pies descalzos.",
     "fr": "Un garçon pieds nus fauche le foin, la rosée mouille ses pieds nus.",
     "ca": "Un noi descalç sega fenc, la rosada li mulla els peus descalços.",
-    "de": "Ein barfüßiger Junge mäht Heu, der Tau benetzt seine nackten Füße."
+    "de": "Ein barfüßiger Junge mäht Heu, der Tau benetzt seine bloßen Füße."
   },
   {
     "slug": "krychav-arkhyp",
@@ -104,7 +104,7 @@
     "es": "Arjip gritaba, Arjip se quedó ronco. Arjip no debe gritar hasta quedarse ronco.",
     "fr": "Arkhyp criait, Arkhyp s’est enroué. Arkhyp ne doit pas crier jusqu’à s’enrouer.",
     "ca": "L’Arkhip cridava, l’Arkhip es va quedar ronc. L’Arkhip no ha de cridar fins a quedar-se ronc.",
-    "de": "Archyp schrie, Archyp wurde heiser. Archyp soll sich nicht heiser schreien."
+    "de": "Archyp schrie, Archyp wurde heiser. Archyp soll nicht schreien, bis er heiser ist."
   },
   {
     "slug": "khytra-soroka",
@@ -143,6 +143,6 @@
     "es": "Había una vez una cuba que se deshizo en medias cubitas.",
     "fr": "Il était une fois un baquet qui se défit en petits demi-baquets.",
     "ca": "Una vegada hi havia una galleda gran que es va desfer en mitges galledetes.",
-    "de": "Es war einmal ein Zuber, und er zerfiel in kleine Halbzuber."
+    "de": "Es war einmal ein Zuber, der zerfiel in lauter kleine halbe Zuberchen."
   }
 ]
