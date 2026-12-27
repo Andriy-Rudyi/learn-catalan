@@ -4,7 +4,7 @@
 {% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
 <div class="my-notes">
   <p class="small"><a href="{{ list_url }}">← {{ _('Усі конспекти') }}</a></p>
-  <form method="POST" action="{{ action }}">
+  <form method="POST" action="{{ action }}" id="note-form">
     {{ form.hidden_tag() }}
     <div class="mb-3">
       <label class="form-label small text-muted" for="note-title">{{ _('Заголовок') }}</label>
@@ -21,6 +21,31 @@
       {% if note %}<span class="small text-muted align-self-center">{{ _('Змінено') }}: {{ note.date_updated.strftime('%d.%m.%Y %H:%M') }}</span>{% endif %}
     </div>
   </form>
+  {% if mistakes %}
+  {#- The model copied the notes as they are; what it takes for a mistake is
+      only suggested here. The buttons work on the text in the editor
+      (static/notes-editor.js); nothing is kept until the note is saved. #}
+  <section class="content-section mt-4" id="note-mistakes">
+    <h2 class="h5">{{ _('Можливі помилки') }}</h2>
+    <p class="small text-muted">{{ _('ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».') }}</p>
+    <ul class="list-unstyled mb-0">
+      {% for item in mistakes %}
+      <li class="note-mistake" data-written="{{ item.written }}" data-suggested="{{ item.suggested }}">
+        <div class="note-mistake-text">
+          <button type="button" class="btn btn-link p-0" data-mistake="show" title="{{ _('Показати в тексті') }}">{{ item.written }}</button>
+          → <strong>{{ item.suggested }}</strong>
+          {% if item.why %}<div class="small text-muted">{{ item.why }}</div>{% endif %}
+        </div>
+        <div class="note-mistake-buttons">
+          <button type="button" class="btn btn-sm btn-outline-success" data-mistake="accept">{{ _('Виправити') }}</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-mistake="dismiss">{{ _('Лишити як є') }}</button>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="small text-warning-emphasis mb-0" id="note-mistake-missing" role="status" hidden>{{ _('У тексті цього вже немає.') }}</p>
+  </section>
+  {% endif %}
   {% if found_words %}
   {% set names = {'ca': _('Каталанська'), 'uk': _('Українська'), 'en': _('Англійська'), 'es': _('Іспанська'), 'fr': _('Французька'), 'de': _('Німецька')} %}
   <section class="content-section mt-4">
@@ -38,7 +63,8 @@
                        {% if item.known is none %}disabled{% else %}checked{% endif %}>
               </td>
               <td><label for="w{{ loop.index0 }}" lang="{{ item.lang }}">{% if item.url %}<a href="{{ item.url }}">{{ item.word }}</a>{% else %}{{ item.word }}{% endif %}</label>
-                {% if item.note %}<span class="small text-muted" lang="{{ item.lang }}">{{ item.note }}</span>{% endif %}</td>
+                {% if item.note %}<span class="small text-muted" lang="{{ item.lang }}">{{ item.note }}</span>{% endif %}
+                {% for other in mistakes if other.written == item.word %}<div class="small text-muted">{{ _('Можливо, правильно: {word}', word=other.suggested) }}</div>{% endfor %}</td>
               <td class="text-muted small">
                 {% for other in item.translations %}<div><span{% if other.lang %} lang="{{ other.lang }}"{% endif %}>{{ other.text }}</span>{% if other.lang %} <span class="text-uppercase opacity-75">{{ other.lang }}</span>{% endif %}</div>{% endfor %}
               </td>
