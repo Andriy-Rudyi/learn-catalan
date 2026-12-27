@@ -403,6 +403,7 @@ MESSAGES = {
     'Інтерфейс': 'Interface',
     '{done}% перекладено': '{done} % traduit',
     'Інтерфейс сайту написано цією мовою.': 'Le site est écrit dans cette langue.',
+    "Словник сайту каталонський, тож каталонською перекладають лише інтерфейс.": "Le dictionnaire du site est en catalan : seule l’interface est donc traduite en catalan.",
     'Історія змін': 'Historique',
     'Останні зміни': 'Modifications récentes',
     'інтерфейс': 'interface',

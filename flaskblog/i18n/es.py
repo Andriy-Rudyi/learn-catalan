@@ -394,6 +394,7 @@ MESSAGES = {
     'Інтерфейс': 'Interfaz',
     '{done}% перекладено': '{done}% traducido',
     'Інтерфейс сайту написано цією мовою.': 'El sitio está escrito en este idioma.',
+    "Словник сайту каталонський, тож каталонською перекладають лише інтерфейс.": "El diccionario del sitio es catalán, así que al catalán solo se traduce la interfaz.",
     'Історія змін': 'Historial',
     'Останні зміни': 'Cambios recientes',
     'інтерфейс': 'interfaz',

@@ -24,7 +24,9 @@ _ALL = (
     Language('fr', 'French', 'Français', False),
     Language('it', 'Italian', 'Italiano', False),
     Language('es', 'Spanish', 'Español', False),
+    Language('pt', 'Portuguese', 'Português', False),
     Language('pl', 'Polish', 'Polski', False),
+    Language('cs', 'Czech', 'Čeština', False),
     Language('de', 'German', 'Deutsch', False),
     Language('ar', 'Arabic', 'العربية', True),
     Language('zh', 'Chinese', '中文', False),
@@ -32,6 +34,9 @@ _ALL = (
 
 LANGUAGES = {language.code: language for language in _ALL}
 CODES = tuple(language.code for language in _ALL)
+
+# Catalan itself: the dictionary is not translated into it, the interface is.
+CATALAN = Language(SOURCE, 'Catalan', 'Català', False)
 
 # Where a missing translation is taken from, after the language asked for.
 # Spanish last: words that came from Apertium have nothing else.

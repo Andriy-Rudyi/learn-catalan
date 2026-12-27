@@ -6,7 +6,8 @@ Two things are translated here, into any language of flaskblog/languages.py:
   reference, plus each word's example and notes;
 * the interface: the strings of flaskblog/i18n, whose source is Ukrainian.
   What is saved here (UiTranslation) overrides the catalogue files;
-  ``flask translations export`` writes it back into them.
+  ``flask translations export`` writes it back into them. The interface
+  alone is translated into Catalan, the language of the dictionary.
 
 Translators of a language (Translator, granted in the admin panel; the
 editor counts as one for every language) save directly and check drafts.
@@ -22,13 +23,15 @@ from sqlalchemy import and_, or_
 from flaskblog import db
 from flaskblog.i18n import (EN_MESSAGES, FALLBACK_LANGUAGE, SOURCE_LANGUAGE, _CATALOGS,
                             catalog_entry, forget_overrides, gettext as _, overrides, source_key)
-from flaskblog.languages import CODES, LANGUAGES
+from flaskblog.languages import CATALAN, CODES, LANGUAGES, SOURCE
 from flaskblog.models import (SenseTranslation, TranslationChange, TranslationSuggestion,
                               Translator, UiTranslation, Word, WordSense, WordTranslation)
 from flaskblog.permissions import is_admin
 from flaskblog.vocabulary import senses
 
 ALL_LANGUAGES = '*'
+# Everything on the platform: the dictionary's languages, then Catalan.
+PLATFORM_LANGUAGES = dict(LANGUAGES, **{SOURCE: CATALAN})
 # Someone without translator rights may have this many suggestions waiting.
 MAX_OPEN_SUGGESTIONS = 300
 MAX_TEXT = 255        # a meaning, an example (the database columns)
@@ -42,11 +45,11 @@ def dictionary_languages():
 def interface_languages():
     """The interface is written in Ukrainian; every other language can be
     translated (the language menu shows the ones in flaskblog/i18n)."""
-    return [code for code in CODES if code != SOURCE_LANGUAGE]
+    return [code for code in PLATFORM_LANGUAGES if code != SOURCE_LANGUAGE]
 
 
 def language_exists(lang):
-    return lang in LANGUAGES
+    return lang in PLATFORM_LANGUAGES
 
 
 def reference_languages(lang):
@@ -438,7 +441,7 @@ def progress():
     )
     strings = interface_strings()
     rows = []
-    for code in CODES:
+    for code in PLATFORM_LANGUAGES:
         translated, checked = sense_counts.get(code, (0, 0))
         if code == SOURCE_LANGUAGE:
             ui_done = None
@@ -447,7 +450,8 @@ def progress():
             catalog = _CATALOGS.get(code, {})
             ui_done = sum(1 for source in strings if source in site or source in catalog)
         rows.append({
-            'language': LANGUAGES[code],
+            'language': PLATFORM_LANGUAGES[code],
+            'dictionary': code in LANGUAGES,
             'senses': translated,
             'checked': checked,
             'senses_total': total_senses,

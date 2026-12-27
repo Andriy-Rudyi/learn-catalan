@@ -3,7 +3,7 @@ from itsdangerous.url_safe import URLSafeTimedSerializer as Serializer
 from flask import current_app
 from flaskblog import db, login_manager
 from flaskblog.i18n import content_language, get_locale, gettext
-from flaskblog.languages import CODES as LANGUAGE_CODES, fallback_chain
+from flaskblog.languages import CODES as LANGUAGE_CODES, SOURCE, fallback_chain
 from flaskblog.permissions import is_admin
 from flask_login import UserMixin
 from flask_admin.contrib.sqla import ModelView
@@ -789,7 +789,7 @@ class TranslatorView(ModelView):
     column_list = ['user', 'lang']
     form_columns = ['user', 'lang']
     form_ajax_refs = {'user': {'fields': ['username'], 'page_size': 20}}
-    form_choices = {'lang': [('*', '*')] + [(code, code) for code in LANGUAGE_CODES]}
+    form_choices = {'lang': [('*', '*')] + [(code, code) for code in LANGUAGE_CODES + (SOURCE,)]}
 
     def is_accessible(self):
         return is_admin()
