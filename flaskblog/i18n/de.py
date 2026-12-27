@@ -1083,4 +1083,18 @@ MESSAGES = {
     'день': 'Tag',
     # only after a preposition ("in 5 Tagen"), so in the dative
     'днів': 'Tagen',
+    # Lessons as PDF
+    'Юніт': 'Einheit',
+    'Відповіді': 'Lösungen',
+    'Каталанська граматика': 'Katalanische Grammatik',
+    'Пояснення і вправи, рівень {level}': 'Erklärungen und Übungen, Niveau {level}',
+    'Пояснення і вправи, рівні {first}–{last}': 'Erklärungen und Übungen, Niveaus {first}–{last}',
+    'Пояснення і вправи': 'Erklärungen und Übungen',
+    'частина {volume} з {total}': 'Band {volume} von {total}',
+    'Уся книга': 'Ganzes Buch',
+    'Завантажити PDF': 'PDF herunterladen',
+    'Книга PDF для друку': 'PDF-Buch zum Drucken',
+    '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Darf zum Lernen und im Unterricht ausgedruckt und verteilt, aber nicht verkauft werden.',
+    'Для друку: пояснення, вправи й відповіді': 'Zum Drucken: Erklärungen, Übungen und Lösungen',
+    'Окремий рівень': 'Ein Niveau',
 }

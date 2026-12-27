@@ -313,7 +313,9 @@ DE = [
      '</ul>'),
     ('content', 'Wem die Inhalte gehören',
      '<p>Lektionen, Übungen, Texte, Übersetzungen, Audiodateien, Gestaltung und Code der Website gehören dem '
-     'Projekt: Sie dürfen ohne Erlaubnis nicht kopiert oder verbreitet werden. Ein Teil der Daten (zum Beispiel '
+     'Projekt: Sie dürfen ohne Erlaubnis nicht kopiert oder verbreitet werden. Lektionen, die die Website '
+     'als PDF anbietet, dürfen zum Lernen und im Unterricht ausgedruckt und verteilt werden, kostenlos und '
+     'mit Quellenangabe; verkaufen oder auf anderen Websites veröffentlichen darf man sie nicht. Ein Teil der Daten (zum Beispiel '
      'Wörter und Übersetzungen aus Wiktionary, Apertium, Softcatalà, die Verbkonjugationen) stammt aus offenen '
      'Quellen: Für sie gelten deren Lizenzen, und diese Teile dürfen zu deren Bedingungen genutzt werden. Die '
      'Quellen sind auf der Seite <a href="{developers}">API für Entwickler</a> aufgeführt.</p>'),
