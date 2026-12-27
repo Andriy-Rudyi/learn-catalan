@@ -393,7 +393,7 @@ MESSAGES = {
     'чернетки': 'esborranys',
     'Інтерфейс': 'Interfície',
     '{done}% перекладено': '{done}% traduït',
-    'Інтерфейс сайту написано цією мовою.': 'El lloc està escrit en aquesta llengua.',
+    "Словник сайту каталонський, тож каталонською перекладають лише інтерфейс.": "El diccionari del lloc web és en català, així que en aquesta llengua només es tradueix la interfície.",
     'Історія змін': 'Historial',
     'Останні зміни': 'Canvis recents',
     'інтерфейс': 'interfície',

@@ -19,3 +19,21 @@ It is made from sources under different licences: Wiktionary (CC BY-SA
 4.0), DACCO (LGPL-2.1 / CC BY-SA 2.5) and Apertium (GPL-2.0). Pairs whose
 evidence does not include `es` owe nothing to Apertium. Credit all three
 when sharing the file.
+
+# Ukrainian drafts
+
+`uk-drafts.jsonl`: Ukrainian for 12,900 words the two routes above find
+nothing for, one word a line, one text per meaning (`""` for a meaning left
+without one). `flask vocabulary pivot-import` puts them in as unchecked
+drafts. Nobody who speaks the language has gone through them yet.
+
+* About 11,300 were made with the neural models of the translator
+  (Mozilla's Catalan-English, Spanish-English and English-Ukrainian, MPL
+  2.0). A text was kept only if it is a known Ukrainian word of the same
+  part of speech; two sources agree on it (the word's Catalan, its Spanish,
+  its English, Wiktionary, or the likeness of an international word);
+  translated back into English it gives the word it came from, unless the
+  sources agree outright; and Wiktionary's Spanish-Ukrainian pairs do not
+  say otherwise. In samples read by eye about nine in ten were right.
+* About 1,600 common words (by the OpenSubtitles frequency list) were written
+  one by one by an AI model, where the routes gave nothing or a wrong meaning.

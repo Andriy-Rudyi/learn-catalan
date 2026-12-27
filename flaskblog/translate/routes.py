@@ -5,7 +5,6 @@ from flask_login import current_user, login_required
 
 from flaskblog import db
 from flaskblog.i18n import gettext as _
-from flaskblog.languages import LANGUAGES
 from flaskblog.models import (TranslationChange, TranslationSuggestion, User, Word,
                               WordSense)
 from flaskblog.translate import service
@@ -20,7 +19,7 @@ STRINGS_PER_PAGE = 40
 @translate.app_context_processor
 def inject_translate():
     def language_label(code):
-        language = LANGUAGES.get(code)
+        language = service.PLATFORM_LANGUAGES.get(code)
         if language is None:
             return code
         from flaskblog.i18n import get_locale
@@ -32,7 +31,7 @@ def _language(lang, interface=False):
     allowed = service.interface_languages() if interface else service.dictionary_languages()
     if lang not in allowed:
         abort(404)
-    return LANGUAGES[lang]
+    return service.PLATFORM_LANGUAGES[lang]
 
 
 def _back(default):
@@ -233,7 +232,7 @@ def decide(suggestion_id, decision):
 
 @translate.route('/<lang>/history')
 def history(lang):
-    language = _language(lang)
+    language = service.PLATFORM_LANGUAGES.get(lang) or abort(404)
     return render_template(
         'translate_history.html',
         title=_('Історія перекладів: {language}', language=language.native),

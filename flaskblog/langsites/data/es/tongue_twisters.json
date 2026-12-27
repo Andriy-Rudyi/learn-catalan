@@ -10,7 +10,8 @@
     "uk": "Маленькому хлопчикові сниться ананас і гора каштанів.",
     "en": "The little boy dreams of a pineapple and a mountain of chestnuts.",
     "fr": "Le petit garçon rêve d’un ananas et d’une montagne de châtaignes.",
-    "ca": "El nen petit somia una pinya i una muntanya de castanyes."
+    "ca": "El nen petit somia una pinya i una muntanya de castanyes.",
+    "de": "Der kleine Junge träumt von einer Ananas und einem Berg Kastanien."
   },
   {
     "slug": "jefe-julian",
@@ -23,7 +24,8 @@
     "uk": "Начальник Хуліан залишає червону коробку мила в саду.",
     "en": "Julián the boss leaves the red box of soap in the garden.",
     "fr": "Le chef Julián laisse la boîte rouge de savon dans le jardin.",
-    "ca": "El cap Julián deixa la capsa vermella de sabó al jardí."
+    "ca": "El cap Julián deixa la capsa vermella de sabó al jardí.",
+    "de": "Der Chef Julián lässt die rote Seifenkiste im Garten stehen."
   },
   {
     "slug": "cinco-cebras",
@@ -36,7 +38,8 @@
     "uk": "П’ять зебр полюють на дванадцять синіх черевиків на площі.",
     "en": "Five zebras hunt twelve blue shoes in the square.",
     "fr": "Cinq zèbres chassent douze chaussures bleues sur la place.",
-    "ca": "Cinc zebres cacen dotze sabates blaves a la plaça."
+    "ca": "Cinc zebres cacen dotze sabates blaves a la plaça.",
+    "de": "Fünf Zebras jagen auf dem Platz zwölf blaue Schuhe."
   },
   {
     "slug": "gato-gustavo",
@@ -49,7 +52,8 @@
     "uk": "Кіт Густаво виграє печиво, горошок і гітару.",
     "en": "Gustavo the cat wins biscuits, peas and a guitar.",
     "fr": "Le chat Gustavo gagne des biscuits, des petits pois et une guitare.",
-    "ca": "El gat Gustavo guanya galetes, pèsols i una guitarra."
+    "ca": "El gat Gustavo guanya galetes, pèsols i una guitarra.",
+    "de": "Der Kater Gustavo gewinnt Kekse, Erbsen und eine Gitarre."
   },
   {
     "slug": "pablito",
@@ -62,7 +66,8 @@
     "uk": "Пабліто забив цвяшок. Який цвяшок забив Пабліто?",
     "en": "Pablito hammered in a little nail. Which little nail did Pablito hammer in?",
     "fr": "Pablito a planté un petit clou. Quel petit clou Pablito a-t-il planté ?",
-    "ca": "En Pablito va clavar un clauet. Quin clauet va clavar en Pablito?"
+    "ca": "En Pablito va clavar un clauet. Quin clauet va clavar en Pablito?",
+    "de": "Pablito schlug ein Nägelchen ein. Welches Nägelchen schlug Pablito ein?"
   },
   {
     "slug": "cielo-enladrillado",
@@ -75,7 +80,8 @@
     "uk": "Небо викладене цеглою. Хто зніме з нього цеглу? Той, хто її зніме, буде добрим майстром.",
     "en": "The sky is bricked over. Who will unbrick it? The unbricker who unbricks it will be a good unbricker.",
     "fr": "Le ciel est couvert de briques. Qui enlèvera ses briques ? Celui qui les enlèvera sera un bon ouvrier.",
-    "ca": "El cel està enrajolat. Qui el desenrajolarà? El desenrajolador que el desenrajoli, bon desenrajolador serà."
+    "ca": "El cel està enrajolat. Qui el desenrajolarà? El desenrajolador que el desenrajoli, bon desenrajolador serà.",
+    "de": "Der Himmel ist mit Ziegeln gepflastert. Wer wird die Ziegel entfernen? Wer sie entfernt, wird ein guter Ziegelentferner sein."
   },
   {
     "slug": "maria-y-dario",
@@ -88,7 +94,8 @@
     "uk": "Марія дивиться на мордочку папуги Даріо.",
     "en": "María looks at the face of Darío the parrot.",
     "fr": "María regarde la tête du perroquet Darío.",
-    "ca": "La María mira la cara del lloro Darío."
+    "ca": "La María mira la cara del lloro Darío.",
+    "de": "María schaut dem Papagei Darío ins Gesicht."
   },
   {
     "slug": "tres-tigres",
@@ -101,7 +108,8 @@
     "uk": "Троє сумних тигрів ковтали пшеницю на пшеничному полі.",
     "en": "Three sad tigers were gulping wheat in a wheat field.",
     "fr": "Trois tigres tristes avalaient du blé dans un champ de blé.",
-    "ca": "Tres tigres tristos s’empassaven blat en un camp de blat."
+    "ca": "Tres tigres tristos s’empassaven blat en un camp de blat.",
+    "de": "Drei traurige Tiger verschlangen Weizen in einem Weizenfeld."
   },
   {
     "slug": "perro-de-san-roque",
@@ -114,7 +122,8 @@
     "uk": "Собака святого Роха не має хвоста, бо Рамон Рамірес його відрізав.",
     "en": "Saint Roch’s dog has no tail, because Ramón Ramírez has cut it off.",
     "fr": "Le chien de saint Roch n’a pas de queue, parce que Ramón Ramírez la lui a coupée.",
-    "ca": "El gos de sant Roc no té cua, perquè en Ramón Ramírez l’hi ha tallada."
+    "ca": "El gos de sant Roc no té cua, perquè en Ramón Ramírez l’hi ha tallada.",
+    "de": "Der Hund des heiligen Rochus hat keinen Schwanz, weil Ramón Ramírez ihn abgeschnitten hat."
   },
   {
     "slug": "erre-con-erre",
@@ -127,6 +136,7 @@
     "uk": "Ер та ер – сигара, ер та ер – барило. Швидко мчать вагони залізниці, навантажені цукром.",
     "en": "R and R cigar, R and R barrel. The railway wagons, loaded with sugar, run fast.",
     "fr": "R et R cigare, R et R baril. Les wagons du chemin de fer, chargés de sucre, roulent vite.",
-    "ca": "Erra amb erra cigar, erra amb erra barril. Corren de pressa els vagons del ferrocarril, carregats de sucre."
+    "ca": "Erra amb erra cigar, erra amb erra barril. Corren de pressa els vagons del ferrocarril, carregats de sucre.",
+    "de": "R und R Zigarre, R und R Fass. Schnell rollen die mit Zucker beladenen Wagen der Eisenbahn."
   }
 ]
