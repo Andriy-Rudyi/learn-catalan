@@ -664,7 +664,8 @@ here: the text is the author's).
   city, a burnt birthday cake, a rainy weekend). The same six stories,
   written afresh in each language rather than translated word for word,
   are in the English, French and German sections (*First Stories*,
-  *Premières histoires*, *Erste Geschichten*).
+  *Premières histoires*, *Erste Geschichten*); the Ukrainian and Spanish
+  sections have the English ones in translation.
 - Works for school reading in the English section, originals from Project
   Gutenberg: *Alice's Adventures in Wonderland* (#11, twelve chapters),
   O. Henry's *The Gift of the Magi* (#7256) and *The Last Leaf* (from #3707),

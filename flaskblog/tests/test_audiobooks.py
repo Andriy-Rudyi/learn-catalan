@@ -366,7 +366,7 @@ class AzureScriptTests(unittest.TestCase):
         # A work to its end before the next one: a voice is offered for whole works.
         order = [(lang, slug, number) for lang, slug, number, _title, _pieces in module.queue(settings)]
         # The shortest work of a language first.
-        self.assertEqual(('uk', 'the-gift-of-the-magi', 1), order[0])
+        self.assertEqual(('uk', 'first-stories', 1), order[0])
         ukrainian = [item[1] for item in order if item[0] == 'uk']
         self.assertLess(ukrainian.index('rikki-tikki-tavi'), ukrainian.index('martin-eden'))
         start = [item[0] for item in order].index('ca')

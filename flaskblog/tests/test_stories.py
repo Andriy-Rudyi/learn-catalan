@@ -34,6 +34,17 @@ class StoryCollectionsTests(AppTestCase):
             self.assertEqual(200, story.status_code, code)
             self.assertIn(title, story.get_data(as_text=True))
 
+    def test_first_stories_translated(self):
+        for code, section, title in (('uk', 'ukrainian', 'Де Мімі?'), ('es', 'spanish', '¿Dónde está Mimi?')):
+            self.assertEqual(6, len(reading.work(code, 'first-stories')['files']), code)
+            for number in range(1, 7):
+                text = parallel.paragraphs(code, 'first-stories', number)
+                self.assertEqual(len(parallel.paragraphs('en', 'first-stories', number)), len(text), (code, number))
+                self.assertNotRegex(' '.join(text), '["—]', (code, number))
+                self.assertTrue(all(p.count('«') == p.count('»') for p in text), (code, number))
+            page = self.client.get('/{}/reading/first-stories/3'.format(section)).get_data(as_text=True)
+            self.assertIn(title, page)
+
     def test_catalan_collection(self):
         work = works.load('primeres-histories')
         self.assertEqual(('novel', 6), (work['kind'], len(work['chapters'])))
