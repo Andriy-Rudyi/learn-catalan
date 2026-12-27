@@ -661,6 +661,12 @@ here: the text is the author's).
   Kipling's *Rikki-Tikki-Tavi* (from #236). A poem is one paragraph, its lines
   joined with " / "; the lines of later editions that #11 gives in brackets
   are left out.
+- *The Gift of the Magi*, *The Last Leaf* and *Rikki-Tikki-Tavi* are also
+  read whole in Catalan, Ukrainian, Spanish, French and German, in new
+  translations made for this site from the English, paragraph for paragraph,
+  under the same slug as the original: that is how a selection finds its
+  translation in the book (`flaskblog/reader/parallel.py`). *Alice* and
+  *Winnie-the-Pooh* are not translated yet, *Othello* only into Catalan.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors

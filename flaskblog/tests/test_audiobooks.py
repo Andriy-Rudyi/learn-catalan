@@ -365,7 +365,10 @@ class AzureScriptTests(unittest.TestCase):
         self.assertEqual(set(settings['order']), set(settings['voices']))
         # A work to its end before the next one: a voice is offered for whole works.
         order = [(lang, slug, number) for lang, slug, number, _title, _pieces in module.queue(settings)]
-        self.assertEqual(('uk', 'martin-eden', 1), order[0])
+        # The shortest work of a language first.
+        self.assertEqual(('uk', 'the-gift-of-the-magi', 1), order[0])
+        ukrainian = [item[1] for item in order if item[0] == 'uk']
+        self.assertLess(ukrainian.index('rikki-tikki-tavi'), ukrainian.index('martin-eden'))
         start = [item[0] for item in order].index('ca')
         self.assertEqual({'uk', 'es', 'fr', 'de'}, {item[0] for item in order[:start]})
         turns = [item[:2] for item, before in zip(order, [None] + order) if not before or item[:2] != before[:2]]

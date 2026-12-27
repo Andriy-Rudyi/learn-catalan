@@ -5,7 +5,7 @@ and works shown only from a given day ("available_from")."""
 from unittest import mock
 
 from flaskblog.langsites import reading
-from flaskblog.reader import works
+from flaskblog.reader import parallel, works
 from flaskblog.tests.helpers import AppTestCase
 
 POOH = {'en': 'winnie-the-pooh', 'fr': 'winnie-l-ourson', 'de': 'pu-der-baer'}
@@ -74,6 +74,43 @@ class SchoolReadingTests(AppTestCase):
             self.assertEqual(404, self.client.get('/english/reading/{}/{}'.format(slug, parts + 1)).status_code)
         contents = self.client.get('/english/reading/alice-in-wonderland').get_data(as_text=True)
         self.assertIn('VII. A Mad Tea-Party', contents)
+
+
+class TranslatedStoriesTests(AppTestCase):
+    """The short English stories in the site's other languages, whole and
+    paragraph for paragraph (the selections take their translation from there)."""
+
+    SLUGS = {'the-gift-of-the-magi': 45, 'the-last-leaf': 55, 'rikki-tikki-tavi': 121}
+    SECTIONS = {'uk': 'ukrainian', 'es': 'spanish', 'fr': 'french', 'de': 'german'}
+
+    def test_paragraphs_match_the_original(self):
+        for slug, count in self.SLUGS.items():
+            original = parallel.paragraphs('en', slug, 1)
+            self.assertEqual(count, len(original), slug)
+            for code in ('ca', *self.SECTIONS):
+                text = parallel.paragraphs(code, slug, 1)
+                self.assertEqual(count, len(text), (code, slug))
+                opening, closing = '„“' if code == 'de' else '«»'
+                for number, (here, there) in enumerate(zip(text, original), 1):
+                    place = (code, slug, number)
+                    self.assertTrue(here.strip(), place)
+                    self.assertEqual(there.count(' / '), here.count(' / '), place)  # the lines of a poem
+                    self.assertEqual(here.count(opening), here.count(closing), place)
+                    self.assertNotIn('"', here, place)
+                    self.assertNotRegex(here, '[A-Za-z]' if code == 'uk' else '[а-яіїєґА-ЯІЇЄҐ]', place)
+
+    def test_pages(self):
+        for slug in self.SLUGS:
+            title = works.load(slug)['title'].replace("'", '&#39;')
+            self.assertIn(title, self.client.get('/reading').get_data(as_text=True))
+            self.assertIn(title, self.client.get('/reading/{}/1'.format(slug)).get_data(as_text=True))
+            for code, section in self.SECTIONS.items():
+                title = reading.work(code, slug)['title']
+                self.assertIn(title, self.client.get('/{}/reading'.format(section)).get_data(as_text=True))
+                for page in ('', '/1'):
+                    answer = self.client.get('/{}/reading/{}{}'.format(section, slug, page))
+                    self.assertEqual(200, answer.status_code, (code, slug))
+                    self.assertIn(title, answer.get_data(as_text=True))
 
 
 class PoohTests(AppTestCase):
