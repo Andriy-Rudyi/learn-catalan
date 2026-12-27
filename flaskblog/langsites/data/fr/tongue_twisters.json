@@ -10,7 +10,8 @@
     "uk": "Тридцятеро дітей танцюють на вітрі, співаючи.",
     "en": "Thirty children dance in the wind, singing.",
     "es": "Treinta niños bailan cantando al viento.",
-    "ca": "Trenta nens ballen al vent tot cantant."
+    "ca": "Trenta nens ballen al vent tot cantant.",
+    "de": "Dreißig Kinder tanzen singend im Wind."
   },
   {
     "slug": "oncle-leon",
@@ -23,7 +24,8 @@
     "uk": "Мій дядько Леон косить газон біля одинадцяти будинків.",
     "en": "My uncle Léon mows the lawns of eleven houses.",
     "es": "Mi tío Léon corta el césped de once casas.",
-    "ca": "El meu oncle Léon talla la gespa d’onze cases."
+    "ca": "El meu oncle Léon talla la gespa d’onze cases.",
+    "de": "Mein Onkel Léon mäht den Rasen von elf Häusern."
   },
   {
     "slug": "martin-peint",
@@ -36,7 +38,8 @@
     "uk": "Уранці Мартен малює п’ять кроликів і ялинку.",
     "en": "In the morning, Martin paints five rabbits and a fir tree.",
     "es": "Por la mañana, Martin pinta cinco conejos y un abeto.",
-    "ca": "Al matí, en Martin pinta cinc conills i un avet."
+    "ca": "Al matí, en Martin pinta cinc conills i un avet.",
+    "de": "Am Morgen malt Martin fünf Kaninchen und eine Tanne."
   },
   {
     "slug": "oeufs-bleus",
@@ -49,7 +52,8 @@
     "uk": "Двоє полохливих літніх панів граються двома синіми яйцями.",
     "en": "Two fearful old gentlemen play with two blue eggs.",
     "es": "Dos señores mayores miedosos juegan con dos huevos azules.",
-    "ca": "Dos senyors vells i porucs juguen amb dos ous blaus."
+    "ca": "Dos senyors vells i porucs juguen amb dos ous blaus.",
+    "de": "Zwei ängstliche alte Herren spielen mit zwei blauen Eiern."
   },
   {
     "slug": "neuf-fleurs",
@@ -62,7 +66,8 @@
     "uk": "Їхня молодша сестра боїться дев’яти квіток.",
     "en": "Their young sister is afraid of nine flowers.",
     "es": "Su hermana pequeña tiene miedo de nueve flores.",
-    "ca": "La seva germana petita té por de nou flors."
+    "ca": "La seva germana petita té por de nou flors.",
+    "de": "Ihre junge Schwester hat Angst vor neun Blumen."
   },
   {
     "slug": "chasseur",
@@ -75,7 +80,8 @@
     "uk": "Мисливець, що вміє полювати, повинен уміти полювати без свого собаки.",
     "en": "A hunter who knows how to hunt must know how to hunt without his dog.",
     "es": "Un cazador que sabe cazar debe saber cazar sin su perro.",
-    "ca": "Un caçador que sap caçar ha de saber caçar sense el seu gos."
+    "ca": "Un caçador que sap caçar ha de saber caçar sense el seu gos.",
+    "de": "Ein Jäger, der jagen kann, muss auch ohne seinen Hund jagen können."
   },
   {
     "slug": "archiduchesse",
@@ -88,7 +94,8 @@
     "uk": "Чи сухі, чи сухісінькі шкарпетки ерцгерцогині?",
     "en": "Are the archduchess’s socks dry, bone dry?",
     "es": "¿Están secos, requetesecos, los calcetines de la archiduquesa?",
-    "ca": "Són secs, sequíssims, els mitjons de l’arxiduquessa?"
+    "ca": "Són secs, sequíssims, els mitjons de l’arxiduquessa?",
+    "de": "Sind die Socken der Erzherzogin trocken, ganz und gar trocken?"
   },
   {
     "slug": "jeune-gerard",
@@ -101,7 +108,8 @@
     "uk": "У четвер юний Жерар ховає червону шинку на верхньому поверсі.",
     "en": "On Thursday, young Gérard puts a red ham away upstairs.",
     "es": "El jueves, el joven Gérard guarda un jamón rojo en el piso de arriba.",
-    "ca": "Dijous, el jove Gérard desa un pernil vermell al pis de dalt."
+    "ca": "Dijous, el jove Gérard desa un pernil vermell al pis de dalt.",
+    "de": "Am Donnerstag räumt der junge Gérard einen roten Schinken oben im Stockwerk weg."
   },
   {
     "slug": "agneau-espagnol",
@@ -114,7 +122,8 @@
     "uk": "У горах іспанське ягня лікує павука.",
     "en": "In the mountains, a Spanish lamb looks after a spider.",
     "es": "En la montaña, un cordero español cuida a una araña.",
-    "ca": "A la muntanya, un xai espanyol cuida una aranya."
+    "ca": "A la muntanya, un xai espanyol cuida una aranya.",
+    "de": "In den Bergen pflegt ein spanisches Lamm eine Spinne."
   },
   {
     "slug": "tutu-de-tulle",
@@ -127,7 +136,8 @@
     "uk": "Ти бачив тюлеву балетну пачку Лілі з Гонолулу?",
     "en": "Have you seen the tulle tutu of Lili from Honolulu?",
     "es": "¿Has visto el tutú de tul de Lili de Honolulú?",
-    "ca": "Has vist el tutú de tul de la Lili de Honolulu?"
+    "ca": "Has vist el tutú de tul de la Lili de Honolulu?",
+    "de": "Hast du das Tüll-Tutu von Lili aus Honolulu gesehen?"
   },
   {
     "slug": "trois-gros-rats",
@@ -140,7 +150,8 @@
     "uk": "Троє великих сірих щурів у трьох великих круглих норах гризуть три великі круглі сухарі.",
     "en": "Three big grey rats in three big round holes gnaw three big round croutons.",
     "es": "Tres grandes ratas grises en tres grandes agujeros redondos roen tres grandes picatostes redondos.",
-    "ca": "Tres rates grosses i grises en tres forats grossos i rodons roseguen tres crostons grossos i rodons."
+    "ca": "Tres rates grosses i grises en tres forats grossos i rodons roseguen tres crostons grossos i rodons.",
+    "de": "Drei dicke graue Ratten in drei großen runden Löchern nagen an drei großen runden Brotkrusten."
   },
   {
     "slug": "huit-truites",
@@ -153,7 +164,8 @@
     "uk": "Цієї ночі вісім варених форелей тікають під дощем.",
     "en": "Tonight, eight cooked trout flee in the rain.",
     "es": "Esta noche, ocho truchas cocidas huyen bajo la lluvia.",
-    "ca": "Aquesta nit, vuit truites de riu cuites fugen sota la pluja."
+    "ca": "Aquesta nit, vuit truites de riu cuites fugen sota la pluja.",
+    "de": "Heute Nacht fliehen acht gekochte Forellen im Regen."
   },
   {
     "slug": "six-scies",
@@ -166,6 +178,7 @@
     "uk": "Якщо шість пилок пиляють шість кипарисів, то шістсот шість пилок пиляють шістсот шість кипарисів.",
     "en": "If six saws saw six cypresses, six hundred and six saws saw six hundred and six cypresses.",
     "es": "Si seis sierras sierran seis cipreses, seiscientas seis sierras sierran seiscientos seis cipreses.",
-    "ca": "Si sis serres serren sis xiprers, sis-centes sis serres serren sis-cents sis xiprers."
+    "ca": "Si sis serres serren sis xiprers, sis-centes sis serres serren sis-cents sis xiprers.",
+    "de": "Wenn sechs Sägen sechs Zypressen sägen, sägen sechshundertsechs Sägen sechshundertsechs Zypressen."
   }
 ]
