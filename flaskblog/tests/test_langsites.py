@@ -190,7 +190,7 @@ class SectionTests(AppTestCase):
         for site in sites.SECTIONS:
             for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
                 for lesson in content_of(site.code).get(part, ()):
-                    for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'uk')
+                    for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'de', 'uk')
                                             if isinstance(lesson.get(code), dict)]:
                         name = (site.code, part, item.get('title'))
                         self.check_parts(item, name)
@@ -198,6 +198,28 @@ class SectionTests(AppTestCase):
                             count += 1
                             self.check_picture(item['picture'], content, name)
         self.assertGreater(count, 50)
+
+    def test_ukrainian_alphabet(self):
+        """The whole alphabet, in its order, in every language of the site;
+        each letter also in a word with a voice."""
+        alphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
+        lesson = content_of('uk')['phonetics'][0]
+        versions = {'en': lesson}
+        versions.update({code: lesson[code] for code in ('es', 'ca', 'fr', 'de', 'uk')})
+        for code, item in versions.items():
+            rows = item['table']['rows']
+            self.assertEqual(alphabet, ''.join(row[0].split()[1] for row in rows), code)
+            self.assertEqual([row[:3] for row in lesson['table']['rows']], [row[:3] for row in rows], code)
+            if code != 'uk':
+                spoken = [[pair[0] for pair in part.get('examples', ())] for part in item['more']]
+                self.assertEqual([[pair[0] for pair in part.get('examples', ())] for part in lesson['more']], spoken, code)
+                self.assertFalse(set(alphabet) - set(''.join(sum(spoken, [])).lower()), code)
+        for lang, title in (('en', 'The Ukrainian alphabet'), ('es', 'El alfabeto ucraniano'), ('fr', 'L’alphabet ukrainien'),
+                            ('ca', 'L’alfabet ucraïnès'), ('de', 'Das ukrainische Alphabet'), ('uk', 'Українська абетка')):
+            page = self.client.get('/ukrainian/phonetics/1?lang=' + lang).get_data(as_text=True)
+            self.assertIn(title, html.unescape(page), lang)
+            self.assertIn("м&#39;який знак", page, lang)
+            self.assertIn(title, html.unescape(self.client.get('/ukrainian/phonetics?lang=' + lang).get_data(as_text=True)), lang)
 
     def test_english_lessons_in_detail(self):
         """The English grammar, phonetics and vocabulary are explained in
