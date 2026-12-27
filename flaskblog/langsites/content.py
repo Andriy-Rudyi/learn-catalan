@@ -50,6 +50,13 @@ French visitors get a language closer to theirs than Ukrainian). The lesson
 then says which (``explained_in``) and whether that is not the visitor's
 language (``fallback``), so the page can say so; no note in the section's
 own language, whose lessons are explained in another by design.
+
+Videos about the topic of a lesson are in ``data/<code>/videos.json``, by part
+and by the lesson's top-level title (the numbers move when lessons are added)::
+
+    {"grammar": {"<title>": [{"id": "YouTube's id", "title": "...", "channel": "..."}]}}
+
+They stay on YouTube. A lesson without a video on its very topic has none.
 """
 
 import functools
@@ -90,6 +97,16 @@ def _read(code):
         return {}
 
 
+@functools.lru_cache(maxsize=8)
+def videos(code):
+    """The videos of a section's lessons: part -> title -> list."""
+    try:
+        with io.open(os.path.join(DATA_DIR, code, 'videos.json'), encoding='utf-8') as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
 ICONS = os.path.join(DATA_DIR, 'icons.json')
 
 
@@ -116,7 +133,9 @@ def load(code, lang=None):
     shown = dict(content)
     for part in _PARTS:
         if part in content:
-            shown[part] = [_shown(item, lang or base, base, lang == code) for item in content[part]]
+            clips = videos(code).get(part, {})
+            shown[part] = [dict(_shown(item, lang or base, base, lang == code), videos=clips.get(item.get('title'), ()))
+                           for item in content[part]]
     return shown
 
 
