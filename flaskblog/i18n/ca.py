@@ -1101,4 +1101,6 @@ MESSAGES = {
     '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Es pot imprimir i repartir per aprendre i a classe, però no vendre.',
     'Для друку: пояснення, вправи й відповіді': 'Per imprimir: explicacions, exercicis i respostes',
     'Окремий рівень': 'Un nivell',
+    'Відео до теми': 'Vídeos sobre el tema',
+    'Відео завантажується з YouTube лише після натискання.': 'El vídeo es carrega des de YouTube només quan hi cliques.',
 }

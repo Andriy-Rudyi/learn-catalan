@@ -1068,6 +1068,18 @@ and the page says so. On the server only arrays of about
 `lang` (and `part_of_speech`) set; the Catalan pages only show the rows
 without it.
 
+**Videos in lessons.** A lesson can list up to three YouTube videos on its
+very topic ("Videos on the topic", before the exercises). They are in
+`data/<code>/videos.json`: part, the lesson's top-level title, then each
+video's YouTube id, title and channel. For now only the English section has
+them. Nothing is stored on the site and nothing loads from YouTube until the
+reader presses a video (`static/lesson-video.js`, youtube-nocookie.com); the
+link stays under the player for a video that does not play inside the site.
+A lesson no video fits has none: do not fill it with a video on something
+else. If a lesson's title changes, change it in videos.json too (a test
+fails otherwise). Videos disappear from YouTube: `scripts/check_videos.py`
+lists those that no longer open or may not be embedded.
+
 **My notes.** Every user has a private notebook (`flaskblog/notes/`,
 table `user_note`): `/my-notes` for Catalan and `/<section>/my-notes` for
 each language, in the user menu under "My dictionary". A note is a title
