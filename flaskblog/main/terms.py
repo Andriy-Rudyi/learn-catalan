@@ -278,7 +278,62 @@ CA = [
      'importants al lloc. Envia les preguntes a <a href="mailto:{email}">{email}</a>.</p>'),
 ]
 
-BY_LANGUAGE = {'uk': UK, 'en': EN, 'es': ES, 'fr': FR, 'ca': CA}
+DE = [
+    ('about', 'Über die Website',
+     '<p>Learn Catalan ist eine kostenlose Website zum Sprachenlernen, betrieben von {name}. Mit der Nutzung '
+     'der Website stimmen Sie diesen Bedingungen zu. Wie wir mit Ihren Daten umgehen, steht in der '
+     '<a href="{privacy}">Datenschutzerklärung</a>.</p>'),
+    ('account', 'Ihr Konto',
+     '<ul>'
+     '<li>Ein Konto können Sie ab 14 Jahren erstellen; Jüngere nur mit Einwilligung der Eltern.</li>'
+     '<li>Ein Konto ist für eine Person. Schützen Sie Ihr Passwort und Ihre Anmeldung über Telegram oder '
+     'Google: Was über Ihr Konto geschieht, gilt als von Ihnen getan.</li>'
+     '<li>Sie können Ihr Konto jederzeit auf der Seite <a href="{account}">„Mein Konto“</a> löschen.</li>'
+     '<li>Ein Konto, das gegen diese Bedingungen verstößt, können wir einschränken oder schließen.</li>'
+     '</ul>'),
+    ('rules', 'Was nicht erlaubt ist',
+     '<ul>'
+     '<li>Die Website massenhaft zu kopieren: Seiten, das Wörterbuch oder Audiodateien automatisch '
+     'herunterzuladen, an der <a href="{developers}">API für Entwickler</a> vorbei oder über ihre Grenzen '
+     'hinaus.</li>'
+     '<li>Konten automatisch zu erstellen, fremde Passwörter zu erraten, die Website zu überlasten oder zu '
+     'beschädigen.</li>'
+     '<li>In Vorschlägen, Übersetzungen und Kommentaren Rechtswidriges, Beleidigendes, Fremdes ohne Erlaubnis '
+     'oder Werbung zu senden.</li>'
+     '</ul>'),
+    ('content', 'Wem die Inhalte gehören',
+     '<p>Lektionen, Übungen, Texte, Übersetzungen, Audiodateien, Gestaltung und Code der Website gehören dem '
+     'Projekt: Sie dürfen ohne Erlaubnis nicht kopiert oder verbreitet werden. Ein Teil der Daten (zum Beispiel '
+     'Wörter und Übersetzungen aus Wiktionary, Apertium, Softcatalà, die Verbkonjugationen) stammt aus offenen '
+     'Quellen: Für sie gelten deren Lizenzen, und diese Teile dürfen zu deren Bedingungen genutzt werden. Die '
+     'Quellen sind auf der Seite <a href="{developers}">API für Entwickler</a> aufgeführt.</p>'),
+    ('yours', 'Ihre Inhalte',
+     '<p>Ihr Wörterbuch und Ihre Notizen gehören Ihnen; wir speichern sie nur, damit Sie sie haben. Wenn Sie '
+     'Wörter, Übersetzungen oder Kommentare einsenden, bestätigen Sie, dass Sie die Rechte daran haben, und '
+     'erlauben dem Projekt, sie als Teil der Website und ihrer Materialien kostenlos, zeitlich unbegrenzt und '
+     'weltweit zu nutzen, zu bearbeiten und zu veröffentlichen. Nach der Löschung Ihres Kontos bleiben sie ohne '
+     'Ihren Namen auf der Website.</p>'),
+    ('api', 'Die API für Entwickler',
+     '<p>Die offene API darf innerhalb der Grenzen genutzt werden, die auf der Seite '
+     '<a href="{developers}">API für Entwickler</a> beschrieben sind, mit Angabe der Quelle. Wir können die '
+     'Grenzen ändern oder den Zugang bei Missbrauch sperren.</p>'),
+    ('ai', 'KI-Funktionen mit Ihrem eigenen Schlüssel',
+     '<p>Das Einlesen von Notizen aus Fotos und die Übersetzung markierter Stellen funktionieren nur mit Ihrem '
+     'eigenen Schlüssel für einen KI-Dienst. Sie nutzen diesen Dienst zu seinen Bedingungen und bezahlen seine '
+     'Rechnungen selbst. Antworten der KI können ungenau sein.</p>'),
+    ('warranty', 'Keine Gewährleistung',
+     '<p>Die Website ist kostenlos und wird so bereitgestellt, wie sie ist. Wir bemühen uns, dass die Inhalte '
+     'stimmen, aber sie können Fehler enthalten, und die Website kann zeitweise nicht erreichbar sein. Soweit '
+     'das Gesetz es erlaubt, haften wir nicht für mittelbare Schäden aus der Nutzung der Website. Ihre '
+     'Verbraucherrechte, die gesetzlich nicht eingeschränkt werden dürfen, bleiben unberührt.</p>'),
+    ('law', 'Anwendbares Recht und Änderungen',
+     '<p>Für diese Bedingungen gilt spanisches Recht; als Verbraucher behalten Sie den Schutz, den Ihnen das '
+     'Recht Ihres Landes gewährt. Wenn sich die Bedingungen ändern, aktualisieren wir das Datum unten; wichtige '
+     'Änderungen kündigen wir auf der Website an. Fragen senden Sie an '
+     '<a href="mailto:{email}">{email}</a>.</p>'),
+]
+
+BY_LANGUAGE = {'uk': UK, 'en': EN, 'es': ES, 'fr': FR, 'ca': CA, 'de': DE}
 
 
 def sections(locale=None):

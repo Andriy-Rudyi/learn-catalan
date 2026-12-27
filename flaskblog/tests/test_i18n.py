@@ -53,8 +53,8 @@ class LanguageChoiceTests(AppTestCase):
         russian = {'Accept-Language': 'ru-RU,ru;q=0.9'}
         self.assertIn('Граматика', self._nav('/', headers=russian))
         # Someone who reads neither gets English rather than Ukrainian.
-        german = {'Accept-Language': 'de-DE,de;q=0.9'}
-        self.assertIn('Grammar', self._nav('/', headers=german))
+        polish = {'Accept-Language': 'pl-PL,pl;q=0.9'}
+        self.assertIn('Grammar', self._nav('/', headers=polish))
 
     def test_unknown_language_is_ignored(self):
         self.assertIn('Граматика', self._nav('/?lang=xx'))
@@ -379,13 +379,81 @@ class SpanishPagesTests(AppTestCase):
         self.assertEqual([], [key for key in EN if key not in ES])
 
 
+class GermanPagesTests(AppTestCase):
+    """German: the interface in German; the course and the dictionary have no
+    German version yet and are shown in English, never in Ukrainian."""
+
+    def setUp(self):
+        super().setUp()
+        grammar_service.seed()
+        vocabulary_service.import_seed()
+        db.session.commit()
+        self.client.get('/?lang=de')
+
+    def test_pages_have_no_ukrainian(self):
+        unit = GrammarUnit.query.filter_by(number=17).first()
+        lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
+        for url in ('/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/phonetics',
+                    '/phonetics/' + lesson['slug'], '/phonetics/trainer', '/dictionary', '/dictionary?q=house',
+                    '/dictionary/anar', '/dictionary/eixir', '/dictionary?variety=regional',
+                    '/conjugator?verb=anar', '/conjugator?verb=xyzzy', '/faq', '/developers', '/text',
+                    '/reading', '/translator', '/c1', '/c1/frases-fetes', '/c1/article', '/c1/monologue',
+                    '/translate/', '/privacy', '/terms', '/german/', '/french/', '/login', '/register',
+                    '/reset_password', '/no-such-page'):
+            body = self.client.get(url).data.decode()
+            # Language pickers name Ukrainian in Ukrainian.
+            self.assertEqual([], cyrillic_snippets(body.replace('Українська', '')), url)
+            self.assertIn('<html lang="de"', body, url)
+
+    def test_pages_for_a_logged_in_user(self):
+        user = self.create_user()
+        self.login_as(user)
+        word = Word.query.filter_by(term='casa').first()
+        db.session.add(UserWord(user_id=user.id, word_id=word.id))
+        db.session.commit()
+        for url in ('/my-dictionary', '/my-dictionary?status=known', '/account', '/my-notes', '/my-notes/new'):
+            body = self.client.get(url).data.decode()
+            self.assertEqual([], cyrillic_snippets(body), url)
+
+    def test_interface_is_german_and_courses_english(self):
+        home = self.client.get('/').data.decode()
+        self.assertIn('Grammatik', home)
+        self.assertIn('71 Einheiten', home)
+        self.assertIn('Deutsch', home)  # the language menu
+        self.assertIn('Übungen', self.client.get('/grammar/unit/1').data.decode())
+        self.assertIn('How do I turn on audio', self.client.get('/faq').data.decode())
+
+    def test_form_errors_are_german(self):
+        response = self.client.post('/register', data={'username': '', 'email': 'bad'})
+        self.assertIn('Dieses Feld wird benötigt.', response.data.decode())
+
+    def test_plural(self):
+        with self.app.test_request_context('/?lang=de'):
+            self.assertEqual('1 Wort', i18n.plural(1, ('слово', 'слова', 'слів'), ('word', 'words')))
+            self.assertEqual('5 Wörter', i18n.plural(5, ('слово', 'слова', 'слів'), ('word', 'words')))
+
+    def test_browser_asking_for_german(self):
+        self.client.delete_cookie('lang')
+        body = self.client.get('/', headers={'Accept-Language': 'de-AT,de;q=0.9,en;q=0.8'}).data.decode()
+        self.assertIn('<html lang="de"', body)
+
+    def test_catalogue_matches_english(self):
+        from flaskblog.i18n.de import MESSAGES as DE
+        from flaskblog.i18n.en import MESSAGES as EN
+        self.assertEqual([], [key for key in EN if key not in DE])
+        self.assertEqual([], [key for key, text in DE.items() if CYRILLIC.search(text)])
+        marks = re.compile(r'\{[a-z_0-9]*\}|<[a-z/][^>]*>')
+        self.assertEqual([], [key for key in EN
+                              if sorted(marks.findall(EN[key])) != sorted(marks.findall(DE[key]))])
+
+
 class DefaultLanguageTests(AppTestCase):
 
     def test_english_is_the_default(self):
         self.app.config['DEFAULT_LANGUAGE'] = 'en'
         self.assertIn('<html lang="en"', self.client.get('/').data.decode())
-        german = {'Accept-Language': 'de-DE,de;q=0.9'}
-        self.assertIn('<html lang="en"', self.client.get('/', headers=german).data.decode())
+        polish = {'Accept-Language': 'pl-PL,pl;q=0.9'}
+        self.assertIn('<html lang="en"', self.client.get('/', headers=polish).data.decode())
 
 
 if __name__ == '__main__':

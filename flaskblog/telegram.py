@@ -16,7 +16,7 @@ telegram = Blueprint('telegram', __name__)
 
 # As layout.html maps the Telegram language: Russian to Ukrainian, Catalan
 # (never picked automatically) to Spanish, the rest to English.
-LANGUAGES = {'uk': 'uk', 'ru': 'uk', 'en': 'en', 'es': 'es', 'fr': 'fr', 'ca': 'es'}
+LANGUAGES = {'uk': 'uk', 'ru': 'uk', 'en': 'en', 'es': 'es', 'fr': 'fr', 'de': 'de', 'ca': 'es'}
 
 
 @telegram.route('/telegram/webhook', methods=['POST'])

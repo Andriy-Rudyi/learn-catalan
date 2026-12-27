@@ -29,7 +29,8 @@ A Flask-based blog platform for learning and teaching the Catalan language.
   [Pronunciation trainer](#pronunciation-trainer)
 - Database-driven content management
 - Chronological and category-based post navigation
-- **Three interface languages: English (the default), Ukrainian and French**
+- **Six interface languages: English (the default), Ukrainian, Spanish, French,
+  Catalan and German**
   (language menu in the header; first visit follows the browser language).
   English learners get an adapted course, not a word-for-word translation:
   grammar units and pronunciation lessons are rewritten around English (false
@@ -846,10 +847,11 @@ The editor can also change a unit in the admin panel.
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
-Python); English, Spanish, French and Catalan text live in `flaskblog/i18n/en.py`,
-`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py` and `flaskblog/i18n/ca.py`, keyed
+Python); English, Spanish, French, Catalan and German text live in `flaskblog/i18n/en.py`,
+`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py`, `flaskblog/i18n/ca.py` and
+`flaskblog/i18n/de.py`, keyed
 by the Ukrainian original. A string missing from a catalogue falls back to
-English. The language comes from `?lang=en|uk|es|fr|ca`
+English. The language comes from `?lang=en|uk|es|fr|ca|de`
 (stored in a cookie), then the cookie, then the browser's `Accept-Language`,
 and otherwise `DEFAULT_LANGUAGE` (environment variable, `en` by default).
 Catalan is never picked from the browser: on a site that teaches Catalan, a
@@ -868,9 +870,10 @@ Course content has separate English versions:
 | Phonetics | `flaskblog/phonetics/data/lessons.json` | `flaskblog/phonetics/data/lessons_en.json` |
 | Dictionary | `flaskblog/vocabulary/data/translations/uk.csv` | `flaskblog/vocabulary/data/translations/en.csv` (one file per language, see [Many languages](#many-languages)) |
 
-French, Spanish and Catalan have no versions of the Catalan course yet (it is
-shown in English); the German and French sections are explained in Catalan
+French, Spanish, Catalan and German have no versions of the Catalan course yet
+(it is shown in English); the German and French sections are explained in Catalan
 when the site is in Catalan (see [Sections of the other languages](#sections-of-the-other-languages)).
+German has no dictionary file yet: the English translations are shown.
 The French dictionary file `data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
 Spanish translations come from Apertium (see [Spanish (Apertium)](#spanish-apertium)),
 and where a word has no Spanish example or note the English one is shown.

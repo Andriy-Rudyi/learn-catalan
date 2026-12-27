@@ -27,7 +27,7 @@ class TelegramBotProfileTests(unittest.TestCase):
 
     def test_texts_fit_telegram_limits(self):
         texts = self.script.texts(self.profile)
-        self.assertEqual({'', 'uk', 'ru', 'es', 'fr'}, set(texts))
+        self.assertEqual({'', 'uk', 'ru', 'es', 'fr', 'de'}, set(texts))
         for code, entry in texts.items():
             for field, limit in self.script.LIMITS.items():
                 self.assertTrue(entry[field].strip(), (code, field))
@@ -36,7 +36,7 @@ class TelegramBotProfileTests(unittest.TestCase):
 
     def test_calls(self):
         calls = self.script.calls(self.profile)
-        self.assertEqual(5 * 3 + 2, len(calls))
+        self.assertEqual(6 * 3 + 2, len(calls))
         self.assertEqual(('setWebhook', {'url': 'https://learn-catalan.onrender.com/telegram/webhook',
                                          'allowed_updates': ['message'], 'drop_pending_updates': True}),
                          calls[-1])
@@ -103,7 +103,7 @@ class TelegramWebhookTests(AppTestCase):
         self.assertEqual('Відкрити Langs', button['text'])
         self.assertTrue(button['web_app']['url'].startswith('https://'))
         for language, word in (('ru', 'каталанську'), ('es', 'catalán'), ('fr', 'catalan'),
-                               ('ca', 'catalán'), ('de', 'Catalan'), ('en-GB', 'Catalan'), ('', 'Catalan')):
+                               ('ca', 'catalán'), ('de', 'Katalanisch'), ('pl', 'Catalan'), ('en-GB', 'Catalan'), ('', 'Catalan')):
             self.assertIn(word, self.post(self.message(language)).get_json()['text'], language)
 
     def test_nothing_to_say(self):
