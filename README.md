@@ -1077,7 +1077,12 @@ vocabulary items in it (word, language, every translation the notes give;
 "gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
-note; the words are listed under it, each marked as known to the site's
+note. The model copies, it never corrects: the notes keep their mistakes, and
+what looks like one to it is listed apart ("Можливі помилки":
+`user_note.mistakes_json`, what is written, what it suggests and why), only if
+those words are in the text. The person sees the place, corrects it with a
+button or leaves it as it is, and saves; AI is wrong now and then, so nothing
+is changed without them. The words are listed under the note, each marked as known to the site's
 dictionary of its language or new ("el cuello" is looked up as "cuello", and
 an unknown word is suggested without its article), and the ticked ones go into "My
 dictionary" of their language (Catalan or a section's). Words no dictionary

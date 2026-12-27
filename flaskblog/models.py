@@ -641,15 +641,23 @@ class UserNote(db.Model):
     # vocabulary found in it: JSON [{"word", "lang", "translation", ...}].
     source = db.Column(db.String(10), nullable=True)
     words_json = db.Column(db.Text, nullable=True)
+    # What the model that read the photo takes for mistakes, until the person
+    # accepts or dismisses it: JSON [{"written", "suggested", "why"}].
+    mistakes_json = db.Column(db.Text, nullable=True)
 
-    def words(self):
-        if not self.words_json:
-            return []
+    @staticmethod
+    def _list(value):
         try:
-            found = json.loads(self.words_json)
+            found = json.loads(value or '[]')
         except ValueError:
             return []
         return found if isinstance(found, list) else []
+
+    def words(self):
+        return self._list(self.words_json)
+
+    def mistakes(self):
+        return self._list(self.mistakes_json)
 
     def __repr__(self):
         return f"UserNote('{self.title}', '{self.lang}')"

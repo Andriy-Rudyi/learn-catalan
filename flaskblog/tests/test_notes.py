@@ -273,6 +273,59 @@ class PhotoNotesTests(AppTestCase):
             with mock.patch.object(scan, '_ask_turn', **failure):
                 self.assertEqual(on_its_side.getvalue(), scan.upright(on_its_side.getvalue(), [UserAIKey(model='m')]))
 
+    MISTAKES = {
+        'title': 'Verbs', 'html': '<p>Ells <span style="color:red">regalan</span> un cotxe.</p><p>Tu canta.</p>',
+        'words': [{'word': 'regalan', 'lang': 'ca'}],
+        'mistakes': [
+            {'written': 'regalan', 'suggested': 'regalen', 'why': 'Закінчення -en'},
+            {'written': 'Tu canta', 'suggested': 'Tu cantes', 'why': ''},
+            {'written': 'cotx', 'suggested': 'cotxe'},  # only a part of a word there
+            {'written': 'gos', 'suggested': 'gossos'},  # not in the text
+            {'written': 'un cotxe', 'suggested': 'un cotxe'},  # nothing to correct
+            'x', {'written': 'canta'},
+        ],
+    }
+
+    def test_mistakes_are_suggested_not_corrected(self):
+        self._upload('/my-notes/photo', answer=self.MISTAKES)
+        note = UserNote.query.one()
+        self.assertIn('regalan', note.body_html)
+        self.assertNotIn('regalen', note.body_html)
+        self.assertEqual(['regalan', 'Tu canta'], [item['written'] for item in note.mistakes()])
+        page = self.client.get('/my-notes/{}'.format(note.id)).get_data(as_text=True)
+        self.assertIn('Можливі помилки', page)
+        self.assertIn('data-written="regalan" data-suggested="regalen"', page)
+        self.assertIn('Закінчення -en', page)
+        self.assertIn('Можливо, правильно: regalen', page)  # beside the word found
+
+    def test_suggestions_dealt_with_are_gone(self):
+        self._upload('/my-notes/photo', answer=self.MISTAKES)
+        note = UserNote.query.one()
+        url = '/my-notes/{}'.format(note.id)
+        # Saved untouched: both stay.
+        self.client.post(url, data={'title': 'Verbs', 'body_html': note.body_html})
+        self.assertEqual(2, len(note.mistakes()))
+        # One corrected in the text, the other left as it is.
+        self.client.post(url, data={'title': 'Verbs', 'dismissed': 'Tu canta',
+                                    'body_html': '<p>Ells regalen un cotxe.</p><p>Tu canta.</p>'})
+        self.assertEqual([], note.mistakes())
+        self.assertIn('Tu canta', note.body)
+        self.assertNotIn('Можливі помилки', self.client.get(url).get_data(as_text=True))
+
+    def test_the_request_says_not_to_correct(self):
+        """The reasons are asked for in the language of the interface."""
+        from unittest import mock
+        from flaskblog.ai_keys import providers as ai
+        from flaskblog.notes import scan
+        for lang, name in (('uk', 'Ukrainian'), ('ca', 'Catalan')):
+            with self.app.test_request_context('/?lang=' + lang), \
+                    mock.patch.object(ai, 'ask_json', return_value={}) as asked:
+                scan._ask(UserAIKey.query.one(), 'm', b'', 10)
+            prompt = asked.call_args[0][3]
+            self.assertIn('always written in ' + name, prompt)
+            self.assertIn('copy every mistake as it is', prompt)
+            self.assertNotIn('{language}', prompt)
+
     def test_table_rows_and_endings(self):
         """A table of words: every translation is kept; "gaitero, -a" is one word."""
         answer = {'title': 'G', 'text': 'gaita | волинка | bagpipe | gaita', 'words': [
