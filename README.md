@@ -261,8 +261,18 @@ on a Leitner schedule. The card shows the word and a 🔊 button; "Показа�
 after 20 answers in a row the page offers a break ("Ще слова" goes on). Each
 `user_word` row keeps `box`, `due_at` (empty: never reviewed) and
 `last_reviewed`; marking a word "learning" again starts it over. The keys:
-Space shows the translation, 1, 2, 3 answer. Reminders in Telegram are a
-later step (`docs/ideas/reverso-preply.md`, idea 1).
+Space shows the translation, 1, 2, 3 answer.
+
+Messages and reminders are small cards in the bottom right corner of the page
+(`#popups` in `layout.html`, `static/popups.js`; along the bottom on a phone).
+What `flash()` says is there: a "success" goes by itself after a few seconds
+(later when it is long, and never under the pointer), the rest wait to be
+closed. With `word_review` on, a signed-in person is also reminded that words
+wait to be repeated, with a link to the cards of each language: the page asks
+`/my-dictionary/reminder` when it opens and again when the next word comes
+back, if it is still open (10 minutes later at the earliest). The reminder
+stays from page to page until it is closed or followed; then it is quiet for
+4 hours in that browser. A new word counts from the day after it was saved.
 
 The dictionary is filled by the site editor, in the admin panel, through
 `/dictionary/new`, by uploading a CSV at `/dictionary/import`, or from the
@@ -1054,14 +1064,17 @@ A note can be made from a photo (`.../my-notes/photo`, the "From a photo"
 button; on a phone it opens the camera): handwritten or printed notes or a
 word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
 the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
-sends it with the person's own AI key (below; the site has no key for this),
-asking for the text exactly as written, as HTML that keeps its look (a table
-for anything laid out in columns, merged cells, headings, lists, coloured
-ink and highlighter, crossed-out and underlined words, ✓ and ✗; a page
-photographed sideways read the right way up; Claude gets 16,000 tokens
-for the answer instead of 8,000, and an answer cut at the length limit asks
-the person to photograph the page in parts), and the vocabulary items in it (word,
-language, every translation the notes give; "gaitero, -a" is one word,
+turns it upright (a small first request shows the model the page turned four
+ways and asks which copy can be read, and another model once more after turning
+it: models guess most of the words of a page lying on its side), sends it with
+the person's own AI key (below; the site has no key for this), asking for the
+text exactly as written, as HTML that keeps its look (a table for anything laid
+out in columns, merged cells, headings, lists, coloured ink and highlighter,
+crossed-out and underlined words, ✓ and ✗, the numbers of exercises as written;
+Claude gets 16,000 tokens for the answer instead of 8,000, and an answer cut at
+the length limit asks the person to photograph the page in parts), and the
+vocabulary items in it (word, language, every translation the notes give;
+"gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's
