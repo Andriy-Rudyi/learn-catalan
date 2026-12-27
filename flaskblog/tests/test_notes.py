@@ -295,6 +295,34 @@ class PhotoNotesTests(AppTestCase):
         from flaskblog.notes import words
         self.assertIsNotNone(words.known('gaitero, -a', 'es'))
 
+    def test_words_with_an_article(self):
+        """"el cuello" is the dictionary's "cuello"; an unknown word is
+        suggested without its article and saved as it was written."""
+        from flaskblog.models import UserWord, WordSuggestion
+        from flaskblog.notes import words
+        self.assertEqual('cuello', words.known('el cuello', 'es')['w'].replace('\u0301', ''))
+        self.assertIsNotNone(words.known('the house', 'en'))
+        for word, lang, bare in (("l'aigüera", 'ca', 'aigüera'), ('els armaris', 'ca', 'armaris'),
+                                 ('l’eau', 'fr', 'eau'), ('der Hund', 'de', 'Hund'), ('to envy', 'en', 'envy'),
+                                 ('elefant', 'ca', 'elefant'), ('la', 'es', 'la'), ('the', 'en', 'the')):
+            self.assertEqual(bare, words.without_article(word, lang))
+        answer = {'title': 'C', 'html': '<p>x</p>', 'words': [
+            {'word': 'el cuello', 'lang': 'es', 'translations': [{'text': 'шия', 'lang': 'uk'}]},
+            {'word': 'el zzqxo', 'lang': 'es', 'translations': [{'text': 'щось', 'lang': 'uk'}]}]}
+        self._upload('/spanish/my-notes/photo', answer)
+        note = UserNote.query.one()
+        self.assertEqual(['zzqxo'], [row.term for row in WordSuggestion.query.all()])
+        self.client.post('/spanish/my-notes/{}/words'.format(note.id), data={'word': ['0', '1']})
+        self.assertEqual({'cuello', 'el zzqxo'}, {row.term for row in UserWord.query.all()})
+
+    def test_catalan_word_with_an_article(self):
+        from flaskblog.models import Word
+        from flaskblog.notes import words
+        word = Word(term='cuina', translation='кухня', slug='cuina')
+        db.session.add(word)
+        db.session.commit()
+        self.assertEqual(word.id, words.known('la cuina', 'ca').id)
+
     def test_unknown_words_become_suggestions(self):
         from flaskblog.models import WordSuggestion
         self._upload()
