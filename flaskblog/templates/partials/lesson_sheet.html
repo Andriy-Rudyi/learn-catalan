@@ -1,0 +1,45 @@
+{#- Letters to trace (a writing lesson): a card a letter, with its outline and,
+    for printed ones, the order and the way of the strokes; phrases on lines.
+    Takes item (item.sheet, see langsites/content.py), strokes and lang_site;
+    the practice sheets to print are in the lesson's PDF. -#}
+{% macro strokes_of(char, x) %}
+  {%- set wide, lines = strokes.letter(char) %}
+  <g transform="translate({{ x }} 0)">
+    {% for line in lines %}<path class="sheet-edge" d="{{ line }}"/>{% endfor %}
+    {% for line in lines %}<path class="sheet-road" d="{{ line }}"/>{% endfor %}
+    {% for line in lines %}<path class="sheet-dash" d="{{ line }}"/>{% endfor %}
+    {% for left, top, angle in strokes.marks(lines) %}
+      <g transform="translate({{ left }} {{ top }})">
+        <circle class="sheet-mark" r="5.4"/>
+        {% if angle is not none %}<path class="sheet-mark" transform="rotate({{ angle }})" d="M12.5 0L7 3.4V-3.4z"/>{% endif %}
+        <text class="sheet-number" y="2.8">{{ loop.index }}</text>
+      </g>
+    {% endfor %}
+  </g>
+{%- endmacro %}
+<div class="content-section lesson-sheet" lang="{{ lang_site.code }}">
+  {% if item.sheet.letters %}
+  <div class="sheet-letters">
+    {% for capital, small, word in item.sheet.letters %}
+      {% set hand = item.sheet.style == 'hand' %}
+      {% set gap = 34 %}
+      {% set first = strokes.letter(capital)[0] %}{% set width = 230 if hand else first + gap + strokes.letter(small)[0] %}
+      {#- Handwriting needs more room: Я and Щ have long tails. #}
+      {% set paper = 292 if hand else 240 %}{% set left = (width - paper) / 2 %}
+      <figure class="sheet-letter">
+        <svg viewBox="{{ left }} {{ -48 if hand else -34 }} {{ paper }} {{ paper * 3 / 4 }}" role="img" aria-label="{{ capital }} {{ small }}">
+          <path class="sheet-line" d="M{{ left }} 0h{{ paper }}M{{ left }} 100h{{ paper }}"/>
+          <path class="sheet-line sheet-line-middle" d="M{{ left }} {{ 48 if hand else 35 }}h{{ paper }}"/>
+          {% if hand %}
+            {% for kind in ('edge', 'road', 'pale') %}<text class="sheet-hand sheet-hand-{{ kind }}" x="{{ width / 2 + (44 if capital == 'Я' else 0) }}" y="100">{{ capital }} {{ small }}</text>{% endfor %}
+          {% else %}
+            {{ strokes_of(capital, 0) }}{{ strokes_of(small, first + gap) }}
+          {% endif %}
+        </svg>
+        <figcaption>{% if hand %}<span class="text-muted">{{ capital }} {{ small }}</span> {% endif %}{{ word }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% for line in item.sheet.lines or () %}<p class="sheet-phrase">{{ line }}</p>{% endfor %}
+</div>

@@ -29,11 +29,11 @@ lesson_pdf = Blueprint('lesson_pdf', __name__)
 
 BOOK_SIZE = 100  # about 8 s for the heaviest lessons; the main site has one worker
 LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')
-_VERSION = '1'  # change to make every cached PDF again
+_VERSION = '3'  # change to make every cached PDF again
 _CACHE = os.path.join(tempfile.gettempdir(), 'lesson-pdf')
 _CACHE_FILES = 300
 _SLUGS = ','.join(site.slug for site in sites.SECTIONS)
-_PAGES = 'grammar,vocabulary,phonetics,course'
+_PAGES = 'grammar,vocabulary,phonetics,writing,course'
 
 
 def _on():

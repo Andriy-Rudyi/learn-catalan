@@ -904,6 +904,16 @@ DejaVu Sans for the rare signs Inter lacks), and kept in a cache folder
 under the lessons' hash. The terms of use allow printing and handing them out
 for learning and in class, not selling them; the footer of every page says so.
 
+**Writing lessons** (the part `writing` of a section, so far the Ukrainian
+one: `/ukrainian/writing`). A lesson with a `sheet` shows its letters with an
+outline to trace, and its PDF is practice sheets: the letter large, a row of
+outlines, a row of dashes, a word with it, an empty row, and a page of empty
+lines at the end. Printed letters are drawn from their strokes
+(`langsites/strokes.py`), so that each stroke has its number and its way;
+handwritten ones come from Bad Script (`static/vendor/bad-script`, OFL).
+Another language needs its letters in `strokes.py` and its `writing` lessons
+in `content.json`.
+
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and

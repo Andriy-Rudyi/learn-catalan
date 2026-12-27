@@ -14,14 +14,16 @@ Catalan grammar unit or a section's lesson):
 with blocks ('html', str) (a Catalan unit's explanation), ('paragraphs',
 [str]), ('heading', str), ('text', [str]) (a passage in the language learnt),
 ('lines', [(speaker, words)]), ('table', {head, rows}), ('examples_heading',
-None), ('examples', [(original, translation)]) and ('mistakes', [(wrong,
-right, why)]).
+None), ('examples', [(original, translation)]), ('mistakes', [(wrong,
+right, why)]) and ('sheet', {style, letters or lines, words}) (letters to
+trace, see _Letters).
 """
 
 import io
 import os
 import re
 from datetime import date
+from unicodedata import combining
 from xml.sax.saxutils import escape
 
 import lxml.html
@@ -37,7 +39,12 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, DocIf, Flowable,
                                 Spacer, Table, TableStyle)
 from reportlab.platypus.tableofcontents import TableOfContents
 
+from flaskblog.langsites import strokes
+
 _FONTS = os.path.join(os.path.dirname(__file__), 'fonts')
+# Handwriting (Bad Script, OFL): the same file as on the pages. HAND_CAP: how high its capitals are.
+_HAND = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'vendor', 'bad-script', 'BadScript-Regular.ttf')
+HAND_CAP = .97
 
 INK = colors.HexColor('#1d1d1f')
 SECONDARY = colors.HexColor('#6e6e73')
@@ -62,6 +69,7 @@ def _fonts():
                            ('Inter-Bold', 'Inter-Bold'), ('Inter-Italic', 'Inter-Italic'),
                            ('Inter-BoldItalic', 'Inter-BoldItalic'), ('DejaVu', 'DejaVuSans')):
             pdfmetrics.registerFont(TTFont(name, os.path.join(_FONTS, file + '.ttf')))
+        pdfmetrics.registerFont(TTFont('Hand', _HAND))
         pdfmetrics.registerFontFamily('Inter', normal='Inter', bold='Inter-SemiBold', italic='Inter-Italic',
                                       boldItalic='Inter-BoldItalic')
         _registered.append(set(TTFontFile(os.path.join(_FONTS, 'Inter-Regular.ttf')).charToGlyph))
@@ -73,7 +81,8 @@ def markup(text):
     inter = _fonts()
     out = []
     for char in escape(str(text or '')):
-        if ord(char) > 127 and ord(char) not in inter:
+        # Inter places a stress mark by rules a PDF does not know: it would stand beside its letter.
+        if ord(char) > 127 and (ord(char) not in inter or combining(char)):
             out.append('<font name="DejaVu">{}</font>'.format(char))
         else:
             out.append(char)
@@ -286,7 +295,207 @@ def _blocks(lesson, labels, styles, width):
             out.append(Paragraph(markup(labels['examples']), styles['heading']))
         elif kind == 'mistakes':
             out.extend(_mistakes(value, labels, styles, width))
+        elif kind == 'sheet':
+            out.extend(_sheet(value, labels, styles, width))
     return out
+
+
+# -- practice sheets ------------------------------------------------------------------------------
+
+GUIDE = colors.HexColor('#b9cbe0')
+CONTOUR = colors.HexColor('#7d8b9a')
+DASH = colors.HexColor('#9aa9b8')
+PALE = colors.HexColor('#b8c4d0')
+_SMALL = {'print': .65, 'hand': .52}  # a small letter's height to a capital's
+
+
+class _Pen:
+    """Draws letters on a line: printed ones from their strokes, handwritten
+    ones from the font. A capital is *cap* points high."""
+
+    def __init__(self, canvas, style, cap):
+        self.canvas, self.style, self.cap = canvas, style, cap
+        self.scale = cap / 100.0
+
+    def width(self, text, gap=20):
+        if self.style == 'hand':
+            return pdfmetrics.stringWidth(text, 'Hand', self.cap / HAND_CAP) + self._tail(text)
+        drawn = [strokes.letter(char) for char in text]
+        return (sum(one[0] if one else 40 for one in drawn) + gap * (len(text) - 1)) * self.scale
+
+    def _tail(self, text):
+        """The handwritten capital Я has a tail far to the left of its place."""
+        return .88 * self.cap if text.startswith('Я') else 0
+
+    def _path(self, path, x, y):
+        line = self.canvas.beginPath()
+        for command in strokes.points(path):
+            spots = [value for at in range(1, len(command), 2)
+                     for value in (x + command[at] * self.scale, y + (100 - command[at + 1]) * self.scale)]
+            {'M': line.moveTo, 'L': line.lineTo, 'C': line.curveTo}[command[0]](*spots)
+        self.canvas.drawPath(line, stroke=1, fill=0)
+
+    def _text(self, text, x, y, mode, thick=0):
+        self.canvas.setLineWidth(thick)
+        words = self.canvas.beginText(x, y)
+        words.setFont('Hand', self.cap / HAND_CAP)
+        words.setTextRenderMode(mode)
+        words.textOut(text)
+        self.canvas.drawText(words)
+
+    def write(self, text, x, y, contour=False, numbers=False, gap=20):
+        """*text* with its foot on y: dashes to follow, or with a contour around them."""
+        canvas = self.canvas
+        canvas.saveState()
+        if self.style == 'hand':
+            x += self._tail(text)
+        canvas.setLineCap(1)
+        canvas.setLineJoin(1)
+        if self.style == 'hand':
+            if contour:
+                for colour, thick in ((CONTOUR, 13 * self.scale), (colors.white, 13 * self.scale - 1.4)):
+                    canvas.setStrokeColor(colour)
+                    self._text(text, x, y, 1, thick)
+            canvas.setFillColor(PALE)
+            self._text(text, x, y, 0)
+            canvas.restoreState()
+            return
+        for char in text:
+            drawn = strokes.letter(char)
+            if drawn is None:
+                x += (40 + gap) * self.scale
+                continue
+            wide, lines = drawn
+            if contour:
+                for colour, thick in ((CONTOUR, 17 * self.scale), (colors.white, 17 * self.scale - 1.4)):
+                    canvas.setStrokeColor(colour)
+                    canvas.setLineWidth(thick)
+                    for line in lines:
+                        self._path(line, x, y)
+            canvas.setStrokeColor(DASH)
+            canvas.setLineWidth(.8)
+            canvas.setDash(2, 2.2)
+            for line in lines:
+                self._path(line, x, y)
+            canvas.setDash()
+            if numbers:
+                self._numbers(lines, x, y)
+            x += (wide + gap) * self.scale
+        canvas.restoreState()
+
+    def _numbers(self, lines, x, y):
+        canvas = self.canvas
+        for number, (at_x, at_y, angle) in enumerate(strokes.marks(lines), 1):
+            canvas.saveState()
+            canvas.translate(x + at_x * self.scale, y + (100 - at_y) * self.scale)
+            canvas.setFillColor(ACCENT)
+            canvas.circle(0, 0, 7 * self.scale, stroke=0, fill=1)
+            if angle is not None:
+                canvas.saveState()
+                canvas.rotate(-angle)
+                head = canvas.beginPath()
+                head.moveTo(15 * self.scale, 0)
+                head.lineTo(8 * self.scale, 4.4 * self.scale)
+                head.lineTo(8 * self.scale, -4.4 * self.scale)
+                head.close()
+                canvas.drawPath(head, stroke=0, fill=1)
+                canvas.restoreState()
+            canvas.setFillColor(colors.white)
+            canvas.setFont('Inter-Bold', 10 * self.scale)
+            canvas.drawCentredString(0, -3.6 * self.scale, str(number))
+            canvas.restoreState()
+
+
+def _guides(canvas, y, width, cap, small=.65):
+    """The lines one writes between: the height of a capital, of a small letter
+    (*small* of it; lower in handwriting), the foot."""
+    canvas.saveState()
+    canvas.setStrokeColor(GUIDE)
+    canvas.setLineWidth(.4)
+    canvas.line(0, y + cap, width, y + cap)
+    canvas.setDash(1.5, 2)
+    canvas.line(0, y + cap * small, width, y + cap * small)
+    canvas.setDash()
+    canvas.setLineWidth(.8)
+    canvas.line(0, y, width, y)
+    canvas.restoreState()
+
+
+class _Letters(Flowable):
+    """A letter to learn to write: large, with the order of its strokes, and
+    a word with it; then rows to trace (contours, dashes, the word) and an
+    empty one. Or, given *line* alone, a phrase to trace and rows for it."""
+
+    CAP, SMALL, ROW = 18 * mm, 8 * mm, 12 * mm
+
+    def __init__(self, width, style, pair=None, line='', translation=''):
+        super().__init__()
+        self.width, self.style, self.pair, self.line, self.translation = width, style, pair, line, translation
+        self.height = 30 * mm + 4 * self.ROW + 3 * mm if pair else 5 * mm + 3 * self.ROW + 6 * mm
+
+    def wrap(self, *args):
+        return self.width, self.height
+
+    def _row(self, pen, y, text, contour, between):
+        x, step = 2, pen.width(text, 30) + between
+        while x + pen.width(text, 30) <= self.width:
+            pen.write(text, x, y, contour=contour, gap=30)
+            x += step
+
+    def draw(self):
+        canvas = self.canv
+        top = self.height
+        pen = _Pen(canvas, self.style, self.SMALL)
+        foot = top - (30 if self.pair else 5) * mm - self.SMALL
+        rows = 4 if self.pair else 3
+        for row in range(rows):
+            _guides(canvas, foot - row * self.ROW, self.width, self.SMALL, _SMALL[self.style])
+        canvas.setFillColor(SECONDARY)
+        canvas.setFont('Inter', 9)
+        if not self.pair:
+            canvas.drawString(2, top - 3 * mm, self.translation)
+            for row in (0, 1):
+                pen.write(self.line, 2, foot - row * self.ROW)
+            return
+        large = _Pen(canvas, self.style, self.CAP)
+        place = top - 4 * mm - self.CAP
+        x = 3 * mm
+        for char in self.pair:
+            large.write(char, x, place, contour=True, numbers=True)
+            x += large.width(char) + 9 * mm
+        name = Paragraph('<b>{}</b><br/><font size="9.5" color="#6e6e73">{}</font>'.format(
+            markup(self.line), markup(self.translation)),
+            ParagraphStyle('sheet_word', fontName='Inter', fontSize=13, leading=16, textColor=INK, alignment=TA_RIGHT))
+        _wide, high = name.wrap(self.width / 2, self.CAP * 2)
+        name.drawOn(canvas, self.width / 2, place + self.CAP - high)
+        pair = ' '.join(self.pair) if self.style == 'hand' else ''.join(self.pair)
+        self._row(pen, foot, pair, True, 7 * mm)
+        self._row(pen, foot - self.ROW, pair, False, 7 * mm)
+        self._row(pen, foot - 2 * self.ROW, self.line.replace('\u0301', ''), False, 12 * mm)
+
+
+class _Blank(Flowable):
+    """A page of empty lines."""
+
+    def __init__(self, width, style):
+        super().__init__()
+        self.width, self.height, self.style = width, 15 * 15 * mm, style
+
+    def wrap(self, *args):
+        return self.width, self.height
+
+    def draw(self):
+        for row in range(15):
+            _guides(self.canv, self.height - (row + 1) * 15 * mm + 4 * mm, self.width, _Letters.SMALL,
+                    _SMALL[self.style])
+
+
+def _sheet(sheet, labels, styles, width):
+    words = sheet.get('words') or {}
+    out = [_Letters(width, sheet['style'], pair=(capital, small), line=word, translation=words.get(word, ''))
+           for capital, small, word in sheet.get('letters') or ()]
+    out += [_Letters(width, sheet['style'], line=line, translation=words.get(line, '')) for line in sheet.get('lines') or ()]
+    return out + [PageBreak(), Paragraph(markup(labels['lines']), styles['heading']), _Blank(width, sheet['style'])]
 
 
 class _Rule(Flowable):

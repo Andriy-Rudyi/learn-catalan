@@ -4275,6 +4275,2773 @@
    ]
   }
  ],
+ "writing": [
+  {
+   "title": "Printed letters: А, Е, І, К, М, О, Т",
+   "level": "A1",
+   "summary": "The letters you already know from the Latin alphabet, stroke by stroke.",
+   "paragraphs": [
+    "Begin with the letters that look like Latin ones. Printed letters are what you see in books and on signs, and what forms ask you to write in.",
+    "The small к, м and т are just smaller capitals: they do not rise above the middle line. In books the small а usually has a hook on top; by hand one writes the simple round а.",
+    "Start each stroke at its number and go the way the arrow points. First trace the outlines with a finger or a pencil, then follow the dashes, then write on the empty line by yourself."
+   ],
+   "examples": [
+    [
+     "ма́ма",
+     "mum"
+    ],
+    [
+     "те́ма",
+     "topic"
+    ],
+    [
+     "кіт",
+     "cat"
+    ],
+    [
+     "ко́ма",
+     "comma"
+    ],
+    [
+     "мак",
+     "poppy"
+    ],
+    [
+     "о́ко",
+     "eye"
+    ],
+    [
+     "та́то",
+     "dad"
+    ]
+   ],
+   "sheet": {
+    "style": "print",
+    "letters": [
+     [
+      "А",
+      "а",
+      "ма́ма"
+     ],
+     [
+      "Е",
+      "е",
+      "те́ма"
+     ],
+     [
+      "І",
+      "і",
+      "кіт"
+     ],
+     [
+      "К",
+      "к",
+      "ко́ма"
+     ],
+     [
+      "М",
+      "м",
+      "мак"
+     ],
+     [
+      "О",
+      "о",
+      "о́ко"
+     ],
+     [
+      "Т",
+      "т",
+      "та́то"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Letras de imprenta: А, Е, І, К, М, О, Т",
+    "summary": "Las letras que ya conoces del alfabeto latino, trazo a trazo.",
+    "paragraphs": [
+     "Empieza por las letras que se parecen a las latinas. Las letras de imprenta son las de los libros y los rótulos, y las que piden los formularios.",
+     "Las minúsculas к, м y т son mayúsculas más pequeñas: no pasan de la línea del medio. En los libros la а minúscula suele llevar un gancho arriba; a mano se escribe la а redonda y sencilla.",
+     "Empieza cada trazo en su número y ve hacia donde apunta la flecha. Primero repasa los contornos con el dedo o con un lápiz, luego sigue las líneas discontinuas y después escribe por tu cuenta en la línea vacía."
+    ],
+    "examples": [
+     [
+      "ма́ма",
+      "mamá"
+     ],
+     [
+      "те́ма",
+      "tema"
+     ],
+     [
+      "кіт",
+      "gato"
+     ],
+     [
+      "ко́ма",
+      "coma"
+     ],
+     [
+      "мак",
+      "amapola"
+     ],
+     [
+      "о́ко",
+      "ojo"
+     ],
+     [
+      "та́то",
+      "papá"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Lletres d’impremta: А, Е, І, К, М, О, Т",
+    "summary": "Les lletres que ja coneixes de l’alfabet llatí, traç a traç.",
+    "paragraphs": [
+     "Comença per les lletres que s’assemblen a les llatines. Les lletres d’impremta són les dels llibres i els rètols, i les que demanen els formularis.",
+     "Les minúscules к, м i т són majúscules més petites: no passen de la línia del mig. Als llibres la а minúscula sol portar un ganxo a dalt; a mà s’escriu la а rodona i senzilla.",
+     "Comença cada traç al seu número i ves cap on apunta la fletxa. Primer ressegueix els contorns amb el dit o amb un llapis, després segueix les línies discontínues i després escriu pel teu compte a la línia buida."
+    ],
+    "examples": [
+     [
+      "ма́ма",
+      "mama"
+     ],
+     [
+      "те́ма",
+      "tema"
+     ],
+     [
+      "кіт",
+      "gat"
+     ],
+     [
+      "ко́ма",
+      "coma"
+     ],
+     [
+      "мак",
+      "rosella"
+     ],
+     [
+      "о́ко",
+      "ull"
+     ],
+     [
+      "та́то",
+      "pare"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Lettres d’imprimerie : А, Е, І, К, М, О, Т",
+    "summary": "Les lettres que vous connaissez déjà de l’alphabet latin, trait par trait.",
+    "paragraphs": [
+     "Commencez par les lettres qui ressemblent aux lettres latines. Les lettres d’imprimerie sont celles des livres et des panneaux, et celles que demandent les formulaires.",
+     "Les minuscules к, м et т sont des majuscules en plus petit : elles ne dépassent pas la ligne du milieu. Dans les livres, le а minuscule a souvent un crochet en haut ; à la main, on écrit le а rond et simple.",
+     "Commencez chaque trait à son numéro et suivez la flèche. Repassez d’abord les contours avec le doigt ou un crayon, suivez ensuite les pointillés, puis écrivez seul sur la ligne vide."
+    ],
+    "examples": [
+     [
+      "ма́ма",
+      "maman"
+     ],
+     [
+      "те́ма",
+      "thème"
+     ],
+     [
+      "кіт",
+      "chat"
+     ],
+     [
+      "ко́ма",
+      "virgule"
+     ],
+     [
+      "мак",
+      "coquelicot"
+     ],
+     [
+      "о́ко",
+      "œil"
+     ],
+     [
+      "та́то",
+      "papa"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Druckbuchstaben: А, Е, І, К, М, О, Т",
+    "summary": "Die Buchstaben, die Sie schon aus dem lateinischen Alphabet kennen, Strich für Strich.",
+    "paragraphs": [
+     "Beginnen Sie mit den Buchstaben, die wie lateinische aussehen. Druckbuchstaben stehen in Büchern und auf Schildern, und in Formularen soll man mit ihnen schreiben.",
+     "Die kleinen к, м und т sind einfach kleinere Großbuchstaben: Sie reichen nur bis zur mittleren Linie. In Büchern hat das kleine а meist oben einen Haken; mit der Hand schreibt man das einfache runde а.",
+     "Beginnen Sie jeden Strich bei seiner Nummer und folgen Sie dem Pfeil. Fahren Sie zuerst die Umrisse mit dem Finger oder einem Bleistift nach, dann die gestrichelten Linien, und schreiben Sie danach selbst auf die leere Zeile."
+    ],
+    "examples": [
+     [
+      "ма́ма",
+      "Mama"
+     ],
+     [
+      "те́ма",
+      "Thema"
+     ],
+     [
+      "кіт",
+      "Kater"
+     ],
+     [
+      "ко́ма",
+      "Komma"
+     ],
+     [
+      "мак",
+      "Mohn"
+     ],
+     [
+      "о́ко",
+      "Auge"
+     ],
+     [
+      "та́то",
+      "Papa"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Друковані літери: А, Е, І, К, М, О, Т",
+    "summary": "Літери, схожі на латинські, штрих за штрихом.",
+    "paragraphs": [
+     "Починаємо з літер, які знайомі всім, хто пише латиницею. Друкованими літерами надруковані книжки й вивіски, ними ж просять заповнювати бланки.",
+     "Малі к, м і т – це зменшені великі: вони не піднімаються вище середньої лінії.",
+     "Починайте кожен штрих біля його номера й ведіть туди, куди показує стрілка. Спершу обведіть контури пальцем або олівцем, потім пройдіть пунктиром, а тоді пишіть самі в порожньому рядку."
+    ],
+    "examples": [
+     [
+      "ма́ма",
+      ""
+     ],
+     [
+      "те́ма",
+      ""
+     ],
+     [
+      "кіт",
+      ""
+     ],
+     [
+      "ко́ма",
+      ""
+     ],
+     [
+      "мак",
+      ""
+     ],
+     [
+      "о́ко",
+      ""
+     ],
+     [
+      "та́то",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Printed letters: В, Н, Р, С, У, Х, И",
+   "level": "A1",
+   "summary": "The false friends: familiar shapes with other sounds.",
+   "paragraphs": [
+    "Your hand already knows most of these shapes, but say the Ukrainian sound aloud while you write: В is [ʋ], Н is [n], Р is [r].",
+    "The small р and у go below the line. In И the middle stroke rises from the bottom left to the top right: the other way round it would be a Latin N.",
+    "Start each stroke at its number and go the way the arrow points. First trace the outlines with a finger or a pencil, then follow the dashes, then write on the empty line by yourself."
+   ],
+   "examples": [
+    [
+     "ву́хо",
+     "ear"
+    ],
+    [
+     "ніс",
+     "nose"
+    ],
+    [
+     "рис",
+     "rice"
+    ],
+    [
+     "син",
+     "son"
+    ],
+    [
+     "уро́к",
+     "lesson"
+    ],
+    [
+     "хма́ра",
+     "cloud"
+    ],
+    [
+     "сир",
+     "cheese"
+    ]
+   ],
+   "sheet": {
+    "style": "print",
+    "letters": [
+     [
+      "В",
+      "в",
+      "ву́хо"
+     ],
+     [
+      "Н",
+      "н",
+      "ніс"
+     ],
+     [
+      "Р",
+      "р",
+      "рис"
+     ],
+     [
+      "С",
+      "с",
+      "син"
+     ],
+     [
+      "У",
+      "у",
+      "уро́к"
+     ],
+     [
+      "Х",
+      "х",
+      "хма́ра"
+     ],
+     [
+      "И",
+      "и",
+      "сир"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Letras de imprenta: В, Н, Р, С, У, Х, И",
+    "summary": "Los falsos amigos: formas conocidas con otros sonidos.",
+    "paragraphs": [
+     "Tu mano ya conoce casi todas estas formas, pero di en voz alta el sonido ucraniano mientras escribes: В es [ʋ], Н es [n], Р es [r].",
+     "Las minúsculas р e у bajan de la línea. En И el trazo del medio sube de abajo a la izquierda hacia arriba a la derecha: al revés sería una N latina.",
+     "Empieza cada trazo en su número y ve hacia donde apunta la flecha. Primero repasa los contornos con el dedo o con un lápiz, luego sigue las líneas discontinuas y después escribe por tu cuenta en la línea vacía."
+    ],
+    "examples": [
+     [
+      "ву́хо",
+      "oreja"
+     ],
+     [
+      "ніс",
+      "nariz"
+     ],
+     [
+      "рис",
+      "arroz"
+     ],
+     [
+      "син",
+      "hijo"
+     ],
+     [
+      "уро́к",
+      "lección, clase"
+     ],
+     [
+      "хма́ра",
+      "nube"
+     ],
+     [
+      "сир",
+      "queso"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Lletres d’impremta: В, Н, Р, С, У, Х, И",
+    "summary": "Els falsos amics: formes conegudes amb altres sons.",
+    "paragraphs": [
+     "La teva mà ja coneix gairebé totes aquestes formes, però digues en veu alta el so ucraïnès mentre escrius: В és [ʋ], Н és [n], Р és [r].",
+     "Les minúscules р i у baixen de la línia. A la И el traç del mig puja de baix a l’esquerra cap a dalt a la dreta: al revés seria una N llatina.",
+     "Comença cada traç al seu número i ves cap on apunta la fletxa. Primer ressegueix els contorns amb el dit o amb un llapis, després segueix les línies discontínues i després escriu pel teu compte a la línia buida."
+    ],
+    "examples": [
+     [
+      "ву́хо",
+      "orella"
+     ],
+     [
+      "ніс",
+      "nas"
+     ],
+     [
+      "рис",
+      "arròs"
+     ],
+     [
+      "син",
+      "fill"
+     ],
+     [
+      "уро́к",
+      "lliçó, classe"
+     ],
+     [
+      "хма́ра",
+      "núvol"
+     ],
+     [
+      "сир",
+      "formatge"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Lettres d’imprimerie : В, Н, Р, С, У, Х, И",
+    "summary": "Les faux amis : des formes connues avec d’autres sons.",
+    "paragraphs": [
+     "Votre main connaît déjà presque toutes ces formes, mais dites le son ukrainien à voix haute en écrivant : В se lit [ʋ], Н [n], Р [r].",
+     "Les minuscules р et у descendent sous la ligne. Dans И, le trait du milieu monte d’en bas à gauche vers en haut à droite : dans l’autre sens, ce serait un N latin.",
+     "Commencez chaque trait à son numéro et suivez la flèche. Repassez d’abord les contours avec le doigt ou un crayon, suivez ensuite les pointillés, puis écrivez seul sur la ligne vide."
+    ],
+    "examples": [
+     [
+      "ву́хо",
+      "oreille"
+     ],
+     [
+      "ніс",
+      "nez"
+     ],
+     [
+      "рис",
+      "riz"
+     ],
+     [
+      "син",
+      "fils"
+     ],
+     [
+      "уро́к",
+      "leçon"
+     ],
+     [
+      "хма́ра",
+      "nuage"
+     ],
+     [
+      "сир",
+      "fromage"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Druckbuchstaben: В, Н, Р, С, У, Х, И",
+    "summary": "Die falschen Freunde: bekannte Formen mit anderen Lauten.",
+    "paragraphs": [
+     "Ihre Hand kennt die meisten dieser Formen schon, aber sprechen Sie beim Schreiben den ukrainischen Laut laut mit: В ist [ʋ], Н ist [n], Р ist [r].",
+     "Die kleinen р und у gehen unter die Zeile. Bei И steigt der mittlere Strich von links unten nach rechts oben: Andersherum wäre es ein lateinisches N.",
+     "Beginnen Sie jeden Strich bei seiner Nummer und folgen Sie dem Pfeil. Fahren Sie zuerst die Umrisse mit dem Finger oder einem Bleistift nach, dann die gestrichelten Linien, und schreiben Sie danach selbst auf die leere Zeile."
+    ],
+    "examples": [
+     [
+      "ву́хо",
+      "Ohr"
+     ],
+     [
+      "ніс",
+      "Nase"
+     ],
+     [
+      "рис",
+      "Reis"
+     ],
+     [
+      "син",
+      "Sohn"
+     ],
+     [
+      "уро́к",
+      "Unterrichtsstunde"
+     ],
+     [
+      "хма́ра",
+      "Wolke"
+     ],
+     [
+      "сир",
+      "Käse"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Друковані літери: В, Н, Р, С, У, Х, И",
+    "summary": "Знайомі форми, але інші звуки, ніж у латиниці.",
+    "paragraphs": [
+     "Рука того, хто пише латиницею, ці форми вже знає, тому вимовляйте український звук уголос, коли пишете.",
+     "Малі р та у опускаються нижче рядка. В И середня риска йде знизу ліворуч угору праворуч.",
+     "Починайте кожен штрих біля його номера й ведіть туди, куди показує стрілка. Спершу обведіть контури пальцем або олівцем, потім пройдіть пунктиром, а тоді пишіть самі в порожньому рядку."
+    ],
+    "examples": [
+     [
+      "ву́хо",
+      ""
+     ],
+     [
+      "ніс",
+      ""
+     ],
+     [
+      "рис",
+      ""
+     ],
+     [
+      "син",
+      ""
+     ],
+     [
+      "уро́к",
+      ""
+     ],
+     [
+      "хма́ра",
+      ""
+     ],
+     [
+      "сир",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Printed letters: Б, Г, Ґ, Д, З, Л, П",
+   "level": "A1",
+   "summary": "New shapes, first part.",
+   "paragraphs": [
+    "Г and Ґ differ by one small stroke: Ґ has its end turned up. Without it you write another letter.",
+    "Л and П both have two legs. The left leg of Л bends outwards, both legs of П are straight. Д stands on a line with two little feet below it.",
+    "Start each stroke at its number and go the way the arrow points. First trace the outlines with a finger or a pencil, then follow the dashes, then write on the empty line by yourself."
+   ],
+   "examples": [
+    [
+     "бана́н",
+     "banana"
+    ],
+    [
+     "голова́",
+     "head"
+    ],
+    [
+     "ґа́нок",
+     "porch"
+    ],
+    [
+     "дім",
+     "house"
+    ],
+    [
+     "зуб",
+     "tooth"
+    ],
+    [
+     "лимо́н",
+     "lemon"
+    ],
+    [
+     "па́спорт",
+     "passport"
+    ]
+   ],
+   "sheet": {
+    "style": "print",
+    "letters": [
+     [
+      "Б",
+      "б",
+      "бана́н"
+     ],
+     [
+      "Г",
+      "г",
+      "голова́"
+     ],
+     [
+      "Ґ",
+      "ґ",
+      "ґа́нок"
+     ],
+     [
+      "Д",
+      "д",
+      "дім"
+     ],
+     [
+      "З",
+      "з",
+      "зуб"
+     ],
+     [
+      "Л",
+      "л",
+      "лимо́н"
+     ],
+     [
+      "П",
+      "п",
+      "па́спорт"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Letras de imprenta: Б, Г, Ґ, Д, З, Л, П",
+    "summary": "Formas nuevas, primera parte.",
+    "paragraphs": [
+     "Г y Ґ se distinguen por un trazo pequeño: Ґ tiene la punta hacia arriba. Sin ella escribes otra letra.",
+     "Л y П tienen dos patas. La pata izquierda de Л se curva hacia fuera; las dos de П son rectas. Д se apoya en una línea con dos piececitos debajo.",
+     "Empieza cada trazo en su número y ve hacia donde apunta la flecha. Primero repasa los contornos con el dedo o con un lápiz, luego sigue las líneas discontinuas y después escribe por tu cuenta en la línea vacía."
+    ],
+    "examples": [
+     [
+      "бана́н",
+      "plátano"
+     ],
+     [
+      "голова́",
+      "cabeza"
+     ],
+     [
+      "ґа́нок",
+      "porche"
+     ],
+     [
+      "дім",
+      "casa"
+     ],
+     [
+      "зуб",
+      "diente"
+     ],
+     [
+      "лимо́н",
+      "limón"
+     ],
+     [
+      "па́спорт",
+      "pasaporte"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Lletres d’impremta: Б, Г, Ґ, Д, З, Л, П",
+    "summary": "Formes noves, primera part.",
+    "paragraphs": [
+     "Г i Ґ es distingeixen per un traç petit: Ґ té la punta cap amunt. Sense aquest traç escrius una altra lletra.",
+     "Л i П tenen dues potes. La pota esquerra de Л es corba cap enfora; les dues de П són rectes. Д es recolza en una línia amb dos peuets a sota.",
+     "Comença cada traç al seu número i ves cap on apunta la fletxa. Primer ressegueix els contorns amb el dit o amb un llapis, després segueix les línies discontínues i després escriu pel teu compte a la línia buida."
+    ],
+    "examples": [
+     [
+      "бана́н",
+      "plàtan"
+     ],
+     [
+      "голова́",
+      "cap"
+     ],
+     [
+      "ґа́нок",
+      "porxo"
+     ],
+     [
+      "дім",
+      "casa"
+     ],
+     [
+      "зуб",
+      "dent"
+     ],
+     [
+      "лимо́н",
+      "llimona"
+     ],
+     [
+      "па́спорт",
+      "passaport"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Lettres d’imprimerie : Б, Г, Ґ, Д, З, Л, П",
+    "summary": "Des formes nouvelles, première partie.",
+    "paragraphs": [
+     "Г et Ґ se distinguent par un petit trait : l’extrémité de Ґ est tournée vers le haut. Sans ce trait, vous écrivez une autre lettre.",
+     "Л et П ont deux jambes. La jambe gauche de Л se courbe vers l’extérieur, celles de П sont droites. Д repose sur une ligne avec deux petits pieds en dessous.",
+     "Commencez chaque trait à son numéro et suivez la flèche. Repassez d’abord les contours avec le doigt ou un crayon, suivez ensuite les pointillés, puis écrivez seul sur la ligne vide."
+    ],
+    "examples": [
+     [
+      "бана́н",
+      "banane"
+     ],
+     [
+      "голова́",
+      "tête"
+     ],
+     [
+      "ґа́нок",
+      "perron"
+     ],
+     [
+      "дім",
+      "maison"
+     ],
+     [
+      "зуб",
+      "dent"
+     ],
+     [
+      "лимо́н",
+      "citron"
+     ],
+     [
+      "па́спорт",
+      "passeport"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Druckbuchstaben: Б, Г, Ґ, Д, З, Л, П",
+    "summary": "Neue Formen, erster Teil.",
+    "paragraphs": [
+     "Г und Ґ unterscheidet ein kleiner Strich: Bei Ґ zeigt das Ende nach oben. Ohne ihn schreiben Sie einen anderen Buchstaben.",
+     "Л und П haben zwei Beine. Das linke Bein von Л biegt sich nach außen, die Beine von П sind gerade. Д steht auf einer Linie mit zwei kleinen Füßen darunter.",
+     "Beginnen Sie jeden Strich bei seiner Nummer und folgen Sie dem Pfeil. Fahren Sie zuerst die Umrisse mit dem Finger oder einem Bleistift nach, dann die gestrichelten Linien, und schreiben Sie danach selbst auf die leere Zeile."
+    ],
+    "examples": [
+     [
+      "бана́н",
+      "Banane"
+     ],
+     [
+      "голова́",
+      "Kopf"
+     ],
+     [
+      "ґа́нок",
+      "Vortreppe"
+     ],
+     [
+      "дім",
+      "Haus"
+     ],
+     [
+      "зуб",
+      "Zahn"
+     ],
+     [
+      "лимо́н",
+      "Zitrone"
+     ],
+     [
+      "па́спорт",
+      "Pass"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Друковані літери: Б, Г, Ґ, Д, З, Л, П",
+    "summary": "Нові форми, перша частина.",
+    "paragraphs": [
+     "Г і Ґ відрізняє одна маленька риска: у Ґ кінчик піднятий угору.",
+     "У Л ліва ніжка вигнута назовні, у П обидві прямі. Д стоїть на лінії з двома маленькими ніжками під нею.",
+     "Починайте кожен штрих біля його номера й ведіть туди, куди показує стрілка. Спершу обведіть контури пальцем або олівцем, потім пройдіть пунктиром, а тоді пишіть самі в порожньому рядку."
+    ],
+    "examples": [
+     [
+      "бана́н",
+      ""
+     ],
+     [
+      "голова́",
+      ""
+     ],
+     [
+      "ґа́нок",
+      ""
+     ],
+     [
+      "дім",
+      ""
+     ],
+     [
+      "зуб",
+      ""
+     ],
+     [
+      "лимо́н",
+      ""
+     ],
+     [
+      "па́спорт",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Printed letters: Ж, Й, Ф, Ц, Ч, Ш, Щ",
+   "level": "A1",
+   "summary": "New shapes, second part.",
+   "paragraphs": [
+    "Ш and Щ, like И and Й, differ by one detail: Щ has a small tail at the bottom right, Й has a curved mark above.",
+    "Ц has the same tail. Keep it short, or it will run into the line below. Ж is easiest as two angles with a straight line between them.",
+    "Start each stroke at its number and go the way the arrow points. First trace the outlines with a finger or a pencil, then follow the dashes, then write on the empty line by yourself."
+   ],
+   "examples": [
+    [
+     "жук",
+     "beetle"
+    ],
+    [
+     "чай",
+     "tea"
+    ],
+    [
+     "фо́то",
+     "photo"
+    ],
+    [
+     "цу́кор",
+     "sugar"
+    ],
+    [
+     "час",
+     "time"
+    ],
+    [
+     "шко́ла",
+     "school"
+    ],
+    [
+     "борщ",
+     "borscht"
+    ]
+   ],
+   "sheet": {
+    "style": "print",
+    "letters": [
+     [
+      "Ж",
+      "ж",
+      "жук"
+     ],
+     [
+      "Й",
+      "й",
+      "чай"
+     ],
+     [
+      "Ф",
+      "ф",
+      "фо́то"
+     ],
+     [
+      "Ц",
+      "ц",
+      "цу́кор"
+     ],
+     [
+      "Ч",
+      "ч",
+      "час"
+     ],
+     [
+      "Ш",
+      "ш",
+      "шко́ла"
+     ],
+     [
+      "Щ",
+      "щ",
+      "борщ"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Letras de imprenta: Ж, Й, Ф, Ц, Ч, Ш, Щ",
+    "summary": "Formas nuevas, segunda parte.",
+    "paragraphs": [
+     "Ш y Щ, igual que И y Й, se distinguen por un detalle: Щ tiene una colita abajo a la derecha y Й, un arquito encima.",
+     "Ц lleva la misma colita. Hazla corta para que no choque con la línea siguiente. Ж sale mejor como dos ángulos con una línea recta en medio.",
+     "Empieza cada trazo en su número y ve hacia donde apunta la flecha. Primero repasa los contornos con el dedo o con un lápiz, luego sigue las líneas discontinuas y después escribe por tu cuenta en la línea vacía."
+    ],
+    "examples": [
+     [
+      "жук",
+      "escarabajo"
+     ],
+     [
+      "чай",
+      "té"
+     ],
+     [
+      "фо́то",
+      "foto"
+     ],
+     [
+      "цу́кор",
+      "azúcar"
+     ],
+     [
+      "час",
+      "tiempo"
+     ],
+     [
+      "шко́ла",
+      "escuela"
+     ],
+     [
+      "борщ",
+      "borsch"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Lletres d’impremta: Ж, Й, Ф, Ц, Ч, Ш, Щ",
+    "summary": "Formes noves, segona part.",
+    "paragraphs": [
+     "Ш i Щ, igual que И i Й, es distingeixen per un detall: Щ té una cueta a baix a la dreta i Й, un arquet a sobre.",
+     "Ц porta la mateixa cueta. Fes-la curta perquè no topi amb la línia següent. Ж surt millor com dos angles amb una línia recta al mig.",
+     "Comença cada traç al seu número i ves cap on apunta la fletxa. Primer ressegueix els contorns amb el dit o amb un llapis, després segueix les línies discontínues i després escriu pel teu compte a la línia buida."
+    ],
+    "examples": [
+     [
+      "жук",
+      "escarabat"
+     ],
+     [
+      "чай",
+      "te"
+     ],
+     [
+      "фо́то",
+      "foto"
+     ],
+     [
+      "цу́кор",
+      "sucre"
+     ],
+     [
+      "час",
+      "temps"
+     ],
+     [
+      "шко́ла",
+      "escola"
+     ],
+     [
+      "борщ",
+      "borsch"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Lettres d’imprimerie : Ж, Й, Ф, Ц, Ч, Ш, Щ",
+    "summary": "Des formes nouvelles, deuxième partie.",
+    "paragraphs": [
+     "Ш et Щ, comme И et Й, se distinguent par un détail : Щ a une petite queue en bas à droite, Й un petit arc au-dessus.",
+     "Ц a la même queue. Faites-la courte pour qu’elle ne touche pas la ligne suivante. Ж est plus facile en deux angles avec un trait droit au milieu.",
+     "Commencez chaque trait à son numéro et suivez la flèche. Repassez d’abord les contours avec le doigt ou un crayon, suivez ensuite les pointillés, puis écrivez seul sur la ligne vide."
+    ],
+    "examples": [
+     [
+      "жук",
+      "scarabée"
+     ],
+     [
+      "чай",
+      "thé"
+     ],
+     [
+      "фо́то",
+      "photo"
+     ],
+     [
+      "цу́кор",
+      "sucre"
+     ],
+     [
+      "час",
+      "temps"
+     ],
+     [
+      "шко́ла",
+      "école"
+     ],
+     [
+      "борщ",
+      "bortsch"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Druckbuchstaben: Ж, Й, Ф, Ц, Ч, Ш, Щ",
+    "summary": "Neue Formen, zweiter Teil.",
+    "paragraphs": [
+     "Ш und Щ unterscheiden sich wie И und Й in einer Kleinigkeit: Щ hat rechts unten ein Schwänzchen, Й einen kleinen Bogen darüber.",
+     "Ц hat dasselbe Schwänzchen. Halten Sie es kurz, damit es nicht in die nächste Zeile reicht. Ж gelingt am leichtesten als zwei Winkel mit einem geraden Strich dazwischen.",
+     "Beginnen Sie jeden Strich bei seiner Nummer und folgen Sie dem Pfeil. Fahren Sie zuerst die Umrisse mit dem Finger oder einem Bleistift nach, dann die gestrichelten Linien, und schreiben Sie danach selbst auf die leere Zeile."
+    ],
+    "examples": [
+     [
+      "жук",
+      "Käfer"
+     ],
+     [
+      "чай",
+      "Tee"
+     ],
+     [
+      "фо́то",
+      "Foto"
+     ],
+     [
+      "цу́кор",
+      "Zucker"
+     ],
+     [
+      "час",
+      "Zeit"
+     ],
+     [
+      "шко́ла",
+      "Schule"
+     ],
+     [
+      "борщ",
+      "Borschtsch"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Друковані літери: Ж, Й, Ф, Ц, Ч, Ш, Щ",
+    "summary": "Нові форми, друга частина.",
+    "paragraphs": [
+     "Щ відрізняється від Ш маленьким хвостиком, а Й від И – дужкою зверху.",
+     "Хвостики Ц і Щ робіть короткими. Ж найлегше писати як два кути з прямою рискою між ними.",
+     "Починайте кожен штрих біля його номера й ведіть туди, куди показує стрілка. Спершу обведіть контури пальцем або олівцем, потім пройдіть пунктиром, а тоді пишіть самі в порожньому рядку."
+    ],
+    "examples": [
+     [
+      "жук",
+      ""
+     ],
+     [
+      "чай",
+      ""
+     ],
+     [
+      "фо́то",
+      ""
+     ],
+     [
+      "цу́кор",
+      ""
+     ],
+     [
+      "час",
+      ""
+     ],
+     [
+      "шко́ла",
+      ""
+     ],
+     [
+      "борщ",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Printed letters: Є, Ї, Ю, Я, Ь",
+   "level": "A1",
+   "summary": "The last printed letters.",
+   "paragraphs": [
+    "Є is a С with a short line in the middle: it opens to the right, unlike З. Ї has two dots, І only one, and the capital І has none.",
+    "Я is like a Latin R seen in a mirror. Ь has its round part at the bottom only; the capital is written only in words all in capitals, because no word begins with it.",
+    "Start each stroke at its number and go the way the arrow points. First trace the outlines with a finger or a pencil, then follow the dashes, then write on the empty line by yourself."
+   ],
+   "examples": [
+    [
+     "Євро́па",
+     "Europe"
+    ],
+    [
+     "ї́жа",
+     "food"
+    ],
+    [
+     "юри́ст",
+     "lawyer"
+    ],
+    [
+     "я́блуко",
+     "apple"
+    ],
+    [
+     "день",
+     "day"
+    ]
+   ],
+   "sheet": {
+    "style": "print",
+    "letters": [
+     [
+      "Є",
+      "є",
+      "Євро́па"
+     ],
+     [
+      "Ї",
+      "ї",
+      "ї́жа"
+     ],
+     [
+      "Ю",
+      "ю",
+      "юри́ст"
+     ],
+     [
+      "Я",
+      "я",
+      "я́блуко"
+     ],
+     [
+      "Ь",
+      "ь",
+      "день"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Letras de imprenta: Є, Ї, Ю, Я, Ь",
+    "summary": "Las últimas letras de imprenta.",
+    "paragraphs": [
+     "Є es una С con una rayita en medio: se abre hacia la derecha, al contrario que З. Ї lleva dos puntos, і solo uno, y la mayúscula І, ninguno.",
+     "Я es como una R latina vista en un espejo. Ь tiene la parte redonda solo abajo; la mayúscula se usa solo en palabras escritas enteras en mayúsculas, porque ninguna palabra empieza por ella.",
+     "Empieza cada trazo en su número y ve hacia donde apunta la flecha. Primero repasa los contornos con el dedo o con un lápiz, luego sigue las líneas discontinuas y después escribe por tu cuenta en la línea vacía."
+    ],
+    "examples": [
+     [
+      "Євро́па",
+      "Europa"
+     ],
+     [
+      "ї́жа",
+      "comida"
+     ],
+     [
+      "юри́ст",
+      "jurista, abogado"
+     ],
+     [
+      "я́блуко",
+      "manzana"
+     ],
+     [
+      "день",
+      "día"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Lletres d’impremta: Є, Ї, Ю, Я, Ь",
+    "summary": "Les últimes lletres d’impremta.",
+    "paragraphs": [
+     "Є és una С amb una ratlleta al mig: s’obre cap a la dreta, al contrari que З. Ї porta dos punts, і només un, i la majúscula І, cap.",
+     "Я és com una R llatina vista en un mirall. Ь té la part rodona només a baix; la majúscula només es fa servir en paraules escrites senceres en majúscules, perquè cap paraula no hi comença.",
+     "Comença cada traç al seu número i ves cap on apunta la fletxa. Primer ressegueix els contorns amb el dit o amb un llapis, després segueix les línies discontínues i després escriu pel teu compte a la línia buida."
+    ],
+    "examples": [
+     [
+      "Євро́па",
+      "Europa"
+     ],
+     [
+      "ї́жа",
+      "menjar"
+     ],
+     [
+      "юри́ст",
+      "jurista, advocat"
+     ],
+     [
+      "я́блуко",
+      "poma"
+     ],
+     [
+      "день",
+      "dia"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Lettres d’imprimerie : Є, Ї, Ю, Я, Ь",
+    "summary": "Les dernières lettres d’imprimerie.",
+    "paragraphs": [
+     "Є est un С avec un petit trait au milieu : il s’ouvre à droite, contrairement à З. Ї a deux points, і un seul, et la majuscule І aucun.",
+     "Я ressemble à un R latin vu dans un miroir. Ь n’a sa partie ronde qu’en bas ; sa majuscule ne sert que dans les mots entièrement en capitales, car aucun mot ne commence par elle.",
+     "Commencez chaque trait à son numéro et suivez la flèche. Repassez d’abord les contours avec le doigt ou un crayon, suivez ensuite les pointillés, puis écrivez seul sur la ligne vide."
+    ],
+    "examples": [
+     [
+      "Євро́па",
+      "Europe"
+     ],
+     [
+      "ї́жа",
+      "nourriture"
+     ],
+     [
+      "юри́ст",
+      "juriste"
+     ],
+     [
+      "я́блуко",
+      "pomme"
+     ],
+     [
+      "день",
+      "jour"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Druckbuchstaben: Є, Ї, Ю, Я, Ь",
+    "summary": "Die letzten Druckbuchstaben.",
+    "paragraphs": [
+     "Є ist ein С mit einem kurzen Strich in der Mitte: Es öffnet sich nach rechts, anders als З. Ї hat zwei Punkte, і nur einen und das große І keinen.",
+     "Я sieht aus wie ein lateinisches R im Spiegel. Ь hat den runden Teil nur unten; groß schreibt man es nur in Wörtern ganz aus Großbuchstaben, denn kein Wort beginnt damit.",
+     "Beginnen Sie jeden Strich bei seiner Nummer und folgen Sie dem Pfeil. Fahren Sie zuerst die Umrisse mit dem Finger oder einem Bleistift nach, dann die gestrichelten Linien, und schreiben Sie danach selbst auf die leere Zeile."
+    ],
+    "examples": [
+     [
+      "Євро́па",
+      "Europa"
+     ],
+     [
+      "ї́жа",
+      "Essen"
+     ],
+     [
+      "юри́ст",
+      "Jurist"
+     ],
+     [
+      "я́блуко",
+      "Apfel"
+     ],
+     [
+      "день",
+      "Tag"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Друковані літери: Є, Ї, Ю, Я, Ь",
+    "summary": "Останні друковані літери.",
+    "paragraphs": [
+     "Є відкрите праворуч, а З – ліворуч. Над ї дві крапки, над і одна, а над великою І жодної.",
+     "Велику Ь пишемо лише в словах, набраних самими великими літерами, бо жодне слово з неї не починається.",
+     "Починайте кожен штрих біля його номера й ведіть туди, куди показує стрілка. Спершу обведіть контури пальцем або олівцем, потім пройдіть пунктиром, а тоді пишіть самі в порожньому рядку."
+    ],
+    "examples": [
+     [
+      "Євро́па",
+      ""
+     ],
+     [
+      "ї́жа",
+      ""
+     ],
+     [
+      "юри́ст",
+      ""
+     ],
+     [
+      "я́блуко",
+      ""
+     ],
+     [
+      "день",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Handwriting: letters that change their shape",
+   "level": "A1",
+   "summary": "Г, Д, И, Й, П and Т look different when written by hand.",
+   "paragraphs": [
+    "Ukrainians write by hand in joined letters, and six small letters look quite unlike the printed ones. Learn them first, or you will not be able to read a note.",
+    "д looks like a Latin g, и like u, й like u with a curved mark, п like n. г is a small wave with rounded ends. Many people also write т like a Latin m; on these sheets it has its simple form, and both are correct.",
+    "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
+   ],
+   "examples": [
+    [
+     "голова́",
+     "head"
+    ],
+    [
+     "дім",
+     "house"
+    ],
+    [
+     "син",
+     "son"
+    ],
+    [
+     "чай",
+     "tea"
+    ],
+    [
+     "па́спорт",
+     "passport"
+    ],
+    [
+     "та́то",
+     "dad"
+    ]
+   ],
+   "sheet": {
+    "style": "hand",
+    "letters": [
+     [
+      "Г",
+      "г",
+      "голова́"
+     ],
+     [
+      "Д",
+      "д",
+      "дім"
+     ],
+     [
+      "И",
+      "и",
+      "син"
+     ],
+     [
+      "Й",
+      "й",
+      "чай"
+     ],
+     [
+      "П",
+      "п",
+      "па́спорт"
+     ],
+     [
+      "Т",
+      "т",
+      "та́то"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Escritura a mano: letras que cambian de forma",
+    "summary": "Г, Д, И, Й, П y Т son distintas cuando se escriben a mano.",
+    "paragraphs": [
+     "Los ucranianos escriben a mano con letra enlazada, y seis minúsculas no se parecen nada a las de imprenta. Apréndelas primero, o no podrás leer una nota.",
+     "д parece una g latina; и, una u; й, una u con un arquito; п, una n. г es una pequeña onda de puntas redondas. Mucha gente escribe además la т como una m latina; en estas hojas tiene su forma sencilla, y las dos son correctas.",
+     "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
+    ],
+    "examples": [
+     [
+      "голова́",
+      "cabeza"
+     ],
+     [
+      "дім",
+      "casa"
+     ],
+     [
+      "син",
+      "hijo"
+     ],
+     [
+      "чай",
+      "té"
+     ],
+     [
+      "па́спорт",
+      "pasaporte"
+     ],
+     [
+      "та́то",
+      "papá"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Escriptura a mà: lletres que canvien de forma",
+    "summary": "Г, Д, И, Й, П i Т són diferents quan s’escriuen a mà.",
+    "paragraphs": [
+     "Els ucraïnesos escriuen a mà amb lletra lligada, i sis minúscules no s’assemblen gens a les d’impremta. Aprèn-les primer, o no podràs llegir una nota.",
+     "д sembla una g llatina; и, una u; й, una u amb un arquet; п, una n. г és una ona petita amb les puntes rodones. Molta gent escriu a més la т com una m llatina; en aquests fulls té la forma senzilla, i totes dues són correctes.",
+     "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
+    ],
+    "examples": [
+     [
+      "голова́",
+      "cap"
+     ],
+     [
+      "дім",
+      "casa"
+     ],
+     [
+      "син",
+      "fill"
+     ],
+     [
+      "чай",
+      "te"
+     ],
+     [
+      "па́спорт",
+      "passaport"
+     ],
+     [
+      "та́то",
+      "pare"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Écriture à la main : les lettres qui changent de forme",
+    "summary": "Г, Д, И, Й, П et Т sont différentes quand on écrit à la main.",
+    "paragraphs": [
+     "Les Ukrainiens écrivent à la main en lettres liées, et six minuscules ne ressemblent pas du tout aux lettres d’imprimerie. Apprenez-les d’abord, sinon vous ne pourrez pas lire un petit mot.",
+     "д ressemble à un g latin, и à un u, й à un u surmonté d’un arc, п à un n. г est une petite vague aux bouts arrondis. Beaucoup de gens écrivent aussi т comme un m latin ; sur ces fiches, il a sa forme simple, et les deux sont correctes.",
+     "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
+    ],
+    "examples": [
+     [
+      "голова́",
+      "tête"
+     ],
+     [
+      "дім",
+      "maison"
+     ],
+     [
+      "син",
+      "fils"
+     ],
+     [
+      "чай",
+      "thé"
+     ],
+     [
+      "па́спорт",
+      "passeport"
+     ],
+     [
+      "та́то",
+      "papa"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Handschrift: Buchstaben, die ihre Form ändern",
+    "summary": "Г, Д, И, Й, П und Т sehen mit der Hand geschrieben anders aus.",
+    "paragraphs": [
+     "Ukrainer schreiben mit der Hand in verbundener Schrift, und sechs Kleinbuchstaben sehen ganz anders aus als gedruckt. Lernen Sie sie zuerst, sonst können Sie keinen Zettel lesen.",
+     "д sieht aus wie ein lateinisches g, и wie u, й wie u mit einem Bogen, п wie n. г ist eine kleine Welle mit runden Enden. Viele schreiben т auch wie ein lateinisches m; auf diesen Blättern hat es seine einfache Form, und beide sind richtig.",
+     "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
+    ],
+    "examples": [
+     [
+      "голова́",
+      "Kopf"
+     ],
+     [
+      "дім",
+      "Haus"
+     ],
+     [
+      "син",
+      "Sohn"
+     ],
+     [
+      "чай",
+      "Tee"
+     ],
+     [
+      "па́спорт",
+      "Pass"
+     ],
+     [
+      "та́то",
+      "Papa"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рукописні літери, що змінюють форму",
+    "summary": "Г, Д, И, Й, П і Т від руки пишемо інакше, ніж друкуємо.",
+    "paragraphs": [
+     "Шість малих рукописних літер зовсім не схожі на друковані, тому тим, хто вчить мову, варто почати з них.",
+     "Літеру т пишуть і простою, і з трьома ніжками, як латинську m. У цих прописах вона проста; правильні обидві.",
+     "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
+    ],
+    "examples": [
+     [
+      "голова́",
+      ""
+     ],
+     [
+      "дім",
+      ""
+     ],
+     [
+      "син",
+      ""
+     ],
+     [
+      "чай",
+      ""
+     ],
+     [
+      "па́спорт",
+      ""
+     ],
+     [
+      "та́то",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Handwriting: from А to Ї",
+   "level": "A1",
+   "summary": "Ten handwritten letters: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
+   "paragraphs": [
+    "These keep the shape of the printed ones, only rounder and leaning. The small в is a tall loop with a round belly, and з goes below the line.",
+    "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
+   ],
+   "examples": [
+    [
+     "авто́бус",
+     "bus"
+    ],
+    [
+     "бана́н",
+     "banana"
+    ],
+    [
+     "вода́",
+     "water"
+    ],
+    [
+     "ґа́нок",
+     "porch"
+    ],
+    [
+     "екра́н",
+     "screen"
+    ],
+    [
+     "Євро́па",
+     "Europe"
+    ],
+    [
+     "жук",
+     "beetle"
+    ],
+    [
+     "зуб",
+     "tooth"
+    ],
+    [
+     "і́грашка",
+     "toy"
+    ],
+    [
+     "ї́жа",
+     "food"
+    ]
+   ],
+   "sheet": {
+    "style": "hand",
+    "letters": [
+     [
+      "А",
+      "а",
+      "авто́бус"
+     ],
+     [
+      "Б",
+      "б",
+      "бана́н"
+     ],
+     [
+      "В",
+      "в",
+      "вода́"
+     ],
+     [
+      "Ґ",
+      "ґ",
+      "ґа́нок"
+     ],
+     [
+      "Е",
+      "е",
+      "екра́н"
+     ],
+     [
+      "Є",
+      "є",
+      "Євро́па"
+     ],
+     [
+      "Ж",
+      "ж",
+      "жук"
+     ],
+     [
+      "З",
+      "з",
+      "зуб"
+     ],
+     [
+      "І",
+      "і",
+      "і́грашка"
+     ],
+     [
+      "Ї",
+      "ї",
+      "ї́жа"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Escritura a mano: de А a Ї",
+    "summary": "Diez letras manuscritas: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
+    "paragraphs": [
+     "Conservan la forma de las de imprenta, solo que más redondas e inclinadas. La в minúscula es un lazo alto con una barriga redonda, y la з baja de la línea.",
+     "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
+    ],
+    "examples": [
+     [
+      "авто́бус",
+      "autobús"
+     ],
+     [
+      "бана́н",
+      "plátano"
+     ],
+     [
+      "вода́",
+      "agua"
+     ],
+     [
+      "ґа́нок",
+      "porche"
+     ],
+     [
+      "екра́н",
+      "pantalla"
+     ],
+     [
+      "Євро́па",
+      "Europa"
+     ],
+     [
+      "жук",
+      "escarabajo"
+     ],
+     [
+      "зуб",
+      "diente"
+     ],
+     [
+      "і́грашка",
+      "juguete"
+     ],
+     [
+      "ї́жа",
+      "comida"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Escriptura a mà: de А a Ї",
+    "summary": "Deu lletres manuscrites: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
+    "paragraphs": [
+     "Conserven la forma de les d’impremta, només que més rodones i inclinades. La в minúscula és un llaç alt amb una panxa rodona, i la з baixa de la línia.",
+     "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
+    ],
+    "examples": [
+     [
+      "авто́бус",
+      "autobús"
+     ],
+     [
+      "бана́н",
+      "plàtan"
+     ],
+     [
+      "вода́",
+      "aigua"
+     ],
+     [
+      "ґа́нок",
+      "porxo"
+     ],
+     [
+      "екра́н",
+      "pantalla"
+     ],
+     [
+      "Євро́па",
+      "Europa"
+     ],
+     [
+      "жук",
+      "escarabat"
+     ],
+     [
+      "зуб",
+      "dent"
+     ],
+     [
+      "і́грашка",
+      "joguina"
+     ],
+     [
+      "ї́жа",
+      "menjar"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Écriture à la main : de А à Ї",
+    "summary": "Dix lettres manuscrites : А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
+    "paragraphs": [
+     "Elles gardent la forme des lettres d’imprimerie, en plus rond et penché. Le в minuscule est une haute boucle avec un ventre rond, et le з descend sous la ligne.",
+     "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
+    ],
+    "examples": [
+     [
+      "авто́бус",
+      "bus"
+     ],
+     [
+      "бана́н",
+      "banane"
+     ],
+     [
+      "вода́",
+      "eau"
+     ],
+     [
+      "ґа́нок",
+      "perron"
+     ],
+     [
+      "екра́н",
+      "écran"
+     ],
+     [
+      "Євро́па",
+      "Europe"
+     ],
+     [
+      "жук",
+      "scarabée"
+     ],
+     [
+      "зуб",
+      "dent"
+     ],
+     [
+      "і́грашка",
+      "jouet"
+     ],
+     [
+      "ї́жа",
+      "nourriture"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Handschrift: von А bis Ї",
+    "summary": "Zehn handgeschriebene Buchstaben: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
+    "paragraphs": [
+     "Sie behalten die Form der gedruckten, nur runder und geneigt. Das kleine в ist eine hohe Schleife mit einem runden Bauch, und з geht unter die Zeile.",
+     "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
+    ],
+    "examples": [
+     [
+      "авто́бус",
+      "Bus"
+     ],
+     [
+      "бана́н",
+      "Banane"
+     ],
+     [
+      "вода́",
+      "Wasser"
+     ],
+     [
+      "ґа́нок",
+      "Vortreppe"
+     ],
+     [
+      "екра́н",
+      "Bildschirm"
+     ],
+     [
+      "Євро́па",
+      "Europa"
+     ],
+     [
+      "жук",
+      "Käfer"
+     ],
+     [
+      "зуб",
+      "Zahn"
+     ],
+     [
+      "і́грашка",
+      "Spielzeug"
+     ],
+     [
+      "ї́жа",
+      "Essen"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рукописні літери: від А до Ї",
+    "summary": "Десять літер: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
+    "paragraphs": [
+     "Ці літери схожі на друковані, лише округліші й нахилені. Мала в має високу петлю, а з опускається нижче рядка.",
+     "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
+    ],
+    "examples": [
+     [
+      "авто́бус",
+      ""
+     ],
+     [
+      "бана́н",
+      ""
+     ],
+     [
+      "вода́",
+      ""
+     ],
+     [
+      "ґа́нок",
+      ""
+     ],
+     [
+      "екра́н",
+      ""
+     ],
+     [
+      "Євро́па",
+      ""
+     ],
+     [
+      "жук",
+      ""
+     ],
+     [
+      "зуб",
+      ""
+     ],
+     [
+      "і́грашка",
+      ""
+     ],
+     [
+      "ї́жа",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Handwriting: from К to Ф",
+   "level": "A1",
+   "summary": "Nine handwritten letters: К, Л, М, Н, О, Р, С, У, Ф.",
+   "paragraphs": [
+    "The small л and м begin with a little hook at the bottom left. Do not leave it out: it keeps them apart from other letters when they are joined.",
+    "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
+   ],
+   "examples": [
+    [
+     "кіт",
+     "cat"
+    ],
+    [
+     "лимо́н",
+     "lemon"
+    ],
+    [
+     "ма́ма",
+     "mum"
+    ],
+    [
+     "ніс",
+     "nose"
+    ],
+    [
+     "о́ко",
+     "eye"
+    ],
+    [
+     "рис",
+     "rice"
+    ],
+    [
+     "суп",
+     "soup"
+    ],
+    [
+     "уро́к",
+     "lesson"
+    ],
+    [
+     "фо́то",
+     "photo"
+    ]
+   ],
+   "sheet": {
+    "style": "hand",
+    "letters": [
+     [
+      "К",
+      "к",
+      "кіт"
+     ],
+     [
+      "Л",
+      "л",
+      "лимо́н"
+     ],
+     [
+      "М",
+      "м",
+      "ма́ма"
+     ],
+     [
+      "Н",
+      "н",
+      "ніс"
+     ],
+     [
+      "О",
+      "о",
+      "о́ко"
+     ],
+     [
+      "Р",
+      "р",
+      "рис"
+     ],
+     [
+      "С",
+      "с",
+      "суп"
+     ],
+     [
+      "У",
+      "у",
+      "уро́к"
+     ],
+     [
+      "Ф",
+      "ф",
+      "фо́то"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Escritura a mano: de К a Ф",
+    "summary": "Nueve letras manuscritas: К, Л, М, Н, О, Р, С, У, Ф.",
+    "paragraphs": [
+     "Las minúsculas л y м empiezan con un ganchito abajo a la izquierda. No lo omitas: las distingue de otras letras cuando van enlazadas.",
+     "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
+    ],
+    "examples": [
+     [
+      "кіт",
+      "gato"
+     ],
+     [
+      "лимо́н",
+      "limón"
+     ],
+     [
+      "ма́ма",
+      "mamá"
+     ],
+     [
+      "ніс",
+      "nariz"
+     ],
+     [
+      "о́ко",
+      "ojo"
+     ],
+     [
+      "рис",
+      "arroz"
+     ],
+     [
+      "суп",
+      "sopa"
+     ],
+     [
+      "уро́к",
+      "lección, clase"
+     ],
+     [
+      "фо́то",
+      "foto"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Escriptura a mà: de К a Ф",
+    "summary": "Nou lletres manuscrites: К, Л, М, Н, О, Р, С, У, Ф.",
+    "paragraphs": [
+     "Les minúscules л i м comencen amb un ganxet a baix a l’esquerra. No l’ometis: les distingeix d’altres lletres quan van lligades.",
+     "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
+    ],
+    "examples": [
+     [
+      "кіт",
+      "gat"
+     ],
+     [
+      "лимо́н",
+      "llimona"
+     ],
+     [
+      "ма́ма",
+      "mama"
+     ],
+     [
+      "ніс",
+      "nas"
+     ],
+     [
+      "о́ко",
+      "ull"
+     ],
+     [
+      "рис",
+      "arròs"
+     ],
+     [
+      "суп",
+      "sopa"
+     ],
+     [
+      "уро́к",
+      "lliçó, classe"
+     ],
+     [
+      "фо́то",
+      "foto"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Écriture à la main : de К à Ф",
+    "summary": "Neuf lettres manuscrites : К, Л, М, Н, О, Р, С, У, Ф.",
+    "paragraphs": [
+     "Les minuscules л et м commencent par un petit crochet en bas à gauche. Ne l’oubliez pas : il les distingue des autres lettres quand elles sont liées.",
+     "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
+    ],
+    "examples": [
+     [
+      "кіт",
+      "chat"
+     ],
+     [
+      "лимо́н",
+      "citron"
+     ],
+     [
+      "ма́ма",
+      "maman"
+     ],
+     [
+      "ніс",
+      "nez"
+     ],
+     [
+      "о́ко",
+      "œil"
+     ],
+     [
+      "рис",
+      "riz"
+     ],
+     [
+      "суп",
+      "soupe"
+     ],
+     [
+      "уро́к",
+      "leçon"
+     ],
+     [
+      "фо́то",
+      "photo"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Handschrift: von К bis Ф",
+    "summary": "Neun handgeschriebene Buchstaben: К, Л, М, Н, О, Р, С, У, Ф.",
+    "paragraphs": [
+     "Die kleinen л und м beginnen links unten mit einem Häkchen. Lassen Sie es nicht weg: Es unterscheidet sie in der verbundenen Schrift von anderen Buchstaben.",
+     "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
+    ],
+    "examples": [
+     [
+      "кіт",
+      "Kater"
+     ],
+     [
+      "лимо́н",
+      "Zitrone"
+     ],
+     [
+      "ма́ма",
+      "Mama"
+     ],
+     [
+      "ніс",
+      "Nase"
+     ],
+     [
+      "о́ко",
+      "Auge"
+     ],
+     [
+      "рис",
+      "Reis"
+     ],
+     [
+      "суп",
+      "Suppe"
+     ],
+     [
+      "уро́к",
+      "Unterrichtsstunde"
+     ],
+     [
+      "фо́то",
+      "Foto"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рукописні літери: від К до Ф",
+    "summary": "Дев’ять літер: К, Л, М, Н, О, Р, С, У, Ф.",
+    "paragraphs": [
+     "Малі л і м починаються з гачка внизу ліворуч. Не пропускайте його: у слові саме він відрізняє їх від сусідніх літер.",
+     "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
+    ],
+    "examples": [
+     [
+      "кіт",
+      ""
+     ],
+     [
+      "лимо́н",
+      ""
+     ],
+     [
+      "ма́ма",
+      ""
+     ],
+     [
+      "ніс",
+      ""
+     ],
+     [
+      "о́ко",
+      ""
+     ],
+     [
+      "рис",
+      ""
+     ],
+     [
+      "суп",
+      ""
+     ],
+     [
+      "уро́к",
+      ""
+     ],
+     [
+      "фо́то",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Handwriting: from Х to Я",
+   "level": "A1",
+   "summary": "The last eight: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
+   "paragraphs": [
+    "ш is written like a Latin w with straight sides, and in words it easily runs into и or п. That is why some people draw a short line under ш when they write by hand.",
+    "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
+   ],
+   "examples": [
+    [
+     "хліб",
+     "bread"
+    ],
+    [
+     "цу́кор",
+     "sugar"
+    ],
+    [
+     "час",
+     "time"
+    ],
+    [
+     "шко́ла",
+     "school"
+    ],
+    [
+     "борщ",
+     "borscht"
+    ],
+    [
+     "день",
+     "day"
+    ],
+    [
+     "юри́ст",
+     "lawyer"
+    ],
+    [
+     "я́блуко",
+     "apple"
+    ]
+   ],
+   "sheet": {
+    "style": "hand",
+    "letters": [
+     [
+      "Х",
+      "х",
+      "хліб"
+     ],
+     [
+      "Ц",
+      "ц",
+      "цу́кор"
+     ],
+     [
+      "Ч",
+      "ч",
+      "час"
+     ],
+     [
+      "Ш",
+      "ш",
+      "шко́ла"
+     ],
+     [
+      "Щ",
+      "щ",
+      "борщ"
+     ],
+     [
+      "Ь",
+      "ь",
+      "день"
+     ],
+     [
+      "Ю",
+      "ю",
+      "юри́ст"
+     ],
+     [
+      "Я",
+      "я",
+      "я́блуко"
+     ]
+    ]
+   },
+   "es": {
+    "title": "Escritura a mano: de Х a Я",
+    "summary": "Las ocho últimas: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
+    "paragraphs": [
+     "ш se escribe como una w latina de lados rectos, y dentro de una palabra se confunde fácilmente con и o п. Por eso hay quien pone una rayita debajo de la ш al escribir a mano.",
+     "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
+    ],
+    "examples": [
+     [
+      "хліб",
+      "pan"
+     ],
+     [
+      "цу́кор",
+      "azúcar"
+     ],
+     [
+      "час",
+      "tiempo"
+     ],
+     [
+      "шко́ла",
+      "escuela"
+     ],
+     [
+      "борщ",
+      "borsch"
+     ],
+     [
+      "день",
+      "día"
+     ],
+     [
+      "юри́ст",
+      "jurista, abogado"
+     ],
+     [
+      "я́блуко",
+      "manzana"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Escriptura a mà: de Х a Я",
+    "summary": "Les vuit últimes: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
+    "paragraphs": [
+     "ш s’escriu com una w llatina de costats rectes, i dins d’una paraula es confon fàcilment amb и o п. Per això hi ha qui posa una ratlleta a sota de la ш quan escriu a mà.",
+     "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
+    ],
+    "examples": [
+     [
+      "хліб",
+      "pa"
+     ],
+     [
+      "цу́кор",
+      "sucre"
+     ],
+     [
+      "час",
+      "temps"
+     ],
+     [
+      "шко́ла",
+      "escola"
+     ],
+     [
+      "борщ",
+      "borsch"
+     ],
+     [
+      "день",
+      "dia"
+     ],
+     [
+      "юри́ст",
+      "jurista, advocat"
+     ],
+     [
+      "я́блуко",
+      "poma"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Écriture à la main : de Х à Я",
+    "summary": "Les huit dernières : Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
+    "paragraphs": [
+     "ш s’écrit comme un w latin aux côtés droits, et dans un mot il se confond facilement avec и ou п. C’est pourquoi certains tracent un petit trait sous ш quand ils écrivent à la main.",
+     "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
+    ],
+    "examples": [
+     [
+      "хліб",
+      "pain"
+     ],
+     [
+      "цу́кор",
+      "sucre"
+     ],
+     [
+      "час",
+      "temps"
+     ],
+     [
+      "шко́ла",
+      "école"
+     ],
+     [
+      "борщ",
+      "bortsch"
+     ],
+     [
+      "день",
+      "jour"
+     ],
+     [
+      "юри́ст",
+      "juriste"
+     ],
+     [
+      "я́блуко",
+      "pomme"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Handschrift: von Х bis Я",
+    "summary": "Die letzten acht: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
+    "paragraphs": [
+     "ш schreibt man wie ein lateinisches w mit geraden Seiten, und im Wort verschwimmt es leicht mit и oder п. Deshalb setzen manche beim Schreiben einen kurzen Strich unter ш.",
+     "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
+    ],
+    "examples": [
+     [
+      "хліб",
+      "Brot"
+     ],
+     [
+      "цу́кор",
+      "Zucker"
+     ],
+     [
+      "час",
+      "Zeit"
+     ],
+     [
+      "шко́ла",
+      "Schule"
+     ],
+     [
+      "борщ",
+      "Borschtsch"
+     ],
+     [
+      "день",
+      "Tag"
+     ],
+     [
+      "юри́ст",
+      "Jurist"
+     ],
+     [
+      "я́блуко",
+      "Apfel"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рукописні літери: від Х до Я",
+    "summary": "Останні вісім: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
+    "paragraphs": [
+     "У слові ш легко зливається з и та п, тому дехто підкреслює його короткою рискою.",
+     "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
+    ],
+    "examples": [
+     [
+      "хліб",
+      ""
+     ],
+     [
+      "цу́кор",
+      ""
+     ],
+     [
+      "час",
+      ""
+     ],
+     [
+      "шко́ла",
+      ""
+     ],
+     [
+      "борщ",
+      ""
+     ],
+     [
+      "день",
+      ""
+     ],
+     [
+      "юри́ст",
+      ""
+     ],
+     [
+      "я́блуко",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Handwriting: words and sentences",
+   "level": "A1",
+   "summary": "Useful phrases to trace and to write by yourself.",
+   "paragraphs": [
+    "Now whole sentences. Keep the same lean and the same distance between words, about the width of the letter о, and write the dots of і and ї after the whole word.",
+    "Do not hurry: an even line matters more than a fast one.",
+    "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
+   ],
+   "examples": [
+    [
+     "Добрий день!",
+     "Good afternoon!"
+    ],
+    [
+     "Дякую! Будь ласка.",
+     "Thank you! You are welcome."
+    ],
+    [
+     "Мене звати Олена.",
+     "My name is Olena."
+    ],
+    [
+     "Я вивчаю українську.",
+     "I am learning Ukrainian."
+    ],
+    [
+     "Де їдальня?",
+     "Where is the canteen?"
+    ],
+    [
+     "Щасливої дороги!",
+     "Have a good trip!"
+    ]
+   ],
+   "sheet": {
+    "style": "hand",
+    "lines": [
+     "Добрий день!",
+     "Дякую! Будь ласка.",
+     "Мене звати Олена.",
+     "Я вивчаю українську.",
+     "Де їдальня?",
+     "Щасливої дороги!"
+    ]
+   },
+   "es": {
+    "title": "Escritura a mano: palabras y frases",
+    "summary": "Frases útiles para repasar y escribir por tu cuenta.",
+    "paragraphs": [
+     "Ahora, frases enteras. Mantén la misma inclinación y la misma distancia entre palabras, más o menos el ancho de la letra о, y pon los puntos de і y ї después de terminar la palabra.",
+     "No tengas prisa: importa más una línea regular que una rápida.",
+     "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
+    ],
+    "examples": [
+     [
+      "Добрий день!",
+      "¡Buenos días!"
+     ],
+     [
+      "Дякую! Будь ласка.",
+      "¡Gracias! De nada."
+     ],
+     [
+      "Мене звати Олена.",
+      "Me llamo Olena."
+     ],
+     [
+      "Я вивчаю українську.",
+      "Estudio ucraniano."
+     ],
+     [
+      "Де їдальня?",
+      "¿Dónde está el comedor?"
+     ],
+     [
+      "Щасливої дороги!",
+      "¡Buen viaje!"
+     ]
+    ]
+   },
+   "ca": {
+    "title": "Escriptura a mà: paraules i frases",
+    "summary": "Frases útils per resseguir i escriure pel teu compte.",
+    "paragraphs": [
+     "Ara, frases senceres. Mantén la mateixa inclinació i la mateixa distància entre paraules, més o menys l’amplada de la lletra о, i posa els punts de і i ї després d’acabar la paraula.",
+     "No tinguis pressa: importa més una línia regular que una de ràpida.",
+     "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
+    ],
+    "examples": [
+     [
+      "Добрий день!",
+      "Bon dia!"
+     ],
+     [
+      "Дякую! Будь ласка.",
+      "Gràcies! De res."
+     ],
+     [
+      "Мене звати Олена.",
+      "Em dic Olena."
+     ],
+     [
+      "Я вивчаю українську.",
+      "Estudio ucraïnès."
+     ],
+     [
+      "Де їдальня?",
+      "On és el menjador?"
+     ],
+     [
+      "Щасливої дороги!",
+      "Bon viatge!"
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Écriture à la main : mots et phrases",
+    "summary": "Des phrases utiles à repasser, puis à écrire seul.",
+    "paragraphs": [
+     "Maintenant, des phrases entières. Gardez la même inclinaison et le même espace entre les mots, à peu près la largeur de la lettre о, et mettez les points de і et ї une fois le mot terminé.",
+     "Ne vous pressez pas : une ligne régulière compte plus qu’une ligne rapide.",
+     "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
+    ],
+    "examples": [
+     [
+      "Добрий день!",
+      "Bonjour !"
+     ],
+     [
+      "Дякую! Будь ласка.",
+      "Merci ! De rien."
+     ],
+     [
+      "Мене звати Олена.",
+      "Je m’appelle Olena."
+     ],
+     [
+      "Я вивчаю українську.",
+      "J’apprends l’ukrainien."
+     ],
+     [
+      "Де їдальня?",
+      "Où est la cantine ?"
+     ],
+     [
+      "Щасливої дороги!",
+      "Bon voyage !"
+     ]
+    ]
+   },
+   "de": {
+    "title": "Handschrift: Wörter und Sätze",
+    "summary": "Nützliche Sätze zum Nachfahren und Selberschreiben.",
+    "paragraphs": [
+     "Jetzt ganze Sätze. Halten Sie dieselbe Neigung und denselben Abstand zwischen den Wörtern, etwa so breit wie der Buchstabe о, und setzen Sie die Punkte von і und ї erst nach dem ganzen Wort.",
+     "Lassen Sie sich Zeit: Eine gleichmäßige Zeile ist wichtiger als eine schnelle.",
+     "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
+    ],
+    "examples": [
+     [
+      "Добрий день!",
+      "Guten Tag!"
+     ],
+     [
+      "Дякую! Будь ласка.",
+      "Danke! Bitte."
+     ],
+     [
+      "Мене звати Олена.",
+      "Ich heiße Olena."
+     ],
+     [
+      "Я вивчаю українську.",
+      "Ich lerne Ukrainisch."
+     ],
+     [
+      "Де їдальня?",
+      "Wo ist die Kantine?"
+     ],
+     [
+      "Щасливої дороги!",
+      "Gute Reise!"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рукописні слова й речення",
+    "summary": "Корисні фрази, щоб обвести й написати самостійно.",
+    "paragraphs": [
+     "Тримайте однаковий нахил і однакову відстань між словами, приблизно завширшки з літеру о. Крапки над і та ї ставте, коли слово вже написане.",
+     "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
+    ],
+    "examples": [
+     [
+      "Добрий день!",
+      ""
+     ],
+     [
+      "Дякую! Будь ласка.",
+      ""
+     ],
+     [
+      "Мене звати Олена.",
+      ""
+     ],
+     [
+      "Я вивчаю українську.",
+      ""
+     ],
+     [
+      "Де їдальня?",
+      ""
+     ],
+     [
+      "Щасливої дороги!",
+      ""
+     ]
+    ]
+   }
+  }
+ ],
  "conjugator": [
   {
    "title": "читати – to read (first conjugation)",

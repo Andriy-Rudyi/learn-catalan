@@ -90,6 +90,14 @@ class LessonPdfTests(AppTestCase):
         self.get_pdf('/german/grammar/pdf')
         self.assertEqual(404, self.client.get('/german/grammar/9999/pdf').status_code)
 
+    def test_practice_sheets(self):
+        """A writing lesson: its letters with their words, then a page of empty lines."""
+        for number, word in ((1, 'та́то'), (6, 'па́спорт'), (10, 'Щасливої дороги!')):
+            text = self.get_pdf('/ukrainian/writing/{}/pdf'.format(number))
+            self.assertIn(word.replace('\u0301', ''), ''.join(text).replace('\u0301', ''))
+            self.assertIn('Порожні рядки', text[-1])
+        self.get_pdf('/ukrainian/writing/pdf')
+
     def test_a_long_part_comes_a_level_at_a_time(self):
         self.assertEqual(404, self.client.get('/english/vocabulary/pdf').status_code)
         choices = lesson_pdf.book_choices(['B2'] * 220 + ['C1'] * 10)
