@@ -3848,3 +3848,24 @@ a.translator-gloss:hover {
 /* Deleting the account (account.html) */
 .account-delete-row > * { margin: 0 8px 6px 0; }
 .account-delete-input { max-width: 220px; }
+
+/* Lessons as PDF: a small arrow beside the title (partials/pdf.html). */
+.lesson-pdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-text);
+}
+
+.lesson-pdf:hover,
+.lesson-pdf:focus-visible,
+.lesson-pdf[aria-expanded="true"] {
+  background: var(--menu-hover);
+  color: var(--accent-text);
+}

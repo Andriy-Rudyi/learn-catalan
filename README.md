@@ -843,6 +843,22 @@ flask grammar stats    # units, exercises and sections
 
 The editor can also change a unit in the admin panel.
 
+**Lessons as PDF** (`flaskblog/lesson_pdf`, switch `lesson_pdf`, `LESSON_PDF`,
+on only on the test site by default). A unit of the Catalan grammar
+(`/grammar/<slug>/pdf`) or a lesson of a section (`/<section>/<page>/<n>/pdf`)
+downloads as a PDF for teachers and learners: the explanation, the exercises
+from a new page with room to write, the answers on the last page. The lists
+offer books (`/grammar/pdf`, `/<section>/<page>/pdf`, `?level=B2&volume=2`):
+a cover, contents with page numbers, every lesson opening on a left page with
+its exercises facing it, and the answer key at the end, like a grammar
+workbook. A book holds at most `BOOK_SIZE` (100) lessons, so a long level
+comes in volumes, and a part longer than that only a level at a time. Made
+with ReportLab (pure Python, nothing to install on the server) in the
+interface language, with the fonts in `lesson_pdf/fonts` (Noto Sans, OFL;
+DejaVu Sans for the arrows and signs Noto lacks), and kept in a cache folder
+under the lessons' hash. The terms of use allow printing and handing them out
+for learning and in class, not selling them; the footer of every page says so.
+
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
@@ -1301,6 +1317,7 @@ BASE_DOMAIN=langwave.app     # one domain for all language sites, see Language s
 API_RATE_LIMIT=120           # open API requests a minute per client address; 0 = no limit
 SENSES=True                  # set to False to show one translation line per language instead of meanings
 READER=True                  # set to False to take away the /text page (default: on only on the test site)
+LESSON_PDF=True              # lessons and books as PDF (default: on only on the test site)
 READING=True                 # set to False to take away the /reading section (it does not need READER)
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
