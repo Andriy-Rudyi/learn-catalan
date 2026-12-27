@@ -10,7 +10,7 @@
   present, says the site itself for very old ones), no plugins (object-src),
   no other base address (base-uri), send only the origin to other sites
   (Referrer-Policy), no camera or location, the microphone only for the
-  site itself (the monologue trainer records). Over HTTPS also
+  site itself (static/recorder.js records the learner's voice). Over HTTPS also
   Strict-Transport-Security, so browsers keep to HTTPS. The policy does not
   restrict scripts: the pages use inline scripts and a CDN, and limiting
   them would need every page reworked.

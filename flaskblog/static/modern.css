@@ -541,14 +541,16 @@ html[data-design="modern"] .page-link {
 }
 
 /* ---------- Listen buttons ---------- */
-html[data-design="modern"] .btn-speak {
+html[data-design="modern"] .btn-speak,
+html[data-design="modern"] .btn-record:not(.recording) {
   border: 0;
   background: var(--brand-tint);
   color: var(--brand-strong);
 }
 
 html[data-design="modern"] .btn-speak:hover,
-html[data-design="modern"] .btn-speak.speaking {
+html[data-design="modern"] .btn-speak.speaking,
+html[data-design="modern"] .btn-record:not(.recording):hover {
   background: var(--brand);
   color: var(--brand-contrast);
 }

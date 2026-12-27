@@ -272774,6 +272774,7 @@
  ],
  "phonetics": [
   {
+   "sound": "abecedario",
    "title": "Іспанська абетка",
    "level": "A1",
    "paragraphs": [
@@ -273241,6 +273242,7 @@
    }
   },
   {
+   "sound": "j-g-c-z-ll",
    "title": "Особливі звуки: j, g, c, z, ll",
    "level": "A1",
    "paragraphs": [
@@ -274328,6 +274330,7 @@
    }
   },
   {
+   "sound": "r-rr",
    "title": "R і RR",
    "level": "A2",
    "paragraphs": [

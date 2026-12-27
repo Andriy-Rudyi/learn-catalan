@@ -187,6 +187,8 @@ def _sitemap_paths():
     yield url_for('phonetics.index'), []
     if features.enabled('phonetics_trainer'):
         yield url_for('phonetics.trainer_page'), []
+    if features.enabled('tongue_twisters'):
+        yield url_for('phonetics.tongue_twisters'), []
     if features.enabled('course_c1'):
         for endpoint in ('course.index', 'course.phrases_page', 'course.article', 'course.monologue'):
             yield url_for(endpoint), []

@@ -663,6 +663,7 @@
    }
   },
   {
+   "sound": "h-g",
    "title": "г and ґ",
    "level": "A1",
    "paragraphs": [
@@ -685,6 +686,7 @@
    ]
   },
   {
+   "sound": "apostrophe",
    "title": "Stress and the apostrophe",
    "level": "A2",
    "paragraphs": [
