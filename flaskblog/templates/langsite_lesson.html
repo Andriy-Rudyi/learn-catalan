@@ -28,9 +28,13 @@
         {% for original, translation in examples %}
           <tr>
             <td class="ca-cell">
-              <div class="d-flex align-items-start gap-2">
+              <div class="d-flex align-items-start gap-2 record-row">
                 <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
                         aria-label="{{ _('Прослухати') }}">🔊</button>
+                {% if page_key == 'phonetics' %}
+                <button class="btn-record btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
+                        title="{{ _('Запиши себе й порівняй') }}" aria-label="{{ _('Запиши себе й порівняй') }}: {{ original }}"><span class="btn-record-icon">🎙</span></button>
+                {% endif %}
                 <span lang="{{ lang_site.code }}">{{ original }}</span>
               </div>
             </td>
@@ -70,6 +74,7 @@
     {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number)) }}</span>{{ pdf_script() }}{% endif %}
   </div>
   <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% if page_key == 'phonetics' %}<p class="small text-muted record-hint">🎙 {{ _('Запиши себе й порівняй') }}. {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}</p>{% endif %}
   {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
 
   <div class="content-section explanation" lang="{{ explained_in }}">
@@ -123,6 +128,8 @@
     </div>
   {% endif %}
 
+  {% if twisters %}{% with lang = lang_site.code, twisters_url = url_for('langsites.tongue_twisters', slug=lang_site.slug) %}{% include "partials/lesson_twisters.html" %}{% endwith %}{% endif %}
+
   <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">
     {% if number > 1 %}
       <a class="btn btn-outline-link" lang="{{ items[number - 2].explained_in or explained_in }}" href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number - 1) }}">
@@ -136,4 +143,7 @@
     {% endif %}
   </nav>
 </div>
+{% endblock %}
+{% block scripts %}
+{% if page_key == 'phonetics' %}{% include "partials/record_compare.html" %}{% endif %}
 {% endblock %}

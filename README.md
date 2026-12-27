@@ -27,9 +27,12 @@ A Flask-based blog platform for learning and teaching the Catalan language.
 - **Pronunciation trainer** at `/phonetics/trainer`: self-checking rounds for
   every lesson, with an on-screen IPA keyboard. See
   [Pronunciation trainer](#pronunciation-trainer)
+- **Tongue twisters** at `/tongue-twisters`: one sound each, read aloud slowly
+  and at normal speed. See [Tongue twisters](#tongue-twisters)
 - Database-driven content management
 - Chronological and category-based post navigation
-- **Three interface languages: English (the default), Ukrainian and French**
+- **Six interface languages: English (the default), Ukrainian, Spanish, French,
+  Catalan and German**
   (language menu in the header; first visit follows the browser language).
   English learners get an adapted course, not a word-for-word translation:
   grammar units and pronunciation lessons are rewritten around English (false
@@ -838,6 +841,34 @@ tasks of each phonetics lesson with a `slug`, with the transcriptions and
 the meanings in every interface language (`flaskblog/langsites/trainer.py`).
 The page and its links follow `PHONETICS_TRAINER` too.
 
+## Tongue twisters
+
+`/tongue-twisters` has Catalan tongue twisters (embarbussaments), each for
+one sound, with a translation in the interface language (none in Catalan), a
+level and two 🔊 buttons: slow and normal speed, the device's own Catalan
+voice as everywhere (`data-rate` in `static/speak.js`). Each links to the
+pronunciation lesson of its sound, and the lesson lists its twisters at the
+bottom.
+
+"Запиши себе й порівняй" (`static/record-compare.js`) records the learner and
+shows the recording next to the sample. It is on this page and beside every
+example of the phonetics lessons of the language sections (`/english/phonetics/2`
+and so on). The recorder (`static/recorder.js`) is the one of the C1 monologue
+trainer; recordings stay in the browser. A button is hidden where the browser
+cannot record.
+
+The twisters live in `flaskblog/phonetics/data/tongue_twisters.json` (fields in
+`flaskblog/phonetics/twisters.py`). `"origin"` is `folk` for traditional ones,
+shown as such, or `site` for those written for this site; nothing is copied
+from books or other sites. `TONGUE_TWISTERS=False`, or the switch
+`tongue_twisters`, removes the page, its menu item, the links and the
+sitemap entry; by default it is on only on the test site.
+
+Each language section has its own at `/<section>/tongue-twisters`
+(`flaskblog/langsites/data/<code>/tongue_twisters.json`, the same fields),
+under the same switch. They link to the section's phonetics lessons by the
+lesson's `sound` (or `slug`) in `content.json`; a sound no lesson explains yet has no link.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -876,10 +907,11 @@ for learning and in class, not selling them; the footer of every page says so.
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
-Python); English, Spanish, French and Catalan text live in `flaskblog/i18n/en.py`,
-`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py` and `flaskblog/i18n/ca.py`, keyed
+Python); English, Spanish, French, Catalan and German text live in `flaskblog/i18n/en.py`,
+`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py`, `flaskblog/i18n/ca.py` and
+`flaskblog/i18n/de.py`, keyed
 by the Ukrainian original. A string missing from a catalogue falls back to
-English. The language comes from `?lang=en|uk|es|fr|ca`
+English. The language comes from `?lang=en|uk|es|fr|ca|de`
 (stored in a cookie), then the cookie, then the browser's `Accept-Language`,
 and otherwise `DEFAULT_LANGUAGE` (environment variable, `en` by default).
 Catalan is never picked from the browser: on a site that teaches Catalan, a
@@ -898,9 +930,10 @@ Course content has separate English versions:
 | Phonetics | `flaskblog/phonetics/data/lessons.json` | `flaskblog/phonetics/data/lessons_en.json` |
 | Dictionary | `flaskblog/vocabulary/data/translations/uk.csv` | `flaskblog/vocabulary/data/translations/en.csv` (one file per language, see [Many languages](#many-languages)) |
 
-French, Spanish and Catalan have no versions of the Catalan course yet (it is
-shown in English); the German and French sections are explained in Catalan
+French, Spanish, Catalan and German have no versions of the Catalan course yet
+(it is shown in English); the German and French sections are explained in Catalan
 when the site is in Catalan (see [Sections of the other languages](#sections-of-the-other-languages)).
+German has no dictionary file yet: the English translations are shown.
 The French dictionary file `data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
 Spanish translations come from Apertium (see [Spanish (Apertium)](#spanish-apertium)),
 and where a word has no Spanish example or note the English one is shown.
@@ -1344,6 +1377,7 @@ LESSON_PDF=True              # lessons and books as PDF (default: on only on the
 READING=True                 # set to False to take away the /reading section (it does not need READER)
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
+TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
@@ -1400,8 +1434,8 @@ authors who died before 7 December 1987, 95 after publication in the United
 States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
-**Beta parts.** The translator, the /text page, the C1/C2 course and the
-sections of the other languages are still being tried out: without their
+**Beta parts.** The translator, the /text page, the C1/C2 course, the
+tongue twisters and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1410,7 +1444,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a
@@ -1781,7 +1815,7 @@ not sign in from an app's built-in browser. Both logins share
 A second bot, @languages_game, is a Mini App of short language games
 (`languages_game/`): the languages of the site to learn (Catalan, Spanish,
 French, German, English and Ukrainian), the page in Ukrainian, English,
-Spanish, French or Catalan (by the player's Telegram, as in the Mini App
+Spanish, French, Catalan or German (by the player's Telegram, as in the Mini App
 above). It does not run on this site: its pages, its small server part and the
 players' progress live on [Telegram
 Serverless](https://core.telegram.org/bots/serverless), so it works whatever
@@ -1841,7 +1875,7 @@ cannot tell our server who plays.
 - Catalan, French and English sentences are the dictionary's examples, chosen
   by rules that leave out words that could stand elsewhere. The dictionary has
   no Spanish or German examples: `data/sentences.tsv` has 130, written for the
-  game, so a player whose page is in Spanish gets only these sentences. Now and
+  game, so a player whose page is in Spanish or German gets only these sentences. Now and
   then another order may still be right, so the game says that its example
   differs, not that the player is wrong.
 - `data/en/verbs.tsv` has the irregular verbs with their translations and a
@@ -1849,6 +1883,9 @@ cannot tell our server who plays.
   right forms (learnt, learned) are left out, or a right answer would be wrong.
 - `data/es/examples.tsv` has examples for the Spanish words of the day: the
   dictionary's Catalan ones in Spanish, so that their translations fit.
+- `data/de/translations.tsv` has the German of the Catalan entries the games
+  ask, for a page in German; an entry that is not there is told by its own
+  words in the German `nouns.tsv` and `daily.tsv`.
 - Ukrainian sentences are the dictionary's translations, chosen by hand
   (`data/uk/sentences.txt`), as Ukrainian words move about freely.
 - Spanish words come from Apertium (GPL-2.0) and `data/spanish_extra.csv`; the

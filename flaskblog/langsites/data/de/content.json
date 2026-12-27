@@ -4211,6 +4211,7 @@
  ],
  "phonetics": [
   {
+   "sound": "umlaute",
    "title": "Умлаути і ß",
    "level": "A1",
    "paragraphs": [
@@ -4287,6 +4288,7 @@
    }
   },
   {
+   "sound": "ch-w-z-ei",
    "title": "Ch, w, z і ei / ie",
    "level": "A1",
    "paragraphs": [
@@ -4378,6 +4380,7 @@
    }
   },
   {
+   "sound": "lang-kurz",
    "level": "A1",
    "ca": {
     "title": "Vocals llargues i vocals breus",
@@ -4451,6 +4454,7 @@
    }
   },
   {
+   "sound": "sch-sp-st-s",
    "level": "A1",
    "ca": {
     "title": "Sch, sp, st i la s sonora",
@@ -4524,6 +4528,7 @@
    }
   },
   {
+   "sound": "r",
    "level": "A1",
    "ca": {
     "title": "La r alemanya",
@@ -4589,6 +4594,7 @@
    }
   },
   {
+   "sound": "h-ig-ng",
    "level": "A1",
    "ca": {
     "title": "La h, la terminació -ig i ng",

@@ -2,7 +2,7 @@ from flask import Blueprint, abort, render_template, request, url_for
 
 from flaskblog import features
 from flaskblog.i18n import content_language, gettext as _
-from flaskblog.phonetics import service, trainer
+from flaskblog.phonetics import service, trainer, twisters
 
 phonetics = Blueprint('phonetics', __name__)
 
@@ -34,6 +34,18 @@ def trainer_page():
     )
 
 
+@phonetics.route('/tongue-twisters')
+def tongue_twisters():
+    if not features.enabled('tongue_twisters'):
+        abort(404)
+    return render_template(
+        'tongue_twisters.html',
+        title=_('Скоромовки'),
+        **twisters.page('ca', {lesson['slug']: (lesson['title'], url_for('phonetics.lesson', slug=lesson['slug']))
+                               for lesson in service.load_lessons()}),
+    )
+
+
 @phonetics.route('/phonetics/<string:slug>')
 def lesson(slug):
     lesson = service.get_lesson(slug)
@@ -46,5 +58,6 @@ def lesson(slug):
         lesson=lesson,
         previous=previous,
         following=following,
+        twisters=twisters.of_lesson(slug) if features.enabled('tongue_twisters') else [],
         show_answers=request.args.get('answers') == '1',
     )

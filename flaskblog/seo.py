@@ -65,7 +65,7 @@ CANONICAL_ARGS = {
 # Dictionary filters: a filtered list is a search result, not a page to index.
 DICTIONARY_FILTERS = ('q', 'topic', 'level', 'part_of_speech', 'variety')
 
-OG_LOCALES = {'uk': 'uk_UA', 'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'ca': 'ca_ES'}
+OG_LOCALES = {'uk': 'uk_UA', 'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'ca': 'ca_ES', 'de': 'de_DE'}
 
 SITEMAP_TTL = 3600  # seconds
 _sitemap_cache = {}
@@ -187,6 +187,8 @@ def _sitemap_paths():
     yield url_for('phonetics.index'), []
     if features.enabled('phonetics_trainer'):
         yield url_for('phonetics.trainer_page'), []
+    if features.enabled('tongue_twisters'):
+        yield url_for('phonetics.tongue_twisters'), []
     if features.enabled('course_c1'):
         for endpoint in ('course.index', 'course.phrases_page', 'course.article', 'course.monologue'):
             yield url_for(endpoint), []

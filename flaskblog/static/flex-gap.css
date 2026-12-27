@@ -2,6 +2,9 @@
    margins in place of flex gap for browsers without it (html.no-flex-gap).
    Do not edit by hand. */
 /* main.css */
+html.no-flex-gap .record-result > :not(:last-child) { margin-right: .5rem; }
+
+/* main.css */
 html.no-flex-gap .phonetics .practice-word > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */
