@@ -1063,4 +1063,16 @@ MESSAGES = {
     'умовами користування': 'conditions d’utilisation',
     'політикою приватності': 'politique de confidentialité',
     'Першим входом через Google чи Telegram ви створюєте акаунт і погоджуєтеся з {terms} і {privacy}.': 'En vous connectant pour la première fois avec Google ou Telegram, vous créez un compte et acceptez les {terms} et la {privacy}.',
+    # Lessons as PDF
+    'Юніт': 'Unité',
+    'Відповіді': 'Réponses',
+    'Каталанська граматика': 'Grammaire catalane',
+    'Пояснення і вправи, рівень {level}': 'Explications et exercices, niveau {level}',
+    'Пояснення і вправи, рівні {first}–{last}': 'Explications et exercices, niveaux {first}–{last}',
+    'Пояснення і вправи': 'Explications et exercices',
+    'частина {volume} з {total}': 'volume {volume} sur {total}',
+    'Уся книга': 'Livre entier',
+    'Завантажити PDF': 'Télécharger le PDF',
+    'Книга PDF для друку': 'Livre PDF à imprimer',
+    '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Vous pouvez l’imprimer et le distribuer pour apprendre et en classe, mais pas le vendre.',
 }
