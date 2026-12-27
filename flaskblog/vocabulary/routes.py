@@ -7,7 +7,7 @@ from flask import (Blueprint, Response, abort, flash, jsonify, redirect,
 from flask_login import current_user, login_required
 
 from flaskblog import db, features
-from flaskblog.i18n import get_locale, gettext as _
+from flaskblog.i18n import get_locale, gettext as _, plural
 from flaskblog.conjugation import get_service as get_conjugation_service
 from flaskblog.models import UserWord, Word
 from flaskblog.permissions import is_admin
@@ -459,13 +459,39 @@ def review_page():
         item_url=lambda item: url_for('vocabulary.word', slug=item.word.slug) if item.word else None)
 
 
-def _review_page_of(item):
-    if item.lang:
+def _review_page(lang):
+    """The cards of the words of *lang* (None: Catalan)."""
+    if lang:
         from flaskblog import sites
-        site = next((site for site in sites.SECTIONS if site.code == item.lang), None)
+        site = next((site for site in sites.SECTIONS if site.code == lang), None)
         if site is not None:
             return url_for('langsites.review', slug=site.slug)
     return url_for('vocabulary.review_page')
+
+
+@vocabulary.route('/my-dictionary/reminder')
+def review_reminder():
+    """What the reminder in the corner of the page says (static/popups.js):
+    the languages with words to repeat, and in how many seconds to ask again.
+    Empty for a visitor whose session is over: no redirect, the page asks by itself."""
+    from flaskblog import sites
+    items, ask_in = [], None
+    if features.enabled('word_review') and current_user.is_authenticated:
+        now = datetime.utcnow()
+        waiting, following = review.reminder(current_user.id, now)
+        for site in sites.SITES:
+            count = waiting.get(None if site.code == 'ca' else site.code)
+            if count and (sites.shown(site) or is_admin()):
+                items.append({
+                    'language': str(site.name),
+                    'words': plural(count, ('слово', 'слова', 'слів'), ('word', 'words')),
+                    'url': _review_page(None if site.code == 'ca' else site.code),
+                })
+        if following is not None:
+            ask_in = int((following - now).total_seconds()) + 1
+    response = jsonify(items=items, ask_in=ask_in)
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
 @vocabulary.route('/my-dictionary/<int:item_id>/review', methods=['POST'])
@@ -481,7 +507,7 @@ def review_my_word(item_id):
     review.answer(item, form.grade.data, datetime.utcnow())
     db.session.commit()
     _set_cards_done(item.lang, _cards_done(item.lang) + 1)
-    return redirect(_review_page_of(item))
+    return redirect(_review_page(item.lang))
 
 
 @vocabulary.route('/my-dictionary/export.csv')

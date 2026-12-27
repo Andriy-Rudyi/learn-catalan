@@ -1066,6 +1066,7 @@ MESSAGES = {
     'Картки': 'Flashcards',
     'Повторити слова картками': 'Review your words with flashcards',
     'Слова з «Мого словника» повертаються тоді, коли їх час повторити: ті, що ви пам’ятаєте, рідше, а забуті частіше.': 'Words from “My dictionary” come back when it is time to review them: the ones you remember less often, the ones you forget more often.',
+    'Час повторити слова': 'Time to review your words',
     'До повторення: {count}': 'To review: {count}',
     'Показати переклад': 'Show the translation',
     'Не пам’ятаю': 'Forgot',
