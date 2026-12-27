@@ -416,7 +416,7 @@ MESSAGES = {
     'чернетки': 'Entwürfe',
     'Інтерфейс': 'Oberfläche',
     '{done}% перекладено': '{done} % übersetzt',
-    'Інтерфейс сайту написано цією мовою.': 'In dieser Sprache ist die Website geschrieben.',
+    'Словник сайту каталонський, тож каталонською перекладають лише інтерфейс.': 'Das Wörterbuch der Website ist katalanisch, daher wird ins Katalanische nur die Oberfläche übersetzt.',
     'Історія змін': 'Verlauf',
     'Останні зміни': 'Letzte Änderungen',
     'інтерфейс': 'Oberfläche',
