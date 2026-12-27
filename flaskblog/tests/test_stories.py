@@ -149,6 +149,22 @@ class TranslatedStoriesTests(AppTestCase):
             self.assertEqual(200, page.status_code, code)
             self.assertIn(name, page.get_data(as_text=True))
 
+    def test_othello(self):
+        """The Ukrainian play follows the original line for line."""
+        original, work = reading.work('en', 'othello'), reading.work('uk', 'othello')
+        self.assertEqual(('play', 15), (work['kind'], len(work['files'])))
+        for number in range(1, 16):
+            here, there = reading.part(work, number), reading.part(original, number)
+            self.assertEqual((there['act'], there['scene']), (here['act'], here['scene']))
+            self.assertEqual(len(there['blocks']), len(here['blocks']), number)
+            for block, english in zip(here['blocks'], there['blocks']):
+                self.assertEqual('stage' in english, 'stage' in block, (number, block))
+                self.assertEqual(len(english.get('lines', ())), len(block.get('lines', ())), (number, block))
+                text = ' '.join([block.get('stage', ''), block.get('speaker', '')] + block.get('lines', []))
+                self.assertNotRegex(text, r'[A-Za-z"_*=<>]|--|  ', number)
+        self.assertIn('Отелло', self.client.get('/ukrainian/reading').get_data(as_text=True))
+        self.assertIn('ДЕЗДЕМОНА', self.client.get('/ukrainian/reading/othello/15').get_data(as_text=True))
+
 
 class OldTranslationsTests(AppTestCase):
     """Translations by others, long in the public domain: whole, clean of the
