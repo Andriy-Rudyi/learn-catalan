@@ -1090,9 +1090,22 @@ A note is written in Jodit 4.22.3 (`static/vendor/jodit-4.22.3/`, MIT; set
 up in `static/notes-editor.js` and `notes-editor.css`): bold, italic,
 underline, crossed out, a text colour and a highlight, headings, lists,
 alignment and tables (rows and columns added or removed, cells merged or
-split, a header row). Its buttons speak the interface's language: the words
-are in `notes/routes.py` (`EDITOR_STRINGS`, Jodit's English keys) with the
-other strings of the catalogues. The editor's dark theme follows the site's.
+split, a header row). The bar with the tools and "Save" stays under the
+site's header; on a phone it is one row to slide along. While the caret is in
+a table, a second row has the table's own tools (ours, in `note_edit.html`,
+running Jodit's commands: its popup over the cells is off). Every cell has a
+line around it, whatever a pasted table says. The buttons speak the
+interface's language: the words are in `notes/routes.py` (`EDITOR_STRINGS`,
+Jodit's English keys, and `PAGE_STRINGS`) with the other strings of the
+catalogues.
+
+A note saves itself a moment after a change, and on "Save" or Ctrl+S,
+without leaving the page (`X-Requested-With: fetch`, answered with JSON); a
+new one gets its own address then, and one without a title is called by its
+first line. A page that saves by itself says which version it had: if the
+note was changed on another device since, it is not written over until the
+person presses "Save". Without JavaScript the form is sent as any other.
+ The editor's dark theme follows the site's.
 The note is kept as HTML in `user_note.body_html` and its plain text in
 `body` (a line a paragraph or a table row, cells separated by " | ") for the
 search and the list. The server never trusts that HTML:
@@ -1103,8 +1116,8 @@ vertical alignment of cells; every colour moves to the nearest of six text
 colours and five highlights that read well on both themes, and black or
 white ink becomes no colour (the theme's own). Notes written before have
 only `body`: they open with their "a | b" rows as a table. Text pasted
-from Word or a web page is kept as it is in the editor and cleaned the same
-way when the note is saved, so its colours move to the palette then. The
+from Word or a web page is brought to the same rules in the editor at once
+(`tidy` in `notes-editor.js`), and cleaned again when the note is saved. The
 colour popups offer only the palette (no colour of one's own, no border
 colour), and list styles (a, i, circles) are not offered: the server would
 drop them.

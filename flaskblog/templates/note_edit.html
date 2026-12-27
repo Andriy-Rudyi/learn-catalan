@@ -2,23 +2,65 @@
 {#- Writing or editing one of "My notes". -#}
 {% block content %}
 {% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
-<div class="my-notes">
-  <p class="small"><a href="{{ list_url }}">← {{ _('Усі конспекти') }}</a></p>
-  <form method="POST" action="{{ action }}" id="note-form">
+<div class="my-notes note-page">
+  <form method="POST" action="{{ action }}" id="note-form" autocomplete="off">
     {{ form.hidden_tag() }}
-    <div class="mb-3">
-      <label class="form-label small text-muted" for="note-title">{{ _('Заголовок') }}</label>
-      <input class="form-control form-control-lg" id="note-title" name="title" value="{{ draft.title }}"
-             maxlength="{{ title_length }}" required{% if not note %} autofocus{% endif %}>
+    <input type="hidden" name="version" value="{{ version }}">
+    <div class="note-head">
+      <a class="small" id="note-back" href="{{ list_url }}">← {{ _('Усі конспекти') }}</a>
+      <span class="small text-muted" id="note-status" role="status">{% if note %}{{ _('Змінено') }}: {{ note.date_updated.strftime('%d.%m.%Y %H:%M') }}{% endif %}</span>
     </div>
-    <div class="mb-3 note-editor">
-      <label class="form-label small text-muted" for="note-body">{{ _('Текст') }}</label>
-      <textarea class="form-control" id="note-body" name="body_html" rows="16"
-                {% if lang_site is defined %}lang="{{ lang_site.code }}"{% endif %}>{{ draft.html }}</textarea>
-    </div>
-    <div class="d-flex flex-wrap justify-content-between gap-2">
-      <button class="btn btn-info" type="submit">{{ _('Зберегти') }}</button>
-      {% if note %}<span class="small text-muted align-self-center">{{ _('Змінено') }}: {{ note.date_updated.strftime('%d.%m.%Y %H:%M') }}</span>{% endif %}
+    {#- The sheet: the tools stay under the site's header while the note is
+        read or written, with "Save" always in reach. The buttons are Jodit's
+        (static/notes-editor.js); those of a table show in a table. #}
+    <div class="note-sheet">
+      <div class="note-bar" id="note-bar">
+        <div class="note-bar-row">
+          <div class="note-tools" id="note-tools"></div>
+          <button class="btn btn-info note-save" type="submit" id="note-save">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            <span id="note-save-text">{{ _('Зберегти') }}</span>
+          </button>
+        </div>
+        <div class="note-bar-row note-table-tools" id="note-table-tools" role="toolbar" aria-label="{{ _('Таблиця') }}" hidden>
+          <div class="note-tools">
+            <button type="button" data-table="tableaddrowafter">+ {{ _('Рядок') }}</button>
+            <button type="button" data-table="tableaddcolumnafter">+ {{ _('Стовпчик') }}</button>
+            <button type="button" data-table="tablebinrow">{{ _('Вилучити рядок') }}</button>
+            <button type="button" data-table="tablebincolumn">{{ _('Вилучити стовпчик') }}</button>
+          </div>
+          <div class="dropdown note-table-more">
+            <button type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">{{ _('Ще') }} ▾</button>
+            <div class="dropdown-menu dropdown-menu-end">
+              <button class="dropdown-item" type="button" data-table="header">{{ _('Рядок заголовків') }}</button>
+              <button class="dropdown-item" type="button" data-table="tableaddrowbefore">{{ _('Рядок вище') }}</button>
+              <button class="dropdown-item" type="button" data-table="tableaddcolumnbefore">{{ _('Стовпчик ліворуч') }}</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" type="button" data-table="tablemerge">{{ _("Об'єднати клітинки") }}</button>
+              <button class="dropdown-item" type="button" data-table="tablesplitv">{{ _('Розділити на стовпчики') }}</button>
+              <button class="dropdown-item" type="button" data-table="tablesplitg">{{ _('Розділити на рядки') }}</button>
+              <div class="dropdown-divider"></div>
+              <div class="note-valign">
+                <span class="small text-muted">{{ _('Вертикальне вирівнювання') }}</span>
+                <button type="button" data-table="top">{{ _('Угорі') }}</button>
+                <button type="button" data-table="middle">{{ _('Посередині') }}</button>
+                <button type="button" data-table="bottom">{{ _('Унизу') }}</button>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" type="button" data-table="tableempty">{{ _('Очистити клітинку') }}</button>
+              <button class="dropdown-item text-danger" type="button" data-table="tablebin">{{ _('Вилучити таблицю') }}</button>
+            </div>
+          </div>
+        </div>
+        <div class="note-problem" id="note-problem" role="alert" hidden></div>
+      </div>
+      <input class="note-title" id="note-title" name="title" value="{{ draft.title }}" maxlength="{{ title_length }}"
+             placeholder="{{ _('Заголовок') }}" aria-label="{{ _('Заголовок') }}"{% if not note %} autofocus{% endif %}>
+      <div class="note-editor">
+        <textarea class="form-control" id="note-body" name="body_html" rows="16" aria-label="{{ _('Текст') }}"
+                  {% if lang_site is defined %}lang="{{ lang_site.code }}"{% endif %}>{{ draft.html }}</textarea>
+      </div>
     </div>
   </form>
   {% if mistakes %}
@@ -52,7 +94,7 @@
   <section class="content-section mt-4">
     <h2 class="h5">{{ _('Слова з фото') }}</h2>
     <p class="small text-muted">{{ _('Позначте слова, які хочете вчити, і вони потраплять до «Мого словника» своєї мови. Слова, яких немає в словнику сайту, ми збираємо, щоб з часом додати.') }}</p>
-    <form method="POST" action="{{ words_url }}">
+    <form method="POST" action="{{ words_url }}" id="note-words">
       {{ form.hidden_tag() }}
       <div class="table-responsive">
         <table class="table table-sm align-middle mb-2">
@@ -84,13 +126,12 @@
     </form>
   </section>
   {% endif %}
-  {% if delete_url %}
-  <form class="mt-4" method="POST" action="{{ delete_url }}"
+  {#- A new note can be deleted once it is saved: the script shows the button. #}
+  <form class="mt-4" method="POST" action="{{ delete_url or '' }}" id="note-delete"{% if not delete_url %} hidden{% endif %}
         onsubmit='return confirm({{ _('Вилучити цей конспект?') | tojson }});'>
     {{ form.hidden_tag() }}
     <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
   </form>
-  {% endif %}
 </div>
 {% endblock content %}
 {% block scripts %}

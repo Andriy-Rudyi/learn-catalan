@@ -31,7 +31,7 @@
             <strong>{{ note.title }}</strong>
             <span class="small text-muted text-nowrap">{{ note.date_updated.strftime('%d.%m.%Y') }}</span>
           </div>
-          {% if note.body %}<div class="small text-muted">{{ note.body | truncate(160) }}</div>{% endif %}
+          {% if note.body %}<div class="small text-muted">{{ note.body | replace(' | ', ', ') | truncate(160) }}</div>{% endif %}
         </a>
       {% endfor %}
     </div>
