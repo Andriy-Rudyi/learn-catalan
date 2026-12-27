@@ -160,6 +160,31 @@ class ImportTests(AppTestCase):
         self.assertIn('uk', Word.query.filter_by(term='tocar').one().translations)
         self.assertEqual('пес', Word.query.filter_by(term='gos').one().translation)
 
+    def test_drafts_where_the_routes_find_nothing(self):
+        vocabulary_service.import_rows([
+            {'term': 'fosfolípid', 'part_of_speech': 'noun', 'translation_es': 'fosfolípido'},
+            {'term': 'clatell', 'part_of_speech': 'noun',
+             'translation_en': 'back of the neck, nape of the neck'},
+        ], seed=True)
+        db.session.commit()
+        pivot.import_translations()
+        db.session.commit()
+        self.assertEqual('потилиця', Word.query.filter_by(term='clatell').one().translation)
+        word = Word.query.filter_by(term='fosfolípid').one()
+        self.assertEqual('фосфоліпід', word.translation)
+        self.assertFalse(word.translations['uk'].reviewed)
+        self.assertFalse(word.senses[0].translations['uk'].reviewed)
+        # A reader of French still gets the Spanish, not the Ukrainian draft.
+        self.assertEqual('fosfolípido', word.translation_in('fr').translation)
+        self.assertIn('фосфоліпід', self.client.get('/dictionary/fosfolipid?lang=uk').get_data(as_text=True))
+
+    def test_drafts_file(self):
+        drafts = pivot.load_drafts()
+        self.assertGreater(len(drafts), 12000)
+        for (term, _pos), texts in drafts.items():
+            self.assertTrue(any(texts), term)
+            self.assertFalse(any(';' in text or len(text) > 255 for text in texts), term)
+
     def test_export(self):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, 'uk-ca.jsonl')

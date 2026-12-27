@@ -444,7 +444,7 @@ def progress():
     for code in PLATFORM_LANGUAGES:
         translated, checked = sense_counts.get(code, (0, 0))
         if code == SOURCE_LANGUAGE:
-            ui_done = None
+            ui_done = len(strings)  # the site is written in it
         else:
             site = overrides(code)
             catalog = _CATALOGS.get(code, {})
@@ -457,6 +457,7 @@ def progress():
             'senses_total': total_senses,
             'interface': ui_done,
             'interface_total': len(strings),
+            'interface_page': code != SOURCE_LANGUAGE,
             'suggestions': waiting.get(code, 0),
         })
     return rows

@@ -536,7 +536,6 @@ MESSAGES = {
     'чернетки': 'drafts',
     'Інтерфейс': 'Interface',
     '{done}% перекладено': '{done}% translated',
-    'Інтерфейс сайту написано цією мовою.': 'The site is written in this language.',
     "Словник сайту каталонський, тож каталонською перекладають лише інтерфейс.": "The site's dictionary is Catalan, so only the interface is translated into Catalan.",
     'Історія змін': 'History',
     'Останні зміни': 'Recent changes',

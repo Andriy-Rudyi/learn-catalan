@@ -458,7 +458,10 @@ its imperfective partner.
   that have no Ukrainian translation (the ones imported from DACCO) the
   proposals, meaning by meaning, as drafts: about 6,850 words. Their pages
   say the translation is automatic and unchecked, and they wait on the
-  translation platform. `pivot-import --remove` takes back the ones nobody
+  translation platform. Where the two routes find nothing it takes the draft
+  in `vocabulary/data/derived/uk-drafts.jsonl` (about 12,900 words, made with
+  a neural translator and checks; see the README there).
+  `pivot-import --remove` takes back the ones nobody
   has checked.
 * `flask vocabulary pivot-export` writes the derived Ukrainian-Catalan
   dictionary, `vocabulary/data/derived/uk-ca.jsonl` (14,865 Ukrainian

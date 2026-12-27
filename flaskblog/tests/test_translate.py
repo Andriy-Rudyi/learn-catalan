@@ -72,6 +72,15 @@ class TranslatePlatformTests(AppTestCase):
         self.post_sense(self.word('casa').senses[0], 'dům', lang='cs')
         self.assertEqual('cs', TranslationSuggestion.query.one().lang)
 
+    def test_ukrainian_shows_the_progress_of_the_interface(self):
+        (row,) = [row for row in service.progress() if row['language'].code == 'uk']
+        self.assertEqual(row['interface_total'], row['interface'])
+        body = self.client.get('/translate/?lang=es').data.decode()
+        self.assertNotIn('El sitio está escrito en este idioma', body)
+        card = body.split('Ukrainian · uk')[1].split('</section>')[0]
+        self.assertIn('<span>Interfaz</span>', card)
+        self.assertIn('100%', card)
+
     def test_catalan_has_the_interface_only(self):
         db.session.add(Translator(user_id=self.translator.id, lang='ca'))
         service.suggest(service.Target('ui', 'ca', ui_source=MENU_STRING), 'Paraules', self.user)
@@ -263,7 +272,7 @@ class TranslatePlatformTests(AppTestCase):
         rows = {row['language'].code: row for row in service.progress()}
         self.assertEqual(3, rows['fr']['senses_total'])
         self.assertEqual((2, 0), (rows['fr']['senses'], rows['fr']['checked']))
-        self.assertIsNone(rows['uk']['interface'])
+        self.assertEqual(rows['uk']['interface_total'], rows['uk']['interface'])
         exported = service.export_dictionary('fr')
         self.assertEqual([('tocar', 'toucher ; jouer', '0')],
                          [(row['term'], row['translation'], row['reviewed']) for row in exported])

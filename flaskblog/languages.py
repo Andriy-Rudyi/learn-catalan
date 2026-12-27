@@ -39,8 +39,9 @@ CODES = tuple(language.code for language in _ALL)
 CATALAN = Language(SOURCE, 'Catalan', 'Català', False)
 
 # Where a missing translation is taken from, after the language asked for.
-# Spanish last: words that came from Apertium have nothing else.
-FALLBACK = ('en', 'uk', 'es')
+# Spanish before Ukrainian: a word from Apertium has no English, and its
+# Ukrainian is an unchecked draft most other readers cannot read.
+FALLBACK = ('en', 'es', 'uk')
 
 
 def is_known(code):
