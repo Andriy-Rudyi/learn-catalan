@@ -39,7 +39,9 @@ def from_section_lesson(item, number, page_name):
             blocks.append(('table', part['table']))
         if part.get('examples'):
             blocks.append(('examples', [tuple(pair) for pair in part['examples']]))
-    if item.get('examples'):
+    if item.get('sheet'):  # letters to trace, each with its word: the words are not listed again
+        blocks.append(('sheet', dict(item['sheet'], words=dict(item.get('examples') or ()))))
+    elif item.get('examples'):
         blocks += [('examples_heading', None), ('examples', [tuple(pair) for pair in item['examples']])]
     if item.get('mistakes'):
         blocks.append(('mistakes', [tuple(three) for three in item['mistakes']]))
@@ -58,6 +60,7 @@ def labels(site_name, unit_word):
         'contents': _('Зміст'),
         'examples': _('Приклади'),
         'mistakes': _('Типові помилки'),
+        'lines': _('Порожні рядки для вправ'),
         'footer': _('© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, '
                     'але не продавати.', year=date.today().year, site=site_name, host=host),
     }

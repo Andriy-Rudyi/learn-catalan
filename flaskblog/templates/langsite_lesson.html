@@ -82,6 +82,20 @@
     {{ lesson_table(item.table) }}
   </div>
 
+  {% if item.sheet %}
+    {% if feature('lesson_pdf') %}
+      <div class="content-section sheet-download">
+        <div>
+          <strong>{{ _('Прописи для друку') }}</strong>
+          <div class="small text-muted">{{ _('Кожна літера з контурами, пунктиром і порожніми рядками, на аркушах А4.') }}</div>
+        </div>
+        <a class="btn btn-info" data-pdf target="_blank" rel="noopener"
+           href="{{ url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number) }}">{{ _('Завантажити PDF') }}</a>
+      </div>
+    {% endif %}
+    {% include "partials/lesson_sheet.html" %}
+  {% endif %}
+
   {% if item.picture %}{% include "partials/lesson_picture.html" %}{% endif %}
 
   {% for part in item.more or () %}

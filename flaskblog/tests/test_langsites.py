@@ -188,7 +188,7 @@ class SectionTests(AppTestCase):
         from flaskblog.langsites import content
         count = 0
         for site in sites.SECTIONS:
-            for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
+            for part in ('grammar', 'vocabulary', 'phonetics', 'writing', 'course'):
                 for lesson in content_of(site.code).get(part, ()):
                     for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'de', 'uk')
                                             if isinstance(lesson.get(code), dict)]:
@@ -220,6 +220,41 @@ class SectionTests(AppTestCase):
             self.assertIn(title, html.unescape(page), lang)
             self.assertIn("м&#39;який знак", page, lang)
             self.assertIn(title, html.unescape(self.client.get('/ukrainian/phonetics?lang=' + lang).get_data(as_text=True)), lang)
+
+    def test_writing_lessons(self):
+        """Every letter of the alphabet once printed and once handwritten,
+        with a word that has it; the strokes of all of them; the page in
+        every language; a part only the sections that have it show."""
+        from flaskblog.langsites import strokes
+        alphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
+        lessons = content_of('uk')['writing']
+        for style in ('print', 'hand'):
+            rows = [row for lesson in lessons if lesson['sheet']['style'] == style for row in lesson['sheet'].get('letters', ())]
+            self.assertEqual(sorted(alphabet), sorted(small for _capital, small, _word in rows), style)
+            for capital, small, word in rows:
+                self.assertEqual(small, capital.lower())
+                self.assertIn(small, word.lower(), word)
+        for char in alphabet + alphabet.upper():
+            width, lines = strokes.letter(char)
+            self.assertGreater(width, 5, char)
+            spots = [mark[:2] for mark in strokes.marks(lines)]
+            for index, one in enumerate(spots):  # no number covers another
+                for other in spots[index + 1:]:
+                    self.assertGreater(abs(one[0] - other[0]) + abs(one[1] - other[1]), 12, char)
+        for lesson in lessons:
+            sheet = lesson['sheet']
+            words = sheet.get('lines') or [row[2] for row in sheet['letters']]
+            for item in [lesson] + [lesson[code] for code in ('es', 'ca', 'fr', 'de', 'uk')]:
+                self.assertEqual(words, [pair[0] for pair in item['examples']], item['title'])
+        for lang, name in (('en', 'Writing'), ('es', 'Escritura'), ('fr', 'Écriture'), ('ca', 'Escriptura'), ('de', 'Schreiben'), ('uk', 'Письмо')):
+            self.assertIn(name, self.client.get('/ukrainian/?lang=' + lang).get_data(as_text=True), lang)
+            page = self.client.get('/ukrainian/writing/1?lang=' + lang).get_data(as_text=True)
+            self.assertEqual(7, page.count('class="sheet-letter"'), lang)
+            self.assertIn('/ukrainian/writing/1/pdf', page)
+        self.assertIn('sheet-hand-edge', self.client.get('/ukrainian/writing/6').get_data(as_text=True))
+        self.assertIn('Мене звати Олена.', self.client.get('/ukrainian/writing/10').get_data(as_text=True))
+        self.assertEqual(404, self.client.get('/english/writing').status_code)
+        self.assertNotIn('/english/writing', self.client.get('/english/').get_data(as_text=True))
 
     def test_english_lessons_in_detail(self):
         """The English grammar, phonetics and vocabulary are explained in

@@ -4133,3 +4133,79 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   font-size: .65rem;
   font-weight: 500;
 }
+
+/* Letters to trace in a writing lesson (partials/lesson_sheet.html). */
+@font-face {
+  font-family: "Bad Script";
+  src: url("vendor/bad-script/BadScript-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+.sheet-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-download .btn { margin: .35rem 0; }
+
+.lesson-sheet {
+  --sheet-paper: #ffffff;
+  --sheet-edge: #7d8b9a;
+  --sheet-line: #c3d3e6;
+  --sheet-dash: #9aa9b8;
+}
+
+[data-bs-theme="dark"] .lesson-sheet {
+  --sheet-paper: #17212b;
+  --sheet-edge: #8fa3b8;
+  --sheet-line: #33465a;
+  --sheet-dash: #6f8399;
+}
+
+.sheet-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: 14px;
+}
+
+.sheet-letter { margin: 0; text-align: center; }
+
+.sheet-letter svg {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--sheet-paper);
+}
+
+.sheet-letter figcaption { padding-top: .3rem; font-size: .95rem; }
+.sheet-line { stroke: var(--sheet-line); stroke-width: 1.2; }
+.sheet-line-middle { stroke-dasharray: 4 5; }
+
+.sheet-edge,
+.sheet-road,
+.sheet-dash { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sheet-edge { stroke: var(--sheet-edge); stroke-width: 17; }
+.sheet-road { stroke: var(--sheet-paper); stroke-width: 14.4; }
+.sheet-dash { stroke: var(--sheet-dash); stroke-width: 1.5; stroke-dasharray: 4 4.4; }
+.sheet-mark { fill: #2f7fe0; }
+.sheet-number { fill: #fff; font: 700 7.6px Inter, sans-serif; text-anchor: middle; }
+
+.sheet-hand {
+  font: 103px "Bad Script", cursive;
+  text-anchor: middle;
+  stroke-linejoin: round;
+}
+
+.sheet-hand-edge { fill: none; stroke: var(--sheet-edge); stroke-width: 13; }
+.sheet-hand-road { fill: none; stroke: var(--sheet-paper); stroke-width: 10.4; }
+.sheet-hand-pale { fill: var(--sheet-dash); }
+
+.sheet-phrase {
+  margin: 0;
+  padding: .3rem 0 .3rem .6em;
+  border-bottom: 1px solid var(--sheet-line);
+  font: 2rem/1.5 "Bad Script", cursive;
+}

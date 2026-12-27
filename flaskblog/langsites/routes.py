@@ -12,7 +12,7 @@ from flaskblog import audiobooks, db, features, sites
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
-                                 phrases, reading)
+                                 phrases, reading, strokes)
 from flaskblog.models import UserWord
 from flaskblog.reader.phrases import around
 from flaskblog.vocabulary import review as vocabulary_review, service as vocabulary_service
@@ -40,6 +40,7 @@ PAGES = (
     ('dictionary', 'Словник', 'dictionary'),
     ('conjugator', 'Дієвідміна', 'conjugator'),
     ('phonetics', 'Фонетика', 'phonetics'),
+    ('writing', 'Письмо', 'writing'),
     ('tongue-twisters', 'Скоромовки', 'tongue-twisters'),
     ('course', 'Курс та іспити', 'course'),
     ('text', 'Текст', 'text'),
@@ -49,7 +50,7 @@ PAGES = (
 # Parts that still show "being prepared" (the others have their own pages).
 _EMPTY = ('translator',)
 # Parts that only the sections with material for them have.
-_OPTIONAL = ('vocabulary', 'tongue-twisters')
+_OPTIONAL = ('vocabulary', 'tongue-twisters', 'writing')
 
 _GENDERS = {'m': 'чоловічий рід', 'f': 'жіночий рід', 'n': 'середній рід'}
 _ASPECTS = {'pf': 'доконаний вид', 'ipf': 'недоконаний вид'}
@@ -663,7 +664,7 @@ def conjugator_page(slug):
                            **_common(site))
 
 
-_LESSON_PAGES = 'grammar,vocabulary,phonetics,course'
+_LESSON_PAGES = 'grammar,vocabulary,phonetics,writing,course'
 
 
 def _summary(item):
@@ -745,7 +746,7 @@ def lesson(slug, page, number):
     item = items[number - 1]
     return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
                            page_key=page, page_name=name, item=item, items=items, number=number,
-                           icons=sections_content.icons(),
+                           icons=sections_content.icons(), strokes=strokes,
                            explained_in=item['explained_in'], show_answers=request.args.get('answers') == '1',
                            trainer_url=_trainer_url(site, page, item.get('slug', '')),
                            twisters=(twisters.of_lesson(twisters.lesson_key(item), site.code)
