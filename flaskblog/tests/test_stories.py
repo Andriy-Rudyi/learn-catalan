@@ -113,6 +113,82 @@ class TranslatedStoriesTests(AppTestCase):
                     self.assertIn(title, answer.get_data(as_text=True))
 
 
+class OldTranslationsTests(AppTestCase):
+    """Translations by others, long in the public domain: whole, clean of the
+    marks of the scanned books, and with their translators named."""
+
+    NOVELS = (('de', 'martin-eden', 46, 'Erwin Magnus'), ('de', 'alice-in-wonderland', 12, 'Antonie Zimmermann'),
+              ('fr', 'alice-in-wonderland', 12, 'Henri Bué'), ('fr', 'rikki-tikki-tavi', 1, 'Louis Fabulet'))
+    PLAYS = (('fr', 'François Guizot', 'JAGO'), ('es', 'Marcelino Menéndez Pelayo', 'YAGO'),
+             ('de', 'Wolf Graf Baudissin', 'JAGO'))
+    # Paragraphs divided as in the original, so that a selection finds its translation.
+    MATCHED = {('de', 'martin-eden'): 33, ('de', 'alice-in-wonderland'): 9,
+               ('fr', 'alice-in-wonderland'): 9, ('fr', 'rikki-tikki-tavi'): 1}
+
+    def test_novels(self):
+        for code, slug, count, translator in self.NOVELS:
+            work = reading.work(code, slug)
+            self.assertEqual(count, len(work['files']), (code, slug))
+            self.assertIn(translator, work['source'])
+            matched = 0
+            for number in range(1, count + 1):
+                text = parallel.paragraphs(code, slug, number)
+                matched += len(text) == len(parallel.paragraphs('en', slug, number))
+                opening, closing = '„“' if code == 'de' else '«»'
+                for index, paragraph in enumerate(text, 1):
+                    place = (code, slug, number, index)
+                    self.assertTrue(paragraph.strip(), place)
+                    self.assertNotRegex(paragraph, r'["_*\[\]]|--|  ', place)
+                    depth = 0
+                    for sign in paragraph:
+                        depth += (sign == opening) - (sign == closing)
+                        self.assertIn(depth, (0, 1), place)
+                    self.assertEqual(0, depth, place)
+            self.assertGreaterEqual(matched, self.MATCHED[code, slug], (code, slug))
+
+    def test_old_spelling_is_gone(self):
+        text = ' '.join(p for n in range(1, 13) for p in parallel.paragraphs('de', 'alice-in-wonderland', n))
+        self.assertNotRegex(text, r'\b(Thür|Thee|seyn|gieb|Theil|roth)')
+        spanish = reading.work('es', 'othello')
+        text = ' '.join(line for n in range(1, 16) for block in reading.part(spanish, n)['blocks']
+                        for line in block.get('lines', ()))
+        self.assertNotRegex(text, r'\b(á|fué|dió|corazon|tambien|habia|podeis)\b')
+
+    def test_plays_have_the_scenes_of_the_original(self):
+        original = reading.work('en', 'othello')
+        for code, translator, villain in self.PLAYS:
+            work = reading.work(code, 'othello')
+            self.assertEqual('play', work['kind'], code)
+            self.assertIn(translator, work['source'])
+            self.assertEqual(15, len(work['files']), code)
+            for number in range(1, 16):
+                here, there = reading.part(work, number), reading.part(original, number)
+                self.assertEqual((there['act'], there['scene']), (here['act'], here['scene']), (code, number))
+                self.assertTrue(here['setting'], (code, number))
+                for block in here['blocks']:
+                    lines = block.get('lines') or [block.get('stage')]
+                    self.assertTrue(all(line and line.strip() for line in lines), (code, number, block))
+                    self.assertNotRegex(' '.join(lines), r'["_*=<>]|--|  ', (code, number))
+            speakers = {block.get('speaker') for block in reading.part(work, 1)['blocks']}
+            self.assertIn(villain, speakers, code)
+
+    def test_pages(self):
+        for code, slug, count, translator in self.NOVELS:
+            section = TranslatedStoriesTests.SECTIONS[code]
+            title = reading.work(code, slug)['title'].replace("'", '&#39;')
+            for page in ('', '/1', '/%d' % count):
+                answer = self.client.get('/{}/reading/{}{}'.format(section, slug, page))
+                self.assertEqual(200, answer.status_code, (code, slug, page))
+                self.assertIn(title, answer.get_data(as_text=True))
+            contents = self.client.get('/{}/reading/{}'.format(section, slug)).get_data(as_text=True)
+            self.assertIn(translator, contents)
+        for code, translator, villain in self.PLAYS:
+            url = '/{}/reading/othello'.format(TranslatedStoriesTests.SECTIONS[code])
+            self.assertIn(translator, self.client.get(url).get_data(as_text=True))
+            self.assertIn(villain, self.client.get(url + '/1').get_data(as_text=True))
+            self.assertEqual(200, self.client.get(url + '/15').status_code)
+
+
 class PoohTests(AppTestCase):
 
     def test_the_original_and_the_retellings(self):

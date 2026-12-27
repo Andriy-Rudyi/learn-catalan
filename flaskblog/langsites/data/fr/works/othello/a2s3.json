@@ -1,0 +1,710 @@
+{
+ "act": 2,
+ "scene": 3,
+ "setting": "Une salle du château.",
+ "blocks": [
+  {
+   "stage": "Entrent OTHELLO, DESDÉMONA, CASSIO et leur suite."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À Cassio] Bon Michel, veillez à la garde cette nuit : dans ce poste honorable, montrons nous-mêmes l'exemple de la discipline, et non l'oubli de nos devoirs dans les plaisirs."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Jago a déjà reçu ses instructions ; mais cependant je verrai à tout de mes yeux."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Jago est très fidèle. Ami, bonne nuit : demain, à l'heure de votre réveil, j'aurai à vous parler. — Venez, ma bien-aimée ; le marché conclu, il faut en goûter les fruits : ce bonheur est encore à venir entre vous et moi. [À Cassio et à d'autres officiers] Bonne nuit."
+   ]
+  },
+  {
+   "stage": "Othello et Desdémona sortent avec leur suite."
+  },
+  {
+   "stage": "Entre Jago."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Vous arrivez à propos, Jago ; voici l'heure de nous rendre au poste de garde."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Pas encore ; il n'est pas dix heures, lieutenant. Notre général nous congédie de bonne heure pour l'amour de sa Desdémona. Gardons-nous bien de le blâmer ; il n'a pas encore passé avec elle la joyeuse nuit des noces, et c'est un gibier digne de Jupiter."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est une dame accomplie."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et, j'en réponds, une femme friande de plaisir."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est à vrai dire une créature bien délicate et bien fraîche."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quel œil elle a ! Il semble qu'il appelle les désirs."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ses regards sont tendres et cependant bien modestes."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et dès qu'elle parle, n'est-ce pas comme la trompette de l'amour ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "En vérité, elle est la perfection !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! que le bonheur soit entre leurs draps ! — Allons, lieutenant, j'ai un flacon de vin ; et ici tout près il y a une paire de braves garçons de Chypre, prêts à boire à la santé du noir Othello."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Non pas ce soir, bon Jago. J'ai une pauvre et malheureuse tête pour le vin… Je voudrais que la courtoisie pût inventer quelque autre manière de s'égayer ensemble."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oh ! ce sont nos amis : seulement un verre ; après, je boirai pour vous."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "J'ai bu ce soir un seul verre et encore adroitement mitigé, et voyez à mes yeux l'impression qu'il m'a déjà faite. Je suis malheureux de cette infirmité, et n'ose pas imposer quelque chose de plus à ma faiblesse."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allons, monsieur, c'est une nuit de réjouissance ; nos amis vous invitent."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Où sont-ils ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "À cette porte. De grâce, faites-les entrer."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "J'y consens, mais cela me déplaît."
+   ]
+  },
+  {
+   "stage": "Cassio sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Si je puis le déterminer à verser encore un verre de vin sur celui qu'il a déjà bu, il deviendra plus colère et plus querelleux que le chien de ma jeune maîtresse. — D'une autre part, mon imbécile Roderigo, dont l'amour a presque mis la tête à l'envers, a bu ce soir à la santé de Desdémona de profondes rasades, et il doit veiller. Enfin, grâce aux coupes débordantes, j'ai bien excité trois braves Cypriotes, caractères bouillants et fiers, qui, sans cesse en arrêt sur le point d'honneur, vrais enfants de cette île guerrière, sont toujours prêts à se quereller comme le feu et l'eau ; et ceux-là sont de garde aussi. Maintenant, au milieu de ce troupeau d'ivrognes, il faut, moi, que je porte notre Cassio à quelque imprudence qui fasse éclat dans l'île. Mais ils viennent. Pourvu que l'effet réponde à ce que je rêve, ma barque cingle rapidement avec vent et marée."
+   ]
+  },
+  {
+   "stage": "Rentre Cassio avec Montano et d'autres officiers."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Par le ciel, ils m'ont déjà versé à pleins bords."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ah ! bien peu. Foi de soldat, pas plus d'une pinte."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Du vin, holà !"
+   ]
+  },
+  {
+   "stage": "Il chante."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et que la cloche sonne, sonne,",
+    "Et que la cloche sonne, sonne ;",
+    "Un soldat est un homme ;",
+    "Sa vie n'est qu'un moment :",
+    "Eh bien ! alors, que le soldat boive.",
+    "Allons du vin, garçon."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Par le ciel ! voilà une chanson impayable."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je l'ai apprise en Angleterre où, certes, ils sont puissants quand il faut boire. Votre Danois, votre Allemand, votre Hollandais au gros ventre… holà du vin ! — ne sont rien auprès d'un Anglais."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Quoi ! votre Anglais est donc bien habile à boire ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Comment ! votre Danois est déjà ivre-mort que mon Anglais boit encore sans se gêner ; il n'a pas besoin de se mettre en nage pour jeter bas votre Allemand ; et votre Hollandais est déjà prêt à rendre gorge qu'il fait encore remplir la bouteille."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "À la santé de notre général !"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "J'en suis, lieutenant et je vous fais raison."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Chantant] Le roi Étienne était un digne seigneur ;",
+    "Ses culottes ne lui coûtaient qu'une couronne :",
+    "Il les trouvait de douze sous trop chères,",
+    "Et il appelait le tailleur un drôle.",
+    "C'était un homme de grand renom,",
+    "Et tu n'es que de bas étage ;",
+    "C'est l'orgueil qui renverse les pays,",
+    "Prends donc sur toi ton vieux manteau.",
+    "Ho ! du vin !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Comment, cette chanson-ci est encore meilleure que la première !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Voulez-vous que je la répète ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Non, je tiens pour indigne de son poste quiconque fait de pareilles choses, eh bien ! le ciel est au-dessus de tout, et il y a des âmes qui ne seront pas sauvées."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "C'est une vérité, lieutenant."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Quant à moi, sans offenser mon général, ni aucun de mes chefs, j'espère bien être sauvé."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et moi aussi, lieutenant."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Soit, mais avec votre permission, pas avant moi. Le lieutenant doit être sauvé avant l'enseigne ; n'en parlons plus : allons à nos affaires. Que Dieu pardonne nos fautes, messieurs, songeons à nos affaires. — Messieurs, n'allez pas croire que je sois ivre ; c'est là mon enseigne, voici ma main droite, et voilà ma main gauche. Je ne suis pas ivre, je puis bien marcher et bien parler."
+   ]
+  },
+  {
+   "speaker": "TOUS",
+   "lines": [
+    "Parfaitement bien."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est bon, c'est bon, alors, ne croyez pas que je sois ivre."
+   ]
+  },
+  {
+   "stage": "Il sort."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Allons, camarades, allons à l'esplanade. Allons placer la garde."
+   ]
+  },
+  {
+   "stage": "Les Cypriotes sortent."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous voyez cet officier qui est sorti le premier ; c'est un soldat capable de marcher à côté de César, et de commander une armée ; mais aussi voyez son vice ; c'est l'équinoxe de sa vertu, l'un est aussi long que l'autre ; cela fait pitié pour lui. Je crains que la confiance qu'Othello place en lui, quelque jour, dans un accès de cette maladie, ne mette cette île en désordre."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Mais est-il souvent ainsi ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "C'est toujours le prélude de son sommeil. Il verra tout éveillé l'aiguille faire deux fois le tour du cadran, si son lit n'est bercé par l'ivresse."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Il serait bon d'en avertir le général. Peut-être ne s'en aperçoit-il pas, ou son bon naturel ne voit-il dans Cassio que les vertus qui le frappent, et ferme-t-il les yeux sur ses défauts. N'est-il pas vrai ?"
+   ]
+  },
+  {
+   "stage": "Entre Roderigo."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À voix basse] Quoi, Roderigo, ici ! je vous en prie, suivez le lieutenant ; allez."
+   ]
+  },
+  {
+   "stage": "Roderigo sort."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Et c'est une vraie pitié que le noble More hasarde une place aussi importante que celle de son second aux mains d'un homme sujet à cette faiblesse invétérée. Ce serait une bonne action d'en informer le More."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Moi ! je ne le ferais pas pour cette belle île. J'aime infiniment Cassio, et je ferais beaucoup pour le guérir de ce vice. — Mais, écoutons ; quel bruit !"
+   ]
+  },
+  {
+   "stage": "On entend des cris : Au secours, au secours !"
+  },
+  {
+   "stage": "Cassio rentre l'épée à la main, poursuivant Roderigo."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Impudent ! lâche !"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Qu'y a-t-il, lieutenant ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Un drôle me remontrer mon devoir ! je veux le rosser, jusqu'à ce qu'il puisse tenir dans une bouteille d'osier."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Me rosser ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Tu bavardes, misérable !"
+   ]
+  },
+  {
+   "stage": "Il frappe Roderigo."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Y pensez-vous, cher lieutenant ? de grâce, retenez-vous."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Laissez-moi, monsieur ! ou je vais vous casser le museau."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Allons, allons ; vous êtes ivre."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ivre ?"
+   ]
+  },
+  {
+   "stage": "Cassio l'attaque. — Ils se battent."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Bas à Roderigo] Sortez donc, je vous dis, sortez, et criez à l'émeute."
+   ]
+  },
+  {
+   "stage": "Roderigo sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À Cassio] Quoi, cher lieutenant ! — Hélas, messieurs ! — Au secours, holà ! — Lieutenant ! — Montano ! — Camarades, au secours ! — Voilà une belle garde en vérité !"
+   ]
+  },
+  {
+   "stage": "La cloche du beffroi se fait entendre."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et qui donc sonne le tocsin ? Diable ! La ville va prendre l'alarme. À la volonté de Dieu, lieutenant, arrêtez ! vous allez vous couvrir de honte à jamais."
+   ]
+  },
+  {
+   "stage": "Entre Othello avec sa suite."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Qu'est-ce ? De quoi s'agit-il ?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Mon sang coule : je suis blessé à mort. Qu'il meure."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sur votre vie, arrêtez."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Arrêtez ! arrêtez ! lieutenant, — seigneur Montano, — lieutenant, — officiers : — avez-vous perdu tout sentiment de votre devoir, et du lieu où vous êtes ? Arrêtez, le général vous parle. Arrêtez, arrêtez, au nom de l'honneur !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Eh ! quoi donc ? Comment ! d'où vient tout ceci ? Sommes-nous devenus Turcs pour exercer sur nous-mêmes les fureurs que le ciel a interdites aux Ottomans ? Par pudeur chrétienne, finissez cette barbare querelle : le premier qui fera un pas pour assouvir sa rage ne fait pas grand cas de sa vie, car il mourra au premier mouvement. Qu'on fasse taire cette terrible cloche, elle épouvante l'île et trouble son repos. Quel est le sujet de ceci, messieurs ? — Honnête Jago, qui semblez mort de douleur, parlez. Qui a commencé ceci ? Au nom de votre amitié, je l'exige."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je n'en sais rien. Ils étaient tous amis, au quartier, il n'y a qu'un instant, et en aussi bons rapports que le marié et la mariée lorsqu'on les déshabille pour les mettre au lit ; et puis, tout à l'heure, comme si quelque étoile les eût soudain privés de leur raison, voilà les épées nues, et dans un sanglant combat pointées contre le cœur l'un de l'autre. Je ne puis dire l'origine de cette folle rixe, et je voudrais avoir perdu dans une action glorieuse ces jambes qui m'ont conduit ici pour en être le témoin."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Comment avez-vous pu, Michel, vous oublier à ce point ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Excusez-moi, de grâce ; je ne puis parler."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Digne Montano, vous avez toujours été doux. Le monde a remarqué la gravité, le calme de votre jeunesse ; et votre nom sort avec éloge de la bouche des plus sévères. Quel motif vous porte à souiller ainsi votre réputation, à perdre la haute estime où vous êtes pour mériter le nom de querelleur de nuit ? Répondez-moi."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Noble Othello, je suis dangereusement blessé. Pendant que je m'abstiendrai de parler, ce qui me fait un peu souffrir pour le moment, votre officier Jago peut vous instruire de tout ce que je sais de l'affaire. Je ne sache pas avoir cette nuit rien dit ou fait de déplacé à moins que ce ne soit parfois un vice de s'aimer soi-même, et un péché de se défendre, quand la violence fond sur nous."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Par le ciel ! mon sang commence enfin à l'emporter sur le frein de ma raison, et l'indignation qui obscurcit mon bon jugement menace de me gouverner seule. Si je fais un pas, ou que seulement je lève ce bras, le meilleur d'entre vous disparaîtra sous ma colère. Faites-moi savoir comment a commencé ce honteux désordre ; qui l'a mis en train ; et celui qui en sera prouvé l'auteur, fût-il mon frère jumeau né en même temps que moi, sera perdu sans retour. — Quoi, dans une ville de guerre, encore émue, tandis que le cœur du peuple palpite encore de terreur, engager ainsi une querelle domestique, au milieu de la nuit, au corps de garde et de sûreté ! Cela est monstrueux. — Jago, qui a commencé ?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Si par quelque partialité ou quelque communauté d'emplois, tu dis plus ou moins que la vérité, tu n'es pas un soldat."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ne me pressez pas de si près. J'aimerais mieux voir ma langue coupée dans ma bouche, que de m'en servir pour nuire à Michel Cassio : mais je me persuade que la vérité ne peut lui faire tort. Voici le fait, général : Montano et moi nous conversions paisiblement ensemble ; tout à coup est entré un homme criant au secours ; Cassio le suivait l'épée nue, prêt à le frapper. Ce gentilhomme, seigneur, va au-devant de Cassio, et le prie de s'arrêter : et moi je poursuis le fuyard qui poussait des cris ; craignant, comme il est arrivé, que ses clameurs ne jetassent l'effroi dans la ville. Lui, plus leste à la course, échappe à mon dessein : je revenais en grande hâte, entendant de loin le choc et le cliquetis des épées, et Cassio jurant de toutes ses forces, ce que je ne lui avais jamais entendu faire jusqu'à ce soir. Dès que je suis rentré, car tout ce mouvement a été court, je les ai trouvés pied contre pied, à l'attaque et à la défense, comme ils étaient encore quand vous les avez vous-même séparés. Voilà tout ce que je peux vous rapporter : mais les hommes sont hommes ; les plus sages s'oublient quelquefois. Quoique Cassio ait fait à celui-ci quelque légère injure, comme il peut arriver à tout homme en fureur de frapper son meilleur ami, il faut sûrement que Cassio, je le crois, eût reçu de celui qui fuyait quelque étrange indignité que sa patience n'a pu supporter."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je vois bien, Jago, que ton honnêteté et ton amitié veulent adoucir l'affaire pour rendre la part de Cassio plus légère. Cassio, je t'aime ; mais tu ne seras plus mon officier."
+   ]
+  },
+  {
+   "stage": "Entre Desdémona avec sa suite."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "— Voyez si ma bien-aimée n'a pas été réveillée. — Je ferai de toi un exemple."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que s'est-il donc passé, mon ami ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Tout est fini maintenant, ma chère. Venez vous coucher. Montano, quant à vos blessures, je serai moi-même votre chirurgien. — Emmenez-le d'ici. — Jago, faites une ronde exacte dans la ville, et calmez ceux que ce sot tumulte a effrayés. Rentrons, Desdémona ; c'est la vie des soldats de voir leur doux sommeil troublé par la discorde."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À Cassio] Quoi, lieutenant, êtes-vous blessé ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Oui, et hors du pouvoir de la chirurgie."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Que le ciel nous en préserve !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ma réputation, ma réputation, ma réputation ! Ah ! j'ai perdu ma réputation ! j'ai perdu la portion immortelle de moi-même ; celle qui me reste est grossière et brutale. Ma réputation, Jago, ma réputation !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Foi d'honnête homme, j'ai cru que vous aviez reçu quelque blessure dans le corps ; c'est là qu'une plaie est sensible, bien plus que dans la réputation : la réputation est une vaine et fausse imposture, acquise souvent sans mérite, et perdue sans qu'on l'ait mérité : mais vous n'avez rien perdu de votre réputation, à moins que votre esprit ne rêve cette perte. — Allons, homme, quoi donc ? il y a des moyens de ramener le général : vous êtes simplement réformé par Son Honneur ; c'est une peine de discipline, non d'inimitié ; comme on battrait un chien qui ne peut faire aucun mal, pour effrayer un lion terrible. Implorez-le, et il revient à vous."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "J'implorerais le mépris, plutôt que de tromper un si digne commandant, en lui offrant encore un officier si imprudent, si léger, si ivrogne. — Ivre, et parlant comme un perroquet, et querellant, et faisant le rodomont, et jurant et bavardant avec l'ombre qui passe. — Ô toi, invisible esprit du vin, si tu n'as pas encore de nom qui te fasse reconnaître, je veux t'appeler démon."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quel est celui que vous poursuiviez l'épée à la main ? que vous avait-il fait ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je n'en sais rien."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Est-il possible ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je me rappelle une foule de choses, mais rien distinctement : une querelle, oui ; mais le sujet, non. Oh ! comment les hommes peuvent-ils introduire un ennemi dans leur bouche pour leur dérober leur raison ! Se peut-il que ce soit avec joie, volupté, délices, transport, que nous nous transformions nous-mêmes en brutes ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! voilà que vous êtes assez bien à présent ; comment êtes-vous revenu à vous ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il a plu au démon de l'ivresse de céder la place au démon de la colère. Ainsi une faiblesse m'en découvre une autre pour me forcer à me mépriser franchement moi-même."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allons, vous êtes un moraliste trop sévère. Dans ce moment, dans ce lieu, et dans les circonstances actuelles où se trouve l'île, je voudrais de toute mon âme que cela ne fût pas arrivé ; mais puisque ce qui est fait est fait, ne songez qu'à le réparer pour votre propre avantage."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "J'irai lui redemander ma place ; il me dira que je suis un ivrogne. Eussé-je autant de bouches que l'hydre, une telle réponse les fermerait toutes. Être maintenant un homme sensé, l'instant d'après un frénétique et tout de suite après une brute ! — Oui, chaque verre donné à l'intempérance est maudit, et il y a dedans un démon."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allons, allons : le bon vin est une bonne et douce créature si on en use bien. N'en dites pas tant de mal : et, cher lieutenant, j'espère que vous croyez que je vous aime."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je l'ai bien éprouvé, monsieur. — Moi ivre !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous ou tout autre homme vivant, vous pouvez l'être quelquefois. Je vous dirai ce que vous devez faire : la femme de notre général est notre général aujourd'hui ; je peux bien l'appeler ainsi, puisqu'il s'est dévoué tout entier à la contemplation, à l'adoration de ses talents et de ses grâces. Confessez-vous librement à elle ; importunez-la ; elle vous aidera à rentrer dans votre emploi. Elle est d'un naturel si affable, si doux, si obligeant, qu'elle croirait manquer de bonté, si elle ne faisait beaucoup plus qu'on ne lui demande. Conjurez-la de renouer ce noeud d'amitié, rompu entre vous et son époux, et je parie ma fortune contre le moindre gage qui en vaille la peine, que votre amitié en deviendra plus forte que jamais."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Le conseil que vous me donnez là est bon."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il est donné, je vous proteste, dans la sincérité de mon amitié et de mon honnête zèle."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je le crois sans peine. Ainsi dès demain matin, de bonne heure, j'irai prier la vertueuse Desdémona de solliciter pour moi. Je désespère de ma fortune, si ce coup en arrête le cours."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous avez raison. Adieu, lieutenant ; il faut que j'aille faire la ronde."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Bonne nuit, honnête Jago."
+   ]
+  },
+  {
+   "stage": "Cassio sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Seul] Eh bien ! qui dira maintenant que je joue le rôle d'un fourbe, après un conseil gratuit honnête, et dans ma pensée, le seul moyen de fléchir le More ? Car rien de plus aisé que d'engager Desdémona à écouter une honorable requête, elle y est toujours disposée ; elle est d'une nature aussi libérale que les libres éléments. Et qu'est-ce pour elle que de gagner le More ? Fallût-il renoncer à son baptême, abjurer tous les signes, tous les symboles de sa rédemption, son âme est tellement enchaînée dans cet amour qu'elle peut faire, défaire, gouverner comme il lui plaît, tant son caprice règne en dieu sur la faible volonté du More. Suis-je donc un fourbe, quand je mets Cassio sur la route facile qui le mène droit au succès ? Divinité d'enfer ! quand les démons veulent insinuer aux hommes leurs œuvres les plus noires, ils les suggèrent d'abord sous une forme céleste, comme je fais maintenant. Car tandis que cet honnête idiot pressera Desdémona de réparer sa disgrâce, et qu'elle plaidera pour lui avec chaleur auprès du More, moi je glisserai dans l'oreille de celui-ci le soupçon empoisonné qu'elle rappelle cet homme par volupté ; et plus elle fera d'efforts pour le rétablir, plus elle perdra de son crédit sur Othello. Ainsi, je ternirai sa vertu ; et sa bonté même ourdira le filet qui les enveloppera tous. — Qu'y a-t-il, Roderigo ?"
+   ]
+  },
+  {
+   "stage": "Entre Roderigo."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Me voilà courant, non comme le chien qui suit sa proie, mais comme celui qui remplit vainement l'air de ses cris. Mon argent est presque tout dépensé ; j'ai été cette nuit cruellement rossé, et je crois que l'issue de tout ceci sera d'avoir acquis de l'expérience pour ma peine. — Je retournerai à Venise sans argent et avec un peu plus d'esprit."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Les pauvres gens que ceux qui n'ont point de patience ! Quelle blessure fut jamais guérie autrement que par degrés ? Nous opérons, vous le savez, avec notre seul esprit, et sans aucune magie ; et l'esprit compte sur le temps qui traîne tout en longueur. Tout ne va-t-il pas bien ? Cassio t'a frappé ; et toi, au prix de ce léger coup, tu as perdu Cassio : quoique le soleil fasse croître mille choses à la fois, les plantes qui fleurissent les premières doivent porter les premiers fruits ; prends un peu patience. — Par la messe, il est jour. Le plaisir et l'action abrégent les heures. Retire-toi ; va à ton logis ; sors, te dis-je. Tu en sauras plus tard davantage — Encore une fois, sors."
+   ]
+  },
+  {
+   "stage": "Roderigo sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il reste deux choses à faire : d'abord que ma femme agisse auprès de sa maîtresse en faveur de Cassio ; je cours l'y pousser ; — et moi, pendant ce temps, je tire le More à l'écart ; puis au moment où il pourra trouver Cassio sollicitant sa femme, je le ramène pour fondre brusquement sur eux. Oui, c'est là ce qu'il faut faire. N'engourdissons pas ce dessein par la négligence et les retards."
+   ]
+  }
+ ]
+}

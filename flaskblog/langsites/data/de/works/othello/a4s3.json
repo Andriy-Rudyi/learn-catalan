@@ -1,0 +1,323 @@
+{
+ "act": 4,
+ "scene": 3,
+ "setting": "Vorsaal im Schlosse.",
+ "blocks": [
+  {
+   "stage": "Othello, Lodovico, Desdemona, Emilia und Gefolge treten auf."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ich bitt Euch, Herr, bemüht Euch nun nicht weiter!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O nein, erlaubt, das Ausgehn tut mir wohl."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Schlaft, Gnädige, wohl! Ich sag Euch meinen Dank."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ihr wart uns sehr willkommen, Herr!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wollen wir gehn, Signor? – O Desdemona!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Mein Gemahl?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Geh sogleich zu Bett, ich werde augenblicklich wieder da sein. Entlaß deine Gesellschafterin; tu, wie ich dir sage!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das werd ich, mein Gemahl."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Wie gehts nun? Er scheint milder als zuvor."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Er sagt, er werde hier sein ungesäumt;",
+    "Er gab mir den Befehl, zu Bett zu gehen,",
+    "Und hieß mir, dich entlassen."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Mich entlassen?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Er will es so; darum, Emilia, gute,",
+    "Gib mir mein Nachtgewand und lebe wohl!",
+    "Wir dürfen jetzt ihn nicht erzürnen."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Hättet Ihr ihn doch nie gesehn!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das wollt ich nicht; mein Herz hängt so an ihm,",
+    "Daß selbst sein Zorn, sein Trotz, sein Eigensinn –",
+    "Komm, steck mich los – mir lieb und reizend dünkt."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Die Tücher legt ich auf, wie Ihrs befahlt."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "'s ist alles eins. – Ach, was wir töricht sind! –",
+    "Sterb ich vor dir, so bitt dich, hülle mich",
+    "In eins von diesen Tüchern!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Geht, Ihr schwatzt!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Meine Mutter hatt ein Mädchen – Bärbel hieß sie –,",
+    "Die war verliebt, und treulos ward ihr Schatz",
+    "Und lief davon. Sie hatt ein Lied von Weide,",
+    "Ein altes Ding, doch paßt es für ihr Leid;",
+    "Sie starb, indem sie's sang. Das Lied heut nacht",
+    "Kommt mir nicht aus dem Sinn; ich hab zu schaffen,",
+    "Daß ich nicht auch den Kopf so häng und singe",
+    "Wie's arme Bärbel. – Bitt dich, mach geschwind!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Soll ich Eur Nachtkleid holen?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nein, steck mich hier nur los. –",
+    "Der Lodovico ist ein feiner Mann."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ein recht hübscher Mann."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Er spricht gut."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ich weiß eine Dame in Venedig, die wäre barfuß nach Palästina gegangen um einen Druck von seiner Unterlippe."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "[Singt] Das Mägdlein saß singend am Feigenbaum früh,",
+    "Singt Weide, grüne Weide!",
+    "Die Hand auf dem Busen, das Haupt auf dem Knie,",
+    "Singt Weide, Weide, Weide!",
+    "Das Bächlein, es murmelt und stimmet mit ein;",
+    "Singt Weide, grüne Weide!",
+    "Heiß rollt ihr die Trän und erweicht das Gestein;",
+    "Leg dies beiseite!",
+    "Singt Weide, Weide, Weide!",
+    "Bitt dich, mach schnell, er kommt gleich!",
+    "Von Weiden all flecht ich mir nun den Kranz.",
+    "O scheltet ihn nicht, sein Zorn ist mir recht –",
+    "Nein, das kommt später. – Horch, wer klopft da?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Es ist der Wind."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich nannt ihn: du Falscher! Was sagt' er dazu?",
+    "Singt Weide, grüne Weide!",
+    "Seh ich nach den Mädeln, nach den Buben siehst du.",
+    "So geh nun fort; gute Nacht! Mein Auge juckt,",
+    "Bedeutet das wohl Tränen?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ei, mitnichten!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich hört es so. – Die Männer, o die Männer! –",
+    "Glaubst du, auf dein Gewissen sprich, Emilia,",
+    "Daß wirklich Weiber sind, die ihre Männer",
+    "So gröblich täuschen?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Solche gibts, kein Zweifel."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Tätst du dergleichen um die ganze Welt?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nun, tätet Ihrs nicht?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nein, beim Licht des Himmels!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ich tät es auch nicht bei des Himmels Licht,",
+    "Ich könnt es ja im Dunkeln."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Tätst du dergleichen um die ganze Welt?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Die Welt ist mächtig weit; der Lohn wär groß,",
+    "Klein der Verstoß."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Gewiß, du tätst es nicht!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Gewiß, ich täte es und machte es wieder ungetan, wenn ichs getan hätte. Nun freilich täte ich so etwas nicht für einen Fingerring noch für einige Ellen Batist noch für Mäntel, Röcke und Hauben oder solchen armseligen Kram; aber für die ganze Welt – ei, wer hätte da nicht Lust, dem Manne Hörner aufzusetzen und ihn zum Weltkaiser zu machen? Dafür wagte ich das Fegefeuer!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich will des Todes sein, tät ich solch Unrecht",
+    "Auch um die ganze Welt!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ei nun, das Unrecht ist doch nur ein Unrecht in der Welt, und wenn Euch die Welt für Eure Mühe zuteil wird, so ists ein Unrecht in Eurer eignen Welt. Ihr könnt es geschwind zu Recht machen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich glaube doch, es gibt kein solches Weib."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ei, zehn für eins und noch soviel in Kauf,",
+    "Die Welt, um die sie spielten, gleich zu füllen.",
+    "Allein mich dünkt, es ist der Männer Schuld,",
+    "Daß Weiber fallen. Wenn sie pflichtvergessen",
+    "In fremdem Schoß vergeuden unsern Schatz,",
+    "Wenn sie, verkehrt in launischer Eifersucht,",
+    "Ans Haus uns fesseln, wenn sie gar uns schlagen,",
+    "Wenn sie in Leichtsinn unser Gut vertun,",
+    "Dann schwillt auch uns die Galle; wir sind fromm,",
+    "Doch nicht von Rachsucht frei. Sie sollens wissen,",
+    "Wir haben Sinne auch, wir sehn und riechen",
+    "Und haben einen Gaum für süß und herbe",
+    "Wie unsre Männer. Was bezwecken sie,",
+    "Wenn sie uns andre vorziehn? Ist es Lust?",
+    "Ich denke, ja. Treibt sie die Leidenschaft?",
+    "Ich denke, ja. Ists Schwachheit, die so irrt?",
+    "Gewiß. Und haben wir nicht Leidenschaft?",
+    "Nicht Hang zur Lust? Und Schwachheit gleich den Männern?",
+    "Drum, wenn der Mann sich treulos von uns kehrte,",
+    "Wars seine Bosheit, die uns Böses lehrte."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Gute Nacht! – Und laß mich, Herr, in fremden Sünden",
+    "Nicht eigne Sünde, laß mich Beßrung finden!"
+   ]
+  },
+  {
+   "stage": "Sie gehn ab."
+  }
+ ]
+}

@@ -672,11 +672,26 @@ here: the text is the author's).
   joined with " / "; the lines of later editions that #11 gives in brackets
   are left out.
 - *The Gift of the Magi*, *The Last Leaf* and *Rikki-Tikki-Tavi* are also
-  read whole in Catalan, Ukrainian, Spanish, French and German, in new
-  translations made for this site from the English, paragraph for paragraph,
-  under the same slug as the original: that is how a selection finds its
-  translation in the book (`flaskblog/reader/parallel.py`). *Alice* and
-  *Winnie-the-Pooh* are not translated yet, *Othello* only into Catalan.
+  read whole in Catalan, Ukrainian, Spanish, French and German, paragraph for
+  paragraph, under the same slug as the original: that is how a selection
+  finds its translation in the book (`flaskblog/reader/parallel.py`). They
+  were translated for this site from the English, except *Rikki-Tikki-Tavi*
+  in French (Louis Fabulet and Robert d'Humières, 1899).
+- **Before translating a work, look for a finished translation in the public
+  domain** (Project Gutenberg, Wikisource, Projekt Gutenberg-DE) and take
+  that. Taken so far: *Alice* in French (Henri Bué, 1869) and German (Antonie
+  Zimmermann, 1869); *Othello* in French (François Guizot), Spanish
+  (Marcelino Menéndez Pelayo) and German (Wolf Graf Baudissin); *Martin Eden*
+  in German (Erwin Magnus, 1927). `source` in `work.json` names the
+  translator, the edition and what was changed: old spelling, quotation marks
+  and, where the sentences allow it, the division into paragraphs. A chapter
+  whose paragraphs do not match the original's keeps the translator's own,
+  and a selection there is translated by the browser's model as usual.
+  Magnus died in 1947: free in most of Europe since 2018 and in the United
+  States since 2023, but in Spain (80 years) only from 1 January 2028.
+- Still without a translation: *Alice* in Ukrainian, Catalan and Spanish,
+  *Othello* in Ukrainian, *Martin Eden* after chapter 5 in Ukrainian and after
+  chapter 1 in Spanish and French, *Winnie-the-Pooh*.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -1268,10 +1283,11 @@ look (same templates' markup and CSS classes, the same word panel,
   (the original, 46 chapters) and *Othello* (15 scenes: the Moby
   Shakespeare text, public domain, in Jon Bosak's XML from the NLTK corpus,
   imported with `flask langsites import-play <xml> en othello ...`).
-  Ukrainian has chapters 1 to 5 of *Martin Eden*, Spanish, French and
-  German the first one, translated for this site from the English original,
-  paragraph for paragraph; dialogue is in quotation marks, as in the
-  Catalan translation. The other chapters will follow.
+  Ukrainian has chapters 1 to 5 of *Martin Eden*, Spanish and French the
+  first one, translated for this site from the English original, paragraph
+  for paragraph; dialogue is in quotation marks, as in the Catalan
+  translation. German has the whole novel in Erwin Magnus's translation, and
+  *Othello* is there in Spanish, French and German (see [Reading](#reading)).
 - **Translator**: not yet.
 
 ## Testing

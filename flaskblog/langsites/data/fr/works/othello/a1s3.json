@@ -1,0 +1,580 @@
+{
+ "act": 1,
+ "scene": 3,
+ "setting": "Salle du conseil.",
+ "blocks": [
+  {
+   "stage": "Le DUC et les SÉNATEURS assis autour d'une table, des OFFICIERS à distance."
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Il n'y a, entre ces avis, point d'accord qui les confirme."
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "En effet, ils s'accordent peu : mes lettres disent cent sept galères."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Et les miennes cent quarante."
+   ]
+  },
+  {
+   "speaker": "SECOND SÉNATEUR",
+   "lines": [
+    "Et les miennes deux cents : cependant quoiqu'elles varient sur le nombre, comme il arrive lorsque le rapport est fondé sur des conjectures, toutes cependant confirment la nouvelle d'une flotte turque se portant sur Chypre !"
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Oui, il y en a assez pour asseoir une opinion ; les erreurs ne me rassurent pas tellement que le fond du récit ne me paraisse fait pour causer une juste crainte."
+   ]
+  },
+  {
+   "speaker": "UN MATELOT",
+   "lines": [
+    "[Au dedans] Holà, holà ! des nouvelles des nouvelles."
+   ]
+  },
+  {
+   "stage": "Entre un officier avec un matelot."
+  },
+  {
+   "speaker": "L'OFFICIER",
+   "lines": [
+    "Un messager de la flotte."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Encore ! Qu'y a-t-il ?"
+   ]
+  },
+  {
+   "speaker": "LE MATELOT",
+   "lines": [
+    "L'escadre turque s'avance sur Rhodes : j'ai ordre du seigneur Angelo de venir l'annoncer au sénat."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Que pensez-vous de ce changement ?"
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "Cela ne peut soutenir le moindre examen de la raison. C'est un piége dressé pour nous donner le change. Quand on considère l'importance de Chypre pour le Turc, et si nous réfléchissons seulement que cette île, qui intéresse beaucoup plus le Turc que Rhodes, peut d'ailleurs être plus aisément emportée, car elle n'est pas dans un aussi bon état de défense, mais manque de toutes les ressources dont Rhodes est munie ; si nous songeons à tout cela, nous ne pouvons croire le Turc assez malhabile pour laisser derrière lui la place qui lui importe d'abord, et négliger une tentative facile et profitable, pour courir après un danger sans profit."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Non, il est certain que le Turc n'en veut point à Rhodes."
+   ]
+  },
+  {
+   "speaker": "UN OFFICIER",
+   "lines": [
+    "Voici d'autres nouvelles."
+   ]
+  },
+  {
+   "stage": "Entre un autre messager."
+  },
+  {
+   "speaker": "LE MESSAGER",
+   "lines": [
+    "Les Ottomans, magnifiques seigneurs, gouvernant sur l'île de Rhodes, ont reçu là un renfort qui vient de se joindre à leur flotte."
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "Oui, c'est ce que je pensais. — De quelle force, suivant votre estimation ?"
+   ]
+  },
+  {
+   "speaker": "LE MESSAGER",
+   "lines": [
+    "De trente voiles ; et soudain virant de bord, ils retournent sur leurs pas et portent franchement leur entreprise sur Chypre. Le seigneur Montano, votre fidèle et brave commandant, avec l'assurance de sa foi, vous envoie cet avis, et vous prie de l'en croire."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Nous voilà donc certains que c'est Chypre qu'ils menacent. Marc Lucchese n'est-il pas à Venise ?"
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "Il est actuellement à Florence."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Écrivez-lui en notre nom, dites-lui de se hâter au plus vite. Dépêchez-vous."
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "Voici Brabantio et le vaillant More."
+   ]
+  },
+  {
+   "stage": "Entrent Brabantio, Othello, Roderigo, Jago et des officiers."
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Brave Othello, nous avons besoin de vous à l'instant, contre le Turc, cet ennemi commun. [À Brabantio] Je ne vous voyais pas, seigneur, soyez le bienvenu : vos conseils et votre secours nous manquaient cette nuit."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Moi, j'avais bien besoin des vôtres. Que Votre Grandeur me pardonne ; ce n'est point ma place ni aucun avis de l'affaire qui vous rassemble, qui m'ont fait sortir de mon lit : l'intérêt public n'a plus de prise sur mon âme. Ma douleur personnelle est d'une nature si démesurée et si violente, qu'elle engloutit et absorbe tout autre chagrin, sans cesser d'être toujours la même."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Quoi donc ? et de quoi s'agit-il ?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Ma fille ! ô ma fille !"
+   ]
+  },
+  {
+   "speaker": "SECOND SÉNATEUR",
+   "lines": [
+    "Quoi ! morte ?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Oui, pour moi ; elle m'est ravie ; elle est séduite, corrompue par des sortiléges et des philtres achetés à des charlatans. Car une nature qui n'est ni aveugle, ni incomplète, ni dénuée de sens, ne pourrait s'égarer de la sorte si les piéges de la magie…"
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Quel que soit l'homme qui, par ces manœuvres criminelles, ait privé votre fille de sa raison, et vous de votre fille, vous lirez vous-même le livre sanglant des lois ; vous interpréterez à votre gré son texte sévère ; oui, le coupable fût-il notre propre fils."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Je remercie humblement Votre Grandeur : voilà l'homme, ce More, que vos ordres exprès ont, à ce qu'il paraît, mandé devant vous pour les affaires de l'État."
+   ]
+  },
+  {
+   "speaker": "LE DUC ET LES SÉNATEURS",
+   "lines": [
+    "Nous en sommes désolés."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "[À Othello] Qu'avez-vous à répondre pour votre défense ?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Rien ; sinon que le fait est vrai."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Très puissants, très graves et respectables seigneurs, mes nobles et généreux maîtres ; — que j'aie enlevé la fille de ce vieillard, cela est vrai ; il est vrai que je l'ai épousée : voilà mon offense sans voile et dans sa nudité ; elle va jusque-là et pas au delà. Je suis rude dans mon langage et peu doué du talent des douces paroles de paix ; car depuis que ces bras ont atteint l'âge de sept ans, à l'exception des neuf lunes dernières, ils ont trouvé dans les champs couverts de tentes leur plus chers exercices ; et je ne puis pas dire, sur ce grand univers, grand'chose qui n'ait rapport à des faits de bataille et de guerre ; en parlant pour moi-même j'embellirai donc peu ma cause. Cependant, avec la permission de votre bienveillante patience, je vous ferai un récit simple et sans ornement du cours entier de mon amour ; je vous dirai par quels philtres, quels charmes et quelle magie puissante (car c'est là ce dont je suis accusé), j'ai gagné le cœur de sa fille."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Une fille si timide, d'un caractère si calme et si doux qu'au moindre mouvement, elle rougissait d'elle-même ! Elle ! en dépit de sa nature, de son âge, de son pays, de son rang, de tout enfin, se prendre d'amour pour ce qu'elle craignait de regarder ! — Il faut un jugement faussé ou estropié pour croire que la perfection ait pu errer ainsi contre toutes les lois de la nature ; il faut absolument recourir, pour l'expliquer, aux pratiques d'un art infernal. J'affirme donc encore que c'est par la force de mélanges qui agissent sur le sang, ou de quelque boisson préparée à cet effet, que ce More a triomphé d'elle."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "L'affirmer n'est pas le prouver : il faut des témoins plus certains et plus clairs que ces légers soupçons et ces faibles vraisemblances fondées sur des apparences frivoles, que vous fournissez contre lui."
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "Mais, vous, Othello, parlez, avez-vous par des moyens iniques et violents soumis et empoisonné les affections de cette jeune fille ? ou l'avez-vous gagnée par la prière, et par ces questions permises que le cœur adresse au cœur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Envoyez-la chercher au Sagittaire, seigneurs, je vous en conjure, et laissez-la parler elle-même de moi devant son père. Si vous me trouvez coupable dans son récit, non-seulement ôtez-moi la confiance et le grade que je tiens de vous ; mais que votre sentence tombe sur ma vie même."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Qu'on fasse venir Desdémona."
+   ]
+  },
+  {
+   "stage": "Quelques officiers sortent."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Enseigne, conduisez-les : vous connaissez bien le lieu."
+   ]
+  },
+  {
+   "stage": "Jago s'incline et part."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Et en attendant qu'elle arrive, aussi sincèrement que je confesse au ciel toutes les fautes de ma vie, je vais exposer à vos respectables oreilles comment j'ai fait des progrès dans l'amour de cette belle dame, et elle dans le mien."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Parlez, Othello."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Son père m'aimait ; il m'invitait souvent : toujours il me questionnait sur l'histoire de ma vie, année par année, sur les batailles, les siéges où je me suis trouvé, les hasards que j'ai courus. Je repassais ma vie entière, depuis les jours de mon enfance jusqu'au moment où il me demandait de parler. Je parlais de beaucoup d'aventures désastreuses, d'accidents émouvants de terre et de mer ; de périls imminents où, sur la brèche meurtrière, je n'échappais à la mort que de l'épaisseur d'un cheveu. Je dis comment j'avais été pris par l'insolent ennemi et vendu en esclavage ; comment je fus racheté de mes fers, et ce qui se passa dans le cours de mes voyages, la profondeur des cavernes, et l'aridité des déserts, et les rudes carrières, et les rochers et les montagnes dont la tête touche aux cieux : on m'avait invité à parler ; telle fut la marche de mon récit. Je parlais encore des cannibales qui se mangent les uns les autres, et des anthropophages et des hommes dont la tête est placée au-dessous de leurs épaules. Desdémona avait un goût très vif pour toutes ces histoires ; mais sans cesse les affaires de la maison rappelaient ailleurs ; et toujours, dès qu'elle avait pu les expédier à la hâte, elle revenait, et d'une oreille avide elle dévorait mes discours. M'en étant aperçu, je saisis un jour une heure favorable, et trouvai le moyen de l'amener à me faire du fond de son cœur la prière de lui raconter tout mon pèlerinage, dont elle avait bien entendu quelques fragments, mais jamais de suite et avec attention. J'y consentis, et souvent je lui surpris des larmes, quand je rappelais quelqu'un des coups désastreux qu'avait essuyés ma jeunesse. Mon récit achevé, elle me donna, pour ma peine, un torrent de soupirs ; elle s'écria : « Qu'en vérité tout cela était étrange ! mais bien étrange ! que c'était digne de pitié ; profondément digne de pitié ! — Elle eût voulu ne l'avoir pas entendu ; et cependant elle souhaitait que le ciel eût fait d'elle un pareil homme. » — Elle me remercia, et me dit que, si j'avais un ami qui l'aimât, je n'avais qu'à lui apprendre à raconter mon histoire, et que cela gagnerait son amour. Sur cette ouverture, je parlai : elle m'aima pour les dangers que j'avais courus ; je l'aimai parce qu'elle en avait pitié. Voilà toute la magie dont j'ai usé. — La voilà qui vient. Qu'elle en rende elle-même témoignage."
+   ]
+  },
+  {
+   "stage": "Entrent Desdémona, Jago et des serviteurs."
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Je crois que ce récit gagnerait aussi le cœur de ma fille. Cher Brabantio, prenez aussi bien qu'il se peut cette mauvaise affaire. Avec leurs armes brisées, les hommes se défendent encore mieux qu'avec leurs seules mains."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Je vous en prie, écoutez-la parler : si elle avoue qu'elle a été de moitié dans cet amour, que la ruine tombe sur ma tête si mes reproches tombent sur l'homme. — Approchez, belle madame. Distinguez-vous, dans cette illustre assemblée, celui à qui vous devez le plus d'obéissance ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon noble père, j'aperçois ici un devoir partagé : je tiens à vous par la vie et l'éducation que j'ai reçues de vous. Toutes deux m'enseignent à vous révérer. Vous êtes le seigneur de mon devoir : jusqu'ici je n'ai été que votre fille : mais voilà mon mari ; et autant ma mère vous a montré de dévouement, en vous préférant à son père, autant je déclare que j'en puis et dois témoigner au More, mon seigneur."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Dieu soit avec vous ! J'ai fini. [Au duc] Passons s'il vous plaît, seigneur, aux affaires d'État. J'eusse mieux fait d'adopter un enfant que de lui donner la vie ; More ; approche : je te donne ici de tout mon cœur, ce que (si tu ne l'avais déjà) je voudrais de tout mon cœur te refuser. Grâce à vous, mon trésor, je suis ravi de n'avoir pas d'autres enfants. Ta fuite m'eût appris à les tenir en tyran dans des chaînes de fer. J'ai fini, seigneur."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Laissez-moi parler comme vous, et exprimer un avis qui pourra servir de marche, ou de degré à ces amants pour retrouver votre faveur. Quand on a épuisé les remèdes, et qu'on a éprouvé ce coup fatal que suspendait encore l'espérance, tous les chagrins sont finis. Déplorer un malheur fini et passé, c'est le sûr moyen d'attirer un malheur nouveau. Quand on ne peut sauver un bien que le sort nous ravit, on déjoue les rigueurs du sort, en les supportant avec patience. L'homme qu'on a volé et qui sourit vole lui-même quelque chose au voleur ; mais celui qui s'épuise en regrets inutiles se vole lui-même."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Ainsi laissons le Turc nous enlever Chypre ; nous ne l'aurons pas perdue tant que nous pourrons sourire. Celui-là supporte bien les avis, qui n'a rien à leur demander que les consolations qu'il en recueille ; mais celui qui, pour payer le chagrin, est obligé d'emprunter à la pauvre patience, supporte à la fois et le chagrin et l'avis. Ces maximes qui s'appliquent des deux côtés, pleines de sucre ou de fiel, sont équivoques ; les mots ne sont que des mots ; je n'ai jamais ouï dire que ce fût par l'oreille qu'on eût atteint le cœur brisé. Je vous en conjure humblement, passons aux affaires de l'État."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Le Turc s'avance sur Chypre avec une flotte formidable. Othello, vous connaissez mieux que personne les ressources de la place. Nous y avons, il est vrai, un officier d'une capacité reconnue ; mais l'opinion, maîtresse souveraine des événements, croit, en vous donnant son suffrage, assurer le succès. Il vous faut donc laisser obscurcir l'éclat de votre nouveau bonheur par cette expédition pénible et hasardeuse."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Graves sénateurs, ce tyran de l'homme, l'habitude, a changé pour moi la couche de fer et de cailloux des camps en un lit de duvet. Je ressens cette ardeur vive et naturelle qu'éveillent en moi les pénibles travaux : j'entreprends cette guerre contre les Ottomans, et, m'inclinant avec respect devant vous, je demande un état convenable pour ma femme, le traitement et le rang dus à ma place, en un mot, un sort et une situation qui répondent à sa naissance."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Si cela vous convient, elle habitera chez son père."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Je ne veux pas qu'il en soit ainsi."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ni moi."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ni moi : je ne voudrais pas demeurer dans la maison de mon père, pour exciter en lui mille pensées pénibles en étant toujours sous ses yeux. Généreux duc, prêtez à mes raisons une oreille propice, et que votre suffrage m'accorde un privilége pour venir en aide à mon ignorance."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Que désirez-vous, Desdémona ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que j'aie assez aimé le More pour vivre avec lui, c'est ce que peuvent proclamer dans le monde la violence que j'ai faite aux règles ordinaires, et la façon dont j'ai pris d'assaut la fortune. Mon cœur a été dompté par les rares qualités de mon seigneur. C'est dans l'âme d'Othello que j'ai vu son visage ; et c'est à sa gloire, à ses belliqueuses vertus que j'ai dévoué mon âme et ma destinée. Ainsi, chers seigneurs, si, tandis qu'il part pour la guerre, je reste ici comme un papillon de paix, les honneurs pour lesquels je l'ai aimé me sont ravis, et j'aurai un pesant ennui à supporter durant son absence. Laissez-moi partir avec lui."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Vos voix, seigneurs : je vous en conjure, que sa volonté s'accomplisse librement. Je ne le demande point pour complaire à l'ardeur de mes désirs, ni pour assouvir les premiers transports d'une passion nouvelle par une satisfaction personnelle ; mais pour me montrer bon et propice à ses vœux. Et que le ciel éloigne de vos âmes généreuses la pensée que, parce que je l'aurai près de moi, je négligerai vos grandes et sérieuses affaires ! Non, si les jeux légers de l'amour ailé plongent dans une molle inertie mes facultés de pensée et d'action, si mes plaisirs gâtent mes travaux et leur font tort, que vos ménagères fassent de mon casque un vil poêlon, et que tous les affronts les plus honteux s'élèvent ensemble contre ma renommée !"
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Qu'il en soit comme vous le déciderez entre vous ; qu'elle reste ou qu'elle vous suive. Le danger presse, que votre célérité y réponde. Il faut partir cette nuit."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Cette nuit, seigneur ?"
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Cette nuit."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "De tout mon cœur."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "À neuf heures du matin nous nous retrouverons ici. Othello, laissez un officier auprès de nous ; il vous portera votre commission, ainsi que tout ce qui pourra intéresser votre poste ou vos affaires."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je laisserai mon enseigne, s'il plaît à Votre Seigneurie ; c'est un homme d'honneur et de confiance ; je remets ma femme à sa conduite, ainsi que tout ce que Vos Excellences jugeront à propos de m'adresser."
+   ]
+  },
+  {
+   "speaker": "LE DUC",
+   "lines": [
+    "Qu'il en soit ainsi. — Je vous salue tous. [À Brabantio] Et vous, noble seigneur, s'il est vrai que la vertu ne manque jamais de beauté, votre gendre est bien plus beau qu'il n'est noir."
+   ]
+  },
+  {
+   "speaker": "PREMIER SÉNATEUR",
+   "lines": [
+    "Adieu, brave More. Traitez bien Desdémona."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Veille sur elle, More ; aie l'œil ouvert sur elle ; elle a trompé son père, et pourra te tromper."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ma vie sur sa foi !"
+   ]
+  },
+  {
+   "stage": "Le duc sort avec les sénateurs."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Honnête Jago, il faut que je te laisse ma Desdémona. Donne-lui, je te prie, ta femme pour compagne ; et choisis pour les amener le temps le plus favorable. — Viens, Desdémona, je n'ai à passer avec toi qu'une heure pour l'amour, les affaires et les ordres à donner. Il faut obéir à la nécessité."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Jago ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Que dites-vous, noble cœur ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Devines-tu ce que je médite ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mais, de gagner votre lit et de dormir."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je veux à l'instant me noyer."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oh ! si vous vous noyez, je ne vous aimerai plus après ; et pourquoi, homme insensé ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "C'est folie de vivre quand la vie est un tourment : et quand la mort est notre seul médecin, alors nous avons une ordonnance pour mourir."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ô lâche ! depuis quatre fois sept ans j'ai promené ma vue sur ce monde ; et, depuis que j'ai su discerner un bienfait d'une injure, je n'ai pas encore trouvé d'homme qui sût bien s'aimer lui-même. Plutôt que de dire que je veux me noyer pour l'amour d'une fille, je changerais ma qualité d'homme contre celle de singe."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Que puis-je faire ? Je l'avoue, c'est une honte que d'être épris de la sorte ; mais il n'est pas au pouvoir de la vertu de m'en corriger."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "La vertu ! baliverne : c'est de nous-mêmes qu'il dépend d'être tels ou tels. Notre corps est le jardin, notre volonté le jardinier qui le cultive. Que nous y semions l'ortie ou la laitue, l'hysope ou le thym, des plantes variées ou d'une seule espèce ; que nous le rendions stérile par notre oisiveté, ou que notre industrie le féconde, c'est en nous que réside la puissance de donner au sol ses fruits, et de changer à notre gré. Si la balance de la vie n'avait pas le poids de la raison à opposer au poids des passions, la fougue du sang et la bassesse de nos penchants nous porteraient aux plus absurdes inconséquences ; mais nous avons la raison pour calmer la fureur des sens, émousser l'aiguillon de nos désirs, et dompter nos passions effrénées ; d'où je conclus que ce que vous appelez amour est une bouture ou un rejeton."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Cela ne peut être."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "C'est uniquement un bouillonnement du sang que permet la volonté. Allons, soyez homme. Vous noyer ! Noyez les chats et les petits chiens aveugles. J'ai fait profession d'être votre ami ; et je proteste que je suis attaché à votre mérite par des câbles solides. Jamais je n'aurais pu vous être plus utile qu'à présent. Mettez de l'argent dans votre bourse ; suivez ces guerres ; déguisez votre bonne grâce sous une barbe empruntée. Je le répète, mettez de l'argent dans votre bourse. Il est impossible que la passion de Desdémona pour le More dure longtemps ;… mettez de l'argent dans votre bourse ;… ni la sienne pour elle. Le début en fut violent : vous verrez cela finir par une rupture aussi brusque. — Mettez seulement de l'argent dans votre bourse… Ces Mores sont changeants dans leurs volontés… Remplissez votre bourse d'argent… La nourriture qu'il trouve aujourd'hui aussi délicieuse que les sauterelles, bientôt lui semblera aussi amère que la coloquinte… Elle doit changer, car elle est jeune ; dès qu'elle sera rassasiée des caresses du More, elle verra l'erreur de son choix… Elle doit changer ; elle le doit ; ainsi mettez de l'argent dans votre bourse. Si vous voulez absolument vous damner, faites-le d'une manière plus agréable qu'en vous noyant… Recueillez autant d'argent que vous pouvez. Si le sacrement et un vœu fragile, contracté entre un barbare vagabond et une rusée Vénitienne, ne sont pas plus forts que mon esprit et toute la bande de l'enfer, vous la posséderez : ainsi ramassez de l'argent. La peste soit de la noyade, il est bien question de cela ! Faites-vous pendre s'il le faut, en satisfaisant vos désirs, plutôt que de vous noyer en vous passant d'elle."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Promets-tu de servir fidèlement mes espérances, si je consens à en attendre le succès ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Comptez sur moi. — Allez, amassez de l'argent. — Je vous l'ai dit souvent, et vous le redis encore, je hais le More. Ma cause me tient au cœur ; la vôtre n'est pas moins fondée. Unissons-nous dans notre vengeance contre lui. Si vous pouvez le déshonorer, vous vous procurez un plaisir, et à moi un divertissement. Il y a dans le sein du temps plus d'un événement dont il accouchera. En avant, allez, procurez-vous de l'argent : nous en parlerons plus au long demain. Adieu."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Où nous retrouverons-nous demain matin ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "À mon logement."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je serai avec vous de bonne heure."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Partez, adieu. Entendez-vous, Roderigo ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Quoi ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ne songez plus à vous noyer. Entendez-vous ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "J'ai changé de pensée. Je vais vendre toutes mes terres."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allez, adieu ; remplissez bien votre bourse."
+   ]
+  },
+  {
+   "stage": "Roderigo sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "— C'est ainsi que je fais ma bourse de la dupe qui m'écoute : et ne serait-ce pas profaner l'habileté que j'ai acquise, que d'aller perdre le temps avec un pareil idiot sans plaisir ni profit pour moi ? Je hais le More : et c'est l'opinion commune qu'entre mes draps il a rempli mon office ; j'ignore si c'est vrai : mais pour un simple soupçon de ce genre, j'agirai comme si j'en étais sûr. Il m'estime ; mes desseins n'en auront que plus d'effet sur lui. — Cassio est l'homme qu'il me faut. — Voyons maintenant… Gagner sa place, et donner un plein essor à mon désir. — Double adresse. — Mais comment ? comment ? — Voyons. Au bout de quelque temps tromper l'oreille d'Othello en insinuant que Cassio est trop familier avec sa femme. Cassio a une personne, une fraîcheur, qui prêtent aux soupçons. Il est fait pour rendre les femmes infidèles. Le More est d'un naturel franc et ouvert, prêt à croire les hommes honnêtes dès qu'ils le paraissent : il se laissera conduire par le nez aussi aisément que les ânes. — Je le tiens. — Le voilà conçu… L'enfer et la nuit feront éclore à la lumière ce fruit monstrueux."
+   ]
+  },
+  {
+   "stage": "Il sort."
+  }
+ ]
+}

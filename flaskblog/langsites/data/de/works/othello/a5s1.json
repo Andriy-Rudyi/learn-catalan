@@ -1,0 +1,579 @@
+{
+ "act": 5,
+ "scene": 1,
+ "setting": "Straße.",
+ "blocks": [
+  {
+   "stage": "Jago und Rodrigo treten auf."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Hier steh am Pfeiler, gleich wird Cassio kommen,",
+    "Halt deine Klinge blank und führ sie gut!",
+    "Frisch, sei getrost; ich steh dir nah zur Hand.",
+    "Dies hebt uns oder stürzt uns, daran denke",
+    "Und bleibe fest und standhaft beim Entschluß!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "So steh hier nah, es könnte mir mißlingen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Hier neben dir; sei kühn, nimm deinen Platz ein!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ich bin nicht sehr im Eifer für die Tat,",
+    "Und doch sinds triftige Gründe, die er gab.",
+    "'s geht nur ein Mann drauf. – Komm, mein Schwert! Er stirbt!"
+   ]
+  },
+  {
+   "stage": "Tritt beiseit."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich rieb die junge Quaddel, bis sie brennt;",
+    "Nun macht er Ernst. Jetzt, ob er Cassio mordet,",
+    "Ob Cassio ihn, ob sie sich beide morden –",
+    "Mir ist das gleich gelegen. Lebt Rodrigo,",
+    "So dringt er auf den völligen Ersatz",
+    "Des Gelds und Schmucks, um die ich ihn geprellt",
+    "Für Desdemona;",
+    "Das darf nicht sein. Wenn Cassio übrigbleibt,",
+    "So zeigt sein Leben täglich eine Schönheit,",
+    "Die mich verhäßlicht, und der Mohr auch möchte",
+    "Mich ihm verraten; das wäre sehr bedenklich.",
+    "Nein, nein, er sterbe! – Still, ich hör ihn kommen."
+   ]
+  },
+  {
+   "stage": "Cassio tritt auf."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Es ist sein Gang, er kommt. – So stirb, du Schurk!"
+   ]
+  },
+  {
+   "stage": "Er läuft auf Cassio zu und verwundet ihn."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der Degenstoß war feindlich mir gemeint,",
+    "Doch ist mein Rock stichfester als du glaubst;",
+    "Nun prüf ich deinen!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Weh! Ich bin des Todes!"
+   ]
+  },
+  {
+   "stage": "Sie fechten, Cassio verwundet den Rodrigo, Jago sticht dem Cassio von hinten ins Bein und geht ab."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Gelähmt auf immer! Hülfe! Mörder! Mörder!"
+   ]
+  },
+  {
+   "stage": "Othello zeigt sich oben."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "'s ist Cassios Stimme; Jago hält sein Wort!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "O ich Verruchter!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Horch! Jawohl, so ists."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "O Hülfe! Licht! Ein Wundarzt!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Er ists! O wackrer Jago, brav und treu,",
+    "Der du so edel fühlst des Freundes Schmach!",
+    "Du lehrst mich: – Püppchen, dein Geliebter fiel,",
+    "Und deine Stunde naht, ich komme, Dirne!",
+    "Dein Blick, dein Reiz soll mir im Herzen sterben,",
+    "Dein sündig Bett das Blut der Sünde färben!"
+   ]
+  },
+  {
+   "stage": "Er geht ab. Lodovico und Gratiano treten in einiger Entfernung auf."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Kein Wächter da? Kommt niemand? Hülfe! Mord!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Ein Unglück ganz gewiß, der Schrei war furchtbar."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "O Hülfe!"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Horch!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "O niederträchtiger Bube!"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Zwei-, dreimal hört ich ächzen. Grause Nacht!",
+    "Das kann Verstellung sein; ich halts nicht sicher,",
+    "Dem Schrei zu folgen, eh uns Beistand wird."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Kommt niemand? Dann muß ich zu Tode bluten."
+   ]
+  },
+  {
+   "stage": "Jago kommt mit einem Lichte."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Horch!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Ein Mann hier ohne Wams mit Licht und Degen!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wer da? Was für ein Lärm? Wer rief hier Mord?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Wir wissens nicht."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Habt ihr nicht Schrein gehört?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Hier, hier; um Gottes willen, helft!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Was gibts?"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Das ist Othellos Fähnrich, wie ich glaube."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ganz recht, er ists; ein sehr beherzter Mann."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wer seid Ihr da, der so erbärmlich ruft?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Jago? Von Schurken bin ich schwer verwundet;",
+    "Ach schaff mir Hülfe!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Um Gott! Sagt, Leutnant, welche Schurken tatens?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der eine, denk ich, liegt hier in der Nähe",
+    "Und kann nicht fort."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O die arglistgen Schurken!",
+    "[Zu Lodovico und Gratiano] Wer seid ihr da? Kommt doch heran und helft!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "O helft mir hier!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der war dabei!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O Schurk! O Meuchelmörder!"
+   ]
+  },
+  {
+   "stage": "Jago ersticht den Rodrigo."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Verdammter Jago! Bluthund! Oh, oh, oh!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Im Dunkeln morden! Wo sind die blutigen Diebe?",
+    "Wie still sind diese Straßen! Mord! Mord! Mord!",
+    "Wie mögt ihr sein? Seid gut ihr oder schlimm?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Rühmt uns, wie Ihr uns findet."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Signor Lodovico?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ja, Herr!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Verzeihung; hier liegt Cassio, schwer verwundet",
+    "Von Schurken."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Cassio?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Sag, wie geht dirs, Bruder?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich bin durchs Bein gestochen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Gott verhüt es!",
+    "Bringt Licht, Herrn! Mit dem Hemd will ichs verbinden."
+   ]
+  },
+  {
+   "stage": "Bianca tritt auf."
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Was ist geschehn? Wer war es, der so schrie?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wer wars, der schrie?"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "O liebster Cassio! O mein süßer Cassio!",
+    "O Cassio, Cassio, Cassio!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O du ausbündge Metze! Cassio, wißt Ihr,",
+    "Wer jene waren, die Euch so gelähmt?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nein."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Mich schmerzt. Euch so zu sehn, ich sucht Euch eben."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Leiht mir ein Strumpfband. So. – O eine Sänfte,",
+    "Ihn leise fortzutragen."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Er fällt in Ohnmacht. Cassio, Cassio, Cassio!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ihr Herrn, mir ahnt es, die Verworfne hier",
+    "Sei mit verstrickt in diese Greueltat. –",
+    "Geduld ein wenig, lieber Cassio! – Kommt,",
+    "Ein Licht her – kenn ich den da, oder nicht?",
+    "Ach Gott, ist das mein Freund und werter Landsmann,",
+    "Rodrigo? Nein – und doch! O Gott! Rodrigo!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Rodrigo von Venedig?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Derselbe; kennt Ihr ihn?"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Ja, allerdings."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Signor Gratiano? O Herr, ich bin beschämt;",
+    "Der blutige Fall entschuldige meine Rauheit,",
+    "Die Euch mißkannt."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Es freut mich. Euch zu sehn."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Cassio, wie gehts? – Die Sänfte! He, die Sänfte!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Rodrigo!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ja, ja, er ists. – O schön,",
+    "da kommt die Sänfte. –",
+    "Tragt ihn mit Sorgfalt heim, ihr guten Leute;",
+    "Ich hol Othellos Wundarzt. –",
+    "[Zu Bianca] Ihr da, Jungfer,",
+    "Spart Eure Müh. – Cassio, der hier gelähmt ward,",
+    "Ist sehr mein Freund; was hattet ihr für Streit?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nichts in der Welt, ich kenn ihn nicht einmal."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Zu Bianca] Wie seht Ihr blaß aus? – Tragt ihn aus der Luft! –"
+   ]
+  },
+  {
+   "stage": "Cassio und Rodrigo werden weggetragen."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Bleibt, werte Herrn! – Ihr, Jungfer, seht so blaß aus?",
+    "Bemerkt Ihr, wie verstört ihr Auge starrt? –",
+    "Nun, bebt Ihr gar, erfahren wir wohl mehr! –",
+    "Betrachtet sie, ich bitt Euch, seht sie an;",
+    "Nicht wahr. Ihr Herrn? Ihr schlecht Gewissen spricht,",
+    "Wenn auch die Zungen gar nicht reden könnten."
+   ]
+  },
+  {
+   "stage": "Emilia tritt auf."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Was ist geschehn? Ach, Mann, was ist geschehn?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Cassio ward hier im Dunkeln angefallen,",
+    "Rodrigo wars und andre, die entflohn,",
+    "Er ist halb umgebracht; Rodrigo starb."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ach Gott, der arme Herr! Ach, guter Cassio!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Das ist der Unzucht Strafe. – Hör, Emilia,",
+    "Frag doch den Cassio, wo er nachts gespeist.",
+    "[Zu Bianca] Was? Zittert Ihr davor?"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Er aß bei mir. Doch davor zittr ich nicht."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ha, tat er das? Kommt, sag ich, folgt mir nach!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Pfui, schlechtes Weib!"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Ich bin kein schlechtes Weib; ich bin so ehrlich",
+    "Als Ihr, die so mich schimpft."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Als ich? O pfui!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Kommt, Herrn, zu sehn, wie Cassio wird verbunden. –",
+    "Ihr, Jungfer, geht, Euch zeigt mans bald noch anders. –",
+    "Emilia, lauf zur Zitadell und melde",
+    "Dem Herrn und seiner Frau, was hier geschah. –",
+    "Ich bitte, geht voran!",
+    "[Für sich] Dies ist die Nacht,",
+    "Die mich vernichtet oder glücklich macht."
+   ]
+  },
+  {
+   "stage": "Sie gehn ab."
+  }
+ ]
+}
