@@ -1074,4 +1074,6 @@ MESSAGES = {
     'Завантажити PDF': 'Télécharger le PDF',
     'Книга PDF для друку': 'Livre PDF à imprimer',
     '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Vous pouvez l’imprimer et le distribuer pour apprendre et en classe, mais pas le vendre.',
+    'Для друку: пояснення, вправи й відповіді': 'Pour imprimer : explications, exercices et réponses',
+    'Окремий рівень': 'Un niveau',
 }

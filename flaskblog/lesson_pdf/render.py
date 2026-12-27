@@ -1,17 +1,21 @@
 """Lessons as PDF, laid out like a grammar workbook: the explanation on a
 left page, the exercises on the right one, the answers apart.
 
+The look is the site's: Inter, ink and greys instead of frames, hairlines,
+rounded grey cards, one accent colour, room around everything.
+
 Pure Python (ReportLab), so that neither Render nor the laptop needs system
 libraries. Takes lessons in one neutral shape (source.py builds it from a
 Catalan grammar unit or a section's lesson):
 
-    {'number', 'title', 'level', 'subtitle', 'lang' (of the examples),
+    {'number', 'title', 'level', 'subtitle',
      'blocks': [(kind, value)], 'exercises': [{instruction, items, numbered}]}
 
 with blocks ('html', str) (a Catalan unit's explanation), ('paragraphs',
 [str]), ('heading', str), ('text', [str]) (a passage in the language learnt),
-('lines', [(speaker, words)]), ('table', {head, rows}), ('examples',
-[(original, translation)]) and ('mistakes', [(wrong, right, why)]).
+('lines', [(speaker, words)]), ('table', {head, rows}), ('examples_heading',
+None), ('examples', [(original, translation)]) and ('mistakes', [(wrong,
+right, why)]).
 """
 
 import io
@@ -22,7 +26,7 @@ from xml.sax.saxutils import escape
 
 import lxml.html
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
+from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -34,69 +38,80 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, DocIf, Flowable,
 from reportlab.platypus.tableofcontents import TableOfContents
 
 _FONTS = os.path.join(os.path.dirname(__file__), 'fonts')
-BRAND = colors.HexColor('#2f80d1')
-SOFT = colors.HexColor('#eaf2fb')
-LINE = colors.HexColor('#c7d3df')
-MUTED = colors.HexColor('#5f6f80')
+
+INK = colors.HexColor('#1d1d1f')
+SECONDARY = colors.HexColor('#6e6e73')
+TERTIARY = colors.HexColor('#a1a1a6')
+HAIRLINE = colors.HexColor('#e5e5ea')
+FILL = colors.HexColor('#f5f5f7')
+ACCENT = colors.HexColor('#2f7fe0')
+GREEN = '#1f9d55'
+RED = '#e5484d'
+
+PAGE_WIDTH, PAGE_HEIGHT = A4
+MARGIN = 22 * mm
 
 _registered = []
 
 
 def _fonts():
-    """Noto Sans for the text; DejaVu Sans for the few signs Noto lacks
-    (arrows, ≠, ✗), put in by markup()."""
+    """Inter (the site's font) for the text; DejaVu Sans for the rare
+    signs Inter lacks, put in by markup()."""
     if not _registered:
-        for name, file in (('Noto', 'NotoSans-Regular'), ('Noto-Bold', 'NotoSans-Bold'),
-                           ('Noto-Italic', 'NotoSans-Italic'), ('Noto-BoldItalic', 'NotoSans-BoldItalic'),
-                           ('DejaVu', 'DejaVuSans')):
+        for name, file in (('Inter', 'Inter-Regular'), ('Inter-SemiBold', 'Inter-SemiBold'),
+                           ('Inter-Bold', 'Inter-Bold'), ('Inter-Italic', 'Inter-Italic'),
+                           ('Inter-BoldItalic', 'Inter-BoldItalic'), ('DejaVu', 'DejaVuSans')):
             pdfmetrics.registerFont(TTFont(name, os.path.join(_FONTS, file + '.ttf')))
-        pdfmetrics.registerFontFamily('Noto', normal='Noto', bold='Noto-Bold', italic='Noto-Italic',
-                                      boldItalic='Noto-BoldItalic')
-        noto = set(TTFontFile(os.path.join(_FONTS, 'NotoSans-Regular.ttf')).charToGlyph)
-        _registered.append(noto)
+        pdfmetrics.registerFontFamily('Inter', normal='Inter', bold='Inter-SemiBold', italic='Inter-Italic',
+                                      boldItalic='Inter-BoldItalic')
+        _registered.append(set(TTFontFile(os.path.join(_FONTS, 'Inter-Regular.ttf')).charToGlyph))
     return _registered[0]
 
 
 def markup(text):
-    """*text* for a Paragraph: escaped, the signs Noto lacks in DejaVu."""
-    noto = _fonts()
+    """*text* for a Paragraph: escaped, the signs Inter lacks in DejaVu."""
+    inter = _fonts()
     out = []
     for char in escape(str(text or '')):
-        if ord(char) > 127 and ord(char) not in noto:
+        if ord(char) > 127 and ord(char) not in inter:
             out.append('<font name="DejaVu">{}</font>'.format(char))
         else:
             out.append(char)
     return ''.join(out)
 
 
+def _grey(text, color='#a1a1a6'):
+    return '<font color="{}">{}</font>'.format(color, text)
+
+
 def _styles():
     _fonts()
-    base = ParagraphStyle('base', fontName='Noto', fontSize=10.5, leading=14.5, spaceAfter=5)
+    base = ParagraphStyle('base', fontName='Inter', fontSize=10.5, leading=16, spaceAfter=7, textColor=INK)
     return {
         'base': base,
-        'small': ParagraphStyle('small', parent=base, fontSize=9, leading=12, textColor=MUTED),
-        'cell': ParagraphStyle('cell', parent=base, fontSize=9.5, leading=12.5, spaceAfter=0),
-        'cell_head': ParagraphStyle('cell_head', parent=base, fontName='Noto-Bold', fontSize=9.5, leading=12.5,
-                                    spaceAfter=0),
-        'muted_cell': ParagraphStyle('muted_cell', parent=base, fontSize=9.5, leading=12.5, spaceAfter=0,
-                                     textColor=MUTED),
-        'heading': ParagraphStyle('heading', parent=base, fontName='Noto-Bold', fontSize=12.5, leading=16,
-                                  spaceBefore=8, spaceAfter=5, textColor=BRAND, keepWithNext=1),
-        'title': ParagraphStyle('title', parent=base, fontName='Noto-Bold', fontSize=17, leading=21,
-                                spaceAfter=0),
-        'subtitle': ParagraphStyle('subtitle', parent=base, fontSize=9.5, leading=12, textColor=MUTED,
+        'small': ParagraphStyle('small', parent=base, fontSize=9, leading=13.5, textColor=SECONDARY),
+        'cell': ParagraphStyle('cell', parent=base, fontSize=9.5, leading=13.5, spaceAfter=0),
+        'cell_head': ParagraphStyle('cell_head', parent=base, fontName='Inter-SemiBold', fontSize=8.5,
+                                    leading=12, spaceAfter=0, textColor=SECONDARY),
+        'muted_cell': ParagraphStyle('muted_cell', parent=base, fontSize=9.5, leading=13.5, spaceAfter=0,
+                                     textColor=SECONDARY),
+        'heading': ParagraphStyle('heading', parent=base, fontName='Inter-SemiBold', fontSize=13, leading=18,
+                                  spaceBefore=12, spaceAfter=6, keepWithNext=1),
+        'eyebrow': ParagraphStyle('eyebrow', parent=base, fontName='Inter-SemiBold', fontSize=8.5, leading=12,
+                                  spaceAfter=6, textColor=ACCENT),
+        'title': ParagraphStyle('title', parent=base, fontName='Inter-Bold', fontSize=24, leading=29,
+                                spaceAfter=4),
+        'subtitle': ParagraphStyle('subtitle', parent=base, fontSize=11, leading=15, textColor=SECONDARY,
                                    spaceAfter=0),
-        'number': ParagraphStyle('number', parent=base, fontName='Noto-Bold', fontSize=22, leading=24,
-                                 textColor=colors.white, alignment=TA_CENTER, spaceAfter=0),
-        'instruction': ParagraphStyle('instruction', parent=base, fontName='Noto-Bold', spaceBefore=6,
-                                      keepWithNext=1),
-        'item': ParagraphStyle('item', parent=base, spaceAfter=7, leading=17),
-        'answer': ParagraphStyle('answer', parent=base, fontSize=9.5, leading=13, spaceAfter=3),
-        'text': ParagraphStyle('text', parent=base, fontName='Noto-Italic'),
-        'cover_title': ParagraphStyle('cover_title', parent=base, fontName='Noto-Bold', fontSize=30, leading=36,
-                                      alignment=TA_LEFT, textColor=BRAND),
-        'cover_sub': ParagraphStyle('cover_sub', parent=base, fontSize=14, leading=19, textColor=MUTED),
-        'toc': ParagraphStyle('toc', parent=base, fontSize=10, leading=13, spaceAfter=1),
+        'instruction': ParagraphStyle('instruction', parent=base, fontName='Inter-SemiBold', spaceBefore=10,
+                                      spaceAfter=8, keepWithNext=1),
+        'item': ParagraphStyle('item', parent=base, spaceAfter=0, leading=17),
+        'item_number': ParagraphStyle('item_number', parent=base, spaceAfter=0, leading=17, textColor=TERTIARY,
+                                      alignment=TA_RIGHT),
+        'answer': ParagraphStyle('answer', parent=base, fontSize=9.5, leading=14.5, spaceAfter=4),
+        'text': ParagraphStyle('text', parent=base, spaceAfter=4),
+        'list_item': ParagraphStyle('list_item', parent=base, spaceAfter=3),
+        'toc': ParagraphStyle('toc', parent=base, fontSize=10, leading=14, spaceAfter=0),
     }
 
 
@@ -117,7 +132,7 @@ def _inline(element):
     return re.sub(r'\s+', ' ', ''.join(parts)).strip()
 
 
-def _html_table(element, styles):
+def _html_table(element, styles, width):
     rows = []
     head = 0
     for row in element.iter('tr'):
@@ -126,38 +141,44 @@ def _html_table(element, styles):
             continue
         if all(cell.tag == 'th' for cell in cells) and not rows:
             head = 1
-        rows.append([Paragraph(_inline(cell), styles['cell_head'] if cell.tag == 'th' else styles['cell'])
+        rows.append([Paragraph(_inline(cell), styles['cell_head'] if head and not rows else styles['cell'])
                      for cell in cells])
-    return _table(rows, head)
+    return _table(rows, head, width)
 
 
-def _html_blocks(html, styles):
+def _html_blocks(html, styles, width):
     out = []
-    fragments = lxml.html.fragments_fromstring(html or '')
     loose = []
-    for fragment in fragments:
+    for fragment in lxml.html.fragments_fromstring(html or ''):
         if isinstance(fragment, str):
             loose.append(markup(fragment))
             continue
-        out.extend(_html_element(fragment, styles))
+        out.extend(_html_element(fragment, styles, width))
     if ''.join(loose).strip():
         out.insert(0, Paragraph(' '.join(loose), styles['base']))
     return out
 
 
-def _html_element(element, styles):
+def _bullets(paragraphs):
+    items = [ListItem(paragraph, leftIndent=14, bulletColor=TERTIARY) for paragraph in paragraphs]
+    return ListFlowable(items, bulletType='bullet', start='•', leftIndent=14, bulletFontName='Inter',
+                        bulletFontSize=9, bulletColor=TERTIARY)
+
+
+def _html_element(element, styles, width):
     tag = element.tag
     if tag == 'p':
         style = styles['small'] if 'small' in (element.get('class') or '') else styles['base']
         text = _inline(element)
         return [Paragraph(text, style)] if text else []
     if tag in ('ul', 'ol'):
-        items = [ListItem(Paragraph(_inline(li), styles['base']), leftIndent=12)
-                 for li in element if li.tag == 'li']
-        return [ListFlowable(items, bulletType='bullet' if tag == 'ul' else '1', start='•' if tag == 'ul' else 1,
-                             leftIndent=12, bulletFontName='Noto', bulletFontSize=9)]
+        paragraphs = [Paragraph(_inline(li), styles['list_item']) for li in element if li.tag == 'li']
+        if tag == 'ul':
+            return [_bullets(paragraphs), Spacer(1, 6)]
+        return [ListFlowable([ListItem(p, leftIndent=16) for p in paragraphs], bulletType='1', leftIndent=16,
+                             bulletFontName='Inter', bulletFontSize=9.5, bulletColor=SECONDARY), Spacer(1, 6)]
     if tag == 'table':
-        return [_html_table(element, styles), Spacer(1, 6)]
+        return [_html_table(element, styles, width), Spacer(1, 10)]
     if tag in ('h2', 'h3', 'h4'):
         return [Paragraph(_inline(element), styles['heading'])]
     if tag in ('div', 'section', 'thead', 'tbody'):
@@ -165,7 +186,7 @@ def _html_element(element, styles):
         if (element.text or '').strip():
             out.append(Paragraph(markup(element.text), styles['base']))
         for child in element:
-            out.extend(_html_element(child, styles))
+            out.extend(_html_element(child, styles, width))
         return out
     text = _inline(element)
     return [Paragraph(text, styles['base'])] if text else []
@@ -173,25 +194,40 @@ def _html_element(element, styles):
 
 # -- the parts of a lesson ------------------------------------------------------------------------
 
-def _table(rows, head=0, widths=None):
-    table = Table(rows, colWidths=widths, hAlign='LEFT', repeatRows=head)
-    style = [('GRID', (0, 0), (-1, -1), 0.4, LINE),
-             ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-             ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4),
-             ('TOPPADDING', (0, 0), (-1, -1), 2.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]
+def _table(rows, head, width):
+    """A table with no frame: a grey header, hairlines between the rows."""
+    if not rows:
+        return Spacer(1, 0)
+    table = Table(rows, hAlign='LEFT', repeatRows=head)
+    style = [('VALIGN', (0, 0), (-1, -1), 'TOP'),
+             ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
+             ('TOPPADDING', (0, 0), (-1, -1), 5), ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+             ('LINEBELOW', (0, head), (-1, -2), 0.5, HAIRLINE)]
     if head:
-        style.append(('BACKGROUND', (0, 0), (-1, head - 1), SOFT))
+        style += [('BACKGROUND', (0, 0), (-1, head - 1), FILL), ('ROUNDEDCORNERS', [6, 6, 0, 0])]
     table.setStyle(TableStyle(style))
     return table
 
 
-def _data_table(data, styles):
+def _data_table(data, styles, width):
     rows = []
     if data.get('head'):
         rows.append([Paragraph(markup(cell), styles['cell_head']) for cell in data['head']])
     for row in data.get('rows') or ():
         rows.append([Paragraph(markup(cell), styles['cell']) for cell in row])
-    return [_table(rows, 1 if data.get('head') else 0), Spacer(1, 6)] if rows else []
+    return [_table(rows, 1 if data.get('head') else 0, width), Spacer(1, 10)] if rows else []
+
+
+def _card(rows, widths, extra=()):
+    """Rows on a rounded grey card."""
+    table = Table(rows, colWidths=widths, hAlign='LEFT')
+    table.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), FILL), ('ROUNDEDCORNERS', [8, 8, 8, 8]),
+                               ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                               ('LEFTPADDING', (0, 0), (-1, -1), 10), ('RIGHTPADDING', (0, 0), (-1, -1), 10),
+                               ('TOPPADDING', (0, 0), (-1, -1), 5), ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
+                               ('TOPPADDING', (0, 0), (-1, 0), 9), ('BOTTOMPADDING', (0, -1), (-1, -1), 9),
+                               ('LINEBELOW', (0, 0), (-1, -2), 0.5, colors.white)] + list(extra)))
+    return table
 
 
 def _examples(examples, styles, width):
@@ -199,84 +235,124 @@ def _examples(examples, styles, width):
              Paragraph(markup(translation), styles['muted_cell'])] for original, translation in examples]
     if not rows:
         return []
-    table = Table(rows, colWidths=[width * 0.52, width * 0.48], hAlign='LEFT')
-    table.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'),
-                               ('LINEBELOW', (0, 0), (-1, -1), 0.3, LINE),
-                               ('LEFTPADDING', (0, 0), (-1, -1), 3), ('TOPPADDING', (0, 0), (-1, -1), 3),
-                               ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]))
-    return [table, Spacer(1, 6)]
+    return [_card(rows, [width * 0.5, width * 0.5]), Spacer(1, 10)]
+
+
+def _passage(paragraphs, styles, width):
+    """A passage in the language learnt: set off by a line in the accent."""
+    if not paragraphs:
+        return []
+    table = Table([[paragraphs]], colWidths=[width], hAlign='LEFT')
+    table.setStyle(TableStyle([('LINEBEFORE', (0, 0), (0, 0), 2, ACCENT),
+                               ('LEFTPADDING', (0, 0), (-1, -1), 12), ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+                               ('TOPPADDING', (0, 0), (-1, -1), 2), ('BOTTOMPADDING', (0, 0), (-1, -1), 0)]))
+    return [table, Spacer(1, 10)]
+
+
+def _mistakes(value, labels, styles, width):
+    out = [Paragraph(markup(labels['mistakes']), styles['heading'])]
+    rows = []
+    for wrong, right, why in value:
+        cell = [Paragraph('<font color="{}">✕</font>&nbsp;&nbsp;<strike>{}</strike>&nbsp;&nbsp;&nbsp;&nbsp;'
+                          '<font color="{}">✓</font>&nbsp;&nbsp;<b>{}</b>'
+                          .format(RED, markup(wrong), GREEN, markup(right)), styles['cell'])]
+        if why:
+            cell.append(Paragraph(markup(why), styles['muted_cell']))
+        rows.append([cell])
+    out += [_card(rows, [width]), Spacer(1, 10)]
+    return out
 
 
 def _blocks(lesson, labels, styles, width):
     out = []
     for kind, value in lesson.get('blocks') or ():
         if kind == 'html':
-            out.extend(_html_blocks(value, styles))
+            out.extend(_html_blocks(value, styles, width))
         elif kind == 'paragraphs':
             out.extend(Paragraph(markup(text), styles['base']) for text in value if text)
         elif kind == 'heading':
             out.append(Paragraph(markup(value), styles['heading']))
         elif kind == 'text':
-            out.extend(Paragraph(markup(text), styles['text']) for text in value if text)
+            out.extend(_passage([Paragraph(markup(text), styles['text']) for text in value if text], styles, width))
         elif kind == 'lines':
-            out.extend(Paragraph(('<b>{}:</b> '.format(markup(speaker)) if speaker else '') + markup(words),
-                                 styles['text']) for speaker, words in value)
+            out.extend(_passage([Paragraph(('<b>{}</b>&nbsp;&nbsp;'.format(markup(speaker)) if speaker else '')
+                                           + markup(words), styles['text']) for speaker, words in value],
+                                styles, width))
         elif kind == 'table':
-            out.extend(_data_table(value, styles))
+            out.extend(_data_table(value, styles, width))
         elif kind == 'examples':
             out.extend(_examples(value, styles, width))
         elif kind == 'examples_heading':
             out.append(Paragraph(markup(labels['examples']), styles['heading']))
         elif kind == 'mistakes':
-            out.append(Paragraph(markup(labels['mistakes']), styles['heading']))
-            for wrong, right, why in value:
-                out.append(Paragraph('<font name="DejaVu" color="#c0392b">✗</font> <strike>{}</strike> '
-                                     '<font name="DejaVu" color="#2a7f62">✓</font> <b>{}</b>'
-                                     .format(markup(wrong), markup(right)), styles['base']))
-                if why:
-                    out.append(Paragraph(markup(why), styles['small']))
+            out.extend(_mistakes(value, labels, styles, width))
     return out
 
 
+class _Rule(Flowable):
+    """A line to write on."""
+
+    def __init__(self, width, space=14):
+        super().__init__()
+        self.width, self.space = width, space
+
+    def wrap(self, *args):
+        return self.width, self.space + 1
+
+    def draw(self):
+        self.canv.setStrokeColor(colors.HexColor('#d2d2d7'))
+        self.canv.setLineWidth(0.6)
+        self.canv.line(0, 0.5, self.width, 0.5)
+
+
 _BLANK = re.compile(r'_{3,}|…{2,}|\.{4,}')
+_GAP = '<font color="#c7c7cc">' + '_' * 14 + '</font>'
 
 
-def _exercises(lesson, labels, styles):
+def _exercises(lesson, labels, styles, width):
     out = []
     number = lesson['number']
     for index, block in enumerate(lesson.get('exercises') or (), 1):
-        head = Paragraph('{}.{}&nbsp;&nbsp;{}'.format(number, index, markup(block.get('instruction'))),
-                         styles['instruction'])
-        items = []
+        head = Paragraph('<font color="#2f7fe0">{}.{}</font>&nbsp;&nbsp;&nbsp;{}'
+                         .format(number, index, markup(block.get('instruction'))), styles['instruction'])
+        rows = []
         for item_index, item in enumerate(block.get('items') or (), 1):
             question = markup(item.get('q'))
+            cell = []
             if _BLANK.search(question):
-                question = _BLANK.sub('_' * 16, question)
-                tail = ''
+                cell.append(Paragraph(_BLANK.sub(_GAP, question), styles['item']))
             else:
-                tail = '<br/>' + '_' * 52
-            prefix = '' if block.get('numbered') else '<b>{}</b>&nbsp;&nbsp;'.format(item_index)
-            items.append(Paragraph(prefix + question + tail, styles['item']))
-        if items:
-            out.append(KeepTogether([head] + items[:2]))
-            out.extend(items[2:])
-            out.append(Spacer(1, 4))
+                cell += [Paragraph(question, styles['item']), _Rule(width - 12 * mm, space=18)]
+            label = '' if block.get('numbered') else str(item_index)
+            rows.append([Paragraph(label, styles['item_number']), cell])
+        if rows:
+            table = Table(rows, colWidths=[8 * mm, width - 8 * mm], hAlign='LEFT')
+            table.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                                       ('LEFTPADDING', (0, 0), (0, -1), 0), ('RIGHTPADDING', (0, 0), (0, -1), 8),
+                                       ('LEFTPADDING', (1, 0), (1, -1), 0),
+                                       ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 6)]))
+            out.append(KeepTogether([head, table]) if len(rows) <= 4 else head)
+            if len(rows) > 4:
+                out.append(table)
+            out.append(Spacer(1, 6))
     return out
 
 
 def _answers(lesson, styles):
     out = []
     for index, block in enumerate(lesson.get('exercises') or (), 1):
-        pairs = ['<b>{}</b>&nbsp;{}'.format(item_index, markup(item.get('a')))
+        pairs = ['{}&nbsp;{}'.format(_grey(item_index), markup(item.get('a')))
                  for item_index, item in enumerate(block.get('items') or (), 1)]
         if pairs:
-            out.append(Paragraph('<b>{}.{}</b>&nbsp;&nbsp;&nbsp;'.format(lesson['number'], index)
-                                 + '&nbsp;&nbsp;&nbsp; '.join(pairs), styles['answer']))
+            out.append(Paragraph('<font name="Inter-SemiBold" color="#2f7fe0">{}.{}</font>&nbsp;&nbsp;&nbsp;'
+                                 .format(lesson['number'], index) + '&nbsp;&nbsp;&nbsp;&nbsp; '.join(pairs),
+                                 styles['answer']))
     return out
 
 
 class _Mark(Flowable):
-    """Sets what the running head and the contents say from here on."""
+    """Sets what the running head says from here on, and what the contents
+    list: toc = (level, text)."""
 
     def __init__(self, head, toc=None):
         super().__init__()
@@ -290,93 +366,155 @@ class _Mark(Flowable):
         self.canv._lesson_head = self.head
 
 
-def _unit_header(lesson, labels, styles, width):
-    number = Paragraph(str(lesson['number']), styles['number'])
-    title = [Paragraph(markup(lesson['title']), styles['title'])]
-    sub = '&nbsp;&nbsp;&nbsp;'.join(markup(part) for part in (lesson.get('level'), lesson.get('subtitle')) if part)
-    if sub:
-        title.append(Paragraph(sub, styles['subtitle']))
-    table = Table([[number, title]], colWidths=[16 * mm, width - 16 * mm], hAlign='LEFT')
-    table.setStyle(TableStyle([('BACKGROUND', (0, 0), (0, 0), BRAND),
-                               ('VALIGN', (0, 0), (0, 0), 'MIDDLE'), ('VALIGN', (1, 0), (1, 0), 'MIDDLE'),
-                               ('LEFTPADDING', (1, 0), (1, 0), 8),
-                               ('TOPPADDING', (0, 0), (-1, -1), 5), ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
-                               ('LINEBELOW', (0, 0), (-1, 0), 1.2, BRAND)]))
-    return [table, Spacer(1, 8)]
+def _eyebrow(*parts):
+    return '&nbsp;&nbsp;&nbsp;'.join(markup(str(part)).upper() for part in parts if part)
+
+
+def _unit_header(lesson, labels, styles):
+    return [Paragraph(_eyebrow('{} {}'.format(labels['unit'], lesson['number']), lesson.get('level')),
+                      styles['eyebrow']),
+            Paragraph(markup(lesson['title']), styles['title']),
+            Paragraph(markup(lesson.get('subtitle')), styles['subtitle']) if lesson.get('subtitle') else Spacer(1, 0),
+            Spacer(1, 9 * mm)]
 
 
 def _exercise_header(lesson, labels, styles):
-    return [Paragraph('{} {}'.format(markup(labels['exercises']), lesson['number']), styles['heading'])]
+    return [Paragraph(_eyebrow('{} {}'.format(labels['unit'], lesson['number']), lesson.get('level')),
+                      styles['eyebrow']),
+            Paragraph(markup(labels['exercises']), styles['title']),
+            Paragraph(markup(lesson['title']), styles['subtitle']),
+            Spacer(1, 6 * mm)]
 
 
 def _lesson_story(lesson, labels, styles, width, book):
-    head = '{} {}: {}'.format(labels['unit'], lesson['number'], lesson['title'])
-    story = [_Mark(head, toc=('{}. {}'.format(lesson['number'], lesson['title']) if book else None))]
-    story += _unit_header(lesson, labels, styles, width)
+    toc = None
+    if book:
+        # The level after the title, in grey (_Contents puts the number in a column of its own).
+        level = '&nbsp;&nbsp;&nbsp;' + _grey(markup(lesson['level'])) if lesson.get('level') else ''
+        toc = (0, '{}\t{}{}'.format(lesson['number'], markup(lesson['title']), level))
+    story = [_Mark('{} {}'.format(labels['unit'], lesson['number']), toc=toc)]
+    story += _unit_header(lesson, labels, styles)
     story += _blocks(lesson, labels, styles, width)
     if lesson.get('exercises'):
         story.append(PageBreak())
-        story.append(_Mark('{} {}: {}'.format(labels['exercises'], lesson['number'], lesson['title'])))
+        story.append(_Mark('{} {}'.format(labels['exercises'], lesson['number'])))
         story += _exercise_header(lesson, labels, styles)
-        story += _exercises(lesson, labels, styles)
+        story += _exercises(lesson, labels, styles, width)
     return story
 
 
 class _Doc(BaseDocTemplate):
 
-    def __init__(self, buffer, labels, cover=False, **kwargs):
-        super().__init__(buffer, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=20 * mm,
-                         bottomMargin=20 * mm, **kwargs)
+    def __init__(self, buffer, labels, cover=None, **kwargs):
+        super().__init__(buffer, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=26 * mm,
+                         bottomMargin=24 * mm, **kwargs)
         self.labels = labels
-        frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id='body')
+        self.cover = cover
+        frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id='body',
+                      leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         page = PageTemplate('page', [frame], onPageEnd=self._decorate)
-        self.addPageTemplates([PageTemplate('cover', [frame]), page] if cover else [page])
+        if cover:
+            self.addPageTemplates([PageTemplate('cover', [frame], onPage=self._draw_cover), page])
+        else:
+            self.addPageTemplates([page])
 
     def afterFlowable(self, flowable):
         if isinstance(flowable, _Mark) and flowable.toc:
-            self.notify('TOCEntry', (0, markup(flowable.toc), self.page))
+            level, text = flowable.toc
+            self.notify('TOCEntry', (level, text, self.page))
+
+    def _draw_cover(self, canvas, doc):
+        """A quiet cover: the site's name, the title low on the page with a
+        short accent line above it, what is inside, the terms at the foot."""
+        title, subtitle, chips = self.cover
+        canvas.saveState()
+        canvas.setFillColor(INK)
+        canvas.setFont('Inter-SemiBold', 11)
+        canvas.drawString(MARGIN, PAGE_HEIGHT - 26 * mm, self.labels.get('site', ''))
+        top = PAGE_HEIGHT * 0.42
+        canvas.setFillColor(ACCENT)
+        canvas.roundRect(MARGIN, top + 18 * mm, 16 * mm, 1.6 * mm, 0.8 * mm, stroke=0, fill=1)
+        styles = _styles()
+        title_style = ParagraphStyle('cover_title', parent=styles['title'], fontSize=38, leading=44)
+        paragraph = Paragraph(markup(title), title_style)
+        _w, height = paragraph.wrap(PAGE_WIDTH - 2 * MARGIN, 80 * mm)
+        paragraph.drawOn(canvas, MARGIN, top + 10 * mm - height)
+        sub = Paragraph(markup(subtitle), ParagraphStyle('cover_sub', parent=styles['subtitle'], fontSize=14,
+                                                         leading=19))
+        _w, sub_height = sub.wrap(PAGE_WIDTH - 2 * MARGIN, 40 * mm)
+        sub.drawOn(canvas, MARGIN, top + 4 * mm - height - sub_height)
+        x = MARGIN
+        y = top - height - sub_height - 8 * mm
+        canvas.setFont('Inter-SemiBold', 9)
+        for chip in chips:
+            text_width = pdfmetrics.stringWidth(chip, 'Inter-SemiBold', 9)
+            canvas.setFillColor(FILL)
+            canvas.roundRect(x, y - 2.2 * mm, text_width + 7 * mm, 7 * mm, 3.5 * mm, stroke=0, fill=1)
+            canvas.setFillColor(INK)
+            canvas.drawString(x + 3.5 * mm, y, chip)
+            x += text_width + 9 * mm
+        canvas.setFont('Inter', 7.5)
+        canvas.setFillColor(TERTIARY)
+        canvas.drawString(MARGIN, 16 * mm, self.labels['footer'])
+        canvas.restoreState()
 
     def _decorate(self, canvas, doc):
-        """The running head and the page number, on the outer side of the
-        page; the site and the terms of use at the foot."""
+        """The running head and the page number on the outer side of the
+        page, the terms of use at the foot; small and grey."""
         canvas.saveState()
-        width, height = A4
         left_page = doc.page % 2 == 0
-        canvas.setFont('Noto', 8)
-        canvas.setFillColor(MUTED)
         head = getattr(canvas, '_lesson_head', '')
+        canvas.setFont('Inter', 7.5)
+        canvas.setFillColor(TERTIARY)
         if head:
-            text = head if len(head) < 95 else head[:92] + '…'
+            text = head if len(head) < 90 else head[:87] + '…'
             if left_page:
-                canvas.drawString(self.leftMargin, height - 12 * mm, text)
+                canvas.drawString(MARGIN, PAGE_HEIGHT - 14 * mm, text)
             else:
-                canvas.drawRightString(width - self.rightMargin, height - 12 * mm, text)
-            canvas.setStrokeColor(LINE)
-            canvas.setLineWidth(0.4)
-            canvas.line(self.leftMargin, height - 13.5 * mm, width - self.rightMargin, height - 13.5 * mm)
-        canvas.setFont('Noto-Bold', 9)
-        canvas.setFillColor(BRAND)
+                canvas.drawRightString(PAGE_WIDTH - MARGIN, PAGE_HEIGHT - 14 * mm, text)
+        canvas.setFont('Inter-SemiBold', 8.5)
+        canvas.setFillColor(SECONDARY)
         if left_page:
-            canvas.drawString(self.leftMargin, 11 * mm, str(doc.page))
+            canvas.drawString(MARGIN, 12 * mm, str(doc.page))
         else:
-            canvas.drawRightString(width - self.rightMargin, 11 * mm, str(doc.page))
-        canvas.setFont('Noto', 7)
-        canvas.setFillColor(MUTED)
-        canvas.drawCentredString(width / 2, 11 * mm, self.labels['footer'])
+            canvas.drawRightString(PAGE_WIDTH - MARGIN, 12 * mm, str(doc.page))
+        canvas.setFont('Inter', 6.5)
+        canvas.setFillColor(TERTIARY)
+        canvas.drawCentredString(PAGE_WIDTH / 2, 12 * mm, self.labels['footer'])
         canvas.restoreState()
 
 
-def _build(doc, story, multi):
-    if multi:
-        doc.multiBuild(story)
-    else:
-        doc.build(story)
+class _Contents(TableOfContents):
+    """The contents as three columns: the number (right-aligned, as the
+    digits differ in width), the title with its level, the page."""
+
+    def wrap(self, availWidth, availHeight):
+        styles = _styles()
+        number_style = ParagraphStyle('toc_number', parent=styles['toc'], textColor=TERTIARY, alignment=TA_RIGHT)
+        page_style = ParagraphStyle('toc_page', parent=styles['toc'], alignment=TA_RIGHT)
+        rows = []
+        for _level, text, page, _key in self._lastEntries or [(0, '\t', 0, None)]:
+            number, _tab, title = text.partition('\t')
+            rows.append([Paragraph(number, number_style), Paragraph(title, styles['toc']),
+                         Paragraph(str(page) if page else '', page_style)])
+        self._table = Table(rows, colWidths=(9 * mm, availWidth - 23 * mm, 14 * mm), hAlign='LEFT')
+        self._table.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                                         ('LEFTPADDING', (0, 0), (0, -1), 0), ('RIGHTPADDING', (0, 0), (0, -1), 10),
+                                         ('LEFTPADDING', (1, 0), (1, -1), 0), ('RIGHTPADDING', (-1, 0), (-1, -1), 0),
+                                         ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+                                         ('LINEBELOW', (0, 0), (-1, -2), 0.5, HAIRLINE)]))
+        self.width, self.height = self._table.wrapOn(self.canv, availWidth, availHeight)
+        return self.width, self.height
 
 
 def _labels(labels):
     out = dict(labels)
     out.setdefault('footer', '© {} {}'.format(date.today().year, labels.get('site', '')))
     return out
+
+
+def _answers_heading(labels, styles):
+    return [Paragraph(markup(labels['answers']), styles['title']), Spacer(1, 6 * mm)]
 
 
 def lesson_pdf(lesson, labels):
@@ -386,34 +524,32 @@ def lesson_pdf(lesson, labels):
     styles = _styles()
     buffer = io.BytesIO()
     doc = _Doc(buffer, labels, title=lesson['title'], author=labels.get('site', ''))
-    width = doc.width
-    story = _lesson_story(lesson, labels, styles, width, book=False)
+    story = _lesson_story(lesson, labels, styles, doc.width, book=False)
     answers = _answers(lesson, styles)
     if answers:
         story.append(PageBreak())
         story.append(_Mark(labels['answers']))
-        story.append(Paragraph(markup(labels['answers']), styles['heading']))
+        story += _answers_heading(labels, styles)
         story += answers
-    _build(doc, story, multi=False)
+    doc.build(story)
     return buffer.getvalue()
 
 
 def book_pdf(title, subtitle, lessons, labels):
-    """The lessons as one book: a cover, the contents, each lesson from a
-    left page with its exercises on the right, the answers at the end."""
+    """The lessons as one book: a cover, the contents by level, each lesson
+    from a left page with its exercises facing it, the answers at the end."""
     labels = _labels(labels)
     styles = _styles()
     buffer = io.BytesIO()
-    doc = _Doc(buffer, labels, cover=True, title=title, author=labels.get('site', ''))
+    levels = []
+    for lesson in lessons:
+        if lesson.get('level') and lesson['level'] not in levels:
+            levels.append(lesson['level'])
+    doc = _Doc(buffer, labels, cover=(title, subtitle, levels), title=title, author=labels.get('site', ''))
     width = doc.width
-    story = [Spacer(1, 60 * mm), Paragraph(markup(title), styles['cover_title']), Spacer(1, 6 * mm),
-             Paragraph(markup(subtitle), styles['cover_sub']), Spacer(1, 90 * mm),
-             Paragraph(markup(labels.get('site', '')), styles['cover_sub']),
-             Paragraph(markup(labels['footer']), styles['small']),
-             NextPageTemplate('page'), PageBreak(), PageBreak()]
-    toc = TableOfContents(dotsMinLevel=0)
-    toc.levelStyles = [styles['toc']]
-    story += [_Mark(labels['contents']), Paragraph(markup(labels['contents']), styles['heading']), toc]
+    story = [NextPageTemplate('page'), PageBreak(), PageBreak()]
+    toc = _Contents()
+    story += [_Mark(''), Paragraph(markup(labels['contents']), styles['title']), Spacer(1, 4 * mm), toc]
     for lesson in lessons:
         # Every lesson opens on a left (even) page, its exercises facing it.
         story.append(PageBreak())
@@ -421,15 +557,16 @@ def book_pdf(title, subtitle, lessons, labels):
         story.append(DocIf('doc.page % 2 == 1', [PageBreak()]))
         story += _lesson_story(lesson, labels, styles, width, book=True)
     story.append(PageBreak())
-    story.append(_Mark(labels['answers'], toc=labels['answers']))
-    story.append(Paragraph(markup(labels['answers']), styles['heading']))
+    story.append(_Mark(labels['answers'], toc=(0, '\t' + markup(labels['answers']))))
+    story += _answers_heading(labels, styles)
     for lesson in lessons:
         answers = _answers(lesson, styles)
         if answers:
             story.append(CondPageBreak(30 * mm))
-            story.append(Paragraph('<b>{} {}:</b> {}'.format(markup(labels['unit']), lesson['number'],
-                                                              markup(lesson['title'])), styles['base']))
+            story.append(Paragraph('{}&nbsp;&nbsp;&nbsp;<b>{}</b>'.format(
+                _grey('{} {}'.format(markup(labels['unit']), lesson['number']), '#6e6e73'),
+                markup(lesson['title'])), ParagraphStyle('answer_head', parent=styles['base'], spaceBefore=8,
+                                                         spaceAfter=4, keepWithNext=1)))
             story += answers
-            story.append(Spacer(1, 4))
-    _build(doc, story, multi=True)
+    doc.multiBuild(story)
     return buffer.getvalue()

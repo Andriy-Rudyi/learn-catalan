@@ -148,6 +148,9 @@ html.no-flex-gap .lang-pick .dropdown-item > :not(:last-child) { margin-right: 1
 /* main.css */
 html.no-flex-gap .lang-picks > :not(:last-child) { margin-right: 6px; }
 
+/* main.css */
+html.no-flex-gap .pdf-menu-whole > :not(:last-child) { margin-right: 10px; }
+
 /* modern.css */
 html.no-flex-gap[data-design="modern"] .lc-logo > :not(:last-child),
 html.no-flex-gap[data-design="modern"] .lc-logo:hover > :not(:last-child) { margin-right: 10px; }

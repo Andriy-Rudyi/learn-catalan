@@ -854,8 +854,8 @@ its exercises facing it, and the answer key at the end, like a grammar
 workbook. A book holds at most `BOOK_SIZE` (100) lessons, so a long level
 comes in volumes, and a part longer than that only a level at a time. Made
 with ReportLab (pure Python, nothing to install on the server) in the
-interface language, with the fonts in `lesson_pdf/fonts` (Noto Sans, OFL;
-DejaVu Sans for the arrows and signs Noto lacks), and kept in a cache folder
+interface language, with the fonts in `lesson_pdf/fonts` (Inter, the site's font, OFL;
+DejaVu Sans for the rare signs Inter lacks), and kept in a cache folder
 under the lessons' hash. The terms of use allow printing and handing them out
 for learning and in class, not selling them; the footer of every page says so.
 
