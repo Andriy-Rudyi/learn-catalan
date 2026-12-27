@@ -34,10 +34,11 @@
         <div class="note-mistake-text">
           <button type="button" class="btn btn-link p-0" data-mistake="show" title="{{ _('Показати в тексті') }}">{{ item.written }}</button>
           → <strong>{{ item.suggested }}</strong>
-          {% if item.why %}<div class="small text-muted">{{ item.why }}</div>{% endif %}
+          {% if item.corrected %}<div class="small text-muted">{{ _('Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.') }}</div>
+          {% elif item.why %}<div class="small text-muted">{{ item.why }}</div>{% endif %}
         </div>
         <div class="note-mistake-buttons">
-          <button type="button" class="btn btn-sm btn-outline-success" data-mistake="accept">{{ _('Виправити') }}</button>
+          <button type="button" class="btn btn-sm btn-outline-success" data-mistake="accept">{{ _('Змінити') if item.corrected else _('Виправити') }}</button>
           <button type="button" class="btn btn-sm btn-outline-secondary" data-mistake="dismiss">{{ _('Лишити як є') }}</button>
         </div>
       </li>
@@ -64,7 +65,7 @@
               </td>
               <td><label for="w{{ loop.index0 }}" lang="{{ item.lang }}">{% if item.url %}<a href="{{ item.url }}">{{ item.word }}</a>{% else %}{{ item.word }}{% endif %}</label>
                 {% if item.note %}<span class="small text-muted" lang="{{ item.lang }}">{{ item.note }}</span>{% endif %}
-                {% for other in mistakes if other.written == item.word %}<div class="small text-muted">{{ _('Можливо, правильно: {word}', word=other.suggested) }}</div>{% endfor %}</td>
+                {% for other in mistakes if other.written == item.word and not other.corrected %}<div class="small text-muted">{{ _('Можливо, правильно: {word}', word=other.suggested) }}</div>{% endfor %}</td>
               <td class="text-muted small">
                 {% for other in item.translations %}<div><span{% if other.lang %} lang="{{ other.lang }}"{% endif %}>{{ other.text }}</span>{% if other.lang %} <span class="text-uppercase opacity-75">{{ other.lang }}</span>{% endif %}</div>{% endfor %}
               </td>

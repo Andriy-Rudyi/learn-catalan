@@ -279,7 +279,7 @@ class PhotoNotesTests(AppTestCase):
         'mistakes': [
             {'written': 'regalan', 'suggested': 'regalen', 'why': 'Закінчення -en'},
             {'written': 'Tu canta', 'suggested': 'Tu cantes', 'why': ''},
-            {'written': 'cotx', 'suggested': 'cotxe'},  # only a part of a word there
+            {'written': 'cotx', 'suggested': 'cotxos'},  # only a part of a word there
             {'written': 'gos', 'suggested': 'gossos'},  # not in the text
             {'written': 'un cotxe', 'suggested': 'un cotxe'},  # nothing to correct
             'x', {'written': 'canta'},
@@ -297,6 +297,19 @@ class PhotoNotesTests(AppTestCase):
         self.assertIn('data-written="regalan" data-suggested="regalen"', page)
         self.assertIn('Закінчення -en', page)
         self.assertIn('Можливо, правильно: regalen', page)  # beside the word found
+
+    def test_what_the_model_corrected_itself_is_shown(self):
+        """The list says "regalan", but the text "regalen"."""
+        self._upload('/my-notes/photo', answer={
+            'title': 'V', 'html': '<p>Ells regalen' + '&nbsp;' * 90 + 'flors</p>', 'words': [],
+            'mistakes': [{'written': 'regalan', 'suggested': 'regalen', 'why': 'Закінчення -en'}]})
+        note = UserNote.query.one()
+        self.assertEqual('<p>Ells regalen flors</p>', note.body_html)  # nor an empty line of spaces
+        self.assertEqual([{'written': 'regalen', 'suggested': 'regalan', 'why': '', 'corrected': True}],
+                         note.mistakes())
+        page = self.client.get('/my-notes/{}'.format(note.id)).get_data(as_text=True)
+        self.assertIn('Звірте зі своїм записом', page)
+        self.assertNotIn('Закінчення -en', page)
 
     def test_suggestions_dealt_with_are_gone(self):
         self._upload('/my-notes/photo', answer=self.MISTAKES)
@@ -317,7 +330,9 @@ class PhotoNotesTests(AppTestCase):
         from unittest import mock
         from flaskblog.ai_keys import providers as ai
         from flaskblog.notes import scan
-        for lang, name in (('uk', 'Ukrainian'), ('ca', 'Catalan')):
+        from flaskblog.i18n import LANGUAGES
+        self.assertEqual(set(LANGUAGES), set(scan._LANGUAGE_NAMES))
+        for lang, name in (('uk', 'Ukrainian'), ('ca', 'Catalan'), ('de', 'German')):
             with self.app.test_request_context('/?lang=' + lang), \
                     mock.patch.object(ai, 'ask_json', return_value={}) as asked:
                 scan._ask(UserAIKey.query.one(), 'm', b'', 10)

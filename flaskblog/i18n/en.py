@@ -710,6 +710,8 @@ MESSAGES = {
     'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'The AI copies the notes as they are written and corrects nothing by itself. This is what looked like a mistake to it. The AI can be wrong too, so decide for yourself, then press “Save”.',
     'Показати в тексті': 'Show in the text',
     'Виправити': 'Correct',
+    'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Perhaps your notes say this and the AI changed it by itself. Compare with your page.',
+    'Змінити': 'Change',
     'Лишити як є': 'Leave as it is',
     'У тексті цього вже немає.': 'This is no longer in the text.',
     'Можливо, правильно: {word}': 'Perhaps it should be: {word}',

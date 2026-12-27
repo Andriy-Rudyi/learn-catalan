@@ -90,7 +90,8 @@ page may be turned sideways or upside down in the photo: read it the right way u
 
 MAX_MISTAKES = 40
 # The interface's language, in which "why" is written.
-_LANGUAGE_NAMES = {'uk': 'Ukrainian', 'en': 'English', 'es': 'Spanish', 'fr': 'French', 'ca': 'Catalan'}
+_LANGUAGE_NAMES = {'uk': 'Ukrainian', 'en': 'English', 'es': 'Spanish', 'fr': 'French', 'ca': 'Catalan',
+                   'de': 'German'}
 
 # Models read a page lying on its side badly (they guess most words) and cannot
 # say how it is turned, but they do see which of four copies is upright.
@@ -153,6 +154,9 @@ TRANSLATION_ORDER = ('uk', 'en', 'ca', 'es', 'fr', 'de')
 # "gaitero, -a", "alt, -a", "blanc, -a": the endings of the other forms.
 _ENDINGS = re.compile(r'\s*,\s*(-\w{1,4}(\s*,\s*-\w{1,4})*)\s*$')
 
+
+# Now and then a model draws the empty room of the page with spaces.
+_SPACES = re.compile(r'(?:&nbsp;|\s){3,}')
 
 # What the providers other than Gemini (which is given SCHEMA) are asked to answer.
 JSON_SHAPE = """
@@ -337,15 +341,22 @@ def in_text(words, text):
 
 def _mistakes(found, text):
     """The mistakes the model thinks it sees: only those that are in the
-    text, so that the person can find them."""
+    text, so that the person can find them. When the text has the corrected
+    words instead, the model has put them right itself (or read them twice in
+    two ways): then the other way round, marked "corrected", to compare with
+    the page."""
     kept = []
     for item in found or ():
         if not isinstance(item, dict):
             continue
         written, suggested = _clean(item.get('written'), 200), _clean(item.get('suggested'), 200)
-        if (written and suggested and written != suggested and '[?]' not in written
-                and in_text(written, text) and written not in [other['written'] for other in kept]):
-            kept.append({'written': written, 'suggested': suggested, 'why': _clean(item.get('why'), 200)})
+        if not written or not suggested or written == suggested or '[?]' in written:
+            continue
+        mistake = {'written': written, 'suggested': suggested, 'why': _clean(item.get('why'), 200)}
+        if not in_text(written, text) and in_text(suggested, text):
+            mistake = {'written': suggested, 'suggested': written, 'why': '', 'corrected': True}
+        if in_text(mistake['written'], text) and mistake['written'] not in [other['written'] for other in kept]:
+            kept.append(mistake)
     return kept[:MAX_MISTAKES]
 
 
@@ -362,6 +373,7 @@ def read(data, keys):
         raise ScanError(_('Не вдалося розпізнати фото. Спробуйте пізніше.'))
     # "text": the answer of a model asked before the notes kept their look.
     html = rich.clean(found.get('html')) or rich.from_text(found.get('text'))
+    html = _SPACES.sub(' ', html)
     words, seen = [], set()
     for item in found.get('words') or ():
         if not isinstance(item, dict):

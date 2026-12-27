@@ -1129,7 +1129,9 @@ photo nor anything else from the service but that answer. The text becomes the
 note. The model copies, it never corrects: the notes keep their mistakes, and
 what looks like one to it is listed apart ("Можливі помилки":
 `user_note.mistakes_json`, what is written, what it suggests and why), only if
-those words are in the text. The person sees the place, corrects it with a
+those words are in the text. When the text has the corrected words instead, the
+model has changed them itself: the place is shown the other way round, to
+compare with the page. The person sees the place, corrects it with a
 button or leaves it as it is, and saves; AI is wrong now and then, so nothing
 is changed without them. The words are listed under the note, each marked as known to the site's
 dictionary of its language or new ("el cuello" is looked up as "cuello", and

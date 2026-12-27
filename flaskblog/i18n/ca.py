@@ -566,6 +566,8 @@ MESSAGES = {
     'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'La IA copia els apunts tal com estan escrits i no corregeix res pel seu compte. Això és el que li ha semblat un error. La IA també s’equivoca, així que decideix tu i després prem «Desa».',
     'Показати в тексті': 'Mostra-ho al text',
     'Виправити': 'Corregeix',
+    'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Potser als apunts hi posa això i la IA ho ha canviat pel seu compte. Compara-ho amb la teva pàgina.',
+    'Змінити': 'Canvia',
     'Лишити як є': 'Deixa-ho com està',
     'У тексті цього вже немає.': 'Això ja no és al text.',
     'Можливо, правильно: {word}': 'Potser és: {word}',

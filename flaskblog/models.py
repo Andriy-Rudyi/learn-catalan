@@ -642,7 +642,9 @@ class UserNote(db.Model):
     source = db.Column(db.String(10), nullable=True)
     words_json = db.Column(db.Text, nullable=True)
     # What the model that read the photo takes for mistakes, until the person
-    # accepts or dismisses it: JSON [{"written", "suggested", "why"}].
+    # accepts or dismisses it: JSON [{"written", "suggested", "why"}];
+    # "corrected": the model seems to have put it right itself, and
+    # "suggested" is what the page may say.
     mistakes_json = db.Column(db.Text, nullable=True)
 
     @staticmethod
