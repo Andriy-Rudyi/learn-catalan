@@ -23,6 +23,9 @@ AGAIN_MINUTES = 2
 # A forgotten word is shown again this early when nothing else is left.
 AGAIN_AHEAD = timedelta(minutes=10)
 SESSION_SIZE = 20
+# The reminder (templates/layout.html, static/popups.js) counts a word never
+# reviewed only from the day after it was saved, not the moment it is added.
+NEW_WORD_DELAY = timedelta(days=1)
 
 
 def schedule(box, grade):
@@ -65,6 +68,22 @@ def _due(user_id, lang, now):
 
 def due_count(user_id, lang, now):
     return _due(user_id, lang, now).count()
+
+
+def reminder(user_id, now):
+    """({language code or None: how many words wait}, when the next word
+    comes back or None), for the reminder shown on the pages of the site."""
+    def words():
+        return UserWord.query.filter_by(user_id=user_id, status=UserWord.STATUS_LEARNING)
+
+    waiting = (words()
+               .filter(db.or_(UserWord.due_at <= now,
+                              db.and_(UserWord.due_at.is_(None),
+                                      UserWord.date_added <= now - NEW_WORD_DELAY)))
+               .with_entities(UserWord.lang, db.func.count(UserWord.id))
+               .group_by(UserWord.lang).all())
+    following = words().filter(UserWord.due_at > now).order_by(UserWord.due_at).first()
+    return dict(waiting), following.due_at if following is not None else None
 
 
 def next_card(user_id, lang, now):

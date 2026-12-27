@@ -207,11 +207,13 @@ class PhotoNotesTests(AppTestCase):
                                  sealed_key=providers.seal('own-key-12345678'), key_end='5678'))
         db.session.commit()
 
-    def _upload(self, url='/english/my-notes/photo', answer=None):
+    def _upload(self, url='/english/my-notes/photo', answer=None, turn=1):
         from io import BytesIO
         from unittest import mock
         from flaskblog.notes import scan
-        with mock.patch.object(scan, '_ask', return_value=answer or self.ANSWER) as asked:
+        turns = [{'upright': turn}, {'upright': 1}]
+        with mock.patch.object(scan, '_ask_turn', side_effect=turns), \
+                mock.patch.object(scan, '_ask', return_value=answer or self.ANSWER) as asked:
             response = self.client.post(url, data={'photo': (BytesIO(_photo_bytes()), 'notes.jpg')},
                                         content_type='multipart/form-data')
         return response, asked
@@ -233,6 +235,43 @@ class PhotoNotesTests(AppTestCase):
         self.assertIn('Слова з фото', page)
         self.assertIn('у словнику сайту', page)  # house
         self.assertIn('нове слово', page)  # zzqxw
+
+    def test_a_page_on_its_side_is_turned(self):
+        import io
+        from PIL import Image
+        sizes = {}
+        for turn in (1, 2, 3, 4, 9):
+            _response, asked = self._upload(turn=turn)
+            sizes[turn] = Image.open(io.BytesIO(asked.call_args[0][2])).size
+        self.assertEqual(sizes[1], sizes[3])
+        self.assertEqual(sizes[1], sizes[9])  # not one of the four: left as it is
+        self.assertEqual(sizes[1][::-1], sizes[2])
+        self.assertEqual(sizes[1][::-1], sizes[4])
+
+    def test_which_copy_is_which(self):
+        """The copy the model calls upright is the page the reading gets."""
+        import io
+        from unittest import mock
+        from PIL import Image
+        from flaskblog.ai_keys.providers import ProviderError
+        from flaskblog.notes import scan
+        page = Image.new('RGB', (300, 400), 'white')
+        page.paste('blue', (0, 0, 300, 80))  # the top of the page
+        on_its_side = io.BytesIO()
+        page.rotate(-90, expand=True).save(on_its_side, 'JPEG')
+        with mock.patch.object(scan, '_ask_turn', side_effect=[{'upright': 2}, {'upright': 1}]) as asked:
+            turned = Image.open(io.BytesIO(scan.upright(on_its_side.getvalue(), [UserAIKey(model='m')])))
+        sheet = Image.open(io.BytesIO(asked.call_args_list[0][0][2]))
+        for image, corner in ((turned, 0), (sheet, scan.TURN_SIDE + 20)):  # copy 2: the top right one
+            red, _green, blue = image.getpixel((corner + 150, 20))
+            self.assertGreater(blue, 200)
+            self.assertLess(red, 60)
+        # Taken for a page on its side by mistake: the second look puts it back.
+        with mock.patch.object(scan, '_ask_turn', side_effect=[{'upright': 2}, {'upright': 4}]):
+            self.assertEqual(on_its_side.getvalue(), scan.upright(on_its_side.getvalue(), [UserAIKey(model='m')]))
+        for failure in ({'side_effect': ProviderError('busy', '503')}, {'return_value': ['?']}, {'return_value': {}}):
+            with mock.patch.object(scan, '_ask_turn', **failure):
+                self.assertEqual(on_its_side.getvalue(), scan.upright(on_its_side.getvalue(), [UserAIKey(model='m')]))
 
     def test_table_rows_and_endings(self):
         """A table of words: every translation is kept; "gaitero, -a" is one word."""

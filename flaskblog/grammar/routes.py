@@ -2,6 +2,7 @@
 
 from flask import Blueprint, abort, render_template, request
 
+from flaskblog import features
 from flaskblog.grammar import service
 from flaskblog.i18n import gettext as _
 from flaskblog.models import GrammarUnit
@@ -28,7 +29,16 @@ def index():
         units=units,
         sections=service.sections() if sort == SORT_BY_TOPIC else None,
         total=len(units),
+        pdf_choices=_pdf_choices([unit.level for unit in units]),
     )
+
+
+def _pdf_choices(levels):
+    """The book buttons of the course (flaskblog/lesson_pdf), when switched on."""
+    if not levels or not features.enabled('lesson_pdf'):
+        return []
+    from flaskblog.lesson_pdf import book_choices
+    return book_choices(levels)
 
 
 @grammar.route('/grammar/<string:slug>')
