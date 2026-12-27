@@ -37,7 +37,7 @@ class LanguagesGameTests(unittest.TestCase):
         self.assertLessEqual({'index.html', 'main.js', 'style.css', 'progress.js'}, self.files)
         self.assertEqual(set(self.data), {
             learned + '-' + other for learned in ('ca', 'es', 'fr', 'de', 'en', 'uk')
-            for other in ('uk', 'en', 'es', 'fr', 'ca')})
+            for other in ('uk', 'en', 'es', 'fr', 'ca', 'de')})
 
     def test_words_go_with_their_translations(self):
         nouns = {(pair, noun[0]): noun for pair, parts in self.data.items() for noun in parts['nouns']}
@@ -47,6 +47,8 @@ class LanguagesGameTests(unittest.TestCase):
         self.assertEqual(nouns['fr-en', 'maison'][1:], ['f', 1, 'house, home'])
         self.assertEqual(nouns['de-uk', 'Apfel'][1:], ['m', 1, 'яблуко'])
         self.assertEqual(nouns['de-es', 'Fenster'][1:], ['n', 1, 'ventana'])
+        self.assertEqual(nouns['ca-de', 'taula'][3], 'Tisch')     # from the German nouns
+        self.assertEqual(nouns['es-de', 'abanico'][3], 'Fächer; Spektrum')
         self.assertEqual(nouns['uk-ca', 'вікно́'][1:], ['n', 1, 'finestra'])
 
     def test_the_word_of_the_day_is_the_same_in_every_language_of_the_page(self):
@@ -107,7 +109,7 @@ class LanguagesGameTests(unittest.TestCase):
         verbs = {verb[0]: verb[1:] for verb in self.data['en-uk']['verbs']}
         self.assertEqual(verbs['go'], ['went', 'gone', ['goed'], 1, 'іти, їхати'])
         self.assertEqual(verbs['buy'], ['bought', 'bought', ['brought', 'buyed'], 1, 'купувати'])
-        for pair in ('en-uk', 'en-es', 'en-fr', 'en-ca'):
+        for pair in ('en-uk', 'en-es', 'en-fr', 'en-ca', 'en-de'):
             for verb, past, participle, wrong, _group, translation in self.data[pair]['verbs']:
                 self.assertTrue(translation, verb)
                 self.assertFalse({past, participle} & set(wrong), verb)

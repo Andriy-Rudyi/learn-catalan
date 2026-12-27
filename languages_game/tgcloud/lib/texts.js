@@ -43,6 +43,14 @@ export const TEXTS = {
     duel: 'T’han reptat a un duel! Punts del teu rival: {n}.',
     round: 'Les mateixes preguntes per a tothom. Qui en fa més?',
   },
+  de: {
+    about: 'Kurze Wortspiele: Katalanisch, Spanisch, Französisch, Englisch und Ukrainisch. Kostenlos.',
+    description: 'Lernen Sie spielend eine Sprache, ein paar Minuten am Tag: Katalanisch, Spanisch, Französisch, Englisch oder Ukrainisch.\n\n• Wort des Tages: eines für alle, sechs Versuche\n• El oder la? Le oder la? Artikel in 60 Sekunden\n• Unregelmäßige Verben im Englischen\n• Sätze aus Wörtern bauen\n\nWählen Sie ein Spiel und Ihr Niveau. Kostenlos.',
+    welcome: 'Hallo! Wählen Sie eine Sprache und ein Spiel: Ein paar Minuten am Tag genügen.\n\n• Wort des Tages: eines für alle, sechs Versuche\n• El oder la? Le oder la? Artikel in 60 Sekunden\n• Unregelmäßige Verben im Englischen\n• Sätze aus Wörtern bauen',
+    play: 'Spielen',
+    duel: 'Sie wurden zum Duell gefordert! Punkte des Gegners: {n}.',
+    round: 'Dieselben Fragen für alle. Wer schafft die meisten?',
+  },
 };
 
 // Russian takes the Ukrainian texts, as on the site.

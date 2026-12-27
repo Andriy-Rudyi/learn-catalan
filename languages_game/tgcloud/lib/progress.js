@@ -13,7 +13,7 @@
 // the better result stays, and so does the longer game of the later word.
 // The build copies this file next to the page (scripts/build_languages_game.py).
 
-const LANGS = ['uk', 'en', 'es', 'fr', 'ca'];
+const LANGS = ['uk', 'en', 'es', 'fr', 'ca', 'de'];
 export const LEARNED = ['ca', 'es', 'fr', 'de', 'en', 'uk'];
 const LEVELS = [1, 2, 3];
 const BEST = /^(ca|es|fr|de|en|uk)-(gender|verbs|order)[123]$/;

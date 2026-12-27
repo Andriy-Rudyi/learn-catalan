@@ -310,8 +310,9 @@ class OwnKeyPhotoTests(AppTestCase):
         with mock.patch.object(providers, 'ask_json', side_effect=[{'words': 'el gos', 'upright': 1}, ANSWER]) as asked:
             self.client.post('/my-notes/photo', data={'photo': (io.BytesIO(_photo_bytes()), 'n.jpg')},
                              content_type='multipart/form-data')
-        self.assertEqual([(scan.TURN_MODELS[0], scan.TURN_PROMPT), ('gemini-flash-latest', scan.PROMPT)],
-                         [call[0][2:4] for call in asked.call_args_list])
+        turn, reading = [call[0][2:4] for call in asked.call_args_list]
+        self.assertEqual((scan.TURN_MODELS[0], scan.TURN_PROMPT), turn)
+        self.assertEqual(('gemini-flash-latest', scan.PROMPT[:200]), (reading[0], reading[1][:200]))
         self.assertEqual('Mots', UserNote.query.one().title)
 
     def test_the_other_model_takes_the_second_look(self):
@@ -319,6 +320,18 @@ class OwnKeyPhotoTests(AppTestCase):
         with mock.patch.object(providers, 'ask_json', side_effect=[{'upright': 2}, {'upright': 1}]) as asked:
             scan.upright(_photo_bytes(), [key])
         self.assertEqual(scan.TURN_MODELS, tuple(call[0][2] for call in asked.call_args_list))
+
+    def test_a_third_look(self):
+        """Turned some third way by the second look: asked a last time; put
+        back as it was: that is the end."""
+        from PIL import Image
+        key = self._key('gemini', 'gemini-flash-latest')
+        photo = _photo_bytes()
+        size = Image.open(io.BytesIO(photo)).size
+        for numbers, asked_times, wanted in (((2, 2, 4), 3, size[::-1]), ((2, 4), 2, size), ((2, 2, 1), 3, size)):
+            with mock.patch.object(providers, 'ask_json', side_effect=[{'upright': n} for n in numbers]) as asked:
+                turned = scan.upright(photo, [key])
+            self.assertEqual((asked_times, wanted), (asked.call_count, Image.open(io.BytesIO(turned)).size), numbers)
 
     def test_who_says_how_the_page_is_turned(self):
         """A busy model: the next one; a refused key: the next key."""
