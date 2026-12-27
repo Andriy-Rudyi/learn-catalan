@@ -11,18 +11,34 @@
   <a class="lesson-pdf" href="{{ url }}" data-pdf target="_blank" rel="noopener"
      title="{{ _('Завантажити PDF') }}" aria-label="{{ _('Завантажити PDF') }}">{{ arrow() }}</a>
 {% endmacro %}
-{% macro pdf_books(choices, endpoint) %}
+{% macro pdf_books(choices, endpoint, forms) %}
   {% if choices %}
   <div class="dropdown lesson-pdf-books">
     <button class="lesson-pdf" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-            title="{{ _('Книга PDF для друку') }}" aria-label="{{ _('Книга PDF для друку') }}">{{ arrow() }}</button>
-    <ul class="dropdown-menu dropdown-menu-end">
-      <li><h6 class="dropdown-header">{{ _('Книга PDF для друку') }}</h6></li>
-      {% for label, level, volume in choices %}
-        <li><a class="dropdown-item" data-pdf target="_blank" rel="noopener"
-               href="{{ url_for(endpoint, level=level, volume=volume, **kwargs) }}">{{ label }}</a></li>
-      {% endfor %}
-    </ul>
+            data-bs-offset="0,8" title="{{ _('Завантажити PDF') }}" aria-label="{{ _('Завантажити PDF') }}">{{ arrow() }}</button>
+    <div class="dropdown-menu dropdown-menu-end pdf-menu">
+      <div class="pdf-menu-title">{{ _('Завантажити PDF') }}</div>
+      <div class="pdf-menu-note">{{ _('Для друку: пояснення, вправи й відповіді') }}</div>
+      {% if choices.whole %}
+        <a class="pdf-menu-whole" data-pdf target="_blank" rel="noopener"
+           href="{{ url_for(endpoint, **kwargs) }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/></svg>
+          <span class="pdf-menu-name">{{ _('Уся книга') }}</span>
+          <span class="pdf-menu-count">{{ plural(choices.whole, forms[0], forms[1]) }}</span>
+        </a>
+      {% endif %}
+      {% if choices.levels %}
+        <div class="pdf-menu-label">{{ _('Окремий рівень') }}</div>
+        <div class="pdf-menu-levels">
+          {% for item in choices.levels %}
+            <a class="pdf-menu-level" data-pdf target="_blank" rel="noopener"
+               href="{{ url_for(endpoint, level=item.level, volume=item.volume, **kwargs) }}"
+               title="{{ plural(item.count, forms[0], forms[1]) }}">{{ item.label }}{% if item.part %}<small>{{ item.part }}</small>{% endif %}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
   </div>
   {% endif %}
 {% endmacro %}

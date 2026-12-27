@@ -81,20 +81,24 @@ def volumes(count):
 
 
 def book_choices(levels):
-    """[(label, level, volume)] for the book buttons of a list of lessons
-    (*levels*: the level of each): the whole list when it fits in one book,
-    and each level, in volumes where a level is long."""
-    choices = []
-    if len(levels) <= BOOK_SIZE:
-        choices.append((_('Уся книга'), None, None))
+    """What the book menu of a list offers (*levels*: the level of each
+    lesson): {'whole': count or None, 'levels': [{label, level, volume,
+    count}]}, the whole list when it fits in one book, each level when there
+    are several, in volumes where a level is long."""
+    whole = len(levels) if len(levels) <= BOOK_SIZE else None
+    by_level = []
     present = [level for level in LEVELS if level in levels]
-    if len(present) > 1 or len(levels) > BOOK_SIZE:
+    if len(present) > 1 or whole is None:
         for level in present:
-            total = volumes(levels.count(level))
+            count = levels.count(level)
+            total = volumes(count)
             for volume in range(1, total + 1):
-                label = level if total == 1 else '{} ({}/{})'.format(level, volume, total)
-                choices.append((label, level, volume if total > 1 else None))
-    return choices
+                size = min(BOOK_SIZE, count - (volume - 1) * BOOK_SIZE)
+                by_level.append({'label': level, 'part': '{}/{}'.format(volume, total) if total > 1 else '',
+                                 'level': level, 'volume': volume if total > 1 else None, 'count': size})
+    if whole is None and not by_level:
+        return None
+    return {'whole': whole, 'levels': by_level}
 
 
 def _chosen(lessons_with_levels):

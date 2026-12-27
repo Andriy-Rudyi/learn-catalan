@@ -27,7 +27,7 @@
 <div class="grammar">
   <div class="d-flex align-items-center gap-2">
     <h1>{{ _('Граматика') }}</h1>
-    {% if pdf_choices %}<div class="ms-auto">{{ pdf_books(pdf_choices, 'lesson_pdf.grammar_book') }}</div>{{ pdf_script() }}{% endif %}
+    {% if pdf_choices %}<div class="ms-auto">{{ pdf_books(pdf_choices, 'lesson_pdf.grammar_book', (('юніт', 'юніти', 'юнітів'), ('unit', 'units'))) }}</div>{{ pdf_script() }}{% endif %}
   </div>
   <p class="text-muted">
     {{ _('Курс каталонської граматики:') }} {{ plural(total, ('юніт', 'юніти', 'юнітів'), ('unit', 'units')) }}.
