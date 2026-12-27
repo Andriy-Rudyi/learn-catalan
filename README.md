@@ -261,8 +261,18 @@ on a Leitner schedule. The card shows the word and a 🔊 button; "Показа�
 after 20 answers in a row the page offers a break ("Ще слова" goes on). Each
 `user_word` row keeps `box`, `due_at` (empty: never reviewed) and
 `last_reviewed`; marking a word "learning" again starts it over. The keys:
-Space shows the translation, 1, 2, 3 answer. Reminders in Telegram are a
-later step (`docs/ideas/reverso-preply.md`, idea 1).
+Space shows the translation, 1, 2, 3 answer.
+
+Messages and reminders are small cards in the bottom right corner of the page
+(`#popups` in `layout.html`, `static/popups.js`; along the bottom on a phone).
+What `flash()` says is there: a "success" goes by itself after a few seconds
+(later when it is long, and never under the pointer), the rest wait to be
+closed. With `word_review` on, a signed-in person is also reminded that words
+wait to be repeated, with a link to the cards of each language: the page asks
+`/my-dictionary/reminder` when it opens and again when the next word comes
+back, if it is still open (10 minutes later at the earliest). The reminder
+stays from page to page until it is closed or followed; then it is quiet for
+4 hours in that browser. A new word counts from the day after it was saved.
 
 The dictionary is filled by the site editor, in the admin panel, through
 `/dictionary/new`, by uploading a CSV at `/dictionary/import`, or from the
@@ -849,6 +859,22 @@ flask grammar stats    # units, exercises and sections
 
 The editor can also change a unit in the admin panel.
 
+**Lessons as PDF** (`flaskblog/lesson_pdf`, switch `lesson_pdf`, `LESSON_PDF`,
+on only on the test site by default). A unit of the Catalan grammar
+(`/grammar/<slug>/pdf`) or a lesson of a section (`/<section>/<page>/<n>/pdf`)
+downloads as a PDF for teachers and learners: the explanation, the exercises
+from a new page with room to write, the answers on the last page. The lists
+offer books (`/grammar/pdf`, `/<section>/<page>/pdf`, `?level=B2&volume=2`):
+a cover, contents with page numbers, every lesson opening on a left page with
+its exercises facing it, and the answer key at the end, like a grammar
+workbook. A book holds at most `BOOK_SIZE` (100) lessons, so a long level
+comes in volumes, and a part longer than that only a level at a time. Made
+with ReportLab (pure Python, nothing to install on the server) in the
+interface language, with the fonts in `lesson_pdf/fonts` (Noto Sans, OFL;
+DejaVu Sans for the arrows and signs Noto lacks), and kept in a cache folder
+under the lessons' hash. The terms of use allow printing and handing them out
+for learning and in class, not selling them; the footer of every page says so.
+
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
@@ -1044,18 +1070,22 @@ A note can be made from a photo (`.../my-notes/photo`, the "From a photo"
 button; on a phone it opens the camera): handwritten or printed notes or a
 word list, in any of the site's languages. `flaskblog/notes/scan.py` makes
 the photo smaller (1800 px, JPEG: the laptop server's connection is slow),
-sends it with the person's own AI key (below; the site has no key for this),
-asking for the text exactly as written, as HTML that keeps its look (a table
-for anything laid out in columns, merged cells, headings, lists, coloured
-ink and highlighter, crossed-out and underlined words, ✓ and ✗; a page
-photographed sideways read the right way up; Claude gets 16,000 tokens
-for the answer instead of 8,000, and an answer cut at the length limit asks
-the person to photograph the page in parts), and the vocabulary items in it (word,
-language, every translation the notes give; "gaitero, -a" is one word,
+turns it upright (a small first request shows the model the page turned four
+ways and asks which copy can be read, and another model once more after turning
+it: models guess most of the words of a page lying on its side), sends it with
+the person's own AI key (below; the site has no key for this), asking for the
+text exactly as written, as HTML that keeps its look (a table for anything laid
+out in columns, merged cells, headings, lists, coloured ink and highlighter,
+crossed-out and underlined words, ✓ and ✗, the numbers of exercises as written;
+Claude gets 16,000 tokens for the answer instead of 8,000, and an answer cut at
+the length limit asks the person to photograph the page in parts), and the
+vocabulary items in it (word, language, every translation the notes give;
+"gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
 note; the words are listed under it, each marked as known to the site's
-dictionary of its language or new, and the ticked ones go into "My
+dictionary of its language or new ("el cuello" is looked up as "cuello", and
+an unknown word is suggested without its article), and the ticked ones go into "My
 dictionary" of their language (Catalan or a section's). Words no dictionary
 of the site has are counted in `word_suggestion` (admin panel, the commonest
 first): the candidates for enriching the dictionaries once an editor has
@@ -1307,6 +1337,7 @@ BASE_DOMAIN=langwave.app     # one domain for all language sites, see Language s
 API_RATE_LIMIT=120           # open API requests a minute per client address; 0 = no limit
 SENSES=True                  # set to False to show one translation line per language instead of meanings
 READER=True                  # set to False to take away the /text page (default: on only on the test site)
+LESSON_PDF=True              # lessons and books as PDF (default: on only on the test site)
 READING=True                 # set to False to take away the /reading section (it does not need READER)
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer

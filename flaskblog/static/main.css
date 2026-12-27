@@ -3848,3 +3848,106 @@ a.translator-gloss:hover {
 /* Deleting the account (account.html) */
 .account-delete-row > * { margin: 0 8px 6px 0; }
 .account-delete-input { max-width: 220px; }
+
+/* Lessons as PDF: a small arrow beside the title (partials/pdf.html). */
+.lesson-pdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-text);
+}
+
+.lesson-pdf:hover,
+.lesson-pdf:focus-visible,
+.lesson-pdf[aria-expanded="true"] {
+  background: var(--menu-hover);
+  color: var(--accent-text);
+
+/* Messages and reminders: cards in the bottom right corner (popups.js), under
+   the reader's word panel (1040) and the dialogs. */
+.popups {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1030;
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.popup {
+  display: flex;
+  align-items: flex-start;
+  margin-top: .6rem;
+  padding: .75rem .85rem;
+  background: var(--surface);
+  color: var(--bs-body-color);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 30, 50, .22);
+  font-size: .92rem;
+  animation: popup-in .25s ease-out;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+/* A little lighter than the panels under it. */
+html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
+
+.popup-success { border-left-color: #2e9e6b; }
+.popup-warning { border-left-color: #e0a100; }
+.popup-danger, .popup-error { border-left-color: #d64545; }
+
+.popup-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.popup-title { font-weight: 600; }
+
+.popup-link {
+  display: block;
+  padding: .3rem 0;
+}
+
+.popup .btn-close {
+  flex: none;
+  margin-left: .75rem;
+  padding: .3rem;
+  font-size: .75rem;
+}
+
+.popup-leaving {
+  opacity: 0;
+  transform: translateX(1.5rem);
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+@media (max-width: 575.98px) {
+  .popups {
+    left: .75rem;
+    right: .75rem;
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup { animation: none; transition: none; }
+}
+
+@media print {
+  .popups { display: none; }
+}

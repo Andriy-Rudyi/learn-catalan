@@ -7,6 +7,9 @@ highlights, headings; cleaned by notes/rich.py), and for the vocabulary items
 in it (word, its language, its translation where the notes give one), and the
 answer, JSON, is checked. Nothing of the photo is kept.
 
+A page photographed on its side is turned upright first (``upright``, one
+or two more small requests): models guess most of the words of a page lying down.
+
 Only the person's own keys (flaskblog/ai_keys) are used, in the order they
 were added: the site has none for this, so that everyone's photos do not
 live off one quota. A Gemini key with the default model also tries
@@ -33,17 +36,23 @@ languages (often Catalan, Ukrainian, English, Spanish, French or German). The
 page may be turned sideways or upside down in the photo: read it the right way up.
 
 1. "html": the notes as an HTML fragment that keeps how they look. Transcribe the
-   text exactly as written: do not translate, correct or complete it; write [?]
-   for what cannot be read. Use only these tags: p, br, h2, h3, strong, em, u, s,
+   text exactly as written: do not translate, correct or complete it, and never
+   guess: write [?] for what cannot be read. Cyrillic words are mostly Ukrainian
+   (і, ї, є, ґ), sometimes Russian: keep the letters on the page, do not turn one
+   language into the other. Use only these tags: p, br, h2, h3, strong, em, u, s,
    span, mark, ul, ol, li, table, thead, tbody, tr, th, td (with colspan and
    rowspan for merged cells), hr.
    - Notes laid out in columns (a word, then its translations or examples side by
      side; a conjugation; any grid, ruled or not) are a <table>, one <tr> a row
      and one <td> a cell, header cells <th>; a cell that runs over several lines
      on paper keeps them with <br>.
-   - A title or underlined heading is <h2> or <h3>; numbered or bulleted lines
-     are <ol>/<ul>; underlined words <u>; crossed-out words <s>; words written
-     larger or in capitals for emphasis <strong>.
+   - Leave nothing out: numbers of exercises, words in the margins and corners,
+     and small words written above or below a line, each where it belongs. A
+     translation written over a word: the word, then the translation in brackets.
+   - A title or underlined heading is <h2> or <h3>; bulleted lines are <ul>;
+     numbered lines are <p>, each with its number as written ("✓ 2) is reading"),
+     not <ol>, which would number them again; underlined words <u>; crossed-out
+     words <s>; words written larger or in capitals for emphasis <strong>.
    - Ink: say nothing about the colour of most of the text (the pen the notes are
      written with). Words in another colour of ink (a red correction, a green
      example) are <span style="color: red"> (or green, blue, purple, orange,
@@ -63,6 +72,25 @@ page may be turned sideways or upside down in the photo: read it the right way u
    Only vocabulary items, not every word of a running text.
 3. "title": a short title for the notes (at most 8 words), in their language.
 """
+
+# Models read a page lying on its side badly (they guess most words) and cannot
+# say how it is turned, but they do see which of four copies is upright.
+TURN_PROMPT = """The picture shows the same page of notes four times, turned four ways:
+1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). In which one is the
+text upright, so that it can be read normally, from left to right with the letters
+standing up? Answer with a JSON object: "words": two words you read there, and
+"upright": its number."""
+TURN_SCHEMA = {
+    'type': 'OBJECT',
+    'properties': {'words': {'type': 'STRING'}, 'upright': {'type': 'INTEGER'}},
+    'required': ['words', 'upright'],
+}
+# With a Gemini key. The second is asked when the first is busy or over its
+# limit, and first for the second look: the two are seldom wrong together.
+TURN_MODELS = ('gemini-3.5-flash-lite', 'gemini-3.1-flash-lite')
+TURN_SIDE = 900  # of each copy
+TURN_SECONDS = 12  # for one question
+TURN_TOTAL_SECONDS = 30
 
 SCHEMA = {
     'type': 'OBJECT',
@@ -132,12 +160,83 @@ def shrink(data):
     return out.getvalue()
 
 
+def _four_ways(image):
+    """A JPEG of the page turned by 0, 90, 180 and 270 degrees, numbered."""
+    from PIL import Image, ImageDraw, ImageFont
+    gap = 20
+    sheet = Image.new('RGB', (2 * TURN_SIDE + gap, 2 * TURN_SIDE + gap), 'black')
+    draw = ImageDraw.Draw(sheet)
+    for index in range(4):
+        copy = image.rotate(90 * index, expand=True)
+        copy.thumbnail((TURN_SIDE, TURN_SIDE))
+        left, top = index % 2 * (TURN_SIDE + gap), index // 2 * (TURN_SIDE + gap)
+        sheet.paste(copy, (left, top))
+        draw.rectangle((left, top, left + 70, top + 70), fill='red')
+        draw.text((left + 18, top + 2), str(index + 1), fill='white', font=ImageFont.load_default(60))
+    out = io.BytesIO()
+    sheet.save(out, 'JPEG', quality=85)
+    return out.getvalue()
+
+
+def _ask_turn(key, model, sheet, seconds):
+    """The JSON answer to TURN_PROMPT (separate, for the tests)."""
+    api_key = providers.unseal(key.sealed_key)
+    if api_key is None:
+        raise providers.ProviderError('key', 'cannot be decrypted')
+    return providers.ask_json(key.provider, api_key, model, TURN_PROMPT, sheet,
+                              TURN_SCHEMA if key.provider == 'gemini' else None, seconds)
+
+
+def _upright_copy(sheet, keys, deadline, models=TURN_MODELS):
+    """The number of the upright copy on *sheet* (1 to 4), from the first key
+    and model that say; None when none does."""
+    for key in keys:
+        for model in models if key.provider == 'gemini' else (key.model,):
+            left = deadline - time.monotonic()
+            if left < 3:
+                return None
+            try:
+                number = int(_ask_turn(key, model, sheet, min(TURN_SECONDS, left))['upright'])
+                if number in (1, 2, 3, 4):
+                    return number
+            except (KeyError, TypeError, ValueError):
+                continue
+            except providers.ProviderError as error:
+                current_app.logger.warning('own key %s (%s): how the page is turned: %s %s',
+                                           key.id, model, error.reason, error.detail)
+                if error.reason == 'key':
+                    break
+    return None
+
+
+def upright(jpeg, keys):
+    """The photo turned so that its text can be read; as it is when that
+    cannot be told (the reading itself then says what is wrong with a key).
+    A turned page is asked about once more, the other model first: now and
+    then one takes an upright page for a page on its side."""
+    from PIL import Image
+    page = Image.open(io.BytesIO(jpeg))
+    deadline = time.monotonic() + TURN_TOTAL_SECONDS
+    turned = 0
+    for models in (TURN_MODELS, TURN_MODELS[::-1]):
+        number = _upright_copy(_four_ways(page.rotate(turned, expand=True)), keys, deadline, models)
+        if number in (None, 1):
+            break
+        turned = (turned + 90 * (number - 1)) % 360
+    if not turned:
+        return jpeg
+    out = io.BytesIO()
+    page.rotate(turned, expand=True).save(out, 'JPEG', quality=90)
+    return out.getvalue()
+
+
 # With a Gemini key and the default model: tried in turn when that one is
 # busy (503), over its limit (429: each model has its own) or gone (404:
 # Google retires models for new users). All the requests for a photo share
 # about 100 seconds, so that the page ends before the server gives up (120).
-FALLBACK_MODELS = ('gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest',
-                   'gemini-3.1-flash-lite')
+# 3.1 Flash-Lite read handwriting a little better than 3.5 on the pages tried.
+FALLBACK_MODELS = ('gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.5-flash',
+                   'gemini-flash-lite-latest')
 TOTAL_SECONDS = 100
 OUTPUT_TOKENS = 16000
 MODEL_SECONDS = 45
@@ -166,6 +265,7 @@ def _answer(jpeg, keys):
     tries += [(key, model) for key in keys for model in FALLBACK_MODELS
               if key.provider == 'gemini' and key.model == providers.PROVIDERS['gemini']['default_model']]
     deadline = time.monotonic() + TOTAL_SECONDS
+    jpeg = upright(jpeg, keys)
     failed = {}  # key -> why its own model failed
     for key, model in tries:
         left = deadline - time.monotonic()
