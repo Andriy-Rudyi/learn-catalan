@@ -31,6 +31,8 @@ dictionary to ``data/derived/uk-ca.jsonl``::
 pivot-import`` gives the words that have no Ukrainian translation the sure
 proposals, as drafts (``reviewed = False``: the page says the translation
 is automatic and unchecked, and it waits on the translation platform).
+Where these routes find nothing, it takes the draft of
+``data/derived/uk-drafts.jsonl`` (see the README there).
 """
 
 import functools
@@ -43,6 +45,7 @@ from flaskblog.vocabulary import apertium, wiktionary
 from flaskblog.vocabulary.wiktionary import en_key, es_key, uk_key
 
 DERIVED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'derived', 'uk-ca.jsonl')
+DRAFTS_FILE = os.path.join(os.path.dirname(DERIVED_FILE), 'uk-drafts.jsonl')
 
 # Parts of speech that must agree between the Catalan and the Ukrainian word.
 _STRICT_POS = ('noun', 'verb', 'adjective', 'adverb')
@@ -185,6 +188,13 @@ def ukrainian(term, pos, translation_en, sure_only=True):
 
 # -- the dictionary's words -----------------------------------------------------------------
 
+def load_drafts(path=DRAFTS_FILE):
+    """{(term, part of speech): [Ukrainian of each meaning, '' for none]}."""
+    with io.open(path, encoding='utf-8') as handle:
+        rows = [json.loads(line) for line in handle if line.strip()]
+    return {(row['w'], row.get('pos') or ''): row['uk'] for row in rows}
+
+
 def import_translations(words=None, sure_only=True):
     """Give each word (all by default) without a Ukrainian translation the
     derived one, meaning by meaning, as a draft. Returns how many words got
@@ -196,18 +206,21 @@ def import_translations(words=None, sure_only=True):
         # Only the words still without Ukrainian, a thousand at a time.
         words = (Word.query.filter(~Word.translations.any(WordTranslation.lang == 'uk'))
                  .order_by(Word.id).yield_per(1000))
+    drafts = load_drafts()
     added = 0
     for word in words:
         if word.translations.get('uk') is not None and word.translations['uk'].translation:
             continue
         english = word.translations.get('en')
-        if english is None or not english.translation:
-            continue
-        texts = ukrainian(word.term, word.part_of_speech, english.translation, sure_only)
+        texts = []
+        if english is not None and english.translation:
+            texts = ukrainian(word.term, word.part_of_speech, english.translation, sure_only)
+        if not any(texts):
+            texts = drafts.get((word.term, word.part_of_speech or ''), [])
         if not any(texts):
             continue
         if len(texts) != len(word.senses):
-            senses.sync_from_flat(word, ['en'])
+            senses.sync_from_flat(word, ['en', 'es'])
         if len(texts) != len(word.senses):
             continue
         for sense, text in zip(word.senses, texts):
