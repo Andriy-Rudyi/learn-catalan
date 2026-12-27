@@ -1075,6 +1075,7 @@ MESSAGES = {
     'народна': 'traditionnel',
     'написана для сайту': 'écrit pour ce site',
     'Урок:': 'Leçon :',
+    'Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Virelangues avec traduction et audio à deux vitesses : chacun entraîne un seul son.',
     # Record yourself and compare
     'Запиши себе й порівняй': 'Enregistrez-vous et comparez',
     'Зупинити запис': 'Arrêter l’enregistrement',

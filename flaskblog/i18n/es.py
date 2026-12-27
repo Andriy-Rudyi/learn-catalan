@@ -1072,6 +1072,7 @@ MESSAGES = {
     'народна': 'popular',
     'написана для сайту': 'escrito para este sitio',
     'Урок:': 'Lección:',
+    'Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Trabalenguas con traducción y audio a dos velocidades: cada uno entrena un solo sonido.',
     # Record yourself and compare
     'Запиши себе й порівняй': 'Grábate y compara',
     'Зупинити запис': 'Detener la grabación',

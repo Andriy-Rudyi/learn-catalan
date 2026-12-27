@@ -1,7 +1,7 @@
 from flask import Blueprint, abort, render_template, request, url_for
 
 from flaskblog import features
-from flaskblog.i18n import content_language, get_locale, gettext as _
+from flaskblog.i18n import content_language, gettext as _
 from flaskblog.phonetics import service, trainer, twisters
 
 phonetics = Blueprint('phonetics', __name__)
@@ -41,12 +41,8 @@ def tongue_twisters():
     return render_template(
         'tongue_twisters.html',
         title=_('Скоромовки'),
-        twisters=twisters.load(),
-        lessons={lesson['slug']: lesson for lesson in service.load_lessons()},
-        levels=twisters.LEVELS,
-        slow=twisters.SLOW,
-        normal=twisters.NORMAL,
-        locale=get_locale(),
+        **twisters.page('ca', {lesson['slug']: (lesson['title'], url_for('phonetics.lesson', slug=lesson['slug']))
+                               for lesson in service.load_lessons()}),
     )
 
 

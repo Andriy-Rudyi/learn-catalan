@@ -294527,6 +294527,7 @@
  ],
  "phonetics": [
   {
+   "sound": "nasales",
    "title": "Носові голосні",
    "level": "A1",
    "paragraphs": [
@@ -296741,6 +296742,7 @@
    ]
   },
   {
+   "sound": "eu",
    "title": "Голосні eu: [ø] та [œ]",
    "summary": "Ви навчитеся вимовляти eu та œu, два голосні звуки, яких немає в українській.",
    "paragraphs": [
@@ -297357,6 +297359,7 @@
    ]
   },
   {
+   "sound": "ch-j-gn",
    "title": "Le poisson, le jambon: ch, j, gn",
    "summary": "Ви навчитеся вимовляти ch, j, м'яке g та gn.",
    "paragraphs": [
@@ -300346,6 +300349,7 @@
    }
   },
   {
+   "sound": "u-r",
    "title": "Звук [y] і літера r",
    "level": "A2",
    "paragraphs": [
@@ -301593,6 +301597,7 @@
    ]
   },
   {
+   "sound": "semi-voyelles",
    "title": "Fille, oui, nuit: напівголосні",
    "summary": "Ви вивчите три швидкі звуки, які приєднуються до голосного.",
    "paragraphs": [
@@ -302287,6 +302292,7 @@
    }
   },
   {
+   "sound": "c-g",
    "title": "C, ç, g, gu: дві літери, два звуки",
    "summary": "Ви дізнаєтеся, коли c та g звучать м'яко, а коли твердо.",
    "paragraphs": [

@@ -1,0 +1,14 @@
+{#- The tongue twisters of a pronunciation lesson, at its bottom. -#}
+{% if twisters %}
+  <div class="content-section mt-3" id="tongue-twisters">
+    <h4 class="grammar-heading mt-0">{{ _('Скоромовки до цього уроку') }}</h4>
+    <ul class="list-unstyled mb-0">
+      {% for item in twisters %}
+        <li class="mb-1">
+          <span class="ipa small">[{{ item.ipa }}]</span>
+          <a href="{{ twisters_url }}#{{ item.slug }}" lang="{{ lang }}">{{ item.text }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

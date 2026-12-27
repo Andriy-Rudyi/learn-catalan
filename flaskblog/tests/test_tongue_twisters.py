@@ -5,8 +5,9 @@ import html
 import re
 import unittest
 
-from flaskblog import features
+from flaskblog import features, sites
 from flaskblog.i18n import LANGUAGES
+from flaskblog.langsites import content
 from flaskblog.phonetics import service, twisters
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.tests.test_i18n import cyrillic_snippets
@@ -121,3 +122,70 @@ class RecordAndCompareTests(AppTestCase):
     def test_the_monologue_uses_the_same_recorder(self):
         body = self._page('/c1/monologue')
         self.assertLess(body.index('/recorder.js'), body.index('/course-monologue.js'))
+
+
+class SectionTwistersTests(AppTestCase):
+    """/<section>/tongue-twisters of every other language."""
+
+    def _page(self, url):
+        response = self.client.get(url)
+        self.assertEqual(200, response.status_code, url)
+        return html.unescape(response.get_data(as_text=True))
+
+    def test_the_data(self):
+        for site in sites.SECTIONS:
+            items = twisters.load(site.code)
+            self.assertGreaterEqual(len(items), 10, site.code)
+            slugs = {twisters.lesson_key(lesson) for lesson in content.load(site.code)['phonetics']}
+            for key in ('slug', 'text'):
+                self.assertEqual(len(items), len({item[key] for item in items}), (site.code, key))
+            for item in items:
+                where = (site.code, item['slug'])
+                self.assertRegex(item['slug'], r'^[a-z0-9-]+$')
+                self.assertIn(item['level'], twisters.LEVELS, where)
+                self.assertIn(item['origin'], ('folk', 'site'), where)
+                self.assertTrue(item['ipa'], where)
+                self.assertTrue(any(part in item['text'].lower()
+                                    for part in item['spelling'].replace('-', '').split(', ')), where)
+                if 'lesson' in item:
+                    self.assertIn(item['lesson'], slugs, where)
+                else:   # only the Ukrainian phonetics has too few lessons
+                    self.assertEqual('uk', site.code, where)
+                for lang in LANGUAGES:
+                    if lang == site.code:
+                        self.assertNotIn(lang, item, where)
+                    else:
+                        self.assertEqual(lang == 'uk', bool(CYRILLIC.search(item[lang])), (where, lang))
+                self.assertEqual(site.code == 'uk', bool(CYRILLIC.search(item['text'])), where)
+
+    def test_the_page_in_every_interface_language(self):
+        for site in sites.SECTIONS:
+            items = twisters.load(site.code)
+            for lang in LANGUAGES:
+                body = self._page('/{}/tongue-twisters?lang={}'.format(site.slug, lang))
+                for item in items:
+                    self.assertIn(item['text'], body)
+                    self.assertIn(item.get(lang, ''), body)
+                if lang != 'uk' and site.code != 'uk':
+                    self.assertEqual([], cyrillic_snippets(body.replace('Українська', '')), (site.slug, lang))
+            self.assertEqual(len(items), body.count('class="btn-record '))
+            self.assertEqual(3 * len(items), body.count(
+                'data-lang="{}"'.format('en-US' if site.code == 'en' else site.code)))
+
+    def test_links_both_ways(self):
+        for site in sites.SECTIONS:
+            page = self._page('/{}/tongue-twisters'.format(site.slug))
+            numbers = {twisters.lesson_key(lesson): number
+                       for number, lesson in enumerate(content.load(site.code)['phonetics'], 1)}
+            for item in twisters.load(site.code):
+                if 'lesson' in item:
+                    url = '/{}/phonetics/{}'.format(site.slug, numbers[item['lesson']])
+                    self.assertIn('href="{}"'.format(url), page)
+                    self.assertIn('href="/{}/tongue-twisters#{}"'.format(site.slug, item['slug']), self._page(url))
+
+    def test_the_switch(self):
+        self.assertIn('href="/german/tongue-twisters"', self._page('/german/'))
+        features.set_override('tongue_twisters', False)
+        self.assertEqual(404, self.client.get('/german/tongue-twisters').status_code)
+        for url in ('/german/', '/german/phonetics/1'):
+            self.assertNotIn('/tongue-twisters', self._page(url), url)

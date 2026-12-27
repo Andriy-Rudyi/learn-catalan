@@ -1071,6 +1071,7 @@ MESSAGES = {
     'народна': 'popular',
     'написана для сайту': 'escrit per a aquest web',
     'Урок:': 'Lliçó:',
+    'Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Embarbussaments amb traducció i àudio a dues velocitats: cadascun entrena un sol so.',
     # Record yourself and compare
     'Запиши себе й порівняй': 'Enregistra’t i compara',
     'Зупинити запис': 'Atura l’enregistrament',

@@ -1207,6 +1207,7 @@ MESSAGES = {
     'народна': 'traditional',
     'написана для сайту': 'written for this site',
     'Урок:': 'Lesson:',
+    'Скоромовки з перекладом і озвученням у двох темпах: кожна тренує один звук.': 'Tongue twisters with a translation and audio at two speeds: each one trains a single sound.',
     # Record yourself and compare
     'Запиши себе й порівняй': 'Record yourself and compare',
     'Зупинити запис': 'Stop recording',

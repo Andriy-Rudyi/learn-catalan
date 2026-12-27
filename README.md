@@ -849,6 +849,11 @@ from books or other sites. `TONGUE_TWISTERS=False`, or the switch
 `tongue_twisters`, removes the page, its menu item, the links and the
 sitemap entry; by default it is on only on the test site.
 
+Each language section has its own at `/<section>/tongue-twisters`
+(`flaskblog/langsites/data/<code>/tongue_twisters.json`, the same fields),
+under the same switch. They link to the section's phonetics lessons by the
+lesson's `sound` (or `slug`) in `content.json`; a sound no lesson explains yet has no link.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
