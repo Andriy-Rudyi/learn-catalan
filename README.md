@@ -677,7 +677,9 @@ here: the text is the author's).
   paragraph, under the same slug as the original: that is how a selection
   finds its translation in the book (`flaskblog/reader/parallel.py`). They
   were translated for this site from the English, except *Rikki-Tikki-Tavi*
-  in French (Louis Fabulet and Robert d'Humières, 1899).
+  in French (Louis Fabulet and Robert d'Humières, 1899). So was *Alice* into
+  Catalan, Ukrainian and Spanish; its puns and parodies are remade in each
+  language, not explained.
 - **Before translating a work, look for a finished translation in the public
   domain** (Project Gutenberg, Wikisource, Projekt Gutenberg-DE) and take
   that. Taken so far: *Alice* in French (Henri Bué, 1869) and German (Antonie
@@ -690,8 +692,7 @@ here: the text is the author's).
   and a selection there is translated by the browser's model as usual.
   Magnus died in 1947: free in most of Europe since 2018 and in the United
   States since 2023, but in Spain (80 years) only from 1 January 2028.
-- Still without a translation: *Alice* in Ukrainian, Catalan and Spanish,
-  *Othello* in Ukrainian, *Martin Eden* after chapter 5 in Ukrainian and after
+- Still without a translation: *Othello* in Ukrainian, *Martin Eden* after chapter 5 in Ukrainian and after
   chapter 1 in Spanish and French, *Winnie-the-Pooh*.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".

@@ -123,6 +123,32 @@ class TranslatedStoriesTests(AppTestCase):
                     self.assertEqual(200, answer.status_code, (code, slug))
                     self.assertIn(title, answer.get_data(as_text=True))
 
+    def test_alice(self):
+        """All twelve chapters, with their titles, in the languages that had no
+        free translation."""
+        for code, address, name in (('ca', '/reading', 'Alícia'), ('uk', '/ukrainian/reading', 'Аліса'),
+                                    ('es', '/spanish/reading', 'Alicia')):
+            for number in range(1, 13):
+                text = parallel.paragraphs(code, 'alice-in-wonderland', number)
+                original = parallel.paragraphs('en', 'alice-in-wonderland', number)
+                self.assertEqual(len(original), len(text), (code, number))
+                for index, (here, there) in enumerate(zip(text, original), 1):
+                    place = (code, number, index)
+                    self.assertTrue(here.strip(), place)
+                    self.assertEqual(there.count(' / '), here.count(' / '), place)
+                    self.assertEqual(here.count('«'), here.count('»'), place)
+                    self.assertEqual(here.count('„'), here.count('“'), place)
+                    self.assertNotIn('"', here, place)
+                    if code == 'uk':  # but for the Mouse's French
+                        self.assertNotRegex(here.replace('Où est ma chatte', ''), '[A-Za-z]', place)
+                    else:
+                        self.assertNotRegex(here, '[а-яіїєґА-ЯІЇЄҐ]', place)
+            self.assertIn(name, self.client.get(address).get_data(as_text=True))
+            self.assertIn('XII. ', self.client.get(address + '/alice-in-wonderland').get_data(as_text=True))
+            page = self.client.get(address + '/alice-in-wonderland/12')
+            self.assertEqual(200, page.status_code, code)
+            self.assertIn(name, page.get_data(as_text=True))
+
 
 class OldTranslationsTests(AppTestCase):
     """Translations by others, long in the public domain: whole, clean of the
