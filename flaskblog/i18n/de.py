@@ -1123,4 +1123,9 @@ MESSAGES = {
     'Завантажити PDF': 'PDF herunterladen',
     'Книга PDF для друку': 'PDF-Buch zum Drucken',
     '© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, але не продавати.': '© {year} {site}, {host}. Drucken und Verteilen zum Lernen und für den Unterricht ist erlaubt, der Verkauf nicht.',
+
+    # -- videos in lessons -----------------------------------------------
+    'Відео до теми': 'Videos zum Thema',
+    'Відео завантажується з YouTube лише після натискання.':
+        'Das Video wird erst nach dem Anklicken von YouTube geladen.',
 }

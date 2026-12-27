@@ -116,6 +116,22 @@
     </ul>
   {% endif %}
 
+  {% if item.videos %}
+    <h4 class="grammar-heading">{{ _('Відео до теми') }}</h4>
+    <div class="lesson-videos">
+      {% for video in item.videos %}
+        <div class="lesson-video">
+          <a class="lesson-video-open" href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener" data-video="{{ video.id }}">
+            <span class="lesson-video-play" aria-hidden="true">▶</span>
+            <span><span class="lesson-video-title" lang="{{ lang_site.code }}">{{ video.title }}</span>
+              <span class="small text-muted">{{ video.channel }} · YouTube</span></span>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="small text-muted">{{ _('Відео завантажується з YouTube лише після натискання.') }}</p>
+  {% endif %}
+
   {% with exercises = item.exercises, exercise_lang = lang_site.code %}{% include "partials/exercises.html" %}{% endwith %}
 
   {% if trainer_url %}
@@ -145,5 +161,7 @@
 </div>
 {% endblock %}
 {% block scripts %}
+{{ super() }}
+{% if item.videos %}<script src="{{ url_for('static', filename='lesson-video.js') }}"></script>{% endif %}
 {% if page_key == 'phonetics' %}{% include "partials/record_compare.html" %}{% endif %}
 {% endblock %}

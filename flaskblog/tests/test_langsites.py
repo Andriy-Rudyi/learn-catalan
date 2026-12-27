@@ -835,6 +835,52 @@ class SectionTests(AppTestCase):
         self.assertEqual(200, self.client.get('/dictionary').status_code)
 
 
+class LessonVideoTests(AppTestCase):
+    """The YouTube videos of the lessons (data/<code>/videos.json)."""
+
+    def test_file(self):
+        from flaskblog.langsites import content
+        found = content.videos('en')
+        self.assertEqual({'grammar', 'vocabulary', 'phonetics', 'course'}, set(found))
+        for part, lessons in found.items():
+            titles = [item['title'] for item in content_of('en')[part]]
+            for title, clips in lessons.items():
+                self.assertEqual(1, titles.count(title), title)
+                self.assertTrue(1 <= len(clips) <= 3, title)
+                self.assertEqual(len(clips), len({clip['id'] for clip in clips}), title)
+                for clip in clips:
+                    self.assertRegex(clip['id'], r'^[\w-]{11}$')
+                    self.assertTrue(clip['title'] and clip['channel'], title)
+                    self.assertNotRegex(clip['title'] + clip['channel'], '[а-яіїєґА-ЯІЇЄҐ]')
+
+    def test_shown_in_the_lesson_without_loading_youtube(self):
+        from flaskblog.langsites import content
+        for lang, heading in (('uk', 'Відео до теми'), ('en', 'Videos on the topic'), ('de', 'Videos zum Thema')):
+            for part, lessons in content.videos('en').items():
+                title = next(iter(lessons))
+                number = [item['title'] for item in content_of('en')[part]].index(title) + 1
+                body = self.client.get('/english/{}/{}?lang={}'.format(part, number, lang)).get_data(as_text=True)
+                self.assertIn(heading, body)
+                for clip in lessons[title]:
+                    self.assertIn('data-video="{}"'.format(clip['id']), body)
+                    self.assertIn('https://www.youtube.com/watch?v=' + clip['id'], body)
+                    self.assertIn(html.escape(clip['title'], quote=False).split('&')[0].split("'")[0].split('"')[0], body)
+                self.assertIn('lesson-video.js', body)
+                self.assertNotIn('<iframe', body)
+                self.assertNotIn('ytimg.com', body)
+
+    def test_a_lesson_without_videos_has_no_block(self):
+        from flaskblog.langsites import content
+        lessons = content.videos('en')['grammar']
+        number = next(n for n, item in enumerate(content_of('en')['grammar'], 1) if item['title'] not in lessons)
+        for address in ('/english/grammar/{}'.format(number), '/german/grammar/1'):
+            response = self.client.get(address)
+            self.assertEqual(200, response.status_code)
+            body = response.get_data(as_text=True)
+            self.assertNotIn('Відео до теми', body)
+            self.assertNotIn('lesson-video.js', body)
+
+
 class SectionDictionaryListTests(AppTestCase):
     """The dictionary of a section is browsed like the Catalan one: every
     word, the commonest first, with filters, a "+" and its own "My

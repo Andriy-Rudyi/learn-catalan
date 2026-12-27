@@ -16,7 +16,7 @@ from flask import current_app, url_for
 
 from flaskblog.i18n import get_locale
 
-UPDATED = '2026-12-24'
+UPDATED = '2026-12-27'
 
 UK = [
     ('who', 'Хто відповідає за ваші дані',
@@ -52,6 +52,8 @@ UK = [
      'зашифровані нічні копії бази (90 днів).</li>'
      '<li><strong>Google</strong> і <strong>Telegram</strong>: лише якщо ви входите через них або '
      'відкриваєте сайт у Telegram.</li>'
+     '<li><strong>YouTube</strong> (Google): лише якщо ви запускаєте відео в уроці; до натискання нічого '
+     'звідти не завантажується.</li>'
      '<li><strong>Сервіс ШІ, ключ якого ви додали</strong> (наприклад, Google Gemini, OpenAI, Anthropic): '
      'отримує фото конспекту або виділений текст, тільки коли ви натискаєте кнопку, і обробляє їх за '
      'власними умовами.</li>'
@@ -121,6 +123,8 @@ EN = [
      'encrypted nightly copies of the database (90 days).</li>'
      '<li><strong>Google</strong> and <strong>Telegram</strong>: only if you log in with them or open the '
      'site in Telegram.</li>'
+     '<li><strong>YouTube</strong> (Google): only if you play a video in a lesson; nothing loads from there '
+     'before you press it.</li>'
      '<li><strong>The AI service whose key you added</strong> (for example Google Gemini, OpenAI, '
      'Anthropic): receives a photo of notes or the text you selected, only when you press the button, and '
      'handles it under its own terms.</li>'
@@ -192,6 +196,8 @@ ES = [
      'también guarda copias nocturnas cifradas de la base de datos (90 días).</li>'
      '<li><strong>Google</strong> y <strong>Telegram</strong>: solo si entras con ellos o abres el sitio en '
      'Telegram.</li>'
+     '<li><strong>YouTube</strong> (Google): solo si reproduces un vídeo de una lección; antes de pulsarlo no '
+     'se carga nada de allí.</li>'
      '<li><strong>El servicio de IA cuya clave añadiste</strong> (por ejemplo Google Gemini, OpenAI, '
      'Anthropic): recibe la foto de los apuntes o el texto seleccionado, solo cuando pulsas el botón, y los '
      'trata según sus propias condiciones.</li>'
@@ -270,6 +276,8 @@ FR = [
      'conserve aussi des copies nocturnes chiffrées de la base de données (90 jours).</li>'
      '<li><strong>Google</strong> et <strong>Telegram</strong> : seulement si vous vous connectez avec eux ou '
      'ouvrez le site dans Telegram.</li>'
+     '<li><strong>YouTube</strong> (Google) : seulement si vous lancez une vidéo dans une leçon ; rien n’en est '
+     'chargé avant que vous appuyiez dessus.</li>'
      '<li><strong>Le service d’IA dont vous avez ajouté la clé</strong> (par exemple Google Gemini, OpenAI, '
      'Anthropic) : reçoit la photo de vos notes ou le texte sélectionné, seulement quand vous appuyez sur le '
      'bouton, et les traite selon ses propres conditions.</li>'
@@ -344,6 +352,8 @@ CA = [
      'guarda còpies nocturnes xifrades de la base de dades (90 dies).</li>'
      '<li><strong>Google</strong> i <strong>Telegram</strong>: només si hi entres o obres el lloc a '
      'Telegram.</li>'
+     '<li><strong>YouTube</strong> (Google): només si reprodueixes un vídeo d’una lliçó; abans de prémer-lo no '
+     'se’n carrega res.</li>'
      '<li><strong>El servei d’IA la clau del qual has afegit</strong> (per exemple Google Gemini, OpenAI, '
      'Anthropic): rep la foto dels apunts o el text seleccionat, només quan prems el botó, i els tracta '
      'segons les seves pròpies condicions.</li>'
@@ -421,6 +431,8 @@ DE = [
      'außerdem verschlüsselte nächtliche Kopien der Datenbank auf (90 Tage).</li>'
      '<li><strong>Google</strong> und <strong>Telegram</strong>: nur, wenn Sie sich damit anmelden oder die '
      'Website in Telegram öffnen.</li>'
+     '<li><strong>YouTube</strong> (Google): nur, wenn Sie in einer Lektion ein Video abspielen; vorher wird von '
+     'dort nichts geladen.</li>'
      '<li><strong>Der KI-Dienst, dessen Schlüssel Sie hinzugefügt haben</strong> (zum Beispiel Google Gemini, '
      'OpenAI, Anthropic): erhält ein Foto der Notizen oder den markierten Text, nur wenn Sie die Schaltfläche '
      'drücken, und verarbeitet sie nach seinen eigenen Bedingungen.</li>'
