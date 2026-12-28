@@ -514,6 +514,13 @@ html[data-design="modern"] .btn-group > .btn {
   border: 0;
 }
 
+/* The one picked of several (/suggest, /suggestions): plainly different. */
+html[data-design="modern"] .pick-one .btn-outline-secondary {
+  --bs-btn-active-color: var(--brand-contrast);
+  --bs-btn-active-bg: var(--brand);
+  --bs-btn-active-border-color: var(--brand);
+}
+
 html[data-design="modern"] .btn-group > .btn-outline-info {
   --bs-btn-color: var(--muted-text);
   --bs-btn-bg: transparent;

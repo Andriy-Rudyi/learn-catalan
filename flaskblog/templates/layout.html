@@ -309,8 +309,13 @@
             {% endif %}
             {% endif %}
             <li class="lc-menu-sep" role="separator"></li>
+            <li><a class="lc-menu-link{% if endpoint == 'suggestions.suggest' %} active{% endif %}"
+                   href="{{ url_for('suggestions.suggest', section=lang_site.slug if in_section else none) }}">{{ icon('suggest') }}<span>{{ _('Запропонувати матеріал') }}</span></a></li>
             {% if current_user.is_authenticated %}
               {% if is_admin() %}
+              {% set waiting = open_suggestions() %}
+              <li><a class="lc-menu-link lc-menu-minor{% if endpoint == 'suggestions.review' %} active{% endif %}"
+                     href="{{ url_for('suggestions.review') }}">{{ icon('suggest') }}<span>{{ _('Пропозиції матеріалів') }}</span>{% if waiting %}<span class="beta-badge">{{ waiting }}</span>{% endif %}</a></li>
               <li><a class="lc-menu-link lc-menu-minor" href="{{ url_for('posts.new_post') }}">{{ icon('new') }}<span>{{ _('Новий урок') }}</span></a></li>
               {% endif %}
               <li><a class="lc-menu-link lc-menu-minor" href="{{ url_for('users.logout') }}">{{ icon('logout') }}<span>{{ _('Вийти') }}</span></a></li>

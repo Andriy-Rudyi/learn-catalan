@@ -16,7 +16,7 @@ from flask import current_app, url_for
 
 from flaskblog.i18n import get_locale
 
-UPDATED = '2026-12-27'
+UPDATED = '2026-12-28'
 
 UK = [
     ('who', 'Хто відповідає за ваші дані',
@@ -33,7 +33,7 @@ UK = [
      '<li><strong>Ваші ключі ШІ:</strong> якщо ви додали власний ключ до сервісу ШІ, ми зберігаємо його '
      'зашифрованим і показуємо лише останні символи.</li>'
      '<li><strong>Те, що ви надсилаєте на сайт:</strong> пропозиції слів і перекладів, коментарі. Вони '
-     'можуть бути видимі іншим.</li>'
+     'можуть бути видимі іншим. Запропоновані книги, відео, уроки та інше бачите лише ви й редактори сайту.</li>'
      '<li><strong>Технічні дані:</strong> IP-адреса й адреса сторінки в журналах сервера, лічильник невдалих '
      'спроб входу (у пам’яті сервера, кілька хвилин). Потрібні для безпеки й пошуку помилок.</li>'
      '</ul>'
@@ -101,7 +101,7 @@ EN = [
      '<li><strong>Your AI keys:</strong> if you added a key of your own for an AI service, we keep it '
      'encrypted and show only its last characters.</li>'
      '<li><strong>What you send to the site:</strong> suggested words and translations, comments. Others '
-     'may see them.</li>'
+     'may see them. The books, videos, lessons and other things you propose are seen only by you and the site’s editors.</li>'
      '<li><strong>Technical data:</strong> the IP address and the page address in the server logs, a count '
      'of failed login attempts (in the server’s memory, for a few minutes). Needed for security and for '
      'finding faults.</li>'
@@ -174,7 +174,7 @@ ES = [
      '<li><strong>Tus claves de IA:</strong> si añadiste una clave propia de un servicio de IA, la guardamos '
      'cifrada y mostramos solo sus últimos caracteres.</li>'
      '<li><strong>Lo que envías al sitio:</strong> propuestas de palabras y traducciones, comentarios. Otras '
-     'personas pueden verlos.</li>'
+     'personas pueden verlos. Los libros, vídeos, lecciones y demás que propones solo los ven tú y los editores del sitio.</li>'
      '<li><strong>Datos técnicos:</strong> la dirección IP y la página en los registros del servidor, y un '
      'contador de intentos de entrada fallidos (en la memoria del servidor, unos minutos). Necesarios para '
      'la seguridad y para encontrar errores.</li>'
@@ -253,7 +253,8 @@ FR = [
      '<li><strong>Vos clés d’IA :</strong> si vous avez ajouté votre propre clé d’un service d’IA, nous la '
      'conservons chiffrée et n’en montrons que les derniers caractères.</li>'
      '<li><strong>Ce que vous envoyez au site :</strong> propositions de mots et de traductions, '
-     'commentaires. D’autres personnes peuvent les voir.</li>'
+     'commentaires. D’autres personnes peuvent les voir. Les livres, vidéos, leçons et autres idées que vous '
+     'proposez ne sont vus que par vous et les éditeurs du site.</li>'
      '<li><strong>Données techniques :</strong> l’adresse IP et la page dans les journaux du serveur, un '
      'compteur de tentatives de connexion échouées (dans la mémoire du serveur, quelques minutes). '
      'Nécessaires pour la sécurité et pour trouver les erreurs.</li>'
@@ -331,7 +332,7 @@ CA = [
      '<li><strong>Les teves claus d’IA:</strong> si has afegit una clau pròpia d’un servei d’IA, la guardem '
      'xifrada i només en mostrem els últims caràcters.</li>'
      '<li><strong>El que envies al lloc:</strong> propostes de paraules i traduccions, comentaris. Altres '
-     'persones els poden veure.</li>'
+     'persones els poden veure. Els llibres, vídeos, lliçons i altres coses que proposes només els veieu tu i els editors del lloc.</li>'
      '<li><strong>Dades tècniques:</strong> l’adreça IP i la pàgina als registres del servidor, i un '
      'comptador d’intents d’entrada fallits (a la memòria del servidor, uns minuts). Necessaris per a la '
      'seguretat i per trobar errors.</li>'
@@ -409,7 +410,8 @@ DE = [
      '<li><strong>Ihre KI-Schlüssel:</strong> Wenn Sie einen eigenen Schlüssel für einen KI-Dienst hinzugefügt '
      'haben, speichern wir ihn verschlüsselt und zeigen nur seine letzten Zeichen an.</li>'
      '<li><strong>Was Sie an die Website senden:</strong> vorgeschlagene Wörter und Übersetzungen, Kommentare. '
-     'Andere können sie sehen.</li>'
+     'Andere können sie sehen. Vorgeschlagene Bücher, Videos, Lektionen und Sonstiges sehen nur Sie und die '
+     'Redaktion der Website.</li>'
      '<li><strong>Technische Daten:</strong> die IP-Adresse und die Seitenadresse in den Serverprotokollen, die '
      'Zahl fehlgeschlagener Anmeldeversuche (im Arbeitsspeicher des Servers, für einige Minuten). Nötig für die '
      'Sicherheit und die Fehlersuche.</li>'

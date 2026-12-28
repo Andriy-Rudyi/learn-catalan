@@ -56,6 +56,9 @@ A Flask-based blog platform for learning and teaching the Catalan language.
   translations of the dictionary and of the interface, translators of a
   language accept them and check machine translations, every change can be
   undone. See [Translation platform](#translation-platform)
+- **Suggesting material** at `/suggest`: anyone logged in proposes a book, a
+  video, a lesson or anything else. See
+  [Suggesting material](#suggesting-material)
 - **Text page** at `/text`: paste a Catalan text and click any word for its
   base form (convingueren → convenir, simple past, 3rd person plural), its
   translation and synonyms already put into the same form; a synonym can
@@ -158,6 +161,7 @@ learn-catalan/
 │   │   ├── cli.py         # flask vocabulary ...
 │   │   └── data/words.csv, data/translations/<lang>.csv
 │   ├── translate/         # Translation platform /translate, flask translations ...
+│   ├── suggestions/       # /suggest and the editors' list /suggestions
 │   ├── reader/            # Text page /text: word forms and synonyms (data/ has its own licences)
 │   ├── api/               # Open API /api/v1 and the /developers page
 │   ├── languages.py       # Languages the dictionary is translated into
@@ -574,6 +578,20 @@ the dictionary into `vocabulary/data/translations/<code>.csv`, the interface
 into `flaskblog/i18n/<code>.py`. A new interface language also has to be
 added to `LANGUAGES` in `flaskblog/i18n/__init__.py` to appear in the
 language menu.
+
+## Suggesting material
+
+`/suggest` (“Suggest material” in the menu, `flaskblog/suggestions`) takes a
+book, a video, a lesson or anything else from anyone logged in: a title, and
+if they like a link, a comment and the language it is for (inside a section,
+that section's). At most 20 a day from one person. Under the form they see
+their own proposals and whether each is under review, accepted or rejected.
+
+The editors find them at `/suggestions`, with the number of those waiting in
+the menu. It is a page of the site, not of the admin panel, so it works on the
+main site too. Accepting only marks the proposal: the material itself is added
+as always (books: public domain only). Proposals (`site_suggestion`) are seen
+by their author and the editors only and go with the author's account.
 
 ## Text page
 

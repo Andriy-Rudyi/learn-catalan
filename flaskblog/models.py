@@ -723,6 +723,32 @@ class WordSuggestion(db.Model):
         return f"WordSuggestion('{self.lang}', '{self.term}', {self.count})"
 
 
+class SiteSuggestion(db.Model):
+    """A book, a video, a lesson or anything else someone proposes for the
+    site (flaskblog/suggestions). Seen by its author and the editors only,
+    and deleted with the author's account."""
+
+    OPEN, ACCEPTED, REJECTED = 'open', 'accepted', 'rejected'
+    TITLE_LENGTH = 200
+    LINK_LENGTH = 500
+    DETAILS_LENGTH = 2000
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False,
+                        index=True)
+    kind = db.Column(db.String(10), nullable=False)  # suggestions.forms.KINDS
+    lang = db.Column(db.String(5), nullable=True)  # None: the whole site
+    title = db.Column(db.String(TITLE_LENGTH), nullable=False)
+    link = db.Column(db.String(LINK_LENGTH), nullable=True)
+    details = db.Column(db.Text, nullable=True)
+    status = db.Column(db.String(10), nullable=False, default=OPEN, index=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    user = db.relationship('User')
+
+    def __repr__(self):
+        return f"SiteSuggestion('{self.kind}', '{self.title}', '{self.status}')"
+
+
 class WordSuggestionView(ModelView):
     column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
     column_filters = ['lang']
