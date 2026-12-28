@@ -1144,4 +1144,11 @@ MESSAGES = {
     'Відео до теми': 'Videos zum Thema',
     'Відео завантажується з YouTube лише після натискання.':
         'Das Video wird erst nach dem Anklicken von YouTube geladen.',
+    'Новини': 'Neuigkeiten',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'Was es auf der Website Neues gibt: neue Bereiche, Lektionen und Bücher.',
+    'Усі оновлення': 'Alle Neuerungen',
+    'Те, що бачать відвідувачі': 'Was Besucher sehen',
+    'Сторінки новин': 'Seiten der Neuigkeiten',
+    'Новіші': 'Neuere',
+    'Старіші': 'Ältere',
 }

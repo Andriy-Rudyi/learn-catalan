@@ -1530,6 +1530,26 @@ flask db downgrade base
 flask db upgrade
 ```
 
+## News
+
+`/updates` («Новини» in the menu) is a feed of what changed on the site,
+newest first. Visitors see the important news; the editors see every change
+since the first commit of July 2024, and «Те, що бачать відвідувачі»
+(`?view=news`) shows them the visitors' feed. The code is in
+`flaskblog/updates/`:
+
+- `data/news.json`: the important news, a title and a sentence in all six
+  interface languages. `path` is the page it opens; `feature` (a key of
+  `flaskblog/features.py`) hides the news while that part is switched off,
+  so the main site does not announce what only the test site has.
+- `data/log.tsv`: every change, one line in Ukrainian: date, commit, text,
+  separated by tabs. New lines go at the end with the commit left empty (a
+  commit cannot name itself). Only the editors see it.
+- A commit without a line of its own still reaches the editors: the site
+  reads its git history and shows the commit's subject. A server without git
+  or without the history shows only the two files.
+- News posted in the admin panel (`Update`) is shown to everyone.
+
 ## Audiobooks
 
 The reading works can be listened to like a podcast, also with the screen

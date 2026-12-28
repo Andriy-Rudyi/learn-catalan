@@ -94,7 +94,7 @@ def remember_section(response):
     requests a page's own scripts make leave it as it is."""
     endpoint = request.endpoint or ''
     if (request.method != 'GET' or response.status_code != 200 or response.mimetype != 'text/html'
-            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'static')):
+            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'main.updates', 'static')):
         return response
     slug = (request.view_args or {}).get('slug')
     if slug in _SECTION_SLUGS:
