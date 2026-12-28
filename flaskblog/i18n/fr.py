@@ -1300,4 +1300,12 @@ MESSAGES = {
     'Потрібне посилання на відео YouTube.': 'Il faut un lien vers une vidéo YouTube.',
     'Не вдалося прочитати фото. Виберіть інший файл JPG або PNG.':
         'Impossible de lire la photo. Choisissez un autre fichier JPG ou PNG.',
+
+    'Новини': 'Nouveautés',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'Quoi de neuf sur le site : nouvelles sections, leçons et livres.',
+    'Усі оновлення': 'Toutes les nouveautés',
+    'Те, що бачать відвідувачі': 'Ce que voient les visiteurs',
+    'Сторінки новин': 'Pages des nouveautés',
+    'Новіші': 'Plus récentes',
+    'Старіші': 'Plus anciennes',
 }

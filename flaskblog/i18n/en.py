@@ -1428,4 +1428,12 @@ MESSAGES = {
     'Потрібне посилання на відео YouTube.': 'A link to a YouTube video is needed.',
     'Не вдалося прочитати фото. Виберіть інший файл JPG або PNG.':
         'The photo could not be read. Choose another JPG or PNG file.',
+
+    'Новини': 'News',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'What is new on the site: new sections, lessons and books.',
+    'Усі оновлення': 'All updates',
+    'Те, що бачать відвідувачі': 'What visitors see',
+    'Сторінки новин': 'Pages of news',
+    'Новіші': 'Newer',
+    'Старіші': 'Older',
 }

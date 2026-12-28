@@ -1296,4 +1296,12 @@ MESSAGES = {
     'Потрібне посилання на відео YouTube.': 'Cal un enllaç a un vídeo de YouTube.',
     'Не вдалося прочитати фото. Виберіть інший файл JPG або PNG.':
         'No s’ha pogut llegir la foto. Tria un altre fitxer JPG o PNG.',
+
+    'Новини': 'Novetats',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'Què hi ha de nou al lloc: seccions, lliçons i llibres nous.',
+    'Усі оновлення': 'Totes les novetats',
+    'Те, що бачать відвідувачі': 'El que veuen els visitants',
+    'Сторінки новин': 'Pàgines de novetats',
+    'Новіші': 'Més recents',
+    'Старіші': 'Més antigues',
 }

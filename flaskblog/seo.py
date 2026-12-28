@@ -34,6 +34,7 @@ INDEXABLE = {
     'main.faq',
     'main.privacy',
     'main.terms',
+    'main.updates',
     'main.conjugator',
     'grammar.index',
     'grammar.unit',
@@ -219,6 +220,7 @@ def _sitemap_paths():
         yield url_for('main.faq'), []
     yield url_for('main.privacy'), []
     yield url_for('main.terms'), []
+    yield url_for('main.updates'), []
     yield url_for('api_docs.developers'), []
     if features.enabled('teachers'):
         from flaskblog.models import TeacherProfile
