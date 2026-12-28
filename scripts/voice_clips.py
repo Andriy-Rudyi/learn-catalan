@@ -8,19 +8,23 @@ voices are those of the audiobooks (scripts/azure_voices.json).
 
 A clip is named after its text (``name_of``), so a page can find the clip of
 what it says. The clips are kept in packs: ``clips-<lang>-<NNN>.tar`` with
-``clips-<lang>-<NNN>.tsv`` (name, voice, text). Each word is a request of its
-own: Azure counts the marks that would hold many words apart as characters.
+``clips-<lang>-<NNN>.tsv`` (name, voice, text). Azure takes only a few
+requests a second, so about a hundred texts go in one, each a sentence, and
+the sound is cut where it says each of them begins and ends; what does not
+come out whole is asked for on its own.
 
 A pack is written as soon as it is full, and what is in the .tsv files of the
 folder is not made again, so the script can be stopped and run once more.
 ``--publish`` is a command given each pack's two files.
 
+    pip install requests azure-cognitiveservices-speech lameenc
     AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=westeurope \\
       python scripts/voice_clips.py --out <folder> --words dictionary.csv [--budget 1000000]
     python scripts/voice_clips.py --count --words dictionary.csv   # no voice, only numbers
 """
 
 import argparse
+import collections
 import concurrent.futures
 import csv
 import glob
@@ -42,12 +46,15 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
 SECTIONS = ('en', 'es', 'fr', 'de', 'uk')
-PACK = 4000           # clips of a pack
-PER_SECOND = 28       # the paid tier takes 30 requests a second, the audiobooks need some
-THREADS = 32
+PACK = 2000           # clips of a pack
+PER_SECOND = 5        # single requests
+THREADS = 24
+TOGETHER = 100        # texts of a request
+CHARACTERS = 2500     # and their characters
 LONGEST = 600         # characters of a clip: longer texts are not words or examples
 COMMON = 20000        # rank of the last common word (langsites/catalog.py)
 FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
+RATE = 24000          # Raw24Khz16BitMonoPcm
 STOPPED = 3
 
 
@@ -163,6 +170,58 @@ def aloud(lang, text):
     return text
 
 
+def together(texts):
+    """[[text, ...]]: the texts of each request."""
+    groups, size = [], 0
+    for text in texts:
+        if not groups or len(groups[-1]) >= TOGETHER or size + len(text) > CHARACTERS:
+            groups.append([])
+            size = 0
+        groups[-1].append(text)
+        size += len(text)
+    return groups
+
+
+def document(voice, lang, texts):
+    """(SSML with each text as a sentence, [(start, end) of each in it])."""
+    ssml = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{}">'
+            '<voice name="{}">').format('-'.join(voice.split('-')[:2]), voice)
+    places = []
+    for text in texts:
+        ssml += '<s>'
+        start = len(ssml)
+        ssml += escape(aloud(lang, text))
+        places.append((start, len(ssml)))
+        ssml += '</s>'
+    return ssml + '</voice></speak>', places
+
+
+def _letters(text):
+    return ''.join(char for char in text.lower() if char.isalnum())
+
+
+def cuts(places, spoken, words):
+    """[(start, end) in seconds or None] of each text in the sound.
+
+    *spoken*: the texts as sent; *words*: [(place in the SSML, word, start,
+    end)]. None: not every letter of the text was heard, or no silence
+    keeps it apart from its neighbours."""
+    heard = [[word for word in words if start <= word[0] < end] for start, end in places]
+    found = []
+    for index, mine in enumerate(heard):
+        if not mine or _letters(''.join(word[1] for word in mine)) != _letters(spoken[index]):
+            found.append(None)
+            continue
+        begin, end = mine[0][2], mine[-1][3]
+        before = [word[3] for word in words if word[2] < begin]
+        after = [word[2] for word in words if word[2] > mine[-1][2]]
+        if before and begin - before[-1] < 0.15 or after and after[0] - end < 0.15:
+            found.append(None)
+            continue
+        found.append((max(0.0, begin - 0.1), min(end + 0.4, after[0] - 0.1) if after else end + 0.4))
+    return found
+
+
 class Stopped(Exception):
     pass
 
@@ -171,8 +230,15 @@ class Azure(object):
     """Requests to the voices, at most PER_SECOND of them a second."""
 
     def __init__(self):
+        import azure.cognitiveservices.speech as speechsdk
         import requests
 
+        config = speechsdk.SpeechConfig(subscription=os.environ['AZURE_SPEECH_KEY'],
+                                        region=os.environ['AZURE_SPEECH_REGION'])
+        config.set_speech_synthesis_output_format(speechsdk.SpeechSynthesisOutputFormat.Raw24Khz16BitMonoPcm)
+        self.config = config
+        self.own = threading.local()  # a synthesizer a thread
+        self.alone = 0
         with io.open(os.path.join(ROOT, 'scripts', 'azure_voices.json'), encoding='utf-8') as handle:
             self.voices = {lang: voice['voice'] for lang, voice in json.load(handle)['voices'].items()}
         self.url = 'https://{}.tts.speech.microsoft.com/cognitiveservices/v1'.format(os.environ['AZURE_SPEECH_REGION'])
@@ -183,6 +249,7 @@ class Azure(object):
         self.session.mount('https://', requests.adapters.HTTPAdapter(pool_maxsize=THREADS))
         self.lock = threading.Lock()
         self.next = 0.0
+        self.took, self.problems = [], collections.Counter()
 
     def turn(self):
         with self.lock:
@@ -190,6 +257,58 @@ class Azure(object):
             self.next = max(self.next, now) + 1.0 / PER_SECOND
             wait = self.next - now
         time.sleep(max(0, wait))
+
+    def say_together(self, lang, texts):
+        """[MP3 or None] of the texts, said in one request."""
+        import azure.cognitiveservices.speech as speechsdk
+
+        ssml, places = document(self.voices[lang], lang, texts)
+        problem = ''
+        for attempt in range(6):
+            if not hasattr(self.own, 'synthesizer'):
+                self.own.synthesizer = speechsdk.SpeechSynthesizer(speech_config=self.config, audio_config=None)
+            words = []
+
+            def boundary(event):
+                if event.boundary_type == speechsdk.SpeechSynthesisBoundaryType.Word:
+                    start = event.audio_offset / 10_000_000
+                    words.append((event.text_offset, event.text, start, start + event.duration.total_seconds()))
+
+            began = time.monotonic()
+            self.own.synthesizer.synthesis_word_boundary.connect(boundary)
+            result = self.own.synthesizer.speak_ssml_async(ssml).get()
+            self.own.synthesizer.synthesis_word_boundary.disconnect_all()
+            self.took.append(time.monotonic() - began)
+            if result.reason == speechsdk.ResultReason.SynthesizingAudioCompleted:
+                sound = result.audio_data
+                clips = [cut and self.mp3(sound, *cut)
+                         for cut in cuts(places, [aloud(lang, text) for text in texts], words)]
+                break
+            problem = str(result.cancellation_details.error_details)[:200]
+            self.problems[problem[:60]] += 1
+            del self.own.synthesizer
+            if '401' in problem or '403' in problem:
+                raise Stopped(problem)
+            time.sleep(4 * 2 ** attempt)
+        else:
+            raise Stopped(problem)
+        for index, clip in enumerate(clips):
+            if clip is None:
+                self.alone += 1
+                clips[index] = self.say(lang, texts[index])
+        return clips
+
+    @staticmethod
+    def mp3(sound, start, end):
+        import lameenc
+
+        encoder = lameenc.Encoder()
+        encoder.set_bit_rate(48)
+        encoder.set_in_sample_rate(RATE)
+        encoder.set_channels(1)
+        encoder.set_quality(5)
+        piece = bytes(sound[2 * int(start * RATE):2 * int(end * RATE)])
+        return bytes(encoder.encode(piece) + encoder.flush())
 
     def say(self, lang, text):
         """The MP3 of the text; None when the voice cannot say it."""
@@ -202,15 +321,19 @@ class Azure(object):
         problem = ''
         for attempt in range(7):
             self.turn()
+            began = time.monotonic()
             try:
                 answer = self.session.post(self.url, data=body, headers=self.headers, timeout=60)
             except requests.RequestException as error:
                 problem = type(error).__name__
+                self.problems[problem] += 1
                 time.sleep(2 ** attempt)
                 continue
+            self.took.append(time.monotonic() - began)
             if answer.status_code == 200:
                 return answer.content or None
             problem = '{} {}'.format(answer.status_code, answer.text[:200])
+            self.problems[answer.status_code] += 1
             if answer.status_code == 400:
                 return None
             if answer.status_code in (401, 403):
@@ -267,11 +390,11 @@ def run(out, words_csv, budget, everything, publish):
             return STOPPED
         clips, stopped = [], None
         with concurrent.futures.ThreadPoolExecutor(THREADS) as pool:
-            waiting = {pool.submit(azure.say, *item): item for item in batch}
+            waiting = {pool.submit(azure.say_together, lang, texts): texts
+                       for texts in together([text for _lang, text in batch])}
             for future in concurrent.futures.as_completed(waiting):
-                text = waiting[future][1]
                 try:
-                    sound = future.result()
+                    sounds = future.result()
                 except concurrent.futures.CancelledError:
                     continue
                 except Stopped as error:
@@ -280,16 +403,23 @@ def run(out, words_csv, budget, everything, publish):
                         for other in waiting:
                             other.cancel()
                     continue
-                if sound:
-                    clips.append((name_of(lang, text), text, sound))
-                    said += len(text)
-                else:
-                    refused += 1
+                for text, sound in zip(waiting[future], sounds):
+                    if sound:
+                        clips.append((name_of(lang, text), text, sound))
+                        said += len(text)
+                    else:
+                        refused += 1
         if clips:
             last[lang] = last.get(lang, 0) + 1
             write_pack(out, lang, last[lang], clips, azure.voices[lang], publish)
             print('{} {}: {} clips, {} characters in all, {} refused, {:.0f} min'.format(
                 lang, last[lang], len(clips), said, refused, (time.time() - started) / 60), flush=True)
+            if azure.took:
+                took = sorted(azure.took)
+                print('   answers: half within {:.1f} s, the slowest {:.1f} s; problems: {}; {} said alone'.format(
+                    took[len(took) // 2], took[-1], dict(azure.problems), azure.alone), flush=True)
+                azure.took, azure.alone = [], 0
+                azure.problems.clear()
         if stopped is not None:
             print('Azure stopped: {}'.format(stopped))
             return STOPPED
