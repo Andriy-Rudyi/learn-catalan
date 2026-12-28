@@ -43,7 +43,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
 SECTIONS = ('en', 'es', 'fr', 'de', 'uk')
-PACK = 4000           # clips of a pack
+PACK = 2000           # clips of a pack
 PER_SECOND = 28       # the paid tier takes 30 requests a second, the audiobooks need some
 THREADS = 120         # an answer may take some seconds
 LONGEST = 600         # characters of a clip: longer texts are not words or examples
