@@ -1265,6 +1265,288 @@
        "number": 46
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Enric",
+     "credit": "Microsoft Azure neural voice \"ca-ES-EnricNeural\"",
+     "parts": [
+      {
+       "file": "ca-martin-eden-azure2-01.mp3",
+       "seconds": 1796,
+       "bytes": 8981160,
+       "number": 1
+      },
+      {
+       "file": "ca-martin-eden-azure2-02.mp3",
+       "seconds": 1540,
+       "bytes": 7699200,
+       "number": 2
+      },
+      {
+       "file": "ca-martin-eden-azure2-03.mp3",
+       "seconds": 1170,
+       "bytes": 5851080,
+       "number": 3
+      },
+      {
+       "file": "ca-martin-eden-azure2-04.mp3",
+       "seconds": 779,
+       "bytes": 3896280,
+       "number": 4
+      },
+      {
+       "file": "ca-martin-eden-azure2-05.mp3",
+       "seconds": 950,
+       "bytes": 4751040,
+       "number": 5
+      },
+      {
+       "file": "ca-martin-eden-azure2-06.mp3",
+       "seconds": 1191,
+       "bytes": 5955600,
+       "number": 6
+      },
+      {
+       "file": "ca-martin-eden-azure2-07.mp3",
+       "seconds": 1696,
+       "bytes": 8482680,
+       "number": 7
+      },
+      {
+       "file": "ca-martin-eden-azure2-08.mp3",
+       "seconds": 1277,
+       "bytes": 6385560,
+       "number": 8
+      },
+      {
+       "file": "ca-martin-eden-azure2-09.mp3",
+       "seconds": 1328,
+       "bytes": 6640440,
+       "number": 9
+      },
+      {
+       "file": "ca-martin-eden-azure2-10.mp3",
+       "seconds": 950,
+       "bytes": 4752600,
+       "number": 10
+      },
+      {
+       "file": "ca-martin-eden-azure2-11.mp3",
+       "seconds": 1136,
+       "bytes": 5682360,
+       "number": 11
+      },
+      {
+       "file": "ca-martin-eden-azure2-12.mp3",
+       "seconds": 761,
+       "bytes": 3804960,
+       "number": 12
+      },
+      {
+       "file": "ca-martin-eden-azure2-13.mp3",
+       "seconds": 1582,
+       "bytes": 7909440,
+       "number": 13
+      },
+      {
+       "file": "ca-martin-eden-azure2-14.mp3",
+       "seconds": 1830,
+       "bytes": 9150600,
+       "number": 14
+      },
+      {
+       "file": "ca-martin-eden-azure2-15.mp3",
+       "seconds": 1261,
+       "bytes": 6303720,
+       "number": 15
+      },
+      {
+       "file": "ca-martin-eden-azure2-16.mp3",
+       "seconds": 1272,
+       "bytes": 6361080,
+       "number": 16
+      },
+      {
+       "file": "ca-martin-eden-azure2-17.mp3",
+       "seconds": 1071,
+       "bytes": 5356680,
+       "number": 17
+      },
+      {
+       "file": "ca-martin-eden-azure2-18.mp3",
+       "seconds": 684,
+       "bytes": 3419400,
+       "number": 18
+      },
+      {
+       "file": "ca-martin-eden-azure2-19.mp3",
+       "seconds": 1033,
+       "bytes": 5164200,
+       "number": 19
+      },
+      {
+       "file": "ca-martin-eden-azure2-20.mp3",
+       "seconds": 1067,
+       "bytes": 5337240,
+       "number": 20
+      },
+      {
+       "file": "ca-martin-eden-azure2-21.mp3",
+       "seconds": 946,
+       "bytes": 4730040,
+       "number": 21
+      },
+      {
+       "file": "ca-martin-eden-azure2-22.mp3",
+       "seconds": 1060,
+       "bytes": 5298600,
+       "number": 22
+      },
+      {
+       "file": "ca-martin-eden-azure2-23.mp3",
+       "seconds": 898,
+       "bytes": 4488720,
+       "number": 23
+      },
+      {
+       "file": "ca-martin-eden-azure2-24.mp3",
+       "seconds": 1345,
+       "bytes": 6724080,
+       "number": 24
+      },
+      {
+       "file": "ca-martin-eden-azure2-25.mp3",
+       "seconds": 1472,
+       "bytes": 7360320,
+       "number": 25
+      },
+      {
+       "file": "ca-martin-eden-azure2-26.mp3",
+       "seconds": 1692,
+       "bytes": 8459160,
+       "number": 26
+      },
+      {
+       "file": "ca-martin-eden-azure2-27.mp3",
+       "seconds": 1998,
+       "bytes": 9989160,
+       "number": 27
+      },
+      {
+       "file": "ca-martin-eden-azure2-28.mp3",
+       "seconds": 884,
+       "bytes": 4421520,
+       "number": 28
+      },
+      {
+       "file": "ca-martin-eden-azure2-29.mp3",
+       "seconds": 1634,
+       "bytes": 8172120,
+       "number": 29
+      },
+      {
+       "file": "ca-martin-eden-azure2-30.mp3",
+       "seconds": 1322,
+       "bytes": 6607920,
+       "number": 30
+      },
+      {
+       "file": "ca-martin-eden-azure2-31.mp3",
+       "seconds": 1381,
+       "bytes": 6904920,
+       "number": 31
+      },
+      {
+       "file": "ca-martin-eden-azure2-32.mp3",
+       "seconds": 872,
+       "bytes": 4362600,
+       "number": 32
+      },
+      {
+       "file": "ca-martin-eden-azure2-33.mp3",
+       "seconds": 969,
+       "bytes": 4845720,
+       "number": 33
+      },
+      {
+       "file": "ca-martin-eden-azure2-34.mp3",
+       "seconds": 960,
+       "bytes": 4802520,
+       "number": 34
+      },
+      {
+       "file": "ca-martin-eden-azure2-35.mp3",
+       "seconds": 727,
+       "bytes": 3634200,
+       "number": 35
+      },
+      {
+       "file": "ca-martin-eden-azure2-36.mp3",
+       "seconds": 1165,
+       "bytes": 5824320,
+       "number": 36
+      },
+      {
+       "file": "ca-martin-eden-azure2-37.mp3",
+       "seconds": 1342,
+       "bytes": 6707760,
+       "number": 37
+      },
+      {
+       "file": "ca-martin-eden-azure2-38.mp3",
+       "seconds": 698,
+       "bytes": 3489360,
+       "number": 38
+      },
+      {
+       "file": "ca-martin-eden-azure2-39.mp3",
+       "seconds": 1133,
+       "bytes": 5665560,
+       "number": 39
+      },
+      {
+       "file": "ca-martin-eden-azure2-40.mp3",
+       "seconds": 1041,
+       "bytes": 5203560,
+       "number": 40
+      },
+      {
+       "file": "ca-martin-eden-azure2-41.mp3",
+       "seconds": 996,
+       "bytes": 4981200,
+       "number": 41
+      },
+      {
+       "file": "ca-martin-eden-azure2-42.mp3",
+       "seconds": 1445,
+       "bytes": 7226640,
+       "number": 42
+      },
+      {
+       "file": "ca-martin-eden-azure2-43.mp3",
+       "seconds": 1417,
+       "bytes": 7084680,
+       "number": 43
+      },
+      {
+       "file": "ca-martin-eden-azure2-44.mp3",
+       "seconds": 1208,
+       "bytes": 6038160,
+       "number": 44
+      },
+      {
+       "file": "ca-martin-eden-azure2-45.mp3",
+       "seconds": 2247,
+       "bytes": 11236440,
+       "number": 45
+      },
+      {
+       "file": "ca-martin-eden-azure2-46.mp3",
+       "seconds": 1802,
+       "bytes": 9012000,
+       "number": 46
+      }
+     ]
     }
    },
    "othello": {
@@ -1363,6 +1645,102 @@
        "number": 15
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Enric",
+     "credit": "Microsoft Azure neural voice \"ca-ES-EnricNeural\"",
+     "parts": [
+      {
+       "file": "ca-othello-azure2-01.mp3",
+       "seconds": 742,
+       "bytes": 3710520,
+       "number": 1
+      },
+      {
+       "file": "ca-othello-azure2-02.mp3",
+       "seconds": 430,
+       "bytes": 2152560,
+       "number": 2
+      },
+      {
+       "file": "ca-othello-azure2-03.mp3",
+       "seconds": 1536,
+       "bytes": 7678560,
+       "number": 3
+      },
+      {
+       "file": "ca-othello-azure2-04.mp3",
+       "seconds": 1300,
+       "bytes": 6498360,
+       "number": 4
+      },
+      {
+       "file": "ca-othello-azure2-05.mp3",
+       "seconds": 55,
+       "bytes": 277560,
+       "number": 5
+      },
+      {
+       "file": "ca-othello-azure2-06.mp3",
+       "seconds": 1554,
+       "bytes": 7769400,
+       "number": 6
+      },
+      {
+       "file": "ca-othello-azure2-07.mp3",
+       "seconds": 272,
+       "bytes": 1361400,
+       "number": 7
+      },
+      {
+       "file": "ca-othello-azure2-08.mp3",
+       "seconds": 49,
+       "bytes": 245400,
+       "number": 8
+      },
+      {
+       "file": "ca-othello-azure2-09.mp3",
+       "seconds": 2070,
+       "bytes": 10350960,
+       "number": 9
+      },
+      {
+       "file": "ca-othello-azure2-10.mp3",
+       "seconds": 939,
+       "bytes": 4697760,
+       "number": 10
+      },
+      {
+       "file": "ca-othello-azure2-11.mp3",
+       "seconds": 1425,
+       "bytes": 7126560,
+       "number": 11
+      },
+      {
+       "file": "ca-othello-azure2-12.mp3",
+       "seconds": 1135,
+       "bytes": 5675760,
+       "number": 12
+      },
+      {
+       "file": "ca-othello-azure2-13.mp3",
+       "seconds": 488,
+       "bytes": 2438040,
+       "number": 13
+      },
+      {
+       "file": "ca-othello-azure2-14.mp3",
+       "seconds": 775,
+       "bytes": 3876120,
+       "number": 14
+      },
+      {
+       "file": "ca-othello-azure2-15.mp3",
+       "seconds": 1866,
+       "bytes": 9330840,
+       "number": 15
+      }
+     ]
     }
    },
    "primeres-histories": {
@@ -1404,6 +1782,48 @@
        "file": "ca-primeres-histories-azure-06.mp3",
        "seconds": 128,
        "bytes": 638760,
+       "number": 6
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Enric",
+     "credit": "Microsoft Azure neural voice \"ca-ES-EnricNeural\"",
+     "parts": [
+      {
+       "file": "ca-primeres-histories-azure2-01.mp3",
+       "seconds": 114,
+       "bytes": 570960,
+       "number": 1
+      },
+      {
+       "file": "ca-primeres-histories-azure2-02.mp3",
+       "seconds": 120,
+       "bytes": 599880,
+       "number": 2
+      },
+      {
+       "file": "ca-primeres-histories-azure2-03.mp3",
+       "seconds": 132,
+       "bytes": 660240,
+       "number": 3
+      },
+      {
+       "file": "ca-primeres-histories-azure2-04.mp3",
+       "seconds": 125,
+       "bytes": 626040,
+       "number": 4
+      },
+      {
+       "file": "ca-primeres-histories-azure2-05.mp3",
+       "seconds": 134,
+       "bytes": 668760,
+       "number": 5
+      },
+      {
+       "file": "ca-primeres-histories-azure2-06.mp3",
+       "seconds": 117,
+       "bytes": 587520,
        "number": 6
       }
      ]
@@ -1453,6 +1873,48 @@
        "number": 6
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Conrad",
+     "credit": "Microsoft Azure neural voice \"de-DE-ConradNeural\"",
+     "parts": [
+      {
+       "file": "de-erste-geschichten-azure2-01.mp3",
+       "seconds": 107,
+       "bytes": 536280,
+       "number": 1
+      },
+      {
+       "file": "de-erste-geschichten-azure2-02.mp3",
+       "seconds": 112,
+       "bytes": 558000,
+       "number": 2
+      },
+      {
+       "file": "de-erste-geschichten-azure2-03.mp3",
+       "seconds": 116,
+       "bytes": 579120,
+       "number": 3
+      },
+      {
+       "file": "de-erste-geschichten-azure2-04.mp3",
+       "seconds": 117,
+       "bytes": 586680,
+       "number": 4
+      },
+      {
+       "file": "de-erste-geschichten-azure2-05.mp3",
+       "seconds": 127,
+       "bytes": 633240,
+       "number": 5
+      },
+      {
+       "file": "de-erste-geschichten-azure2-06.mp3",
+       "seconds": 114,
+       "bytes": 569640,
+       "number": 6
+      }
+     ]
     }
    },
    "martin-eden": {
@@ -1464,6 +1926,18 @@
        "file": "de-martin-eden-azure-01.mp3",
        "seconds": 1833,
        "bytes": 9164040,
+       "number": 1
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Conrad",
+     "credit": "Microsoft Azure neural voice \"de-DE-ConradNeural\"",
+     "parts": [
+      {
+       "file": "de-martin-eden-azure2-01.mp3",
+       "seconds": 1710,
+       "bytes": 8551320,
        "number": 1
       }
      ]
@@ -1484,6 +1958,24 @@
        "file": "de-pu-der-baer-azure-02.mp3",
        "seconds": 204,
        "bytes": 1022280,
+       "number": 2
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Conrad",
+     "credit": "Microsoft Azure neural voice \"de-DE-ConradNeural\"",
+     "parts": [
+      {
+       "file": "de-pu-der-baer-azure2-01.mp3",
+       "seconds": 224,
+       "bytes": 1121760,
+       "number": 1
+      },
+      {
+       "file": "de-pu-der-baer-azure2-02.mp3",
+       "seconds": 195,
+       "bytes": 974280,
        "number": 2
       }
      ]
@@ -1569,6 +2061,84 @@
        "number": 12
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-alice-in-wonderland-azure2-01.mp3",
+       "seconds": 627,
+       "bytes": 3134880,
+       "number": 1
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-02.mp3",
+       "seconds": 647,
+       "bytes": 3237720,
+       "number": 2
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-03.mp3",
+       "seconds": 585,
+       "bytes": 2925600,
+       "number": 3
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-04.mp3",
+       "seconds": 819,
+       "bytes": 4093200,
+       "number": 4
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-05.mp3",
+       "seconds": 745,
+       "bytes": 3724440,
+       "number": 5
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-06.mp3",
+       "seconds": 850,
+       "bytes": 4251240,
+       "number": 6
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-07.mp3",
+       "seconds": 839,
+       "bytes": 4195320,
+       "number": 7
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-08.mp3",
+       "seconds": 835,
+       "bytes": 4173600,
+       "number": 8
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-09.mp3",
+       "seconds": 816,
+       "bytes": 4080840,
+       "number": 9
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-10.mp3",
+       "seconds": 726,
+       "bytes": 3629760,
+       "number": 10
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-11.mp3",
+       "seconds": 656,
+       "bytes": 3278880,
+       "number": 11
+      },
+      {
+       "file": "en-alice-in-wonderland-azure2-12.mp3",
+       "seconds": 709,
+       "bytes": 3545520,
+       "number": 12
+      }
+     ]
     }
    },
    "first-stories": {
@@ -1610,6 +2180,48 @@
        "file": "en-first-stories-azure-06.mp3",
        "seconds": 102,
        "bytes": 509640,
+       "number": 6
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-first-stories-azure2-01.mp3",
+       "seconds": 103,
+       "bytes": 515040,
+       "number": 1
+      },
+      {
+       "file": "en-first-stories-azure2-02.mp3",
+       "seconds": 107,
+       "bytes": 532920,
+       "number": 2
+      },
+      {
+       "file": "en-first-stories-azure2-03.mp3",
+       "seconds": 115,
+       "bytes": 574920,
+       "number": 3
+      },
+      {
+       "file": "en-first-stories-azure2-04.mp3",
+       "seconds": 108,
+       "bytes": 542640,
+       "number": 4
+      },
+      {
+       "file": "en-first-stories-azure2-05.mp3",
+       "seconds": 111,
+       "bytes": 556440,
+       "number": 5
+      },
+      {
+       "file": "en-first-stories-azure2-06.mp3",
+       "seconds": 102,
+       "bytes": 509160,
        "number": 6
       }
      ]
@@ -1897,6 +2509,132 @@
        "number": 46
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-martin-eden-azure2-01.mp3",
+       "seconds": 1467,
+       "bytes": 7333080,
+       "number": 1
+      },
+      {
+       "file": "en-martin-eden-azure2-02.mp3",
+       "seconds": 1274,
+       "bytes": 6371160,
+       "number": 2
+      },
+      {
+       "file": "en-martin-eden-azure2-03.mp3",
+       "seconds": 962,
+       "bytes": 4812240,
+       "number": 3
+      },
+      {
+       "file": "en-martin-eden-azure2-04.mp3",
+       "seconds": 625,
+       "bytes": 3123240,
+       "number": 4
+      },
+      {
+       "file": "en-martin-eden-azure2-05.mp3",
+       "seconds": 778,
+       "bytes": 3890760,
+       "number": 5
+      },
+      {
+       "file": "en-martin-eden-azure2-06.mp3",
+       "seconds": 971,
+       "bytes": 4855320,
+       "number": 6
+      },
+      {
+       "file": "en-martin-eden-azure2-07.mp3",
+       "seconds": 1406,
+       "bytes": 7029240,
+       "number": 7
+      },
+      {
+       "file": "en-martin-eden-azure2-08.mp3",
+       "seconds": 1048,
+       "bytes": 5238960,
+       "number": 8
+      },
+      {
+       "file": "en-martin-eden-azure2-09.mp3",
+       "seconds": 1103,
+       "bytes": 5513520,
+       "number": 9
+      },
+      {
+       "file": "en-martin-eden-azure2-10.mp3",
+       "seconds": 774,
+       "bytes": 3870600,
+       "number": 10
+      },
+      {
+       "file": "en-martin-eden-azure2-11.mp3",
+       "seconds": 934,
+       "bytes": 4668120,
+       "number": 11
+      },
+      {
+       "file": "en-martin-eden-azure2-12.mp3",
+       "seconds": 638,
+       "bytes": 3190320,
+       "number": 12
+      },
+      {
+       "file": "en-martin-eden-azure2-13.mp3",
+       "seconds": 1332,
+       "bytes": 6660240,
+       "number": 13
+      },
+      {
+       "file": "en-martin-eden-azure2-14.mp3",
+       "seconds": 1542,
+       "bytes": 7708080,
+       "number": 14
+      },
+      {
+       "file": "en-martin-eden-azure2-15.mp3",
+       "seconds": 1022,
+       "bytes": 5108520,
+       "number": 15
+      },
+      {
+       "file": "en-martin-eden-azure2-16.mp3",
+       "seconds": 1060,
+       "bytes": 5302200,
+       "number": 16
+      },
+      {
+       "file": "en-martin-eden-azure2-17.mp3",
+       "seconds": 890,
+       "bytes": 4449480,
+       "number": 17
+      },
+      {
+       "file": "en-martin-eden-azure2-18.mp3",
+       "seconds": 569,
+       "bytes": 2846400,
+       "number": 18
+      },
+      {
+       "file": "en-martin-eden-azure2-19.mp3",
+       "seconds": 879,
+       "bytes": 4395360,
+       "number": 19
+      },
+      {
+       "file": "en-martin-eden-azure2-20.mp3",
+       "seconds": 876,
+       "bytes": 4378200,
+       "number": 20
+      }
+     ]
     }
    },
    "othello": {
@@ -1995,6 +2733,102 @@
        "number": 15
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-othello-azure2-01.mp3",
+       "seconds": 616,
+       "bytes": 3082440,
+       "number": 1
+      },
+      {
+       "file": "en-othello-azure2-02.mp3",
+       "seconds": 363,
+       "bytes": 1815840,
+       "number": 2
+      },
+      {
+       "file": "en-othello-azure2-03.mp3",
+       "seconds": 1253,
+       "bytes": 6264240,
+       "number": 3
+      },
+      {
+       "file": "en-othello-azure2-04.mp3",
+       "seconds": 1074,
+       "bytes": 5371080,
+       "number": 4
+      },
+      {
+       "file": "en-othello-azure2-05.mp3",
+       "seconds": 46,
+       "bytes": 232440,
+       "number": 5
+      },
+      {
+       "file": "en-othello-azure2-06.mp3",
+       "seconds": 1274,
+       "bytes": 6368760,
+       "number": 6
+      },
+      {
+       "file": "en-othello-azure2-07.mp3",
+       "seconds": 227,
+       "bytes": 1134120,
+       "number": 7
+      },
+      {
+       "file": "en-othello-azure2-08.mp3",
+       "seconds": 38,
+       "bytes": 189240,
+       "number": 8
+      },
+      {
+       "file": "en-othello-azure2-09.mp3",
+       "seconds": 1690,
+       "bytes": 8450280,
+       "number": 9
+      },
+      {
+       "file": "en-othello-azure2-10.mp3",
+       "seconds": 784,
+       "bytes": 3920880,
+       "number": 10
+      },
+      {
+       "file": "en-othello-azure2-11.mp3",
+       "seconds": 1180,
+       "bytes": 5900040,
+       "number": 11
+      },
+      {
+       "file": "en-othello-azure2-12.mp3",
+       "seconds": 965,
+       "bytes": 4823880,
+       "number": 12
+      },
+      {
+       "file": "en-othello-azure2-13.mp3",
+       "seconds": 400,
+       "bytes": 1999920,
+       "number": 13
+      },
+      {
+       "file": "en-othello-azure2-14.mp3",
+       "seconds": 660,
+       "bytes": 3298320,
+       "number": 14
+      },
+      {
+       "file": "en-othello-azure2-15.mp3",
+       "seconds": 1583,
+       "bytes": 7915320,
+       "number": 15
+      }
+     ]
     }
    },
    "rikki-tikki-tavi": {
@@ -2006,6 +2840,18 @@
        "file": "en-rikki-tikki-tavi-azure-01.mp3",
        "seconds": 2083,
        "bytes": 10417200,
+       "number": 1
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-rikki-tikki-tavi-azure2-01.mp3",
+       "seconds": 1974,
+       "bytes": 9868560,
        "number": 1
       }
      ]
@@ -2023,6 +2869,18 @@
        "number": 1
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-the-gift-of-the-magi-azure2-01.mp3",
+       "seconds": 727,
+       "bytes": 3635040,
+       "number": 1
+      }
+     ]
     }
    },
    "the-last-leaf": {
@@ -2034,6 +2892,18 @@
        "file": "en-the-last-leaf-azure-01.mp3",
        "seconds": 866,
        "bytes": 4328400,
+       "number": 1
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-the-last-leaf-azure2-01.mp3",
+       "seconds": 835,
+       "bytes": 4176720,
        "number": 1
       }
      ]
@@ -2105,6 +2975,72 @@
        "number": 10
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Guy",
+     "credit": "Microsoft Azure neural voice \"en-US-GuyNeural\"",
+     "parts": [
+      {
+       "file": "en-winnie-the-pooh-azure2-01.mp3",
+       "seconds": 832,
+       "bytes": 4157760,
+       "number": 1
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-02.mp3",
+       "seconds": 569,
+       "bytes": 2847240,
+       "number": 2
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-03.mp3",
+       "seconds": 452,
+       "bytes": 2259840,
+       "number": 3
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-04.mp3",
+       "seconds": 526,
+       "bytes": 2629800,
+       "number": 4
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-05.mp3",
+       "seconds": 927,
+       "bytes": 4635480,
+       "number": 5
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-06.mp3",
+       "seconds": 1117,
+       "bytes": 5587560,
+       "number": 6
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-07.mp3",
+       "seconds": 1161,
+       "bytes": 5805600,
+       "number": 7
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-08.mp3",
+       "seconds": 1225,
+       "bytes": 6124440,
+       "number": 8
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-09.mp3",
+       "seconds": 891,
+       "bytes": 4457640,
+       "number": 9
+      },
+      {
+       "file": "en-winnie-the-pooh-azure2-10.mp3",
+       "seconds": 738,
+       "bytes": 3692400,
+       "number": 10
+      }
+     ]
     }
    }
   },
@@ -2121,6 +3057,18 @@
        "number": 1
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Álvaro",
+     "credit": "Microsoft Azure neural voice \"es-ES-AlvaroNeural\"",
+     "parts": [
+      {
+       "file": "es-martin-eden-azure2-01.mp3",
+       "seconds": 1623,
+       "bytes": 8117280,
+       "number": 1
+      }
+     ]
     }
    }
   },
@@ -2134,6 +3082,18 @@
        "file": "fr-martin-eden-azure-01.mp3",
        "seconds": 1576,
        "bytes": 7881720,
+       "number": 1
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Henri",
+     "credit": "Microsoft Azure neural voice \"fr-FR-HenriNeural\"",
+     "parts": [
+      {
+       "file": "fr-martin-eden-azure2-01.mp3",
+       "seconds": 1490,
+       "bytes": 7452480,
        "number": 1
       }
      ]
@@ -2181,6 +3141,48 @@
        "number": 6
       }
      ]
+    },
+    "azure2": {
+     "label": "Azure-Henri",
+     "credit": "Microsoft Azure neural voice \"fr-FR-HenriNeural\"",
+     "parts": [
+      {
+       "file": "fr-premieres-histoires-azure2-01.mp3",
+       "seconds": 99,
+       "bytes": 494280,
+       "number": 1
+      },
+      {
+       "file": "fr-premieres-histoires-azure2-02.mp3",
+       "seconds": 104,
+       "bytes": 522000,
+       "number": 2
+      },
+      {
+       "file": "fr-premieres-histoires-azure2-03.mp3",
+       "seconds": 111,
+       "bytes": 552960,
+       "number": 3
+      },
+      {
+       "file": "fr-premieres-histoires-azure2-04.mp3",
+       "seconds": 108,
+       "bytes": 539040,
+       "number": 4
+      },
+      {
+       "file": "fr-premieres-histoires-azure2-05.mp3",
+       "seconds": 113,
+       "bytes": 564480,
+       "number": 5
+      },
+      {
+       "file": "fr-premieres-histoires-azure2-06.mp3",
+       "seconds": 105,
+       "bytes": 527400,
+       "number": 6
+      }
+     ]
     }
    },
    "winnie-l-ourson": {
@@ -2198,6 +3200,24 @@
        "file": "fr-winnie-l-ourson-azure-02.mp3",
        "seconds": 194,
        "bytes": 968520,
+       "number": 2
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Henri",
+     "credit": "Microsoft Azure neural voice \"fr-FR-HenriNeural\"",
+     "parts": [
+      {
+       "file": "fr-winnie-l-ourson-azure2-01.mp3",
+       "seconds": 216,
+       "bytes": 1079760,
+       "number": 1
+      },
+      {
+       "file": "fr-winnie-l-ourson-azure2-02.mp3",
+       "seconds": 185,
+       "bytes": 927720,
        "number": 2
       }
      ]
@@ -2238,6 +3258,42 @@
        "file": "uk-martin-eden-azure-05.mp3",
        "seconds": 879,
        "bytes": 4397400,
+       "number": 5
+      }
+     ]
+    },
+    "azure2": {
+     "label": "Azure-Ostap",
+     "credit": "Microsoft Azure neural voice \"uk-UA-OstapNeural\"",
+     "parts": [
+      {
+       "file": "uk-martin-eden-azure2-01.mp3",
+       "seconds": 1713,
+       "bytes": 8564280,
+       "number": 1
+      },
+      {
+       "file": "uk-martin-eden-azure2-02.mp3",
+       "seconds": 1490,
+       "bytes": 7448280,
+       "number": 2
+      },
+      {
+       "file": "uk-martin-eden-azure2-03.mp3",
+       "seconds": 1115,
+       "bytes": 5577000,
+       "number": 3
+      },
+      {
+       "file": "uk-martin-eden-azure2-04.mp3",
+       "seconds": 745,
+       "bytes": 3725280,
+       "number": 4
+      },
+      {
+       "file": "uk-martin-eden-azure2-05.mp3",
+       "seconds": 914,
+       "bytes": 4571520,
        "number": 5
       }
      ]
