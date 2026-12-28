@@ -1090,7 +1090,7 @@ MESSAGES = {
     # Notes from photos, tongue twisters, lessons as PDF
     'Сфотографуйте свої нотатки або список слів, написані від руки чи надруковані, будь-якою з мов сайту. Сайт прочитає текст, а знайдені слова можна буде одразу додати до «Мого словника». Помилки в нотатках він не виправляє, а лише підказує.': 'Fotografieren Sie Ihre Notizen oder eine Wörterliste, von Hand geschrieben oder gedruckt, in einer beliebigen Sprache der Website. Die Website liest den Text, und die gefundenen Wörter können Sie gleich in „Mein Wörterbuch“ aufnehmen. Fehler in den Notizen verbessert sie nicht, sie weist nur darauf hin.',
     'Можливі помилки': 'Mögliche Fehler',
-    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'Die KI schreibt die Notizen so ab, wie sie dastehen, und verbessert nichts von selbst. Das hier hielt sie für einen Fehler. Auch die KI kann sich irren, entscheiden Sie also selbst und klicken Sie dann auf „Speichern“.',
+    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі.': 'Die KI schreibt die Notizen so ab, wie sie dastehen, und verbessert nichts von selbst. Das hier hielt sie für einen Fehler. Auch die KI kann sich irren, entscheiden Sie also selbst.',
     'Показати в тексті': 'Im Text zeigen',
     'Виправити': 'Verbessern',
     'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Vielleicht steht es so in Ihren Notizen und die KI hat es von sich aus geändert. Vergleichen Sie mit Ihrer Seite.',

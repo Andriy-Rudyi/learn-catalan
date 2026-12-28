@@ -4,6 +4,7 @@ replaces the old one only then; an address someone registered and never
 confirmed can be registered by its owner."""
 
 import re
+import socket
 from datetime import datetime
 from unittest import mock
 
@@ -127,6 +128,17 @@ class EmailConfirmationTests(AppTestCase):
             response, _ = self.register()
         self.assertIn('не вдалося надіслати', response.get_data(as_text=True))
         self.assertEqual(1, User.query.count())
+
+    def test_a_mail_server_that_never_answers_is_not_waited_for(self):
+        """As on Render's free plan: nothing sent to the mail ports arrives."""
+        with socket.create_server(('127.0.0.1', 0)) as silent:  # takes the call and says nothing
+            self.app.config['MAIL_TIMEOUT'] = 0.2
+            state = self.app.extensions['mail']
+            with mock.patch.multiple(state, suppress=False, server='127.0.0.1', port=silent.getsockname()[1]):
+                response = self.client.post('/register', data={
+                    'username': 'marti', 'email': 'marti@example.com', 'password': 'secret',
+                    'confirm_password': 'secret'}, follow_redirects=True)
+        self.assertIn('не вдалося надіслати', response.get_data(as_text=True))
 
     def test_the_password_reset_link_confirms_too(self):
         self.register()

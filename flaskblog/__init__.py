@@ -5,9 +5,9 @@ from flask import Flask, Response, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
-from flask_mail import Mail
 from flask_ckeditor import CKEditor
 from flaskblog.config import Config
+from flaskblog.mailer import SiteMail
 from flask_migrate import Migrate
 
 
@@ -21,7 +21,7 @@ login_manager.login_view = 'users.login'
 login_manager.login_message_category = 'info'
 login_manager.login_message = 'Увійдіть, щоб відкрити цю сторінку.'
 
-mail = Mail()
+mail = SiteMail()
 ckeditor = CKEditor()
 migrate = Migrate()
 

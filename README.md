@@ -1401,6 +1401,7 @@ DATABASE_PUBLIC_URL=postgresql://user:password@localhost/learn_catalan
 EMAIL_USER=your-smtp-user
 EMAIL_PASS=your-smtp-password
 MAIL_SERVER=smtp.gmail.com     # the mailbox's SMTP server (default smtp-mail.outlook.com), MAIL_PORT=587
+                               # (Render's free plan lets no mail out: see "Email confirmation")
 MAIL_SENDER=                   # the From address, if not the mailbox itself
 EMAIL_CONFIRMATION=True        # new accounts open after the link in a letter (default: on when EMAIL_USER is set)
 LEGAL_NAME=                    # who runs the site, for the privacy policy (empty: "the Learn Catalan team")
@@ -1831,6 +1832,11 @@ logging in (`email_confirmed_at` 1970-01-01, `models.EMAIL_ACCEPTED`); a
 password reset link and Google confirm the address too. Without a mailbox
 the site cannot send any letter, the password reset included: a failed
 letter is said on the page, not an error.
+
+Render's free plan blocks the mail ports (25, 465, 587): there leave
+`EMAIL_USER` unset or set `EMAIL_CONFIRMATION=False`, or nobody can open a new
+account. A mail server that does not answer is given up after `MAIL_TIMEOUT`
+seconds (`flaskblog/mailer.py`).
 
 **Log in with Google** (`flaskblog/users/google_login.py`, `POST
 /login/google`). Google's own Sign-In button (Google Identity Services,

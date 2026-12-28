@@ -4,7 +4,7 @@ import io
 import unittest
 
 from flaskblog import db
-from flaskblog.models import UserWord, Word
+from flaskblog.models import UserWord, Word, WordTranslation
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.vocabulary import service
 
@@ -75,6 +75,15 @@ class ImportTests(AppTestCase):
         self.assertIn('poma', csv_text)
         rows = service.read_rows(csv_text)
         self.assertEqual('яблуко', rows[0]['translation'])
+
+    def test_export_in_parts_has_every_word_once(self):
+        for term in ('d', 'a', 'c', 'b', 'e'):
+            make_word(term, 'слово')
+        db.session.add(WordTranslation(word_id=Word.query.filter_by(term='e').one().id, lang='fr', translation='mot'))
+        db.session.commit()
+        self.assertEqual(['a', 'b', 'c', 'd', 'e'], [word.term for word in service._all_words(size=2)])
+        rows = service.read_rows(service.export_csv())
+        self.assertEqual([('a', ''), ('e', 'mot')], [(row['term'], row['translation_fr']) for row in rows[::4]])
 
 
 class SeedQualityTests(unittest.TestCase):
