@@ -40,7 +40,9 @@ jobs:
           python-version: '3.11'
       - name: Clips already made, and the dictionary
         run: |
-          pip install -q requests
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libasound2t64 || sudo apt-get install -y -qq libasound2
+          pip install -q requests azure-cognitiveservices-speech lameenc
           gh release view "$RELEASE" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$RELEASE" -R "$GITHUB_REPOSITORY" --title "Voice clips" --latest=false \
               --notes "Words and examples of the site said by Microsoft Azure neural voices (scripts/voice_clips.py): packs of MP3s, with the text of each in the .tsv file of the pack."

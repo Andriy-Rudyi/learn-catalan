@@ -47,6 +47,20 @@ class VoiceClipsTests(unittest.TestCase):
         self.clips.write_pack(folder, 'ca', 3, [(name, 'casa', b'ID3')], 'ca-ES-JoanaNeural', None)
         self.assertEqual(({name}, {'ca': 3}), self.clips.known(folder))
 
+    def test_many_texts_in_a_request_are_cut_apart(self):
+        texts = ['casa', 'el pa & el vi', 'Hola, què tal?']
+        ssml, places = self.clips.document('ca-ES-JoanaNeural', 'ca', texts)
+        self.assertIn('<s>el pa &amp; el vi</s>', ssml)
+        said = []
+        for (start, _end), text, begin in zip(places, texts, (0.2, 1.5, 4.0)):
+            words = text.replace(' &', '').replace(',', '').replace('?', '').split()
+            said += [(start + 3 * n, word, begin + n * 0.3, begin + n * 0.3 + 0.25) for n, word in enumerate(words)]
+        cuts = self.clips.cuts(places, texts, said)
+        self.assertEqual([(0.1, 0.85), (1.4, 3.05), (3.9, 5.25)], [tuple(round(t, 2) for t in cut) for cut in cuts])
+        # A text with a word not heard is not kept.
+        self.assertIsNone(self.clips.cuts(places, texts, said[:-1])[-1])
+        self.assertEqual([100, 100, 5], [len(group) for group in self.clips.together(['a'] * 205)])
+
     def test_ukrainian_stress_marks_are_not_sent(self):
         self.assertEqual('вода', self.clips.aloud('uk', 'вода\u0301'))
         self.assertEqual('café', self.clips.aloud('fr', 'cafe\u0301'))
