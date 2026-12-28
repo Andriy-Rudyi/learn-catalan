@@ -1745,7 +1745,9 @@ workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
 free tier's 500,000 characters a month cover only part of the ~2 million,
 so it stops when they are used up (nothing is charged on F0) and the
 monthly run (2nd of each month) goes on. GitHub Pages keeps only the
-works' own voices (its 1 GB); R2 has them all.
+works' own voices (its 1 GB); R2 has them all. A second Azure
+voice, a man's (`second` in `azure_voices.json`, files `-azure2-`), is read by a
+manual run with *voice* `azure2`.
 
 **Voice clips.** The 🔊 buttons use the device's own voice, and many devices
 have none for Catalan. `scripts/voice_clips.py` records what the buttons say

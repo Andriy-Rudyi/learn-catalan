@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
 CONFIG = os.path.join(ROOT, 'scripts', 'azure_voices.json')
 VOICE_ID = 'azure'
+VOICES = {'azure': 'voices', 'azure2': 'second'}  # voice id -> its part of azure_voices.json
 SOURCE = 'azure'
 VERSION = 1
 BITRATE = 40
@@ -53,8 +54,8 @@ def config():
         return json.load(handle)
 
 
-def file_name(lang, slug, number):
-    return '{}-{}-{}-{:02d}.mp3'.format(lang, slug, VOICE_ID, number)
+def file_name(lang, slug, number, voice_id=VOICE_ID):
+    return '{}-{}-{}-{:02d}.mp3'.format(lang, slug, voice_id, number)
 
 
 def chunks(pieces):
@@ -181,7 +182,7 @@ def queue(settings, langs=None):
     return found
 
 
-def run(out, langs=None, budget=None):
+def run(out, langs=None, budget=None, voice_id=VOICE_ID):
     import azure.cognitiveservices.speech as speechsdk
 
     from flaskblog import audiobook_text
@@ -194,8 +195,8 @@ def run(out, langs=None, budget=None):
     os.makedirs(out, exist_ok=True)
     used = 0
     for lang, slug, number, title, pieces in queue(settings, langs):
-        voice = settings['voices'][lang]
-        name = file_name(lang, slug, number)
+        voice = settings[VOICES[voice_id]][lang]
+        name = file_name(lang, slug, number, voice_id)
         if done(out, name, pieces):
             continue
         size = sum(len(piece) for piece in pieces)
@@ -213,7 +214,7 @@ def run(out, langs=None, budget=None):
             return QUOTA_EXHAUSTED
         used += sent
         info = {'lang': lang, 'slug': slug, 'number': number, 'title': title, 'seconds': seconds,
-                'bytes': length, 'version': VERSION, 'source': SOURCE, 'voice': VOICE_ID,
+                'bytes': length, 'version': VERSION, 'source': SOURCE, 'voice': voice_id,
                 'text': audiobook_text.fingerprint(pieces),
                 'label': voice['label'],
                 'credit': 'Microsoft Azure neural voice "{}"'.format(voice['voice'])}
@@ -230,8 +231,9 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--langs', help='only these languages, e.g. uk,es')
     parser.add_argument('--budget', type=int, help='stop after so many characters')
+    parser.add_argument('--voice', choices=sorted(VOICES), default=VOICE_ID)
     args = parser.parse_args()
-    sys.exit(run(args.out, args.langs.split(',') if args.langs else None, args.budget))
+    sys.exit(run(args.out, args.langs.split(',') if args.langs else None, args.budget, args.voice))
 
 
 if __name__ == '__main__':
