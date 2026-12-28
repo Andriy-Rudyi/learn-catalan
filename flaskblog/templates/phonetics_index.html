@@ -21,6 +21,8 @@
     </div>
   {% endif %}
 
+  {% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
+
   {% for section, lessons in sections %}
     <div class="grammar-section">
       <h3>{{ _(section) }} <span class="small text-muted">· {{ lessons|length }}</span></h3>

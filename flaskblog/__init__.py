@@ -133,6 +133,7 @@ def create_app(config_class=Config):
     from flaskblog.assistant.routes import assistant
     from flaskblog.telegram import telegram
     from flaskblog.lesson_pdf import lesson_pdf
+    from flaskblog.suggestions.routes import suggestions
     from flaskblog.teachers.routes import teachers
     app.register_blueprint(users)
     app.register_blueprint(posts)
@@ -153,6 +154,7 @@ def create_app(config_class=Config):
     app.register_blueprint(assistant)
     app.register_blueprint(telegram)
     app.register_blueprint(lesson_pdf)
+    app.register_blueprint(suggestions)
     app.register_blueprint(teachers)
 
     from flaskblog.conjugation.cli import conjugation_cli

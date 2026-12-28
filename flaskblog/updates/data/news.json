@@ -795,5 +795,25 @@
    "ca": "Ja és possible trobar un professor d’idiomes i sol·licitar-li una classe, o fer-se professor.",
    "de": "Jetzt kann man eine Sprachlehrkraft finden und Unterricht anfragen oder selbst Lehrkraft werden."
   }
+ },
+ {
+  "date": "2026-12-28",
+  "path": "/grammar",
+  "title": {
+   "uk": "Запропонуйте книгу, відео чи урок",
+   "en": "Suggest a book, a video or a lesson",
+   "es": "Proponga un libro, un vídeo o una lección",
+   "fr": "Proposez un livre, une vidéo ou une leçon",
+   "ca": "Proposeu un llibre, un vídeo o una lliçó",
+   "de": "Schlagen Sie ein Buch, ein Video oder eine Lektion vor"
+  },
+  "text": {
+   "uk": "Чогось бракує? Напишіть про це просто в кінці уроку або на сторінці зі списком уроків чи книжок.",
+   "en": "Is something missing? Tell us right at the end of a lesson or on the page that lists the lessons or books.",
+   "es": "¿Falta algo? Escríbalo al final de la lección o en la página con la lista de lecciones o libros.",
+   "fr": "Il manque quelque chose ? Dites-le à la fin de la leçon ou sur la page qui liste les leçons ou les livres.",
+   "ca": "Hi falta alguna cosa? Escriviu-ho al final de la lliçó o a la pàgina amb la llista de lliçons o llibres.",
+   "de": "Fehlt etwas? Schreiben Sie es am Ende der Lektion oder auf der Seite mit der Liste der Lektionen oder Bücher."
+  }
  }
 ]

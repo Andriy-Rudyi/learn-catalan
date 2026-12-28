@@ -55,5 +55,6 @@
       {% endif %}
     </ul>
   </div>
+  {% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
 </div>
 {% endblock content %}

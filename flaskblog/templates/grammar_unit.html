@@ -42,6 +42,8 @@
   {% set exercises = unit.l_exercises() %}
   {% include "partials/exercises.html" %}
 
+  {% with suggest_kind = 'lesson', suggest_prompt = _('Хочете щось додати до цього уроку?') %}{% include "partials/suggest_box.html" %}{% endwith %}
+
   <nav class="d-flex justify-content-between mt-4">
     {% if previous %}
       <a class="btn btn-outline-link" href="{{ url_for('grammar.unit', slug=previous.slug) }}">
