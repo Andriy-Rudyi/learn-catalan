@@ -4134,11 +4134,43 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   font-weight: 500;
 }
 
-/* Letters to trace in a writing lesson (partials/lesson_sheet.html). */
+/* Letters to trace in a writing lesson (partials/lesson_sheet.html); the two
+   models of handwriting are made by scripts/handwriting_fonts.py. */
 @font-face {
-  font-family: "Bad Script";
-  src: url("vendor/bad-script/BadScript-Regular.ttf") format("truetype");
+  font-family: "Propys Joined";
+  src: url("vendor/propys/PropysJoined.ttf") format("truetype");
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Propys Plain";
+  src: url("vendor/propys/PropysPlain.ttf") format("truetype");
+  font-display: swap;
+}
+
+.hand-joined { --hand: "Propys Joined"; }
+.hand-plain { --hand: "Propys Plain"; }
+
+.sheet-hands { display: flex; align-items: center; margin: 0 0 .9rem; }
+.sheet-hands > span { margin-right: .75rem; }
+
+.sheet-hands-choice {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(127, 140, 155, .18);
+}
+
+.sheet-hands-choice a {
+  padding: .3rem .9rem;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sheet-hands-choice a[aria-current] {
+  background: #2f7fe0;
+  color: #fff;
 }
 
 .sheet-download {
@@ -4170,6 +4202,12 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   grid-gap: 14px;
 }
 
+.sheet-letters-wide { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+@media (max-width: 575.98px) {
+  .sheet-letters-wide { grid-template-columns: 1fr 1fr; }
+}
+
 .sheet-letter { margin: 0; text-align: center; }
 
 .sheet-letter svg {
@@ -4194,18 +4232,17 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
 .sheet-number { fill: #fff; font: 700 7.6px Inter, sans-serif; text-anchor: middle; }
 
 .sheet-hand {
-  font: 103px "Bad Script", cursive;
-  text-anchor: middle;
+  font-family: var(--hand), cursive;
   stroke-linejoin: round;
 }
 
-.sheet-hand-edge { fill: none; stroke: var(--sheet-edge); stroke-width: 13; }
-.sheet-hand-road { fill: none; stroke: var(--sheet-paper); stroke-width: 10.4; }
+.sheet-hand-edge { fill: none; stroke: var(--sheet-edge); }
+.sheet-hand-road { fill: none; stroke: var(--sheet-paper); }
 .sheet-hand-pale { fill: var(--sheet-dash); }
 
 .sheet-phrase {
   margin: 0;
   padding: .3rem 0 .3rem .6em;
   border-bottom: 1px solid var(--sheet-line);
-  font: 2rem/1.5 "Bad Script", cursive;
+  font: 2rem/1.7 var(--hand), cursive;
 }

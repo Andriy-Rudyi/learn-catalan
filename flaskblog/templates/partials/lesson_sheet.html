@@ -1,6 +1,7 @@
 {#- Letters to trace (a writing lesson): a card a letter, with its outline and,
     for printed ones, the order and the way of the strokes; phrases on lines.
-    Takes item (item.sheet, see langsites/content.py), strokes and lang_site;
+    Takes item (item.sheet, see langsites/content.py), strokes, hands, hand (the
+    model of handwriting, None for printed letters) and lang_site;
     the practice sheets to print are in the lesson's PDF. -#}
 {% macro strokes_of(char, x) %}
   {%- set wide, lines = strokes.letter(char) %}
@@ -17,21 +18,35 @@
     {% endfor %}
   </g>
 {%- endmacro %}
-<div class="content-section lesson-sheet" lang="{{ lang_site.code }}">
+{% if hand %}
+<nav class="sheet-hands" aria-label="{{ _('Зразок письма') }}">
+  <span class="text-muted">{{ _('Зразок письма') }}</span>
+  <div class="sheet-hands-choice">
+  {% for key, name in hands.NAMES.items() %}
+  <a{% if key == hand %} aria-current="true"{% endif %}
+     href="{{ url_for('langsites.lesson', slug=lang_site.slug, page=page_key, number=number, hand=key) }}">{{ _(name) }}</a>
+  {% endfor %}
+  </div>
+</nav>
+{% endif %}
+<div class="content-section lesson-sheet{% if hand %} hand-{{ hand }}{% endif %}" lang="{{ lang_site.code }}">
   {% if item.sheet.letters %}
-  <div class="sheet-letters">
+  <div class="sheet-letters{% if hand %} sheet-letters-wide{% endif %}">
     {% for capital, small, word in item.sheet.letters %}
-      {% set hand = item.sheet.style == 'hand' %}
-      {% set gap = 34 %}
-      {% set first = strokes.letter(capital)[0] %}{% set width = 230 if hand else first + gap + strokes.letter(small)[0] %}
-      {#- Handwriting needs more room: Я and Щ have long tails. #}
-      {% set paper = 292 if hand else 240 %}{% set left = (width - paper) / 2 %}
+      {% if hand %}
+        {% set placed, width = hands.place(hand, (capital, small)|select|list) %}{% set paper = hands.PAPER[hand] %}
+      {% else %}
+        {% set gap = 34 %}{% set first = strokes.letter(capital)[0] %}
+        {% set width = first + gap + strokes.letter(small)[0] %}{% set paper = 240 %}
+      {% endif %}
+      {% set left = (width - paper) / 2 %}{% set top = -48 if hand else -34 %}
       <figure class="sheet-letter">
-        <svg viewBox="{{ left }} {{ -48 if hand else -34 }} {{ paper }} {{ paper * 3 / 4 }}" role="img" aria-label="{{ capital }} {{ small }}">
+        <svg viewBox="{{ left }} {{ top }} {{ paper }} {{ 216 if hand else 180 }}" role="img" aria-label="{{ capital }} {{ small }}">
           <path class="sheet-line" d="M{{ left }} 0h{{ paper }}M{{ left }} 100h{{ paper }}"/>
-          <path class="sheet-line sheet-line-middle" d="M{{ left }} {{ 48 if hand else 35 }}h{{ paper }}"/>
+          <path class="sheet-line sheet-line-middle" d="M{{ left }} {{ 100 - hands.small(hand) if hand else 35 }}h{{ paper }}"/>
           {% if hand %}
-            {% for kind in ('edge', 'road', 'pale') %}<text class="sheet-hand sheet-hand-{{ kind }}" x="{{ width / 2 + (44 if capital == 'Я' else 0) }}" y="100">{{ capital }} {{ small }}</text>{% endfor %}
+            {% for kind in ('edge', 'road', 'pale') %}{% for char, x in placed %}<text class="sheet-hand sheet-hand-{{ kind }}" font-size="{{ hands.size(hand)|round(1) }}" x="{{ x }}" y="100"
+              {%- if kind == 'edge' %} stroke-width="{{ hands.OUTLINE[hand] }}"{% elif kind == 'road' %} stroke-width="{{ hands.OUTLINE[hand] - 3 }}"{% endif %}>{{ char }}</text>{% endfor %}{% endfor %}
           {% else %}
             {{ strokes_of(capital, 0) }}{{ strokes_of(small, first + gap) }}
           {% endif %}

@@ -910,7 +910,11 @@ outline to trace, and its PDF is practice sheets: the letter large, a row of
 outlines, a row of dashes, a word with it, an empty row, and a page of empty
 lines at the end. Printed letters are drawn from their strokes
 (`langsites/strokes.py`), so that each stroke has its number and its way;
-handwritten ones come from Bad Script (`static/vendor/bad-script`, OFL).
+handwritten ones come from two fonts, a joined and a plain model, between which
+the visitor chooses (`langsites/hands.py`, `?hand=plain`). They are Great Vibes
+and Marck Script (OFL) with І, Ґ, ґ, д, т, ш redrawn the way they are written in
+Ukraine; `scripts/handwriting_fonts.py` makes them.
+The lesson marked `"alphabet": true` opens the section's menu (Абетка).
 Another language needs its letters in `strokes.py` and its `writing` lessons
 in `content.json`.
 

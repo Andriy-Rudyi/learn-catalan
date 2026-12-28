@@ -97,6 +97,11 @@ class LessonPdfTests(AppTestCase):
             self.assertIn(word.replace('\u0301', ''), ''.join(text).replace('\u0301', ''))
             self.assertIn('Порожні рядки', text[-1])
         self.get_pdf('/ukrainian/writing/pdf')
+        self.assertIn('па́спорт', ''.join(self.get_pdf('/ukrainian/writing/6/pdf?hand=plain')))
+        joined, plain = (self.client.get('/ukrainian/writing/6/pdf?hand=' + hand).data for hand in ('joined', 'plain'))
+        self.assertIn(b'PropysJoined', joined)
+        self.assertIn(b'PropysPlain', plain)
+        self.assertEqual(404, self.client.get('/ukrainian/writing/6/pdf?hand=other').status_code)
 
     def test_a_long_part_comes_a_level_at_a_time(self):
         self.assertEqual(404, self.client.get('/english/vocabulary/pdf').status_code)
