@@ -61,6 +61,8 @@ A Flask-based blog platform for learning and teaching the Catalan language.
   translation and synonyms already put into the same form; a synonym can
   replace the word, with a history to go back through. See
   [Text page](#text-page)
+- **AI assistant** at `/assistant` (and `/<section>/assistant`): a tutor to
+  talk to, on the visitor's own AI key and model. See [AI assistant](#ai-assistant)
 - Responsive interface that works on phones, with a light/dark theme switch
 - Two looks: a modern design (default; the menu is pinned to
   the left edge) and the earlier classic one. There is no button for it:
@@ -159,6 +161,8 @@ learn-catalan/
 │   │   └── data/words.csv, data/translations/<lang>.csv
 │   ├── translate/         # Translation platform /translate, flask translations ...
 │   ├── reader/            # Text page /text: word forms and synonyms (data/ has its own licences)
+│   ├── ai_keys/           # People's own AI keys and calling the models with them
+│   ├── assistant/         # AI assistant /assistant, on those keys
 │   ├── api/               # Open API /api/v1 and the /developers page
 │   ├── languages.py       # Languages the dictionary is translated into
 │   ├── tests/             # Test suite
@@ -638,6 +642,24 @@ Spanish equivalent. The approach, the plural rule and the list of
 singular candidates come from [ReeeWriter](https://github.com/neuronids/reeewriter)
 (MIT); the data is in `flaskblog/reader/data/` (see its `SOURCES.md`).
 `READER=False` removes the page and its menu item.
+
+## AI assistant
+
+`/assistant` (Catalan) and `/<section>/assistant` (the section's language),
+`flaskblog/assistant/`: a chat with a tutor that explains rules, checks
+texts, talks and gives exercises, in the interface language. It works only
+on the visitor's own AI key (`/account/ai-keys`) with the model chosen
+there; the site has no key for it. Someone with several keys picks one, and
+only that one is asked, or leaves them to be tried in turn. Without a login
+or a key the page says where to get one.
+
+The conversation is not kept on the server: it lives in the browser tab
+(`sessionStorage`), and every question goes out with its latest messages (at
+most 20, 24,000 characters), because each is paid for again. Limits: 4,000
+characters a message, 10 questions a minute a person. The model's answer is
+put on the page as text, never as HTML (`static/assistant.js`). The tutor's
+instructions are `SYSTEM` in `assistant/chat.py`. `ASSISTANT=False` removes
+the pages and the menu item.
 
 ## Reading
 
@@ -1172,8 +1194,8 @@ free tier the service may use what is sent.
 
 **Own AI keys** (`/account/ai-keys`, `flaskblog/ai_keys/`, table
 `user_ai_key`). Everything that asks an AI model for a visitor uses a key of
-their own, never one of the site: photos of notes and passages selected
-while reading (see “Text page”). The key is one of Google Gemini,
+their own, never one of the site: photos of notes, passages selected
+while reading (see “Text page”) and the [AI assistant](#ai-assistant). The key is one of Google Gemini,
 OpenRouter, Groq, Mistral (all with free tiers), OpenAI or Anthropic, with
 the model of one's choice (the default of each reads images). A key is tried with a tiny request before it is kept (a
 refused key or an unknown model is not kept; at most 10 tries an hour a
@@ -1420,6 +1442,7 @@ TRANSLATOR=True              # set to False to take away the /translator page (d
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
 TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
+ASSISTANT=True               # set to False to take away the AI assistant, /assistant (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
 APERTIUM_WORDS=True          # set to False to hide the words added from Apertium
@@ -1476,7 +1499,7 @@ States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
 **Beta parts.** The translator, the /text page, the C1/C2 course, the
-tongue twisters and the sections of the other languages are still being tried out: without their
+tongue twisters, the AI assistant and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1485,7 +1508,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a

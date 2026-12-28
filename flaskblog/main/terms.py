@@ -11,7 +11,7 @@ code, and the date: UPDATED. Placeholders as in privacy.values().
 
 from flaskblog.main import privacy
 
-UPDATED = '2026-12-27'
+UPDATED = '2026-12-28'
 
 UK = [
     ('about', 'Про сайт',
@@ -53,7 +53,7 @@ UK = [
      '<a href="{developers}">API для розробників</a>, і з указанням джерела. Ми можемо змінити ліміти або '
      'закрити доступ тому, хто ними зловживає.</p>'),
     ('ai', 'Функції ШІ з вашим ключем',
-     '<p>Розпізнавання конспектів і переклад виділеного тексту працюють лише з вашим власним ключем до '
+     '<p>Розпізнавання конспектів, переклад виділеного тексту і ШІ-помічник працюють лише з вашим власним ключем до '
      'сервісу ШІ. Ви користуєтеся цим сервісом за його умовами й самі оплачуєте його рахунки. Відповіді ШІ '
      'можуть бути неточними.</p>'),
     ('warranty', 'Без гарантій',
@@ -106,7 +106,7 @@ EN = [
      'API</a> page, crediting the source. We may change the limits or close access to anyone who abuses '
      'them.</p>'),
     ('ai', 'AI features with your own key',
-     '<p>Reading notes from photos and translating selected text work only with your own key for an AI '
+     '<p>Reading notes from photos, translating selected text and the AI assistant work only with your own key for an AI '
      'service. You use that service under its terms and pay its bills yourself. AI answers may be '
      'inaccurate.</p>'),
     ('warranty', 'No guarantees',
@@ -160,7 +160,7 @@ ES = [
      '<a href="{developers}">API para desarrolladores</a>, citando la fuente. Podemos cambiar los límites o '
      'cerrar el acceso a quien abuse de ellos.</p>'),
     ('ai', 'Funciones de IA con tu clave',
-     '<p>El reconocimiento de apuntes y la traducción del texto seleccionado solo funcionan con tu propia '
+     '<p>El reconocimiento de apuntes, la traducción del texto seleccionado y el asistente de IA solo funcionan con tu propia '
      'clave de un servicio de IA. Usas ese servicio según sus condiciones y pagas tú sus facturas. Las '
      'respuestas de la IA pueden ser inexactas.</p>'),
     ('warranty', 'Sin garantías',
@@ -217,7 +217,7 @@ FR = [
      '<a href="{developers}">API pour les développeurs</a>, en citant la source. Nous pouvons modifier les '
      'limites ou couper l’accès à quiconque en abuse.</p>'),
     ('ai', 'Fonctions d’IA avec votre clé',
-     '<p>La lecture des notes en photo et la traduction du texte sélectionné ne fonctionnent qu’avec votre '
+     '<p>La lecture des notes en photo, la traduction du texte sélectionné et l’assistant IA ne fonctionnent qu’avec votre '
      'propre clé d’un service d’IA. Vous utilisez ce service selon ses conditions et payez vous-même ses '
      'factures. Les réponses de l’IA peuvent être inexactes.</p>'),
     ('warranty', 'Sans garantie',
@@ -274,7 +274,7 @@ CA = [
      '<a href="{developers}">API per a desenvolupadors</a>, citant la font. Podem canviar els límits o tancar '
      'l’accés a qui n’abusi.</p>'),
     ('ai', 'Funcions d’IA amb la teva clau',
-     '<p>El reconeixement d’apunts i la traducció del text seleccionat només funcionen amb la teva pròpia '
+     '<p>El reconeixement d’apunts, la traducció del text seleccionat i l’assistent d’IA només funcionen amb la teva pròpia '
      'clau d’un servei d’IA. Fas servir aquest servei segons les seves condicions i en pagues tu les '
      'factures. Les respostes de la IA poden ser inexactes.</p>'),
     ('warranty', 'Sense garanties',
@@ -330,7 +330,7 @@ DE = [
      '<a href="{developers}">API für Entwickler</a> beschrieben sind, mit Angabe der Quelle. Wir können die '
      'Grenzen ändern oder den Zugang bei Missbrauch sperren.</p>'),
     ('ai', 'KI-Funktionen mit Ihrem eigenen Schlüssel',
-     '<p>Das Einlesen von Notizen aus Fotos und die Übersetzung markierter Stellen funktionieren nur mit Ihrem '
+     '<p>Das Einlesen von Notizen aus Fotos, die Übersetzung markierter Stellen und der KI-Assistent funktionieren nur mit Ihrem '
      'eigenen Schlüssel für einen KI-Dienst. Sie nutzen diesen Dienst zu seinen Bedingungen und bezahlen seine '
      'Rechnungen selbst. Antworten der KI können ungenau sein.</p>'),
     ('warranty', 'Keine Gewährleistung',

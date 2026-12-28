@@ -176,6 +176,10 @@ class Config:
     # COURSE_C1=False takes the pages and the menu item away.
     COURSE_C1 = os.getenv('COURSE_C1', BETA_DEFAULT) == 'True'
 
+    # /assistant: a tutor to talk to, on the visitor's own AI key
+    # (flaskblog/assistant). ASSISTANT=False takes the pages and the menu item away.
+    ASSISTANT = os.getenv('ASSISTANT', BETA_DEFAULT) == 'True'
+
     # Dictionary pages show the word's entries from the open DACCO dictionary
     # (flaskblog/vocabulary/dacco.py). DACCO=False hides them; the words
     # imported from it go with `flask vocabulary dacco-import --remove`.
@@ -243,6 +247,7 @@ class TestConfig(Config):
     WORD_REVIEW = True
     ADMIN_PANEL = True
     COURSE_C1 = True
+    ASSISTANT = True
     DACCO = True
     APERTIUM_WORDS = True
     TRANSCRIPTION = True

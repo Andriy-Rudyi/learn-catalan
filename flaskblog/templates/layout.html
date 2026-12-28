@@ -308,6 +308,10 @@
                    href="{{ url_for('main.faq') }}">{{ icon('faq') }}<span>FAQ</span></a></li>
             {% endif %}
             {% endif %}
+            {% if feature('assistant') %}
+            <li><a class="lc-menu-link{% if section == 'assistant' %} active{% endif %}"
+                   href="{{ url_for('assistant.page', slug=lang_site.slug if in_section else none) }}">{{ icon('assistant') }}<span>{{ _('ШІ-помічник') }}</span><span class="beta-badge">Beta</span></a></li>
+            {% endif %}
             <li class="lc-menu-sep" role="separator"></li>
             {% if current_user.is_authenticated %}
               {% if is_admin() %}

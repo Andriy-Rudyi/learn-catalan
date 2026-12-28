@@ -4246,3 +4246,36 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   border-bottom: 1px solid var(--sheet-line);
   font: 2rem/1.7 var(--hand), cursive;
 }
+
+/* ---------- The assistant (/assistant) ---------- */
+.assistant-bar,
+.assistant-starters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.assistant-bar .form-select { width: auto; max-width: 100%; }
+.assistant-starters[hidden] { display: none; }
+.assistant-starters .btn { text-align: start; }
+
+.assistant-message {
+  width: fit-content;
+  max-width: 90%;
+  margin-bottom: .75rem;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+}
+
+.assistant-mine { margin-left: auto; background: var(--menu-hover); }
+.assistant-name { color: var(--muted-text); font-size: .8rem; }
+.assistant-plain { white-space: pre-wrap; }
+.assistant-message p,
+.assistant-message ul,
+.assistant-message ol { margin-bottom: .5rem; }
+.assistant-message div > :last-child { margin-bottom: 0; }
