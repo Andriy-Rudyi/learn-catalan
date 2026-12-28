@@ -51,5 +51,6 @@
       {% endif %}
     </section>
   </div>
+  {% with suggest_kind = 'book', suggest_prompt = _('Знаєте ще щось варте читання?') %}{% include "partials/suggest_box.html" %}{% endwith %}
 </div>
 {% endblock content %}

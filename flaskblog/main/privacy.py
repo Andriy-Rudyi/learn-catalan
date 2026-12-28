@@ -33,14 +33,15 @@ UK = [
      '<li><strong>Ваші ключі ШІ:</strong> якщо ви додали власний ключ до сервісу ШІ, ми зберігаємо його '
      'зашифрованим і показуємо лише останні символи.</li>'
      '<li><strong>Те, що ви надсилаєте на сайт:</strong> пропозиції слів і перекладів, коментарі. Вони '
-     'можуть бути видимі іншим.</li>'
+     'можуть бути видимі іншим. Запропоновані книги, відео, уроки та інше бачите лише ви й редактори сайту.</li>'
      '<li><strong>Анкета викладача й запити на уроки:</strong> анкету (ім’я, фото, досвід, ціна) після '
      'перевірки бачать усі; запит із вашим повідомленням і контактом бачить лише викладач, якому ви його '
      'надіслали.</li>'
      '<li><strong>Технічні дані:</strong> IP-адреса й адреса сторінки в журналах сервера, лічильник невдалих '
      'спроб входу (у пам’яті сервера, кілька хвилин). Потрібні для безпеки й пошуку помилок.</li>'
      '</ul>'
-     '<p>Фото конспектів ми не зберігаємо: їх надсилають сервісу ШІ, отримують текст, і фото зникає.</p>'),
+     '<p>Фото конспектів ми не зберігаємо: їх надсилають сервісу ШІ, отримують текст, і фото зникає. '
+     'Розмов із ШІ-помічником сайт теж не зберігає: вони лишаються у вкладці вашого браузера.</p>'),
     ('basis', 'На якій підставі',
      '<p>Акаунт і навчальні функції: це послуга, яку ви просите (виконання договору, ст. 6(1)(b) GDPR). '
      'Безпека й журнали сервера: наш законний інтерес захищати сайт (ст. 6(1)(f)). Вхід через Telegram '
@@ -58,7 +59,9 @@ UK = [
      '<li><strong>YouTube</strong> (Google): лише якщо ви запускаєте відео в уроці чи анкеті викладача; до натискання нічого '
      'звідти не завантажується.</li>'
      '<li><strong>Сервіс ШІ, ключ якого ви додали</strong> (наприклад, Google Gemini, OpenAI, Anthropic): '
-     'отримує фото конспекту або виділений текст, тільки коли ви натискаєте кнопку, і обробляє їх за '
+     'отримує фото конспекту, виділений текст або вашу розмову з ШІ-помічником (і назву '
+     'сторінки, на якій ви його відкрили), тільки коли ви натискаєте '
+     'кнопку, і обробляє їх за '
      'власними умовами.</li>'
      '<li><strong>Поштовий сервіс:</strong> надсилає листи для підтвердження email, зміни пароля '
      'й про запити на уроки.</li>'
@@ -105,7 +108,7 @@ EN = [
      '<li><strong>Your AI keys:</strong> if you added a key of your own for an AI service, we keep it '
      'encrypted and show only its last characters.</li>'
      '<li><strong>What you send to the site:</strong> suggested words and translations, comments. Others '
-     'may see them.</li>'
+     'may see them. The books, videos, lessons and other things you propose are seen only by you and the site’s editors.</li>'
      '<li><strong>Teacher pages and lesson requests:</strong> once reviewed, a teacher’s page (name, '
      'photo, experience, price) is visible to everyone; a request with your message and contact is seen '
      'only by the teacher you sent it to.</li>'
@@ -114,7 +117,7 @@ EN = [
      'finding faults.</li>'
      '</ul>'
      '<p>We do not keep photos of notes: they are sent to the AI service, the text comes back, and the photo '
-     'is gone.</p>'),
+     'is gone. Nor does the site keep conversations with the AI assistant: they stay in your browser tab.</p>'),
     ('basis', 'On what basis',
      '<p>The account and the learning features: a service you ask for (performance of a contract, Art. '
      '6(1)(b) GDPR). Security and server logs: our legitimate interest in protecting the site (Art. 6(1)(f)). '
@@ -133,7 +136,9 @@ EN = [
      '<li><strong>YouTube</strong> (Google): only if you play a video in a lesson or on a teacher’s page; nothing loads from there '
      'before you press it.</li>'
      '<li><strong>The AI service whose key you added</strong> (for example Google Gemini, OpenAI, '
-     'Anthropic): receives a photo of notes or the text you selected, only when you press the button, and '
+     'Anthropic): receives a photo of notes, the text you selected or your conversation with the AI assistant '
+     '(and the title of the page you opened it on), '
+     'only when you press the button, and '
      'handles it under its own terms.</li>'
      '<li><strong>An email service:</strong> sends the letters that confirm your email, change your '
      'password and tell you about lesson requests.</li>'
@@ -181,7 +186,7 @@ ES = [
      '<li><strong>Tus claves de IA:</strong> si añadiste una clave propia de un servicio de IA, la guardamos '
      'cifrada y mostramos solo sus últimos caracteres.</li>'
      '<li><strong>Lo que envías al sitio:</strong> propuestas de palabras y traducciones, comentarios. Otras '
-     'personas pueden verlos.</li>'
+     'personas pueden verlos. Los libros, vídeos, lecciones y demás que propones solo los ven tú y los editores del sitio.</li>'
      '<li><strong>Fichas de profesor y solicitudes de clases:</strong> una vez revisada, la ficha (nombre,'
      ' foto, experiencia, precio) la ve todo el mundo; la solicitud con tu mensaje y tu contacto solo la '
      've el profesor al que la envías.</li>'
@@ -190,7 +195,8 @@ ES = [
      'la seguridad y para encontrar errores.</li>'
      '</ul>'
      '<p>No guardamos las fotos de los apuntes: se envían al servicio de IA, vuelve el texto y la foto '
-     'desaparece.</p>'),
+     'desaparece. El sitio tampoco guarda las conversaciones con el asistente de IA: se quedan en la pestaña '
+     'de tu navegador.</p>'),
     ('basis', 'Con qué base legal',
      '<p>La cuenta y las funciones de aprendizaje: un servicio que tú pides (ejecución de un contrato, art. '
      '6.1.b RGPD). La seguridad y los registros del servidor: nuestro interés legítimo en proteger el sitio '
@@ -209,7 +215,8 @@ ES = [
      '<li><strong>YouTube</strong> (Google): solo si reproduces un vídeo de una lección o de un profesor; antes de pulsarlo no '
      'se carga nada de allí.</li>'
      '<li><strong>El servicio de IA cuya clave añadiste</strong> (por ejemplo Google Gemini, OpenAI, '
-     'Anthropic): recibe la foto de los apuntes o el texto seleccionado, solo cuando pulsas el botón, y los '
+     'Anthropic): recibe la foto de los apuntes, el texto seleccionado o tu conversación con el asistente de '
+     'IA (y el título de la página donde lo abriste), solo cuando pulsas el botón, y los '
      'trata según sus propias condiciones.</li>'
      '<li><strong>Un servicio de correo:</strong> envía los correos para confirmar tu email, cambiar la '
      'contraseña y avisarte de solicitudes de clases.</li>'
@@ -263,7 +270,8 @@ FR = [
      '<li><strong>Vos clés d’IA :</strong> si vous avez ajouté votre propre clé d’un service d’IA, nous la '
      'conservons chiffrée et n’en montrons que les derniers caractères.</li>'
      '<li><strong>Ce que vous envoyez au site :</strong> propositions de mots et de traductions, '
-     'commentaires. D’autres personnes peuvent les voir.</li>'
+     'commentaires. D’autres personnes peuvent les voir. Les livres, vidéos, leçons et autres idées que vous '
+     'proposez ne sont vus que par vous et les éditeurs du site.</li>'
      '<li><strong>Fiches de professeur et demandes de cours :</strong> une fois vérifiée, la fiche (nom, '
      'photo, expérience, prix) est visible par tous ; la demande avec votre message et vos coordonnées '
      'n’est vue que par le professeur à qui vous l’envoyez.</li>'
@@ -272,7 +280,8 @@ FR = [
      'Nécessaires pour la sécurité et pour trouver les erreurs.</li>'
      '</ul>'
      '<p>Nous ne conservons pas les photos de notes : elles sont envoyées au service d’IA, le texte revient '
-     'et la photo disparaît.</p>'),
+     'et la photo disparaît. Le site ne conserve pas non plus les conversations avec l’assistant IA : elles '
+     'restent dans l’onglet de votre navigateur.</p>'),
     ('basis', 'Sur quelle base',
      '<p>Le compte et les fonctions d’apprentissage : un service que vous demandez (exécution d’un contrat, '
      'art. 6, par. 1, b) du RGPD). La sécurité et les journaux du serveur : notre intérêt légitime à protéger '
@@ -292,7 +301,8 @@ FR = [
      '<li><strong>YouTube</strong> (Google) : seulement si vous lancez une vidéo dans une leçon ou une fiche de professeur ; rien n’en est '
      'chargé avant que vous appuyiez dessus.</li>'
      '<li><strong>Le service d’IA dont vous avez ajouté la clé</strong> (par exemple Google Gemini, OpenAI, '
-     'Anthropic) : reçoit la photo de vos notes ou le texte sélectionné, seulement quand vous appuyez sur le '
+     'Anthropic) : reçoit la photo de vos notes, le texte sélectionné ou votre conversation avec l’assistant '
+     'IA (et le titre de la page où vous l’avez ouvert), seulement quand vous appuyez sur le '
      'bouton, et les traite selon ses propres conditions.</li>'
      '<li><strong>Un service d’e-mail :</strong> envoie les messages de confirmation d’adresse, de '
      'changement de mot de passe et sur les demandes de cours.</li>'
@@ -344,7 +354,7 @@ CA = [
      '<li><strong>Les teves claus d’IA:</strong> si has afegit una clau pròpia d’un servei d’IA, la guardem '
      'xifrada i només en mostrem els últims caràcters.</li>'
      '<li><strong>El que envies al lloc:</strong> propostes de paraules i traduccions, comentaris. Altres '
-     'persones els poden veure.</li>'
+     'persones els poden veure. Els llibres, vídeos, lliçons i altres coses que proposes només els veieu tu i els editors del lloc.</li>'
      '<li><strong>Fitxes de professor i sol·licituds de classes:</strong> un cop revisada, la fitxa (nom, '
      'foto, experiència, preu) la veu tothom; la sol·licitud amb el teu missatge i el teu contacte només '
      'la veu el professor a qui l’envies.</li>'
@@ -352,7 +362,8 @@ CA = [
      'comptador d’intents d’entrada fallits (a la memòria del servidor, uns minuts). Necessaris per a la '
      'seguretat i per trobar errors.</li>'
      '</ul>'
-     '<p>No guardem les fotos dels apunts: s’envien al servei d’IA, torna el text i la foto desapareix.</p>'),
+     '<p>No guardem les fotos dels apunts: s’envien al servei d’IA, torna el text i la foto desapareix. '
+     'El lloc tampoc no desa les converses amb l’assistent d’IA: es queden a la pestanya del teu navegador.</p>'),
     ('basis', 'Amb quina base legal',
      '<p>El compte i les funcions d’aprenentatge: un servei que tu demanes (execució d’un contracte, art. '
      '6.1.b RGPD). La seguretat i els registres del servidor: el nostre interès legítim a protegir el lloc '
@@ -371,7 +382,9 @@ CA = [
      '<li><strong>YouTube</strong> (Google): només si reprodueixes un vídeo d’una lliçó o d’un professor; abans de prémer-lo no '
      'se’n carrega res.</li>'
      '<li><strong>El servei d’IA la clau del qual has afegit</strong> (per exemple Google Gemini, OpenAI, '
-     'Anthropic): rep la foto dels apunts o el text seleccionat, només quan prems el botó, i els tracta '
+     'Anthropic): rep la foto dels apunts, el text seleccionat o la teva conversa amb l’assistent d’IA (i el '
+     'títol de la pàgina on l’has obert), només '
+     'quan prems el botó, i els tracta '
      'segons les seves pròpies condicions.</li>'
      '<li><strong>Un servei de correu:</strong> envia els correus per confirmar l’adreça, canviar la '
      'contrasenya i avisar-te de sol·licituds de classes.</li>'
@@ -425,7 +438,8 @@ DE = [
      '<li><strong>Ihre KI-Schlüssel:</strong> Wenn Sie einen eigenen Schlüssel für einen KI-Dienst hinzugefügt '
      'haben, speichern wir ihn verschlüsselt und zeigen nur seine letzten Zeichen an.</li>'
      '<li><strong>Was Sie an die Website senden:</strong> vorgeschlagene Wörter und Übersetzungen, Kommentare. '
-     'Andere können sie sehen.</li>'
+     'Andere können sie sehen. Vorgeschlagene Bücher, Videos, Lektionen und Sonstiges sehen nur Sie und die '
+     'Redaktion der Website.</li>'
      '<li><strong>Lehrprofile und Unterrichtsanfragen:</strong> Nach der Prüfung ist ein Lehrprofil (Name,'
      ' Foto, Erfahrung, Preis) für alle sichtbar; eine Anfrage mit Ihrer Nachricht und Ihrem Kontakt sieht'
      ' nur die Lehrkraft, an die Sie sie senden.</li>'
@@ -434,7 +448,8 @@ DE = [
      'Sicherheit und die Fehlersuche.</li>'
      '</ul>'
      '<p>Fotos von Notizen speichern wir nicht: Sie werden an den KI-Dienst gesendet, der Text kommt zurück, '
-     'und das Foto ist weg.</p>'),
+     'und das Foto ist weg. Auch Gespräche mit dem KI-Assistenten speichert die Website nicht: Sie bleiben im '
+     'Tab Ihres Browsers.</p>'),
     ('basis', 'Auf welcher Grundlage',
      '<p>Konto und Lernfunktionen: ein Dienst, den Sie anfordern (Erfüllung eines Vertrags, Art. 6 Abs. 1 '
      'Buchst. b DSGVO). Sicherheit und Serverprotokolle: unser berechtigtes Interesse am Schutz der Website '
@@ -453,7 +468,8 @@ DE = [
      '<li><strong>YouTube</strong> (Google): nur, wenn Sie in einer Lektion oder einem Lehrprofil ein Video abspielen; vorher wird von '
      'dort nichts geladen.</li>'
      '<li><strong>Der KI-Dienst, dessen Schlüssel Sie hinzugefügt haben</strong> (zum Beispiel Google Gemini, '
-     'OpenAI, Anthropic): erhält ein Foto der Notizen oder den markierten Text, nur wenn Sie die Schaltfläche '
+     'OpenAI, Anthropic): erhält ein Foto der Notizen, den markierten Text oder Ihr Gespräch mit dem '
+     'KI-Assistenten (und den Titel der Seite, auf der Sie ihn geöffnet haben), nur wenn Sie die Schaltfläche '
      'drücken, und verarbeitet sie nach seinen eigenen Bedingungen.</li>'
      '<li><strong>Ein E-Mail-Dienst:</strong> verschickt die Nachrichten zur Bestätigung Ihrer E-Mail-Adresse, '
      'zur Änderung des Passworts und zu Unterrichtsanfragen.</li>'

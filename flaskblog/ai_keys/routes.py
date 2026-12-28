@@ -1,5 +1,5 @@
-"""/account/ai-keys: someone's own API keys, for reading photos of notes and
-translating selections (reader/ai.py).
+"""/account/ai-keys: someone's own API keys, for reading photos of notes,
+translating selections (reader/ai.py) and the assistant (flaskblog/assistant).
 
 A key is tried with a tiny request before it is kept, so that a mistyped one
 is caught at once. The number of tries is limited (CHECKS_PER_HOUR), so that

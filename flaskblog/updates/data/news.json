@@ -756,6 +756,27 @@
  },
  {
   "date": "2026-12-28",
+  "feature": "assistant",
+  "path": "/assistant",
+  "title": {
+   "uk": "ШІ-помічник",
+   "en": "AI assistant",
+   "es": "Asistente de IA",
+   "fr": "Assistant IA",
+   "ca": "Assistent d’IA",
+   "de": "KI-Assistent"
+  },
+  "text": {
+   "uk": "Пояснить правило, перевірить текст і поговорить з вами на будь-якій сторінці. Працює на вашому власному ключі ШІ.",
+   "en": "It explains rules, checks your writing and talks with you over any page. It works with your own AI key.",
+   "es": "Explica reglas, corrige tus textos y conversa contigo en cualquier página. Funciona con tu propia clave de IA.",
+   "fr": "Il explique les règles, corrige vos textes et converse avec vous sur n’importe quelle page. Il fonctionne avec votre propre clé d’IA.",
+   "ca": "Explica regles, corregeix els teus textos i conversa amb tu des de qualsevol pàgina. Funciona amb la teva pròpia clau d’IA.",
+   "de": "Er erklärt Regeln, korrigiert Ihre Texte und unterhält sich mit Ihnen auf jeder Seite. Er arbeitet mit Ihrem eigenen KI-Schlüssel."
+  }
+ },
+ {
+  "date": "2026-12-28",
   "path": "/teachers",
   "feature": "teachers",
   "title": {
@@ -773,6 +794,26 @@
    "fr": "Il est désormais possible de trouver un professeur de langues et de lui demander un cours, ou de devenir professeur.",
    "ca": "Ja és possible trobar un professor d’idiomes i sol·licitar-li una classe, o fer-se professor.",
    "de": "Jetzt kann man eine Sprachlehrkraft finden und Unterricht anfragen oder selbst Lehrkraft werden."
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "path": "/grammar",
+  "title": {
+   "uk": "Запропонуйте книгу, відео чи урок",
+   "en": "Suggest a book, a video or a lesson",
+   "es": "Proponga un libro, un vídeo o una lección",
+   "fr": "Proposez un livre, une vidéo ou une leçon",
+   "ca": "Proposeu un llibre, un vídeo o una lliçó",
+   "de": "Schlagen Sie ein Buch, ein Video oder eine Lektion vor"
+  },
+  "text": {
+   "uk": "Чогось бракує? Напишіть про це просто в кінці уроку або на сторінці зі списком уроків чи книжок.",
+   "en": "Is something missing? Tell us right at the end of a lesson or on the page that lists the lessons or books.",
+   "es": "¿Falta algo? Escríbalo al final de la lección o en la página con la lista de lecciones o libros.",
+   "fr": "Il manque quelque chose ? Dites-le à la fin de la leçon ou sur la page qui liste les leçons ou les livres.",
+   "ca": "Hi falta alguna cosa? Escriviu-ho al final de la lliçó o a la pàgina amb la llista de lliçons o llibres.",
+   "de": "Fehlt etwas? Schreiben Sie es am Ende der Lektion oder auf der Seite mit der Liste der Lektionen oder Bücher."
   }
  }
 ]

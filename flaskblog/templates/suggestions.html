@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{#- The editors' list of proposals (flaskblog/suggestions). -#}
+{% from "partials/suggestion.html" import suggestion_text with context %}
+{% block content %}
+<h1>{{ _('Пропозиції матеріалів') }}</h1>
+<div class="pick-one d-flex flex-wrap gap-2 mb-3">
+  {% for key, name in statuses.items() %}
+  <a class="btn btn-sm btn-outline-secondary{% if key == status %} active{% endif %}"
+     {% if key == status %}aria-current="page"{% endif %} href="{{ url_for('suggestions.review', status=key) }}">{{ name }}</a>
+  {% endfor %}
+</div>
+
+<div class="content-section">
+  {% if not page.items %}<p class="text-muted mb-0">{{ _('Тут поки нічого немає.') }}</p>{% endif %}
+  <ul class="list-unstyled mb-0">
+    {% for item in page.items %}
+    <li class="py-3{% if not loop.last %} border-bottom{% endif %}">
+      {{ suggestion_text(item, kinds, languages) }}
+      <div class="small text-muted">{{ item.user.username }}</div>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        {% for action, name in ((('accept', _('Прийняти')), ('reject', _('Відхилити'))) if item.status == 'open' else (('reopen', _('Повернути на розгляд')),)) %}
+        <form method="POST" action="{{ url_for('suggestions.decide', suggestion_id=item.id, action=action) }}">
+          {{ form.csrf_token }}
+          <button class="btn btn-sm btn-outline-{{ 'info' if action == 'accept' else 'secondary' }}" type="submit">{{ name }}</button>
+        </form>
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% if page.pages > 1 %}
+<div class="d-flex gap-2">
+  {% if page.has_prev %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('suggestions.review', status=status, page=page.prev_num) }}">←</a>{% endif %}
+  {% if page.has_next %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('suggestions.review', status=status, page=page.next_num) }}">→</a>{% endif %}
+</div>
+{% endif %}
+{% endblock content %}
