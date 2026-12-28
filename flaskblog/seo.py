@@ -55,6 +55,9 @@ INDEXABLE = {
     'reader.scene',
     'reader.chapter',
     'translator.index',
+    'teachers.index',
+    'teachers.join',
+    'teachers.profile',
 }
 
 # Query parameters that make a different page rather than a different view.
@@ -107,6 +110,8 @@ def is_indexable(endpoint):
         return False
     if endpoint == 'vocabulary.dictionary':
         return not any(request.args.get(name) for name in DICTIONARY_FILTERS)
+    if endpoint == 'teachers.index':
+        return not any(name != 'lang' for name in request.args)
     return True
 
 
@@ -168,6 +173,9 @@ def robots_txt():
         'Disallow: /dictionary/export.csv',
         'Disallow: /dictionary/import',
         'Disallow: /translate/',
+        'Disallow: /teachers/me',
+        'Disallow: /teachers/requests',
+        'Disallow: /teachers/review',
         '',
         'Sitemap: ' + site_url() + url_for('seo.sitemap_xml'),
         '',
@@ -214,6 +222,13 @@ def _sitemap_paths():
     yield url_for('main.terms'), []
     yield url_for('main.updates'), []
     yield url_for('api_docs.developers'), []
+    if features.enabled('teachers'):
+        from flaskblog.models import TeacherProfile
+        yield url_for('teachers.index'), []
+        yield url_for('teachers.join'), []
+        for (number,) in (TeacherProfile.query.filter_by(status=TeacherProfile.APPROVED)
+                          .with_entities(TeacherProfile.id).order_by(TeacherProfile.id)):
+            yield url_for('teachers.profile', number=number), []
     if features.enabled('translator'):
         yield url_for('translator.index'), []
     if features.enabled('reader'):

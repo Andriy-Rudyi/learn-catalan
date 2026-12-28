@@ -1144,6 +1144,188 @@ MESSAGES = {
     'Відео до теми': 'Videos zum Thema',
     'Відео завантажується з YouTube лише після натискання.':
         'Das Video wird erst nach dem Anklicken von YouTube geladen.',
+
+    # -- teachers ---------------------------------------------------------
+    'Викладачі мов для занять онлайн: ціна, мови пояснення, пробний урок. Напишіть викладачу або станьте ним.':
+        'Sprachlehrkräfte online: Preis, Erklärungssprachen, Probestunde. Schreiben Sie einer Lehrkraft oder werden Sie selbst eine.',
+    'Будь-які': 'Beliebig',
+    'Викладачі': 'Lehrkräfte',
+    'Моя анкета': 'Mein Lehrprofil',
+    'Стати викладачем': 'Lehrkraft werden',
+    'Оберіть викладача й надішліть йому запит. Час і оплату ви узгоджуєте між собою.':
+        'Wählen Sie eine Lehrkraft und senden Sie ihr eine Anfrage. Zeit und Bezahlung vereinbaren Sie untereinander.',
+    'Пояснення мовою': 'Erklärt auf',
+    'Хто викладає': 'Wer unterrichtet',
+    'Ціна до, €': 'Preis bis, €',
+    'Спершу': 'Zuerst',
+    'нові': 'neueste',
+    'дешевші': 'günstigste',
+    'Скинути': 'Zurücksetzen',
+    'Докладніше': 'Mehr erfahren',
+    'Зараз не бере нових учнів': 'Nimmt derzeit keine neuen Lernenden an',
+    'За цими умовами викладачів немає.': 'Keine Lehrkräfte zu diesen Filtern.',
+    'Викладачів поки немає. Станьте першим!': 'Noch keine Lehrkräfte. Machen Sie den Anfang!',
+    'Показати всіх': 'Alle anzeigen',
+    'Цю анкету ще не опубліковано: її бачать лише викладач і редактори.':
+        'Dieses Profil ist noch nicht veröffentlicht: Nur die Lehrkraft und die Redaktion sehen es.',
+    'Про себе і свої уроки': 'Über mich und meinen Unterricht',
+    'Освіта, сертифікати, досвід': 'Ausbildung, Zertifikate, Erfahrung',
+    'Зі слів викладача: документи сайт не перевіряє.':
+        'Nach Angaben der Lehrkraft: Die Website prüft keine Dokumente.',
+    'Коли вільно': 'Verfügbarkeit',
+    'Запит на урок': 'Unterricht anfragen',
+    'Щоб написати викладачу, увійдіть або створіть акаунт.':
+        'Um der Lehrkraft zu schreiben, melden Sie sich an oder erstellen Sie ein Konto.',
+    'Ви вже надіслали запит. Викладач ще не відповів.':
+        'Sie haben bereits eine Anfrage gesendet. Die Lehrkraft hat noch nicht geantwortet.',
+    'Запити на уроки': 'Unterrichtsanfragen',
+    'Ваш рівень, мета й зручний час.': 'Ihr Niveau, Ihr Ziel und passende Zeiten.',
+    'Email, телефон або Telegram. Їх побачить лише цей викладач.':
+        'E-Mail, Telefon oder Telegram. Nur diese Lehrkraft sieht die Angabe.',
+    'Сайт не приймає оплату: про час і гроші ви домовляєтеся з викладачем.':
+        'Die Website nimmt keine Zahlungen an: Zeit und Geld vereinbaren Sie mit der Lehrkraft.',
+    'Анкета викладача': 'Lehrprofil',
+    'Анкету опубліковано.': 'Das Profil ist veröffentlicht.',
+    'Подивитися, як її бачать учні': 'So ansehen, wie Lernende es sehen',
+    'Анкету треба виправити:': 'Das Profil muss geändert werden:',
+    'Анкета чекає перевірки. Поки що її бачите лише ви.':
+        'Das Profil wartet auf die Prüfung. Bis dahin sehen nur Sie es.',
+    'Переглянути': 'Vorschau',
+    'JPG або PNG. Це фото буде і в акаунті.': 'JPG oder PNG. Das Foto erscheint auch in Ihrem Konto.',
+    'Професійний викладач має освіту або сертифікат, репетитор вільно володіє мовою.':
+        'Eine professionelle Lehrkraft hat einen Abschluss oder ein Zertifikat, ein Tutor spricht die Sprache fließend.',
+    'Наприклад: «Вчу говорити з першого уроку».': 'Zum Beispiel: „Sprechen ab der ersten Stunde“.',
+    'Від 100 символів. Хто ви, як проходять уроки, кому вони підійдуть. Контакти тут не пишіть: анкету бачать усі.':
+        'Mindestens 100 Zeichen. Wer Sie sind, wie Ihr Unterricht abläuft, für wen er passt. Bitte keine Kontaktdaten: Alle sehen das Profil.',
+    'Дні, години й часовий пояс. Наприклад: будні після 17:00, час Мадрида.':
+        'Tage, Uhrzeiten und Zeitzone. Zum Beispiel: werktags ab 17:00 Uhr, Madrider Zeit.',
+    '0 означає «безкоштовно»; порожнє поле — без пробного уроку.':
+        '0 bedeutet „kostenlos“; leer lassen, wenn es keine Probestunde gibt.',
+    'Необов’язково: одна-дві хвилини про себе.': 'Freiwillig: ein, zwei Minuten über Sie.',
+    'Якщо змінити тексти, фото чи відео, анкета знову піде на перевірку й на цей час зникне з каталогу. Ціну, мови й набір учнів можна міняти вільно.':
+        'Wenn Sie Texte, Foto oder Video ändern, wird das Profil erneut geprüft und verschwindet solange aus dem Katalog. Preis, Sprachen und die Aufnahme neuer Lernender können Sie frei ändern.',
+    'Видалити анкету викладача': 'Lehrprofil löschen',
+    'Анкета й усі запити до вас зникнуть, акаунт залишиться. Скасувати це не можна.':
+        'Das Profil und alle Anfragen an Sie verschwinden, Ihr Konto bleibt. Das lässt sich nicht rückgängig machen.',
+    'чекає відповіді': 'wartet auf Antwort',
+    'прийнято': 'angenommen',
+    'відмовлено': 'abgelehnt',
+    'Пробний урок': 'Probestunde',
+    'Мені як викладачу': 'An mich als Lehrkraft',
+    'Контакт': 'Kontakt',
+    'Як і коли ви зв’яжетеся': 'Wie und wann Sie sich melden',
+    'Погодитися': 'Annehmen',
+    'Відмовити': 'Ablehnen',
+    'Ваша відповідь': 'Ihre Antwort',
+    'Запитів поки немає.': 'Noch keine Anfragen.',
+    'Мої запити до викладачів': 'Meine Anfragen an Lehrkräfte',
+    'Відповідь викладача': 'Antwort der Lehrkraft',
+    'Видалити запит': 'Anfrage löschen',
+    'Ви ще не надсилали запитів.': 'Sie haben noch keine Anfragen gesendet.',
+    'Знайти викладача': 'Lehrkraft finden',
+    'Що виправити (побачить викладач)': 'Was zu ändern ist (sieht die Lehrkraft)',
+    'Опублікувати': 'Veröffentlichen',
+    'Зняти з каталогу': 'Aus dem Katalog nehmen',
+    'Повернути': 'Zurückgeben',
+    'Перевірка анкет': 'Profile prüfen',
+    'Нових анкет немає.': 'Keine neuen Profile.',
+    'Опубліковані': 'Veröffentlicht',
+    'Викладайте мови онлайн: створіть анкету, вкажіть свою ціну й отримуйте запити від учнів. Без комісії.':
+        'Unterrichten Sie Sprachen online: Profil erstellen, eigenen Preis festlegen und Anfragen erhalten. Ohne Provision.',
+    'Розкажіть про себе, поставте свою ціну й отримуйте запити від учнів, які вчать мови на цьому сайті.':
+        'Stellen Sie sich vor, legen Sie Ihren Preis fest und erhalten Sie Anfragen von Menschen, die auf dieser Website Sprachen lernen.',
+    'Заповнити анкету': 'Profil ausfüllen',
+    'У мене вже є акаунт': 'Ich habe schon ein Konto',
+    'Як це працює': 'So funktioniert es',
+    'Створіть акаунт і заповніть анкету: мови, досвід, ціна, вільний час, відео за бажанням.':
+        'Erstellen Sie ein Konto und füllen Sie Ihr Profil aus: Sprachen, Erfahrung, Preis, freie Zeiten, auf Wunsch ein Video.',
+    'Редактор сайту перевірить анкету. Після цього вона з’явиться в каталозі.':
+        'Die Redaktion prüft das Profil. Danach erscheint es im Katalog.',
+    'Учні надсилають вам запити. Ви погоджуєтеся або відмовляєте й домовляєтеся про час.':
+        'Lernende senden Ihnen Anfragen. Sie nehmen an oder lehnen ab und vereinbaren eine Zeit.',
+    'Хто може викладати': 'Wer unterrichten kann',
+    'Професійний викладач': 'Professionelle Lehrkraft',
+    'має освіту або сертифікат викладача.': 'hat einen Abschluss oder ein Zertifikat für den Unterricht.',
+    'Репетитор': 'Tutor',
+    'вільно володіє мовою й допомагає практикувати її.': 'spricht die Sprache fließend und hilft beim Üben.',
+    'Умови': 'Bedingungen',
+    'Вам має бути щонайменше 18 років.': 'Sie müssen mindestens 18 Jahre alt sein.',
+    'Сайт не бере комісії й не приймає оплату: учень платить вам напряму, а податки ви сплачуєте самі.':
+        'Die Website nimmt weder Provision noch Zahlungen: Lernende zahlen direkt an Sie, und Ihre Steuern zahlen Sie selbst.',
+    'Ваш email учні не бачать, доки ви самі його не напишете.':
+        'Lernende sehen Ihre E-Mail-Adresse erst, wenn Sie sie ihnen selbst schreiben.',
+    'безкоштовно': 'kostenlos',
+    'Викладає': 'Unterrichtet',
+    'Пояснює мовами': 'Erklärt auf',
+    '60 хв': '60 Min.',
+    'Відео-знайомство': 'Vorstellungsvideo',
+    'Анкета викладача й запити на уроки теж зникнуть.':
+        'Auch Ihr Lehrprofil und die Unterrichtsanfragen verschwinden.',
+    'LearnCatalan: новий запит на урок': 'LearnCatalan: neue Unterrichtsanfrage',
+    'Учень хоче займатися з вами. Прочитайте запит і дайте відповідь:\n{link}\n':
+        'Jemand möchte bei Ihnen Unterricht nehmen. Lesen und beantworten Sie die Anfrage:\n{link}\n',
+    'LearnCatalan: відповідь викладача': 'LearnCatalan: Antwort der Lehrkraft',
+    'Викладач відповів на ваш запит на урок:\n{link}\n':
+        'Die Lehrkraft hat auf Ihre Unterrichtsanfrage geantwortet:\n{link}\n',
+    'LearnCatalan: нова анкета викладача': 'LearnCatalan: neues Lehrprofil',
+    'Анкета викладача чекає перевірки:\n{link}\n': 'Ein Lehrprofil wartet auf die Prüfung:\n{link}\n',
+    'LearnCatalan: вашу анкету опубліковано': 'LearnCatalan: Ihr Profil ist veröffentlicht',
+    'Вашу анкету викладача перевірено, тепер її бачать учні:\n{link}\n':
+        'Ihr Lehrprofil wurde geprüft und ist jetzt für Lernende sichtbar:\n{link}\n',
+    'LearnCatalan: анкету треба виправити': 'LearnCatalan: Ihr Profil muss geändert werden',
+    'Анкету викладача поки не опубліковано. Причину написано тут, там же її можна виправити й надіслати ще раз:\n{link}\n':
+        'Ihr Lehrprofil ist noch nicht veröffentlicht. Den Grund finden Sie hier; dort können Sie es auch ändern und erneut senden:\n{link}\n',
+    'Розмовна практика': 'Konversation',
+    'Граматика з нуля': 'Grammatik von Grund auf',
+    'Підготовка до іспитів': 'Prüfungsvorbereitung',
+    'Мова для роботи': 'Sprache für den Beruf',
+    'Уроки для дітей': 'Unterricht für Kinder',
+    'Мова для переїзду': 'Sprache für den Umzug',
+    'Італійська': 'Italienisch',
+    'Португальська': 'Portugiesisch',
+    'Польська': 'Polnisch',
+    'Анкету оновлено.': 'Profil aktualisiert.',
+    'Дякуємо! Анкету надіслано на перевірку. Коли редактор її схвалить, вона з’явиться в каталозі.':
+        'Danke! Das Profil wurde zur Prüfung gesendet. Es erscheint im Katalog, sobald die Redaktion es freigibt.',
+    'Анкету викладача видалено.': 'Das Lehrprofil wurde gelöscht.',
+    'На цей запит ви вже відповіли.': 'Sie haben diese Anfrage bereits beantwortet.',
+    'Запит надіслано. Відповідь викладача з’явиться на цій сторінці.':
+        'Anfrage gesendet. Die Antwort der Lehrkraft erscheint auf dieser Seite.',
+    'Запит видалено.': 'Anfrage gelöscht.',
+    'Відповідь надіслано.': 'Antwort gesendet.',
+    'Відповідь не надіслано: вона задовга або сторінка була відкрита задовго.':
+        'Die Antwort wurde nicht gesendet: Sie ist zu lang oder die Seite war zu lange geöffnet.',
+    'Забагато запитів за один день. Спробуйте завтра.':
+        'Zu viele Anfragen an einem Tag. Versuchen Sie es morgen wieder.',
+    'Напишіть учневі, як і коли ви з ним зв’яжетеся.': 'Schreiben Sie, wie und wann Sie sich melden.',
+    'Викладач щойно змінив анкету. Прочитайте її ще раз.':
+        'Die Lehrkraft hat das Profil gerade geändert. Bitte lesen Sie es noch einmal.',
+    'Напишіть викладачу, що треба виправити.': 'Schreiben Sie der Lehrkraft, was zu ändern ist.',
+    'Анкету повернуто викладачу.': 'Das Profil wurde an die Lehrkraft zurückgegeben.',
+    'Ім’я, яке побачать учні': 'Name, den Lernende sehen',
+    'Хто ви': 'Wer Sie sind',
+    'Які мови викладаєте': 'Sprachen, die Sie unterrichten',
+    'Якими мовами можете пояснювати': 'Sprachen, in denen Sie erklären können',
+    'Які уроки проводите': 'Unterricht, den Sie anbieten',
+    'Коротко про себе, одним реченням': 'Über Sie in einem Satz',
+    'Коли ви вільні': 'Wann Sie Zeit haben',
+    'Ціна за 60 хвилин, €': 'Preis für 60 Minuten, €',
+    'Ціна пробного уроку, €': 'Preis der Probestunde, €',
+    'Відео-знайомство на YouTube': 'Vorstellungsvideo auf YouTube',
+    'Беру нових учнів': 'Ich nehme neue Lernende an',
+    'Мені є 18 років, і я погоджуюся, щоб ця анкета була видима всім на сайті':
+        'Ich bin mindestens 18 Jahre alt und einverstanden, dass alle dieses Profil auf der Website sehen',
+    'Надіслати на перевірку': 'Zur Prüfung senden',
+    'Мова уроків': 'Unterrichtssprache',
+    'Хочу пробний урок': 'Ich möchte eine Probestunde',
+    'Повідомлення викладачу': 'Nachricht an die Lehrkraft',
+    'Як з вами зв’язатися': 'Wie man Sie erreicht',
+    'Надіслати запит': 'Anfrage senden',
+    'Відповідь учневі': 'Antwort an die lernende Person',
+    'Потрібне посилання на відео YouTube.': 'Bitte einen Link zu einem YouTube-Video angeben.',
+    'Не вдалося прочитати фото. Виберіть інший файл JPG або PNG.':
+        'Das Foto konnte nicht gelesen werden. Wählen Sie eine andere JPG- oder PNG-Datei.',
+
     'Новини': 'Neuigkeiten',
     'Що нового на сайті: нові розділи, уроки й книжки.': 'Was es auf der Website Neues gibt: neue Bereiche, Lektionen und Bücher.',
     'Усі оновлення': 'Alle Neuerungen',
