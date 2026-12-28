@@ -270,7 +270,7 @@
             {% endif %}
             {% if in_section %}
             {% for part in section_pages %}
-            <li><a class="lc-menu-link{% if page_key == part.key or (part.key == 'dictionary' and endpoint in ('langsites.dictionary_page', 'langsites.word')) %} active{% endif %}"
+            <li><a class="lc-menu-link{% if (page_key == part.key and not (item is mapping and item.alphabet)) or (part.key == 'alphabet' and item is mapping and item.alphabet) or (part.key == 'dictionary' and endpoint in ('langsites.dictionary_page', 'langsites.word')) %} active{% endif %}"
                    href="{{ part.url }}">{{ icon(part.icon) }}<span>{{ part.name }}</span>{% if not part.ready %}<span class="beta-badge">{{ _('Готується') }}</span>{% endif %}</a></li>
             {% endfor %}
             {% else %}

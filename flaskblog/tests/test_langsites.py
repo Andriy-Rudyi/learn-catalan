@@ -232,7 +232,8 @@ class SectionTests(AppTestCase):
             rows = [row for lesson in lessons if lesson['sheet']['style'] == style for row in lesson['sheet'].get('letters', ())]
             self.assertEqual(sorted(alphabet), sorted(small for _capital, small, _word in rows), style)
             for capital, small, word in rows:
-                self.assertEqual(small, capital.lower())
+                # No word begins with ь: by hand only the small one is written.
+                self.assertEqual('' if (style, small) == ('hand', 'ь') else small, capital.lower())
                 self.assertIn(small, word.lower(), word)
         for char in alphabet + alphabet.upper():
             width, lines = strokes.letter(char)
@@ -251,10 +252,48 @@ class SectionTests(AppTestCase):
             page = self.client.get('/ukrainian/writing/1?lang=' + lang).get_data(as_text=True)
             self.assertEqual(7, page.count('class="sheet-letter"'), lang)
             self.assertIn('/ukrainian/writing/1/pdf', page)
-        self.assertIn('sheet-hand-edge', self.client.get('/ukrainian/writing/6').get_data(as_text=True))
         self.assertIn('Мене звати Олена.', self.client.get('/ukrainian/writing/10').get_data(as_text=True))
         self.assertEqual(404, self.client.get('/english/writing').status_code)
         self.assertNotIn('/english/writing', self.client.get('/english/').get_data(as_text=True))
+
+    def test_models_of_handwriting(self):
+        """Two of them, each with every sign the lessons write and every pair
+        inside its card; the one chosen stays for the next lessons and
+        for the PDF."""
+        from reportlab.pdfbase.ttfonts import TTFontFile
+        from flaskblog.langsites import hands
+        sheets = [lesson['sheet'] for lesson in content_of('uk')['writing'] if lesson['sheet']['style'] == 'hand']
+        pairs = [row for sheet in sheets for row in sheet.get('letters', ())]
+        text = ''.join(''.join(row) for row in pairs) + ''.join(line for sheet in sheets for line in sheet.get('lines', ()))
+        for hand, path in hands.FILES.items():
+            signs = TTFontFile(path).charToGlyph
+            self.assertEqual([], [char for char in text if char != '\u0301' and ord(char) not in signs], hand)
+            for capital, small, _word in pairs:
+                _placed, width = hands.place(hand, [char for char in (capital, small) if char])
+                self.assertLess(width + hands.OUTLINE[hand], hands.PAPER[hand], capital)
+        for char in 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя':  # its last line reaches the next letter
+            _left, right, advance = hands._MEASURES['joined']['letters'][char]
+            self.assertGreater(right, advance + 40, char)
+        page = self.client.get('/ukrainian/writing/6').get_data(as_text=True)
+        self.assertIn('hand-joined', page)
+        self.assertIn('/ukrainian/writing/6/pdf?hand=joined', page)
+        self.assertIn('hand-plain', self.client.get('/ukrainian/writing/6?hand=plain').get_data(as_text=True))
+        self.assertIn('/ukrainian/writing/7/pdf?hand=plain', self.client.get('/ukrainian/writing/7').get_data(as_text=True))
+        self.assertIn('/ukrainian/writing/pdf?hand=plain', self.client.get('/ukrainian/writing').get_data(as_text=True))
+        self.assertNotIn('sheet-hands', self.client.get('/ukrainian/writing/1').get_data(as_text=True))
+        self.assertEqual(200, self.client.get('/ukrainian/writing/6?hand=other').status_code)
+
+    def test_alphabet_opens_the_menu(self):
+        """A beginner need not know that it is a lesson of the phonetics."""
+        for lang, name in (('uk', 'Абетка'), ('en', 'Alphabet'), ('es', 'Alfabeto'), ('ca', 'Alfabet')):
+            page = self.client.get('/ukrainian/?lang=' + lang).get_data(as_text=True)
+            self.assertRegex(page, r'(?s)href="/ukrainian/phonetics/1">(?:(?!</a>).)*<span>' + name + '</span>', lang)
+        page = self.client.get('/ukrainian/phonetics/1').get_data(as_text=True)
+        self.assertRegex(page, r'lc-menu-link active"\s+href="/ukrainian/phonetics/1"')
+        self.assertNotRegex(page, r'lc-menu-link active"\s+href="/ukrainian/phonetics"')
+        self.assertRegex(self.client.get('/ukrainian/phonetics/2').get_data(as_text=True),
+                         r'lc-menu-link active"\s+href="/ukrainian/phonetics"')
+        self.assertNotIn('<span>Alphabet</span>', self.client.get('/german/?lang=en').get_data(as_text=True))
 
     def test_english_lessons_in_detail(self):
         """The English grammar, phonetics and vocabulary are explained in

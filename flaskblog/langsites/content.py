@@ -36,9 +36,13 @@ browser, the words hidden until asked for.
 ``"sheet"`` (a writing lesson, once for all its languages) is what one
 traces, on the page and on the practice sheets of its PDF: ``{"style":
 "print" or "hand", "letters": [["А", "а", "ма́ма"]]}`` (printed letters from
-strokes.py, handwritten ones from the font Bad Script) or ``"lines":
+strokes.py, handwritten ones from the fonts of hands.py; an empty capital: only
+the small letter) or ``"lines":
 ["Добрий день!"]``; the words are in the lesson's examples, with their
 translations.
+
+``"alphabet": true`` marks the phonetics lesson with the alphabet: the section's
+menu begins with it.
 
 ``"sound"`` names a phonetics lesson for the tongue twisters of its sound
 (phonetics/twisters.py).

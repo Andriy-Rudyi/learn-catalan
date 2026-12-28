@@ -613,6 +613,7 @@
  "phonetics": [
   {
    "title": "The Ukrainian alphabet",
+   "alphabet": true,
    "level": "A1",
    "summary": "All 33 letters: their names, their sounds and a word for each.",
    "paragraphs": [
@@ -5599,7 +5600,7 @@
    "summary": "Г, Д, И, Й, П and Т look different when written by hand.",
    "paragraphs": [
     "Ukrainians write by hand in joined letters, and six small letters look quite unlike the printed ones. Learn them first, or you will not be able to read a note.",
-    "д looks like a Latin g, и like u, й like u with a curved mark, п like n. г is a small wave with rounded ends. Many people also write т like a Latin m; on these sheets it has its simple form, and both are correct.",
+    "д looks like a Latin g, и like u, й like u with a curved mark, п like n, and т like a Latin m. г is a small wave with rounded ends. Some people write т in its simple printed shape; both are correct.",
     "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
    ],
    "examples": [
@@ -5668,7 +5669,7 @@
     "summary": "Г, Д, И, Й, П y Т son distintas cuando se escriben a mano.",
     "paragraphs": [
      "Los ucranianos escriben a mano con letra enlazada, y seis minúsculas no se parecen nada a las de imprenta. Apréndelas primero, o no podrás leer una nota.",
-     "д parece una g latina; и, una u; й, una u con un arquito; п, una n. г es una pequeña onda de puntas redondas. Mucha gente escribe además la т como una m latina; en estas hojas tiene su forma sencilla, y las dos son correctas.",
+     "д parece una g latina; и, una u; й, una u con un arquito; п, una n, y т, una m latina. г es una pequeña onda de puntas redondas. Hay quien escribe la т con la forma sencilla de imprenta; las dos son correctas.",
      "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
     ],
     "examples": [
@@ -5703,7 +5704,7 @@
     "summary": "Г, Д, И, Й, П i Т són diferents quan s’escriuen a mà.",
     "paragraphs": [
      "Els ucraïnesos escriuen a mà amb lletra lligada, i sis minúscules no s’assemblen gens a les d’impremta. Aprèn-les primer, o no podràs llegir una nota.",
-     "д sembla una g llatina; и, una u; й, una u amb un arquet; п, una n. г és una ona petita amb les puntes rodones. Molta gent escriu a més la т com una m llatina; en aquests fulls té la forma senzilla, i totes dues són correctes.",
+     "д sembla una g llatina; и, una u; й, una u amb un arquet; п, una n, i т, una m llatina. г és una ona petita amb les puntes rodones. Hi ha qui escriu la т amb la forma senzilla d’impremta; totes dues són correctes.",
      "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
     ],
     "examples": [
@@ -5738,7 +5739,7 @@
     "summary": "Г, Д, И, Й, П et Т sont différentes quand on écrit à la main.",
     "paragraphs": [
      "Les Ukrainiens écrivent à la main en lettres liées, et six minuscules ne ressemblent pas du tout aux lettres d’imprimerie. Apprenez-les d’abord, sinon vous ne pourrez pas lire un petit mot.",
-     "д ressemble à un g latin, и à un u, й à un u surmonté d’un arc, п à un n. г est une petite vague aux bouts arrondis. Beaucoup de gens écrivent aussi т comme un m latin ; sur ces fiches, il a sa forme simple, et les deux sont correctes.",
+     "д ressemble à un g latin, и à un u, й à un u surmonté d’un arc, п à un n, et т à un m latin. г est une petite vague aux bouts arrondis. Certains écrivent т dans sa forme simple d’imprimerie ; les deux sont correctes.",
      "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
     ],
     "examples": [
@@ -5773,7 +5774,7 @@
     "summary": "Г, Д, И, Й, П und Т sehen mit der Hand geschrieben anders aus.",
     "paragraphs": [
      "Ukrainer schreiben mit der Hand in verbundener Schrift, und sechs Kleinbuchstaben sehen ganz anders aus als gedruckt. Lernen Sie sie zuerst, sonst können Sie keinen Zettel lesen.",
-     "д sieht aus wie ein lateinisches g, и wie u, й wie u mit einem Bogen, п wie n. г ist eine kleine Welle mit runden Enden. Viele schreiben т auch wie ein lateinisches m; auf diesen Blättern hat es seine einfache Form, und beide sind richtig.",
+     "д sieht aus wie ein lateinisches g, и wie u, й wie u mit einem Bogen, п wie n und т wie ein lateinisches m. г ist eine kleine Welle mit runden Enden. Manche schreiben т in der einfachen gedruckten Form; beide sind richtig.",
      "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
     ],
     "examples": [
@@ -5808,7 +5809,7 @@
     "summary": "Г, Д, И, Й, П і Т від руки пишемо інакше, ніж друкуємо.",
     "paragraphs": [
      "Шість малих рукописних літер зовсім не схожі на друковані, тому тим, хто вчить мову, варто почати з них.",
-     "Літеру т пишуть і простою, і з трьома ніжками, як латинську m. У цих прописах вона проста; правильні обидві.",
+     "Літера т у прописах має три ніжки, як латинська m. Дехто пише її простою, як друковану; правильні обидві.",
      "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
     ],
     "examples": [
@@ -5844,7 +5845,7 @@
    "level": "A1",
    "summary": "Ten handwritten letters: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
    "paragraphs": [
-    "These keep the shape of the printed ones, only rounder and leaning. The small в is a tall loop with a round belly, and з goes below the line.",
+    "These keep the shape of the printed ones, only rounder and leaning. The small в is a tall loop with a round belly, and in joined writing з goes below the line.",
     "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
    ],
    "examples": [
@@ -5948,7 +5949,7 @@
     "title": "Escritura a mano: de А a Ї",
     "summary": "Diez letras manuscritas: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
     "paragraphs": [
-     "Conservan la forma de las de imprenta, solo que más redondas e inclinadas. La в minúscula es un lazo alto con una barriga redonda, y la з baja de la línea.",
+     "Conservan la forma de las de imprenta, solo que más redondas e inclinadas. La в minúscula es un lazo alto con una barriga redonda, y en la letra enlazada la з baja de la línea.",
      "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
     ],
     "examples": [
@@ -5998,7 +5999,7 @@
     "title": "Escriptura a mà: de А a Ї",
     "summary": "Deu lletres manuscrites: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
     "paragraphs": [
-     "Conserven la forma de les d’impremta, només que més rodones i inclinades. La в minúscula és un llaç alt amb una panxa rodona, i la з baixa de la línia.",
+     "Conserven la forma de les d’impremta, només que més rodones i inclinades. La в minúscula és un llaç alt amb una panxa rodona, i en la lletra lligada la з baixa de la línia.",
      "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
     ],
     "examples": [
@@ -6048,7 +6049,7 @@
     "title": "Écriture à la main : de А à Ї",
     "summary": "Dix lettres manuscrites : А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
     "paragraphs": [
-     "Elles gardent la forme des lettres d’imprimerie, en plus rond et penché. Le в minuscule est une haute boucle avec un ventre rond, et le з descend sous la ligne.",
+     "Elles gardent la forme des lettres d’imprimerie, en plus rond et penché. Le в minuscule est une haute boucle avec un ventre rond, et en écriture liée le з descend sous la ligne.",
      "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
     ],
     "examples": [
@@ -6098,7 +6099,7 @@
     "title": "Handschrift: von А bis Ї",
     "summary": "Zehn handgeschriebene Buchstaben: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
     "paragraphs": [
-     "Sie behalten die Form der gedruckten, nur runder und geneigt. Das kleine в ist eine hohe Schleife mit einem runden Bauch, und з geht unter die Zeile.",
+     "Sie behalten die Form der gedruckten, nur runder und geneigt. Das kleine в ist eine hohe Schleife mit einem runden Bauch, und in der verbundenen Schrift geht з unter die Zeile.",
      "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
     ],
     "examples": [
@@ -6148,7 +6149,7 @@
     "title": "Рукописні літери: від А до Ї",
     "summary": "Десять літер: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
     "paragraphs": [
-     "Ці літери схожі на друковані, лише округліші й нахилені. Мала в має високу петлю, а з опускається нижче рядка.",
+     "Ці літери схожі на друковані, лише округліші й нахилені. Мала в має високу петлю, а з у з’єднаному письмі опускається нижче рядка.",
      "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
     ],
     "examples": [
@@ -6528,6 +6529,7 @@
    "summary": "The last eight: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
    "paragraphs": [
     "ш is written like a Latin w with straight sides, and in words it easily runs into и or п. That is why some people draw a short line under ш when they write by hand.",
+    "ь has only its small letter here, because no word begins with it.",
     "Handwritten letters lean slightly to the right, and most of them are written without lifting the pen. Trace the outlines first, then the pale letters, then write by yourself."
    ],
    "examples": [
@@ -6593,7 +6595,7 @@
       "борщ"
      ],
      [
-      "Ь",
+      "",
       "ь",
       "день"
      ],
@@ -6614,6 +6616,7 @@
     "summary": "Las ocho últimas: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
     "paragraphs": [
      "ш se escribe como una w latina de lados rectos, y dentro de una palabra se confunde fácilmente con и o п. Por eso hay quien pone una rayita debajo de la ш al escribir a mano.",
+     "De ь solo hay aquí la minúscula, porque ninguna palabra empieza por ella.",
      "Las letras manuscritas se inclinan un poco a la derecha y la mayoría se escribe sin levantar el bolígrafo. Repasa primero los contornos, luego las letras claras y después escribe por tu cuenta."
     ],
     "examples": [
@@ -6656,6 +6659,7 @@
     "summary": "Les vuit últimes: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
     "paragraphs": [
      "ш s’escriu com una w llatina de costats rectes, i dins d’una paraula es confon fàcilment amb и o п. Per això hi ha qui posa una ratlleta a sota de la ш quan escriu a mà.",
+     "De ь aquí només hi ha la minúscula, perquè cap paraula no hi comença.",
      "Les lletres manuscrites s’inclinen una mica cap a la dreta i la majoria s’escriuen sense aixecar el bolígraf. Ressegueix primer els contorns, després les lletres clares i després escriu pel teu compte."
     ],
     "examples": [
@@ -6698,6 +6702,7 @@
     "summary": "Les huit dernières : Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
     "paragraphs": [
      "ш s’écrit comme un w latin aux côtés droits, et dans un mot il se confond facilement avec и ou п. C’est pourquoi certains tracent un petit trait sous ш quand ils écrivent à la main.",
+     "ь n’a ici que sa minuscule, car aucun mot ne commence par cette lettre.",
      "Les lettres manuscrites penchent un peu à droite, et la plupart s’écrivent sans lever le stylo. Repassez d’abord les contours, puis les lettres pâles, puis écrivez seul."
     ],
     "examples": [
@@ -6740,6 +6745,7 @@
     "summary": "Die letzten acht: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
     "paragraphs": [
      "ш schreibt man wie ein lateinisches w mit geraden Seiten, und im Wort verschwimmt es leicht mit и oder п. Deshalb setzen manche beim Schreiben einen kurzen Strich unter ш.",
+     "Von ь gibt es hier nur den Kleinbuchstaben, denn kein Wort beginnt damit.",
      "Handgeschriebene Buchstaben neigen sich leicht nach rechts, und die meisten schreibt man, ohne den Stift abzusetzen. Fahren Sie zuerst die Umrisse nach, dann die blassen Buchstaben, und schreiben Sie danach selbst."
     ],
     "examples": [
@@ -6782,6 +6788,7 @@
     "summary": "Останні вісім: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
     "paragraphs": [
      "У слові ш легко зливається з и та п, тому дехто підкреслює його короткою рискою.",
+     "Ь тут лише мала, бо жодне слово з неї не починається.",
      "Рукописні літери трохи нахилені праворуч, і більшість пишемо, не відриваючи ручки. Спершу обведіть контури, потім бліді літери, а тоді пишіть самі."
     ],
     "examples": [

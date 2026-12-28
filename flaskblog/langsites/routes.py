@@ -12,7 +12,7 @@ from flaskblog import audiobooks, db, features, sites
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
-                                 phrases, reading, strokes)
+                                 hands, phrases, reading, strokes)
 from flaskblog.models import UserWord
 from flaskblog.reader.phrases import around
 from flaskblog.vocabulary import review as vocabulary_review, service as vocabulary_service
@@ -151,6 +151,20 @@ def _ready(site, page):
     return bool(sections_content.load(site.code, get_locale()).get(page))
 
 
+def _alphabet(site):
+    """The number of the phonetics lesson with the alphabet ("alphabet":
+    true in content.json), None where there is none."""
+    lessons = sections_content.load(site.code, get_locale()).get('phonetics', ())
+    return next((number for number, item in enumerate(lessons, 1) if item.get('alphabet')), None)
+
+
+def _hand():
+    """The model of handwriting the visitor chose (?hand=, remembered)."""
+    if request.args.get('hand') in hands.FILES:
+        session['hand'] = request.args['hand']
+    return session.get('hand') if session.get('hand') in hands.FILES else hands.DEFAULT
+
+
 def _common(site):
     def url(key):
         if key == 'dictionary':
@@ -169,6 +183,10 @@ def _common(site):
 
     pages = [{'key': key, 'name': _(name), 'icon': icon, 'ready': _ready(site, key), 'url': url(key)}
              for key, name, icon in PAGES if key not in _OPTIONAL or _ready(site, key)]
+    alphabet = _alphabet(site)
+    if alphabet:  # where a beginner starts, one click away
+        pages.insert(0, {'key': 'alphabet', 'name': _('Абетка'), 'icon': 'alphabet', 'ready': True,
+                         'url': url_for('langsites.lesson', slug=site.slug, page='phonetics', number=alphabet)})
     sections = {s.code: s.slug for s in sites.SECTIONS if sites.shown(s) or is_admin()}
 
     def word_url(lang, word):
@@ -731,7 +749,8 @@ def content_page(slug, page):
         pdf_choices = book_choices([item.get('level') for item in items])
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
                            items=items, explained_in=content.get('explained_in', 'uk'),
-                           trainer_url=_trainer_url(site, page), pdf_choices=pdf_choices, **_common(site))
+                           trainer_url=_trainer_url(site, page), pdf_choices=pdf_choices,
+                           hand=_hand() if page == 'writing' else None, **_common(site))
 
 
 @langsites.route(_PREFIX + '/<any({}):page>/<int:number>'.format(_LESSON_PAGES))
@@ -746,7 +765,8 @@ def lesson(slug, page, number):
     item = items[number - 1]
     return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
                            page_key=page, page_name=name, item=item, items=items, number=number,
-                           icons=sections_content.icons(), strokes=strokes,
+                           icons=sections_content.icons(), strokes=strokes, hands=hands,
+                           hand=_hand() if (item.get('sheet') or {}).get('style') == 'hand' else None,
                            explained_in=item['explained_in'], show_answers=request.args.get('answers') == '1',
                            trainer_url=_trainer_url(site, page, item.get('slug', '')),
                            twisters=(twisters.of_lesson(twisters.lesson_key(item), site.code)
