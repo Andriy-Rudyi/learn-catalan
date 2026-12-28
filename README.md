@@ -692,8 +692,8 @@ here: the text is the author's).
   and a selection there is translated by the browser's model as usual.
   Magnus died in 1947: free in most of Europe since 2018 and in the United
   States since 2023, but in Spain (80 years) only from 1 January 2028.
-- Still without a translation: *Martin Eden* after chapter 6 in
-  Ukrainian and after chapter 5 in Spanish and French, *Winnie-the-Pooh*.
+- Still without a translation: *Martin Eden* after chapter 12 in
+  Ukrainian, Spanish and French, *Winnie-the-Pooh*.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -1285,7 +1285,8 @@ look (same templates' markup and CSS classes, the same word panel,
   (the original, 46 chapters) and *Othello* (15 scenes: the Moby
   Shakespeare text, public domain, in Jon Bosak's XML from the NLTK corpus,
   imported with `flask langsites import-play <xml> en othello ...`).
-  Ukrainian has chapters 1 to 6 of *Martin Eden*, Spanish and French 1 to 5, translated for this site from the English original, paragraph
+  Ukrainian, Spanish and French have chapters 1 to 12 of *Martin Eden*,
+  translated for this site from the English original, paragraph
   for paragraph; dialogue is in quotation marks, as in the Catalan
   translation. German has the whole novel in Erwin Magnus's translation, and
   *Othello* is there in Spanish, French, German and Ukrainian (see [Reading](#reading)).
