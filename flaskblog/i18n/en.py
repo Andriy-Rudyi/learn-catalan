@@ -1279,4 +1279,11 @@ MESSAGES = {
     'Цей самий ключ потрібен і для помічника:': 'The assistant needs this key too:',
     'Із запитанням надсилається і назва відкритої сторінки.': 'The title of the open page is sent with your question.',
     'Не вдалося відкрити помічника. Спробуйте ще раз.': 'Could not open the assistant. Try again.',
+    'Новини': 'News',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'What is new on the site: new sections, lessons and books.',
+    'Усі оновлення': 'All updates',
+    'Те, що бачать відвідувачі': 'What visitors see',
+    'Сторінки новин': 'Pages of news',
+    'Новіші': 'Newer',
+    'Старіші': 'Older',
 }

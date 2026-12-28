@@ -1144,4 +1144,11 @@ MESSAGES = {
     'Цей самий ключ потрібен і для помічника:': 'El asistente también necesita esta clave:',
     'Із запитанням надсилається і назва відкритої сторінки.': 'Con la pregunta se envía también el título de la página abierta.',
     'Не вдалося відкрити помічника. Спробуйте ще раз.': 'No se ha podido abrir el asistente. Inténtalo de nuevo.',
+    'Новини': 'Novedades',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'Qué hay de nuevo en el sitio: secciones, lecciones y libros nuevos.',
+    'Усі оновлення': 'Todas las novedades',
+    'Те, що бачать відвідувачі': 'Lo que ven los visitantes',
+    'Сторінки новин': 'Páginas de novedades',
+    'Новіші': 'Más recientes',
+    'Старіші': 'Más antiguas',
 }

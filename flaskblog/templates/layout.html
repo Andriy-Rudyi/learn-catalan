@@ -313,6 +313,8 @@
                    href="{{ url_for('assistant.page', slug=lang_site.slug if in_section else none) }}">{{ icon('assistant') }}<span>{{ _('ШІ-помічник') }}</span><span class="beta-badge">Beta</span></a></li>
             {% endif %}
             <li class="lc-menu-sep" role="separator"></li>
+            <li><a class="lc-menu-link{% if endpoint == 'main.updates' %} active{% endif %}"
+                   href="{{ url_for('main.updates') }}">{{ icon('news') }}<span>{{ _('Новини') }}</span></a></li>
             {% if current_user.is_authenticated %}
               {% if is_admin() %}
               <li><a class="lc-menu-link lc-menu-minor" href="{{ url_for('posts.new_post') }}">{{ icon('new') }}<span>{{ _('Новий урок') }}</span></a></li>

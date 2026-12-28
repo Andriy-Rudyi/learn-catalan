@@ -1,13 +1,37 @@
 {% extends "layout.html" %}
+{% block meta_description %}{{ _('Що нового на сайті: нові розділи, уроки й книжки.') }}{% endblock %}
+{% macro page_link(number, label) -%}
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('main.updates', page=number, view='news' if editor and not everything else none) }}">{{ label }}</a>
+{%- endmacro %}
 {% block content %}
-    <h1>Оновлення</h1>
-    <br>
-    
-
-    {% for update in updates %}
-            <h5 class="article-title">{{ update.title }}</h2>
-            <p class="article-content">{{ update.content|safe }}</p>
+<div class="news">
+  <header class="news-head">
+    <h1>{{ _('Новини') }}</h1>
+    {% if editor %}
+    <nav class="news-views" aria-label="{{ _('Новини') }}">
+      <a href="{{ url_for('main.updates') }}"{% if everything %} class="active" aria-current="true"{% endif %}>{{ _('Усі оновлення') }}</a>
+      <a href="{{ url_for('main.updates', view='news') }}"{% if not everything %} class="active" aria-current="true"{% endif %}>{{ _('Те, що бачать відвідувачі') }}</a>
+    </nav>
+    {% endif %}
+  </header>
+  {% for day, entries in pages.items | groupby('date') | reverse %}
+  <section class="news-day">
+    <h2 class="news-date"><time datetime="{{ day.isoformat() }}">{{ day.strftime('%d.%m.%Y') }}</time></h2>
+    {% for entry in entries %}
+    <article class="news-item{% if everything and not entry.important %} news-item-minor{% endif %}"{% if entry.lang %} lang="{{ entry.lang }}"{% endif %}>
+      {% if entry.title %}<h3 class="news-title">{{ entry.title }}</h3>{% endif %}
+      {% if entry.html %}<div>{{ entry.text | safe }}</div>{% else %}<p>{{ entry.text }}</p>{% endif %}
+      {% if entry.path and entry.path != request.path %}<a class="news-open" href="{{ entry.path }}">{{ _('Відкрити') }}</a>{% endif %}
+    </article>
     {% endfor %}
-    <br>
-    
+  </section>
+  {% endfor %}
+  {% if pages.pages > 1 %}
+  <nav class="news-pages" aria-label="{{ _('Сторінки новин') }}">
+    {% if pages.has_prev %}{{ page_link(pages.prev_num, _('Новіші')) }}{% endif %}
+    <span>{{ pages.page }} / {{ pages.pages }}</span>
+    {% if pages.has_next %}{{ page_link(pages.next_num, _('Старіші')) }}{% endif %}
+  </nav>
+  {% endif %}
+</div>
 {% endblock content %}
