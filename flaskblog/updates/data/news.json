@@ -774,5 +774,26 @@
    "ca": "Explica regles, corregeix els teus textos i conversa amb tu des de qualsevol pàgina. Funciona amb la teva pròpia clau d’IA.",
    "de": "Er erklärt Regeln, korrigiert Ihre Texte und unterhält sich mit Ihnen auf jeder Seite. Er arbeitet mit Ihrem eigenen KI-Schlüssel."
   }
+ },
+ {
+  "date": "2026-12-28",
+  "path": "/teachers",
+  "feature": "teachers",
+  "title": {
+   "uk": "Викладачі",
+   "en": "Teachers",
+   "es": "Profesores",
+   "fr": "Professeurs",
+   "ca": "Professors",
+   "de": "Lehrkräfte"
+  },
+  "text": {
+   "uk": "Можна знайти викладача мови й надіслати йому запит на урок або самому стати викладачем.",
+   "en": "Find a language teacher and request a lesson, or become a teacher yourself.",
+   "es": "Ya es posible encontrar un profesor de idiomas y solicitarle una clase, o hacerse profesor.",
+   "fr": "Il est désormais possible de trouver un professeur de langues et de lui demander un cours, ou de devenir professeur.",
+   "ca": "Ja és possible trobar un professor d’idiomes i sol·licitar-li una classe, o fer-se professor.",
+   "de": "Jetzt kann man eine Sprachlehrkraft finden und Unterricht anfragen oder selbst Lehrkraft werden."
+  }
  }
 ]

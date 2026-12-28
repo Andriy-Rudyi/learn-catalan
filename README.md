@@ -160,6 +160,7 @@ learn-catalan/
 │   │   ├── cli.py         # flask vocabulary ...
 │   │   └── data/words.csv, data/translations/<lang>.csv
 │   ├── translate/         # Translation platform /translate, flask translations ...
+│   ├── teachers/          # Teachers' pages, their review, lesson requests
 │   ├── reader/            # Text page /text: word forms and synonyms (data/ has its own licences)
 │   ├── ai_keys/           # People's own AI keys and calling the models with them
 │   ├── assistant/         # AI assistant /assistant, on those keys
@@ -897,6 +898,33 @@ Each language section has its own at `/<section>/tongue-twisters`
 under the same switch. They link to the section's phonetics lessons by the
 lesson's `sound` (or `slug`) in `content.json`; a sound no lesson explains yet has no link.
 
+## Teachers
+
+`/teachers` (`flaskblog/teachers`, switch `teachers`, setting `TEACHERS`;
+beta: on by default only on the test site). People who teach sign up,
+learners find them and ask for a lesson.
+
+- **Signing up** (`/teachers/join`, then `/teachers/me`): an ordinary account
+  plus a teacher's page: professional teacher or tutor, languages taught and
+  spoken, kinds of lessons, price for 60 minutes and for a trial lesson (0 is
+  free), free hours, a YouTube video. The visitor comes back to the form after
+  registering, the confirmation letter and logging in (`?next=`).
+- **Review** (`/teachers/review`, editors only; on the site itself, because
+  the main site has no admin panel): a page is public only once an editor
+  publishes it; one sent back carries the reason. A change of the texts,
+  photo or video is reviewed again; the price, languages and "taking new
+  students" change at once (`TeacherProfile.REVIEWED`).
+- **Catalogue**: filters by language, language of explanation, kind, lessons
+  and price. In the menu of a language section it opens on that language.
+- **Requests** (`/teachers/requests`): a learner with an account writes a
+  message and a contact, which only that teacher sees; the teacher accepts
+  or declines with an answer. One open request per teacher, ten a day. Both
+  get a letter that something is waiting (`letters.py`), in their own
+  language and without the text itself.
+
+The site takes no payments, keeps no calendar and has no ratings: time and
+money are agreed between the two, and `/terms` says so.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -1466,6 +1494,7 @@ READING=True                 # set to False to take away the /reading section (i
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
 TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
+TEACHERS=True                # set to False to take away /teachers (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
 ASSISTANT=True               # set to False to take away the AI assistant, /assistant (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
@@ -1524,7 +1553,7 @@ States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
 **Beta parts.** The translator, the /text page, the C1/C2 course, the
-tongue twisters, the AI assistant and the sections of the other languages are still being tried out: without their
+tongue twisters, the AI assistant, the teachers and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1533,7 +1562,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `TEACHERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a

@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% from "partials/forms.html" import field with context %}
+{% from "partials/avatar.html" import avatar %}
+{% from "partials/teachers.html" import euros, facts, kind_badge, prices, prose, video with context %}
+{% set seo_noindex = not teacher.approved %}
+{% block meta_description %}{{ teacher.headline }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{{ url_for('teachers.index') }}">← {{ _('Викладачі') }}</a></p>
+{% if not teacher.approved %}
+<div class="alert alert-info">{{ _('Цю анкету ще не опубліковано: її бачать лише викладач і редактори.') }}</div>
+{% endif %}
+<section class="content-section teacher-card">
+  {{ avatar(teacher.user, 112) }}
+  <div class="teacher-card-main">
+    <h1 class="teacher-name">{{ teacher.name }} {{ kind_badge(teacher) }}</h1>
+    <p class="mb-1">{{ teacher.headline }}</p>
+    {{ facts(teacher) }}
+  </div>
+  <div class="teacher-card-side">{{ prices(teacher) }}
+    {% if own %}<a class="btn btn-outline-secondary btn-sm mt-2" href="{{ url_for('teachers.me') }}">{{ _('Редагувати') }}</a>{% endif %}
+  </div>
+</section>
+{{ video(teacher) }}
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Про себе і свої уроки') }}</h2>
+  {{ prose(teacher.about) }}
+</section>
+{% if teacher.experience %}
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Освіта, сертифікати, досвід') }}</h2>
+  {{ prose(teacher.experience) }}
+  <p class="small text-muted mb-0 mt-2">{{ _('Зі слів викладача: документи сайт не перевіряє.') }}</p>
+</section>
+{% endif %}
+{% if teacher.availability %}
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Коли вільно') }}</h2>
+  {{ prose(teacher.availability) }}
+</section>
+{% endif %}
+{% if not own and teacher.approved %}
+<section class="content-section" id="request">
+  <h2 class="settings-title">{{ _('Запит на урок') }}</h2>
+  {% if not teacher.accepting %}
+  <p class="mb-0">{{ _('Зараз не бере нових учнів') }}.</p>
+  {% elif not current_user.is_authenticated %}
+  <p>{{ _('Щоб написати викладачу, увійдіть або створіть акаунт.') }}</p>
+  {% set here = url_for('teachers.profile', number=teacher.id) %}
+  <a class="btn btn-outline-info btn-sm" href="{{ url_for('users.login', next=here) }}">{{ _('Увійти') }}</a>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('users.register', next=here) }}">{{ _('Зареєструватися') }}</a>
+  {% elif waiting %}
+  <p class="mb-0">{{ _('Ви вже надіслали запит. Викладач ще не відповів.') }} <a href="{{ url_for('teachers.requests_page') }}">{{ _('Запити на уроки') }}</a></p>
+  {% elif form %}
+  <form method="POST" action="{{ url_for('teachers.profile', number=teacher.id) }}" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="lc-field">{{ form.lang.label(class="form-label") }}{{ form.lang(class="form-select") }}</div>
+    {{ field(form.message, rows=5, maxlength=1500, hint=_('Ваш рівень, мета й зручний час.')) }}
+    {{ field(form.contact, maxlength=120, hint=_('Email, телефон або Telegram. Їх побачить лише цей викладач.')) }}
+    {% if teacher.trial_price is not none %}
+    <div class="form-check mb-3">{{ form.trial(class="form-check-input") }} {{ form.trial.label(class="form-check-label") }} ({{ euros(teacher.trial_price) }})</div>
+    {% endif %}
+    {{ form.submit(class="btn btn-outline-info") }}
+    <p class="form-text mb-0">{{ _('Сайт не приймає оплату: про час і гроші ви домовляєтеся з викладачем.') }}</p>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if teacher.video_id %}<script src="{{ url_for('static', filename='lesson-video.js') }}"></script>{% endif %}{% endblock %}

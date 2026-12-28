@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block meta_description %}{{ _('Викладайте мови онлайн: створіть анкету, вкажіть свою ціну й отримуйте запити від учнів. Без комісії.') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ _('Стати викладачем') }}</h1>
+  <p class="lead mx-auto" style="max-width: 38rem;">{{ _('Розкажіть про себе, поставте свою ціну й отримуйте запити від учнів, які вчать мови на цьому сайті.') }}</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+    {% if current_user.is_authenticated %}
+    <a class="btn btn-outline-info btn-lg px-4" href="{{ url_for('teachers.me') }}">{{ _('Моя анкета') if current_user.teacher_profile else _('Заповнити анкету') }}</a>
+    {% else %}
+    <a class="btn btn-outline-info btn-lg px-4" href="{{ url_for('users.register', next=url_for('teachers.me')) }}">{{ _('Зареєструватися') }}</a>
+    <a class="btn btn-outline-secondary btn-lg px-4" href="{{ url_for('users.login', next=url_for('teachers.me')) }}">{{ _('У мене вже є акаунт') }}</a>
+    {% endif %}
+  </div>
+</section>
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Як це працює') }}</h2>
+  <ol class="mb-0">
+    <li>{{ _('Створіть акаунт і заповніть анкету: мови, досвід, ціна, вільний час, відео за бажанням.') }}</li>
+    <li>{{ _('Редактор сайту перевірить анкету. Після цього вона з’явиться в каталозі.') }}</li>
+    <li>{{ _('Учні надсилають вам запити. Ви погоджуєтеся або відмовляєте й домовляєтеся про час.') }}</li>
+  </ol>
+</section>
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Хто може викладати') }}</h2>
+  <ul class="mb-0">
+    <li><strong>{{ _('Професійний викладач') }}</strong>: {{ _('має освіту або сертифікат викладача.') }}</li>
+    <li><strong>{{ _('Репетитор') }}</strong>: {{ _('вільно володіє мовою й допомагає практикувати її.') }}</li>
+  </ul>
+</section>
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Умови') }}</h2>
+  <ul class="mb-0">
+    <li>{{ _('Вам має бути щонайменше 18 років.') }}</li>
+    <li>{{ _('Сайт не бере комісії й не приймає оплату: учень платить вам напряму, а податки ви сплачуєте самі.') }}</li>
+    <li>{{ _('Ваш email учні не бачать, доки ви самі його не напишете.') }}</li>
+  </ul>
+</section>
+{% endblock %}

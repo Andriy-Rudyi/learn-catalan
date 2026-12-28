@@ -37,6 +37,7 @@ FEATURES = (
     Feature('tongue_twisters', 'TONGUE_TWISTERS', 'Скоромовки', 'Сторінки /tongue-twisters і /<розділ>/tongue-twisters, пункт меню і посилання з уроків фонетики.'),
     Feature('word_review', 'WORD_REVIEW', 'Картки', 'Повторення слів «Мого словника» картками (/my-dictionary/review і /<розділ>/my-dictionary/review) і кнопка на них.'),
     Feature('assistant', 'ASSISTANT', 'ШІ-помічник', 'Чат із ШІ на власному ключі користувача (/assistant і /<розділ>/assistant) і пункт меню.'),
+    Feature('teachers', 'TEACHERS', 'Викладачі', 'Каталог викладачів, реєстрація викладача і запити на урок (/teachers), пункт меню.'),
     Feature('faq', 'SHOW_FAQ', 'FAQ', 'Сторінка /faq, пункт меню і посилання на неї.'),
     Feature('senses', 'SENSES', 'Значення слів', 'Кілька значень слова на його сторінці й в API; вимкнено — один переклад.'),
     Feature('transcription', 'TRANSCRIPTION', 'Транскрипція', 'Вимова словами (МФА і кирилиця) на сторінках слів і в панелі слова.'),
