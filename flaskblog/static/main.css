@@ -2087,6 +2087,11 @@ button.course-chip:hover {
   vertical-align: middle;
 }
 
+.suggest-box > summary {
+  color: var(--muted-text);
+  cursor: pointer;
+}
+
 .lc-field {
   margin-bottom: 1rem;
 }

@@ -3,14 +3,16 @@ else for the site and sees what became of their proposals; /suggestions: the
 editors accept or reject them.
 
 The editors' list is a page of the site, not of the admin panel, because the
-main site has no panel. Accepting publishes nothing: it tells the person that
+main site has no panel. Lessons and lists carry a small form of their own
+(templates/partials/suggest_box.html), which posts here too. Accepting publishes nothing: it tells the person that
 the idea was taken, the material itself is added as always.
 """
 
 from datetime import datetime, timedelta
 
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
+from flask_wtf.csrf import generate_csrf
 
 from flaskblog import db, sites
 from flaskblog.i18n import gettext as _
@@ -32,7 +34,7 @@ def inject_suggestions():
     def open_suggestions():
         """How many wait for an editor (the number in their menu)."""
         return SiteSuggestion.query.filter_by(status=SiteSuggestion.OPEN).count()
-    return {'open_suggestions': open_suggestions}
+    return {'open_suggestions': open_suggestions, 'suggestion_kinds': KINDS, 'suggestion_token': generate_csrf}
 
 
 def _labels():
@@ -52,11 +54,23 @@ def _section():
     return site
 
 
+def _box_answer(form, message=None, saved=False):
+    """What static/suggest-box.js shows in the lesson. A form open for over
+    an hour gets a fresh token, and the script sends it once more."""
+    if saved:
+        return jsonify(ok=True, message=message)
+    if form.errors.get('csrf_token'):
+        return jsonify(ok=False, token=generate_csrf(), message=_(
+            'Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.')), 400
+    return jsonify(ok=False, message=message or next(iter(form.errors.values()))[0]), 400
+
+
 @suggestions.route('/suggest', methods=['GET', 'POST'])
 @login_required
 def suggest():
     section = _section()
     form = SuggestionForm()
+    in_box = request.method == 'POST' and request.accept_mimetypes.best == 'application/json'
     form.lang.choices = [('', _('Для всього сайту'))] + [
         (site.code, site.name) for site in sites.SITES if sites.shown(site) or site is section]
     if request.method == 'GET':
@@ -66,14 +80,23 @@ def suggest():
         sent = SiteSuggestion.query.filter(SiteSuggestion.user_id == current_user.id,
                                            SiteSuggestion.created_at > since).count()
         if sent >= PER_DAY:
-            flash(_('Забагато пропозицій за день. Спробуйте завтра.'), 'warning')
+            message = _('Забагато пропозицій за день. Спробуйте завтра.')
+            if in_box:
+                return _box_answer(form, message)
+            flash(message, 'warning')
         else:
             db.session.add(SiteSuggestion(
                 user_id=current_user.id, kind=form.kind.data, lang=form.lang.data or None,
-                title=form.title.data, link=form.link.data or None, details=form.details.data or None))
+                title=form.title.data, link=form.link.data or None, page=form.page.data,
+                details=form.details.data or None))
             db.session.commit()
-            flash(_('Дякуємо! Ми розглянемо вашу пропозицію.'), 'success')
-            return redirect(url_for('suggestions.suggest', section=section.slug if section else None))
+            message = _('Дякуємо! Ми розглянемо вашу пропозицію.')
+            if in_box:
+                return _box_answer(form, message, saved=True)
+            flash(message, 'success')
+            return redirect(form.page.data or url_for('suggestions.suggest', section=section.slug if section else None))
+    elif in_box:
+        return _box_answer(form)
     elif form.errors.get('csrf_token'):
         flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
     context = {}

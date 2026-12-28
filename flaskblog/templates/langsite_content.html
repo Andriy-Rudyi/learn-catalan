@@ -11,6 +11,7 @@
     <h1>{{ page_name }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
     {% if pdf_choices %}<div class="ms-auto">{{ pdf_books(pdf_choices, 'lesson_pdf.section_book', (('урок', 'уроки', 'уроків'), ('lesson', 'lessons')), slug=lang_site.slug, page=page_key, hand=hand) }}</div>{{ pdf_script() }}{% endif %}
   </div>
+  {% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
   {% if items %}
     <p class="text-muted">
       <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span>: {{ plural(items|length, ('урок', 'уроки', 'уроків'), ('lesson', 'lessons')) }}.

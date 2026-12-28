@@ -1,0 +1,30 @@
+{#- A small form at the end of a lesson or above a list: propose something
+    without leaving the page (static/suggest-box.js; without JavaScript it is
+    sent as usual and comes back here). Takes ``suggest_prompt`` and
+    ``suggest_kind``, the kind picked at first. -#}
+{% set suggest_section = lang_site.slug if lang_site is defined and lang_site else none %}
+<details class="content-section suggest-box d-print-none my-3" id="suggest">
+  <summary>{{ suggest_prompt }}</summary>
+  {% if current_user.is_authenticated %}
+  <form class="mt-3" method="POST" action="{{ url_for('suggestions.suggest', section=suggest_section) }}">
+    <input type="hidden" name="csrf_token" value="{{ suggestion_token() }}">
+    <input type="hidden" name="page" value="{{ request.path }}">
+    <input type="hidden" name="lang" value="{{ lang_site.code if suggest_section else 'ca' }}">
+    <div class="pick-one d-flex flex-wrap gap-2 mb-2" role="group" aria-label="{{ _('Що ви пропонуєте?') }}">
+      {% for kind, name in suggestion_kinds %}
+      <input class="btn-check" type="radio" name="kind" id="suggest-{{ kind }}" value="{{ kind }}"{% if kind == suggest_kind %} checked{% endif %}>
+      <label class="btn btn-sm btn-outline-secondary" for="suggest-{{ kind }}">{{ name }}</label>
+      {% endfor %}
+    </div>
+    <textarea class="form-control mb-2" name="title" rows="2" maxlength="500" required
+              placeholder="{{ _('Що варто додати?') }}" aria-label="{{ _('Що варто додати?') }}"></textarea>
+    <input class="form-control mb-2" type="text" name="link" maxlength="500" inputmode="url"
+           placeholder="{{ _('Посилання (необов’язково)') }}" aria-label="{{ _('Посилання (необов’язково)') }}">
+    <button class="btn btn-sm btn-outline-info" type="submit">{{ _('Надіслати') }}</button>
+    <p class="small mb-0 mt-2" role="status" data-failed="{{ _('Не вдалося надіслати. Спробуйте ще раз.') }}"></p>
+  </form>
+  {% else %}
+  <p class="mb-0 mt-2"><a href="{{ url_for('users.login', next=request.path ~ '#suggest') }}">{{ _('Увійдіть') }}</a>{{ _(', щоб надіслати пропозицію. Потім ви повернетеся на цю сторінку.') }}</p>
+  {% endif %}
+</details>
+<script src="{{ url_for('static', filename='suggest-box.js') }}" defer></script>

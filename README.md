@@ -587,6 +587,12 @@ if they like a link, a comment and the language it is for (inside a section,
 that section's). At most 20 a day from one person. Under the form they see
 their own proposals and whether each is under review, accepted or rejected.
 
+Lessons (at the end) and the lists of lessons and books (at the top) carry a
+small folded form, `partials/suggest_box.html`: it is sent without leaving the
+page (`static/suggest-box.js`), so the answers typed into the exercises stay,
+and the editors see which page it was written on. A visitor who is not logged
+in gets a link that logs them in and brings them back to it.
+
 The editors find them at `/suggestions`, with the number of those waiting in
 the menu. It is a page of the site, not of the admin panel, so it works on the
 main site too. Accepting only marks the proposal: the material itself is added

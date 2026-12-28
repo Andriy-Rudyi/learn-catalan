@@ -4,7 +4,9 @@ editors' list of proposals (/suggestions)."""
 import re
 
 from flaskblog import db
-from flaskblog.models import SiteSuggestion, User
+from flaskblog.grammar import service as grammar_service
+from flaskblog.models import GrammarUnit, SiteSuggestion, User
+from flaskblog.phonetics import service as phonetics_service
 from flaskblog.suggestions import routes
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.users import accounts
@@ -40,7 +42,7 @@ class SuggestTests(AppTestCase):
 
     def test_what_is_refused(self):
         self.login_as(self.user)
-        for wrong in ({'title': '  '}, {'title': 'x' * 201}, {'kind': 'car'}, {'lang': 'xx'},
+        for wrong in ({'title': '  '}, {'title': 'x' * 501}, {'kind': 'car'}, {'lang': 'xx'},
                       {'details': 'x' * 2001}, {'link': 'javascript://a.b/%0Aalert(1)'},
                       {'link': 'nothing'}, {'link': 'https://[bad'}, {'link': 'two words.com'}):
             self.assertNotIn('Дякуємо!', self.send(**wrong), wrong)
@@ -97,6 +99,84 @@ class SuggestTests(AppTestCase):
         self.assertEqual(0, SiteSuggestion.query.count())
 
 
+class BoxTests(AppTestCase):
+    """The small form in lessons and lists."""
+
+    JSON = {'Accept': 'application/json'}
+    PAGES = ('/grammar', '/phonetics', '/reading', '/reading/othello', '/c1', '/lessons',
+             '/ukrainian/grammar', '/ukrainian/grammar/1', '/ukrainian/reading', '/english/phonetics')
+
+    def setUp(self):
+        super().setUp()
+        grammar_service.seed()
+        db.session.commit()
+        self.user = self.create_user()
+        self.lessons = (url_for_first(GrammarUnit, '/grammar/'),
+                        '/phonetics/' + phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]['slug'])
+
+    def send(self, url='/suggest', **data):
+        data = dict({'kind': 'video', 'lang': 'ca', 'title': 'Un vídeo', 'page': '/grammar'}, **data)
+        return self.client.post(url, data=data, headers=self.JSON)
+
+    def test_on_lessons_and_lists_for_everyone(self):
+        for url in self.PAGES + self.lessons:
+            page = self.client.get(url).get_data(as_text=True)
+            self.assertEqual(1, page.count('id="suggest"'), url)
+            self.assertIn('href="/login?next={}%23suggest"'.format(url), page)
+        self.login_as(self.user)
+        for url in self.PAGES + self.lessons:
+            page = self.client.get(url).get_data(as_text=True)
+            self.assertIn('name="page" value="{}"'.format(url), page)
+            self.assertEqual(1, page.count(' checked>'), url)
+
+    def test_after_logging_in_back_to_the_form(self):
+        response = self.client.post('/login?next=%2Fgrammar%23suggest',
+                                    data={'email': self.user.email, 'password': 'secret'})
+        self.assertTrue(response.headers['Location'].endswith('/grammar#suggest'))
+
+    def test_sent_from_a_lesson(self):
+        self.login_as(self.user)
+        answer = self.send('/suggest?section=ukrainian', lang='uk', page='/ukrainian/grammar/1')
+        self.assertTrue(answer.get_json()['ok'])
+        item = SiteSuggestion.query.one()
+        self.assertEqual(('video', 'uk', '/ukrainian/grammar/1'), (item.kind, item.lang, item.page))
+        self.assertIn('href="/ukrainian/grammar/1"', self.client.get('/suggest').get_data(as_text=True))
+
+    def test_what_is_wrong_is_said_in_place(self):
+        self.login_as(self.user)
+        for wrong in ({'title': ''}, {'link': 'nothing'}, {'kind': 'car'}):
+            answer = self.send(**wrong)
+            self.assertEqual(400, answer.status_code)
+            self.assertTrue(answer.get_json()['message'])
+        self.assertEqual(0, SiteSuggestion.query.count())
+        for number in range(routes.PER_DAY):
+            self.send()
+        self.assertIn('завтра', self.send().get_json()['message'])
+
+    def test_without_javascript_back_to_the_lesson(self):
+        self.login_as(self.user)
+        data = {'kind': 'book', 'lang': 'ca', 'title': 'x'}
+        response = self.client.post('/suggest', data=dict(data, page='/grammar'))
+        self.assertEqual('/grammar', response.headers['Location'])
+        for bad in ('https://evil.example/', '//evil.example', 'javascript:alert(1)', '/' + 'x' * 300):
+            response = self.client.post('/suggest', data=dict(data, page=bad))
+            self.assertEqual('/suggest', response.headers['Location'], bad)
+        self.assertEqual(1, SiteSuggestion.query.filter(SiteSuggestion.page.isnot(None)).count())
+
+    def test_no_cyrillic_in_other_languages(self):
+        for _turn in range(2):  # a visitor, then someone logged in
+            for lang in ('en', 'es', 'fr', 'ca', 'de'):
+                for url in ('/grammar', '/reading', self.lessons[0], '/reading/othello'):
+                    page = self.client.get(url + '?lang=' + lang).get_data(as_text=True)
+                    form = page.split('id="suggest"')[1].split('</details>')[0]
+                    self.assertIsNone(re.search('[а-яіїєґ]', form, re.I), (lang, url))
+            self.login_as(self.user)
+
+
+def url_for_first(model, prefix):
+    return prefix + model.query.order_by(model.number).first().slug
+
+
 class ReviewTests(AppTestCase):
 
     def setUp(self):
@@ -150,7 +230,13 @@ class CsrfTests(AppTestCase):
         page = self.client.post('/suggest', data=data).get_data(as_text=True)
         self.assertIn('форма застаріла', page)
         self.assertEqual(0, SiteSuggestion.query.count())
-        self.client.post('/suggest', data=dict(data, csrf_token=self.token('/suggest')))
+        # The form in a lesson, open for too long: a fresh token, and once more.
+        answer = self.client.post('/suggest', data=dict(data, csrf_token='old'),
+                                  headers={'Accept': 'application/json'})
+        self.assertEqual(400, answer.status_code)
+        answer = self.client.post('/suggest', data=dict(data, csrf_token=answer.get_json()['token']),
+                                  headers={'Accept': 'application/json'})
+        self.assertTrue(answer.get_json()['ok'])
         item = SiteSuggestion.query.one()
         address = '/suggestions/{}/accept'.format(item.id)
         self.client.post(address)

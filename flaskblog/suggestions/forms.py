@@ -1,12 +1,13 @@
 from urllib.parse import urlparse
 
 from flask_wtf import FlaskForm
-from wtforms import RadioField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms import HiddenField, RadioField, SelectField, StringField, SubmitField, TextAreaField
 from wtforms.validators import DataRequired, Length, Optional, ValidationError
 
 from flaskblog.i18n import gettext as _
 from flaskblog.i18n import lazy_gettext as _l
 from flaskblog.models import SiteSuggestion
+from flaskblog.security import safe_next
 
 KINDS = (
     ('book', _l('Книга')),
@@ -24,6 +25,12 @@ def _with_scheme(value):
     """"youtube.com/..." as people type it is an https address."""
     value = _strip(value)
     return 'https://' + value if value and '://' not in value else value
+
+
+def _own_page(value):
+    """An address of this site, or None: it becomes a link for the editors
+    and the place to return to."""
+    return safe_next(value) if value and len(value) <= SiteSuggestion.PAGE_LENGTH else None
 
 
 def _web_address(_form, field):
@@ -48,4 +55,5 @@ class SuggestionForm(FlaskForm):
                        validators=[Optional(), Length(max=SiteSuggestion.LINK_LENGTH), _web_address])
     details = TextAreaField(_l('Коментар (необов’язково)'), filters=[_strip],
                             validators=[Optional(), Length(max=SiteSuggestion.DETAILS_LENGTH)])
+    page = HiddenField(filters=[_own_page])
     submit = SubmitField(_l('Надіслати'))

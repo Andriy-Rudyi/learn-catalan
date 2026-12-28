@@ -47,6 +47,8 @@
       </div>
     </div>
 
+    {% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
+
     {% if sort == 'topic' %}
       {% for section, section_units in sections.items() %}
         <div class="grammar-section">

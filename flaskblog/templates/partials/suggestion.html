@@ -3,5 +3,6 @@
 <div class="small text-muted">{{ kinds[item.kind] }} · {{ languages[item.lang] if item.lang in languages else _('Для всього сайту') }} · {{ item.created_at.strftime('%d.%m.%Y') }}</div>
 <strong class="text-break">{{ item.title }}</strong>
 {% if item.link %}<div class="small text-break"><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer nofollow">{{ item.link }}</a></div>{% endif %}
+{% if item.page %}<div class="small text-break">{{ _('Зі сторінки') }}: <a href="{{ item.page }}">{{ item.page }}</a></div>{% endif %}
 {% if item.details %}<div class="text-break" style="white-space: pre-line">{{ item.details }}</div>{% endif %}
 {%- endmacro %}

@@ -1140,4 +1140,13 @@ MESSAGES = {
     'Автор, рівень, чому це буде корисно: усе, що допоможе.': 'El autor, el nivel, por qué sería útil: todo lo que ayude.',
     'Мої пропозиції': 'Mis propuestas',
     'Повернути на розгляд': 'Volver a revisar',
+    'Хочете щось додати до цього уроку?': '¿Quieres añadir algo a esta lección?',
+    'Бракує теми чи відео? Запропонуйте тут': '¿Falta un tema o un vídeo? Proponlo aquí',
+    'Бракує книги? Запропонуйте її тут': '¿Falta un libro? Proponlo aquí',
+    'Знаєте ще щось варте читання?': '¿Conoces algo más que valga la pena leer?',
+    'Зі сторінки': 'Desde la página',
+    'Що варто додати?': '¿Qué deberíamos añadir?',
+    'Не вдалося надіслати. Спробуйте ще раз.': 'No se ha podido enviar. Inténtalo de nuevo.',
+    'Увійдіть': 'Inicia sesión',
+    ', щоб надіслати пропозицію. Потім ви повернетеся на цю сторінку.': ' para enviar una propuesta. Después volverás a esta página.',
 }

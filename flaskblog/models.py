@@ -729,7 +729,8 @@ class SiteSuggestion(db.Model):
     and deleted with the author's account."""
 
     OPEN, ACCEPTED, REJECTED = 'open', 'accepted', 'rejected'
-    TITLE_LENGTH = 200
+    TITLE_LENGTH = 500
+    PAGE_LENGTH = 300
     LINK_LENGTH = 500
     DETAILS_LENGTH = 2000
 
@@ -740,6 +741,8 @@ class SiteSuggestion(db.Model):
     lang = db.Column(db.String(5), nullable=True)  # None: the whole site
     title = db.Column(db.String(TITLE_LENGTH), nullable=False)
     link = db.Column(db.String(LINK_LENGTH), nullable=True)
+    # The address on the site they wrote it from (partials/suggest_box.html).
+    page = db.Column(db.String(PAGE_LENGTH), nullable=True)
     details = db.Column(db.Text, nullable=True)
     status = db.Column(db.String(10), nullable=False, default=OPEN, index=True)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
