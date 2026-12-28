@@ -4247,6 +4247,134 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   font: 2rem/1.7 var(--hand), cursive;
 }
 
+/* ---------- The assistant (/assistant) ---------- */
+.assistant-bar,
+.assistant-starters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.assistant-bar .form-select { width: auto; max-width: 100%; }
+.assistant-starters .btn { text-align: start; }
+
+.assistant-message {
+  width: fit-content;
+  max-width: 90%;
+  margin-bottom: .75rem;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+}
+
+.assistant-mine { margin-left: auto; background: var(--menu-hover); }
+.assistant-name { color: var(--muted-text); font-size: .8rem; }
+.assistant-plain { white-space: pre-wrap; }
+.assistant-message p,
+.assistant-message ul,
+.assistant-message ol { margin-bottom: .5rem; }
+.assistant-message div > :last-child { margin-bottom: 0; }
+
+/* The same chat over any page: a button in the corner and a panel. */
+.assistant-open {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1025;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(15, 30, 50, .25);
+}
+
+.assistant-open[hidden],
+.assistant-panel[hidden] { display: none; }
+.assistant-open span { margin-left: .5rem; }
+.assistant-open ~ .popups { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+.assistant-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1028;
+  display: flex;
+  flex-direction: column;
+  width: 25rem;
+  max-width: calc(100vw - 2rem);
+  height: 38rem;
+  max-height: calc(100vh - 6rem);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(15, 30, 50, .3);
+  overflow: hidden;
+}
+
+.assistant-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.assistant-panel-body {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: .75rem 1rem;
+}
+
+.lc-page ~ .assistant-panel .content-section {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.assistant-panel .assistant-chat { display: flex; flex-direction: column; }
+.assistant-panel .assistant-bar { margin-bottom: .6rem; }
+.assistant-panel .assistant-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-bottom: .6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 575.98px) {
+  .assistant-open span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .assistant-open { padding: .75rem; }
+
+  .assistant-panel {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: 80vh;
+    height: 80dvh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media print {
+  .assistant-open,
+  .assistant-panel { display: none; }
+}
+
 /* ---------- Teachers (/teachers) ---------- */
 .teacher-head {
   display: flex;
