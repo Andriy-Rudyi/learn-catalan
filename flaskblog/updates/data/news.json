@@ -756,6 +756,27 @@
  },
  {
   "date": "2026-12-28",
+  "feature": "assistant",
+  "path": "/assistant",
+  "title": {
+   "uk": "ШІ-помічник",
+   "en": "AI assistant",
+   "es": "Asistente de IA",
+   "fr": "Assistant IA",
+   "ca": "Assistent d’IA",
+   "de": "KI-Assistent"
+  },
+  "text": {
+   "uk": "Пояснить правило, перевірить текст і поговорить з вами на будь-якій сторінці. Працює на вашому власному ключі ШІ.",
+   "en": "It explains rules, checks your writing and talks with you over any page. It works with your own AI key.",
+   "es": "Explica reglas, corrige tus textos y conversa contigo en cualquier página. Funciona con tu propia clave de IA.",
+   "fr": "Il explique les règles, corrige vos textes et converse avec vous sur n’importe quelle page. Il fonctionne avec votre propre clé d’IA.",
+   "ca": "Explica regles, corregeix els teus textos i conversa amb tu des de qualsevol pàgina. Funciona amb la teva pròpia clau d’IA.",
+   "de": "Er erklärt Regeln, korrigiert Ihre Texte und unterhält sich mit Ihnen auf jeder Seite. Er arbeitet mit Ihrem eigenen KI-Schlüssel."
+  }
+ },
+ {
+  "date": "2026-12-28",
   "path": "/teachers",
   "feature": "teachers",
   "title": {
