@@ -707,7 +707,7 @@ MESSAGES = {
     'Фото надсилається сервісу, чий ключ ви додали. На безкоштовному рівні сервіс (наприклад, Google) може використовувати надіслане для вдосконалення своїх продуктів, тому не надсилайте документів і особистих даних. Саме фото сайт не зберігає.': 'The photo is sent to the service whose key you added. On a free tier the service (Google, for example) may use what is sent to improve its products, so do not send documents or personal data. The site does not keep the photo.',
     'З фото': 'From a photo',
     'Можливі помилки': 'Possible mistakes',
-    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'The AI copies the notes as they are written and corrects nothing by itself. This is what looked like a mistake to it. The AI can be wrong too, so decide for yourself, then press “Save”.',
+    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі.': 'The AI copies the notes as they are written and corrects nothing by itself. This is what looked like a mistake to it. The AI can be wrong too, so decide for yourself.',
     'Показати в тексті': 'Show in the text',
     'Виправити': 'Correct',
     'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Perhaps your notes say this and the AI changed it by itself. Compare with your page.',

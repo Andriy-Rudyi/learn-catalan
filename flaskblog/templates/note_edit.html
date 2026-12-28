@@ -69,7 +69,7 @@
       (static/notes-editor.js); nothing is kept until the note is saved. #}
   <section class="content-section mt-4" id="note-mistakes">
     <h2 class="h5">{{ _('Можливі помилки') }}</h2>
-    <p class="small text-muted">{{ _('ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».') }}</p>
+    <p class="small text-muted">{{ _('ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі.') }}</p>
     <ul class="list-unstyled mb-0">
       {% for item in mistakes %}
       <li class="note-mistake" data-written="{{ item.written }}" data-suggested="{{ item.suggested }}">
