@@ -41,9 +41,11 @@
   }
 
   function paint() {
+    var counts = {};
     Object.keys(shapes).forEach(function (id) {
       var found = spoken(id);
       var level = Math.max.apply(null, found.map(function (item) { return item.variety.level; }));
+      if (found.length) counts[level] = (counts[level] || 0) + 1;
       shapes[id].nodes.forEach(function (node) {
         node.setAttribute('class', 'map-area' + (found.length ? ' level-' + level : ' other') +
           (id === chosen ? ' chosen' : ''));
@@ -52,8 +54,13 @@
     document.querySelectorAll('.map-language').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
-    document.querySelectorAll('.map-table tbody').forEach(function (body) {
-      body.hidden = Boolean(lang) && body.dataset.lang !== lang;
+    document.querySelectorAll('.map-card').forEach(function (card) {
+      card.hidden = Boolean(lang) && card.dataset.lang !== lang;
+    });
+    // How many places of each colour are on the map now.
+    document.querySelectorAll('.map-legend li').forEach(function (row) {
+      row.hidden = !counts[row.dataset.level];
+      row.querySelector('b').textContent = counts[row.dataset.level] || '';
     });
   }
 
@@ -61,6 +68,7 @@
 
   function show(box) {
     var frame = svg.getBoundingClientRect();
+    if (!frame.width || !frame.height) return;  // the window is being closed or hidden
     var ratio = frame.height / frame.width;
     var width = Math.max(box[2], box[3] / ratio, CLOSEST);
     // Never wider than what shows the whole map.
@@ -83,6 +91,24 @@
     svg.style.touchAction = width < map.size[0] * 0.9 ? 'none' : 'pan-y';
   }
 
+  /* Glide to a box, so that one sees where on the map it is. */
+  var flight = 0;
+
+  function fly(box) {
+    var from = view, start = null;
+    cancelAnimationFrame(flight);
+    show(box);
+    var to = view;
+    if (!from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    show(from);
+    flight = requestAnimationFrame(function step(now) {
+      start = start || now;
+      var t = Math.min((now - start) / 450, 1), eased = 1 - Math.pow(1 - t, 3);
+      show(from.map(function (value, i) { return value + (to[i] - value) * eased; }));
+      if (t < 1) flight = requestAnimationFrame(step);
+    });
+  }
+
   function zoom(factor, x, y) {
     if (x === undefined) { x = view[0] + view[2] / 2; y = view[1] + view[3] / 2; }
     factor = Math.max(factor, CLOSEST / view[2]);
@@ -95,54 +121,84 @@
             view[1] + (event.clientY - frame.top) / frame.height * view[3]];
   }
 
-  /* -- what there is for a place -- */
+  /* -- the panel: a place, or the whole of what is on the map -- */
 
-  function links(items) {
-    var list = make('ul');
-    items.forEach(function (item) {
-      var row = make('li');
-      var link = make('a', '', item.name + (item.count ? ': ' + item.count.toLocaleString('uk') : ''));
-      link.href = item.url;
-      row.appendChild(link);
-      list.appendChild(row);
-    });
-    return list;
+  function row(name, end, options) {
+    options = options || {};
+    var item = make('li');
+    var line = make(options.press ? 'button' : 'div', 'map-row ' + (options.state || ''));
+    if (options.press) { line.type = 'button'; line.addEventListener('click', options.press); }
+    if (options.level !== undefined) line.appendChild(make('span', 'map-swatch level-' + options.level));
+    var text = make(options.url ? 'a' : 'span', '', name);
+    if (options.url) text.href = options.url;
+    if (options.note) text.appendChild(make('small', '', options.note));
+    line.appendChild(text);
+    if (end) line.appendChild(make('span', 'end', typeof end === 'number' ? end.toLocaleString('uk') : end));
+    item.appendChild(line);
+    return item;
+  }
+
+  function list(title, rows) {
+    details.appendChild(make('h4', '', title));
+    var node = make('ul');
+    rows.forEach(function (item) { node.appendChild(item); });
+    details.appendChild(node);
+  }
+
+  function parts(language) {
+    list('Загальний курс мови', language.parts.map(function (part) {
+      var ready = part.state === 'ready';
+      return row(part.name, part.state === 'off' ? 'вимкнено' : ready ? part.count || '✓' : 'ще немає',
+        { url: ready && part.url, state: part.state });
+    }));
   }
 
   function own(title, variety, items) {
     // The variety the site teaches needs no words or lessons set apart.
     if (variety.base && !items.length) return;
-    details.appendChild(make('h4', '', title));
-    details.appendChild(items.length ? links(items) : make('p', 'text-muted', 'Немає'));
+    list(title, items.length ? items.map(function (item) { return row(item.name, item.count, { url: item.url }); })
+      : [row('Ще немає', '', { state: 'none' })]);
+  }
+
+  function overview() {
+    var language = data.languages.filter(function (item) { return item.code === lang; })[0];
+    details.textContent = '';
+    details.scrollTop = 0;
+    details.appendChild(make('h2', '', language ? language.name : 'Що означають кольори'));
+    if (!language) {
+      var node = make('ul');
+      data.legend.forEach(function (item) { node.appendChild(row(item.name, '', { level: item.level, note: item.text })); });
+      details.appendChild(node);
+      details.appendChild(make('p', 'text-muted mt-3', 'Натисніть місце на карті, щоб побачити його слова, уроки й частини курсу. ' +
+        'Рухайте карту мишкою або пальцем, наближайте кнопками чи Ctrl і коліщатком.'));
+      return;
+    }
+    list('Різновиди', language.varieties.map(function (variety) {
+      var place = Object.keys(data.places).filter(function (id) { return data.places[id].speaks.indexOf(variety.key) >= 0; })[0];
+      return row(variety.name, data.levels[variety.level], { level: variety.level, press: function () { visit(place); } });
+    }));
+    parts(language);
   }
 
   function describe(id) {
     details.textContent = '';
-    details.appendChild(make('h2', 'h5', data.places[id].name));
+    details.scrollTop = 0;
+    var back = make('button', 'map-back', '← ' + (lang ? 'Уся мова' : 'Усі мови'));
+    back.type = 'button';
+    back.addEventListener('click', function () { chosen = null; overview(); paint(); });
+    details.appendChild(back);
+    details.appendChild(make('h2', '', data.places[id].name));
     spoken(id).forEach(function (item) {
-      var language = item.language, variety = item.variety;
-      details.appendChild(make('h3', 'h6', language.name + ' · ' + variety.name));
-      var state = make('p', 'map-state');
+      var variety = item.variety;
+      details.appendChild(make('h3', '', item.language.name + ' · ' + variety.name));
+      var state = make('p', 'map-pill');
       state.appendChild(make('span', 'map-swatch level-' + variety.level));
-      state.appendChild(document.createTextNode(' ' + data.levels[variety.level] +
-        (variety.base ? ': основний різновид, його вчить сайт' : '')));
+      state.appendChild(document.createTextNode(variety.base ? 'Основний різновид сайту' : data.levels[variety.level]));
       details.appendChild(state);
       if (variety.note) details.appendChild(make('p', 'small text-muted', variety.note));
       own('Місцеві слова у словнику', variety, variety.words);
       own('Уроки про цей різновид', variety, variety.lessons);
-      details.appendChild(make('h4', '', 'Загальний курс мови'));
-      var parts = make('ul', 'map-parts');
-      language.parts.forEach(function (part) {
-        var row = make('li', part.state);
-        row.appendChild(make('span', 'map-mark', part.state === 'ready' ? '✓' : '–'));
-        var name = make(part.url && part.state === 'ready' ? 'a' : 'span', '', part.name);
-        if (name.tagName === 'A') name.href = part.url;
-        row.appendChild(name);
-        row.appendChild(make('span', 'text-muted', part.state === 'off' ? 'вимкнено' : part.state === 'none' ? 'ще немає'
-          : part.count ? part.count.toLocaleString('uk') : ''));
-        parts.appendChild(row);
-      });
-      details.appendChild(parts);
+      parts(item.language);
     });
   }
 
@@ -152,17 +208,21 @@
     paint();
   }
 
+  /* Choose a place and bring it to the middle of the map. */
+  function visit(id) {
+    var box = shapes[id].box, room = Math.max(box.width, box.height, 700);
+    choose(id);
+    fly([box.x + box.width / 2 - room, box.y + box.height / 2 - room, 2 * room, 2 * room]);
+  }
+
   function pick(code) {
     lang = code;
-    if (chosen && !spoken(chosen).length) {
-      chosen = null;
-      details.textContent = '';
-      details.appendChild(make('p', 'text-muted mb-0', 'Натисніть місце на карті або в таблиці, щоб побачити, що для нього є.'));
-    } else if (chosen) {
-      describe(chosen);
-    }
+    chosen = null;
+    overview();
     paint();
-    show(map.views[code] || map.views.world);
+    // One language: its table at once; all of them: only their names.
+    document.querySelectorAll('.map-card').forEach(function (card) { card.open = card.dataset.lang === code; });
+    fly(map.views[code] || map.views.world);
   }
 
   /* -- the pointer: one drags, two pinch, a press without moving chooses -- */
@@ -198,6 +258,7 @@
   function listen() {
     svg.addEventListener('pointerdown', function (event) {
       if (event.button) return;
+      cancelAnimationFrame(flight);
       if (!Object.keys(pointers).length) { moved = false; pressed = placeOf(event); }
       pointers[event.pointerId] = [event.clientX, event.clientY];
       hideTip();
@@ -241,17 +302,14 @@
       button.addEventListener('click', function () { zoom(button.dataset.zoom === 'in' ? 0.6 : 1 / 0.6); });
     });
     document.querySelectorAll('[data-view]').forEach(function (button) {
-      button.addEventListener('click', function () { show(map.views[button.dataset.view]); });
+      button.addEventListener('click', function () { fly(map.views[button.dataset.view]); });
     });
     document.querySelectorAll('.map-language').forEach(function (button) {
       button.addEventListener('click', function () { pick(button.dataset.lang); });
     });
     document.querySelectorAll('.map-place').forEach(function (button) {
       button.addEventListener('click', function () {
-        var id = button.dataset.place, box = shapes[id].box;
-        var room = Math.max(box.width, box.height, 700);
-        choose(id);
-        show([box.x + box.width / 2 - room, box.y + box.height / 2 - room, 2 * room, 2 * room]);
+        visit(button.dataset.place);
         svg.parentNode.scrollIntoView({ block: 'center' });
       });
     });
@@ -280,6 +338,7 @@
       shape.box = shape.nodes[0].getBBox();
       shape.size = shape.nodes[0] === shape.dot ? 0 : Math.max(shape.box.width, shape.box.height);
     });
+    overview();
     paint();
     show(map.views.world);
     listen();

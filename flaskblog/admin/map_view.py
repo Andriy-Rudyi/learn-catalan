@@ -159,5 +159,7 @@ class MapView(BaseView):
         return self.render('admin/map.html', languages=found, spoken=spoken, levels=LEVELS,
                            level_names={level: name for level, name, _text in LEVELS},
                            data={'languages': found, 'levels': {level: name for level, name, _text in LEVELS},
+                                 'legend': [{'level': level, 'name': name, 'text': text}
+                                            for level, name, text in LEVELS],
                                  'places': {name: {'name': place['name'], 'speaks': place['speaks']}
                                             for name, place in places.items()}})

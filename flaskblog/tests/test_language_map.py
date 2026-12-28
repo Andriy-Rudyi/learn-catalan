@@ -27,6 +27,15 @@ class LanguageMapTests(AppTestCase):
             self.assertIn(text, page)
         self.assertIn('/admin/map/', self.client.get('/admin/').get_data(as_text=True))
 
+    def test_the_table_has_every_place(self):
+        """Without the map (or a mouse) the table says the same."""
+        self.login_as(self.create_admin())
+        page = self.client.get('/admin/map/').get_data(as_text=True)
+        for name in map_view.regions()['places']:
+            self.assertIn('data-place="{}"'.format(name), page)
+        for level, name, text in map_view.LEVELS:
+            self.assertIn(text, page)
+
     def test_only_the_editor(self):
         self.assertEqual(403, self.client.get('/admin/map/').status_code)
         self.login_as(self.create_user('someone'))
