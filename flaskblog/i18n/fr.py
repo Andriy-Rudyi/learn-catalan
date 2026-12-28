@@ -573,7 +573,7 @@ MESSAGES = {
     'Фото надсилається сервісу, чий ключ ви додали. На безкоштовному рівні сервіс (наприклад, Google) може використовувати надіслане для вдосконалення своїх продуктів, тому не надсилайте документів і особистих даних. Саме фото сайт не зберігає.': 'La photo est envoyée au service dont vous avez ajouté la clé. Au niveau gratuit, le service (Google, par exemple) peut utiliser ce qui est envoyé pour améliorer ses produits : n’envoyez ni documents ni données personnelles. Le site ne garde pas la photo.',
     'З фото': 'Depuis une photo',
     'Можливі помилки': 'Erreurs possibles',
-    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'L’IA recopie les notes telles qu’elles sont écrites et ne corrige rien d’elle-même. Voici ce qui lui a semblé être une erreur. L’IA se trompe aussi : décidez vous-même, puis cliquez sur « Enregistrer ».',
+    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі.': 'L’IA recopie les notes telles qu’elles sont écrites et ne corrige rien d’elle-même. Voici ce qui lui a semblé être une erreur. L’IA se trompe aussi : décidez vous-même.',
     'Показати в тексті': 'Montrer dans le texte',
     'Виправити': 'Corriger',
     'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Vos notes disent peut-être cela et l’IA l’a changé d’elle-même. Comparez avec votre page.',
