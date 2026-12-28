@@ -64,7 +64,12 @@ def register():
         else:
             flash(_('Акаунт створено, але лист із посиланням не вдалося надіслати. '
                     'Спробуйте надіслати його ще раз зі сторінки входу.'), 'warning')
-        return redirect(url_for('users.login'))
+        # Where the visitor was going (becoming a teacher), kept for the
+        # login after the letter too.
+        next_page = security.safe_next(request.args.get('next'))
+        if next_page:
+            session['register_next'] = next_page
+        return redirect(url_for('users.login', next=next_page))
     return render_template('register.html', title=_('Реєстрація'), form=form, telegram=_telegram(), google=_google())
 
 
@@ -260,7 +265,9 @@ def confirm_email(token):
         flash(_('Цей email уже використовує інший акаунт.'), 'danger')
     else:
         flash(_('Email {email} підтверджено.', email=email), 'success')
-    return redirect(url_for('users.account' if current_user.is_authenticated else 'users.login'))
+    if current_user.is_authenticated:
+        return redirect(url_for('users.account'))
+    return redirect(url_for('users.login', next=session.pop('register_next', None)))
 
 
 @users.route('/confirm/resend', methods=['POST'])

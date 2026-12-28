@@ -42,6 +42,15 @@
   <p class="small"><a href="{{ url_for('ai_keys.settings') }}">{{ _('Мої ключі ШІ') }}</a>
     – {{ _('для читання фото конспектів і точнішого перекладу фраз') }}</p>
 
+  {% if feature('teachers') %}
+  <p class="small">
+    {% if current_user.teacher_profile %}<a href="{{ url_for('teachers.me') }}">{{ _('Анкета викладача') }}</a>
+    {% else %}<a href="{{ url_for('teachers.join') }}">{{ _('Стати викладачем') }}</a>{% endif %}
+    · <a href="{{ url_for('teachers.requests_page') }}">{{ _('Запити на уроки') }}</a>
+    {% set new = waiting_requests(current_user) if current_user.teacher_profile else 0 %}{% if new %}<span class="badge text-bg-primary">{{ new }}</span>{% endif %}
+  </p>
+  {% endif %}
+
   {% if is_admin() %}
   {% if telegram or google %}
   <p class="small text-muted">{{ _('Акаунт редактора входить лише паролем: так безпечніше. Telegram і Google — для звичайних акаунтів.') }}</p>
@@ -116,7 +125,7 @@
   {% if not is_admin() %}
   <section class="content-section settings-card account-delete">
     <h2 class="settings-title">{{ _('Видалити акаунт') }}</h2>
-    <p class="mb-2">{{ _('Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.') }}</p>
+    <p class="mb-2">{{ _('Акаунт зникне разом із вашим словником, конспектами, ключами ШІ, постами й коментарями. Ваші пропозиції слів і перекладів лишаться на сайті без вашого імені. Скасувати це не можна.') }}{% if feature('teachers') %} {{ _('Анкета викладача й запити на уроки теж зникнуть.') }}{% endif %}</p>
     <form method="POST" action="{{ url_for('users.delete_account') }}">
       {{ disconnect_form.hidden_tag() }}
       <label class="form-label small" for="deleteConfirm">{{ _('Щоб підтвердити, введіть своє ім’я користувача: {name}', name=current_user.username) }}</label>

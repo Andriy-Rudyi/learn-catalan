@@ -56,11 +56,16 @@ A Flask-based blog platform for learning and teaching the Catalan language.
   translations of the dictionary and of the interface, translators of a
   language accept them and check machine translations, every change can be
   undone. See [Translation platform](#translation-platform)
+- **Suggesting material** at `/suggest`: anyone logged in proposes a book, a
+  video, a lesson or anything else. See
+  [Suggesting material](#suggesting-material)
 - **Text page** at `/text`: paste a Catalan text and click any word for its
   base form (convingueren → convenir, simple past, 3rd person plural), its
   translation and synonyms already put into the same form; a synonym can
   replace the word, with a history to go back through. See
   [Text page](#text-page)
+- **AI assistant** at `/assistant` (and `/<section>/assistant`): a tutor to
+  talk to, on the visitor's own AI key and model. See [AI assistant](#ai-assistant)
 - Responsive interface that works on phones, with a light/dark theme switch
 - Two looks: a modern design (default; the menu is pinned to
   the left edge) and the earlier classic one. There is no button for it:
@@ -158,7 +163,11 @@ learn-catalan/
 │   │   ├── cli.py         # flask vocabulary ...
 │   │   └── data/words.csv, data/translations/<lang>.csv
 │   ├── translate/         # Translation platform /translate, flask translations ...
+│   ├── suggestions/       # /suggest and the editors' list /suggestions
+│   ├── teachers/          # Teachers' pages, their review, lesson requests
 │   ├── reader/            # Text page /text: word forms and synonyms (data/ has its own licences)
+│   ├── ai_keys/           # People's own AI keys and calling the models with them
+│   ├── assistant/         # AI assistant /assistant, on those keys
 │   ├── api/               # Open API /api/v1 and the /developers page
 │   ├── languages.py       # Languages the dictionary is translated into
 │   ├── tests/             # Test suite
@@ -575,6 +584,26 @@ into `flaskblog/i18n/<code>.py`. A new interface language also has to be
 added to `LANGUAGES` in `flaskblog/i18n/__init__.py` to appear in the
 language menu.
 
+## Suggesting material
+
+`/suggest` (“Suggest material” in the menu, `flaskblog/suggestions`) takes a
+book, a video, a lesson or anything else from anyone logged in: a title, and
+if they like a link, a comment and the language it is for (inside a section,
+that section's). At most 20 a day from one person. Under the form they see
+their own proposals and whether each is under review, accepted or rejected.
+
+Lessons (at the end) and the lists of lessons and books (at the top) carry a
+small folded form, `partials/suggest_box.html`: it is sent without leaving the
+page (`static/suggest-box.js`), so the answers typed into the exercises stay,
+and the editors see which page it was written on. A visitor who is not logged
+in gets a link that logs them in and brings them back to it.
+
+The editors find them at `/suggestions`, with the number of those waiting in
+the menu. It is a page of the site, not of the admin panel, so it works on the
+main site too. Accepting only marks the proposal: the material itself is added
+as always (books: public domain only). Proposals (`site_suggestion`) are seen
+by their author and the editors only and go with the author's account.
+
 ## Text page
 
 `/text` (“Text” in the menu) takes a pasted Catalan text and makes every word
@@ -638,6 +667,30 @@ Spanish equivalent. The approach, the plural rule and the list of
 singular candidates come from [ReeeWriter](https://github.com/neuronids/reeewriter)
 (MIT); the data is in `flaskblog/reader/data/` (see its `SOURCES.md`).
 `READER=False` removes the page and its menu item.
+
+## AI assistant
+
+`/assistant` (Catalan) and `/<section>/assistant` (the section's language),
+`flaskblog/assistant/`: a chat with a tutor that explains rules, checks
+texts, talks and gives exercises, in the interface language. It works only
+on the visitor's own AI key (`/account/ai-keys`) with the model chosen
+there; the site has no key for it. Someone with several keys picks one, and
+only that one is asked, or leaves them to be tried in turn. Without a login
+or a key the page says where to get one.
+
+A button in the corner of every other page (but the account's) opens the same
+chat in a panel (`/assistant/panel`, fetched when first opened): the
+conversation goes on from page to page, the page's title is sent with the
+question, and words selected on the page are put into the question.
+
+The conversation is not kept on the server: it lives in the browser tab
+(`sessionStorage`), and every question goes out with its latest messages (at
+most 20, 24,000 characters), because each is paid for again. Limits: 4,000
+characters a message, 10 questions a minute a person. The model's answer is
+cleaned of HTML, code blocks, tables and links (`chat.readable`) and put on
+the page as text, never as HTML (`static/assistant.js`). The tutor's
+instructions are `SYSTEM` in `assistant/chat.py`. `ASSISTANT=False` removes
+the pages and the menu item.
 
 ## Reading
 
@@ -869,6 +922,33 @@ Each language section has its own at `/<section>/tongue-twisters`
 under the same switch. They link to the section's phonetics lessons by the
 lesson's `sound` (or `slug`) in `content.json`; a sound no lesson explains yet has no link.
 
+## Teachers
+
+`/teachers` (`flaskblog/teachers`, switch `teachers`, setting `TEACHERS`;
+beta: on by default only on the test site). People who teach sign up,
+learners find them and ask for a lesson.
+
+- **Signing up** (`/teachers/join`, then `/teachers/me`): an ordinary account
+  plus a teacher's page: professional teacher or tutor, languages taught and
+  spoken, kinds of lessons, price for 60 minutes and for a trial lesson (0 is
+  free), free hours, a YouTube video. The visitor comes back to the form after
+  registering, the confirmation letter and logging in (`?next=`).
+- **Review** (`/teachers/review`, editors only; on the site itself, because
+  the main site has no admin panel): a page is public only once an editor
+  publishes it; one sent back carries the reason. A change of the texts,
+  photo or video is reviewed again; the price, languages and "taking new
+  students" change at once (`TeacherProfile.REVIEWED`).
+- **Catalogue**: filters by language, language of explanation, kind, lessons
+  and price. In the menu of a language section it opens on that language.
+- **Requests** (`/teachers/requests`): a learner with an account writes a
+  message and a contact, which only that teacher sees; the teacher accepts
+  or declines with an answer. One open request per teacher, ten a day. Both
+  get a letter that something is waiting (`letters.py`), in their own
+  language and without the text itself.
+
+The site takes no payments, keeps no calendar and has no ratings: time and
+money are agreed between the two, and `/terms` says so.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -983,6 +1063,24 @@ To go live on Render: add `langwave.app`, `www.langwave.app` and
 Domains), create the DNS records the registrar is told to, then set
 `BASE_DOMAIN=langwave.app` in the environment. Everyone is logged out once,
 since the cookies move to the new domain.
+
+### Map of the languages (admin)
+
+`/admin/map/` is a map of the world with every place where one of the site's
+languages is spoken, coloured by what is ready for the variety spoken there: the
+one the site teaches, or both local words and lessons about it; only one of the
+two; only the general course; nothing. Choosing a language leaves its places
+only; pressing a place lists its local words and lessons and the parts of the
+language with their sizes. The same is in a table under the map.
+
+Everything is counted when the page opens (`flaskblog/admin/map_view.py`). The
+places, their varieties and which lessons are about a variety (by title) are in
+`flaskblog/admin/language_regions.json`: when you write a lesson about a variety,
+or rename one listed there, change it there too (a test checks the titles).
+Dialects follow the borders of provinces, so they are approximate. The outlines,
+`static/language-map.json`, are made from Natural Earth (public domain) by
+`scripts/make_language_map.py`; run it again after adding a place. Crimea is
+drawn as Ukraine, unlike in Natural Earth's own files.
 
 ### Sections of the other languages
 
@@ -1172,8 +1270,8 @@ free tier the service may use what is sent.
 
 **Own AI keys** (`/account/ai-keys`, `flaskblog/ai_keys/`, table
 `user_ai_key`). Everything that asks an AI model for a visitor uses a key of
-their own, never one of the site: photos of notes and passages selected
-while reading (see “Text page”). The key is one of Google Gemini,
+their own, never one of the site: photos of notes, passages selected
+while reading (see “Text page”) and the [AI assistant](#ai-assistant). The key is one of Google Gemini,
 OpenRouter, Groq, Mistral (all with free tiers), OpenAI or Anthropic, with
 the model of one's choice (the default of each reads images). A key is tried with a tiny request before it is kept (a
 refused key or an unknown model is not kept; at most 10 tries an hour a
@@ -1401,6 +1499,7 @@ DATABASE_PUBLIC_URL=postgresql://user:password@localhost/learn_catalan
 EMAIL_USER=your-smtp-user
 EMAIL_PASS=your-smtp-password
 MAIL_SERVER=smtp.gmail.com     # the mailbox's SMTP server (default smtp-mail.outlook.com), MAIL_PORT=587
+                               # (Render's free plan lets no mail out: see "Email confirmation")
 MAIL_SENDER=                   # the From address, if not the mailbox itself
 EMAIL_CONFIRMATION=True        # new accounts open after the link in a letter (default: on when EMAIL_USER is set)
 LEGAL_NAME=                    # who runs the site, for the privacy policy (empty: "the Learn Catalan team")
@@ -1419,7 +1518,9 @@ READING=True                 # set to False to take away the /reading section (i
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
 TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
+TEACHERS=True                # set to False to take away /teachers (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
+ASSISTANT=True               # set to False to take away the AI assistant, /assistant (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
 APERTIUM_WORDS=True          # set to False to hide the words added from Apertium
@@ -1476,7 +1577,7 @@ States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
 **Beta parts.** The translator, the /text page, the C1/C2 course, the
-tongue twisters and the sections of the other languages are still being tried out: without their
+tongue twisters, the AI assistant, the teachers and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1485,7 +1586,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `TEACHERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a
@@ -1529,6 +1630,26 @@ To reset the database:
 flask db downgrade base
 flask db upgrade
 ```
+
+## News
+
+`/updates` («Новини» in the menu) is a feed of what changed on the site,
+newest first. Visitors see the important news; the editors see every change
+since the first commit of July 2024, and «Те, що бачать відвідувачі»
+(`?view=news`) shows them the visitors' feed. The code is in
+`flaskblog/updates/`:
+
+- `data/news.json`: the important news, a title and a sentence in all six
+  interface languages. `path` is the page it opens; `feature` (a key of
+  `flaskblog/features.py`) hides the news while that part is switched off,
+  so the main site does not announce what only the test site has.
+- `data/log.tsv`: every change, one line in Ukrainian: date, commit, text,
+  separated by tabs. New lines go at the end with the commit left empty (a
+  commit cannot name itself). Only the editors see it.
+- A commit without a line of its own still reaches the editors: the site
+  reads its git history and shows the commit's subject. A server without git
+  or without the history shows only the two files.
+- News posted in the admin panel (`Update`) is shown to everyone.
 
 ## Audiobooks
 
@@ -1831,6 +1952,11 @@ logging in (`email_confirmed_at` 1970-01-01, `models.EMAIL_ACCEPTED`); a
 password reset link and Google confirm the address too. Without a mailbox
 the site cannot send any letter, the password reset included: a failed
 letter is said on the page, not an error.
+
+Render's free plan blocks the mail ports (25, 465, 587): there leave
+`EMAIL_USER` unset or set `EMAIL_CONFIRMATION=False`, or nobody can open a new
+account. A mail server that does not answer is given up after `MAIL_TIMEOUT`
+seconds (`flaskblog/mailer.py`).
 
 **Log in with Google** (`flaskblog/users/google_login.py`, `POST
 /login/google`). Google's own Sign-In button (Google Identity Services,
@@ -2255,6 +2381,7 @@ them. Third-party material:
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
 | The editor of "My notes" (`static/vendor/jodit-4.22.3/`) | [Jodit](https://github.com/xdan/jodit) 4.22.3 | MIT | Unchanged, with its licence next to it |
 | Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
+| Outlines of the admin panel's language map (`static/language-map.json`) | [Natural Earth](https://www.naturalearthdata.com), simplified by `scripts/make_language_map.py`; Crimea drawn as Ukraine | Public domain | Nothing; credited as a courtesy |
 | Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |
 

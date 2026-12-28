@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{#- A tutor on the visitor's own AI key (flaskblog/assistant). -#}
+{% block meta_description %}{{ _('ШІ-помічник для вивчення мови: пояснить правило, перевірить текст, поговорить і дасть вправи. Працює на вашому власному ключі ШІ.') }}{% endblock %}
+{% block content %}
+<div class="assistant">
+  <div class="page-head">
+    <div>
+      <h1 class="mb-1">{{ _('ШІ-помічник') }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
+      <p class="text-muted mb-0">{{ _('Пояснить правило, перевірить текст, поговорить з вами і дасть вправи.') }}
+        {{ _('Мова, яку ви вивчаєте') }}: <strong lang="{{ site.code }}">{{ site.native }}</strong>.</p>
+    </div>
+  </div>
+
+  {% include "partials/assistant_chat.html" %}
+</div>
+{% endblock content %}

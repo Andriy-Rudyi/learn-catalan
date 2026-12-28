@@ -2087,6 +2087,11 @@ button.course-chip:hover {
   vertical-align: middle;
 }
 
+.suggest-box > summary {
+  color: var(--muted-text);
+  cursor: pointer;
+}
+
 .lc-field {
   margin-bottom: 1rem;
 }
@@ -4245,4 +4250,299 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   padding: .3rem 0 .3rem .6em;
   border-bottom: 1px solid var(--sheet-line);
   font: 2rem/1.7 var(--hand), cursive;
+}
+
+/* ---------- The assistant (/assistant) ---------- */
+.assistant-bar,
+.assistant-starters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.assistant-bar .form-select { width: auto; max-width: 100%; }
+.assistant-starters .btn { text-align: start; }
+
+.assistant-message {
+  width: fit-content;
+  max-width: 90%;
+  margin-bottom: .75rem;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+}
+
+.assistant-mine { margin-left: auto; background: var(--menu-hover); }
+.assistant-name { color: var(--muted-text); font-size: .8rem; }
+.assistant-plain { white-space: pre-wrap; }
+.assistant-message p,
+.assistant-message ul,
+.assistant-message ol { margin-bottom: .5rem; }
+.assistant-message div > :last-child { margin-bottom: 0; }
+
+/* The same chat over any page: a button in the corner and a panel. */
+.assistant-open {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1025;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(15, 30, 50, .25);
+}
+
+.assistant-open[hidden],
+.assistant-panel[hidden] { display: none; }
+.assistant-open span { margin-left: .5rem; }
+.assistant-open ~ .popups { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+.assistant-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1028;
+  display: flex;
+  flex-direction: column;
+  width: 25rem;
+  max-width: calc(100vw - 2rem);
+  height: 38rem;
+  max-height: calc(100vh - 6rem);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(15, 30, 50, .3);
+  overflow: hidden;
+}
+
+.assistant-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.assistant-panel-body {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: .75rem 1rem;
+}
+
+.lc-page ~ .assistant-panel .content-section {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.assistant-panel .assistant-chat { display: flex; flex-direction: column; }
+.assistant-panel .assistant-bar { margin-bottom: .6rem; }
+.assistant-panel .assistant-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-bottom: .6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 575.98px) {
+  .assistant-open span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .assistant-open { padding: .75rem; }
+
+  .assistant-panel {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: 80vh;
+    height: 80dvh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media print {
+  .assistant-open,
+  .assistant-panel { display: none; }
+}
+
+/* ---------- Teachers (/teachers) ---------- */
+.teacher-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: .75rem;
+  align-items: end;
+}
+
+.teacher-filter .form-label { margin-bottom: .2rem; }
+
+.teacher-card {
+  display: flex;
+  align-items: flex-start;
+}
+
+.teacher-card .lc-avatar { margin-right: 1rem; }
+
+.teacher-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.teacher-card-side {
+  flex: 0 0 auto;
+  margin-left: 1rem;
+  text-align: right;
+}
+
+.lc-main .teacher-name {
+  margin: 0 0 .25rem;
+  font-size: 1.25rem;
+}
+
+.teacher-price strong { font-size: 1.35rem; }
+
+.teacher-kind {
+  font-size: .72rem;
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--surface-muted);
+  color: var(--muted-text);
+}
+
+.teacher-kind-professional {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.teacher-facts {
+  margin: .4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .92rem;
+}
+
+/* What people wrote, with their own line breaks. */
+.teacher-prose {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.teacher-legend { font-size: 1rem; }
+
+.teacher-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.teacher-state-new { background: var(--surface-muted); color: var(--muted-text); }
+.teacher-state-accepted { background: #1b7f48; color: #fff; }
+.teacher-state-declined { background: #6c757d; color: #fff; }
+
+@media (max-width: 575.98px) {
+  .teacher-card { flex-wrap: wrap; }
+  .teacher-card .lc-avatar { --size: 56px !important; }
+  .teacher-card-main { flex-basis: calc(100% - 80px); flex-grow: 0; }
+  .teacher-card-side { width: 100%; margin: .75rem 0 0; text-align: left; }
+}
+
+/* ---------- News (/updates): a feed of messages, a date above each day ---------- */
+
+.news {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.news-head {
+  margin-bottom: 1rem;
+}
+
+.news-views a {
+  display: inline-block;
+  margin: 0 .75rem .25rem 0;
+  padding: .25rem 0;
+  color: var(--muted-text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.news-views a.active {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-text);
+}
+
+.lc-main .news .news-date {
+  position: sticky;
+  top: calc(var(--header-height, 56px) + .5rem);
+  z-index: 1;
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 1.25rem auto .75rem;
+  padding: .15rem .75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted-text);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+.news-item {
+  margin-bottom: .5rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.news-item p {
+  margin: 0;
+}
+
+.news-item-minor {
+  padding: .4rem 1rem;
+  font-size: .875rem;
+}
+
+.news-title {
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.news-open {
+  display: inline-block;
+  margin-top: .35rem;
+}
+
+.news-pages {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.news-pages span {
+  margin: 0 .75rem;
+  color: var(--muted-text);
 }

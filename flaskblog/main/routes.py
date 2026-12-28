@@ -1,8 +1,10 @@
 from flask import (Blueprint, abort, jsonify, render_template,
                    request)
 from flask_login import current_user
+from flask_sqlalchemy.pagination import Pagination
 
 from flaskblog import db, features
+from flaskblog import updates as news
 from flaskblog.i18n import gettext as _
 from flaskblog.conjugation import get_service
 from flaskblog.conjugation.labels import (
@@ -15,8 +17,8 @@ from flaskblog.main import faq as faq_content
 from flaskblog.main import privacy as privacy_content
 from flaskblog.main import terms as terms_content
 from flaskblog.phonetics.service import load_lessons
-from flaskblog.models import (Announcement, GrammarUnit, Post, Update, UserWord,
-                              Word)
+from flaskblog.models import (Announcement, GrammarUnit, Post, UserWord, Word)
+from flaskblog.permissions import is_admin
 from flaskblog.vocabulary import varieties
 from flaskblog.vocabulary.constants import part_of_speech_label
 from flaskblog.vocabulary.forms import ActionForm
@@ -84,10 +86,30 @@ def announcements():
     )
 
 
+class _FeedPage(Pagination):
+    """One page of a list that is already in memory."""
+
+    def __init__(self, entries, **kwargs):
+        super().__init__(entries=entries, **kwargs)
+
+    def _query_items(self):
+        return self._query_args['entries'][self._query_offset:self._query_offset + self.per_page]
+
+    def _query_count(self):
+        return len(self._query_args['entries'])
+
+
 @main.route("/updates")
 def updates():
-    updates = Update.query.order_by(Update.date_posted.desc())
-    return render_template('updates.html', updates=updates)
+    """The news feed: the important news, and for the editors every change
+    (``?view=news`` shows them what visitors see)."""
+    editor = is_admin()
+    everything = editor and request.args.get('view') != 'news'
+    entries = news.feed(everything)
+    page = request.args.get('page', 1, type=int)
+    pages = _FeedPage(entries, page=page, per_page=news.PER_PAGE)
+    return render_template('updates.html', title=_('Новини'), pages=pages,
+                           editor=editor, everything=everything)
 
 
 def _dictionary_entry(infinitive):

@@ -5,9 +5,9 @@ from flask import Flask, Response, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
-from flask_mail import Mail
 from flask_ckeditor import CKEditor
 from flaskblog.config import Config
+from flaskblog.mailer import SiteMail
 from flask_migrate import Migrate
 
 
@@ -21,7 +21,7 @@ login_manager.login_view = 'users.login'
 login_manager.login_message_category = 'info'
 login_manager.login_message = 'Увійдіть, щоб відкрити цю сторінку.'
 
-mail = Mail()
+mail = SiteMail()
 ckeditor = CKEditor()
 migrate = Migrate()
 
@@ -130,8 +130,11 @@ def create_app(config_class=Config):
     from flaskblog.audiobooks import audio_files
     from flaskblog.notes.routes import notes
     from flaskblog.ai_keys.routes import ai_keys
+    from flaskblog.assistant.routes import assistant
     from flaskblog.telegram import telegram
     from flaskblog.lesson_pdf import lesson_pdf
+    from flaskblog.suggestions.routes import suggestions
+    from flaskblog.teachers.routes import teachers
     app.register_blueprint(users)
     app.register_blueprint(posts)
     app.register_blueprint(main)
@@ -148,8 +151,11 @@ def create_app(config_class=Config):
     app.register_blueprint(audio_files)
     app.register_blueprint(notes)
     app.register_blueprint(ai_keys)
+    app.register_blueprint(assistant)
     app.register_blueprint(telegram)
     app.register_blueprint(lesson_pdf)
+    app.register_blueprint(suggestions)
+    app.register_blueprint(teachers)
 
     from flaskblog.conjugation.cli import conjugation_cli
     from flaskblog.grammar.cli import grammar_cli
