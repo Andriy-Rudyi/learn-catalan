@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 SECTIONS = ('en', 'es', 'fr', 'de', 'uk')
 PACK = 2000           # clips of a pack
 PER_SECOND = 5        # single requests
-THREADS = 12
+THREADS = 24
 TOGETHER = 100        # texts of a request
 CHARACTERS = 2500     # and their characters
 LONGEST = 600         # characters of a clip: longer texts are not words or examples
