@@ -28,6 +28,10 @@ on:
       - flaskblog/reader/data/works/**
       - flaskblog/langsites/data/*/works/**
   workflow_dispatch:
+    inputs:
+      budget:
+        description: Characters for the Azure voices (more than 480000 only on the paid tier)
+        default: '480000'
   # Monthly, for the Azure voices: the free tier's characters come back each month.
   schedule:
     - cron: '23 4 2 * *'
@@ -41,6 +45,10 @@ concurrency:
 
 env:
   RELEASE: audiobooks
+  # GitHub takes 1,000 files in a release: the Azure voices, three files a
+  # part, go to one of their own (those made before it are in the first one;
+  # where both have a part, the second one's is the newer).
+  AZURE_RELEASE: audiobooks-azure
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -52,6 +60,9 @@ jobs:
           gh release view "$RELEASE" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$RELEASE" -R "$GITHUB_REPOSITORY" --title "Audiobooks" --latest=false \
               --notes "Audio of the site's reading works, one MP3 per chapter or scene, read by the Piper speech synthesiser (scripts/make_audiobooks.py, listed in flaskblog/audiobooks.json). Voices: upc_ona (CC BY-SA 3.0 ES), tetiana (Apache 2.0), kristin (public domain), davefx (CC0), siwis (CC BY 4.0), thorsten (CC0). Texts: public domain (Jack London, Shakespeare) or translations made for the site."
+          gh release view "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --title "Audiobooks, Azure voices" --latest=false \
+              --notes "The site's reading works read by Microsoft Azure neural voices (scripts/azure_audiobooks.py)."
 
   speak:
     needs: release
@@ -192,21 +203,31 @@ jobs:
         run: |
           mkdir -p out
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*-azure-*.mp3.json" --dir out || true
+          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*-azure-*.mp3.json" --dir out --clobber || true
       - if: steps.ready.outputs.go == 'yes'
-        name: Read aloud with Azure
+        name: Read aloud with Azure and publish
+        env:
+          # A month of the free tier; a manual run may ask for more (S0).
+          BUDGET: ${{ inputs.budget || '480000' }}
         run: |
-          set +e
-          python scripts/azure_audiobooks.py --out out --budget 480000
-          code=$?
-          if [ "$code" = 3 ]; then echo "Quota or budget reached; the next monthly run goes on."; exit 0; fi
-          exit "$code"
-      - if: steps.ready.outputs.go == 'yes'
-        name: Publish the new parts
-        run: |
+          # A few parts at a time, published at once: whatever stops the
+          # reading (the month's characters, the credit), what is made is kept.
           shopt -s nullglob
-          for mp3 in out/*-azure-*.mp3; do
-            gh release upload "$RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
+          left=$BUDGET
+          while [ "$left" -gt 0 ]; do
+            code=0
+            python scripts/azure_audiobooks.py --out out --budget $(( left < 60000 ? left : 60000 )) || code=$?
+            left=$(( left - 60000 ))
+            made=(out/*-azure-*.mp3)
+            for mp3 in "${made[@]}"; do
+              gh release upload "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
+              rm "$mp3"
+            done
+            if [ "$code" = 0 ]; then echo "Every part is read."; exit 0; fi
+            if [ "$code" != 3 ]; then exit "$code"; fi
+            if [ ${#made[@]} -eq 0 ]; then break; fi
           done
+          echo "Quota or budget reached; the next monthly run goes on."
 
   # The MP3s again on GitHub Pages, which serves them as audio/mpeg (the
   # release serves downloads, which iPhones and older Android refuse to
@@ -276,6 +297,7 @@ jobs:
           pip install -q awscli
           mkdir -p audio
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3" --dir audio
+          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3" --dir audio --clobber || true
           # Only what changed (size or new); the content type lets every browser play it.
           aws s3 sync audio "s3://$R2_BUCKET/audio" --size-only --content-type audio/mpeg \
             --cache-control "public, max-age=86400" \
@@ -300,6 +322,7 @@ jobs:
           mkdir -p out
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3.json" --dir out
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.timing.json" --dir out || true
+          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.json" --dir out --clobber || true
           # From R2 when it is set up, else GitHub Pages, else the release.
           base=https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE}/
           if [ "${{ needs.pages.result }}" = success ] && [ -n "${{ needs.pages.outputs.url }}" ]; then
