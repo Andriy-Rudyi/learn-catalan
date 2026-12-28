@@ -3,7 +3,9 @@
 The 🔊 buttons use the device's own voice, and a device without a Catalan one
 stays silent. This script records what those buttons say (their ``data-say``):
 the words and examples of the Catalan dictionary and lessons, the examples and
-word tables of the language sections, then the sections' commonest words. The
+word tables of the language sections, then the sections' commonest words. With
+``--everything`` also the rare words, the exercises' sentences with their
+answers in place, and the Catalan texts by a man's voice (``ca2``). The
 voices are those of the audiobooks (scripts/azure_voices.json).
 
 A clip is named after its text (``name_of``), so a page can find the clip of
@@ -32,6 +34,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -45,6 +48,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
+SECOND = '2'          # "ca2": the second voice of "ca" (azure_voices.json), as if a language
 SECTIONS = ('en', 'es', 'fr', 'de', 'uk')
 PACK = 2000           # clips of a pack
 PER_SECOND = 5        # single requests
@@ -139,6 +143,51 @@ def headwords(lang, common):
     return [word for _rank, _row, word in sorted(chosen)]
 
 
+def filled(question, answer):
+    """The sentence of an exercise with its answer in the gaps, or None when
+    it does not come out clean (several answers, a remark, an instruction)."""
+    sentence = re.sub(r'\([^)]*\)', ' ', question).split('→')[-1]
+    gaps = len(re.findall('_{3,}', sentence))
+    if re.search(r'[()\[\]=→]', answer):
+        return None
+    if gaps:
+        parts = [answer] if gaps == 1 else re.split(r'\s*[,/;]\s*', answer)
+        if len(parts) != gaps or gaps == 1 and '/' in answer:
+            return None
+        parts = iter(parts)
+        sentence = re.sub('_{3,}', lambda _gap: next(parts), sentence)
+    else:
+        sentence = answer
+    sentence = re.sub(r'\s+([.,;:])', r'\1', ' '.join(sentence.split()))
+    if '/' in sentence or len(sentence.split()) < 3 or re.search('[\u0400-\u04ff]', sentence):
+        return None
+    if not gaps and sentence[-1] not in '.?!':
+        return None
+    return sentence
+
+
+def _exercises(node):
+    if isinstance(node, list):
+        for item in node:
+            yield from _exercises(item)
+    elif isinstance(node, dict):
+        for item in node.get('items') or ():
+            if isinstance(item, dict) and isinstance(item.get('q'), str) and isinstance(item.get('a'), str):
+                yield item
+        for value in node.values():
+            yield from _exercises(value)
+
+
+def answers(lang):
+    """The sentences of the exercises, as they should be."""
+    if lang == 'ca':
+        found = [_json('grammar', 'data', os.path.basename(path)) for path in
+                    sorted(glob.glob(os.path.join(ROOT, 'flaskblog', 'grammar', 'data', 'units_*.json')))]
+    else:
+        found = _json('langsites', 'data', lang, 'content.json')
+    yield from (filled(item['q'], item['a']) for item in _exercises(found))
+
+
 def queue(words_csv=None, everything=False):
     """[(lang, text)] in the order to say them, each once."""
     found, seen = [], set()
@@ -159,6 +208,9 @@ def queue(words_csv=None, everything=False):
     if everything:
         for lang in SECTIONS:
             add(lang, headwords(lang, False))
+        for lang in ('ca', 'en', 'es', 'fr', 'de'):  # the Ukrainian ones are single letters
+            add(lang, answers(lang))
+        add('ca' + SECOND, catalan(words_csv))
     return found
 
 
@@ -240,7 +292,9 @@ class Azure(object):
         self.own = threading.local()  # a synthesizer a thread
         self.alone = 0
         with io.open(os.path.join(ROOT, 'scripts', 'azure_voices.json'), encoding='utf-8') as handle:
-            self.voices = {lang: voice['voice'] for lang, voice in json.load(handle)['voices'].items()}
+            settings = json.load(handle)
+            self.voices = {lang: voice['voice'] for lang, voice in settings['voices'].items()}
+            self.voices.update((lang + SECOND, voice['voice']) for lang, voice in settings['second'].items())
         self.url = 'https://{}.tts.speech.microsoft.com/cognitiveservices/v1'.format(os.environ['AZURE_SPEECH_REGION'])
         self.headers = {'Ocp-Apim-Subscription-Key': os.environ['AZURE_SPEECH_KEY'],
                         'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': FORMAT,

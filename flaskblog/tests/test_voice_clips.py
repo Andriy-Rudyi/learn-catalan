@@ -61,6 +61,22 @@ class VoiceClipsTests(unittest.TestCase):
         self.assertIsNone(self.clips.cuts(places, texts, said[:-1])[-1])
         self.assertEqual([100, 100, 5], [len(group) for group in self.clips.together(['a'] * 205)])
 
+    def test_the_answers_in_their_sentences(self):
+        filled = self.clips.filled
+        self.assertEqual('Si no fueras tan lento, ayer habríamos llegado a tiempo.', filled(
+            'Si no fueras tan lento, ayer ___ a tiempo. (llegaríamos / habríamos llegado)', 'habríamos llegado'))
+        self.assertEqual('Have you ever touched a snake?', filled('___ you ever ___ a snake? (touch)', 'Have, touched'))
+        self.assertEqual("J'y tiens beaucoup.", filled("J'___ tiens beaucoup.", 'y'))
+        self.assertEqual('Era de noche.', filled('Es de noche. → ___ de noche.', 'Era'))
+        for question, answer in (('M’adono ___ que és tard.', 'без прийменника'), ('Vull ___ pa.', 'el / un'),
+                                 ('casa (o)', '[u]: [ˈkazə]'), ('___ ella.', 'I'), ('Ell ___ i ___ aquí.', 'és')):
+            self.assertIsNone(filled(question, answer), question)
+
+    def test_the_second_voice_has_clips_of_its_own(self):
+        queue = self.clips.queue(everything=True)
+        self.assertIn(('ca2', 'casa'), queue)
+        self.assertNotEqual(self.clips.name_of('ca', 'casa'), self.clips.name_of('ca2', 'casa'))
+
     def test_ukrainian_stress_marks_are_not_sent(self):
         self.assertEqual('вода', self.clips.aloud('uk', 'вода\u0301'))
         self.assertEqual('café', self.clips.aloud('fr', 'cafe\u0301'))
