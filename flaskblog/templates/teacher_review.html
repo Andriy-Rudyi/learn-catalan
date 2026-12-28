@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% from "partials/avatar.html" import avatar %}
+{% from "partials/teachers.html" import facts, kind_badge, prices, prose, video with context %}
+{% macro decision(teacher) %}
+<form method="POST" action="{{ url_for('teachers.review') }}">
+  {{ form.hidden_tag() }}
+  <input type="hidden" name="id" value="{{ teacher.id }}">
+  <input type="hidden" name="seen" value="{{ teacher.date_updated.isoformat() }}">
+  <label class="form-label small" for="note-{{ teacher.id }}">{{ _('Що виправити (побачить викладач)') }}</label>
+  <textarea class="form-control form-control-sm mb-2" id="note-{{ teacher.id }}" name="note" rows="2" maxlength="500"></textarea>
+  {% if not teacher.approved %}<button class="btn btn-outline-info btn-sm" name="action" value="approved">{{ _('Опублікувати') }}</button>{% endif %}
+  <button class="btn btn-outline-danger btn-sm" name="action" value="rejected">{{ _('Зняти з каталогу') if teacher.approved else _('Повернути') }}</button>
+</form>
+{% endmacro %}
+{% block content %}
+<h1>{{ _('Перевірка анкет') }}</h1>
+{% for teacher in pending %}
+<article class="content-section">
+  <div class="teacher-card">
+    {{ avatar(teacher.user, 88) }}
+    <div class="teacher-card-main">
+      <h2 class="teacher-name">{{ teacher.name }} {{ kind_badge(teacher) }}</h2>
+      <p class="mb-1">{{ teacher.headline }}</p>
+      {{ facts(teacher) }}
+    </div>
+    <div class="teacher-card-side">{{ prices(teacher) }}</div>
+  </div>
+  {{ video(teacher) }}
+  {{ prose(teacher.about) }}
+  {% if teacher.experience %}<h3 class="h6 mt-3">{{ _('Освіта, сертифікати, досвід') }}</h3>{{ prose(teacher.experience) }}{% endif %}
+  {% if teacher.availability %}<h3 class="h6 mt-3">{{ _('Коли вільно') }}</h3>{{ prose(teacher.availability) }}{% endif %}
+  <hr>
+  {{ decision(teacher) }}
+</article>
+{% else %}
+<p class="text-muted">{{ _('Нових анкет немає.') }}</p>
+{% endfor %}
+{% if approved %}
+<h2 class="h4 mt-4">{{ _('Опубліковані') }}</h2>
+{% for teacher in approved %}
+<details class="content-section">
+  <summary><a href="{{ url_for('teachers.profile', number=teacher.id) }}">{{ teacher.name }}</a></summary>
+  <div class="mt-2">{{ decision(teacher) }}</div>
+</details>
+{% endfor %}
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='lesson-video.js') }}"></script>{% endblock %}

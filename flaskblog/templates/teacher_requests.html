@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% from "partials/teachers.html" import prose with context %}
+{% macro state(lesson) %}
+{% set names = {'new': _('чекає відповіді'), 'accepted': _('прийнято'), 'declined': _('відмовлено')} %}
+<span class="badge teacher-state-{{ lesson.status }}">{{ names[lesson.status] }}</span>
+{% endmacro %}
+{% macro about(lesson) %}
+<p class="small text-muted mb-1">{{ lesson.date_created.strftime('%d.%m.%Y') }} · {{ languages[lesson.lang] }}{% if lesson.trial %} · {{ _('Пробний урок') }}{% endif %}</p>
+{{ prose(lesson.message) }}
+{% endmacro %}
+{% block content %}
+<h1>{{ _('Запити на уроки') }}</h1>
+{% if profile %}
+<h2 class="h4 mt-3">{{ _('Мені як викладачу') }}</h2>
+{% for lesson in received %}
+<article class="content-section">
+  <h3 class="h6">{{ lesson.student.username }} {{ state(lesson) }}</h3>
+  {{ about(lesson) }}
+  <p class="mt-2 mb-2"><span class="text-muted">{{ _('Контакт') }}:</span> {{ lesson.contact }}</p>
+  {% if lesson.status == 'new' %}
+  <form method="POST" action="{{ url_for('teachers.answer', number=lesson.id) }}">
+    {{ form.csrf_token if form.csrf_token }}
+    <label class="form-label" for="reply-{{ lesson.id }}">{{ form.reply.label.text }}</label>
+    <textarea class="form-control mb-2" id="reply-{{ lesson.id }}" name="reply" rows="3" maxlength="1500"
+              placeholder="{{ _('Як і коли ви зв’яжетеся') }}"></textarea>
+    <button class="btn btn-outline-info btn-sm" name="action" value="accepted">{{ _('Погодитися') }}</button>
+    <button class="btn btn-outline-secondary btn-sm" name="action" value="declined">{{ _('Відмовити') }}</button>
+  </form>
+  {% elif lesson.reply %}
+  <p class="text-muted mb-0">{{ _('Ваша відповідь') }}:</p>{{ prose(lesson.reply) }}
+  {% endif %}
+</article>
+{% else %}
+<p class="text-muted">{{ _('Запитів поки немає.') }}</p>
+{% endfor %}
+<h2 class="h4 mt-4">{{ _('Мої запити до викладачів') }}</h2>
+{% endif %}
+{% for lesson in sent %}
+<article class="content-section">
+  <h3 class="h6">{% if lesson.teacher.approved %}<a href="{{ url_for('teachers.profile', number=lesson.teacher.id) }}">{{ lesson.teacher.name }}</a>{% else %}{{ lesson.teacher.name }}{% endif %} {{ state(lesson) }}</h3>
+  {{ about(lesson) }}
+  {% if lesson.reply %}<p class="text-muted mt-2 mb-0">{{ _('Відповідь викладача') }}:</p>{{ prose(lesson.reply) }}{% endif %}
+  <form class="mt-2" method="POST" action="{{ url_for('teachers.answer', number=lesson.id) }}">
+    {{ form.csrf_token if form.csrf_token }}
+    <button class="btn btn-link btn-sm p-0" name="action" value="cancel">{{ _('Видалити запит') }}</button>
+  </form>
+</article>
+{% else %}
+<p class="text-muted">{{ _('Ви ще не надсилали запитів.') }} <a href="{{ url_for('teachers.index') }}">{{ _('Знайти викладача') }}</a></p>
+{% endfor %}
+{% endblock %}

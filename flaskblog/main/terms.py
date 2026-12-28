@@ -1,6 +1,7 @@
 """The terms of use at /terms, in every interface language.
 
-They must stay true to the site: free, no payments; accounts from 14 (as
+They must stay true to the site: free, no payments (teachers and learners
+agree on theirs between themselves, flaskblog/teachers); accounts from 14 (as
 the privacy policy); the open API and its limit (API_RATE_LIMIT, the
 developers page); data from open sources keeps its licence (README, "Data
 sources and licences"), so only the site's own material is "all rights
@@ -11,7 +12,7 @@ code, and the date: UPDATED. Placeholders as in privacy.values().
 
 from flaskblog.main import privacy
 
-UPDATED = '2026-12-27'
+UPDATED = '2026-12-28'
 
 UK = [
     ('about', 'Про сайт',
@@ -48,6 +49,12 @@ UK = [
      'дозволяєте проєкту безкоштовно, безстроково й без обмежень за територією використовувати, редагувати '
      'й публікувати їх як частину сайту та його матеріалів. Після видалення акаунта вони лишаються на сайті '
      'без вашого імені.</p>'),
+    ('teachers', 'Викладачі й учні',
+     '<p>Сайт лише знайомить викладачів з учнями. Викладати можна з 18 років, а в анкеті треба писати '
+     'правду. Редактори читають анкети перед публікацією, але не перевіряють документів і можуть зняти '
+     'анкету. Про час, ціну, оплату й скасування уроку викладач і учень домовляються між собою: сайт не є '
+     'стороною цієї домовленості, не приймає оплати й не бере комісії. Податки зі свого заробітку викладач'
+     ' сплачує сам. Учень до 18 років пише викладачу лише з відома батьків.</p>'),
     ('api', 'API для розробників',
      '<p>Відкрите API можна використовувати в межах лімітів, описаних на сторінці '
      '<a href="{developers}">API для розробників</a>, і з указанням джерела. Ми можемо змінити ліміти або '
@@ -101,6 +108,13 @@ EN = [
      'words, translations or comments you confirm that you have the right to them, and you allow the project '
      'to use, edit and publish them as part of the site and its materials, free of charge, without time limit '
      'and worldwide. After your account is deleted they stay on the site without your name.</p>'),
+    ('teachers', 'Teachers and students',
+     '<p>The site only introduces teachers and students to each other. Teachers must be at least 18 and '
+     'tell the truth on their page. Editors read the pages before publishing them but do not check '
+     'documents, and may take a page down. The time, price, payment and cancellation of a lesson are '
+     'agreed between the teacher and the student: the site is not a party to that agreement, takes no '
+     'payments and no commission. Teachers pay the taxes on what they earn. A student under 18 writes to a'
+     ' teacher only with their parents’ knowledge.</p>'),
     ('api', 'The developer API',
      '<p>The open API may be used within the limits described on the <a href="{developers}">developer '
      'API</a> page, crediting the source. We may change the limits or close access to anyone who abuses '
@@ -155,6 +169,13 @@ ES = [
      'de palabras, traducciones o comentarios confirmas que tienes derecho sobre ellos y permites al proyecto '
      'usarlos, editarlos y publicarlos como parte del sitio y sus materiales, de forma gratuita, sin límite de '
      'tiempo y en todo el mundo. Si eliminas tu cuenta, se quedan en el sitio sin tu nombre.</p>'),
+    ('teachers', 'Profesores y alumnos',
+     '<p>El sitio solo pone en contacto a profesores y alumnos. Los profesores deben tener al menos 18 '
+     'años y decir la verdad en su ficha. Los editores leen las fichas antes de publicarlas, pero no '
+     'comprueban documentos, y pueden retirarlas. El horario, el precio, el pago y la cancelación de una '
+     'clase los acuerdan el profesor y el alumno: el sitio no es parte de ese acuerdo, no gestiona pagos '
+     'ni cobra comisión. Cada profesor paga los impuestos de lo que gana. Un alumno menor de 18 años '
+     'escribe a un profesor solo si sus padres lo saben.</p>'),
     ('api', 'La API para desarrolladores',
      '<p>La API abierta puede usarse dentro de los límites descritos en la página de la '
      '<a href="{developers}">API para desarrolladores</a>, citando la fuente. Podemos cambiar los límites o '
@@ -212,6 +233,14 @@ FR = [
      'avoir le droit et autorisez le projet à les utiliser, les modifier et les publier dans le cadre du site '
      'et de ses contenus, gratuitement, sans limite de durée et dans le monde entier. Après la suppression de '
      'votre compte, ils restent sur le site sans votre nom.</p>'),
+    ('teachers', 'Professeurs et élèves',
+     '<p>Le site met seulement en relation professeurs et élèves. Les professeurs doivent avoir au moins '
+     '18 ans et dire la vérité dans leur fiche. Les éditeurs lisent les fiches avant de les publier mais '
+     'ne vérifient pas les documents, et peuvent les retirer. L’horaire, le prix, le paiement et '
+     'l’annulation d’un cours sont convenus entre le professeur et l’élève : le site n’est pas partie à '
+     'cet accord, n’encaisse aucun paiement et ne prend pas de commission. Chaque professeur paie les '
+     'impôts sur ses revenus. Un élève de moins de 18 ans n’écrit à un professeur que si ses parents le '
+     'savent.</p>'),
     ('api', 'L’API pour les développeurs',
      '<p>L’API ouverte peut être utilisée dans les limites décrites sur la page de l’'
      '<a href="{developers}">API pour les développeurs</a>, en citant la source. Nous pouvons modifier les '
@@ -269,6 +298,13 @@ CA = [
      'fer-los servir, editar-los i publicar-los com a part del lloc i dels seus materials, de manera '
      'gratuïta, sense límit de temps i a tot el món. Si elimines el compte, es queden al lloc sense el teu '
      'nom.</p>'),
+    ('teachers', 'Professors i alumnes',
+     '<p>El lloc només posa en contacte professors i alumnes. Els professors han de tenir almenys 18 anys '
+     'i dir la veritat a la fitxa. Els editors llegeixen les fitxes abans de publicar-les, però no '
+     'comproven documents, i poden retirar-les. L’horari, el preu, el pagament i la cancel·lació d’una '
+     'classe els acorden el professor i l’alumne: el lloc no és part d’aquest acord, no gestiona pagaments'
+     ' ni cobra comissió. Cada professor paga els impostos del que guanya. Un alumne menor de 18 anys '
+     'escriu a un professor només si els pares ho saben.</p>'),
     ('api', 'L’API per a desenvolupadors',
      '<p>L’API oberta es pot fer servir dins dels límits descrits a la pàgina de l’'
      '<a href="{developers}">API per a desenvolupadors</a>, citant la font. Podem canviar els límits o tancar '
@@ -325,6 +361,14 @@ DE = [
      'erlauben dem Projekt, sie als Teil der Website und ihrer Materialien kostenlos, zeitlich unbegrenzt und '
      'weltweit zu nutzen, zu bearbeiten und zu veröffentlichen. Nach der Löschung Ihres Kontos bleiben sie ohne '
      'Ihren Namen auf der Website.</p>'),
+    ('teachers', 'Lehrkräfte und Lernende',
+     '<p>Die Website bringt Lehrkräfte und Lernende nur in Kontakt. Lehrkräfte müssen mindestens 18 Jahre '
+     'alt sein und in ihrem Profil die Wahrheit angeben. Die Redaktion liest die Profile vor der '
+     'Veröffentlichung, prüft aber keine Dokumente, und kann Profile entfernen. Zeit, Preis, Bezahlung und'
+     ' Absage einer Stunde vereinbaren Lehrkraft und lernende Person untereinander: Die Website ist nicht '
+     'Partei dieser Vereinbarung, nimmt keine Zahlungen an und verlangt keine Provision. Ihre Einkünfte '
+     'versteuern Lehrkräfte selbst. Lernende unter 18 Jahren schreiben einer Lehrkraft nur mit Wissen '
+     'ihrer Eltern.</p>'),
     ('api', 'Die API für Entwickler',
      '<p>Die offene API darf innerhalb der Grenzen genutzt werden, die auf der Seite '
      '<a href="{developers}">API für Entwickler</a> beschrieben sind, mit Angabe der Quelle. Wir können die '

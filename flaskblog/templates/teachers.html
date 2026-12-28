@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% from "partials/avatar.html" import avatar %}
+{% from "partials/teachers.html" import euros, facts, kind_badge, prices with context %}
+{% block meta_description %}{{ _('Викладачі мов для занять онлайн: ціна, мови пояснення, пробний урок. Напишіть викладачу або станьте ним.') }}{% endblock %}
+{% macro choice(name, label, options) %}
+<div class="teacher-filter">
+  <label class="form-label small" for="f-{{ name }}">{{ label }}</label>
+  <select class="form-select form-select-sm" id="f-{{ name }}" name="{{ name }}">
+    <option value="">{{ _('Будь-які') }}</option>
+    {% for code, text in options %}<option value="{{ code }}"{% if chosen[name] == code %} selected{% endif %}>{{ text }}</option>{% endfor %}
+  </select>
+</div>
+{% endmacro %}
+{% block content %}
+<div class="teacher-head">
+  <h1>{{ _('Викладачі') }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
+  {% if current_user.is_authenticated and current_user.teacher_profile %}
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('teachers.me') }}">{{ _('Моя анкета') }}</a>
+  {% else %}
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('teachers.join') }}">{{ _('Стати викладачем') }}</a>
+  {% endif %}
+</div>
+<p class="text-muted">{{ _('Оберіть викладача й надішліть йому запит. Час і оплату ви узгоджуєте між собою.') }}</p>
+
+<form class="content-section teacher-filters" method="get" action="{{ url_for('teachers.index') }}">
+  {{ choice('language', _('Вивчаю'), languages) }}
+  {{ choice('speaks', _('Пояснення мовою'), speaks) }}
+  {{ choice('kind', _('Хто викладає'), kinds) }}
+  {{ choice('type', _('Уроки'), types) }}
+  <div class="teacher-filter">
+    <label class="form-label small" for="f-price">{{ _('Ціна до, €') }}</label>
+    <input class="form-control form-control-sm" id="f-price" name="price" type="number" min="0" inputmode="numeric" value="{{ chosen.price if chosen.price is defined else '' }}">
+  </div>
+  <div class="teacher-filter">
+    <label class="form-label small" for="f-sort">{{ _('Спершу') }}</label>
+    <select class="form-select form-select-sm" id="f-sort" name="sort">
+      <option value="new">{{ _('нові') }}</option>
+      <option value="cheap"{% if chosen.sort == 'cheap' %} selected{% endif %}>{{ _('дешевші') }}</option>
+    </select>
+  </div>
+  <div class="teacher-filter teacher-filter-go">
+    <button class="btn btn-outline-info btn-sm" type="submit">{{ _('Знайти') }}</button>
+    {% if chosen %}<a class="btn btn-link btn-sm" href="{{ url_for('teachers.index') }}">{{ _('Скинути') }}</a>{% endif %}
+  </div>
+</form>
+
+{% for teacher in found.items %}
+<article class="content-section teacher-card">
+  {{ avatar(teacher.user, 88) }}
+  <div class="teacher-card-main">
+    <h2 class="teacher-name"><a href="{{ url_for('teachers.profile', number=teacher.id) }}">{{ teacher.name }}</a> {{ kind_badge(teacher) }}</h2>
+    <p class="mb-1">{{ teacher.headline }}</p>
+    {{ facts(teacher) }}
+  </div>
+  <div class="teacher-card-side">
+    {{ prices(teacher) }}
+    {% if teacher.accepting %}
+    <a class="btn btn-outline-info btn-sm mt-2" href="{{ url_for('teachers.profile', number=teacher.id) }}">{{ _('Докладніше') }}</a>
+    {% else %}
+    <p class="small text-muted mb-0 mt-2">{{ _('Зараз не бере нових учнів') }}</p>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<div class="empty-state">
+  <p>{{ _('За цими умовами викладачів немає.') if chosen else _('Викладачів поки немає. Станьте першим!') }}</p>
+  <a class="btn btn-outline-info" href="{{ url_for('teachers.index') if chosen else url_for('teachers.join') }}">{{ _('Показати всіх') if chosen else _('Стати викладачем') }}</a>
+</div>
+{% endfor %}
+
+{% if found.pages > 1 %}
+<nav class="d-flex justify-content-between mt-3">
+  <span>{% if found.has_prev %}<a href="{{ url_for('teachers.index', page=found.prev_num, **chosen) }}">← {{ _('Назад') }}</a>{% endif %}</span>
+  <span class="small text-muted">{{ found.page }} / {{ found.pages }}</span>
+  <span>{% if found.has_next %}<a href="{{ url_for('teachers.index', page=found.next_num, **chosen) }}">{{ _('Далі') }} →</a>{% endif %}</span>
+</nav>
+{% endif %}
+{% endblock %}

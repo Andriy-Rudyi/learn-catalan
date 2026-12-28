@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% from "partials/forms.html" import field with context %}
+{% from "partials/avatar.html" import avatar %}
+{% macro errors(f) %}{% for error in f.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}{% endmacro %}
+{% macro options(f, hint=None) %}
+<fieldset class="lc-field">
+  <legend class="form-label teacher-legend">{{ f.label.text }}</legend>
+  <div class="teacher-options">
+    {% for option in f %}
+    <div class="form-check">{{ option(class="form-check-input") }} {{ option.label(class="form-check-label") }}</div>
+    {% endfor %}
+  </div>
+  {{ errors(f) }}
+  {% if hint %}<div class="form-text">{{ hint }}</div>{% endif %}
+</fieldset>
+{% endmacro %}
+{% block content %}
+<h1>{{ _('Анкета викладача') }}</h1>
+{% if profile %}
+  {% if profile.status == 'approved' %}
+  <div class="alert alert-success">{{ _('Анкету опубліковано.') }} <a href="{{ url_for('teachers.profile', number=profile.id) }}">{{ _('Подивитися, як її бачать учні') }}</a></div>
+  {% elif profile.status == 'rejected' %}
+  <div class="alert alert-danger">{{ _('Анкету треба виправити:') }}<div class="teacher-prose">{{ profile.review_note }}</div></div>
+  {% else %}
+  <div class="alert alert-info">{{ _('Анкета чекає перевірки. Поки що її бачите лише ви.') }} <a href="{{ url_for('teachers.profile', number=profile.id) }}">{{ _('Переглянути') }}</a></div>
+  {% endif %}
+  <p><a href="{{ url_for('teachers.requests_page') }}">{{ _('Запити на уроки') }}</a>{% set new = waiting_requests(current_user) %}{% if new %} <span class="badge text-bg-primary">{{ new }}</span>{% endif %}</p>
+{% endif %}
+<section class="content-section">
+  <form method="POST" novalidate enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ errors(form.csrf_token) if form.csrf_token else '' }}
+    {{ field(form.name, autocomplete="name", maxlength=60) }}
+    <div class="lc-field">
+      {{ form.picture.label(class="form-label") }}
+      <div class="d-flex align-items-center">
+        <span class="me-3">{{ avatar(current_user, 56) }}</span>
+        {{ form.picture(class="form-control", accept=".jpg,.jpeg,.png") }}
+      </div>
+      {{ errors(form.picture) }}
+      <div class="form-text">{{ _('JPG або PNG. Це фото буде і в акаунті.') }}</div>
+    </div>
+    {{ options(form.kind, _('Професійний викладач має освіту або сертифікат, репетитор вільно володіє мовою.')) }}
+    {{ options(form.teaches) }}
+    {{ options(form.speaks) }}
+    {{ options(form.lesson_types) }}
+    {{ field(form.headline, maxlength=120, hint=_('Наприклад: «Вчу говорити з першого уроку».')) }}
+    {{ field(form.about, rows=7, maxlength=3000, hint=_('Від 100 символів. Хто ви, як проходять уроки, кому вони підійдуть. Контакти тут не пишіть: анкету бачать усі.')) }}
+    {{ field(form.experience, rows=4, maxlength=2000) }}
+    {{ field(form.availability, maxlength=200, hint=_('Дні, години й часовий пояс. Наприклад: будні після 17:00, час Мадрида.')) }}
+    <div class="row g-3">
+      <div class="col-sm-6">{{ field(form.price, type="number", min=0, inputmode="numeric") }}</div>
+      <div class="col-sm-6">{{ field(form.trial_price, type="number", min=0, inputmode="numeric", hint=_('0 означає «безкоштовно»; порожнє поле — без пробного уроку.')) }}</div>
+    </div>
+    {{ field(form.video, inputmode="url", placeholder="https://youtu.be/…", hint=_('Необов’язково: одна-дві хвилини про себе.')) }}
+    <div class="form-check mb-2">{{ form.accepting(class="form-check-input") }} {{ form.accepting.label(class="form-check-label") }}</div>
+    <div class="form-check mb-3">{{ form.agree(class="form-check-input") }} {{ form.agree.label(class="form-check-label") }}{{ errors(form.agree) }}</div>
+    {% if profile and profile.status == 'approved' %}
+    <button class="btn btn-outline-info" type="submit">{{ _('Зберегти') }}</button>
+    <p class="form-text mb-0">{{ _('Якщо змінити тексти, фото чи відео, анкета знову піде на перевірку й на цей час зникне з каталогу. Ціну, мови й набір учнів можна міняти вільно.') }}</p>
+    {% else %}
+    {{ form.submit(class="btn btn-outline-info") }}
+    {% endif %}
+  </form>
+</section>
+{% if profile %}
+<section class="content-section">
+  <h2 class="settings-title">{{ _('Видалити анкету викладача') }}</h2>
+  <p class="mb-2">{{ _('Анкета й усі запити до вас зникнуть, акаунт залишиться. Скасувати це не можна.') }}</p>
+  <form method="POST" action="{{ url_for('teachers.delete') }}" onsubmit="return confirm(this.dataset.ask)" data-ask="{{ _('Видалити анкету викладача') }}?">
+    {{ action_form.hidden_tag() }}
+    <button class="btn btn-outline-danger btn-sm" type="submit">{{ _('Видалити') }}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

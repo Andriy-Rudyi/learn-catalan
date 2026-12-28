@@ -1,7 +1,7 @@
 """site_suggestion: books, videos and lessons people propose
 
 Revision ID: c2f8a5d1e937
-Revises: 7b1d4e8c2f60
+Revises: d8f3b6c1e274
 Create Date: 2026-12-28 13:40:00.000000
 
 """
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision = 'c2f8a5d1e937'
-down_revision = '7b1d4e8c2f60'
+down_revision = 'd8f3b6c1e274'
 branch_labels = None
 depends_on = None
 

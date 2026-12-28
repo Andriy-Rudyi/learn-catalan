@@ -162,6 +162,7 @@ learn-catalan/
 │   │   └── data/words.csv, data/translations/<lang>.csv
 │   ├── translate/         # Translation platform /translate, flask translations ...
 │   ├── suggestions/       # /suggest and the editors' list /suggestions
+│   ├── teachers/          # Teachers' pages, their review, lesson requests
 │   ├── reader/            # Text page /text: word forms and synonyms (data/ has its own licences)
 │   ├── api/               # Open API /api/v1 and the /developers page
 │   ├── languages.py       # Languages the dictionary is translated into
@@ -893,6 +894,33 @@ Each language section has its own at `/<section>/tongue-twisters`
 under the same switch. They link to the section's phonetics lessons by the
 lesson's `sound` (or `slug`) in `content.json`; a sound no lesson explains yet has no link.
 
+## Teachers
+
+`/teachers` (`flaskblog/teachers`, switch `teachers`, setting `TEACHERS`;
+beta: on by default only on the test site). People who teach sign up,
+learners find them and ask for a lesson.
+
+- **Signing up** (`/teachers/join`, then `/teachers/me`): an ordinary account
+  plus a teacher's page: professional teacher or tutor, languages taught and
+  spoken, kinds of lessons, price for 60 minutes and for a trial lesson (0 is
+  free), free hours, a YouTube video. The visitor comes back to the form after
+  registering, the confirmation letter and logging in (`?next=`).
+- **Review** (`/teachers/review`, editors only; on the site itself, because
+  the main site has no admin panel): a page is public only once an editor
+  publishes it; one sent back carries the reason. A change of the texts,
+  photo or video is reviewed again; the price, languages and "taking new
+  students" change at once (`TeacherProfile.REVIEWED`).
+- **Catalogue**: filters by language, language of explanation, kind, lessons
+  and price. In the menu of a language section it opens on that language.
+- **Requests** (`/teachers/requests`): a learner with an account writes a
+  message and a contact, which only that teacher sees; the teacher accepts
+  or declines with an answer. One open request per teacher, ten a day. Both
+  get a letter that something is waiting (`letters.py`), in their own
+  language and without the text itself.
+
+The site takes no payments, keeps no calendar and has no ratings: time and
+money are agreed between the two, and `/terms` says so.
+
 ## Grammar course
 
 `/grammar` is a grammar course laid out like Raymond Murphy's grammar books:
@@ -1007,6 +1035,24 @@ To go live on Render: add `langwave.app`, `www.langwave.app` and
 Domains), create the DNS records the registrar is told to, then set
 `BASE_DOMAIN=langwave.app` in the environment. Everyone is logged out once,
 since the cookies move to the new domain.
+
+### Map of the languages (admin)
+
+`/admin/map/` is a map of the world with every place where one of the site's
+languages is spoken, coloured by what is ready for the variety spoken there: the
+one the site teaches, or both local words and lessons about it; only one of the
+two; only the general course; nothing. Choosing a language leaves its places
+only; pressing a place lists its local words and lessons and the parts of the
+language with their sizes. The same is in a table under the map.
+
+Everything is counted when the page opens (`flaskblog/admin/map_view.py`). The
+places, their varieties and which lessons are about a variety (by title) are in
+`flaskblog/admin/language_regions.json`: when you write a lesson about a variety,
+or rename one listed there, change it there too (a test checks the titles).
+Dialects follow the borders of provinces, so they are approximate. The outlines,
+`static/language-map.json`, are made from Natural Earth (public domain) by
+`scripts/make_language_map.py`; run it again after adding a place. Crimea is
+drawn as Ukraine, unlike in Natural Earth's own files.
 
 ### Sections of the other languages
 
@@ -1444,6 +1490,7 @@ READING=True                 # set to False to take away the /reading section (i
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
 TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
+TEACHERS=True                # set to False to take away /teachers (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
@@ -1501,7 +1548,7 @@ States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
 **Beta parts.** The translator, the /text page, the C1/C2 course, the
-tongue twisters and the sections of the other languages are still being tried out: without their
+tongue twisters, the teachers and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1510,7 +1557,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `TEACHERS`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a
@@ -1554,6 +1601,26 @@ To reset the database:
 flask db downgrade base
 flask db upgrade
 ```
+
+## News
+
+`/updates` («Новини» in the menu) is a feed of what changed on the site,
+newest first. Visitors see the important news; the editors see every change
+since the first commit of July 2024, and «Те, що бачать відвідувачі»
+(`?view=news`) shows them the visitors' feed. The code is in
+`flaskblog/updates/`:
+
+- `data/news.json`: the important news, a title and a sentence in all six
+  interface languages. `path` is the page it opens; `feature` (a key of
+  `flaskblog/features.py`) hides the news while that part is switched off,
+  so the main site does not announce what only the test site has.
+- `data/log.tsv`: every change, one line in Ukrainian: date, commit, text,
+  separated by tabs. New lines go at the end with the commit left empty (a
+  commit cannot name itself). Only the editors see it.
+- A commit without a line of its own still reaches the editors: the site
+  reads its git history and shows the commit's subject. A server without git
+  or without the history shows only the two files.
+- News posted in the admin panel (`Update`) is shown to everyone.
 
 ## Audiobooks
 
@@ -2285,6 +2352,7 @@ them. Third-party material:
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
 | The editor of "My notes" (`static/vendor/jodit-4.22.3/`) | [Jodit](https://github.com/xdan/jodit) 4.22.3 | MIT | Unchanged, with its licence next to it |
 | Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
+| Outlines of the admin panel's language map (`static/language-map.json`) | [Natural Earth](https://www.naturalearthdata.com), simplified by `scripts/make_language_map.py`; Crimea drawn as Ukraine | Public domain | Nothing; credited as a courtesy |
 | Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |
 
