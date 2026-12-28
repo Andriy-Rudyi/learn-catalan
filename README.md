@@ -1747,6 +1747,14 @@ so it stops when they are used up (nothing is charged on F0) and the
 monthly run (2nd of each month) goes on. GitHub Pages keeps only the
 works' own voices (its 1 GB); R2 has them all.
 
+**Voice clips.** The 🔊 buttons use the device's own voice, and many devices
+have none for Catalan. `scripts/voice_clips.py` records what the buttons say
+(the words and examples of the dictionary and the lessons, then the sections'
+dictionaries) with the same Azure voices, one MP3 a text, named after the text
+(`name_of`). The workflow "Voice clips", run by hand, keeps them in packs in
+the release `voice-clips`; what is there is not made again. The site does not
+play them yet.
+
 **Old devices.** If a browser cannot load the sound from where it is
 published (an old Android tablet), the player switches to `/audio/<file>`,
 which passes the part on through the site 1 MB per request (so the single

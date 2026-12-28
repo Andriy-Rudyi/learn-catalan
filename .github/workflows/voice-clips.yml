@@ -1,0 +1,63 @@
+# Voice clips: the words and examples behind the 🔊 buttons, said by Azure
+# neural voices (scripts/voice_clips.py), for the devices that have no voice
+# of the language. The packs of clips go to the GitHub release "voice-clips".
+#
+# Runs by hand only (Actions → Voice clips → Run workflow): it spends Azure
+# characters, about 5.7 million for everything, far more than the free tier
+# gives. What is in the release is not made again.
+name: Voice clips
+
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: Characters to say at most
+        default: '450000'
+      everything:
+        description: The rare words of the sections' dictionaries too
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-clips
+  cancel-in-progress: false
+
+env:
+  RELEASE: voice-clips
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Clips already made, and the dictionary
+        run: |
+          pip install -q requests
+          gh release view "$RELEASE" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$RELEASE" -R "$GITHUB_REPOSITORY" --title "Voice clips" --latest=false \
+              --notes "Words and examples of the site said by Microsoft Azure neural voices (scripts/voice_clips.py): packs of MP3s, with the text of each in the .tsv file of the pack."
+          mkdir -p out
+          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.tsv" --dir out || true
+          # From the test site: the whole dictionary at once is too much for the main one.
+          curl -sSf --max-time 300 --retry 2 -o dictionary.csv https://langsite.tail828a5c.ts.net/api/v1/dictionary.csv
+          wc -l dictionary.csv
+      - name: Say and publish
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          BUDGET: ${{ inputs.budget }}
+          EVERYTHING: ${{ inputs.everything && '--everything' || '' }}
+        run: |
+          code=0
+          python scripts/voice_clips.py --out out --words dictionary.csv --budget "$BUDGET" $EVERYTHING \
+            --publish "gh release upload $RELEASE -R $GITHUB_REPOSITORY --clobber" || code=$?
+          if [ "$code" = 3 ]; then echo "Stopped; run it again to go on."; exit 0; fi
+          exit "$code"
