@@ -4246,3 +4246,90 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   border-bottom: 1px solid var(--sheet-line);
   font: 2rem/1.7 var(--hand), cursive;
 }
+
+/* ---------- Teachers (/teachers) ---------- */
+.teacher-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: .75rem;
+  align-items: end;
+}
+
+.teacher-filter .form-label { margin-bottom: .2rem; }
+
+.teacher-card {
+  display: flex;
+  align-items: flex-start;
+}
+
+.teacher-card .lc-avatar { margin-right: 1rem; }
+
+.teacher-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.teacher-card-side {
+  flex: 0 0 auto;
+  margin-left: 1rem;
+  text-align: right;
+}
+
+.lc-main .teacher-name {
+  margin: 0 0 .25rem;
+  font-size: 1.25rem;
+}
+
+.teacher-price strong { font-size: 1.35rem; }
+
+.teacher-kind {
+  font-size: .72rem;
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--surface-muted);
+  color: var(--muted-text);
+}
+
+.teacher-kind-professional {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.teacher-facts {
+  margin: .4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .92rem;
+}
+
+/* What people wrote, with their own line breaks. */
+.teacher-prose {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.teacher-legend { font-size: 1rem; }
+
+.teacher-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.teacher-state-new { background: var(--surface-muted); color: var(--muted-text); }
+.teacher-state-accepted { background: #1b7f48; color: #fff; }
+.teacher-state-declined { background: #6c757d; color: #fff; }
+
+@media (max-width: 575.98px) {
+  .teacher-card { flex-wrap: wrap; }
+  .teacher-card .lc-avatar { --size: 56px !important; }
+  .teacher-card-main { flex-basis: calc(100% - 80px); flex-grow: 0; }
+  .teacher-card-side { width: 100%; margin: .75rem 0 0; text-align: left; }
+}
