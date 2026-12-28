@@ -1,0 +1,68 @@
+{% extends 'admin/master.html' %}
+{#- /admin/map/ (flaskblog/admin/map_view.py); the map is drawn by static/language-map.js. -#}
+{% block body %}
+<h1 class="h3 mt-3">Карта мов</h1>
+<p class="text-muted">
+  Де говорять мовами сайту і що для кожного місця вже готово. Усе рахується з
+  матеріалів сайту щоразу, коли відкривається сторінка. Межі говірок
+  приблизні: за областями, провінціями й землями.
+</p>
+
+<div class="map-languages" role="group" aria-label="Мова на карті">
+  <button type="button" class="map-language" data-lang="" aria-pressed="true">
+    <strong>Усі мови</strong><span>найкращий стан у кожному місці</span>
+  </button>
+  {% for language in languages %}
+  <button type="button" class="map-language" data-lang="{{ language.code }}" aria-pressed="false">
+    <strong>{{ language.name }}</strong>
+    <span>готово частин: {{ language.ready }} з {{ language.parts|length }}{% if not language.shown %}, прихована{% endif %}</span>
+  </button>
+  {% endfor %}
+</div>
+
+<div class="map-layout">
+  <div class="map-main">
+    <div class="map-frame">
+      <svg id="language-map" role="img" aria-label="Карта світу; те саме є в таблиці нижче"
+           data-src="{{ url_for('static', filename='language-map.json') }}"></svg>
+      <div class="map-tools">
+        <button type="button" data-zoom="in" aria-label="Наблизити">+</button>
+        <button type="button" data-zoom="out" aria-label="Віддалити">−</button>
+        <button type="button" data-view="world">Світ</button>
+        <button type="button" data-view="europe">Європа</button>
+      </div>
+      <div id="map-tip" class="map-tip" hidden></div>
+    </div>
+    <ul class="map-legend">
+      {% for level, name, text in levels %}
+      <li><span class="map-swatch level-{{ level }}"></span><span><strong>{{ name }}</strong>: {{ text }}</span></li>
+      {% endfor %}
+      <li><span class="map-swatch"></span><span>Тут мовами сайту не говорять</span></li>
+    </ul>
+  </div>
+  <section id="map-details" class="map-details" aria-live="polite">
+    <p class="text-muted mb-0">Натисніть місце на карті або в таблиці, щоб побачити, що для нього є.</p>
+  </section>
+</div>
+
+<h2 class="h5 mt-4">Те саме таблицею</h2>
+<table class="table map-table">
+  <thead><tr><th>Різновид</th><th>Стан</th><th>Місцеві слова</th><th>Уроки про нього</th><th>Де говорять</th></tr></thead>
+  {% for language in languages %}
+  <tbody data-lang="{{ language.code }}">
+    <tr><th colspan="5" scope="rowgroup">{{ language.name }}</th></tr>
+    {% for variety in language.varieties %}
+    <tr>
+      <td>{{ variety.name }}</td>
+      <td class="text-nowrap"><span class="map-swatch level-{{ variety.level }}"></span> {{ level_names[variety.level] }}</td>
+      <td>{% for item in variety.words %}<a href="{{ item.url }}">{{ item.name }}: {{ item.count }}</a>{{ ', ' if not loop.last }}{% else %}—{% endfor %}</td>
+      <td>{{ variety.lessons|length or '—' }}</td>
+      <td>{% for place in spoken.get(variety.key, ()) %}<button type="button" class="map-place" data-place="{{ place.id }}">{{ place.name }}</button>{{ ', ' if not loop.last }}{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  {% endfor %}
+</table>
+<script type="application/json" id="map-data">{{ data|tojson }}</script>
+<script src="{{ url_for('static', filename='language-map.js') }}"></script>
+{% endblock %}

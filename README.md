@@ -984,6 +984,24 @@ Domains), create the DNS records the registrar is told to, then set
 `BASE_DOMAIN=langwave.app` in the environment. Everyone is logged out once,
 since the cookies move to the new domain.
 
+### Map of the languages (admin)
+
+`/admin/map/` is a map of the world with every place where one of the site's
+languages is spoken, coloured by what is ready for the variety spoken there: the
+one the site teaches, or both local words and lessons about it; only one of the
+two; only the general course; nothing. Choosing a language leaves its places
+only; pressing a place lists its local words and lessons and the parts of the
+language with their sizes. The same is in a table under the map.
+
+Everything is counted when the page opens (`flaskblog/admin/map_view.py`). The
+places, their varieties and which lessons are about a variety (by title) are in
+`flaskblog/admin/language_regions.json`: when you write a lesson about a variety,
+or rename one listed there, change it there too (a test checks the titles).
+Dialects follow the borders of provinces, so they are approximate. The outlines,
+`static/language-map.json`, are made from Natural Earth (public domain) by
+`scripts/make_language_map.py`; run it again after adding a place. Crimea is
+drawn as Ukraine, unlike in Natural Earth's own files.
+
 ### Sections of the other languages
 
 `flaskblog/langsites` builds the pages of every site but the Catalan one,
@@ -2255,6 +2273,7 @@ them. Third-party material:
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
 | The editor of "My notes" (`static/vendor/jodit-4.22.3/`) | [Jodit](https://github.com/xdan/jodit) 4.22.3 | MIT | Unchanged, with its licence next to it |
 | Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
+| Outlines of the admin panel's language map (`static/language-map.json`) | [Natural Earth](https://www.naturalearthdata.com), simplified by `scripts/make_language_map.py`; Crimea drawn as Ukraine | Public domain | Nothing; credited as a courtesy |
 | Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |
 
