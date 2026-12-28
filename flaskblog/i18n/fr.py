@@ -1145,4 +1145,6 @@ MESSAGES = {
     'Напишіть повідомлення до {count} знаків.': 'Écrivez un message de {count} caractères au plus.',
     'Цього ключа ШІ немає. Оновіть сторінку або додайте ключ.': 'Cette clé d’IA n’existe plus. Rechargez la page ou ajoutez une clé.',
     'Цей самий ключ потрібен і для помічника:': 'L’assistant a aussi besoin de cette clé :',
+    'Із запитанням надсилається і назва відкритої сторінки.': 'Le titre de la page ouverte est envoyé avec votre question.',
+    'Не вдалося відкрити помічника. Спробуйте ще раз.': 'Impossible d’ouvrir l’assistant. Réessayez.',
 }

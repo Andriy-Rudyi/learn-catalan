@@ -1277,4 +1277,6 @@ MESSAGES = {
     'Напишіть повідомлення до {count} знаків.': 'Write a message of up to {count} characters.',
     'Цього ключа ШІ немає. Оновіть сторінку або додайте ключ.': 'This AI key is gone. Reload the page or add a key.',
     'Цей самий ключ потрібен і для помічника:': 'The assistant needs this key too:',
+    'Із запитанням надсилається і назва відкритої сторінки.': 'The title of the open page is sent with your question.',
+    'Не вдалося відкрити помічника. Спробуйте ще раз.': 'Could not open the assistant. Try again.',
 }

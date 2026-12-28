@@ -653,11 +653,17 @@ there; the site has no key for it. Someone with several keys picks one, and
 only that one is asked, or leaves them to be tried in turn. Without a login
 or a key the page says where to get one.
 
+A button in the corner of every other page (but the account's) opens the same
+chat in a panel (`/assistant/panel`, fetched when first opened): the
+conversation goes on from page to page, the page's title is sent with the
+question, and words selected on the page are put into the question.
+
 The conversation is not kept on the server: it lives in the browser tab
 (`sessionStorage`), and every question goes out with its latest messages (at
 most 20, 24,000 characters), because each is paid for again. Limits: 4,000
 characters a message, 10 questions a minute a person. The model's answer is
-put on the page as text, never as HTML (`static/assistant.js`). The tutor's
+cleaned of HTML, code blocks, tables and links (`chat.readable`) and put on
+the page as text, never as HTML (`static/assistant.js`). The tutor's
 instructions are `SYSTEM` in `assistant/chat.py`. `ASSISTANT=False` removes
 the pages and the menu item.
 

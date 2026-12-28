@@ -1,8 +1,9 @@
 """/assistant: a language tutor to talk to, on the visitor's own AI key
 (assistant/chat.py). ``/assistant`` teaches Catalan, ``/<section>/assistant``
-the language of its section; the page posts its questions to its own address."""
+the language of its section; the same chat opens in a panel over the site's
+other pages (``.../assistant/panel``)."""
 
-from flask import Blueprint, abort, jsonify, render_template, request, url_for
+from flask import Blueprint, abort, jsonify, make_response, render_template, request, url_for
 from flask_login import current_user
 
 from flaskblog import db, features, sites
@@ -10,6 +11,7 @@ from flaskblog.ai_keys import providers
 from flaskblog.api.routes import RateLimiter
 from flaskblog.assistant import chat
 from flaskblog.i18n import get_locale, gettext as _
+from flaskblog.security import safe_next
 
 assistant = Blueprint('assistant', __name__)
 
@@ -35,6 +37,28 @@ def _provider_name(key):
     return providers.PROVIDERS.get(key.provider, {}).get('name', key.provider)
 
 
+def _chat_context(site, address, back, panel):
+    """What the chat (partials/assistant_chat.html) needs. *address* takes
+    its questions; *back* is where to return with a login or a key."""
+    keys = list(current_user.ai_keys) if current_user.is_authenticated else []
+    return {
+        'site': site, 'keys': keys, 'provider_name': _provider_name, 'panel': panel,
+        'login_url': url_for('users.login', next=back),
+        'keys_url': url_for('ai_keys.settings', next=back),
+        'starters': (_('Поговорімо простими реченнями, а ти виправляй мої помилки.'),
+                     _('Перевір мій текст і поясни помилки:') + ' ',
+                     _('Дай мені п’ять вправ на тему:') + ' ',
+                     _('Поясни слово і дай три приклади:') + ' '),
+        # One conversation a person and a language, on the page and in the panel.
+        'settings': {'url': address,
+                     'store': 'assistant:{}:{}'.format(current_user.get_id() if keys else '', site.code),
+                     'maxMessages': chat.MAX_MESSAGES,
+                     'you': _('Ви'), 'assistant': _('Помічник'), 'wait': _('Думаю…'),
+                     'error': _('Не вдалося отримати відповідь. Спробуйте ще раз.'),
+                     'clear': _('Почати нову розмову? Ця зникне.')},
+        'max_question': chat.MAX_QUESTION}
+
+
 @assistant.route('/assistant')
 @assistant.route(_SECTION + '/assistant')
 def page(slug=None):
@@ -43,22 +67,23 @@ def page(slug=None):
     if slug is not None:
         from flaskblog.langsites.routes import _common
         context = _common(site)
-    keys = list(current_user.ai_keys) if current_user.is_authenticated else []
-    return render_template(
-        'assistant.html', title=_('ШІ-помічник'), site=site, keys=keys, provider_name=_provider_name,
-        login_url=url_for('users.login', next=request.path),
-        keys_url=url_for('ai_keys.settings', next=request.path),
-        starters=(_('Поговорімо простими реченнями, а ти виправляй мої помилки.'),
-                  _('Перевір мій текст і поясни помилки:') + ' ',
-                  _('Дай мені п’ять вправ на тему:') + ' ',
-                  _('Поясни слово і дай три приклади:') + ' '),
-        settings={'url': request.path, 'store': 'assistant:{}:{}'.format(
-                      current_user.get_id() if keys else '', site.code),
-                  'maxMessages': chat.MAX_MESSAGES,
-                  'you': _('Ви'), 'assistant': _('Помічник'), 'wait': _('Думаю…'),
-                  'error': _('Не вдалося отримати відповідь. Спробуйте ще раз.'),
-                  'clear': _('Почати нову розмову? Ця зникне.')},
-        max_question=chat.MAX_QUESTION, **context)
+    return render_template('assistant.html', title=_('ШІ-помічник'),
+                           **_chat_context(site, request.path, request.path, False), **context)
+
+
+@assistant.route('/assistant/panel')
+@assistant.route(_SECTION + '/assistant/panel')
+def panel(slug=None):
+    """The chat alone, for the panel over another page: fetched when it is
+    first opened, so that the other pages cost nothing more."""
+    site = _site(slug)
+    address = url_for('assistant.ask', slug=slug)
+    response = make_response(render_template(
+        'partials/assistant_chat.html',
+        **_chat_context(site, address, safe_next(request.args.get('next')) or address, True)))
+    response.headers['X-Robots-Tag'] = 'noindex'
+    response.headers['Cache-Control'] = 'no-store'  # the person's keys may change
+    return response
 
 
 @assistant.route('/assistant', methods=['POST'])
@@ -88,7 +113,7 @@ def ask(slug=None):
     allowed, _wait = _limiter.allow(current_user.id, QUESTIONS_PER_MINUTE)
     if not allowed:
         return jsonify({'error': _('Забагато запитів. Зачекайте хвилину.')}), 429
-    text, key, failures = chat.answer(messages, site.code, get_locale(), keys)
+    text, key, failures = chat.answer(messages, site.code, get_locale(), keys, data.get('page'))
     # Before the commit: it would read the keys anew for their names.
     problems = ' '.join(problem_text(reason, failed) for failed, reason in failures)
     by = '{} · {}'.format(_provider_name(key), key.model) if key is not None else None

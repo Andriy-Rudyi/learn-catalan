@@ -98,7 +98,7 @@ class AssistantTests(AppTestCase):
         system = self.ask(url='/german/assistant')[1].call_args[0][3]
         self.assertIn('learning German and reads the site in Catalan', system)
         page = self.client.get('/german/assistant').get_data(as_text=True)
-        self.assertIn('"url": "/german/assistant"', page)
+        self.assertIn('&#34;url&#34;: &#34;/german/assistant&#34;', page)
         self.assertIn('lc-logo-lang', page)
         self.app.config['LANGUAGE_SECTIONS'] = False
         self.assertEqual(404, self.client.get('/german/assistant').status_code)
@@ -171,6 +171,59 @@ class AssistantTests(AppTestCase):
         long = [{'role': 'user', 'text': 'q'}, {'role': 'assistant', 'text': 'a' * chat.MAX_HISTORY}]
         self.assertEqual(last, chat.clean_messages(long + last))
 
+    def test_a_clean_answer(self):
+        cases = {
+            '<p>Мала <b>помилка</b>:</p><ul><li>sóc</li><li>estic</li></ul>': 'Мала **помилка**:\n\n- sóc\n- estic',
+            '```html\n<div class="x">Hola<br>Adéu</div>\n```': 'Hola\nAdéu',
+            '<think>Hmm, the person…</think>Так': 'Так',
+            '&lt;span style="color:red"&gt;gat&lt;/span&gt; &amp; gos': 'gat & gos',
+            '| Форма | Приклад |\n|---|:--|\n| sóc | Sóc alt |': '- Форма – Приклад\n- sóc – Sóc alt',
+            '## Ser\n`sóc` і ***estic***': '**Ser**\n**sóc** і **estic**',
+            'Див. [правило](https://example.com/x).': 'Див. правило.',
+            '<script>alert(1)</script>Так<img src=x onerror="y()">': 'Так',
+            '<table><tr><th>a</th><th>b</th></tr><tr><td>c</td><td>d</td></tr></table>': 'a – b\n\nc – d',
+            # What only looks like code stays.
+            'Jo ___ cansat i tu __ alt. a < b > c': 'Jo ___ cansat i tu __ alt. a < b > c',
+            '*jo sóc cansat (неправильно)': '*jo sóc cansat (неправильно)',
+        }
+        for raw, clean in cases.items():
+            self.assertEqual(clean, chat.readable(raw), raw)
+        self.login_as(self.user)
+        self.key()
+        self.assertEqual('Так', self.ask(['<p>Так</p>'])[0].get_json()['answer'])
+        self.assertEqual(502, self.ask(['<think>never finished'])[0].status_code)
+
+    def test_the_panel_over_other_pages(self):
+        for url, panel in (('/', '/assistant/panel?next=/'), ('/grammar', '/assistant/panel?next=/grammar'),
+                           ('/english/', '/english/assistant/panel?next=/english/')):
+            self.assertIn('data-panel="' + panel + '"',
+                          self.client.get(url).get_data(as_text=True).replace('%2F', '/'), url)
+        page = self.client.get('/assistant/panel?next=/grammar').get_data(as_text=True)
+        self.assertIn('href="/login?next=/grammar"', page.replace('%2F', '/'))
+        page = self.client.get('/assistant/panel?next=//evil.example').get_data(as_text=True)
+        self.assertNotIn('evil', page)
+        self.login_as(self.user)
+        self.key()
+        response = self.client.get('/english/assistant/panel?next=/english/grammar')
+        page = response.get_data(as_text=True)
+        self.assertIn('&#34;url&#34;: &#34;/english/assistant&#34;', page)
+        self.assertNotIn('<html', page)
+        self.assertEqual('no-store', response.headers['Cache-Control'])
+        # Neither on the assistant's own page nor on the account's.
+        for url in ('/assistant', '/account', '/account/ai-keys'):
+            self.assertNotIn('id="assistant-open"', self.client.get(url).get_data(as_text=True), url)
+        self.app.config['ASSISTANT'] = False
+        self.assertEqual(404, self.client.get('/assistant/panel').status_code)
+        self.assertNotIn('assistant-open', self.client.get('/').get_data(as_text=True))
+
+    def test_the_title_of_the_open_page(self):
+        self.login_as(self.user)
+        self.key()
+        self.assertIn('"Дієслова ser і estar"', self.ask(page='Дієслова  ser і estar')[1].call_args[0][3])
+        self.assertIn('{x}', self.ask(page='{x}')[1].call_args[0][3])
+        for page in (None, '', ['x']):
+            self.assertNotIn('They have this page', self.ask(page=page)[1].call_args[0][3])
+
     def test_the_page(self):
         self.login_as(self.user)
         self.key()
@@ -187,7 +240,7 @@ class AssistantTests(AppTestCase):
         self.login_as(self.user)
         for provider in ('gemini', 'openai', None):  # without a key, with one, with two
             for lang in ('en', 'es', 'fr', 'ca', 'de'):
-                for url in ('/assistant', '/english/assistant', '/account/ai-keys'):
+                for url in ('/assistant', '/english/assistant', '/assistant/panel', '/grammar', '/account/ai-keys'):
                     page = self.client.get(url + '?lang=' + lang).get_data(as_text=True)
                     self.assertEqual([], cyrillic_snippets(page), (lang, url))
             if provider:

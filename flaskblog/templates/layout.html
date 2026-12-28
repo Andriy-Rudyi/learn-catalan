@@ -345,6 +345,22 @@
       </main>
     </div>
 
+    {#- The assistant over any page (static/assistant.js), but its own and
+        those of the account. #}
+    {%- set assistant_here = feature('assistant') and not endpoint.startswith(('users.', 'ai_keys.')) %}
+    {%- if assistant_here and section != 'assistant' %}
+    <button class="btn btn-info assistant-open" type="button" id="assistant-open" aria-expanded="false" aria-controls="assistant-panel"
+            data-panel="{{ url_for('assistant.panel', slug=lang_site.slug if in_section else none, next=request.path) }}"
+            data-error="{{ _('Не вдалося відкрити помічника. Спробуйте ще раз.') }}">{{ icon('assistant', cls='lc-icon') }}<span>{{ _('ШІ-помічник') }}</span></button>
+    <div class="assistant-panel" id="assistant-panel" role="dialog" aria-label="{{ _('ШІ-помічник') }}" hidden>
+      <div class="assistant-panel-head">
+        <strong>{{ _('ШІ-помічник') }}</strong>
+        <button type="button" class="btn-close" id="assistant-close" aria-label="{{ _('Закрити') }}"></button>
+      </div>
+      <div class="assistant-panel-body" id="assistant-panel-body"></div>
+    </div>
+    {%- endif %}
+
     {#- Messages and reminders: small cards in the bottom right corner
         (static/popups.js closes them, and fetches the reminder to repeat words). #}
     {%- set reminds = current_user.is_authenticated and feature('word_review')
@@ -436,6 +452,7 @@
       </script>
       {% endif %}
       <script src="{{ url_for('static', filename='speak.js') }}"></script>
+      {% if assistant_here %}<script src="{{ url_for('static', filename='assistant.js') }}"></script>{% endif %}
       {% block scripts %}{% endblock %}
 </body>
 </html>

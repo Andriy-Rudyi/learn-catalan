@@ -1142,4 +1142,6 @@ MESSAGES = {
     'Напишіть повідомлення до {count} знаків.': 'Escribe un mensaje de hasta {count} caracteres.',
     'Цього ключа ШІ немає. Оновіть сторінку або додайте ключ.': 'Esta clave de IA ya no existe. Recarga la página o añade una clave.',
     'Цей самий ключ потрібен і для помічника:': 'El asistente también necesita esta clave:',
+    'Із запитанням надсилається і назва відкритої сторінки.': 'Con la pregunta se envía también el título de la página abierta.',
+    'Не вдалося відкрити помічника. Спробуйте ще раз.': 'No se ha podido abrir el asistente. Inténtalo de nuevo.',
 }

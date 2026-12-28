@@ -11,51 +11,6 @@
     </div>
   </div>
 
-  {% if not keys %}
-  <div class="content-section">
-    <p>{{ _('Помічник працює на вашому власному ключі ШІ: ви самі вибираєте сервіс і модель. Google Gemini дає ключ безкоштовно, це займе дві хвилини.') }}</p>
-    {% if current_user.is_authenticated %}
-    <a class="btn btn-info" href="{{ keys_url }}">{{ _('Додати ключ') }}</a>
-    {% else %}
-    <a class="btn btn-info" href="{{ login_url }}">{{ _('Увійти') }}</a>
-    {% endif %}
-  </div>
-  {% else %}
-  <section class="content-section">
-    <div class="assistant-bar">
-      {% if keys | length > 1 %}
-      <label class="visually-hidden" for="assistant-key">{{ _('Модель') }}</label>
-      <select class="form-select form-select-sm" id="assistant-key">
-        <option value="">{{ _('Усі мої ключі по черзі') }}</option>
-        {% for key in keys %}<option value="{{ key.id }}">{{ provider_name(key) }} · {{ key.model }}</option>{% endfor %}
-      </select>
-      {% else %}
-      <span class="small text-muted">{{ provider_name(keys[0]) }} · {{ keys[0].model }}</span>
-      {% endif %}
-      <a class="small" href="{{ keys_url }}">{{ _('Мої ключі ШІ') }}</a>
-      <button class="btn btn-sm btn-outline-secondary ms-auto" type="button" id="assistant-clear" hidden>{{ _('Нова розмова') }}</button>
-    </div>
-
-    <div class="assistant-log" id="assistant-log" role="log" aria-live="polite"></div>
-    <div class="assistant-starters" id="assistant-starters">
-      {% for text in starters %}<button class="btn btn-sm btn-outline-secondary" type="button" data-text="{{ text }}">{{ text }}</button>{% endfor %}
-    </div>
-    <div class="alert alert-warning py-2" id="assistant-error" role="alert" hidden></div>
-
-    <form id="assistant-form">
-      <label class="visually-hidden" for="assistant-text">{{ _('Ваше повідомлення') }}</label>
-      <textarea class="form-control" id="assistant-text" rows="3" maxlength="{{ max_question }}" required
-                placeholder="{{ _('Запитайте будь-що про мову…') }}"></textarea>
-      <button class="btn btn-info mt-2" type="submit" id="assistant-send">{{ _('Надіслати') }}</button>
-    </form>
-  </section>
-  <p class="small text-muted">{{ _('Розмова надсилається сервісу ШІ вашим ключем і на його умовах; платні запити оплачуєте ви. На сайті вона не зберігається: лише в цій вкладці браузера, доки ви її не закриєте. ШІ може помилятися.') }}</p>
-  {% endif %}
+  {% include "partials/assistant_chat.html" %}
 </div>
 {% endblock content %}
-{% block scripts %}
-{% if keys %}
-<script>window.ASSISTANT = {{ settings | tojson }};</script>
-<script src="{{ url_for('static', filename='assistant.js') }}"></script>
-{% endif %}
-{% endblock %}

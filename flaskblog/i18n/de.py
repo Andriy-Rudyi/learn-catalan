@@ -1168,4 +1168,6 @@ MESSAGES = {
     'Напишіть повідомлення до {count} знаків.': 'Schreiben Sie eine Nachricht mit höchstens {count} Zeichen.',
     'Цього ключа ШІ немає. Оновіть сторінку або додайте ключ.': 'Diesen KI-Schlüssel gibt es nicht mehr. Laden Sie die Seite neu oder fügen Sie einen Schlüssel hinzu.',
     'Цей самий ключ потрібен і для помічника:': 'Auch der Assistent braucht diesen Schlüssel:',
+    'Із запитанням надсилається і назва відкритої сторінки.': 'Mit der Frage wird auch der Titel der geöffneten Seite gesendet.',
+    'Не вдалося відкрити помічника. Спробуйте ще раз.': 'Der Assistent ließ sich nicht öffnen. Versuchen Sie es noch einmal.',
 }
