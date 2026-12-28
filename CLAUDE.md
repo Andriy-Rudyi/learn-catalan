@@ -45,6 +45,10 @@ comparison of the two (por / para) is one more lesson, not a replacement.
   Never edit or delete a migration that may have run (the test site and
   Neon apply them on deploy); add another one after it. Check it with
   `flask db upgrade` on SQLite and, if you can, PostgreSQL.
+- Write the change into the news (README, "News"): one line at the end of
+  `flaskblog/updates/data/log.tsv` in Ukrainian (date, tab, tab, text), in
+  the same commit; and when visitors will notice and like it, an entry in
+  `flaskblog/updates/data/news.json` in all six languages too.
 
 ## Rules of the house
 

@@ -1121,4 +1121,11 @@ MESSAGES = {
     'Окремий рівень': 'Un niveau',
     'Відео до теми': 'Vidéos sur le sujet',
     'Відео завантажується з YouTube лише після натискання.': 'La vidéo ne se charge depuis YouTube que lorsque vous cliquez dessus.',
+    'Новини': 'Nouveautés',
+    'Що нового на сайті: нові розділи, уроки й книжки.': 'Quoi de neuf sur le site : nouvelles sections, leçons et livres.',
+    'Усі оновлення': 'Toutes les nouveautés',
+    'Те, що бачать відвідувачі': 'Ce que voient les visiteurs',
+    'Сторінки новин': 'Pages des nouveautés',
+    'Новіші': 'Plus récentes',
+    'Старіші': 'Plus anciennes',
 }
