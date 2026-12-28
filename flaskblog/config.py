@@ -204,6 +204,7 @@ class Config:
     MAIL_SERVER = os.getenv('MAIL_SERVER', 'smtp-mail.outlook.com')
     MAIL_PORT = int(os.getenv('MAIL_PORT', '587'))
     MAIL_USE_TLS = True
+    MAIL_TIMEOUT = 10  # seconds for a mail server that does not answer (flaskblog/mailer.py)
     MAIL_USERNAME = os.environ.get('EMAIL_USER')
     MAIL_PASSWORD = os.environ.get('EMAIL_PASS')
     # The From address: MAIL_SENDER, else the mailbox itself.

@@ -563,7 +563,7 @@ MESSAGES = {
     'Фото надсилається сервісу, чий ключ ви додали. На безкоштовному рівні сервіс (наприклад, Google) може використовувати надіслане для вдосконалення своїх продуктів, тому не надсилайте документів і особистих даних. Саме фото сайт не зберігає.': "La foto s'envia al servei la clau del qual has afegit. Amb el pla gratuït, el servei (per exemple, Google) pot fer servir el que s'envia per millorar els seus productes, així que no enviïs documents ni dades personals. El lloc no conserva la foto.",
     'З фото': "D'una foto",
     'Можливі помилки': 'Possibles errors',
-    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі, а потім натисніть «Зберегти».': 'La IA copia els apunts tal com estan escrits i no corregeix res pel seu compte. Això és el que li ha semblat un error. La IA també s’equivoca, així que decideix tu i després prem «Desa».',
+    'ШІ переписує нотатки так, як вони написані, і нічого не виправляє сам. Ось що здалося йому помилкою. ШІ теж помиляється, тож вирішуйте самі.': 'La IA copia els apunts tal com estan escrits i no corregeix res pel seu compte. Això és el que li ha semblat un error. La IA també s’equivoca, així que decideix tu.',
     'Показати в тексті': 'Mostra-ho al text',
     'Виправити': 'Corregeix',
     'Можливо, у нотатках написано саме так, а ШІ змінив це сам. Звірте зі своїм записом.': 'Potser als apunts hi posa això i la IA ho ha canviat pel seu compte. Compara-ho amb la teva pàgina.',
