@@ -21,6 +21,7 @@ folder is not made again, so the script can be stopped and run once more.
 """
 
 import argparse
+import collections
 import concurrent.futures
 import csv
 import glob
@@ -44,7 +45,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 SECTIONS = ('en', 'es', 'fr', 'de', 'uk')
 PACK = 4000           # clips of a pack
 PER_SECOND = 28       # the paid tier takes 30 requests a second, the audiobooks need some
-THREADS = 32
+THREADS = 120         # an answer may take some seconds
 LONGEST = 600         # characters of a clip: longer texts are not words or examples
 COMMON = 20000        # rank of the last common word (langsites/catalog.py)
 FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
@@ -183,6 +184,7 @@ class Azure(object):
         self.session.mount('https://', requests.adapters.HTTPAdapter(pool_maxsize=THREADS))
         self.lock = threading.Lock()
         self.next = 0.0
+        self.took, self.problems = [], collections.Counter()
 
     def turn(self):
         with self.lock:
@@ -202,15 +204,19 @@ class Azure(object):
         problem = ''
         for attempt in range(7):
             self.turn()
+            began = time.monotonic()
             try:
                 answer = self.session.post(self.url, data=body, headers=self.headers, timeout=60)
             except requests.RequestException as error:
                 problem = type(error).__name__
+                self.problems[problem] += 1
                 time.sleep(2 ** attempt)
                 continue
+            self.took.append(time.monotonic() - began)
             if answer.status_code == 200:
                 return answer.content or None
             problem = '{} {}'.format(answer.status_code, answer.text[:200])
+            self.problems[answer.status_code] += 1
             if answer.status_code == 400:
                 return None
             if answer.status_code in (401, 403):
@@ -290,6 +296,12 @@ def run(out, words_csv, budget, everything, publish):
             write_pack(out, lang, last[lang], clips, azure.voices[lang], publish)
             print('{} {}: {} clips, {} characters in all, {} refused, {:.0f} min'.format(
                 lang, last[lang], len(clips), said, refused, (time.time() - started) / 60), flush=True)
+            if azure.took:
+                took = sorted(azure.took)
+                print('   answers: half within {:.1f} s, the slowest {:.1f} s; problems: {}'.format(
+                    took[len(took) // 2], took[-1], dict(azure.problems)), flush=True)
+                azure.took = []
+                azure.problems.clear()
         if stopped is not None:
             print('Azure stopped: {}'.format(stopped))
             return STOPPED
