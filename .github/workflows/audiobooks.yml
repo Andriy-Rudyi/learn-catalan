@@ -32,6 +32,11 @@ on:
       budget:
         description: Characters for the Azure voices (more than 480000 only on the paid tier)
         default: '480000'
+      voice:
+        description: The Azure voice (azure2 is the second one, a man's)
+        type: choice
+        options: [azure, azure2]
+        default: azure
   # Monthly, for the Azure voices: the free tier's characters come back each month.
   schedule:
     - cron: '23 4 2 * *'
@@ -203,12 +208,13 @@ jobs:
         run: |
           mkdir -p out
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*-azure-*.mp3.json" --dir out || true
-          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*-azure-*.mp3.json" --dir out --clobber || true
+          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3.json" --dir out --clobber || true
       - if: steps.ready.outputs.go == 'yes'
         name: Read aloud with Azure and publish
         env:
           # A month of the free tier; a manual run may ask for more (S0).
           BUDGET: ${{ inputs.budget || '480000' }}
+          VOICE: ${{ inputs.voice || 'azure' }}
         run: |
           # A few parts at a time, published at once: whatever stops the
           # reading (the month's characters, the credit), what is made is kept.
@@ -216,9 +222,9 @@ jobs:
           left=$BUDGET
           while [ "$left" -gt 0 ]; do
             code=0
-            python scripts/azure_audiobooks.py --out out --budget $(( left < 60000 ? left : 60000 )) || code=$?
+            python scripts/azure_audiobooks.py --out out --voice "$VOICE" --budget $(( left < 60000 ? left : 60000 )) || code=$?
             left=$(( left - 60000 ))
-            made=(out/*-azure-*.mp3)
+            made=(out/*-$VOICE-*.mp3)
             for mp3 in "${made[@]}"; do
               gh release upload "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
               rm "$mp3"
