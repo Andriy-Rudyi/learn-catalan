@@ -33,5 +33,32 @@
    "voice": "en-US-JennyNeural",
    "label": "Azure-Jenny"
   }
+ },
+ "_about_second": "Another voice of each language, a man's: --voice azure2. Read only when there are characters for it.",
+ "second": {
+  "uk": {
+   "voice": "uk-UA-OstapNeural",
+   "label": "Azure-Ostap"
+  },
+  "es": {
+   "voice": "es-ES-AlvaroNeural",
+   "label": "Azure-Álvaro"
+  },
+  "fr": {
+   "voice": "fr-FR-HenriNeural",
+   "label": "Azure-Henri"
+  },
+  "de": {
+   "voice": "de-DE-ConradNeural",
+   "label": "Azure-Conrad"
+  },
+  "ca": {
+   "voice": "ca-ES-EnricNeural",
+   "label": "Azure-Enric"
+  },
+  "en": {
+   "voice": "en-US-GuyNeural",
+   "label": "Azure-Guy"
+  }
  }
 }
