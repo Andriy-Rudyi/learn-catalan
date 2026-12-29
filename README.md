@@ -970,6 +970,22 @@ from books or other sites. `TONGUE_TWISTERS=False`, or the switch
 `tongue_twisters`, removes the page, its menu item, the links and the
 sitemap entry; by default it is on only on the test site.
 
+**What the program heard.** Under such a recording, the button "Що почула
+програма?" recognises it and marks the words of the sample that were heard
+differently (`static/speech-check.js`, `static/speech-worker.js`). The
+recogniser is [TinyASR](https://github.com/dkaraush/tinyasr), Telegram's
+speech recognition for the device itself: the browser downloads the model of
+the language once (about 35 MB, `flaskblog/phonetics/speech.py`: fixed commit,
+SHA-256 checked, kept in the browser's cache) and runs it with
+`static/vendor/tinyasr-10/`; nothing is sent to the server. English,
+Ukrainian, Spanish, French and German; **TinyASR has no Catalan**, so the
+Catalan page has no such button. Measured on the site's own voice clips, it
+gets most sentences right word for word; short words are where it errs, which
+the page says. Numbers in digits and words cut elsewhere count as right; the
+engine is not told what the learner was meant to say, or it would hear that.
+`SPEECH_CHECK=False`, or the switch `speech_check`, takes the button away; by
+default it is on only on the test site.
+
 Each language section has its own at `/<section>/tongue-twisters`
 (`flaskblog/langsites/data/<code>/tongue_twisters.json`, the same fields),
 under the same switch. They link to the section's phonetics lessons by the
@@ -1589,6 +1605,7 @@ READING=True                 # set to False to take away the /reading section (i
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
 TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
+SPEECH_CHECK=True            # set to False to take away "What did the program hear" (default: on only on the test site)
 TEACHERS=True                # set to False to take away /teachers (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
 ASSISTANT=True               # set to False to take away the AI assistant, /assistant (default: on only on the test site)
@@ -1680,7 +1697,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `TEACHERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `SPEECH_CHECK`, `TEACHERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a
@@ -2492,6 +2509,7 @@ them. Third-party material:
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
 | The editor of "My notes" (`static/vendor/jodit-4.22.3/`) | [Jodit](https://github.com/xdan/jodit) 4.22.3 | MIT | Unchanged, with its licence next to it |
 | Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
+| Speech recognition of the learner's recording (`phonetics/speech.py`; the models are not in the project, the browser downloads them) and its engine (`static/vendor/tinyasr-10/`) | [TinyASR](https://github.com/dkaraush/tinyasr) by Telegram, trained mainly on YODAS (ESPnet, CC BY 3.0); [Silero VAD](https://github.com/snakers4/silero-vad) | Apache-2.0; MIT (Silero VAD) | Keep the licence next to the engine |
 | Outlines of the admin panel's language map (`static/language-map.json`) | [Natural Earth](https://www.naturalearthdata.com), simplified by `scripts/make_language_map.py`; Crimea drawn as Ukraine | Public domain | Nothing; credited as a courtesy |
 | Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |

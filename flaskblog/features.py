@@ -35,6 +35,7 @@ FEATURES = (
     Feature('course_c1', 'COURSE_C1', 'Курс C1/C2', 'Сторінки курсу (/c1) і пункт меню.'),
     Feature('phonetics_trainer', 'PHONETICS_TRAINER', 'Тренажер вимови', 'Сторінки /phonetics/trainer і /<розділ>/phonetics/trainer (англійська) і посилання на них.'),
     Feature('tongue_twisters', 'TONGUE_TWISTERS', 'Скоромовки', 'Сторінки /tongue-twisters і /<розділ>/tongue-twisters, пункт меню і посилання з уроків фонетики.'),
+    Feature('speech_check', 'SPEECH_CHECK', 'Перевірка вимови', 'Кнопка «Що почула програма?» під записом голосу: скоромовки й уроки фонетики розділів (каталанської модель не знає).'),
     Feature('word_review', 'WORD_REVIEW', 'Картки', 'Повторення слів «Мого словника» картками (/my-dictionary/review і /<розділ>/my-dictionary/review) і кнопка на них.'),
     Feature('assistant', 'ASSISTANT', 'ШІ-помічник', 'Чат із ШІ на власному ключі користувача (/assistant і /<розділ>/assistant) і пункт меню.'),
     Feature('teachers', 'TEACHERS', 'Викладачі', 'Каталог викладачів, реєстрація викладача і запити на урок (/teachers), пункт меню.'),

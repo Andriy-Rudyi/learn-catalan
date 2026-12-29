@@ -59,6 +59,12 @@ SOURCES = [
         'url': 'https://github.com/mozilla/translations',
     },
     {
+        'data': 'Recognition of the learner\'s recording on the pronunciation pages (made in the browser)',
+        'source': 'TinyASR by Telegram, with the Silero voice activity detector (MIT)',
+        'license': 'Apache 2.0',
+        'url': 'https://github.com/dkaraush/tinyasr',
+    },
+    {
         'data': 'Dictionary words marked source "dacco", and the DACCO entries on word pages',
         'source': 'DACCO, Diccionari Obert Català de Codi Obert (editor Dr Linda Oxnard '
                   'and contributors), catalandictionary.org',

@@ -168,7 +168,7 @@ class MainSiteDefaultsTests(AppTestCase):
             os.path.dirname(features.__file__), 'config.py'))
         module = importlib.util.module_from_spec(spec)
         names = ('TEST_SITE', 'TRANSLATOR', 'READER', 'COURSE_C1', 'LANGUAGE_SECTIONS', 'READING', 'WORD_REVIEW',
-                 'TONGUE_TWISTERS', 'ASSISTANT', 'TEACHERS', 'ADMIN_PANEL')
+                 'TONGUE_TWISTERS', 'SPEECH_CHECK', 'ASSISTANT', 'TEACHERS', 'ADMIN_PANEL')
         clean = {key: value for key, value in os.environ.items() if key not in names}
         with mock.patch.dict(os.environ, dict(clean, **environ), clear=True):
             spec.loader.exec_module(module)
@@ -182,11 +182,13 @@ class MainSiteDefaultsTests(AppTestCase):
         self.assertTrue(main.PHONETICS_TRAINER)
         self.assertFalse(main.WORD_REVIEW)
         self.assertFalse(main.TONGUE_TWISTERS)
+        self.assertFalse(main.SPEECH_CHECK)
         self.assertFalse(main.ASSISTANT)
         self.assertFalse(main.TEACHERS)
         test = self._config(TEST_SITE='True')
         self.assertTrue(test.WORD_REVIEW)
         self.assertTrue(test.TONGUE_TWISTERS)
+        self.assertTrue(test.SPEECH_CHECK)
         self.assertTrue(test.ASSISTANT)
         self.assertTrue(test.TEACHERS)
         self.assertEqual((True, True, True, True),
