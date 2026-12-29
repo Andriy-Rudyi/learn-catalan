@@ -3170,11 +3170,6 @@ button.course-chip:hover {
 }
 
 @media (max-width: 767.98px) {
-  .reading-modes > * {
-    padding: .3rem .65rem;
-    font-size: .85rem;
-  }
-
   .reading-columns {
     grid-template-columns: 1fr;
   }
@@ -3526,16 +3521,27 @@ button.course-chip:hover {
   }
 }
 
-/* The ways to read a book (book-notes.js): the switch stays in sight over the
-   text; the numbers of its analysis; the passages with the reader's own note. */
-.reading-modes {
+/* The ways to read a book (book-notes.js): the switch stands over the panel; on
+   a phone, where the panel is a sheet, it is a strip under the site's header
+   that the text goes behind. The numbers of its analysis; the passages with the reader's own note. */
+.reader-side {
   position: sticky;
   top: 72px;
-  z-index: 5;
   display: flex;
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto 1rem;
+  flex-direction: column;
+  max-height: calc(100vh - 96px);
+}
+
+.reader-side .reader-panel {
+  position: static;
+  min-height: 0;
+  max-height: none;
+}
+
+.reading-modes {
+  display: flex;
+  flex: none;
+  margin-bottom: .75rem;
   padding: 3px;
   border: 1px solid var(--border-soft);
   border-radius: 999px;
@@ -3543,18 +3549,61 @@ button.course-chip:hover {
 }
 
 .reading-modes > * {
-  padding: .3rem .9rem;
+  flex: 1 1 auto;
+  padding: .3rem .6rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: inherit;
   font-size: .9rem;
+  text-align: center;
   text-decoration: none;
 }
 
 .reading-modes [aria-pressed="true"] {
   background: var(--brand);
   color: var(--brand-contrast);
+}
+
+@media (max-width: 991.98px) {
+  .reader-grid.has-modes {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .reader-side {
+    display: contents;
+  }
+
+  .reader-side .reader-panel {
+    position: fixed;
+    max-height: 55vh;
+  }
+
+  .has-modes .reading-modes {
+    position: sticky;
+    top: 56px;
+    z-index: 5;
+    order: -1;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .has-modes .reading-modes > * {
+    border-radius: 11px;
+  }
+
+  .has-modes .reader-main {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .reading-modes > * {
+    padding: .3rem .25rem;
+    font-size: .8rem;
+  }
 }
 
 .reader-word.has-note:not(.is-active):not(.is-phrase) {
@@ -3601,6 +3650,103 @@ button.course-chip:hover {
 
 .analysis-list li p {
   margin: 0;
+}
+
+.analysis-tags {
+  margin-top: .5rem !important;
+  font-size: .8rem;
+}
+
+.analysis-tags a {
+  display: inline-block;
+  margin: 0 .3rem .3rem 0;
+  padding: .1rem .55rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  color: var(--muted-text);
+  text-decoration: none;
+}
+
+.analysis-tags a:hover,
+.analysis-tags a:focus-visible {
+  border-color: var(--brand);
+  color: inherit;
+}
+
+.in-english,
+.analysis-essay {
+  margin-top: .4rem;
+}
+
+.in-english summary,
+.analysis-essay summary,
+.exam-topic summary {
+  color: var(--muted-text);
+  font-size: .85rem;
+}
+
+.in-english p,
+.analysis-essay p {
+  margin: .25rem 0 0;
+}
+
+.analysis-essay p,
+.exam-quotes p {
+  font-style: italic;
+}
+
+.exam-nav {
+  margin-bottom: .75rem;
+}
+
+.exam-nav a {
+  margin: 0 .35rem .5rem 0;
+}
+
+.exam .content-section {
+  margin-bottom: 1rem;
+  scroll-margin-top: 72px;
+}
+
+.exam-topic {
+  scroll-margin-top: 80px;
+}
+
+.exam-topic + .exam-topic {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.exam-topic > p {
+  margin-bottom: .25rem;
+}
+
+/* The plan of an essay: a point a line. */
+.exam-topic > p,
+.exam-topic .in-english p {
+  white-space: pre-line;
+}
+
+.exam-quotes {
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exam-quotes li {
+  margin-bottom: .75rem;
+}
+
+.exam-quotes p {
+  margin: 0;
+}
+
+.exam-quotes .book-note-quote {
+  margin-bottom: .1rem;
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: none;
 }
 
 .analysis-list .book-note-quote {

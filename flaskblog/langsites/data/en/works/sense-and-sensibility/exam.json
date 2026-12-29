@@ -1,0 +1,554 @@
+{
+ "themes": [
+  {
+   "key": "sense",
+   "name": {
+    "en": "Sense and sensibility",
+    "uk": "Розум і чуття",
+    "es": "Juicio y sensibilidad",
+    "fr": "Raison et sensibilité",
+    "ca": "Seny i sentiment",
+    "de": "Verstand und Gefühl"
+   },
+   "text": {
+    "en": "The title does not set a good quality against a bad one. Elinor feels deeply and Marianne is intelligent. The novel asks how feeling should be governed, and both sisters move towards a balance.",
+    "uk": "Назва не протиставляє добру рису поганій. Елінор глибоко відчуває, а Маріанна розумна. Роман питає, як керувати почуттям, і обидві сестри рухаються до рівноваги.",
+    "es": "El título no opone una cualidad buena a una mala. Elinor siente hondamente y Marianne es inteligente. La novela pregunta cómo gobernar el sentimiento, y las dos hermanas avanzan hacia un equilibrio.",
+    "fr": "Le titre n’oppose pas une bonne qualité à une mauvaise. Elinor éprouve des sentiments profonds et Marianne est intelligente. Le roman demande comment gouverner le sentiment, et les deux sœurs vont vers un équilibre.",
+    "ca": "El títol no oposa una bona qualitat a una de dolenta. L’Elinor sent profundament i la Marianne és intel·ligent. La novel·la pregunta com governar el sentiment, i les dues germanes avancen cap a un equilibri.",
+    "de": "Der Titel stellt nicht eine gute Eigenschaft gegen eine schlechte. Elinor fühlt tief, und Marianne ist klug. Der Roman fragt, wie man Gefühl beherrscht, und beide Schwestern bewegen sich auf ein Gleichgewicht zu."
+   }
+  },
+  {
+   "key": "money",
+   "name": {
+    "en": "Money, inheritance and the position of women",
+    "uk": "Гроші, спадок і становище жінок",
+    "es": "El dinero, la herencia y la situación de las mujeres",
+    "fr": "L’argent, l’héritage et la condition des femmes",
+    "ca": "Els diners, l’herència i la situació de les dones",
+    "de": "Geld, Erbe und die Stellung der Frau"
+   },
+   "text": {
+    "en": "Austen gives exact sums. Income decides where one lives, whom one can marry and who has to be polite to whom. Women can hardly earn or inherit, so their feelings are never free from economics.",
+    "uk": "Остін називає точні суми. Дохід визначає, де жити, з ким одружитися і хто з ким мусить бути чемним. Жінки майже не можуть заробляти чи успадковувати, тож їхні почуття ніколи не вільні від грошей.",
+    "es": "Austen da cifras exactas. La renta decide dónde se vive, con quién se puede casar uno y quién debe ser amable con quién. Las mujeres apenas pueden ganar dinero o heredar, así que sus sentimientos nunca están libres de la economía.",
+    "fr": "Austen donne des sommes exactes. Le revenu décide du lieu où l’on vit, de qui l’on épouse et de qui doit être poli envers qui. Les femmes ne peuvent guère gagner d’argent ni hériter : leurs sentiments ne sont jamais libres de l’économie.",
+    "ca": "Austen dona xifres exactes. La renda decideix on es viu, amb qui es pot casar un i qui ha de ser amable amb qui. Les dones gairebé no poden guanyar diners ni heretar, de manera que els seus sentiments mai no són lliures de l’economia.",
+    "de": "Austen nennt genaue Summen. Das Einkommen bestimmt, wo man wohnt, wen man heiraten kann und wer zu wem höflich sein muss. Frauen können kaum verdienen oder erben, ihre Gefühle sind daher nie frei von Ökonomie."
+   }
+  },
+  {
+   "key": "marriage",
+   "name": {
+    "en": "Love and marriage",
+    "uk": "Кохання і шлюб",
+    "es": "El amor y el matrimonio",
+    "fr": "L’amour et le mariage",
+    "ca": "L’amor i el matrimoni",
+    "de": "Liebe und Ehe"
+   },
+   "text": {
+    "en": "The novel sets many couples side by side: marriages for looks, for money, by calculation and from affection. Its happy endings rest on respect and a sufficient income as well as on love.",
+    "uk": "Роман ставить поруч багато пар: шлюби через вроду, гроші, розрахунок і прихильність. Щасливі фінали тримаються не лише на коханні, а й на повазі та достатньому доході.",
+    "es": "La novela pone muchas parejas una junto a otra: matrimonios por belleza, por dinero, por cálculo y por afecto. Los finales felices se apoyan en el respeto y en una renta suficiente, además del amor.",
+    "fr": "Le roman met de nombreux couples côte à côte : mariages pour la beauté, pour l’argent, par calcul et par affection. Les fins heureuses reposent sur le respect et un revenu suffisant autant que sur l’amour.",
+    "ca": "La novel·la posa moltes parelles l’una al costat de l’altra: matrimonis per bellesa, per diners, per càlcul i per afecte. Els finals feliços es basen en el respecte i en una renda suficient, a més de l’amor.",
+    "de": "Der Roman stellt viele Paare nebeneinander: Ehen aus Schönheit, Geld, Berechnung und Zuneigung. Das glückliche Ende beruht neben der Liebe auch auf Achtung und einem ausreichenden Einkommen."
+   }
+  },
+  {
+   "key": "secrets",
+   "name": {
+    "en": "Secrecy and silence",
+    "uk": "Таємниці й мовчання",
+    "es": "El secreto y el silencio",
+    "fr": "Le secret et le silence",
+    "ca": "El secret i el silenci",
+    "de": "Geheimnis und Schweigen"
+   },
+   "text": {
+    "en": "Almost everyone hides something: Edward, Lucy, Brandon, Willoughby, Elinor. Secrets drive the plot, and the promise to keep silent tests Elinor as severely as open grief tests Marianne.",
+    "uk": "Майже кожен щось приховує: Едвард, Люсі, Брендон, Віллоубі, Елінор. Таємниці рухають сюжет, а обіцянка мовчати випробовує Елінор так само суворо, як відкрите горе Маріанну.",
+    "es": "Casi todos ocultan algo: Edward, Lucy, Brandon, Willoughby, Elinor. Los secretos mueven la trama, y la promesa de callar pone a prueba a Elinor con tanta dureza como la pena abierta a Marianne.",
+    "fr": "Presque tous cachent quelque chose : Edward, Lucy, Brandon, Willoughby, Elinor. Les secrets font avancer l’intrigue, et la promesse de se taire éprouve Elinor aussi durement que le chagrin déclaré éprouve Marianne.",
+    "ca": "Gairebé tothom amaga alguna cosa: l’Edward, la Lucy, en Brandon, en Willoughby, l’Elinor. Els secrets mouen la trama, i la promesa de callar posa a prova l’Elinor tan durament com la pena oberta la Marianne.",
+    "de": "Fast alle verbergen etwas: Edward, Lucy, Brandon, Willoughby, Elinor. Geheimnisse treiben die Handlung, und das Schweigeversprechen prüft Elinor so hart wie der offene Kummer Marianne."
+   }
+  },
+  {
+   "key": "judgement",
+   "name": {
+    "en": "First impressions and judgement",
+    "uk": "Перше враження і судження",
+    "es": "Las primeras impresiones y el juicio",
+    "fr": "Les premières impressions et le jugement",
+    "ca": "Les primeres impressions i el judici",
+    "de": "Erster Eindruck und Urteil"
+   },
+   "text": {
+    "en": "Characters read signs, such as looks, letters, rings and rumours, and often read them wrongly. The reader is led into the same mistakes, and learning to judge slowly becomes part of the sisters’ education.",
+    "uk": "Герої читають знаки: зовнішність, листи, персні, чутки, і часто хибно. Читача втягують у ті самі помилки, а вміння судити не поспіхом стає частиною виховання сестер.",
+    "es": "Los personajes leen señales, como el aspecto, las cartas, los anillos o los rumores, y a menudo las leen mal. El lector cae en los mismos errores, y aprender a juzgar sin prisa forma parte de la educación de las hermanas.",
+    "fr": "Les personnages lisent des signes, apparence, lettres, bagues, rumeurs, et se trompent souvent. Le lecteur est conduit aux mêmes erreurs ; apprendre à juger lentement fait partie de l’éducation des sœurs.",
+    "ca": "Els personatges llegeixen senyals, com l’aspecte, les cartes, els anells o els rumors, i sovint els llegeixen malament. El lector cau en els mateixos errors, i aprendre a jutjar sense pressa forma part de l’educació de les germanes.",
+    "de": "Die Figuren deuten Zeichen wie Aussehen, Briefe, Ringe und Gerüchte, und oft deuten sie sie falsch. Der Leser gerät in dieselben Irrtümer; langsam zu urteilen gehört zur Erziehung der Schwestern."
+   }
+  },
+  {
+   "key": "society",
+   "name": {
+    "en": "Manners and society",
+    "uk": "Манери й товариство",
+    "es": "Los modales y la sociedad",
+    "fr": "Les manières et la société",
+    "ca": "Els modals i la societat",
+    "de": "Umgangsformen und Gesellschaft"
+   },
+   "text": {
+    "en": "Politeness can be kindness, as with Elinor, or an empty surface, as with Lady Middleton. Austen asks what a civil lie costs, who pays for it and what happens when somebody refuses to tell it.",
+    "uk": "Чемність може бути добротою, як у Елінор, або порожньою оболонкою, як у леді Міддлтон. Остін питає, чого коштує ввічлива неправда, хто за неї платить і що буває, коли хтось відмовляється її казати.",
+    "es": "La cortesía puede ser bondad, como en Elinor, o una superficie vacía, como en lady Middleton. Austen pregunta qué cuesta una mentira educada, quién la paga y qué ocurre cuando alguien se niega a decirla.",
+    "fr": "La politesse peut être bonté, comme chez Elinor, ou surface vide, comme chez Lady Middleton. Austen demande ce que coûte un mensonge poli, qui le paie, et ce qui arrive quand quelqu’un refuse de le dire.",
+    "ca": "La cortesia pot ser bondat, com en l’Elinor, o una superfície buida, com en lady Middleton. Austen pregunta què costa una mentida educada, qui la paga i què passa quan algú es nega a dir-la.",
+    "de": "Höflichkeit kann Güte sein wie bei Elinor oder leere Oberfläche wie bei Lady Middleton. Austen fragt, was eine höfliche Lüge kostet, wer dafür zahlt und was geschieht, wenn jemand sie verweigert."
+   }
+  },
+  {
+   "key": "selfishness",
+   "name": {
+    "en": "Selfishness and kindness",
+    "uk": "Егоїзм і доброта",
+    "es": "El egoísmo y la bondad",
+    "fr": "L’égoïsme et la bonté",
+    "ca": "L’egoisme i la bondat",
+    "de": "Selbstsucht und Güte"
+   },
+   "text": {
+    "en": "The real moral line does not run between sense and sensibility but between selfish and generous people. John, Fanny, Lucy and Willoughby follow their interest; Elinor, Brandon and Mrs. Jennings help without gain.",
+    "uk": "Справжня моральна межа проходить не між розумом і чуттям, а між себелюбними й щедрими людьми. Джон, Фанні, Люсі й Віллоубі дбають про свій інтерес; Елінор, Брендон і місіс Дженнінгс допомагають без вигоди.",
+    "es": "La verdadera línea moral no separa el juicio de la sensibilidad, sino a los egoístas de los generosos. John, Fanny, Lucy y Willoughby siguen su interés; Elinor, Brandon y la señora Jennings ayudan sin ganar nada.",
+    "fr": "La vraie ligne morale ne passe pas entre raison et sensibilité, mais entre égoïstes et généreux. John, Fanny, Lucy et Willoughby suivent leur intérêt ; Elinor, Brandon et Mrs. Jennings aident sans rien y gagner.",
+    "ca": "La veritable línia moral no separa el seny del sentiment, sinó els egoistes dels generosos. En John, la Fanny, la Lucy i en Willoughby segueixen el seu interès; l’Elinor, en Brandon i la senyora Jennings ajuden sense guanyar-hi res.",
+    "de": "Die eigentliche moralische Grenze verläuft nicht zwischen Verstand und Gefühl, sondern zwischen selbstsüchtigen und großzügigen Menschen. John, Fanny, Lucy und Willoughby folgen ihrem Vorteil; Elinor, Brandon und Mrs. Jennings helfen ohne Gewinn."
+   }
+  },
+  {
+   "key": "nature",
+   "name": {
+    "en": "Nature, home and Romantic taste",
+    "uk": "Природа, дім і романтичний смак",
+    "es": "La naturaleza, el hogar y el gusto romántico",
+    "fr": "La nature, le foyer et le goût romantique",
+    "ca": "La natura, la llar i el gust romàntic",
+    "de": "Natur, Heimat und romantischer Geschmack"
+   },
+   "text": {
+    "en": "Trees, wind and dead leaves show Marianne’s sincere feeling and also the literary fashion that shapes it. Austen smiles at the language of the picturesque, but not at the loss of a home.",
+    "uk": "Дерева, вітер і сухе листя показують щире почуття Маріанни, а водночас літературну моду, яка його формує. Остін усміхається з мови «живописного», але не з утрати дому.",
+    "es": "Los árboles, el viento y las hojas secas muestran el sentimiento sincero de Marianne y también la moda literaria que lo moldea. Austen sonríe ante el lenguaje de lo pintoresco, pero no ante la pérdida de un hogar.",
+    "fr": "Les arbres, le vent et les feuilles mortes montrent le sentiment sincère de Marianne, mais aussi la mode littéraire qui le façonne. Austen sourit du langage du pittoresque, non de la perte d’un foyer.",
+    "ca": "Els arbres, el vent i les fulles seques mostren el sentiment sincer de la Marianne i també la moda literària que el modela. Austen somriu davant el llenguatge del pintoresc, però no davant la pèrdua d’una llar.",
+    "de": "Bäume, Wind und welkes Laub zeigen Mariannes echtes Gefühl und zugleich die literarische Mode, die es formt. Austen lächelt über die Sprache des Pittoresken, nicht aber über den Verlust der Heimat."
+   }
+  }
+ ],
+ "devices": [
+  {
+   "key": "irony",
+   "name": {
+    "en": "Irony",
+    "uk": "іронія",
+    "es": "ironía",
+    "fr": "ironie",
+    "ca": "ironia",
+    "de": "Ironie"
+   },
+   "text": {
+    "en": "Saying one thing and meaning another (verbal irony), or a situation in which the reader knows more than the characters (dramatic irony). In Austen it is usually found in a calm, reasonable-looking sentence.",
+    "uk": "Кажуть одне, а мають на увазі інше (словесна іронія), або читач знає більше за героїв (драматична іронія). В Остін вона зазвичай схована у спокійному, на вигляд розсудливому реченні.",
+    "es": "Decir una cosa y querer decir otra (ironía verbal), o una situación en que el lector sabe más que los personajes (ironía dramática). En Austen suele esconderse en una frase tranquila y de aspecto razonable.",
+    "fr": "Dire une chose et en penser une autre (ironie verbale), ou situation où le lecteur en sait plus que les personnages (ironie dramatique). Chez Austen, elle se cache d’ordinaire dans une phrase calme et d’apparence raisonnable.",
+    "ca": "Dir una cosa i voler-ne dir una altra (ironia verbal), o una situació en què el lector sap més que els personatges (ironia dramàtica). En Austen se sol amagar en una frase tranquil·la i d’aspecte raonable.",
+    "de": "Etwas sagen und etwas anderes meinen (verbale Ironie) oder eine Lage, in der der Leser mehr weiß als die Figuren (dramatische Ironie). Bei Austen steckt sie meist in einem ruhigen, vernünftig klingenden Satz."
+   }
+  },
+  {
+   "key": "fid",
+   "name": {
+    "en": "Free indirect discourse",
+    "uk": "невласне-пряма мова",
+    "es": "estilo indirecto libre",
+    "fr": "discours indirect libre",
+    "ca": "estil indirecte lliure",
+    "de": "erlebte Rede"
+   },
+   "text": {
+    "en": "The narrator, in the third person and the past tense, takes over a character’s words and way of thinking without “she thought”. Austen is one of the first English novelists to use it systematically.",
+    "uk": "Оповідач у третій особі й минулому часі переймає слова й хід думок героя без «подумала вона». Остін одна з перших серед англійських романістів уживає цей прийом систематично.",
+    "es": "El narrador, en tercera persona y en pasado, adopta las palabras y el modo de pensar de un personaje sin decir «pensó ella». Austen es de los primeros novelistas ingleses que lo usan de forma sistemática.",
+    "fr": "Le narrateur, à la troisième personne et au passé, reprend les mots et la pensée d’un personnage sans « pensa-t-elle ». Austen est l’une des premières romancières anglaises à l’employer de façon systématique.",
+    "ca": "El narrador, en tercera persona i en passat, adopta les paraules i la manera de pensar d’un personatge sense dir «va pensar ella». Austen és dels primers novel·listes anglesos que el fan servir de manera sistemàtica.",
+    "de": "Der Erzähler übernimmt in dritter Person und Vergangenheit Worte und Denkweise einer Figur, ohne „dachte sie“. Austen gehört zu den ersten englischen Romanautoren, die das systematisch nutzen."
+   }
+  },
+  {
+   "key": "satire",
+   "name": {
+    "en": "Satire",
+    "uk": "сатира",
+    "es": "sátira",
+    "fr": "satire",
+    "ca": "sàtira",
+    "de": "Satire"
+   },
+   "text": {
+    "en": "Making a vice or a social habit ridiculous. Austen’s targets are greed, vanity, empty conversation and literary fashion; her weapon is comic exaggeration delivered with a straight face.",
+    "uk": "Висміювання вади чи суспільної звички. Мішені Остін: жадібність, марнославство, порожні розмови й літературна мода; її зброя: комічне перебільшення з незворушним виглядом.",
+    "es": "Ridiculizar un vicio o una costumbre social. Los blancos de Austen son la codicia, la vanidad, la conversación vacía y la moda literaria; su arma, la exageración cómica dicha con cara seria.",
+    "fr": "Rendre ridicule un vice ou une habitude sociale. Austen vise l’avidité, la vanité, la conversation creuse et la mode littéraire ; son arme est l’exagération comique dite avec le plus grand sérieux.",
+    "ca": "Ridiculitzar un vici o un costum social. Els blancs d’Austen són la cobdícia, la vanitat, la conversa buida i la moda literària; la seva arma, l’exageració còmica dita amb cara seriosa.",
+    "de": "Ein Laster oder eine gesellschaftliche Gewohnheit lächerlich machen. Austens Ziele sind Habgier, Eitelkeit, leeres Gerede und literarische Mode; ihre Waffe ist die komische Übertreibung mit ernster Miene."
+   }
+  },
+  {
+   "key": "speech",
+   "name": {
+    "en": "Characterisation through speech",
+    "uk": "характеристика через мовлення",
+    "es": "caracterización por el habla",
+    "fr": "caractérisation par la parole",
+    "ca": "caracterització per la parla",
+    "de": "Charakterisierung durch Sprache"
+   },
+   "text": {
+    "en": "Vocabulary, grammar and sentence length tell us who a person is: Lucy’s mistakes, Mrs. Jennings’s loud warmth, Marianne’s superlatives, Elinor’s careful verbs.",
+    "uk": "Слова, граматика й довжина речень показують, хто перед нами: помилки Люсі, гучна теплота місіс Дженнінгс, найвищі ступені Маріанни, обережні дієслова Елінор.",
+    "es": "El vocabulario, la gramática y la longitud de las frases dicen quién es cada uno: los errores de Lucy, la calidez ruidosa de la señora Jennings, los superlativos de Marianne, los verbos prudentes de Elinor.",
+    "fr": "Le vocabulaire, la grammaire et la longueur des phrases disent qui est chacun : les fautes de Lucy, la chaleur bruyante de Mrs. Jennings, les superlatifs de Marianne, les verbes prudents d’Elinor.",
+    "ca": "El vocabulari, la gramàtica i la llargada de les frases diuen qui és cadascú: els errors de la Lucy, la calidesa sorollosa de la senyora Jennings, els superlatius de la Marianne, els verbs prudents de l’Elinor.",
+    "de": "Wortwahl, Grammatik und Satzlänge verraten, wer jemand ist: Lucys Fehler, Mrs. Jennings’ laute Herzlichkeit, Mariannes Superlative, Elinors vorsichtige Verben."
+   }
+  },
+  {
+   "key": "contrast",
+   "name": {
+    "en": "Contrast and foil",
+    "uk": "контраст і персонаж-антипод",
+    "es": "contraste y personaje contrapunto",
+    "fr": "contraste et personnage repoussoir",
+    "ca": "contrast i personatge contrapunt",
+    "de": "Kontrast und Gegenfigur"
+   },
+   "text": {
+    "en": "Two characters or scenes placed side by side so that each explains the other: Elinor and Marianne, Brandon and Willoughby, the two sudden departures, the two broken hearts.",
+    "uk": "Двоє героїв або дві сцени поставлені поруч, щоб пояснювати одне одного: Елінор і Маріанна, Брендон і Віллоубі, два раптові від’їзди, два розбиті серця.",
+    "es": "Dos personajes o escenas colocados uno junto a otro para que se expliquen mutuamente: Elinor y Marianne, Brandon y Willoughby, las dos partidas repentinas, los dos corazones rotos.",
+    "fr": "Deux personnages ou deux scènes placés côte à côte pour s’éclairer l’un l’autre : Elinor et Marianne, Brandon et Willoughby, les deux départs soudains, les deux cœurs brisés.",
+    "ca": "Dos personatges o escenes col·locats l’un al costat de l’altre perquè s’expliquin mútuament: l’Elinor i la Marianne, en Brandon i en Willoughby, les dues partides sobtades, els dos cors trencats.",
+    "de": "Zwei Figuren oder Szenen stehen nebeneinander und erklären sich gegenseitig: Elinor und Marianne, Brandon und Willoughby, die zwei plötzlichen Abreisen, die zwei gebrochenen Herzen."
+   }
+  },
+  {
+   "key": "symbol",
+   "name": {
+    "en": "Symbolic detail",
+    "uk": "символічна деталь",
+    "es": "detalle simbólico",
+    "fr": "détail symbolique",
+    "ca": "detall simbòlic",
+    "de": "symbolisches Detail"
+   },
+   "text": {
+    "en": "An ordinary object that carries meaning: the lock of hair, the flannel waistcoat, the toothpick-case, the walnut trees. Austen uses few such objects, so each deserves attention.",
+    "uk": "Звичайна річ, яка несе значення: пасмо волосся, фланелевий жилет, футляр для зубочисток, горіхові дерева. Таких речей в Остін небагато, тож кожна варта уваги.",
+    "es": "Un objeto corriente cargado de sentido: el mechón de pelo, el chaleco de franela, el estuche para palillos, los nogales. Austen usa pocos, así que cada uno merece atención.",
+    "fr": "Un objet ordinaire chargé de sens : la mèche de cheveux, le gilet de flanelle, l’étui à cure-dents, les noyers. Austen en emploie peu, chacun mérite donc l’attention.",
+    "ca": "Un objecte corrent carregat de sentit: el floc de cabells, l’armilla de franel·la, l’estoig per a escuradents, les nogueres. Austen en fa servir pocs, així que cada un mereix atenció.",
+    "de": "Ein gewöhnlicher Gegenstand mit Bedeutung: die Haarlocke, die Flanellweste, das Zahnstocheretui, die Walnussbäume. Austen verwendet wenige davon, daher verdient jeder Beachtung."
+   }
+  },
+  {
+   "key": "allusion",
+   "name": {
+    "en": "Allusion",
+    "uk": "алюзія",
+    "es": "alusión",
+    "fr": "allusion",
+    "ca": "al·lusió",
+    "de": "Anspielung"
+   },
+   "text": {
+    "en": "A reference to another text: Shakespeare, Cowper, Pope, Scott. In this novel a reading list is a portrait: what people read, and how, shows what they expect from life.",
+    "uk": "Відсилання до іншого тексту: Шекспіра, Каупера, Поупа, Скотта. У цьому романі список прочитаного є портретом: що і як люди читають, показує, чого вони чекають від життя.",
+    "es": "Referencia a otro texto: Shakespeare, Cowper, Pope, Scott. En esta novela una lista de lecturas es un retrato: lo que se lee, y cómo, muestra lo que cada uno espera de la vida.",
+    "fr": "Référence à un autre texte : Shakespeare, Cowper, Pope, Scott. Dans ce roman, une liste de lectures est un portrait : ce qu’on lit, et comment, montre ce qu’on attend de la vie.",
+    "ca": "Referència a un altre text: Shakespeare, Cowper, Pope, Scott. En aquesta novel·la una llista de lectures és un retrat: el que es llegeix, i com, mostra què espera cadascú de la vida.",
+    "de": "Verweis auf einen anderen Text: Shakespeare, Cowper, Pope, Scott. In diesem Roman ist eine Leseliste ein Porträt: Was und wie jemand liest, zeigt, was er vom Leben erwartet."
+   }
+  },
+  {
+   "key": "foreshadow",
+   "name": {
+    "en": "Foreshadowing",
+    "uk": "передвіщення",
+    "es": "anticipación",
+    "fr": "annonce",
+    "ca": "anticipació",
+    "de": "Vorausdeutung"
+   },
+   "text": {
+    "en": "A small hint of what is to come: an unfinished sentence, a maxim stated too confidently, praise that says nothing about character. On a second reading these places become ironic.",
+    "uk": "Дрібний натяк на те, що буде: незакінчене речення, надто впевнена максима, похвала, яка нічого не каже про вдачу. Під час другого читання ці місця стають іронічними.",
+    "es": "Un pequeño indicio de lo que vendrá: una frase inacabada, una máxima dicha con demasiada seguridad, un elogio que no dice nada del carácter. En una segunda lectura estos pasajes se vuelven irónicos.",
+    "fr": "Un petit indice de ce qui viendra : une phrase inachevée, une maxime trop assurée, un éloge muet sur le caractère. À la seconde lecture, ces passages deviennent ironiques.",
+    "ca": "Un petit indici del que vindrà: una frase inacabada, una màxima dita amb massa seguretat, un elogi que no diu res del caràcter. En una segona lectura aquests passatges es tornen irònics.",
+    "de": "Ein kleiner Hinweis auf Kommendes: ein unvollendeter Satz, eine zu selbstsichere Maxime, ein Lob, das nichts über den Charakter sagt. Beim zweiten Lesen werden diese Stellen ironisch."
+   }
+  },
+  {
+   "key": "structure",
+   "name": {
+    "en": "Structure and plot",
+    "uk": "композиція і сюжет",
+    "es": "estructura y trama",
+    "fr": "structure et intrigue",
+    "ca": "estructura i trama",
+    "de": "Aufbau und Handlung"
+   },
+   "text": {
+    "en": "The plots of the two sisters run in parallel: attachment, sudden parting, discovery of another woman, recovery. Austen also relies on misunderstandings, surprise entrances and chapters that end on a turn.",
+    "uk": "Сюжети двох сестер ідуть паралельно: прихильність, раптова розлука, звістка про іншу жінку, одужання. Остін спирається також на непорозуміння, несподівані появи й розділи, що закінчуються поворотом.",
+    "es": "Las tramas de las dos hermanas corren en paralelo: afecto, separación repentina, descubrimiento de otra mujer, recuperación. Austen se apoya también en malentendidos, entradas por sorpresa y capítulos que acaban con un giro.",
+    "fr": "Les intrigues des deux sœurs sont parallèles : attachement, séparation soudaine, découverte d’une autre femme, guérison. Austen recourt aussi aux malentendus, aux entrées inattendues et aux fins de chapitre en coup de théâtre.",
+    "ca": "Les trames de les dues germanes corren en paral·lel: afecte, separació sobtada, descobriment d’una altra dona, recuperació. Austen es basa també en malentesos, entrades per sorpresa i capítols que acaben amb un gir.",
+    "de": "Die Handlungen der beiden Schwestern verlaufen parallel: Zuneigung, plötzliche Trennung, Entdeckung einer anderen Frau, Genesung. Austen setzt außerdem auf Missverständnisse, überraschende Auftritte und Kapitelschlüsse mit Wendung."
+   }
+  },
+  {
+   "key": "context",
+   "name": {
+    "en": "Historical context",
+    "uk": "історичний контекст",
+    "es": "contexto histórico",
+    "fr": "contexte historique",
+    "ca": "context històric",
+    "de": "historischer Kontext"
+   },
+   "text": {
+    "en": "Facts of the period that a modern reader may miss: money, law, etiquette, fashion. In an essay use them to explain a passage, not as a separate history lesson.",
+    "uk": "Факти доби, які сучасний читач може не помітити: гроші, закон, етикет, мода. В есе поясніть ними уривок, а не пишіть окрему довідку з історії.",
+    "es": "Datos de la época que un lector actual puede pasar por alto: dinero, leyes, etiqueta, moda. En un ensayo úsalos para explicar un pasaje, no como una lección de historia aparte.",
+    "fr": "Des faits d’époque qu’un lecteur moderne peut manquer : argent, droit, étiquette, mode. Dans une dissertation, servez-vous-en pour expliquer un passage, non comme d’un cours d’histoire à part.",
+    "ca": "Fets de l’època que un lector actual pot passar per alt: diners, lleis, etiqueta, moda. En un assaig fes-los servir per explicar un passatge, no com una lliçó d’història a part.",
+    "de": "Tatsachen der Zeit, die heutigen Lesern entgehen können: Geld, Recht, Etikette, Mode. Erklären Sie damit im Essay eine Textstelle, statt eine eigene Geschichtsstunde zu halten."
+   }
+  }
+ ],
+ "characters": [
+  {
+   "title": "Elinor Dashwood",
+   "text": {
+    "en": "Nineteen, the centre of consciousness of the novel: we see most events through her. Her “exertion” is an active effort, not coldness. A good essay also notes her limits: she can be wrong about Edward and briefly charmed by Willoughby.",
+    "uk": "Дев’ятнадцять років, свідомість, крізь яку ми бачимо більшість подій. Її «exertion» означає діяльне зусилля, а не холодність. Гарне есе зауважить і її межі: вона помиляється щодо Едварда й на мить піддається чарам Віллоубі.",
+    "es": "Diecinueve años, la conciencia a través de la cual vemos casi todo. Su «exertion» es un esfuerzo activo, no frialdad. Un buen ensayo señala también sus límites: se equivoca con Edward y por un momento cede al encanto de Willoughby.",
+    "fr": "Dix-neuf ans, conscience à travers laquelle nous voyons presque tout. Son « exertion » est un effort actif, non de la froideur. Une bonne dissertation note aussi ses limites : elle se trompe sur Edward et cède un instant au charme de Willoughby.",
+    "ca": "Dinou anys, la consciència a través de la qual ho veiem gairebé tot. La seva «exertion» és un esforç actiu, no fredor. Un bon assaig n’assenyala també els límits: s’equivoca amb l’Edward i per un moment cedeix a l’encant d’en Willoughby.",
+    "de": "Neunzehn, das Bewusstsein, durch das wir das meiste sehen. Ihre „exertion“ ist tätige Anstrengung, keine Kälte. Ein guter Essay nennt auch ihre Grenzen: Sie irrt sich über Edward und erliegt kurz Willoughbys Charme."
+   }
+  },
+  {
+   "title": "Marianne Dashwood",
+   "text": {
+    "en": "Sixteen at the beginning. Honest, gifted and extreme; she takes books as a guide to life. She changes most, through illness and through learning of her sister’s suffering. The debate for an exam: does she mature, or is she tamed?",
+    "uk": "На початку шістнадцять років. Чесна, обдарована, крайня в усьому; книжки для неї є порадником у житті. Змінюється найбільше: через хворобу і через відкриття сестриного болю. Питання для іспиту: вона дорослішає чи її приборкують?",
+    "es": "Dieciséis años al principio. Sincera, dotada y extrema; toma los libros como guía de la vida. Es la que más cambia, por la enfermedad y por descubrir el dolor de su hermana. El debate para el examen: ¿madura o la doman?",
+    "fr": "Seize ans au début. Honnête, douée, excessive ; les livres lui servent de guide de vie. C’est elle qui change le plus, par la maladie et en découvrant la souffrance de sa sœur. Le débat pour l’examen : mûrit-elle ou est-elle domptée ?",
+    "ca": "Setze anys al principi. Sincera, dotada i extrema; pren els llibres com a guia de la vida. És la que més canvia, per la malaltia i per descobrir el dolor de la germana. El debat per a l’examen: madura o la dobleguen?",
+    "de": "Zu Beginn sechzehn. Ehrlich, begabt, extrem; Bücher sind ihr Ratgeber fürs Leben. Sie verändert sich am meisten, durch die Krankheit und die Entdeckung des Leids ihrer Schwester. Streitfrage für die Prüfung: Reift sie, oder wird sie gezähmt?"
+   }
+  },
+  {
+   "title": "John Willoughby",
+   "text": {
+    "en": "The attractive seducer who turns out to be weak rather than monstrous. His confession in chapter 44 complicates the judgement: he did love Marianne, and he still chose money. Compare Wickham in Pride and Prejudice.",
+    "uk": "Привабливий спокусник, який виявляється радше слабким, ніж чудовиськом. Його сповідь у розділі 44 ускладнює вирок: він справді любив Маріанну і все ж вибрав гроші. Порівняйте з Вікгемом із «Pride and Prejudice».",
+    "es": "El seductor atractivo que resulta más débil que monstruoso. Su confesión del capítulo 44 complica el juicio: amaba a Marianne y aun así eligió el dinero. Compáralo con Wickham en Pride and Prejudice.",
+    "fr": "Le séducteur, qui se révèle plus faible que monstrueux. Sa confession du chapitre 44 complique le jugement : il aimait Marianne et a pourtant choisi l’argent. Comparez avec Wickham dans Pride and Prejudice.",
+    "ca": "El seductor atractiu que resulta més feble que monstruós. La seva confessió del capítol 44 complica el judici: estimava la Marianne i tot i així va triar els diners. Compara’l amb Wickham a Pride and Prejudice.",
+    "de": "Der reizvolle Verführer, der sich eher als schwach denn als monströs erweist. Sein Geständnis in Kapitel 44 erschwert das Urteil: Er liebte Marianne und wählte doch das Geld. Vergleichen Sie Wickham in Pride and Prejudice."
+   }
+  },
+  {
+   "title": "Colonel Brandon",
+   "text": {
+    "en": "The foil to Willoughby: silent, older, reliable. His past is the most romantic story in the novel, so “sense” and “sensibility” meet in him. He acts for others: Eliza, Edward, Marianne.",
+    "uk": "Антипод Віллоубі: мовчазний, старший, надійний. Його минуле є найромантичнішою історією роману, тож «sense» і «sensibility» в ньому сходяться. Він діє заради інших: Елайзи, Едварда, Маріанни.",
+    "es": "El contrapunto de Willoughby: callado, mayor, fiable. Su pasado es la historia más romántica de la novela, así que «sense» y «sensibility» se encuentran en él. Actúa por los demás: Eliza, Edward, Marianne.",
+    "fr": "Le contraire de Willoughby : silencieux, plus âgé, fiable. Son passé est l’histoire la plus romantique du roman : « sense » et « sensibility » se rejoignent en lui. Il agit pour les autres : Eliza, Edward, Marianne.",
+    "ca": "El contrapunt d’en Willoughby: callat, més gran, de confiança. El seu passat és la història més romàntica de la novel·la, de manera que «sense» i «sensibility» es troben en ell. Actua pels altres: l’Eliza, l’Edward, la Marianne.",
+    "de": "Das Gegenbild zu Willoughby: still, älter, verlässlich. Seine Vergangenheit ist die romantischste Geschichte des Romans, „sense“ und „sensibility“ treffen sich in ihm. Er handelt für andere: Eliza, Edward, Marianne."
+   }
+  },
+  {
+   "title": "Edward Ferrars",
+   "text": {
+    "en": "Shy and dependent on his mother’s money. He keeps his word to Lucy although he no longer loves her, and loses his inheritance for it. His passivity is a weakness, his loyalty a virtue; discuss both.",
+    "uk": "Сором’язливий і залежний від материних грошей. Дотримує слова, даного Люсі, хоч уже не любить її, і втрачає через це спадок. Пасивність є його слабкістю, вірність слову чеснотою; пишіть про обидві.",
+    "es": "Tímido y dependiente del dinero de su madre. Cumple la palabra dada a Lucy aunque ya no la ama, y por eso pierde la herencia. Su pasividad es una debilidad y su lealtad una virtud; comenta ambas.",
+    "fr": "Timide et dépendant de l’argent de sa mère. Il tient la parole donnée à Lucy bien qu’il ne l’aime plus, et y perd son héritage. Sa passivité est une faiblesse, sa loyauté une vertu ; parlez des deux.",
+    "ca": "Tímid i dependent dels diners de la mare. Compleix la paraula donada a la Lucy encara que ja no l’estima, i per això perd l’herència. La seva passivitat és una feblesa i la seva lleialtat una virtut; comenta-les totes dues.",
+    "de": "Schüchtern und vom Geld seiner Mutter abhängig. Er hält Lucy sein Wort, obwohl er sie nicht mehr liebt, und verliert dafür sein Erbe. Seine Passivität ist eine Schwäche, seine Treue eine Tugend; behandeln Sie beides."
+   }
+  },
+  {
+   "title": "Lucy Steele",
+   "text": {
+    "en": "Elinor’s rival and dark double: she too controls herself and hides her feelings, but for gain. She shows that self-command is not a virtue in itself; the motive matters.",
+    "uk": "Суперниця Елінор і її темний двійник: теж володіє собою і ховає почуття, але заради вигоди. Вона показує, що самовладання саме собою ще не чеснота; важить мотив.",
+    "es": "Rival de Elinor y su doble oscuro: también se domina y oculta lo que siente, pero por provecho. Demuestra que el dominio de sí no es una virtud en sí mismo; importa el motivo.",
+    "fr": "Rivale d’Elinor et son double sombre : elle aussi se maîtrise et cache ses sentiments, mais par intérêt. Elle montre que la maîtrise de soi n’est pas une vertu en elle-même ; c’est le motif qui compte.",
+    "ca": "Rival de l’Elinor i el seu doble fosc: també es domina i amaga el que sent, però per profit. Demostra que el domini de si no és una virtut en si mateix; importa el motiu.",
+    "de": "Elinors Rivalin und dunkle Doppelgängerin: Auch sie beherrscht sich und verbirgt ihre Gefühle, aber aus Berechnung. Sie zeigt, dass Selbstbeherrschung an sich keine Tugend ist; es zählt das Motiv."
+   }
+  },
+  {
+   "title": "Mrs. Jennings",
+   "text": {
+    "en": "At first only vulgar and comic; by the end one of the kindest people in the book. The reader corrects a first impression, exactly as the sisters have to.",
+    "uk": "Спершу лише вульгарна й кумедна, а наприкінці одна з найдобріших людей у книжці. Читач виправляє перше враження, точнісінько як мусять сестри.",
+    "es": "Al principio solo vulgar y cómica; al final, una de las personas más bondadosas del libro. El lector corrige una primera impresión, igual que tienen que hacerlo las hermanas.",
+    "fr": "D’abord seulement vulgaire et comique ; à la fin, l’une des personnes les plus bonnes du livre. Le lecteur corrige une première impression, tout comme doivent le faire les sœurs.",
+    "ca": "Al principi només vulgar i còmica; al final, una de les persones més bondadoses del llibre. El lector corregeix una primera impressió, tal com ho han de fer les germanes.",
+    "de": "Anfangs nur derb und komisch, am Ende einer der gütigsten Menschen des Buches. Der Leser korrigiert einen ersten Eindruck, genau wie die Schwestern es müssen."
+   }
+  }
+ ],
+ "context": [
+  {
+   "title": "1811, “By a Lady”",
+   "text": {
+    "en": "Austen’s first published novel, printed anonymously as “By a Lady”. An early version, Elinor and Marianne, is thought to have been written in letters in the 1790s; the many letters in the plot may be a trace of it.",
+    "uk": "Перший надрукований роман Остін, анонімний: «By a Lady». Ранню версію, «Elinor and Marianne», вважають романом у листах 1790-х років; численні листи в сюжеті можуть бути її слідом.",
+    "es": "La primera novela publicada de Austen, anónima: «By a Lady». Se cree que una versión temprana, Elinor and Marianne, estaba escrita en cartas en la década de 1790; las muchas cartas de la trama pueden ser su huella.",
+    "fr": "Premier roman publié d’Austen, anonyme : « By a Lady ». On pense qu’une première version, Elinor and Marianne, était écrite en lettres dans les années 1790 ; les nombreuses lettres de l’intrigue en sont peut-être la trace.",
+    "ca": "La primera novel·la publicada d’Austen, anònima: «By a Lady». Es creu que una versió primerenca, Elinor and Marianne, estava escrita en cartes a la dècada de 1790; les moltes cartes de la trama en poden ser el rastre.",
+    "de": "Austens erster gedruckter Roman, anonym erschienen: „By a Lady“. Eine frühe Fassung, Elinor and Marianne, war vermutlich ein Briefroman der 1790er Jahre; die vielen Briefe der Handlung könnten eine Spur davon sein."
+   }
+  },
+  {
+   "title": "The cult of sensibility",
+   "text": {
+    "en": "In the second half of the eighteenth century, tears and delicate nerves were read as signs of virtue, for example in Henry Mackenzie’s The Man of Feeling (1771). By the 1790s many writers, Mary Wollstonecraft among them, warned that it harmed women.",
+    "uk": "У другій половині XVIII століття сльози й тонкі нерви вважали ознакою чесноти, наприклад у романі Генрі Маккензі «The Man of Feeling» (1771). У 1790-х багато авторів, серед них Мері Волстонкрафт, застерігали, що це шкодить жінкам.",
+    "es": "En la segunda mitad del siglo XVIII las lágrimas y los nervios delicados se leían como señales de virtud, por ejemplo en The Man of Feeling (1771), de Henry Mackenzie. En los años 1790 muchos autores, entre ellos Mary Wollstonecraft, advirtieron de que dañaba a las mujeres.",
+    "fr": "Dans la seconde moitié du XVIIIe siècle, larmes et nerfs délicats passaient pour des signes de vertu, par exemple dans The Man of Feeling (1771) de Henry Mackenzie. Dans les années 1790, bien des auteurs, dont Mary Wollstonecraft, mirent en garde contre ses effets sur les femmes.",
+    "ca": "A la segona meitat del segle XVIII les llàgrimes i els nervis delicats es llegien com a senyals de virtut, per exemple a The Man of Feeling (1771), de Henry Mackenzie. Als anys 1790 molts autors, entre ells Mary Wollstonecraft, van advertir que perjudicava les dones.",
+    "de": "In der zweiten Hälfte des 18. Jahrhunderts galten Tränen und zarte Nerven als Zeichen der Tugend, etwa in Henry Mackenzies The Man of Feeling (1771). In den 1790er Jahren warnten viele, darunter Mary Wollstonecraft, dass dies Frauen schade."
+   }
+  },
+  {
+   "title": "Property and inheritance",
+   "text": {
+    "en": "Estates usually passed to the eldest male so that they stayed whole. A widow and daughters depended on what was settled on them and on the goodwill of the heir. After Mr. Dashwood’s death his wife and three daughters have £500 a year between them.",
+    "uk": "Маєтки зазвичай переходили старшому з чоловіків, щоб лишатися цілими. Вдова й дочки залежали від записаного на них майна й доброї волі спадкоємця. Після смерті містера Дешвуда його дружина й три дочки мають 500 фунтів на рік на всіх.",
+    "es": "Las fincas solían pasar al mayor de los varones para que no se dividieran. La viuda y las hijas dependían de los bienes asignados y de la buena voluntad del heredero. Tras morir el señor Dashwood, su esposa y sus tres hijas tienen 500 libras al año entre todas.",
+    "fr": "Les domaines passaient en général à l’aîné des hommes pour rester entiers. La veuve et les filles dépendaient des biens qui leur étaient réservés et du bon vouloir de l’héritier. À la mort de Mr. Dashwood, sa femme et ses trois filles ont 500 livres par an à elles toutes.",
+    "ca": "Les finques solien passar al més gran dels homes perquè no es dividissin. La vídua i les filles depenien dels béns assignats i de la bona voluntat de l’hereu. Quan mor el senyor Dashwood, la seva dona i les tres filles tenen 500 lliures l’any entre totes.",
+    "de": "Güter gingen meist an den ältesten Mann, damit sie ungeteilt blieben. Witwe und Töchter hingen von dem für sie festgelegten Vermögen und vom guten Willen des Erben ab. Nach Mr. Dashwoods Tod haben seine Frau und drei Töchter zusammen 500 Pfund im Jahr."
+   }
+  }
+ ],
+ "critics": [
+  {
+   "title": "Marilyn Butler, Jane Austen and the War of Ideas (1975)",
+   "text": {
+    "en": "Reads the novel as conservative: in the debates after the French Revolution, Austen sides with self-discipline and social duty against the cult of individual feeling.",
+    "uk": "Читає роман як консервативний: у суперечках після Французької революції Остін стає на бік самодисципліни й обов’язку перед суспільством проти культу особистого почуття.",
+    "es": "Lee la novela como conservadora: en los debates posteriores a la Revolución francesa, Austen toma partido por la autodisciplina y el deber social frente al culto del sentimiento individual.",
+    "fr": "Lit le roman comme conservateur : dans les débats qui suivent la Révolution française, Austen prend le parti de la discipline de soi et du devoir social contre le culte du sentiment individuel.",
+    "ca": "Llegeix la novel·la com a conservadora: en els debats posteriors a la Revolució francesa, Austen pren partit per l’autodisciplina i el deure social contra el culte del sentiment individual.",
+    "de": "Liest den Roman als konservativ: In den Debatten nach der Französischen Revolution steht Austen auf der Seite von Selbstdisziplin und sozialer Pflicht gegen den Kult des individuellen Gefühls."
+   }
+  },
+  {
+   "title": "Sandra Gilbert and Susan Gubar, The Madwoman in the Attic (1979)",
+   "text": {
+    "en": "A feminist reading: beneath the polite surface, Austen shows how women must be silent, submit or pretend in order to survive. Useful for Elinor’s secrecy and for Marianne’s illness.",
+    "uk": "Феміністичне прочитання: під чемною поверхнею Остін показує, як жінки мусять мовчати, коритися чи вдавати, щоб вижити. Стане в пригоді, коли пишете про мовчання Елінор і хворобу Маріанни.",
+    "es": "Una lectura feminista: bajo la superficie educada, Austen muestra cómo las mujeres deben callar, someterse o fingir para sobrevivir. Útil para el silencio de Elinor y la enfermedad de Marianne.",
+    "fr": "Une lecture féministe : sous la surface polie, Austen montre comment les femmes doivent se taire, se soumettre ou feindre pour survivre. Utile pour le silence d’Elinor et la maladie de Marianne.",
+    "ca": "Una lectura feminista: sota la superfície educada, Austen mostra com les dones han de callar, sotmetre’s o fingir per sobreviure. Útil per al silenci de l’Elinor i la malaltia de la Marianne.",
+    "de": "Eine feministische Lesart: Unter der höflichen Oberfläche zeigt Austen, wie Frauen schweigen, sich fügen oder sich verstellen müssen, um zu bestehen. Nützlich für Elinors Schweigen und Mariannes Krankheit."
+   }
+  },
+  {
+   "title": "Claudia L. Johnson, Jane Austen: Women, Politics, and the Novel (1988)",
+   "text": {
+    "en": "Answers Butler: the novel is critical of property, family and male irresponsibility, and does not simply punish Marianne for feeling.",
+    "uk": "Відповідає Батлер: роман критикує власність, родину й чоловічу безвідповідальність і не просто карає Маріанну за почуття.",
+    "es": "Responde a Butler: la novela critica la propiedad, la familia y la irresponsabilidad masculina, y no se limita a castigar a Marianne por sentir.",
+    "fr": "Répond à Butler : le roman critique la propriété, la famille et l’irresponsabilité masculine, et ne se contente pas de punir Marianne d’avoir éprouvé des sentiments.",
+    "ca": "Respon a Butler: la novel·la critica la propietat, la família i la irresponsabilitat masculina, i no es limita a castigar la Marianne per sentir.",
+    "de": "Antwortet Butler: Der Roman kritisiert Besitz, Familie und männliche Verantwortungslosigkeit und bestraft Marianne nicht einfach für ihr Gefühl."
+   }
+  }
+ ],
+ "questions": [
+  {
+   "title": "“Elinor is all sense and Marianne is all sensibility.” How far do you agree?",
+   "text": {
+    "en": "1. Agree in part: the opening portraits, the two partings.\n2. Complicate it: Elinor weeps alone and breaks out in chapter 37; Marianne reasons and judges herself in chapter 46.\n3. Conclude: the sisters differ in how they show feeling, not in how much they have.",
+    "uk": "1. Почасти погодьтеся: портрети на початку, дві розлуки.\n2. Ускладніть: Елінор плаче на самоті й виливає все в розділі 37; Маріанна міркує й судить себе в розділі 46.\n3. Висновок: сестри різняться тим, як показують почуття, а не тим, скільки їх мають.",
+    "es": "1. Acuerdo parcial: los retratos iniciales, las dos separaciones.\n2. Matiza: Elinor llora a solas y estalla en el capítulo 37; Marianne razona y se juzga en el 46.\n3. Conclusión: las hermanas se distinguen por cómo muestran el sentimiento, no por cuánto tienen.",
+    "fr": "1. Accord partiel : les portraits du début, les deux séparations.\n2. Nuancez : Elinor pleure seule et éclate au chapitre 37 ; Marianne raisonne et se juge au chapitre 46.\n3. Concluez : les sœurs diffèrent par la façon de montrer le sentiment, non par son intensité.",
+    "ca": "1. Acord parcial: els retrats inicials, les dues separacions.\n2. Matisa: l’Elinor plora sola i esclata al capítol 37; la Marianne raona i es jutja al 46.\n3. Conclusió: les germanes es distingeixen per com mostren el sentiment, no per quant en tenen.",
+    "de": "1. Teilweise zustimmen: die Porträts am Anfang, die zwei Abschiede.\n2. Einschränken: Elinor weint allein und bricht in Kapitel 37 aus; Marianne denkt nach und urteilt über sich in Kapitel 46.\n3. Fazit: Die Schwestern unterscheiden sich darin, wie sie Gefühl zeigen, nicht wie viel sie haben."
+   }
+  },
+  {
+   "title": "How does Austen present money as a force in personal relationships?",
+   "text": {
+    "en": "1. The shrinking gift in chapter 2.\n2. Men and women who depend on a rich relative: Edward, Willoughby, the Dashwoods.\n3. Choices that test character: Willoughby takes money, Edward gives it up, Brandon gives it away.",
+    "uk": "1. Подарунок, що тане, у розділі 2.\n2. Чоловіки й жінки, залежні від багатої родички чи родича: Едвард, Віллоубі, Дешвуди.\n3. Вибір, що перевіряє людину: Віллоубі бере гроші, Едвард від них відмовляється, Брендон віддає.",
+    "es": "1. El regalo que mengua en el capítulo 2.\n2. Hombres y mujeres que dependen de un pariente rico: Edward, Willoughby, las Dashwood.\n3. Decisiones que prueban el carácter: Willoughby toma el dinero, Edward renuncia a él, Brandon lo da.",
+    "fr": "1. Le don qui fond au chapitre 2.\n2. Hommes et femmes dépendant d’un parent riche : Edward, Willoughby, les Dashwood.\n3. Des choix qui révèlent le caractère : Willoughby prend l’argent, Edward y renonce, Brandon le donne.",
+    "ca": "1. El regal que minva al capítol 2.\n2. Homes i dones que depenen d’un parent ric: l’Edward, en Willoughby, les Dashwood.\n3. Decisions que proven el caràcter: en Willoughby agafa els diners, l’Edward hi renuncia, en Brandon en dona.",
+    "de": "1. Das schrumpfende Geschenk in Kapitel 2.\n2. Männer und Frauen, die von reichen Verwandten abhängen: Edward, Willoughby, die Dashwoods.\n3. Entscheidungen, die den Charakter prüfen: Willoughby nimmt das Geld, Edward verzichtet, Brandon verschenkt es."
+   }
+  },
+  {
+   "title": "Discuss the role of secrets and silence in the novel.",
+   "text": {
+    "en": "1. Secrets as plot: Lucy’s engagement, Brandon’s past, Willoughby’s conduct.\n2. Silence as character: Elinor’s promise against Marianne’s openness.\n3. The cost: misunderstanding between sisters, resolved only when Elinor speaks in chapter 37.",
+    "uk": "1. Таємниці як сюжет: заручини Люсі, минуле Брендона, вчинок Віллоубі.\n2. Мовчання як характер: обіцянка Елінор проти відвертості Маріанни.\n3. Ціна: непорозуміння між сестрами, яке зникає лише тоді, коли Елінор говорить у розділі 37.",
+    "es": "1. Los secretos como trama: el compromiso de Lucy, el pasado de Brandon, la conducta de Willoughby.\n2. El silencio como carácter: la promesa de Elinor frente a la franqueza de Marianne.\n3. El precio: el malentendido entre hermanas, que solo se resuelve cuando Elinor habla en el capítulo 37.",
+    "fr": "1. Les secrets comme intrigue : les fiançailles de Lucy, le passé de Brandon, la conduite de Willoughby.\n2. Le silence comme caractère : la promesse d’Elinor face à la franchise de Marianne.\n3. Le prix : un malentendu entre sœurs, dissipé seulement quand Elinor parle au chapitre 37.",
+    "ca": "1. Els secrets com a trama: el compromís de la Lucy, el passat d’en Brandon, la conducta d’en Willoughby.\n2. El silenci com a caràcter: la promesa de l’Elinor davant la franquesa de la Marianne.\n3. El preu: el malentès entre germanes, que només es resol quan l’Elinor parla al capítol 37.",
+    "de": "1. Geheimnisse als Handlung: Lucys Verlobung, Brandons Vergangenheit, Willoughbys Verhalten.\n2. Schweigen als Charakter: Elinors Versprechen gegen Mariannes Offenheit.\n3. Der Preis: das Missverständnis der Schwestern, gelöst erst, als Elinor in Kapitel 37 spricht."
+   }
+  },
+  {
+   "title": "Analyse Austen’s use of irony and narrative voice in one or two passages.",
+   "text": {
+    "en": "1. Name the type: verbal, dramatic, free indirect discourse.\n2. Quote a short phrase and show which word carries the irony, for example “rather” in chapter 1 or “encouraging” in chapter 50.\n3. Say what it does: whom the reader now judges, and on what grounds.",
+    "uk": "1. Назвіть вид: словесна, драматична, free indirect discourse.\n2. Наведіть коротку цитату й покажіть, яке слово несе іронію, наприклад «rather» у розділі 1 або «encouraging» у розділі 50.\n3. Скажіть, що вона робить: кого тепер судить читач і чому.",
+    "es": "1. Nombra el tipo: verbal, dramática, free indirect discourse.\n2. Cita una frase breve y muestra qué palabra lleva la ironía, por ejemplo «rather» en el capítulo 1 o «encouraging» en el 50.\n3. Di qué efecto tiene: a quién juzga ahora el lector y por qué.",
+    "fr": "1. Nommez le type : verbale, dramatique, free indirect discourse.\n2. Citez une courte expression et montrez quel mot porte l’ironie, par exemple « rather » au chapitre 1 ou « encouraging » au chapitre 50.\n3. Dites son effet : qui le lecteur juge-t-il désormais, et pourquoi.",
+    "ca": "1. Anomena’n el tipus: verbal, dramàtica, free indirect discourse.\n2. Cita una frase breu i mostra quina paraula porta la ironia, per exemple «rather» al capítol 1 o «encouraging» al 50.\n3. Digues quin efecte té: a qui jutja ara el lector i per què.",
+    "de": "1. Art benennen: verbal, dramatisch, free indirect discourse.\n2. Kurz zitieren und zeigen, welches Wort die Ironie trägt, zum Beispiel „rather“ in Kapitel 1 oder „encouraging“ in Kapitel 50.\n3. Die Wirkung nennen: Über wen urteilt der Leser nun, und warum?"
+   }
+  },
+  {
+   "title": "Is the ending of the novel happy?",
+   "text": {
+    "en": "1. For: two marriages, reconciliation, the sisters live close to each other.\n2. Against: Marianne’s consent comes from esteem, Lucy is rewarded, Willoughby is comfortable.\n3. Look at the tone of chapter 50: “in time”, the cows, the last sentence. Use Butler or Johnson as support.",
+    "uk": "1. За: два шлюби, примирення, сестри живуть поруч.\n2. Проти: Маріанна погоджується з поваги, Люсі винагороджено, Віллоубі живеться непогано.\n3. Погляньте на тон розділу 50: «in time», корови, останнє речення. Спирайтеся на Батлер або Джонсон.",
+    "es": "1. A favor: dos bodas, reconciliación, las hermanas viven cerca.\n2. En contra: Marianne acepta por estima, Lucy obtiene su premio, Willoughby vive bien.\n3. Fíjate en el tono del capítulo 50: «in time», las vacas, la última frase. Apóyate en Butler o en Johnson.",
+    "fr": "1. Pour : deux mariages, une réconciliation, les sœurs vivent près l’une de l’autre.\n2. Contre : Marianne consent par estime, Lucy est récompensée, Willoughby vit à son aise.\n3. Observez le ton du chapitre 50 : « in time », les vaches, la dernière phrase. Appuyez-vous sur Butler ou Johnson.",
+    "ca": "1. A favor: dos casaments, reconciliació, les germanes viuen a prop.\n2. En contra: la Marianne accepta per estima, la Lucy obté el seu premi, en Willoughby viu bé.\n3. Fixa’t en el to del capítol 50: «in time», les vaques, l’última frase. Recolza’t en Butler o en Johnson.",
+    "de": "1. Dafür: zwei Hochzeiten, Versöhnung, die Schwestern leben nah beieinander.\n2. Dagegen: Marianne willigt aus Achtung ein, Lucy wird belohnt, Willoughby geht es gut.\n3. Achten Sie auf den Ton von Kapitel 50: „in time“, die Kühe, der letzte Satz. Stützen Sie sich auf Butler oder Johnson."
+   }
+  }
+ ]
+}

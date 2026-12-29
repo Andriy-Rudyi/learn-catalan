@@ -1424,9 +1424,9 @@ MESSAGES = {
     'Попереднє': 'Vorherige',
     'Наступне': 'Nächste',
     'Цифри в тексті — це пояснення до нього. Натисніть цифру, щоб прочитати, або слово, щоб побачити переклад.':
-        'Die Zahlen im Text sind Erklärungen (auf Englisch). Tippen Sie auf eine Zahl, um sie zu lesen, oder auf ein Wort, um die Übersetzung zu sehen.',
+        'Die Zahlen im Text sind Erklärungen. Tippen Sie auf eine Zahl, um sie zu lesen, oder auf ein Wort, um die Übersetzung zu sehen.',
     'Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.':
-        'Die Zahlen im Text erklären Ironie, Figuren und Bräuche der Zeit. Erklärungen auf Englisch: {count}.',
+        'Die Zahlen im Text erklären Ironie, Figuren und Bräuche der Zeit. Erklärungen: {count}.',
     # The admin panel (flaskblog/admin).
     'Головна': 'Start',
     'Створити': 'Erstellen',
@@ -1667,4 +1667,16 @@ MESSAGES = {
     'у більшості Європи': 'in den meisten Ländern Europas',
     'в Іспанії': 'in Spanien',
     'у США': 'in den USA',
+    'Підготовка до іспиту': 'Prüfungsvorbereitung',
+    'теми, прийоми, цитати й питання для есе': 'Themen, Stilmittel, Zitate und Essayfragen',
+    'Для есе (може розкрити сюжет)': 'Für einen Essay (kann die Handlung verraten)',
+    'Ще цитати: {count}': 'Weitere Zitate: {count}',
+    'Теми': 'Themen',
+    'Прийоми': 'Stilmittel',
+    'Персонажі': 'Figuren',
+    'Роман і його доба': 'Der Roman und seine Zeit',
+    'Критики про роман': 'Die Kritik zum Roman',
+    'Питання для есе': 'Essayfragen',
+    'Терміни, цитати й зразкові речення для есе подано англійською, як на іспиті. Сторінка розкриває кінець роману.':
+        'Begriffe, Zitate und Mustersätze für den Essay stehen auf Englisch, wie in der Prüfung. Diese Seite verrät das Ende des Romans.',
 }

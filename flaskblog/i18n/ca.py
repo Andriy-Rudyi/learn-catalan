@@ -1395,9 +1395,9 @@ MESSAGES = {
     'Попереднє': 'Anterior',
     'Наступне': 'Següent',
     'Цифри в тексті — це пояснення до нього. Натисніть цифру, щоб прочитати, або слово, щоб побачити переклад.':
-        'Els números del text són explicacions (en anglès). Toca un número per llegir-ne la seva, o una paraula per veure’n la traducció.',
+        'Els números del text són explicacions. Toca un número per llegir-ne la seva, o una paraula per veure’n la traducció.',
     'Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.':
-        'Els números del text expliquen la ironia, els personatges i els costums de l’època. Explicacions, en anglès: {count}.',
+        'Els números del text expliquen la ironia, els personatges i els costums de l’època. Explicacions: {count}.',
     # The admin panel (flaskblog/admin).
     'Головна': 'Inici',
     'Створити': 'Crea',
@@ -1638,4 +1638,16 @@ MESSAGES = {
     'у більшості Європи': 'a la major part d’Europa',
     'в Іспанії': 'a Espanya',
     'у США': 'als Estats Units',
+    'Підготовка до іспиту': 'Preparació de l’examen',
+    'теми, прийоми, цитати й питання для есе': 'temes, recursos, citacions i preguntes d’assaig',
+    'Для есе (може розкрити сюжет)': 'Per a un assaig (pot desvelar la trama)',
+    'Ще цитати: {count}': 'Més citacions: {count}',
+    'Теми': 'Temes',
+    'Прийоми': 'Recursos literaris',
+    'Персонажі': 'Personatges',
+    'Роман і його доба': 'La novel·la i la seva època',
+    'Критики про роман': 'La crítica sobre la novel·la',
+    'Питання для есе': 'Preguntes d’assaig',
+    'Терміни, цитати й зразкові речення для есе подано англійською, як на іспиті. Сторінка розкриває кінець роману.':
+        'Els termes, les citacions i les frases model per a l’assaig són en anglès, com a l’examen. Aquesta pàgina desvela el final de la novel·la.',
 }

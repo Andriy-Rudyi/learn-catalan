@@ -24,6 +24,9 @@
     {% if audiobook %}
       <a class="btn btn-outline-info mt-3" href="{{ url_for('langsites.listen', slug=lang_site.slug, work_slug=work.slug) }}">🎧 {{ _('Слухати аудіокнигу') }}</a>
     {% endif %}
+    {% if exam %}
+      <a class="btn btn-outline-info mt-3" href="{{ url_for('langsites.exam_page', slug=lang_site.slug, work_slug=work.slug) }}">🎓 {{ _('Підготовка до іспиту') }}</a>
+    {% endif %}
     <a class="btn btn-outline-info mt-3" href="{{ notes_url }}">📝 {{ _('Мої нотатки до книги') }}</a>
   </div>
 

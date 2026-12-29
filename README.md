@@ -764,13 +764,18 @@ here: the text is the author's).
 - **Analysis.** `analysis.json` in a work's folder (language sections, novels)
   holds numbered notes for every reader, for now to *Sense and Sensibility*:
   186 of them on its irony, characters and the customs of the time, without
-  giving away what comes later, in Ukrainian and English (the other interface
-  languages show the English). Each note names the passage it belongs to,
-  letter for letter (`"at"`); its number stands after it in the text, opens it
-  in the panel, and the notes are listed under the chapter
-  (`flaskblog/reader/analysis.py`).
-- **My notes to a book.** Over the text of every chapter and scene, Catalan or
-  of a section, a switch (`partials/reading_modes.html`,
+  giving away what comes later. They are in all six interface languages (the
+  reader's "I know"), with the English to open beside them, as the exam they
+  prepare for is in English. Each note names the passage it belongs to, letter
+  for letter (`"at"`), and its themes and devices (`"tags"`); the main ones
+  have a sentence for an essay (`"essay"`, English only). The number stands
+  after the passage, opens the note in the panel, and the notes are listed
+  under the chapter (`flaskblog/reader/analysis.py`).
+- **Exam preparation.** `exam.json` beside it makes
+  `/<section>/reading/<work>/exam`: themes and devices with the quotations
+  tagged with them, characters, context, critics and essay questions.
+- **My notes to a book.** Beside the text of every chapter and scene, Catalan
+  or of a section, over the panel (on a phone: a strip under the header), a switch (`partials/reading_modes.html`,
   `static/book-notes.js`): "Analysis" where there is one, "Translation", "My
   notes". In "My notes" a word clicked quotes its sentence, words selected
   quote themselves, and the reader's own note is written in the panel; there

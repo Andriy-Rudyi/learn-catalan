@@ -12,9 +12,8 @@
     {% if audiobook %} <span class="nav-divider" aria-hidden="true"></span><a href="{{ url_for('langsites.listen', slug=lang_site.slug, work_slug=work.slug, part=number) }}">🎧 {{ _('Слухати') }}</a>{% endif %}
   </p>
 
-  <div class="reader-grid">
+  <div class="reader-grid has-modes">
     <section class="content-section reader-main">
-      {% include "partials/reading_modes.html" %}
       <header class="play-head" lang="{{ lang_site.code }}">
         <p class="play-act">{{ work.title }}</p>
         <h1 class="play-scene">{{ part_label(part) }}</h1>
@@ -49,21 +48,28 @@
         {{ _('Виділіть кілька слів, щоб перекласти їх разом (з клавіатури: Shift і стрілки).') }}</p>
     </section>
 
-    <aside class="content-section reader-panel" id="reader-panel" aria-live="polite">
-      <button class="reader-panel-close" type="button" id="reader-panel-close"
-              aria-label="{{ _('Закрити') }}" title="{{ _('Закрити') }}">×</button>
-      <p class="text-muted mb-0" id="reader-panel-empty">{{ _('Тут з’являться переклад і форма слова, яке ви натиснете.') }}</p>
-      <div id="reader-panel-body"></div>
-    </aside>
+    <div class="reader-side">
+      {% include "partials/reading_modes.html" %}
+      <aside class="content-section reader-panel" id="reader-panel" aria-live="polite">
+        <button class="reader-panel-close" type="button" id="reader-panel-close"
+                aria-label="{{ _('Закрити') }}" title="{{ _('Закрити') }}">×</button>
+        <p class="text-muted mb-0" id="reader-panel-empty">{{ _('Тут з’являться переклад і форма слова, яке ви натиснете.') }}</p>
+        <div id="reader-panel-body"></div>
+      </aside>
+    </div>
   </div>
 
   {% if modes.analysis %}
   <section class="content-section analysis-list" id="analysis">
     <h2 class="h5">{{ _('Аналіз розділу') }}</h2>
+    {% if exam_url %}<p><a href="{{ exam_url }}">{{ _('Підготовка до іспиту') }}: {{ _('теми, прийоми, цитати й питання для есе') }} →</a></p>{% endif %}
     <ol>
       {% for note in modes.analysis %}
       <li id="analysis-{{ note.number }}"><a class="book-note-quote" href="#mark-{{ note.number }}" data-mark="{{ note.number }}" lang="{{ lang_site.code }}">{{ note.quote }}</a>
-        <p lang="{{ note.lang }}">{{ note.text }}</p></li>
+        <p lang="{{ note.lang }}">{{ note.text }}</p>
+        {% if note.english %}<details class="in-english"><summary>{{ _('Англійською') }}</summary><p lang="en">{{ note.english }}</p></details>{% endif %}
+        {% if note.essay %}<details class="analysis-essay"><summary>{{ _('Для есе (може розкрити сюжет)') }}</summary><p lang="en">{{ note.essay }}</p></details>{% endif %}
+        <p class="analysis-tags">{% for tag in note.tags %}<a href="{{ exam_url }}#{{ tag.key }}"><span lang="en">{{ tag.term }}</span>{% if tag.name %} · {{ tag.name }}{% endif %}</a> {% endfor %}</p></li>
       {% endfor %}
     </ol>
   </section>
