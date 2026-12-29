@@ -880,6 +880,27 @@
  },
  {
   "date": "2026-12-29",
+  "path": "/french/vocabulary",
+  "feature": "sections",
+  "title": {
+   "uk": "Французька A2: нова лексика й більше вправ",
+   "en": "French A2: new vocabulary lessons and more exercises",
+   "es": "Francés A2: nuevo vocabulario y más ejercicios",
+   "fr": "Français A2 : du vocabulaire et plus d’exercices",
+   "ca": "Francès A2: vocabulari nou i més exercicis",
+   "de": "Französisch A2: neuer Wortschatz und mehr Übungen"
+  },
+  "text": {
+   "uk": "30 нових уроків за темами, від житла до здоров’я: слова, діалог, текст і щонайменше 30 завдань у кожному. У граматиці A2 кожен урок тепер має текст для читання й нові вправи.",
+   "en": "30 new lessons by topic, from housing to health: words, a dialogue, a text and 30 or more tasks in each. Every A2 grammar lesson now has a text to read and new exercises.",
+   "es": "30 lecciones nuevas por temas, de la vivienda a la salud: palabras, un diálogo, un texto y 30 tareas o más en cada una. Cada lección de gramática A2 tiene ahora un texto para leer y ejercicios nuevos.",
+   "fr": "30 nouvelles leçons par thème, du logement à la santé : des mots, un dialogue, un texte et au moins 30 questions dans chacune. Chaque leçon de grammaire A2 a maintenant un texte à lire et de nouveaux exercices.",
+   "ca": "30 lliçons noves per temes, de l’habitatge a la salut: paraules, un diàleg, un text i 30 tasques o més a cadascuna. Cada lliçó de gramàtica A2 té ara un text per llegir i exercicis nous.",
+   "de": "30 neue Lektionen nach Themen, von Wohnen bis Gesundheit: Wörter, ein Dialog, ein Text und mindestens 30 Aufgaben in jeder. Jede A2-Grammatiklektion hat jetzt einen Lesetext und neue Übungen."
+  }
+ },
+ {
+  "date": "2026-12-29",
   "path": "/english/grammar",
   "feature": "sections",
   "title": {

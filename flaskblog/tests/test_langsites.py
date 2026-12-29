@@ -953,6 +953,74 @@ class SectionTests(AppTestCase):
         self.assertEqual(200, self.client.get('/dictionary').status_code)
 
 
+class FrenchA2Tests(AppTestCase):
+    """French A2, as full as in a textbook."""
+
+    check_exercises = SectionTests.check_exercises
+    BLOCKS = ('A. ', 'B. ', 'C. ', 'D. ')
+
+    def test_vocabulary(self):
+        """30 topics in Ukrainian, Catalan and Spanish: a table of words, the
+        blocks A to D with a dialogue and a text, and 30 questions or more."""
+        from flaskblog.tests.test_i18n import cyrillic_snippets
+        lessons = content_of('fr')['vocabulary']
+        self.assertEqual(['A2'] * 30, [item['level'] for item in lessons])
+        for number, item in enumerate(lessons, 1):
+            versions = [item, item['ca'], item['es']]
+            name = item['title']
+            self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+            for version in versions:
+                self.assertTrue(version['summary'] and version['paragraphs'], name)
+                rows = version['table']['rows']
+                self.assertGreaterEqual(len(rows), 8, name)
+                self.assertEqual([row[0] for row in item['table']['rows']], [row[0] for row in rows], name)
+                self.assertEqual(len(rows), len({row[0] for row in rows}), name)
+                self.assertGreaterEqual(len(version['examples']), 4, name)
+                self.assertGreaterEqual(len(version['mistakes']), 3, name)
+                self.assertTrue(version['picture'], name)
+                self.assertEqual(self.BLOCKS, tuple(part['title'][:3] for part in version['more']), name)
+                self.assertTrue(any(part.get('text') for part in version['more']), name)
+                self.assertTrue(any(part.get('listen') for part in version['more']), name)
+                self.assertEqual([part.get('text') for part in item['more']],
+                                 [part.get('text') for part in version['more']], name)
+                self.check_exercises(version)
+                self.assertEqual([block['items'] for block in item['exercises']],
+                                 [block['items'] for block in version['exercises']], name)
+            self.check_questions(item, 30)
+            url = '/french/vocabulary/{}?lang='.format(number)
+            self.assertIn(name, html.unescape(self.client.get(url + 'uk').get_data(as_text=True)))
+            for lang in ('ca', 'es'):
+                body = self.client.get(url + lang).get_data(as_text=True)
+                self.assertIn(item[lang]['title'], html.unescape(body), url)
+                self.assertEqual([], cyrillic_snippets(body), url + lang)
+        for lang in ('ca', 'es'):
+            self.assertEqual(30, len({item[lang]['title'] for item in lessons}), lang)
+        self.assertEqual(30, len({item['title'] for item in lessons}))
+        self.assertEqual(404, self.client.get('/french/vocabulary/31').status_code)
+        self.assertIn('href="/french/vocabulary"', self.client.get('/french/?lang=uk').get_data(as_text=True))
+
+    def test_grammar(self):
+        """Every A2 grammar lesson ends its explanation with a text to read
+        and has questions about it."""
+        lessons = [item for item in content_of('fr')['grammar'] if item['level'] == 'A2']
+        self.assertEqual(98, len(lessons))
+        for item in lessons:
+            name = item['title']
+            texts = [version['more'][-1].get('text') for version in (item, item['ca'], item['es'])]
+            self.assertTrue(texts[0], name)
+            self.assertEqual([texts[0]] * 3, texts, name)
+            self.assertEqual({'vrai', 'faux'}, {task['a'] for task in item['exercises'][-1]['items']}, name)
+            self.check_questions(item, 27)
+        body = html.unescape(self.client.get('/french/grammar/173?lang=uk').get_data(as_text=True))
+        self.assertIn('Qui est-ce qui a cassé la fenêtre?', body)
+
+    def check_questions(self, item, least):
+        """Enough questions, and none of them asked twice."""
+        tasks = [(task['q'], task['a']) for block in item['exercises'] for task in block['items']]
+        self.assertGreaterEqual(len(tasks), least, item['title'])
+        self.assertEqual(len(tasks), len(set(tasks)), item['title'])
+
+
 class LessonVideoTests(AppTestCase):
     """The YouTube videos of the lessons (data/<code>/videos.json)."""
 

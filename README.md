@@ -1371,7 +1371,9 @@ look (same templates' markup and CSS classes, the same word panel,
   grammars, the texts and examples are our own.
   All of them (`FRENCH_IN_DETAIL` in the tests) and the 12 phonetics lessons
   are explained in detail in all three languages, with a picture, a short
-  dialogue, the usual mistakes and three or four exercises.
+  dialogue, the usual mistakes and three or four exercises. The 98 lessons of
+  A2 also have a short text to read (the last part of `more`) and three more
+  exercises, the last of them about the text: 27 questions or more in each.
   Its course part has reviews, a final test of 20 questions for each level and
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
@@ -1418,6 +1420,10 @@ look (same templates' markup and CSS classes, the same word panel,
   parts begin with the letter, and the exercises name the block they practise),
   a text to read, usual mistakes and at least five exercises with 28 questions
   (the tests check it).
+  French has 30 topics of A2 (`FrenchA2Tests` in the tests), in Ukrainian,
+  Catalan and Spanish: after the main table each lesson goes on in blocks
+  A, B, C, D (more words, how to say it, a dialogue, a text), with 30 or
+  more questions.
   All the Spanish lessons can be read in English too (`en` blocks with
   everything the Ukrainian lesson has, hints and answers in the exercises
   included; comparisons with Ukrainian are rewritten for English speakers);
