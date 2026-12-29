@@ -26,7 +26,11 @@ body { background: var(--admin-bg); color: var(--admin-text); }
 a { color: var(--admin-brand-strong); }
 .navbar { background: var(--admin-brand) !important; }
 .navbar, .navbar a, .navbar .nav-link, .navbar-brand { color: #ffffff !important; }
-.admin-site-link { opacity: .85; margin-right: 1rem; }
+.admin-site-link { opacity: .85; margin-right: 1rem; white-space: nowrap; }
+.admin-languages { flex-direction: row; }
+@media (min-width: 992px) { .admin-languages { display: grid; grid-template-columns: repeat(3, auto); flex: none; } }
+.admin-languages .nav-link { padding: .25rem .35rem; font-size: .85rem; opacity: .75; }
+.admin-languages .nav-link[aria-current] { opacity: 1; font-weight: 600; text-decoration: underline; }
 .dropdown-menu { background: var(--admin-surface); border-color: var(--admin-border); }
 .dropdown-item { color: var(--admin-text); }
 .dropdown-item:hover, .dropdown-item:focus { background: var(--admin-hover); color: var(--admin-text); }
@@ -69,7 +73,7 @@ html[data-theme="dark"] .feature-state.off { color: #f08a82; }
   .book-table tr, .book-table td, .book-table td:first-child { display: block; width: auto; }
   .book-table td { border: 0; padding: .15rem .5rem; }
   .book-table tr { padding: .4rem 0; border-top: 1px solid var(--admin-border); }
-  .book-table td:nth-child(3)::before { content: "Клас "; }
+  .book-table td[data-label]::before { content: attr(data-label) " "; }
 }
 html[data-theme="dark"] .book-state.free { color: #6fd1a8; }
 html[data-theme="dark"] .book-state.partly { color: #e5b657; }

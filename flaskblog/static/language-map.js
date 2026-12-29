@@ -8,6 +8,7 @@
   var CLOSEST = 400;  // the narrowest view, in units of the map
   var svg = document.getElementById('language-map');
   var data = JSON.parse(document.getElementById('map-data').textContent);
+  var words = data.words;  // in the language of the page
   var tip = document.getElementById('map-tip');
   var details = document.getElementById('map-details');
   var varieties = {};
@@ -133,7 +134,7 @@
     if (options.url) text.href = options.url;
     if (options.note) text.appendChild(make('small', '', options.note));
     line.appendChild(text);
-    if (end) line.appendChild(make('span', 'end', typeof end === 'number' ? end.toLocaleString('uk') : end));
+    if (end) line.appendChild(make('span', 'end', typeof end === 'number' ? end.toLocaleString(document.documentElement.lang || undefined) : end));
     item.appendChild(line);
     return item;
   }
@@ -146,9 +147,9 @@
   }
 
   function parts(language) {
-    list('Загальний курс мови', language.parts.map(function (part) {
+    list(words.course, language.parts.map(function (part) {
       var ready = part.state === 'ready';
-      return row(part.name, part.state === 'off' ? 'вимкнено' : ready ? part.count || '✓' : 'ще немає',
+      return row(part.name, part.state === 'off' ? words.off : ready ? part.count || '✓' : words.notYet,
         { url: ready && part.url, state: part.state });
     }));
   }
@@ -157,23 +158,22 @@
     // The variety the site teaches needs no words or lessons set apart.
     if (variety.base && !items.length) return;
     list(title, items.length ? items.map(function (item) { return row(item.name, item.count, { url: item.url }); })
-      : [row('Ще немає', '', { state: 'none' })]);
+      : [row(words.none, '', { state: 'none' })]);
   }
 
   function overview() {
     var language = data.languages.filter(function (item) { return item.code === lang; })[0];
     details.textContent = '';
     details.scrollTop = 0;
-    details.appendChild(make('h2', '', language ? language.name : 'Що означають кольори'));
+    details.appendChild(make('h2', '', language ? language.name : words.colours));
     if (!language) {
       var node = make('ul');
       data.legend.forEach(function (item) { node.appendChild(row(item.name, '', { level: item.level, note: item.text })); });
       details.appendChild(node);
-      details.appendChild(make('p', 'text-muted mt-3', 'Натисніть місце на карті, щоб побачити його слова, уроки й частини курсу. ' +
-        'Рухайте карту мишкою або пальцем, наближайте кнопками чи Ctrl і коліщатком.'));
+      details.appendChild(make('p', 'text-muted mt-3', words.help));
       return;
     }
-    list('Різновиди', language.varieties.map(function (variety) {
+    list(words.varieties, language.varieties.map(function (variety) {
       var place = Object.keys(data.places).filter(function (id) { return data.places[id].speaks.indexOf(variety.key) >= 0; })[0];
       return row(variety.name, data.levels[variety.level], { level: variety.level, press: function () { visit(place); } });
     }));
@@ -183,7 +183,7 @@
   function describe(id) {
     details.textContent = '';
     details.scrollTop = 0;
-    var back = make('button', 'map-back', '← ' + (lang ? 'Уся мова' : 'Усі мови'));
+    var back = make('button', 'map-back', '← ' + (lang ? words.wholeLanguage : words.allLanguages));
     back.type = 'button';
     back.addEventListener('click', function () { chosen = null; overview(); paint(); });
     details.appendChild(back);
@@ -193,11 +193,11 @@
       details.appendChild(make('h3', '', item.language.name + ' · ' + variety.name));
       var state = make('p', 'map-pill');
       state.appendChild(make('span', 'map-swatch level-' + variety.level));
-      state.appendChild(document.createTextNode(variety.base ? 'Основний різновид сайту' : data.levels[variety.level]));
+      state.appendChild(document.createTextNode(variety.base ? words.base : data.levels[variety.level]));
       details.appendChild(state);
       if (variety.note) details.appendChild(make('p', 'small text-muted', variety.note));
-      own('Місцеві слова у словнику', variety, variety.words);
-      own('Уроки про цей різновид', variety, variety.lessons);
+      own(words.words, variety, variety.words);
+      own(words.lessons, variety, variety.lessons);
       parts(item.language);
     });
   }
@@ -343,7 +343,7 @@
     show(map.views.world);
     listen();
   }).catch(function () {
-    tip.textContent = 'Карта не завантажилася. Оновіть сторінку; усе, що на ній, є в таблиці нижче.';
+    tip.textContent = words.failed;
     tip.hidden = false;
   });
 }());

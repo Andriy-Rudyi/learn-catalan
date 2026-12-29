@@ -19,6 +19,8 @@ from datetime import date
 from flask import abort, current_app
 from flask_admin import BaseView, expose
 
+from flaskblog.admin.names import name
+from flaskblog.i18n import gettext as _
 from flaskblog.permissions import is_admin
 
 LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book_list.json')
@@ -61,6 +63,12 @@ def rows(year=None):
     return [row(book, year or date.today().year) for book in books]
 
 
+def _translated(item):
+    """The row with its book in the language of the page."""
+    return item._replace(book=dict(item.book, **{key: name(item.book[key]) for key in
+                                                 ('title', 'author', 'language', 'note') if item.book.get(key)}))
+
+
 class BooksView(BaseView):
 
     def is_accessible(self):
@@ -73,7 +81,7 @@ class BooksView(BaseView):
     def index(self):
         found = rows()
         return self.render('admin/books.html', groups=[
-            (state, label, [item for item in found if item.state == state])
-            for state, label in (('free', 'Можна публікувати'),
-                                 ('partly', 'Ще не можна публікувати скрізь'),
-                                 ('closed', 'Публікувати не можна'))])
+            (state, label, [_translated(item) for item in found if item.state == state])
+            for state, label in (('free', _('Можна публікувати')),
+                                 ('partly', _('Ще не можна публікувати скрізь')),
+                                 ('closed', _('Публікувати не можна')))])
