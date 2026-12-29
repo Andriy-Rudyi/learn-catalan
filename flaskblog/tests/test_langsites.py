@@ -470,6 +470,42 @@ class SectionTests(AppTestCase):
         # A lesson without exercises has neither the heading nor the button.
         self.assertNotIn('toggle-answers', self.client.get('/german/grammar/1').get_data(as_text=True))
 
+    def test_german_grammar_a2_is_a_whole_course(self):
+        """Every A2 lesson is split into blocks A, B, C... and has a picture,
+        the usual mistakes and plenty of exercises, the same in each language."""
+        lessons = content_of('de')['grammar']
+        levels = [item['level'] for item in lessons]
+        self.assertEqual(sorted(levels), levels)
+        a2 = [item for item in lessons if item['level'] == 'A2']
+        self.assertGreaterEqual(len(a2), 81)
+        for lang in ('ca', 'es'):
+            self.assertEqual(len(lessons), len({item[lang]['title'] for item in lessons}), lang)
+        for item in a2:
+            blocks = [item['ca'], item['es']] + ([item] if item.get('title') else [])
+            for block in blocks:
+                title = block['title']
+                self.assertTrue(block['summary'] and block['paragraphs'] and block['mistakes'], title)
+                self.assertGreaterEqual(len(block['examples']), 4, title)
+                letters = [part['title'][:3] for part in block['more']]
+                self.assertEqual(['A. ', 'B. ', 'C. ', 'D. ', 'E. ', 'F. '][:len(letters)], letters, title)
+                self.assertGreaterEqual(len(letters), 3, title)
+                self.assertTrue('picture' in block or any('picture' in part for part in block['more']), title)
+                self.check_exercises(block)
+                self.assertGreaterEqual(len(block['exercises']), 5, title)
+                self.assertGreaterEqual(sum(len(part['items']) for part in block['exercises']), 23, title)
+                self.assertEqual([[task['a'] for task in part['items']] for part in item['ca']['exercises']],
+                                 [[task['a'] for task in part['items']] for part in block['exercises']], title)
+
+    def test_the_blocks_of_a_german_lesson_are_shown(self):
+        titles = [item['ca']['title'] for item in content_of('de')['grammar']]
+        number = titles.index('Weil: perquè (el verb va al final)') + 1
+        body = html.unescape(self.client.get('/german/grammar/{}?lang=ca'.format(number)).get_data(as_text=True))
+        for text in ('A. Un sol verb al final', 'D. Diàleg: per què?', 'Bloc B. Posa els dos verbs al final.',
+                     'Weil sie zum Arzt gehen muss.', 'id="toggle-answers"'):
+            self.assertIn(text, body)
+        body = html.unescape(self.client.get('/german/grammar/{}?lang=es'.format(number)).get_data(as_text=True))
+        self.assertIn('Bloque B. Pon los dos verbos al final.', body)
+
     def test_german_a2_exam_course(self):
         """The sections' course is "Course and exams"; German prepares for A2."""
         body = self.client.get('/german/course').get_data(as_text=True)

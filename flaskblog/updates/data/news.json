@@ -835,5 +835,25 @@
    "ca": "Les paraules i els exemples en sis llengües sonen en qualsevol telèfon, sense instal·lar res. Les catalanes tenen dues veus: torneu a prémer 🔊.",
    "de": "Wörter und Beispiele in sechs Sprachen sind auf jedem Telefon zu hören, ohne etwas zu installieren. Katalanisch lesen zwei Stimmen: Drücken Sie 🔊 noch einmal."
   }
+ },
+ {
+  "date": "2026-12-29",
+  "path": "/german/grammar",
+  "title": {
+   "uk": "Німецька А2: повний курс граматики",
+   "en": "German A2: a complete grammar course",
+   "es": "Alemán A2: un curso completo de gramática",
+   "fr": "Allemand A2 : un cours complet de grammaire",
+   "ca": "Alemany A2: un curs complet de gramàtica",
+   "de": "Deutsch A2: ein kompletter Grammatikkurs"
+  },
+  "text": {
+   "uk": "81 урок, поділений на блоки A, B, C, D: правила, діалоги, типові помилки й понад 2000 завдань з відповідями. Пояснення поки що каталанською та іспанською.",
+   "en": "81 lessons in blocks A, B, C, D: rules, dialogues, usual mistakes and more than 2000 exercise questions with answers. Explained in Catalan and Spanish for now.",
+   "es": "81 lecciones en bloques A, B, C, D: reglas, diálogos, errores típicos y más de 2000 preguntas con respuestas. Las explicaciones están en catalán y español.",
+   "fr": "81 leçons en blocs A, B, C, D : règles, dialogues, erreurs typiques et plus de 2000 questions avec réponses. Les explications sont pour l’instant en catalan et en espagnol.",
+   "ca": "81 lliçons en blocs A, B, C, D: regles, diàlegs, errors típics i més de 2000 preguntes amb respostes. Les explicacions són en català i castellà.",
+   "de": "81 Lektionen in Blöcken A, B, C, D: Regeln, Dialoge, typische Fehler und mehr als 2000 Aufgaben mit Lösungen. Die Erklärungen gibt es vorerst auf Katalanisch und Spanisch."
+  }
  }
 ]
