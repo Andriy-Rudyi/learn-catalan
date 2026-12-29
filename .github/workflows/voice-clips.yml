@@ -96,3 +96,11 @@ jobs:
           mkdir -p packs
           gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "clips-${{ matrix.lang }}-*.tar" --dir packs
           python scripts/voice_clips_upload.py --packs packs --lang "${{ matrix.lang }}"
+      - name: A browser can play them
+        env:
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+        run: |
+          name=$(tar -tf "$(ls packs/*.tar | tail -1)" | tail -1)
+          curl -sS --retry 3 -o clip.mp3 -w '%{http_code} %{content_type} %{size_download}\n' \
+            "${R2_PUBLIC_URL%/}/clips/${{ matrix.lang }}/$name" | tee answer
+          grep -q '^200 audio/mpeg' answer

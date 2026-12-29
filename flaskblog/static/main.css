@@ -944,6 +944,10 @@ a.article-title:hover {
   flex-shrink: 0;
 }
 
+.btn-speak[hidden] {
+  display: none;
+}
+
 .btn-speak:hover,
 .btn-speak.speaking,
 .btn-record:hover {

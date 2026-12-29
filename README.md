@@ -17,9 +17,8 @@ A Flask-based blog platform for learning and teaching the Catalan language.
 - **Grammar course** of numbered units, each with an explanation, examples and
   exercises with answers (see [Grammar course](#grammar-course))
 - **Phonetics** lessons (`/phonetics`): sounds with IPA, Ukrainian
-  approximations, practice words and exercises; 🔊 buttons read Catalan aloud
-  with the device's own Catalan voice (also on dictionary, conjugator and
-  grammar pages). Lessons live in `flaskblog/phonetics/data/lessons.json`,
+  approximations, practice words and exercises; 🔊 buttons play recorded words
+  (also on dictionary, conjugator and grammar pages; see "Voice clips"). Lessons live in `flaskblog/phonetics/data/lessons.json`,
   so no database step is needed.
 - **C1/C2 course** at `/c1`: the Superior course programme mapped to the
   site, frases fetes, opinion article and monologue trainers. See
@@ -866,8 +865,7 @@ of them:
   stress mark;
 - write the word of a transcription;
 - how is the highlighted letter pronounced, which syllable is stressed,
-  how is [kəˈfɛ] written, which word did the device say (only with a
-  Catalan voice on the device).
+  how is [kəˈfɛ] written, which word was said.
 
 The word tasks come from the lessons' practice words; the others from
 `flaskblog/phonetics/data/trainer.json`, which holds only Catalan and IPA, so
@@ -1749,13 +1747,20 @@ works' own voices (its 1 GB); R2 has them all. A second Azure
 voice, a man's (`second` in `azure_voices.json`, files `-azure2-`), is read by a
 manual run with *voice* `azure2`.
 
-**Voice clips.** The 🔊 buttons use the device's own voice, and many devices
-have none for Catalan. `scripts/voice_clips.py` records what the buttons say
-(the words and examples of the dictionary and the lessons, then the sections'
+**Voice clips.** `scripts/voice_clips.py` recorded what the 🔊 buttons say (the
+words and examples of the dictionary and the lessons, then the sections'
 dictionaries) with the same Azure voices, one MP3 a text, named after the text
 (`name_of`). The workflow "Voice clips", run by hand, keeps them in packs in
-the release `voice-clips`; what is there is not made again. The site does not
-play them yet.
+the release `voice-clips`; what is there is not made again. Its job `r2`
+(`scripts/voice_clips_upload.py`) copies each clip to Cloudflare R2, to
+`clips/<lang>/<name>.mp3` next to `audio/`; to only copy, run it with "say"
+off. `static/speak.js` makes the same name from the button's text and plays
+that file; pressed again, a Catalan button answers in the other voice (`ca2`).
+A text without a clip, one that does not load within 5 seconds, a dialogue and
+what a visitor typed in the translator are read by the device's own voice. So a
+new word works at once, and gets a clip when the workflow is run again (it
+needs a working Azure key). The address comes from the audiobooks' manifest
+(`audiobooks.clips_base`); when they play from GitHub there are no clips.
 
 **Old devices.** If a browser cannot load the sound from where it is
 published (an old Android tablet), the player switches to `/audio/<file>`,

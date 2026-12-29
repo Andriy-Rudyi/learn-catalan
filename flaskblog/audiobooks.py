@@ -60,6 +60,15 @@ def manifest():
         return {}
 
 
+def clips_base():
+    """Where static/speak.js finds the recorded words (scripts/voice_clips.py):
+    next to the audiobooks in Cloudflare R2; GitHub has only the audiobooks."""
+    base = manifest().get('base', '')
+    if not base.endswith('/audio/') or 'github' in base:
+        return ''
+    return base[:-len('audio/')] + 'clips/'
+
+
 def parts(lang, slug):
     """[{url, seconds, bytes, number}] of a work in a language, or []."""
     data = manifest()

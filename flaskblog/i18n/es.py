@@ -254,7 +254,7 @@ MESSAGES = {
     'Літери': 'Letras',
     'Звук': 'Sonido',
     'Слова для тренування': 'Palabras para practicar',
-    'Озвучення використовує каталонський голос вашого браузера або телефона.': 'El audio usa la voz catalana de tu navegador o teléfono.',
+    'Слова записані синтезованим голосом: натисніть 🔊 ще раз, і їх прочитає інший.': 'Las palabras están grabadas con una voz sintética: pulsa 🔊 otra vez y las leerá otra.',
     'Основи': 'Lo básico',
     'Голосні': 'Vocales',
     'Приголосні': 'Consonantes',
