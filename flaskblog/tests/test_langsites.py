@@ -470,6 +470,42 @@ class SectionTests(AppTestCase):
         # A lesson without exercises has neither the heading nor the button.
         self.assertNotIn('toggle-answers', self.client.get('/german/grammar/1').get_data(as_text=True))
 
+    def test_german_grammar_a2_is_a_whole_course(self):
+        """Every A2 lesson is split into blocks A, B, C... and has a picture,
+        the usual mistakes and plenty of exercises, the same in each language."""
+        lessons = content_of('de')['grammar']
+        levels = [item['level'] for item in lessons]
+        self.assertEqual(sorted(levels), levels)
+        a2 = [item for item in lessons if item['level'] == 'A2']
+        self.assertGreaterEqual(len(a2), 81)
+        for lang in ('ca', 'es'):
+            self.assertEqual(len(lessons), len({item[lang]['title'] for item in lessons}), lang)
+        for item in a2:
+            blocks = [item['ca'], item['es']] + ([item] if item.get('title') else [])
+            for block in blocks:
+                title = block['title']
+                self.assertTrue(block['summary'] and block['paragraphs'] and block['mistakes'], title)
+                self.assertGreaterEqual(len(block['examples']), 4, title)
+                letters = [part['title'][:3] for part in block['more']]
+                self.assertEqual(['A. ', 'B. ', 'C. ', 'D. ', 'E. ', 'F. '][:len(letters)], letters, title)
+                self.assertGreaterEqual(len(letters), 3, title)
+                self.assertTrue('picture' in block or any('picture' in part for part in block['more']), title)
+                self.check_exercises(block)
+                self.assertGreaterEqual(len(block['exercises']), 5, title)
+                self.assertGreaterEqual(sum(len(part['items']) for part in block['exercises']), 23, title)
+                self.assertEqual([[task['a'] for task in part['items']] for part in item['ca']['exercises']],
+                                 [[task['a'] for task in part['items']] for part in block['exercises']], title)
+
+    def test_the_blocks_of_a_german_lesson_are_shown(self):
+        titles = [item['ca']['title'] for item in content_of('de')['grammar']]
+        number = titles.index('Weil: perquè (el verb va al final)') + 1
+        body = html.unescape(self.client.get('/german/grammar/{}?lang=ca'.format(number)).get_data(as_text=True))
+        for text in ('A. Un sol verb al final', 'D. Diàleg: per què?', 'Bloc B. Posa els dos verbs al final.',
+                     'Weil sie zum Arzt gehen muss.', 'id="toggle-answers"'):
+            self.assertIn(text, body)
+        body = html.unescape(self.client.get('/german/grammar/{}?lang=es'.format(number)).get_data(as_text=True))
+        self.assertIn('Bloque B. Pon los dos verbos al final.', body)
+
     def test_german_a2_exam_course(self):
         """The sections' course is "Course and exams"; German prepares for A2."""
         body = self.client.get('/german/course').get_data(as_text=True)
@@ -702,8 +738,8 @@ class SectionTests(AppTestCase):
         page = self.client.get('/french/conjugator?lang=es').get_data(as_text=True)
         self.assertIn("que j&#39;écrive", page)
 
-    def test_english_grammar_from_a1_to_c1(self):
-        """Every English grammar lesson, A1 to C1, is explained in Ukrainian;
+    def test_english_grammar_from_a1_to_c2(self):
+        """Every English grammar lesson, A1 to C2, is explained in Ukrainian;
         the translated ones in Catalan and Spanish too, with the same examples
         and exercises. The newer lessons wait for their translations."""
         from flaskblog.langsites import content
@@ -712,7 +748,7 @@ class SectionTests(AppTestCase):
         raw = content_of('en')['grammar']
         levels = [item['level'] for item in raw]
         self.assertEqual(sorted(levels), levels)
-        self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1'}, set(levels))
+        self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}, set(levels))
         waiting = [item for item in raw if not ('ca' in item and 'es' in item)]
         self.assertGreaterEqual(len(raw) - len(waiting), 148)
         for item in waiting:  # both translations or none
@@ -778,6 +814,28 @@ class SectionTests(AppTestCase):
         self.assertIn('<td lang="en">have finished</td>', lesson)
         self.assertIn('data-lang="en-US"', lesson)
 
+    def test_english_c2_lessons_in_blocks(self):
+        """A C2 lesson is a whole unit of a textbook: one topic in blocks A, B,
+        C, D, a text to read and at least five exercises."""
+        for part in ('grammar', 'vocabulary'):
+            lessons = [(number, item) for number, item in enumerate(content_of('en')[part], 1) if item['level'] == 'C2']
+            self.assertGreaterEqual(len(lessons), 39, part)
+            for number, item in lessons:
+                name = item['title']
+                self.assertEqual(['A', 'B', 'C', 'D'], [block['title'].split('. ')[0] for block in item['more']], name)
+                self.assertTrue(any(block.get('text') for block in item['more']), name)
+                self.check_exercises(item)
+                self.assertGreaterEqual(len(item['exercises']), 5, name)
+                questions = [(block['instruction'], task['q']) for block in item['exercises'] for task in block['items']]
+                self.assertGreaterEqual(len(questions), 28, name)
+                self.assertEqual(len(questions), len(set(questions)), name)
+            number, item = lessons[0]
+            page = self.client.get(f'/english/{part}/{number}?lang=uk').get_data(as_text=True)
+            for block in item['more']:
+                self.assertIn('<h2>{}</h2>'.format(html.escape(block['title'], quote=False)), page)
+            self.assertIn('class="lesson-text"', page)
+            self.assertIn('id="C2"', self.client.get(f'/english/{part}').get_data(as_text=True))
+
     def test_vocabulary_by_topic(self):
         """Only a section with vocabulary lessons has that part; the English
         words have listen buttons; the lessons are in Ukrainian for now."""
@@ -801,7 +859,7 @@ class SectionTests(AppTestCase):
         self.assertIn('Лексика', home)
         listing = self.client.get('/english/vocabulary').get_data(as_text=True)
         self.assertIn('Вітання і знайомство', listing)
-        for level in ('A1', 'A2', 'B1', 'B2', 'C1'):  # jump to a level in the long list
+        for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):  # jump to a level in the long list
             self.assertIn('href="#{}"'.format(level), listing)
             self.assertEqual(1, listing.count(' id="{}"'.format(level)), level)
         lesson = self.client.get('/english/vocabulary/1').get_data(as_text=True)
@@ -1380,10 +1438,12 @@ class ReadingTests(AppTestCase):
         self.assertEqual(15, len(works['othello']['files']))
         self.assertEqual('play', works['othello']['kind'])
         for code, first_words in (('uk', 'Перший відімкнув'), ('es', 'El uno abrió'),
-                                  ('fr', 'Le premier ouvrit'), ('de', 'Der eine schloss')):
+                                  ('fr', 'Le premier ouvrit'), ('de', 'Der eine öffnete')):
             work = reading.work(code, 'martin-eden')
-            self.assertEqual({'uk': 5}.get(code, 1), len(work['files']), code)
+            self.assertEqual(46, len(work['files']), code)
             self.assertTrue(reading.part(work, 1)['paragraphs'][0].startswith(first_words), code)
+            if code == 'de':  # Erwin Magnus's translation: his own dashes (test_stories.py)
+                continue
             for number in range(1, len(work['files']) + 1):
                 paragraphs = reading.part(work, number)['paragraphs']
                 original = reading.part(works['martin-eden'], number)['paragraphs']
