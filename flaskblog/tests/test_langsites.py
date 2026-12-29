@@ -480,9 +480,9 @@ class SectionTests(AppTestCase):
         self.assertGreaterEqual(len(a2), 81)
         for lang in ('ca', 'es'):
             self.assertEqual(len(lessons), len({item[lang]['title'] for item in lessons}), lang)
+        self.assertEqual(len(a2), len({item['title'] for item in a2}))
         for item in a2:
-            blocks = [item['ca'], item['es']] + ([item] if item.get('title') else [])
-            for block in blocks:
+            for block in (item, item['ca'], item['es']):
                 title = block['title']
                 self.assertTrue(block['summary'] and block['paragraphs'] and block['mistakes'], title)
                 self.assertGreaterEqual(len(block['examples']), 4, title)
@@ -505,6 +505,35 @@ class SectionTests(AppTestCase):
             self.assertIn(text, body)
         body = html.unescape(self.client.get('/german/grammar/{}?lang=es'.format(number)).get_data(as_text=True))
         self.assertIn('Bloque B. Pon los dos verbos al final.', body)
+
+    def test_german_a2_grammar_in_ukrainian(self):
+        """The Ukrainian of a lesson is its own: nothing explained is left in
+        Catalan or Spanish."""
+        def left(uk, ca, es):
+            if isinstance(uk, dict):
+                return [text for key in uk if key not in ('ca', 'es', 'level')
+                        for text in left(uk[key], ca[key], es[key])]
+            if isinstance(uk, list):
+                self.assertEqual(len(uk), len(es))
+                return [text for parts in zip(uk, ca, es) for text in left(*parts)]
+            return [uk] if ca != es and uk in (ca, es) else []
+
+        lessons = content_of('de')['grammar']
+        for item in lessons:
+            if item['level'] == 'A2':
+                self.assertEqual([], left(item, item['ca'], item['es']), item['title'])
+                for text in [item['summary']] + [part[1] for part in item['examples']]:
+                    self.assertRegex(text, '[а-яіїєґ]', item['title'])
+                for part in item['exercises']:
+                    if part['instruction'].endswith('Перекладіть німецькою.'):
+                        for task in part['items']:
+                            self.assertRegex(task['q'], '[а-яіїєґ]', item['title'])
+        number = [item.get('title') for item in lessons].index('Weil: тому що (дієслово в кінці)') + 1
+        body = html.unescape(self.client.get('/german/grammar/{}?lang=uk'.format(number)).get_data(as_text=True))
+        for text in ('A. Одне дієслово в кінці', 'D. Діалог: чому?', 'Блок B. Поставте обидва дієслова в кінець.',
+                     'Weil sie zum Arzt gehen muss.', 'Він телефонує, тому що має запитання.'):
+            self.assertIn(text, body)
+        self.assertNotIn('Цього уроку ще немає вашою мовою', body)
 
     def test_german_a2_exam_course(self):
         """The sections' course is "Course and exams"; German prepares for A2."""

@@ -1411,7 +1411,7 @@ look (same templates' markup and CSS classes, the same word panel,
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
   German grammar at A2 is a whole course: 81 lessons, one topic to a lesson,
-  in Catalan and Spanish (two also in Ukrainian), 2000 questions in all. Each
+  in Ukrainian, Catalan and Spanish, 2000 questions in all. Each
   is split into blocks A, B, C, D (`more`, the letter is in the title), the
   last of them a dialogue or a text, and has a picture, the usual mistakes and
   five or six exercises; the instruction of an exercise names the block it
