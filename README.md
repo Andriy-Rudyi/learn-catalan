@@ -648,8 +648,8 @@ here: the text is the author's).
   (public domain). The scan's OCR text was corrected by hand; a few
   passages it had mixed up beyond reading were rebuilt. The English is kept
   beside the translation, paragraph for paragraph, in
-  `martin-eden/original/en/`, so the novel can later be translated into
-  other languages; the site uses it to translate selections (see
+  `martin-eden/original/en/`: the Ukrainian, Spanish and French translations
+  were made from it; the site uses it to translate selections (see
   [Translator](#translator)).
 - A work is a folder in `flaskblog/reader/data/works/` with `work.json`
   (title, author, level, kind, characters). A play has one file per scene,
@@ -692,8 +692,7 @@ here: the text is the author's).
   and a selection there is translated by the browser's model as usual.
   Magnus died in 1947: free in most of Europe since 2018 and in the United
   States since 2023, but in Spain (80 years) only from 1 January 2028.
-- Still without a translation: *Martin Eden* after chapter 40 in
-  Ukrainian, Spanish and French, *Winnie-the-Pooh*.
+- Still without a translation: *Winnie-the-Pooh*.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -1285,7 +1284,7 @@ look (same templates' markup and CSS classes, the same word panel,
   (the original, 46 chapters) and *Othello* (15 scenes: the Moby
   Shakespeare text, public domain, in Jon Bosak's XML from the NLTK corpus,
   imported with `flask langsites import-play <xml> en othello ...`).
-  Ukrainian, Spanish and French have chapters 1 to 40 of *Martin Eden*,
+  Ukrainian, Spanish and French have the whole of *Martin Eden*,
   translated for this site from the English original, paragraph
   for paragraph; dialogue is in quotation marks, as in the Catalan
   translation. German has the whole novel in Erwin Magnus's translation, and
