@@ -1,0 +1,553 @@
+{
+ "act": 1,
+ "scene": 3,
+ "setting": "Sala del Consejo.",
+ "blocks": [
+  {
+   "stage": "El DUX y los SENADORES sentados a una mesa."
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Estas noticias entre sí no tienen relación."
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "En verdad que no concuerdan, porque según las cartas que yo he recibido, las galeras son 107."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Pues aquí dice que 137."
+   ]
+  },
+  {
+   "speaker": "SENADOR 2.º",
+   "lines": [
+    "Y esta que yo tengo asegura que llegan a 200. Pero aunque en el número no convengan (y en tales ocasiones bien fácil es equivocarse), lo cierto y averiguado es que una armada turca navega hacia Chipre."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Esto es lo principal y lo indudable, y esta es bastante causa para nuestros temores."
+   ]
+  },
+  {
+   "speaker": "UN MARINERO",
+   "lines": [
+    "[Dentro] ¡Ah del Senado!"
+   ]
+  },
+  {
+   "speaker": "OFICIAL 1.º",
+   "lines": [
+    "Trae noticias de la armada."
+   ]
+  },
+  {
+   "stage": "Sale el marinero."
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "¿Qué sucede?"
+   ]
+  },
+  {
+   "speaker": "MARINERO",
+   "lines": [
+    "El capitán me envía a deciros que los turcos navegan hacia Rodas."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "¿Qué pensáis de esta novedad?"
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "No la creo: es algún ardid para engañarnos. No solo Chipre es para el turco conquista más importante que la de Rodas, sino más fácil, por estar enteramente desguarnecida, y ser menos fuerte por naturaleza. Y no hemos de creer tan necio al turco, que deje lo cierto por lo dudoso, empeñándose en una empresa estéril y de dudoso resultado."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Para mí es seguro que no piensa en atacar a Rodas."
+   ]
+  },
+  {
+   "speaker": "OFICIAL",
+   "lines": [
+    "Ahora llegan otras noticias."
+   ]
+  },
+  {
+   "stage": "Entra el marinero 2.º."
+  },
+  {
+   "speaker": "MARINERO 2.º",
+   "lines": [
+    "Ilustrísimo Senado, el turco se ha reforzado en Rodas con buen número de naves."
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "Lo sospeché. ¿Sabes cuántas?"
+   ]
+  },
+  {
+   "speaker": "MARINERO 2.º",
+   "lines": [
+    "Treinta. Y ahora navega de retorno hacia Chipre, con propósito manifiesto de atacarla. Esto me manda a deciros con todo respeto vuestro fiel servidor Montano."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "No hay duda que atacarán a Chipre. ¿Está allí Marcos Luchesi?"
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "Está en Florencia."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Escribidle de mi parte que vuelva en seguida."
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "Aquí llegan Brabancio y el moro."
+   ]
+  },
+  {
+   "stage": "Salen Brabancio, Otelo, Yago, Rodrigo, Alguaciles, etc."
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Esforzado Otelo, necesario es que sin dilación salgáis a combatir al turco. [A Brabancio] Señor, bien venido seáis: no os vi al entrar. ¡Lástima que esta noche nos hayan faltado vuestra ayuda y consejo!"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Más me ha faltado a mí el vuestro. Perdón, señor. No me he levantado tan a deshora por tener yo noticia de este peligro, ni ahora me conmueven las calamidades públicas, porque mi dolor particular, como despeñado torrente, lleva delante de sí y devora cuantos pesares se le atraviesan en el camino."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "¿Qué ha acontecido?"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¡Ay hija mía, desdichada hija mía!"
+   ]
+  },
+  {
+   "speaker": "DUX Y SENADORES",
+   "lines": [
+    "¿Ha muerto?"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Peor aún. Para mí como si hubiese muerto. La han sacado de mi casa, le han trastornado el seso con bebedizos de charlatanes, porque sin arte diabólica ¿cómo ella, que no está loca ni ciega, había de caer en tal desvarío?"
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Sea quien fuere el autor de vuestra afrenta, el que ha privado de la razón a vuestra hija y la ha arrancado de vuestra casa, vos mismo aplicaréis con inflexible rigor la sangrienta ley, aunque recaiga en mi propio hijo."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Gracias, señor. Quien la robó es el moro."
+   ]
+  },
+  {
+   "speaker": "DUX Y SENADORES",
+   "lines": [
+    "¡Lástima grande!"
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "¿Qué contestáis, Otelo? ¿Qué podéis decir en propia defensa?"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Qué ha de decir, sino confesar la verdad?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Generoso e ilustre Senado, dueños y señores míos, confieso que he robado a la hija de este anciano, y que me he casado con ella, pero ese es todo mi delito. Mi lenguaje es tosco: la vida del campo no me ha dejado aprender palabras suaves, porque desde que apenas contaba yo seis años y mis brazos iban cobrando vigor, los he empleado en las lides, y por eso sé menos del mundo que de las armas. Mala será, pues, mi defensa, y poco ha de aprovecharme; con todo eso, si me otorgáis venia, os contaré breve y sencillamente cómo llegué al término de mi amor, y con qué filtros y hechicerías logré vencer a la hija de Brabancio."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¡Una niña tan tierna e inocente que de todo se ruborizaba! ¿cómo había de enamorarse de un mónstruo feísimo como tú, que ni eres de su edad, ni de su índole ni de su tierra? Es aberración contra naturaleza suponer tal desvarío en una niña que es la misma perfección. No: solo con ayuda de Satanás puedes haber triunfado. Por eso vuelvo a sostener que has alterado su sangre con yerbas o con veneno."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "No basta que lo creáis ni que lo sospechéis. Es necesario probarlo, y las conjeturas no son pruebas."
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "Dime, Otelo, ¿es cierto que la has seducido con algún engaño, o es que mutuamente os amabais?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Mandad a buscar a mi esposa, que está a bordo del Sagitario. Ella sabrá defenderse y contestarle a su padre. Y si después de oírla me condenáis, no solo despojadme del mando que me habéis confiado, sino condenadme a dura muerte."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Que venga Desdémona."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Acompáñalos, alférez mío. [A Yago] Tú sabes dónde está. Y mientras llega, yo, tan sinceramente como a Dios me confieso, os referiré de qué manera fue creciendo el amor de esa dama y el mío."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Hablad, Otelo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Era su padre muy amigo mío, y con frecuencia me convidaba, gustando de oírme contar mi vida año por año: mis viajes, desastres, peleas y aventuras. Todo se lo referí, cuanto me había sucedido desde mis primeros años: naufragios y asaltos de mar y tierra, en que a duras penas salvé la vida: cómo fui vendido por esclavo: cómo me rescaté, y cómo peregriné por desiertos, cavernas, precipicios, y rocas que parecen levantarse a las nubes: le hablé de los antropófagos caribes que se devoran los unos a los otros, y de aquellos pueblos que tienen la cabeza bajo los hombros. Desdémona escuchaba con avidez mi relación, levantándose a veces cuando la llamaban las faenas de la casa, pero volviendo a sentarse en cuanto volvía, y devorando con los oídos mis palabras. Yo lo advertí, y aprovechando una ocasión favorable, hice que un día estando a solas, me pidiese la entera relación de mi vida. La hice llorar, contándole las desgracias de mis primeros años, y con lágrimas y sollozos premió mi narración, que llamaba lastimosa y peregrina. Me dio mil gracias y acabó diciéndome que si algún día era yo amigo de algún amante suyo, le enseñase a contar aquella historia, porque era el modo más seguro de vencerla. Esto me dijo. Ella me amó por mis trabajos, victorias y desdichas. Yo la amé por su compasión, y no hubo más sortilegios. Aquí llega Desdémona que puede dar testimonio de ello."
+   ]
+  },
+  {
+   "stage": "Salen Desdémona y Yago."
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Y pienso que aún mi hija se hubiera movido a compasión con tal historia. Respetable Brabancio, consolaos y echadlo todo a buena parte. Más vale en la lid espada vieja que mano desarmada."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Oigámosla, señor, y si ella me confiesa que le tuvo algún cariño, ¡caiga sobre mí la maldición del cielo, si vuelvo a quejarme de ellos! Ven acá, niña: entre todos los que están aquí congregados ¿a quién debes obedecer más?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Padre mío, dos obligaciones contrarias tengo: vos me habéis dado el ser y la crianza, y en agradecimiento a una y otra debo respetaros y obedeceros como hija. Pero aquí veo a mi esposo, y creo que debo preferirle, como mi madre os prefirió a su padre, y os obedeció más que a él. El moro es mi esposo y mi señor."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¡Dios sea en tu ayuda! Nada más puedo decir, señor; si queréis, tratemos ahora de los negocios de la República. ¡Cuánto más vale adoptar a un hijo extraño qué tenerlos propios! Óyeme, Otelo: de buena voluntad te doy todo lo que te negaría, si ya no lo tuvieras. Desdémona, ¡cuánto me alegro de no tener más hijos! Porque después de tu fuga, yo los hubiera encarcelado y tratado como tirano."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Poco voy a decir, y quiero que mis palabras sirvan como de escalera que hagan entrar en vuestra gracia a esos enamorados. ¿De qué sirven el llanto y las quejas cuando no hay esperanza? Solo de acrecentar el dolor. Pero el alma que se resigna con serena firmeza, burla los embates de la suerte. Quien se ría del ladrón podrá robarle, y al contrario el que llora es ladrón de sí mismo."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "No estemos ociosos, mientras que el turco nos arrebata a Chipre. No estemos sosegados y con la risa en los labios. Poco le importa la condenación ajena al que sale libre del tribunal, pero no así al mísero reo que solo tiene el recurso de conformarse con la sentencia y el dolor. Siempre son oportunas vuestras sentencias, pero de sentencias no pasan, por más que digan que las dulces palabras curan el ánimo. Hablemos ya de los asuntos de la República."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Poderosa escuadra otomana va a atacar a Chipre. Vos, Otelo, conocéis bien aquella isla, y aunque tenéis un teniente de toda nuestra confianza, la opinión, dueña del éxito, os cree más idóneo que a él. No os pese de interrumpir vuestra dicha de hoy con esta nueva y peligrosa expedición."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Generoso Senado, la costumbre ha trocado para mí en lecho de muelle pluma el silíceo y férreo tálamo de la guerra. Mi corazón está dispuesto siempre al peligro. Ya ardo en deseos de encontrarme con el turco. Humildemente os pido que prestéis a mi esposa, durante mi ausencia, el acatamiento que a su rango se debe, con casa y criados dignos de ella."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Que viva en casa de su padre."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "De ninguna suerte."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No, en modo alguno."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ni yo tampoco quiero turbar la tranquilidad de mi padre, estando siempre delante de sus ojos. Oíd propicio, señor, lo que quiero deciros, y concededme una sencilla petición."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "¿Cuál, Desdémona?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que no quiero separarme del moro ni un punto solo: para eso me rendí a él como el vasallo al monarca: no me enamoré de su rostro sino de su valor y de sus hazañas: por eso le rendí mi alma y mi vida. Si él va ahora a la guerra, y yo como polilla me quedo en la paz, ¿de qué me ha servido este enlace? ¿Qué fruto cogeré de él sino llorar en triste soledad su ausencia? Quiero acompañarle."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Concédaselo el ilustre Senado, y a fe mía que no lo deseo por carnal apetito y brutal ardor (que ya se va apagando el de mi sangre africana), sino por corresponder a su generoso amor. Y no temáis que por ella olvide el alto empeño que me fiáis. No ¡vive Dios! Y si alguna vez la torpe lujuria amortigua o entorpece mis sentidos, o roba vigor a mi brazo, consentiré que las viejas truequen mi yelmo en olla o marmita, y que caiga sobre mi nombre la niebla de oscuridad."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Conviene que resolváis pronto si ella le ha de acompañar o no."
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "Debéis salir esta misma noche."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Iré gustoso."
+   ]
+  },
+  {
+   "speaker": "EL DUX",
+   "lines": [
+    "Nos reuniremos a las nueve. Un oficial que para esto dejéis os enviará los despachos y las insignias de vuestra dignidad, Otelo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Si queréis, puede quedarse mi alférez, cuya probidad tengo experimentada. Él podrá acompañar a mi mujer, si consentís en ello."
+   ]
+  },
+  {
+   "speaker": "DUX",
+   "lines": [
+    "Así será. Buenas noches. Oídme una palabra, Brabancio: si la virtud es el mejor adorno, no hay duda que vuestro yerno es hermoso."
+   ]
+  },
+  {
+   "speaker": "SENADOR 1.º",
+   "lines": [
+    "Moro, amad mucho a Desdémona."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Moro, guárdala bien, porque engañó a su padre, y puede engañarte a ti."
+   ]
+  },
+  {
+   "stage": "Vanse todos menos Otelo, Yago y Desdémona."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Con mi vida respondo de su fidelidad! Yago, te confío a Desdémona: tu mujer puede acompañarla. Llévala pronto a Chipre. Ven, hermosa mía: solo una hora nos queda para coloquios de amor. El tiempo urge, y es preciso conformarse al tiempo."
+   ]
+  },
+  {
+   "stage": "Vanse Desdémona y Otelo."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Yago."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué dices, noble caballero?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Y qué imaginas tú que haré?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Acostarte y reposar."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Voy a echarme de cabeza al agua."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Si haces tal locura, no seremos amigos. ¡Vaya un mentecato!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "La locura es la vida cuando la vida es dolor, y la mejor medicina de un ánimo enfermo es la muerte."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Qué desvarío! Conozco bien el mundo, y todavía no sé de un hombre que se ame de veras a sí mismo. Antes que ahogarme por una mujer, me convertiría en mono."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Y qué he de hacer? Me avergüenzo de estar enamorado, pero ¿cómo remediarlo?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Pues no has de remediarlo? La voluntad es el hortelano de la vida, y puede criar en ella ortigas y cardos, o hisopos y tomillo: una sola yerba o muchas: enriquecer la tierra o empobrecerla: tenerla de barbecho o abonarla. Para eso es la prudencia, el seso y el libre albedrío. Si en la balanza de la humana naturaleza, el platillo de la razón no contrapesara al de los sentidos, nos llevaría el apetito a cometer mil aberraciones. Pero por dicha tenemos la luz de la mente que doma esa sensualidad, de la cual me parece que no es más que una rama lo que llamáis amor."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "No lo creo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Hervor de sangre, y flaqueza de voluntad. Muéstrate hombre. No te ahogues en poca agua. Siempre he sido amigo tuyo, y estoy ligado a ti por invencible afecto. Ahora puedo servirte como nunca. Toma dinero: síguenos a la guerra, disfrazado y con barba postiza. Toma dinero. ¿Piensas tú que a Desdémona le ha de durar mucho su amor por el moro? Toma dinero. ¿Qué ha de durar? ¿No ves que el fin ha de ser tan violento como el principio? Toma dinero. Los moros son versátiles e inconstantes. Dinero, mucho dinero. Pronto le amargará el dulzor de ahora. Ella es joven y ha de cansarse de él, y caer en infidelidad y mudanza. Toma dinero. Y si te empeñas en irte al infierno, vete de un modo algo más dulce que ahogándote. Recoge todo el dinero que puedas. Tú la lograrás, si es que mis artes y el poder del infierno no bastan a triunfar de la bendición de un clérigo, y de un juramento de amor prestado a un salvaje vagabundo por una discretísima veneciana. Toma dinero, mucho dinero. No te ahogues, ni te vuelvas loco. Más vale que te ahorquen después que la hayas poseído, que no ahogarte antes."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Me prometes ayudarme, si me arrojo a tal empresa?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No lo dudes. Pero toma dinero. Te repetiré lo que mil veces te he dicho. Aborrezco de muerte al moro: yo sé por qué, y la razón es poderosa. Tú no le aborreces menos. Conjurémonos los dos para vengarnos. Tú tendrás el deleite, yo la risa. Muchas cosas andan envueltas en el seno del porvenir. Vete, y toma dinero y disfrázate. Mañana volveremos a hablar. Pásalo bien."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Dónde nos veremos?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "En mi posada."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Iré temprano."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Así sea. ¿Rodrigo?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Tienes más que decirme?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No te ahogues. ¿Eh?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ya no pienso en eso: voy a convertir en dinero todo lo que poseo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Hazlo así, y mucho dinero, mucho dinero en el bolsillo."
+   ]
+  },
+  {
+   "stage": "Se va Rodrigo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Este necio será mi tesorero. Bien poco me había de servir mi experiencia del mundo si yo fuera a perder más tiempo con él. Pero aborrezco al moro, porque se susurra que enamoró a mi mujer. No sé si es verdad, pero tengo sospechas, y me bastan como si fueran verdad averiguada. Él me estima mucho: así podré engañarle mejor. Casio es apuesto mancebo. ¡Qué bien me valdría su empleo! Así mataría dos pájaros a la vez. ¿Qué haré? Yo he de pensarlo despacio. Dejaré correr algún tiempo, y luego me insinuaré en el ánimo de Otelo, haciéndole entender que es muy sospechosa la amistad de Casio con su mujer. Las apariencias suyas, son propias para seducir a las hembras. Por otra parte, el moro es hombre sencillo y crédulo: a todos cree buenos, y se dejará llevar del ronzal como un asno. ¡Ya he encontrado el medio! ¡Ya voy engendrando mi plan! ¡El infierno le dará luz para salir!"
+   ]
+  }
+ ]
+}

@@ -707,8 +707,8 @@ here: the text is the author's).
   (public domain). The scan's OCR text was corrected by hand; a few
   passages it had mixed up beyond reading were rebuilt. The English is kept
   beside the translation, paragraph for paragraph, in
-  `martin-eden/original/en/`, so the novel can later be translated into
-  other languages; the site uses it to translate selections (see
+  `martin-eden/original/en/`: the Ukrainian, Spanish and French translations
+  were made from it; the site uses it to translate selections (see
   [Translator](#translator)).
 - A work is a folder in `flaskblog/reader/data/works/` with `work.json`
   (title, author, level, kind, characters). A play has one file per scene,
@@ -723,13 +723,41 @@ here: the text is the author's).
   city, a burnt birthday cake, a rainy weekend). The same six stories,
   written afresh in each language rather than translated word for word,
   are in the English, French and German sections (*First Stories*,
-  *Premières histoires*, *Erste Geschichten*).
+  *Premières histoires*, *Erste Geschichten*); the Ukrainian and Spanish
+  sections have the English ones in translation.
 - Works for school reading in the English section, originals from Project
   Gutenberg: *Alice's Adventures in Wonderland* (#11, twelve chapters),
   O. Henry's *The Gift of the Magi* (#7256) and *The Last Leaf* (from #3707),
   Kipling's *Rikki-Tikki-Tavi* (from #236). A poem is one paragraph, its lines
   joined with " / "; the lines of later editions that #11 gives in brackets
   are left out.
+- *The Gift of the Magi*, *The Last Leaf* and *Rikki-Tikki-Tavi* are also
+  read whole in Catalan, Ukrainian, Spanish, French and German, paragraph for
+  paragraph, under the same slug as the original: that is how a selection
+  finds its translation in the book (`flaskblog/reader/parallel.py`). They
+  were translated for this site from the English, except *Rikki-Tikki-Tavi*
+  in French (Louis Fabulet and Robert d'Humières, 1899). So was *Alice* into
+  Catalan, Ukrainian and Spanish; its puns and parodies are remade in each
+  language, not explained.
+- **Before translating a work, look for a finished translation in the public
+  domain** (Project Gutenberg, Wikisource, Projekt Gutenberg-DE) and take
+  that. Taken so far: *Alice* in French (Henri Bué, 1869) and German (Antonie
+  Zimmermann, 1869); *Othello* in French (François Guizot), Spanish
+  (Marcelino Menéndez Pelayo) and German (Wolf Graf Baudissin); *Martin Eden*
+  in German (Erwin Magnus, 1927). `source` in `work.json` names the
+  translator, the edition and what was changed: old spelling, quotation marks
+  and, where the sentences allow it, the division into paragraphs. A chapter
+  whose paragraphs do not match the original's keeps the translator's own,
+  and a selection there is translated by the browser's model as usual.
+  What the translators had left out of *Martin Eden* (jokes about English
+  grammar, a poem, the newspapers' gossip) and *Alice* (a few puns) was
+  translated for this site and put back, so all the chapters match now.
+  Magnus died in 1947: free in most of Europe since 2018 and in the United
+  States since 2023, but in Spain (80 years) only from 1 January 2028.
+- *Winnie-the-Pooh* is translated for this site into Catalan, Ukrainian,
+  Spanish, French and German, all ten chapters, from the English alone: the
+  published translations are protected and were not used.
+  It waits for its day like the original (below).
 - Jane Austen's *Sense and Sensibility* (1811, Project Gutenberg #161), all
   fifty chapters in the English section. The closing lines of a letter are one
   paragraph, joined with " / " like the lines of a poem.
@@ -759,7 +787,7 @@ here: the text is the author's).
   library. *Winnie-the-Pooh* (A. A. Milne, 1926; Project Gutenberg #67098)
   waits for it: public domain in the United States since 2022, in most of
   Europe from 1 January 2027 (Milne died in 1956). The English section has
-  the original, all ten chapters; the French and German sections a retelling
+  the original, all ten chapters; the French and German sections also a retelling
   in easy language (A2) of chapters 1 and 2, written for this site (not a
   translation: the published translations are still protected). Their
   `"record_now": true` lets the audiobook workflow record them already (the
@@ -1371,7 +1399,9 @@ look (same templates' markup and CSS classes, the same word panel,
   grammars, the texts and examples are our own.
   All of them (`FRENCH_IN_DETAIL` in the tests) and the 12 phonetics lessons
   are explained in detail in all three languages, with a picture, a short
-  dialogue, the usual mistakes and three or four exercises.
+  dialogue, the usual mistakes and three or four exercises. The 98 lessons of
+  A2 also have a short text to read (the last part of `more`) and three more
+  exercises, the last of them about the text: 27 questions or more in each.
   Its course part has reviews, a final test of 20 questions for each level and
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
@@ -1413,6 +1443,10 @@ look (same templates' markup and CSS classes, the same word panel,
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. All of them are explained in
   detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2.
+  French has 30 topics of A2 (`FrenchA2Tests` in the tests), in Ukrainian,
+  Catalan and Spanish: after the main table each lesson goes on in blocks
+  A, B, C, D (more words, how to say it, a dialogue, a text), with 30 or
+  more questions.
   All the Spanish lessons can be read in English too (`en` blocks with
   everything the Ukrainian lesson has, hints and answers in the exercises
   included; comparisons with Ukrainian are rewritten for English speakers);
@@ -1463,10 +1497,11 @@ look (same templates' markup and CSS classes, the same word panel,
   (the original, 46 chapters) and *Othello* (15 scenes: the Moby
   Shakespeare text, public domain, in Jon Bosak's XML from the NLTK corpus,
   imported with `flask langsites import-play <xml> en othello ...`).
-  Ukrainian has chapters 1 to 5 of *Martin Eden*, Spanish, French and
-  German the first one, translated for this site from the English original,
-  paragraph for paragraph; dialogue is in quotation marks, as in the
-  Catalan translation. The other chapters will follow.
+  Ukrainian, Spanish and French have the whole of *Martin Eden*,
+  translated for this site from the English original, paragraph
+  for paragraph; dialogue is in quotation marks, as in the Catalan
+  translation. German has the whole novel in Erwin Magnus's translation, and
+  *Othello* is there in Spanish, French, German and Ukrainian (see [Reading](#reading)).
 - **Translator**: not yet.
 
 ## Testing

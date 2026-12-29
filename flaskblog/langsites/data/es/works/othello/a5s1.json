@@ -1,0 +1,514 @@
+{
+ "act": 5,
+ "scene": 1,
+ "setting": "Calle.",
+ "blocks": [
+  {
+   "stage": "YAGO y RODRIGO."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Escóndete, que ahora viene; en cuanto aparezca, desenvaina la espada, y ¡a él sin miedo! Yo te guardaré las espaldas. Es cuestión de vida o muerte. Decídete, pues, y ten resolución."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "No te alejes, por si me sale mal mi intento."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Estaré detrás de ti. En guardia."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Del resultado no tengo confianza, y sin embargo, las razones que me da me convencen. Que muera uno ¿qué importa?"
+   ]
+  },
+  {
+   "stage": "Se retira."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Tanto me he burlado de este necio que ya empieza a conocerlo. Mate él a Casio, mátele Casio a él o mueran los dos, siempre saldré ganando. Si Rodrigo escapa, comenzará a pedirme el dinero y las joyas que le he sacado, so pretexto de seducir a Desdémona. Y si se salva Casio, su presencia será un perpetuo acusador contra mí, y además el moro podrá referir a Casio lo que ha pasado entre nosotros, y ponerme en grave peligro. Muera, pues. Le siento llegar."
+   ]
+  },
+  {
+   "stage": "Sale Casio."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Él es. Le conozco. ¡Muere, traidor!"
+   ]
+  },
+  {
+   "stage": "Le da una estocada."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "La vida me hubiera costado esta estocada, a no traer el jubón tan bien aforrado. Veamos cómo está el tuyo."
+   ]
+  },
+  {
+   "stage": "Hiere a Rodrigo."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Confesión! ¡Muerto soy!"
+   ]
+  },
+  {
+   "stage": "Yago hiere en las piernas a Casio y huye luego."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Me han dejado cojo para siempre! ¡Asesino! ¡Favor!"
+   ]
+  },
+  {
+   "stage": "Sale Otelo."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Voz es de Casio. Yago ha cumplido bien su palabra."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Qué infame he sido!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí, él es: no hay duda."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Favor! ¡Luces! ¡Un cirujano!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Es Casio, es Casio. ¡Oh valeroso Yago, que has sentido como propia la afrenta de un amigo, tú me muestras el camino de la venganza! ¡Adúltera mujer! Ya ha sucumbido tu amante, y se acerca tu última hora. Voy a buscarte, borrando de mi corazón hasta el último recuerdo de tus hechizos y de la luz de tus ojos. Sangre de tu torpe corazón ha de purificar nuestro lecho mancillado por ti."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "stage": "Salen Ludovico y Graciano."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Dónde está la ronda? ¿Nadie acude? ¡Favor! ¿Por qué no prendéis al asesino?"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¡Oh qué desgracia! ¡Qué espanto causan en mí esas voces!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Ayuda!"
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¡Silencio!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Infame!"
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Oigo los gemidos de dos o tres personas. ¡Infausta noche! ¿Será alguna zalagarda? Procedamos con cautela. ¿Quién se arroja a darles auxilio sin la ronda?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Socorredme, que me desangro."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¿No lo oyes?"
+   ]
+  },
+  {
+   "stage": "Sale Yago en cuerpo y con una luz."
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Ahí viene un hombre medio desnudo, con armas y luz."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Quién es? ¿Quién grita «asesino»?"
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "No lo sabemos."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿No habéis oído voces?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Favor de Dios! ¡Por aquí, por aquí!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué sucede?"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Si no me equivoco, es la voz del alférez de Otelo."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "No tiene duda. Y es Valentín tu mancebo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Quién eres tú que tan amargamente te quejas?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Yago, me han acometido unos asesinos, dame favor."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Dios mío! ¡Mi teniente! ¿Quién os ha puesto de esa manera?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Uno de ellos está herido cerca de mí, y no puede huir."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Villanos, alevosos! ¿Quién sois? ¡Favor, ayuda!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Favor, Dios mío!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Uno de ellos es aquel."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Traidor, asesino!"
+   ]
+  },
+  {
+   "stage": "Saca el puñal y hiere a Rodrigo."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Maldito Yago! ¡Perro infernal!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Asaltarle de noche y a traición! ¡Bandidos! ¡Qué silencio, qué soledad! ¡Muerte! ¡Socorro! ¿Y vosotros veníais de paz o en son de combate?"
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Por nuestros hechos podéis conocerlo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Ilustre Ludovico!"
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "El mismo soy."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Perdón os pido. Ahí yace Casio a manos de traidores."
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¡Casio!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué tal, hermano?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Tengo herida la pierna."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡No lo quiera Dios! ¡Luz, luz! Yo vendaré las heridas con mi ropa."
+   ]
+  },
+  {
+   "stage": "Sale Blanca."
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "¿Qué pasa? ¿Qué voces son esas?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿De quién son las voces?"
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "¡Casio, mi amado Casio, mi dulce Casio!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Ramera vil! Amigo Casio, ¿y ni aun sospecháis quién pudo ser el agresor?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Lo ignoro."
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¡Cuánto me duele veros así! Venía a buscaros."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Dadme una venda! Gracias. ¡Oh si yo tuviera una silla de manos, para llevarle a casa!"
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "¡Ay que pierde el sentido! ¡Casio, mi dulce Casio!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Amigos míos, yo tengo mis recelos de que esta joven tiene parte no escasa en el delito. Esperad un momento. Que traigan luces, a ver si podremos conocer al muerto. ¡Amigo y paisano mío, Rodrigo! ¡No, no es! Sí, sí, ¡Rodrigo! ¡Qué suceso más extraño!"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¿Rodrigo el de Venecia?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "El mismo, caballero. ¿Le conocíais vos?"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Ya lo creo que le conocía."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Amigo Graciano! perdonadme. Con este lance estoy tan turbado que no sé lo que me sucede."
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Mucho me place el veros."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Cómo os sentís, Casio? ¡Que traigan una silla de manos!"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¡Rodrigo!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No cabe duda que es él. Lo deploro. Venga la litera. Llevadle despacio a casa de alguna persona caritativa. Me iré a llamar al médico de Otelo. No tengáis cuidado, señora. El desdichado que ahí yace muerto, fue muy amigo mío. ¿Cuál sería la causa de la pendencia?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Ciertamente que no lo sé. Ni siquiera le conozco."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "[A Blanca] ¿Perdéis el color? Retirad el cadáver. No me abandonéis, caballeros. Mucho palidecéis, señora mía. ¿No veis qué asustada y sin sosiego está? Creo que ella podría decirnos algo. Miradla, miradla de espacio. ¿No lo advertís, caballeros? La lengua calla, pero la conciencia habla a gritos."
+   ]
+  },
+  {
+   "stage": "Sale Emilia."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Qué pasa? ¡Ay, esposo mío!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "A traición han acometido a Rodrigo. Algunos se han escapado. Él queda muerto y Casio herido."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Infeliz Casio! ¡Pobre caballero!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Fruto natural de la vida que él traía! Vete, Emilia, y pregunta a Casio dónde cenó esta noche. [A Blanca] ¿Por qué tembláis, señora?"
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "En mi casa cenó, pero no tiemblo por eso."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Con que en tu casa? Pues ven conmigo."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Mala mujer, ramera!"
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "Soy tan honrada como vos. No me insultéis."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Tan honrada como yo! ¡Perdida!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Vamos a cuidar de Casio, amigos míos. Señora, venid, que pronto hablaréis de otra manera. Emilia, vete a toda prisa al castillo, refiéreselo todo al moro y a Desdémona. Venid conmigo. [Aparte] Esta noche será la de mi felicidad o la de mi ruina."
+   ]
+  },
+  {
+   "stage": "Se van."
+  }
+ ]
+}

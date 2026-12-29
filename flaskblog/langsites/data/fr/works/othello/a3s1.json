@@ -1,0 +1,190 @@
+{
+ "act": 3,
+ "scene": 1,
+ "setting": "Devant le château.",
+ "blocks": [
+  {
+   "stage": "Entrent CASSIO et DES MUSICIENS."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Messieurs, jouez ici ; je récompenserai vos peines : — quelque chose de court. — Saluez le général à son réveil."
+   ]
+  },
+  {
+   "stage": "Musique."
+  },
+  {
+   "stage": "Entre le bouffon."
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Comment, messieurs, est-ce que vos instruments ont été à Naples, pour parler ainsi du nez ?"
+   ]
+  },
+  {
+   "speaker": "PREMIER MUSICIEN",
+   "lines": [
+    "Quoi donc, monsieur ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Je vous en prie, n'est-ce pas là ce qu'on appelle des instruments à vent ?"
+   ]
+  },
+  {
+   "speaker": "PREMIER MUSICIEN",
+   "lines": [
+    "Oui, certes."
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Dans ce cas, certainement il y a une queue à cette histoire."
+   ]
+  },
+  {
+   "speaker": "PREMIER MUSICIEN",
+   "lines": [
+    "Quelle histoire, monsieur ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Je vous dis que plus d'un instrument à vent, à moi bien connu, a une queue. Mais, mes maîtres, voici de l'argent pour vous. Le général aime tant la musique qu'il vous prie par amour pour lui de n'en plus faire."
+   ]
+  },
+  {
+   "speaker": "PREMIER MUSICIEN",
+   "lines": [
+    "Nous allons cesser."
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Si vous avez de la musique qu'on n'entende pas, à la bonne heure ; car, comme on dit, le général ne tient pas beaucoup à entendre la musique."
+   ]
+  },
+  {
+   "speaker": "PREMIER MUSICIEN",
+   "lines": [
+    "Nous n'en avons point de cette espèce, monsieur."
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "En ce cas, mettez vos flûtes dans votre sac, car je vous chasse. Allons, partez ; allons."
+   ]
+  },
+  {
+   "stage": "Les musiciens s'en vont."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "[Au bouffon] Entends-tu, mon bon ami ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Non, je n'entends pas votre bon ami ; c'est vous que j'entends."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "De grâce, garde tes calembours. Prends cette petite pièce d'or. Si la dame qui accompagne l'épouse du général est levée, dis-lui qu'un nommé Cassio lui demande la faveur de lui parler. Veux-tu me rendre ce service ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Elle est levée, monsieur ; si elle veut se rendre ici, je vais lui dire votre prière."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Fais-le, mon cher ami."
+   ]
+  },
+  {
+   "stage": "Le bouffon sort."
+  },
+  {
+   "stage": "Entre Jago."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ah, Jago, fort à propos."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quoi, vous ne vous êtes donc pas couché ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Non. Avant que nous nous soyons séparés, le jour commençait à poindre. J'ai pris la liberté, Jago, de faire demander votre femme : mon objet est de la prier de me procurer quelque accès auprès de la vertueuse Desdémona."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je vous l'enverrai à l'instant. Et j'inventerai un moyen d'écarter le More, afin que vous puissiez causer et traiter librement votre affaire."
+   ]
+  },
+  {
+   "stage": "Jago sort."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je vous en remercie humblement. Jamais je n'ai connu de Florentin plus obligeant et si honnête."
+   ]
+  },
+  {
+   "stage": "Entre Émilia."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Bonjour, brave lieutenant ; je suis fâchée de votre chagrin ; mais tout sera bientôt réparé. Le général et sa femme s'en entretiennent, et elle parle avec chaleur pour vous. Le More répond que celui que vous avez blessé jouit d'une haute considération dans Chypre, tient à une noble famille ; qu'ainsi la saine prudence le force à vous refuser : mais il proteste qu'il vous aime et n'a besoin d'aucune sollicitation autre que son affection pour vous, pour saisir aux cheveux la première occasion de vous remettre en place."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Néanmoins, je vous en supplie, si vous le jugez à propos, et si cela se peut, ménagez-moi un moment d'entretien avec Desdémona seule."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Venez donc, entrez : je veux vous mettre à portée de lui ouvrir librement votre âme."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Que je vous ai d'obligations !"
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

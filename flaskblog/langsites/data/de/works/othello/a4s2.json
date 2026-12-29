@@ -1,0 +1,798 @@
+{
+ "act": 4,
+ "scene": 2,
+ "setting": "Ein andres Zimmer auf dem Schlosse.",
+ "blocks": [
+  {
+   "stage": "Othello und Emilia treten auf."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "So habt Ihr nichts gesehn?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Auch nie gehört, noch Argwohn je geschöpft."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja, du sahst Cassio und sie beisammen."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Doch sah ich dann kein Unrecht, und dann hört ich",
+    "Jedwede Silbe, die gewechselt ward."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Was, flüsterten sie nie?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nein, gnädiger Herr!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Und schickten nie dich fort?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Niemals."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Um Fächer, Maske, Handschuh ihr zu holen?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nein, gnädiger Herr!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "s' ist seltsam."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ich wollt auf ihre Tugend meine Seele",
+    "Zum Pfande setzen; wenn Ihr anders denkt,",
+    "Gebt nicht dem Argwohn Raum, der Euch betört!",
+    "Wenn dies ein Schelm Euch in den Kopf gesetzt,",
+    "Dem lohns der Himmel mit dem Fluch der Schlange!",
+    "Denn ist nicht diese redlich, keusch und treu,",
+    "Ist kein Mann glücklich, ist die reinste Frau",
+    "Schwarz wie Verleumdung."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Laß sie kommen; geh!"
+   ]
+  },
+  {
+   "stage": "Emilia geht."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sie sagt genug; doch jede Kupplerin",
+    "Erzählt dasselbe. Schlau ist diese Metze,",
+    "Ein heimlich Schloß und Riegel schnöder Sünden;",
+    "Doch kniet und betet sie; ich sah es selbst."
+   ]
+  },
+  {
+   "stage": "Emilia und Desdemona treten auf."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Was wollt Ihr, mein Gemahl?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Komm, Täubchen, komm!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Was ist Euer Wunsch?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Laß dir ins Auge sehn;",
+    "Schau ins Gesicht mir!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Welch ein grausiger Einfall!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[Zu Emilia] Nun deine Künste, Weibsbild!",
+    "Laß Buhler nun allein und schließ die Tür;",
+    "Hust oder rufe hem, wenn jemand kommt.",
+    "Dein Handwerk, an dein Handwerk! Mach dich fort!"
+   ]
+  },
+  {
+   "stage": "Emilia geht ab."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich flehe knieend: sag mir, was du meinst!",
+    "Dein Wort versteh ich nicht, doch aus dem Wort",
+    "Tönt Raserei."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ha, was bist du?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Dein Weib, mein Gatte,",
+    "Dein pflichtgetreues Weib."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Komm, schwörs, verdamm dich selbst, daß nicht die Teufel,",
+    "Geschreckt von deiner Engelbildung, zittern,",
+    "Dich zu ergreifen; drum verdamm dich doppelt,",
+    "Schwör, du seist treu!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Der Himmel weiß, ich bins."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Der Himmel weiß, falsch bist du wie die Hölle!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wem, mein Gemahl? Mit wem? Wie bin ich falsch?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O Desdemona! Fort mit dir, fort, fort!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O Tag des Jammers! – Wehe, warum weinst du?",
+    "Bin ich, mein Gatte, Ursach dieser Tränen?",
+    "Hast du vielleicht den Vater in Verdacht,",
+    "Er sei das Werkzeug deiner Heimberufung,",
+    "Gib mir die Schuld nicht. Hast du ihn verloren,",
+    "Nun, ich verlor ihn auch."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Gefiel es Gott,",
+    "Durch Trübsal mich zu prüfen, goß er Schmach",
+    "Und jede Kränkung auf mein nacktes Haupt,",
+    "Versenkt' in Armut mich bis an die Lippen,",
+    "Schlug samt der letzten Hoffnung mich in Fesseln,",
+    "Doch fänd ich wohl in einem Herzenswinkel",
+    "Ein Tröpfchen von Geduld. Doch mich zu machen",
+    "Zum festen Bilde für die Zeit des Hohns,",
+    "Mit langsam drehndem Finger drauf zu weisen!",
+    "Oh! Oh!",
+    "Und dies auch könnt ich tragen, sehr, sehr wohl;",
+    "Doch da, wo ich mein Herz als Schatz verwahrt,",
+    "Wo ich muß leben oder gar nicht leben,",
+    "Der Quell, aus dem mein Leben strömen muß,",
+    "Denn sonst versiegt er: – da vertrieben sein,",
+    "Oder ihn schaun als Sumpf für ekler Kröten",
+    "Begehn und Brüten – da verfinstre dich,",
+    "Geduld, du junger, rosenwangiger Cherub!",
+    "Ja, schau so grimmig als die Hölle!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich hoffe, mein Gemahl hält mich für treu."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O ja, wie Sommerfliegen auf der Fleischbank,",
+    "Die im Entstehn schon buhlen. O du Unkraut,",
+    "So reizend lieblich und von Duft so süß,",
+    "Daß du den Sinn betäubst – o wärst du nie geboren!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Welch unbewußten Fehl konnt ich begehen?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Dies reine Blatt, dies schöne Buch nur dazu,",
+    "Um Metze drauf zu schreiben? Was begehn!",
+    "Begehn? O du ganz freche Buhlerin!",
+    "Schmelzöfen müßt ich machen aus den Wangen,",
+    "Und meine Sittsamkeit zu Asche brennen,",
+    "Nennt ich nur deine Taten. Was begehn?",
+    "Dem Himmel ekelts und der Mond verbirgt sich,",
+    "Der Buhler Wind, der küßt, was ihm begegnet,",
+    "Versteckt sich in den Höhlungen der Erde",
+    "Und will nichts davon hören! Was begehn?",
+    "Schamlose Metze!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Bei Gott, Ihr tut mir Unrecht!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Du keine Metze?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nein, so wahr ich Christin!",
+    "Wenn meinem Herrn bewahren dies Gefäß",
+    "Vor jeder schnöden, sträflichen Berührung",
+    "Heißt keine Metze sein, so bin ich keine."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Du keine Hure?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nein, so helfe Gott mir!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ists möglich?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O Himmel, sei mir gnädig!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Dann verzeiht mir!",
+    "Ich nahm Euch für die Dirne von Venedig,",
+    "Die den Othello freite."
+   ]
+  },
+  {
+   "stage": "Emilia kommt zurück."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Und du, Weib,",
+    "Die von Sankt Peter just das Gegenteil,",
+    "Der Hölle Pforten sperrt,",
+    "du, du, ja du!",
+    "Wir sind zu Ende; nimm, da ist dein Geld!",
+    "Nun schließ die Tür und halte reinen Mund!"
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O Gott! Was hat doch unser Herr im Sinn?",
+    "Wie gehts Euch, teure Frau? Wie gehts Euch, Gnädge?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Mir ist, als träumt ich."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Sagt, werte Frau, was fehlt dem gnädgen Herrn?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wem?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Meinem gnädigen Herrn."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wer ist dein Herr?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Der auch der Eure, liebste, gnädige Frau."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich habe keinen. Sag mir nichts, Emilia!",
+    "Ich kann nicht weinen, hab auch keine Antwort,",
+    "Die nicht zu Wasser würde. Bitt dich, diese Nacht",
+    "Leg auf mein Bett mein Brauttuch – denke dran,",
+    "Und ruf mir deinen Mann!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Wie hat sichs hier geändert!"
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "'s ist billig, daß es mir so geht, sehr billig!",
+    "Wie war ich nur, daß auch sein kleinster Argwohn",
+    "Mein mindestes Versehn mißdeuten konnte?"
+   ]
+  },
+  {
+   "stage": "Jago und Emilia treten auf."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Was wünscht Ihr, gnädige Frau, wie geht es Euch?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich weiß es nicht. Wer Kinder unterrichtet,",
+    "Gibt ihnen freundlich leichte Arbeit auf;",
+    "So konnt er mich ja schmälen, denn fürwahr,",
+    "Ich bin ein Kind fürs Schmälen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Was ist denn, gnädge Frau?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ach Jago! Metze schimpfte sie der Herr.",
+    "Wie schändlich und verachtend er sie nannte,",
+    "Das trägt kein treues Herz."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Jago, bin ich das Wort?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Welch Wort, Verehrte?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das, wie sie sagt, mein Herr mir hat gegeben?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Er schalt sie Metze; nein, kein Bettler könnte",
+    "Im Rausch solch Wort von seiner Dirne brauchen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Warum denn das?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich weiß es nicht; gewiß, ich bin es nicht."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O weint nicht, weint nur nicht; du liebe Zeit!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Wies sie so manchen edlen Antrag ab,",
+    "Verließ den Vater, Freunde, Vaterland,",
+    "Daß man sie Metze schimpft? Ists nicht zum Weinen?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das ist mein trauriges Geschick."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Weh ihm!",
+    "Wie kommt ihm solcher Einfall?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Weiß der Himmel!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nein, hängt mich, wenn ein Erzverleumder nicht,",
+    "Irgendein schleichender, geschäftiger Schuft,",
+    "Ein glatter Schurk, um sich ein Amt zu fischen,",
+    "Die Lügen ausgedacht; ja, darauf sterb ich!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Pfui, solchen Menschen gibts nicht; 's ist unmöglich."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Und gibt es einen, so vergeb ihm Gott!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ein Strick vergeb ihm! Nag an ihm die Hölle!",
+    "Sie Metze schimpfen! Wer besucht sie je?",
+    "Wo? Wann? Und wie? Wo ist auch nur ein Schein?",
+    "Ein recht ausbündger Schurk belog den Mohren,",
+    "Ein niederträchtger Schurk, ein schäbiger Bube.",
+    "O Himmel, möchtst du solch Gezücht entlarven",
+    "Und jeder wackren Hand 'ne Geißel geben,",
+    "Den Schurken nackt durch alle Welt zu peitschen",
+    "Vom Ost zum fernen West!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Schrei doch nicht so!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Pfui über ihn! Solch ein Geselle wars,",
+    "Der ehmals dir auch den Verstand verwirrte,",
+    "Mich mit dem Mohren in Verdacht zu haben!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Du bist nicht klug, sei still!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O guter Jago!",
+    "Was soll ich tun, ihn wieder zu gewinnen?",
+    "Geh zu ihm, Freund, denn, bei der Sonne Licht,",
+    "Ich weiß nicht, wie ich ihn verlor. – Hier knie ich:",
+    "Wenn je mein Herz sich seiner Lieb empört,",
+    "In Worten, in Gedanken oder Tat,",
+    "Wenn je mein Aug, mein Ohr und sonst ein Sinn",
+    "An andrer Wohlgestalt Gefallen fand,",
+    "Wenn ich nicht jetzt ihn lieb, ihn stets geliebt,",
+    "Ihn immerdar – auch wenn er mich verstieße",
+    "Als Bettlerin – von Herzen lieben werde,",
+    "Dann, Trost, verlaß mich! – Kaltsinn bringt es weit;",
+    "Und rauben kann sein Kaltsinn mir das Leben,",
+    "Die Liebe mindern nicht. Ich kann nicht sagen: Metze –",
+    "Mir schaudert schon, da ich das Wort gesprochen;",
+    "Doch tun, was die Beschimpfung nach sich zieht –",
+    "Nicht um die ganze Eitelkeit der Welt!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich bitte, faßt Euch, 's ist nur seine Laune.",
+    "Die Staatsgeschäfte machten ihm Verdruß;",
+    "Da zankt er nun mit Euch."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wär es nur das –"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Glaubt mir, es ist nichts anders! –"
+   ]
+  },
+  {
+   "stage": "Man hört Trompeten."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Horcht, die Trompete ruft zur Abendtafel,",
+    "Und die Gesandtschaft von Venedig wartet;",
+    "Geht hin und weint nicht, alles wird noch gut."
+   ]
+  },
+  {
+   "stage": "Desdemona und Emilia ab. Rodrigo tritt auf."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Was gibts, Rodrigo?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ich finde nicht, daß du es redlich mit mir meinst."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Und was im Gegenteil?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Jeden Tag fertigst du mich mit einer Ausrede ab, Jago, und hältst mich vielmehr, wie mirs vorkommt, von aller guten Gelegenheit fern, als daß du meiner Hoffnung den geringsten Vorteil verschaffst. Ich ertrage das wahrhaftig nicht länger, und du sollst mich nicht dazu bringen, ruhig einzustecken, was ich bisher, wie ein Tor, mir habe gefallen lassen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wollt Ihr mich anhören, Rodrigo?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Auf Ehre, ich habe schon zuviel gehört, denn Euer Versprechen und Tun halten nicht gleichen Schritt miteinander."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ihr beschuldigt mich höchst ungerecht!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "'s ist lauter Wahrheit. Ich habe mein ganzes Vermögen zugesetzt. Die Juwelen, die Ihr von mir empfingt, um sie Desdemona einzuhändigen – die Hälfte hätte eine Nonne verführt. Ihr sagtet mir, sie habe sie angenommen, und gabt mir Hoffnung und Aussicht auf baldige Gunst und Erwiderung, aber dabei bleibts."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Gut, nur weiter, recht gut!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Recht gut, weiter! Ich kann nicht weiter, Mann, und hier ist nichts recht gut. Bei dieser Hand, ich sage, es ist spitzbübisch; und ich fange an zu merken, daß man mich foppt."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Recht gut!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ich sage dir, es ist nicht recht gut. Ich will mich Desdemona selbst entdecken: gibt sie mir meine Juwelen wieder zurück, so laß ich ab von meiner Bewerbung und bereue mein unerlaubtes Zumuten, wo nicht, seid gewiß, daß ich Genugtuung von Euch fordern werde."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Habt Ihr jetzt gesprochen?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ja, und habe nichts gesprochen, als was ich ernstlich zu tun gesonnen bin."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Schön! Nun sehe ich doch, daß du Haare auf den Zähnen hast, und seit diesem Moment fasse ich eine beßre Meinung von dir als je zuvor. Gib mir deine Hand, Rodrigo; du hast sehr gegründete Einwendungen gegen mich vorgebracht, und dennoch, schwöre ich dir, bin ich in deiner Sache sehr grade zu Werke gegangen."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Das hat sich wenig gezeigt."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich gebe zu, daß sichs nicht gezeigt hat, und dein Argwohn ist nicht ohne Verstand und Scharfsinn. Aber, Rodrigo, wenn das wirklich in dir steckt, was ich dir jetzt mehr zutraue als je – ich meine Willenskraft, Mut und Herz –, so zeig es diese Nacht! Wenn du in der nächsten Nacht nicht zu Desdemonas Besitz gelangst, so schaff mich hinterlistig aus der Welt und stelle meinem Leben Fallstricke."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Gut, was ists? Liegts im Gebiet der Vernunft und der Möglichkeit?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Freund, es ist ein ausdrücklicher Befehl von Venedig da, daß Cassio in Othellos Stelle treten soll."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ist das wahr? Nun, so gehen Othello und Desdemona nach Venedig zurück."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O nein, er geht ins Mohrenland und nimmt die schöne Desdemona mit sich, wenn nicht sein Aufenthalt hier durch einen Zufall verlängert wird, und darin kann nichts so entscheidend sein, als wenn Cassio beiseite geschafft wird."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Wie meinst du das – ihn beiseite schaffen?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Nun, ihn für Othellos Amt untauglich machen, ihm das Gehirn ausschlagen."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Und das, meinst du, soll ich tun?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ja, wenn du das Herz hast, dir Vorteil und Recht zu verschaffen. Er ist heute zum Abendessen bei einer Dirne, und dort will ich ihn treffen; noch weiß er nichts von seiner ehrenvollen Beförderung. Wenn du nun auf sein Weggehn lauern willst – und ich werde es einrichten, daß dies zwischen zwölf und eins geschieht –, so kannst du nach Belieben über ihn herfallen; ich will in der Nähe sein, um deinen Angriff zu unterstützen, und er soll zwischen uns beiden fallen. Komm, steh nicht so verwundert, sondern folge mir; ich will dich so von der Notwendigkeit seines Todes überzeugen, daß du's für Pflicht halten sollst, ihn aus der Welt zu schaffen. Es ist hohe Zeit zum Abendessen, und die Nacht geht hin. Frisch daran!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ich muß noch mehr Gründe hören."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Das sollst du zur Genüge."
+   ]
+  },
+  {
+   "stage": "Sie gehen ab."
+  }
+ ]
+}
