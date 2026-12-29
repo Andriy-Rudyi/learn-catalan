@@ -1,0 +1,211 @@
+{
+ "act": 1,
+ "scene": 2,
+ "setting": "Otra calle.",
+ "blocks": [
+  {
+   "stage": "OTELO, YAGO y criados con teas encendidas."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "En la guerra he matado sin escrúpulo a muchos, pero tengo por pecado grave el matar a nadie de caso pensado. Soy demasiado bueno, más de lo que convendría a mis intereses. Ocho o diez veces anduve a punto de traspasarle de una estocada."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Prefiero que no lo hayas hecho."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Pues yo lo siento, porque anduvo tan provocativo y tales insolencias dijo contra ti, que yo que soy tan poco sufrido, apenas pude irme a la mano. Pero dime, ¿os habéis casado ya? El senador Brabancio es hombre de mucha autoridad y tiene más partido que el mismo Dux. Pedirá el divorcio, invocará las leyes, y si no consigue su propósito, os inquietará de mil modos."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Por mucho que él imagine, más han de poder los servicios que tengo hechos al Senado. Todavía no he dicho a nadie, pero lo diré ahora que la alabanza puede honrarme, que desciendo de reyes, y que merezco la dicha que he alcanzado. A fe mía, Yago, que si no fuera por mi amor a Desdémona, no me hubiera yo sometido, siendo de tan soberbia condición, al servicio de la República, aunque me dieran todo el oro de la otra parte de los mares. Pero ¿qué antorchas veo allí?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Son el padre y los parientes de Desdémona, que vienen furiosos contra ti. Retírate."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No, aquí me encontrarán, para que mi valor, mi nobleza y mi alma den testimonio de quién soy. ¿Llegan?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Me parece que no, por vida mía."
+   ]
+  },
+  {
+   "stage": "Salen Casio y soldados con antorchas."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Es mi teniente con algunos criados del Dux. Buenas noches, amigos míos. ¿Qué novedades traéis?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "General, el Dux me envía a que os salude, y desea veros en seguida."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pues ¿qué sucede?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Deben de ser noticias de Chipre. Es urgente el peligro. Esta noche han llegado uno tras otro, doce mensajeros de las galeras, y el Dux y muchos consejeros están secretamente reunidos, a pesar de ser tan avanzada la hora. Os llaman con mucha prisa: no os han encontrado en vuestra posada, y a mí me han enviado más de una vez en busca vuestra."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Y gracias a Dios que me encontrasteis. Voy a dar un recado en mi casa, y vuelvo inmediatamente."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Cómo aquí, alférez Yago?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Cálculo que esta noche he alcanzado buena presa."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "No lo entiendo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "El moro se ha casado."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Y con quién?"
+   ]
+  },
+  {
+   "stage": "Sale Otelo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Con… ¿En marcha, capitán?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Andando."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Mucha gente viene buscándoos."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Son los de Brabancio. Cuidado, general, que no traen buenas intenciones."
+   ]
+  },
+  {
+   "stage": "Salen Brabancio, Rodrigo y alguaciles con armas y teas encendidas."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Deteneos."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Aquí está Otelo, señor."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¡Ladrón de mi honra! ¡matadle!"
+   ]
+  },
+  {
+   "stage": "Trábase la pelea."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ea, caballero Rodrigo: aquí, a pie firme, os espero."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Envainad esos aceros vírgenes, porque el rocío de la noche podría violarlos. Venerable anciano, vuestros años me vencen más que vuestra espada."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¡Infame ladrón! ¿Dónde tienes a mi hija? ¿Con qué hechizos le has perturbado el juicio? Porque si no la hubieras hechizado con artes diabólicas, ¿cómo sería posible que una niña tan hermosa y tan querida y tan sosegada, que ha despreciado los más ventajosos casamientos de la ciudad, hubiera abandonado la casa de su padre, atropellando mis canas y su honra, y siendo ludibrio universal, para ir a entregarse a un asqueroso mónstruo como tú, afrenta del linaje humano, y cuya vista no produce deleite sino horror? ¡Que digan cuantos tengan recto juicio si aquí no han intervenido malas artes y engaño del demonio, por virtud de brebajes o de drogas que trastornan el seso, y encadenan el libre albedrío! Yo he de ponerlo todo en claro. Y entre tanto aquí te prendo y te acuso criminalmente como embaidor y hechicero, que profesa ciencias malas y reprobadas. Prendedle, y si se resiste, matadle."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Deteneos, amigos y adversarios. Yo sé cuál es mi obligación cuando se trata de pelear. Ahora debo responder en juicio. Dime en dónde."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Por de pronto irás a un calabozo, hasta que la ley te llame a comparecer ante el tribunal."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Y crees que el Dux te lo agradecerá? Mira: todos estos han venido de su parte, llamándome a comparecer ante él para un gran negocio de Estado."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Llamarte el Dux a consejo? ¿Y a media noche? ¿Para qué? Prendedle: que el Dux y el Consejo han de sentir esta afrenta mía como propia suya. Porque si tales crímenes hubieran de quedar impunes, valdría más que rigieran la República viles siervos o paganos."
+   ]
+  }
+ ]
+}

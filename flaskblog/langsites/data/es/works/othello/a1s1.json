@@ -1,0 +1,283 @@
+{
+ "act": 1,
+ "scene": 1,
+ "setting": "Una calle en Venecia.",
+ "blocks": [
+  {
+   "stage": "RODRIGO y YAGO."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "No vuelvas a tocar esa cuestión, Yago: mucho me pesa que estés tan enterado de eso tú a quien confié mi bolsa, como si fuera tuya."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Por qué no me oís? Si alguna vez me ha pasado tal pensamiento por la cabeza, castigadme como os plazca."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿No me dijiste que le aborrecias?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y podéis creerlo. Más de tres personajes de esta ciudad le pidieron con la gorra en la mano que me hiciese teniente suyo. Yo sé si valgo como soldado y si sabría cumplir con mi obligación. Pero él, orgulloso y testarudo se envuelve en mil retóricas hinchadas y bélicas metáforas, y acaba por decirles que no, fundado en que ya tiene su hombre. ¿Y quién es él? Un tal Miguel Casio, florentino, gran matemático, lindo y condenado como una mujer hermosa. Nunca ha visto un campo de batalla, y entiende tanto de guerra como una vieja. No sabe más que la teoría, lo mismo que cualquier togado. Habilidad y práctica ninguna. A ese ha preferido, y yo que delante de Otelo derramé tantas veces mi sangre en Chipre, en Rodas y en otras mil tierras de cristianos y de gentiles, le he parecido inferior a ese necio sacacuentas. Él será el teniente del moro, y yo su alférez."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Ira de Dios! Yo mejor sería su verdugo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Cosa inevitable. En la milicia se asciende por favor y no por antigüedad. Decidme ahora si hago bien o mal en aborrecer al moro."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Pues entonces, ¿por qué no dejas su servicio?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sosiégate: le sigo por mi interés. No todos podemos mandar, ni se encuentran siempre fieles criados. A muchos verás satisfechos con su condición servil, bestias de carga de sus amos, a quienes agradecen la pitanza, aunque en su vejez los arrojen a la calle. ¡Qué lástima de palos! Otros hay que con máscara de sumisión y obediencia atienden solo a su utilidad, y viven y engordan a costa de sus amos, y llegan a ser personas de cuenta. Estos aciertan, y de estos soy yo. Porque habéis de saber, Rodrigo, que si yo fuera el moro, no sería Yago, pero siéndolo, tengo que servirle, para mejor servicio mío. Bien lo sabe Dios: si le sirvo no es por agradecimiento ni por cariño ni obligación, sino por ir derecho a mi propósito. Si alguna vez mis acciones dieran indicio de los ocultos pensamientos de mi alma, colgaría de la manga mi corazón para pasto de grajos. No soy lo que parezco."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Qué fortuna tendría el de los labios gruesos, si consiguiera lo que desea!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Vete detrás del padre: cuenta el caso por las plazas: amotina a todos los parientes, y aunque habite en delicioso clima, hiere tú sin cesar sus oídos con moscas que le puncen y atormenten: de tal modo que su misma felicidad llegue a él tan mezclada con el dolor, que pierda mucho de su eficacia."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Hemos llegado a su casa. Le llamaré."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Llámale a gritos y con expresiones de angustia y furor, como si de noche hubiese comenzado a arder la ciudad."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Levantaos, señor Brabancio!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Levantaos, Brabancio! ¡Que los ladrones se llevan vuestra riqueza y vuestra hija! ¡Al ladrón, al ladrón!"
+   ]
+  },
+  {
+   "stage": "Aparece Brabancio en la ventana."
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Qué ruido es ese? ¿Qué pasa?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Teníais en casa toda la familia?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Estaban cerradas todas las puertas?"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Por qué esas preguntas?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Porque os han robado. Vestíos presto, por Dios vivo. Ahora mismo está solazándose con vuestra blanca cordera un macho negro y feo. Pedid ayuda a los ciudadanos, o si no, os vais a encontrar con nietos por arte del diablo. Salid."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Te has vuelto loco?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿No me conocéis, señor?"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "No te conozco. ¿Quién sois?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Soy Rodrigo, señor."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Pues lo siento mucho. Ya te he dicho que no pasees la calle a mi hija, porque no ha de ser esposa tuya, y ahora sales de la taberna medio borracho, a interrumpir mi sueño con gritos e impertinencias."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Señor, señor!"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Pero has de saber que mi condición y mi nobleza me dan fáciles medios de vengarme de ti."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Calma, señor."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Qué decías de robos? ¿Estamos en despoblado o en Venecia?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Respetable señor Brabancio, la intención que a vos me trae es buena y loable."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Vos, señor Brabancio, sois de aquellos que no obedecerían al diablo aunque él les mandase amar a Dios. ¿Así nos agradecéis el favor que os hacemos? ¿O será mejor que del cruce de vuestra hija con ese cruel berberisco salgan potros que os arrullen con sus relinchos?"
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Quién eres tú que tales insolencias ensartas? Eres un truhán."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y vos… un consejero."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Caro te ha de costar, Rodrigo."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Como queráis. Solo os preguntaré si consentisteis que vuestra hija, a hora desusada de la noche, y sin más compañía que la de un miserable gondolero, fuera a entregarse a ese moro soez. Si fue con noticia y consentimiento vuestro, confieso que os hemos ofendido, pero si fue sin saberlo vos, ahora nos reñís injustamente. ¿Cómo había de faltaros al respeto yo, que al fin soy noble y caballero? Insisto en que vuestra hija os ha hecho muy torpe engaño, a no ser que la hayáis dado licencia para juntar su hermosura, su linaje y sus tesoros con los de ese infame aventurero, cuyo origen se ignora. Vedlo: averiguadlo, y si por casualidad la encontráis en su cuarto o en otra parte de la casa, podéis castigarme como calumniador, conforme lo mandan las leyes."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¡Dadme una luz! Despierten mis criados. Sueño parece lo que me pasa. El recelo basta para matarme. ¡Luz, luz!"
+   ]
+  },
+  {
+   "stage": "Brabancio se quita de la ventana."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Me voy. No me conviene ser testigo contra el moro. A pesar de este escándalo, no puede la República destituirle sin grave peligro de que la isla de Chipre se pierda. Nadie más que él puede salvarla, ni a peso de oro se encontraría otro hombre igual. Por eso, aunque le odio más que al mismo Lucifer, debo fingirme sumiso y cariñoso con él y aparentar lo que no siento. Los que vayan en persecución suya, le alcanzarán de seguro en el Sagitario. Yo estaré con él. Adiós."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "stage": "Salen Brabancio y sus servidores con antorchas."
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Cierta es mi desgracia. Ha huido mi hija. Lo que me resta de vida será una cadena de desdichas. Respóndeme, Rodrigo. ¿Dónde viste a mi niña? ¿La viste con el moro? Respóndeme. ¡Ay de mí! ¿La conociste bien? ¿Quién es el burlador? ¿Te habló algo? ¡Luces, luces! ¡Levántense todos mis parientes y familiares! ¿Estarán ya casados? ¿Qué piensas tú?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Creo que lo estarán."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "¿Y cómo habrá podido escaparse? ¡Qué traición más negra! ¿Qué padre podrá desde hoy en adelante tener confianza en sus hijas, aunque parezcan honestas? Sóbranle al demonio encantos y brujerías con que triunfar de su recato. Rodrigo, ¿no has visto en libros algo de esto?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Algo he leído."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Despertad a mi hermano. ¡Ojalá que la hubiera yo casado con vos! Corred en persecución suya, unos por un lado, otros por otro. ¿Dónde podríamos encontrarla a ella y al moro?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Yo los encontraré fácilmente, si me dais gente de bríos que me acompañe."
+   ]
+  },
+  {
+   "speaker": "BRABANCIO",
+   "lines": [
+    "Id delante. Llamaremos a todas las puertas, y si alguien se resiste, autoridad tengo para hacer abrir. Armas, y llamad a la ronda. Sígueme, Rodrigo: yo premiaré tu buen celo."
+   ]
+  },
+  {
+   "stage": "Se van."
+  }
+ ]
+}

@@ -1380,10 +1380,12 @@ class ReadingTests(AppTestCase):
         self.assertEqual(15, len(works['othello']['files']))
         self.assertEqual('play', works['othello']['kind'])
         for code, first_words in (('uk', 'Перший відімкнув'), ('es', 'El uno abrió'),
-                                  ('fr', 'Le premier ouvrit'), ('de', 'Der eine schloss')):
+                                  ('fr', 'Le premier ouvrit'), ('de', 'Der eine öffnete')):
             work = reading.work(code, 'martin-eden')
-            self.assertEqual({'uk': 5}.get(code, 1), len(work['files']), code)
+            self.assertEqual(46, len(work['files']), code)
             self.assertTrue(reading.part(work, 1)['paragraphs'][0].startswith(first_words), code)
+            if code == 'de':  # Erwin Magnus's translation: his own dashes (test_stories.py)
+                continue
             for number in range(1, len(work['files']) + 1):
                 paragraphs = reading.part(work, number)['paragraphs']
                 original = reading.part(works['martin-eden'], number)['paragraphs']

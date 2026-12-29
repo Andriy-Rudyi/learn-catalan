@@ -1,0 +1,1396 @@
+{
+ "act": 5,
+ "scene": 2,
+ "setting": "Schlafzimmer.",
+ "blocks": [
+  {
+   "stage": "Desdemona, schlafend im Bett. Ein Licht brennt neben ihr, Othello tritt herein."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Die Sache wills, die Sache wills, mein Herz!",
+    "Laßt sie mich euch nicht nennen, keusche Sterne!",
+    "Die Sache wills. – Doch nicht ihr Blut vergieß ich,",
+    "Noch ritz ich diese Haut, so weiß wie Schnee",
+    "Und sanft wie eines Denkmals Alabaster."
+   ]
+  },
+  {
+   "stage": "Er legt seinen Degen ab."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Doch sterben muß sie, sonst betrügt sie andre.",
+    "Tu aus das Licht, und dann – tu aus das Licht –",
+    "Ja, lösch ich dich, du flammenheller Diener,",
+    "Kann ich dein vorig Licht dir wiedergeben,",
+    "Sollt ichs bereun; doch dein Licht ausgetan,",
+    "Du reizend Muster herrlichster Natur,",
+    "Nie find ich den Prometheusfunken wieder,",
+    "Dein Licht zu zünden. Pflückt ich deine Rose,",
+    "Nie kann ich ihr den Lebenswuchs erneun,",
+    "Sie muß, muß welken! Dufte mir am Stamm! –"
+   ]
+  },
+  {
+   "stage": "Küßt sie."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O würzger Hauch, der selbst Gerechtigkeit",
+    "Ihr Schwert zu brechen zwingt! – Noch einen, noch!",
+    "Sei, wenn du tot bist, so; dann töt ich dich",
+    "Und liebe dich nachher – noch einen und den letzten!",
+    "So süß war nie so tödlich. Ich muß weinen.",
+    "Doch sinds grausame Tränen; dieser Schmerz",
+    "Ist wie des Himmels, strafend, wo er liebt. –",
+    "Sie wacht."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wer da? Othello?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja, Desdemona."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wollt Ihr zu Bett gehn, mein Gemahl?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Hast du zu Nacht gebetet, Desdemona?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ja, mein Gemahl!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Kannst du dich einer Sünde noch erinnern,",
+    "Nicht ausgesöhnt dem Himmel und der Gnade,",
+    "So flehe jetzt alsbald!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ach, mein Gemahl! Was willst du damit sagen?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wohl, tu es, und sei kurz, ich geh beiseite;",
+    "Nicht möcht ich deinen Geist in Sünden töten",
+    "– Nein, Gott verhüts! –, nicht deine Seele töten."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Sprichst du von Töten?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Dann, gütiger Himmel,",
+    "Erbarm dich mein!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Amen von ganzem Herzen!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wenn du so sprichst, dann wirst du mich nicht töten!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Hum!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Und dennoch fürcht ich dich, denn du bist schrecklich,",
+    "Wenn so dein Auge rollt,",
+    "Warum ich fürchten sollte, weiß ich nicht,",
+    "Da ich von Schuld nichts weiß; doch fühl ich, daß ich fürchte."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Denk deiner Sünde!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das ist zu dir die Herzensliebe."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Und dafür stirbst du!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Grausamer Tod, der nur um Liebe tötet!",
+    "Ach warum nagst du so die Unterlippe?",
+    "Dein ganzer Leib erbebt in blutger Wut.",
+    "Das sind Vorzeichen; doch ich hoff, ich hoffe,",
+    "Sie deuten nicht auf mich."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Schweig und sei still!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich schweige; was begehrst du?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das Tuch, das ich so wert hielt und dir schenkte;",
+    "Du gabst es Cassio."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nein, bei Seel und Leben!",
+    "Ruf ihn herbei und frag ihn!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Behüte, Kind, behüte dich vor Meineid,",
+    "Du liegst auf deinem Sterbebette."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ja, doch nicht jetzt zu sterben."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja, alsbald!",
+    "Darum bekenn autrichtig deine Sünde;",
+    "Denn jeden Punkt mit einem Eid verleugnen,",
+    "Höb auf nicht, traf nicht meine Überzeugung,",
+    "Die mein Herz stöhnen macht. Du stehst vorm Sterben!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Dann, Gott, erbarm dich mein!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich sage Amen!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Auch du erbarm dich mein! Nie hab ich dich",
+    "Jemals beleidigt, Cassio nie geliebt,",
+    "Als mit der Liebe, die der Himmel selbst",
+    "Gestattet, niemals gab ich ihm ein Pfand."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Bei Gott, ich sah mein Tuch in seinen Händen.",
+    "Meineidig Weib! Du machst mein Herz zu Stein",
+    "Und gibst dem Namen Mord dem, was ich tun will,",
+    "Was ich als Opfer meinte. –",
+    "Ich sah das Tuch."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "So hat ers denn gefunden;",
+    "Nie hab ichs ihm gegeben; ruf ihn her,",
+    "Daß er bekennt, wie 's ist."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Er hat bekannt."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Was, teurer Herr?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Daß er dein Freund gewesen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wie? Unerlaubt?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das kann er nicht sagen!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O nein, sein Mund ist stumm;",
+    "Der treue Jago hat dafür gesorgt."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Oh, meine Furcht erklärt das. Wie? Er tot?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ob jedes Haar ein Leben war, mein Grimm",
+    "Verschlang sie alle."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O Gott! Er ist verleumdet, ich verloren!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ha, Metze! Weinst um ihn vor meinen Augen?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Verstoße mich! O töte mich nur nicht!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Nieder mit dir, Metze!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Töte mich morgen, laß mich heut noch leben!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Kein Sträuben!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nur ein Stündchen!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ists geschehn,",
+    "Gibt es kein Zaudern mehr."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nur, bis ich noch gebetet!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "'s ist zu spät."
+   ]
+  },
+  {
+   "stage": "Er erstickt sie."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "[Draußen] Mein gnädiger Herr! He! Holla! Gnädiger Herr!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Was für ein Lärm? Nicht tot? Noch nicht ganz tot?",
+    "Ich bin zwar grausam, aber doch barmherzig;",
+    "Nicht möcht ich dir verlängern deine Qual."
+   ]
+  },
+  {
+   "stage": "Ersticht sie mit dem Dolch."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "So, so."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "He, holla! Gnädiger Herr!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wer da?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O bester Herr, nur auf ein Wort mit Euch!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja! 's ist Emilia. – Gleich! – Jetzt ist sie tot.",
+    "Gewiß, sie kommt und meldet Cassios Tod;",
+    "Der Lärm war groß. – Ha! Regst du dich nicht mehr?",
+    "Still, wie das Grab. – Darf sie herein? Wärs gut?",
+    "Mir deucht, sie rührt sich. – Nein. – Was ist das Beste?",
+    "Kommt sie, wird sie nach meinem Weibe fragen –",
+    "Mein Weib! Mein Weib! Welch Weib? Ich hab kein Weib!",
+    "O unerträglich! O furchtbare Stunde!",
+    "Nun, dächt ich, müßt ein groß Verfinstern sein",
+    "An Sonn und Mond und die erschreckte Erde",
+    "Sich auftun vor Entsetzen."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ich bitt Euch dringend, gönnt mir nur ein Wort,",
+    "O bester Herr!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh, ich vergaß dich. Komm herein, Emilia!",
+    "Sacht – gleich, sogleich! – Ich zieh den Vorhang zu. –",
+    "Wo kommst du her?",
+    "Was hast du mir zu sagen?"
+   ]
+  },
+  {
+   "stage": "Er schließt die Tür auf, Emilia tritt herein."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O lieber Herr, ein sündiger Mord geschah."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wie, jetzt?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Jetzt eben, Herr."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das hat wahrhaftig nur der Mond verschuldet;",
+    "Er kommt der Erde näher, als er pflegt,",
+    "Und macht die Menschen rasend."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Cassio, Herr,",
+    "Bracht einen jungen Venezianer um,",
+    "Genannt Rodrigo."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Was! Rodrigo tot?",
+    "Und Cassio tot!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nein, Cassio ist nicht tot."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cassio nicht tot? Dann klingt der Mord verstimmt,",
+    "Und rauh die süße Rache."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O ungerechter Mord!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Gott! Welch ein Schrei war das?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das? Was?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O heiliger Gott! Die Stimme meiner Herrin!",
+    "Helft, helft, o helft! O Teure, sprecht noch einmal!",
+    "O Desdemona, süße Herrin, sprecht!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich sterbe schuldlos."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Oh! Wer hat die Tat",
+    "Vollbracht?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Niemand – ich selber – lebe wohl!",
+    "Empfiehl mich meinem gütigen Herrn – leb wohl!"
+   ]
+  },
+  {
+   "stage": "Sie stirbt."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wie wär sie denn ermordet?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Gott! Wer weiß es?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Du hörtst es von ihr selbst, ich tat es nicht."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "So sagte sie, so muß ichs treu berichten."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sie fuhr als Lügnerin zur Flammenhölle:",
+    "Ich war ihr Mörder!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "So mehr Engel sie,",
+    "Und Ihr so schwärzrer Teufel!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sie fiel der Sünd anheim und ward zur Hure."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nein, du verleumdest sie, du bist ein Teufel!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sie war wie Wasser falsch."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Und du bist wild wie Feuer, wenn du sie",
+    "Der Falschheit zeihst! Oh, sie war himmlisch treu!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cassio verführte sie; frag deinen Mann!",
+    "Verdammt wär ich zum tiefsten Höllenabgrund,",
+    "Wenn ich nicht vorschritt auf gerechtem Grund",
+    "Zu diesem Äußersten. Dein Mann weiß alles."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Mein Mann?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Dein Mann."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Daß sie die Ehe brach?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja doch, mit Cassio. Wär sie treu gewesen –",
+    "Schuf mir auch eine zweite Welt der Himmel",
+    "Aus einem fehllos reinen Chrysolith,",
+    "Ich gab sie nicht dafür."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Mein Mann!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Jawohl, er wars, der mich zuerst gewarnt,",
+    "Er ist ein Ehrenmann und haßt den Schlamm",
+    "Schandbarer Greueltat."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Mein Mann?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wozu die Wiederholung, Weib? Ich sags: dein Mann."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O teure Frau, Bosheit treibt Spott mit Liebe!",
+    "Mein Mann sagt, daß sie falsch ist?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Weib, er sagts,",
+    "Dein Mann, dein Mann, verstehst du?",
+    "Mein Freund, dein Mann, der wackre, wackre Jago."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Sagt' ers, mag ihm die giftige Seele täglich",
+    "Verfaulen um 'nen Gran! Er lügt als Schelm;",
+    "Sie liebte nur zu sehr ihr schmutzig Eigen."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ha!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Tu dein Ärgstes;",
+    "So wert ist diese deine Tat des Himmels,",
+    "Als ihrer du."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Am besten wohl, du schwiegst."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Du hast nicht halb die Kraft, mir weh zu tun,",
+    "Als ichs zu tragen. Dummkopf! Blöder Tor!",
+    "Hirnlos wie Kot: die Tat, die du getan –",
+    "Was kümmert mich dein Schwert? Ich mach es kund,",
+    "Und gält es zwanzig Leben. Helft, helft, helft!",
+    "Der Mohr hat meine Frau erwürgt: Mord! Mord!"
+   ]
+  },
+  {
+   "stage": "Montano, Gratiano und Jago treten auf."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Was geht hier vor? Was gibt es, General?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O kommst du, Jago? – Ei, du machst es schön,",
+    "Daß andre ihre Mordtat auf dich schieben."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Was geht hier vor?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Straf diesen Bösewicht Lügen, wenn du Mann bist!",
+    "Er spricht: du sagtest ihm, sein Weib sei falsch.",
+    "Ich weiß, das tatst du nicht, du bist kein Schelm;",
+    "Sprich, denn mein Herz ist voll."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich sagt ihm, was ich dachte; sagt auch nichts,",
+    "Als was er selbst glaubwürdig fand und wahr."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "So hast du je gesagt, sie sei nicht treu?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich tats."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Das war 'ne Lüge; schnöde, höllische Lüge!",
+    "Bei Gott, 'ne Lüge, recht verdammte Lüge!",
+    "Sie falsch mit Cassio? Sagtest du, mit Cassio?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mit Cassio, Weib; still! Bändige deine Zunge!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Die Zunge bändigen? Reden will ich laut:",
+    "In ihrem Bett liegt meine Frau ermordet!"
+   ]
+  },
+  {
+   "speaker": "ALLE",
+   "lines": [
+    "O Gott verhüt es!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Und dein Verhetzen stiftete den Mord!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Nein, starrt nicht so. Ihr Herrn, 's ist wirklich wahr."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Unselige Wahrheit!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ungeheure Tat!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O Schurkerei, verruchte Schurkerei!",
+    "Ich denke dran – ich denk – ich merks – o Schurkerei!",
+    "Ich dacht es gleich – vor Gram möcht ich mich töten!",
+    "O Schurkerei, o Schurkerei!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Was, bist du toll? Geh gleich nach Haus, befehl ich."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ihr edlen Herrn! Vergönnt mir, daß ich rede!",
+    "Ihm zu gehorchen ziemt mir, doch nicht jetzt.",
+    "Vielleicht geh ich nie mehr nach Hause, Jago."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh, oh, oh, oh!"
+   ]
+  },
+  {
+   "stage": "Er wirft sich auf das Bett."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ja, wirf dich hin und brülle,",
+    "Weil du gemordet hast die holdste Unschuld,",
+    "Die je den Blick erhob."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh, sie war schlecht.",
+    "Ich sah Euch nun erst, Ohm; ja, diese Hand",
+    "Hat wirklich Eure Nichte jetzt ermordet.",
+    "Ich weiß, die Tat sieht greulich aus und schwarz."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Du armes Kind! Gut, daß dein Vater starb;",
+    "Dein Bündnis ward ihm tödlich. Gram allein",
+    "Zerschnitt den alten Faden; lebt' er jetzt,",
+    "Der Anblick würd ihn in Verzweiflung stürzen,",
+    "Daß er den guten Engel von sich fluchte,",
+    "Sein Seelenheil gefährdend."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja, es ist jammervoll! Doch Jago weiß,",
+    "Daß sie die schnöde Tat mit diesem Cassio",
+    "Wohl hundertmal beging, Cassio gestands,",
+    "Und sie vergalt ihm seine Liebesglut",
+    "Mit dem Gedächtnispfand und Brautgeschenk,",
+    "Das ich ihr gab; ich sahs in seiner Hand.",
+    "Es war ein Tuch, ein altes Angedenken,",
+    "Das einst mein Vater meiner Mutter gab."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O all ihr Himmelsmächte!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Willst du schweigen?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Es muß heraus, heraus! Jetzt schweigen? Nein,",
+    "Nein, ich will reden, ungehemmt, wie Nordwind.",
+    "Laß Himmel, Menschen, Teufel, alle, alle,",
+    "Schmach rufen über mich, ich rede doch!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Sei klug und geh nach Haus!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ich will nicht!"
+   ]
+  },
+  {
+   "stage": "Jago macht Miene, sie zu erstechen."
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Pfui!",
+    "Den Degen auf ein Weib?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "O dummer Mohr! Das Tuch, von dem du sagst,",
+    "Fand ich durch Zufall und gabs meinem Manne;",
+    "Denn oft mit feierlichem Ernst und Nachdruck,",
+    "Mehr als für solche Kleinigkeit sich ziemte,",
+    "Hieß ers mich stehlen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Du verdammte Metze!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Sie gab es Cassio? Nein, ach nein! Ich fands",
+    "Und gab es meinem Mann."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Du Dreck, du lügst!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Bei Gott, ich lüg nicht, nein, Ihr edlen Herrn!",
+    "Mördrischer Narr! Was sollt auch dieser Tropf",
+    "Mit solcher guten Frau?"
+   ]
+  },
+  {
+   "stage": "Jago ersticht seine Frau und läuft fort."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Gibts keinen Keil im Himmel",
+    "Als nur zum Donner? – Auserlesner Schurke!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Sie sinkt, wahrhaftig, er erstach sein Weib!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ja, ja, o legt mich neben meine Herrin!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Er lief davon, doch seine Frau ist hin."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "'s ist ein Erzbösewicht. – Bewahrt dies Schwert,",
+    "Das ich jetzt hier dem Mohren weggenommen.",
+    "Besetzt die äußre Tür, laßt ihn nicht durch;",
+    "Erstecht ihn ehr! Ich will dem Buben nach,",
+    "Denn der ist ein verdammter Hund."
+   ]
+  },
+  {
+   "stage": "Montano und Gratiano ab."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich bin auch nicht mehr tapfer:",
+    "Nein, jeder winzige Knab nimmt mir mein Schwert.",
+    "Was soll auch Ehre Tugend überleben?",
+    "Fahr alles hin!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Herrin, was sang dein Lied?",
+    "Hörst du mich noch? Ich will den Schwan nun spielen,",
+    "In Tönen sterben. Weide, Weide, Weide! –",
+    "Mohr, sie war keusch; sie liebte dich, Barbar!",
+    "So werde Heil mir, wie ich Wahrheit zeuge:",
+    "Und redend wie ich denke, sterb ich – sterb ich."
+   ]
+  },
+  {
+   "stage": "Sie stirbt."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich hab noch einen Degen hier im Zimmer,",
+    "Es ist ein spanisch Schwert, in Eis gehärtet.",
+    "Aha, hier ists! – Oheim, ich muß hinaus."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "[Draußen] Wenn du's versuchst, wirst du es teuer büßen,",
+    "Du bist wehrlos und mußt dich unterwerfen."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "So komm denn hier herein und sprich mit mir,",
+    "Sonst mit der nackten Faust fall ich dich an."
+   ]
+  },
+  {
+   "stage": "Im Hereintreten."
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Was willst du mir?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sieh her, ich hab ein Schwert!",
+    "Ein beßres hat noch nie geschmückt die Hütte",
+    "Eines Soldaten. Wohl war einst der Tag,",
+    "Wo mir der kleine Arm, dies gute Schwert",
+    "Den Ausgang schaffte durch mehr Hindernis",
+    "Als zwanzigmal dein Zwang. Doch eitles Prahlen!",
+    "Wer lenkt sein Schicksal? Das ist jetzt vorbei. –",
+    "Seid nicht erschreckt, daß Ihr bewehrt mich seht;",
+    "Hier ist mein Reiseziel, mein Ankerplatz,",
+    "Die fernste Seemark für mein ruhend Schiff.",
+    "Trittst du zurück in Furcht? Du bangst ohn Grund.",
+    "Zück nur ein Schilfrohr auf Othellos Brust,",
+    "Er weicht ihm. Wohin sollt Othello gehn? –",
+    "Ach, wie siehst du nun aus, o Kind des Jammers,",
+    "Bleich, wie dein Tuch! Wenn wir am Thron erscheinen,",
+    "Wird dies dein Bild mich fort vom Himmel schleudern,",
+    "Wo Furien mich ergreifen. Kalt, mein Mädchen?",
+    "Wie deine Keuschheit!",
+    "O ich verfluchter Sklav! Peitscht mich, ihr Teufel,",
+    "Weg von dem Anblick dieser Himmelsschönheit!",
+    "Stürmt mich in Wirbeln! Röstet mich in Schwefel,",
+    "Wascht mich in tiefen Schlünden flüssiger Glut!",
+    "O Desdemona, Desdemona! Tot? –",
+    "Oh! Oh! Oh!"
+   ]
+  },
+  {
+   "stage": "Lodovico, Cassio, der geführt wird, Montano, Jago als Gefangener und Offiziere."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Wo ist der rasche, höchst unselige Mann?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Hier steht, der einst Othello war; hier bin ich."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Wo ist die Natter? Führt den Schurken vor!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich seh ihm auf den Fuß; doch das ist Fabel. –",
+    "Bist du ein Teufel, kann ich dich nicht töten."
+   ]
+  },
+  {
+   "stage": "Othello verwundet den Jago."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Nehmt ihm sein Schwert!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich blute, doch ich lebe."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Sonst tät es mir auch leid. Du sollst noch leben;",
+    "Denn wie ich fühl, ist Tod Glückseligkeit."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "O du, Othello, sonst so groß und gut,",
+    "Umgarnt von Schlingen eines Bösewichts!",
+    "Was soll man von dir sagen?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wenn ihr wollt:",
+    "Daß ich ein ehrenvoller Mörder sei.",
+    "Denn nichts tat ich aus Haß, für Ehre alles."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Halb hat der Sklav sein Schurkenstück bekannt.",
+    "Habt Ihr mit ihm in Cassios Tod gewilligt?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ja."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Teurer Herr, ich gab Euch niemals Grund."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich glaube es und bitt um dein Verzeihn. –",
+    "Wollt Ihr von diesem Teufel wohl erfragen,",
+    "Warum er Seel und Leib mir so verstrickt?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Fragt mich um nichts mehr! Was Ihr wißt, das wißt Ihr.",
+    "Von dieser Stund an rede ich kein Wort."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Was? Nicht zum Beten?"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Folter wird dichs lehren."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Gut, du tust so am besten."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ihr sollt erfahren, Herr, was sich begab;",
+    "Noch glaub ich, wißt Ihrs nicht. Hier ist ein Brief,",
+    "Der sich in des Rodrigo Tasche fand,",
+    "Und hier ein zweiter. Jener dort enthält,",
+    "Wie zu dem Mord an Cassio aufgefordert",
+    "Rodrigo ward."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Nichtswürdiger!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Höchst heidnisch, höchst verrucht!"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ein andrer Brief, verstimmt und voller Zweifel,",
+    "Gefunden auch bei ihm; und diesen, scheints,",
+    "Wollte Rodrigo an den Schurken senden,",
+    "Doch kam indes wohl Jago selbst zu ihm,",
+    "Ihn zu beruhigen."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Meuchlerischer Hund! –",
+    "Wie kamst du, Cassio, denn zu jenem Tuch",
+    "Von meiner Frau?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich fands auf meinem Zimmer;",
+    "Und er gestand in diesem Augenblick,",
+    "Daß ers dort fallen ließ aus eigner Absicht,",
+    "Zu schlechtem Zweck."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O Tor, Tor, Tor!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Dann weiter steht im Brief Rodrigos noch",
+    "Der Vorwurf, wie ihn Jago aufgehetzt,",
+    "Mir auf der Wach zu trotzen, was bewirkte,",
+    "Daß abgesetzt ich ward, und eben sagt' er",
+    "– Erwacht vom Scheintod –, daß ihn Jago reizte,",
+    "Mich anzufallen, und ihn dann erstach."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ihr müßt jetzt mit uns dieses Haus verlassen,",
+    "Gewalt und Vollmacht sind Euch abgenommen;",
+    "Cassio befiehlt in Zypern. Dieser Schurke –",
+    "Gibts irgendeine recht geschärfte Marter,",
+    "Die lang ihn hinhält und erfindrisch quält,",
+    "Die sei für ihn. Ihr bleibt in strenger Haft,",
+    "Bis über Eure Tat berichtet ward",
+    "Dem Staat Venedigs. – Geht und führt ihn weg!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Gemach! Nur noch zwei Worte, eh Ihr geht.",
+    "Ich tat Venedig manchen Dienst, man weiß es;",
+    "Nichts mehr davon. In Euren Briefen, bitt ich,",
+    "Wenn Ihr von diesem Unheil Kunde gebt,",
+    "Sprecht von mir, wie ich bin, verkleinert nichts,",
+    "Noch setzt in Bosheit zu. Dann müßt Ihr melden",
+    "Von einem, der nicht klug, doch zu sehr liebte,",
+    "Nicht leicht argwöhnte, doch einmal erregt,",
+    "Unendlich raste, einem, dessen Hand,",
+    "Dem niedern Juden gleich, die Perle wegwarf,",
+    "Mehr wert als all sein Volk; des überwundnes Auge,",
+    "Sonst nicht gewöhnt zu schmelzen, sich ergießt",
+    "In Tränen, wie Arabiens Bäume taun",
+    "Von heilungskräftigem Balsam. Schreibt das alles",
+    "Und fügt hinzu, daß in Aleppo, wo",
+    "Ein giftiger Türk in hohem Turban einst",
+    "'nen Venezianer schlug und schalt den Staat,",
+    "Ich den beschnittnen Hund am Hals ergriff",
+    "Und traf ihn – so!"
+   ]
+  },
+  {
+   "stage": "Er ersticht sich."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "O blutiges Ende!"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Umsonst nun unser Wort."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich küßte dich,",
+    "Eh ich dir Tod gab; nun sei dies der Schluß:",
+    "Mich selber tötend sterb ich so im Kuß."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Dies fürchtet ich – doch glaubt ihn ohne Waffen –",
+    "Denn er war hochgesinnt."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Spartanischer Hund,",
+    "Verderblicher als Hunger, Pest und Meer!",
+    "Schau dort die tragische Bürde dieses Betts:",
+    "Das ist dein Werk. Das Aug erliegt dem Anblick;",
+    "Verhüllt ihn. – Ihr, Gratiano, bleibt im Schloß",
+    "Und nehmt des Mohren Güter in Beschlag,",
+    "Denn Ihr beerbt ihn.",
+    "[Zu Cassio] Euch, Herr Gouverneur",
+    "Liegt ob, zu strafen diesen höllischen Schurken:",
+    "Die Zeit, der Ort, die Marter – o verschärft sie! –",
+    "Ich will sogleich an Bord und dem Senat",
+    "Mit schwerem Herzen künden schwere Tat."
+   ]
+  },
+  {
+   "stage": "Alle gehen ab."
+  }
+ ]
+}

@@ -1,0 +1,713 @@
+{
+ "act": 3,
+ "scene": 4,
+ "setting": "Daselbst.",
+ "blocks": [
+  {
+   "stage": "Desdemona, Emilia, der Narr."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "He! Weißt du, in welcher Gegend Leutnant Cassio liegt?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Ich möchte nicht sagen, daß er irgendwo lüge."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Warum?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Er ist ein Soldat, und wollt ich sagen, daß ein Soldat lüge, das ginge an Hals und Kragen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nicht doch, wo wohnt er?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Euch sagen, wo er wohnt, hieße Euch sagen, wo ich lüge."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ist daraus wohl klug zu werden?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Ich weiß nicht, wo er wohnt, und sollt ich eine Wohnung aus der Luft greifen und sagen, er liegt hier oder liegt da, das hieße in meinen Hals hineinlügen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Kannst du ihn wohl erfragen und dich durch Auskunft belehren lassen?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Ich will die Welt hindurch katechisieren, das heißt, Fragen stellen und sie antworten lassen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Suche ihn auf und schicke ihn her; sage ihm, ich habe meinen Gemahl für ihn gestimmt, und ich hoffe, alles werde noch gut."
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Dies auszurichten reicht nicht über das Vermögen des menschlichen Geistes, und darum will ich das Abenteuer bestehen."
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wo hab ich nur das Tuch verlegt, Emilia?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ich weiß nicht, gnädige Frau."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Glaub mir, viel lieber mißt' ich meine Börse,",
+    "Voll von Crusados. Wär mein edler Mohr",
+    "Nicht großgesinnt und frei vom niedern Stoff",
+    "Der Eifersucht, dies könnt auf schlimme Meinung",
+    "Ihn führen."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Weiß er nichts von Eifersucht?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wer? Er? – Die Sonn in seinem Lande, glaub ich,",
+    "Sog alle solche Dünst ihm aus."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Da kommt er."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich will ihn jetzt nicht lassen, bis er Cassio",
+    "Zurückberief –"
+   ]
+  },
+  {
+   "stage": "Othello tritt auf."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wie geht dirs, mein Othello?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wohl, teure Frau!",
+    "[Beiseit] O Qual, sich zu verstellen! –",
+    "[Laut] Wie geht dirs, Desdemona?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Gut, mein Teurer."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Gib mir die Hand! – Frau, diese Hand ist feucht."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Sie fühlte noch kein Alter, kennt nicht Gram."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Dies deutet Überschwang, freigebiges Herz –",
+    "Heiß, heiß, und feucht! Solch einer Hand geziemt",
+    "Abtötung von der Welt, Gebet und Fasten,",
+    "Viel Selbstkasteiung, Andacht, fromm geübt,",
+    "Denn jung und brennend wohnt ein Teufel hier,",
+    "Der leicht sich auflehnt, 's ist 'ne milde Hand,",
+    "Die gern verschenkt."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Du kannst sie wohl so nennen,",
+    "Denn diese Hand wars, die mein Herz dir gab."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Eine offne Hand! Sonst gab das Herz die Hand,",
+    "Die neue Wappenkunst ist Hand, nicht Herz."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Davon versteh ich nichts. – Nun, dein Versprechen!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Welch ein Versprechen, Kind?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich ließ den Cassio rufen, dich zu sprechen."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Mich plagt ein widerwärtiger, böser Schnupfen,",
+    "Leih mir dein Taschentuch."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Hier, mein Gemahl."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das, welches ich dir gab."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich habs nicht bei mir."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Nicht?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wirklich nicht, mein Teurer."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das muß ich tadeln. Dieses Tuch",
+    "Gab meiner Mutter ein Zigeunerweib;",
+    "'ne Zaubrin wars, die in den Herzen las.",
+    "So lange sie's bewahrte, sprach das Weib,",
+    "Würd es ihr Reiz verleihn und meinen Vater",
+    "An ihre Liebe fesseln, doch verlöre",
+    "Oder verschenkte sie's, satt würde dann",
+    "Sein Blick sie scheun, sein lüstern Auge spähn",
+    "Nach neuem Reiz. Sie, sterbend, gab es mir",
+    "Und hieß mirs, wenn mein Schicksal mich vermählte,",
+    "Der Gattin geben. Dies geschah; nun hüt es",
+    "Mit zarter Liebe, gleich dem Augenstern!",
+    "Verlörst du's oder gäbst es fort, es wäre",
+    "Ein Unheil ohne Maß."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wie, ist es möglich?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Jawohl; in dem Gewebe steckt Magie;",
+    "Eine Sibylle, die den Sonnenlauf",
+    "Zweihundertmal die Bahn vollenden sah,",
+    "Hat in prophetischem Wahnsinn es gewebt,",
+    "Geweihte Würmer spannen ihre Seide,",
+    "Sie färbts in Mumiensaft, den sie mit Kunst",
+    "Aus Jungfraunherzen zog."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wirklich? Ists wahr?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Höchst zuverlässig; drum bewahr es wohl!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Dann wollte Gott, ich hätt es nie gesehn."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ha! Und weshalb?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Was sprichst du so auffahrend und so schnell?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ists fort? Verloren? Sprich! Ists nicht vorhanden?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Gott helf mir!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Nun?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "'s ist nicht verloren, wenns nun aber wäre?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ha! –"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich sag, es ist noch da."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Hols, zeigs mir!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das könnt ich, Herr, allein ich will es nicht.",
+    "Mit solchem Kunstgriff weichst du mir nicht aus;",
+    "Ich bitt dich, nimm den Cassio wieder an!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "So hole mir das Tuch; ich ahne Schlimmes."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Sei gut;",
+    "Du findst nicht wieder solchen tüchtgen Mann."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das Tuch!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Er ist ein Mann, der all sein Glück",
+    "Von je auf deine Freundschaft hat gebaut,",
+    "Gefahrn mit dir geteilt –"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Das Tuch!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Fürwahr, du tust nicht recht!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Hinweg!"
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ist der nicht eifersüchtig?"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "So sah ich ihn noch nie!",
+    "Gewiß, ein Zauber steckt in jenem Tuch;",
+    "Ein wahres Unglück, daß ich es verlor!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Man lernt den Mann nicht aus in einem Jahr;",
+    "Sie alle sind nur Magen, wir nur Kost;",
+    "Sie schlingen uns hinab, und sind sie satt,",
+    "Spein sie uns aus. – Seht: Cassio und mein Mann."
+   ]
+  },
+  {
+   "stage": "Jago und Cassio treten auf."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Da ist kein andrer Weg, sie muß es tun;",
+    "Und sieh, wie glücklich! Geh, bestürme sie!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nun, lieber Cassio, sagt, wie geht es Euch?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Mein alt Gesuch. Ich bitt Euch, gnädige Frau,",
+    "Laßt mich durch Euer kräftig Fürwort wieder",
+    "Erstehn und teil an seiner Freundschaft finden,",
+    "Die ich mit ganzer Liebe meines Herzens",
+    "Treulich verehre! Mög sichs nicht verzögern!",
+    "Ist mein Vergehn so tödlich schwerer Art,",
+    "Daß weder voriger Dienst noch jetzige Reu,",
+    "Noch Vorsatz, künftig edlen Dienst zu tun,",
+    "Mir seine Neigung wieder kann gewinnen,",
+    "So wird mirs Wohltat sein, es nur zu wissen;",
+    "Dann borg ich mir erzwungne Freudigkeit,",
+    "Und such auf einer neuen Lebensbahn",
+    "Des Glücks Almosen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ach, mein edler Cassio,",
+    "Diesmal ist meine Anwaltschaft umsonst;",
+    "Mein Herr ist nicht mein Herr; ich kennt ihn nicht,",
+    "Wär er im Antlitz wie im Geist verwandelt.",
+    "So mag mir jeder fromme Engel helfen,",
+    "Wie ich für Euch nach besten Kräften sprach;",
+    "Und selbst auf seinen Zorn hab ichs gewagt,",
+    "Durch dreistes Wort! Ihr müßt Euch noch gedulden:",
+    "Was ich vermag, das tu ich; tu noch mehr,",
+    "Als ich für mich je wagte. Dies genüg Euch!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ist er erzürnt?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Er ging nur eben fort,",
+    "Und wirklich ungewöhnlich aufgeregt."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Kann er in Zorn sein? Die Kanone sah ich",
+    "Ihm seine Schlachtreihn sprengen in die Luft,",
+    "Und wie ein Teufel ihm den eignen Bruder",
+    "Von seiner Seite raffen – er im Zorn? –",
+    "Dann muß es Großes sein. Ich geh und such ihn.",
+    "Gewiß, das hat was auf sich, wenn er zürnt."
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich bitt dich, tu's! –",
+    "Vielleicht ein Staatsgeschäft",
+    "– Sei's von Venedig, sei's geheime Bosheit,",
+    "Der er in Zypern auf die Spur geraten –",
+    "Trübt seinen heitern Geist; in solchem Fall",
+    "Zanken die Männer leicht um kleinre Dinge,",
+    "Sind größre auch der Grund. So ist es immer,",
+    "Denn, schmerzt uns nur der Finger, haben auch",
+    "Die übrigen gesunden Glieder etwas",
+    "Von Wehgefühl. Nein, Männer sind nicht Götter;",
+    "Wir müssen nicht des Bräutigams zarte Rücksicht",
+    "Von ihnen fordern. Schilt mich nur, Emilie;",
+    "Ich dachte seiner Rauheit schon den Stab",
+    "Zu brechen; sieh, so kindisch war mein Kriegsrecht;",
+    "Den Zeugen, find ich nun, bestach ich selbst,",
+    "Und er ist falsch verklagt."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Gott geb, es sein Staatssachen, wie Ihr glaubt,",
+    "Und nicht ein Wahn noch eifersüchtge Grille,",
+    "Die Euch betrifft."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O liebe Zeit! Ich gab ihm niemals Anlaß."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Das ist den Eifersüchtigen einerlei.",
+    "Sie sind nicht stets aus Anlaß eifersüchtig,",
+    "Sie eifern, weil sie eifern; 's ist ein Scheusal,",
+    "Erzeugt von selbst, geboren aus sich selbst."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Gott schütz Othello vor dem Scheusal!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Amen."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich will ihn suchen. Cassio, bleibt hier nah;",
+    "Ist er gestimmt, betreib ich Eure Bitte,",
+    "Und will es bis zum Äußersten versuchen."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich dank in Demut, gnädige Frau!"
+   ]
+  },
+  {
+   "stage": "Desdemona und Emilia ab. Bianca tritt auf."
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Gott grüß dich, Cassio!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Wie kommst du hieher?",
+    "Was treibst du, meine allerschönste Bianca?",
+    "Just wollt ich zu dir kommen, liebes Herz."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Und ich war eben unterwegs zu dir.",
+    "Was? Eine Woche konntst du fern mir bleiben?",
+    "Sieben Tag und Nächte? – Achtmal zwanzig Stunden,",
+    "Und acht noch? Stunden ohne den Geliebten,",
+    "Langweiliger als der Zeiger, hundertmal?",
+    "O lästige Rechnung!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Zürne nicht, mein Kind;",
+    "Mich drückte schwere Sorge all die Tage;",
+    "Doch werd ich dir zu ungestörter Zeit",
+    "Die lange Rechnung tilgen. Liebste Bianca,"
+   ]
+  },
+  {
+   "stage": "Er gibt ihr Desdemonas Tuch."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Zeichne dies Muster ab!"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Ei, woher kam dies?",
+    "Das ist ein Pfand von einer neuen Freundin.",
+    "Dein Wegsein schmerzte, doch der Grund noch mehr:",
+    "Kam es so weit? Nun gut, schon gut!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Geh, Mädchen,",
+    "Wirf den Verdacht dem Teufel ins Gesicht,",
+    "Von dem er kam. Nun, bist du eifersüchtig,",
+    "Dies sei von einer Liebsten mir geschenkt?",
+    "Nein, glaub mirs, Bianca!"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Nun, woher kams?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich weiß nicht, Kind, ich fands auf meinem Zimmer.",
+    "Die Stickerei gefällt mir: eh mans fordert",
+    "– Was bald geschehn kann –, wünscht ichs nachgezeichnet.",
+    "Da nimms und tu's, und laß mich jetzt allein!"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Allein dich lassen? Und warum?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich muß hier warten auf den General,",
+    "Und nicht empfehlend wär mirs, noch erwünscht,",
+    "Fänd er mich so begleitet."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Und warum nicht?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nicht, daß ich dich nicht liebte!"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Nur, daß du mich nicht liebst!",
+    "Ich bitt dich, bring mich etwas auf den Weg,",
+    "Und sag mir, kommst du wohl heut abend zeitig?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich kann ein kurzes Stück nur mit dir gehn,",
+    "Weil ich hier warte; doch ich seh dich bald."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Schon gut; man muß sich fügen in die Zeit."
+   ]
+  },
+  {
+   "stage": "Sie gehen ab."
+  }
+ ]
+}

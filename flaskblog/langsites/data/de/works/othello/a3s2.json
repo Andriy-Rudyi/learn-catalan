@@ -1,0 +1,40 @@
+{
+ "act": 3,
+ "scene": 2,
+ "setting": "Ein Zimmer im Schloß.",
+ "blocks": [
+  {
+   "stage": "Othello, Jago und Edelleute treten auf."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Die Briefe, Jago, gib dem Schiffspatron,",
+    "Und meinen Gruß entbiet er dem Senat;",
+    "Ich will hernach die Außenwerke sehn,",
+    "Dort triffst du mich."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Sehr wohl, mein General!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Beliebts, Ihr Herrn, zur Festung mir zu folgen?"
+   ]
+  },
+  {
+   "speaker": "EDELLEUTE",
+   "lines": [
+    "Wir sind bereit, mein gnädiger Herr."
+   ]
+  },
+  {
+   "stage": "Sie gehn ab."
+  }
+ ]
+}

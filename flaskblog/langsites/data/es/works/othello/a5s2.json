@@ -1,0 +1,1130 @@
+{
+ "act": 5,
+ "scene": 2,
+ "setting": "Alcoba en el castillo.",
+ "blocks": [
+  {
+   "stage": "DESDÉMONA dormida. A su lado una luz. Sale OTELO."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Con razón lo hago, con razón ¡alma mía! No os lo quiero contar, castas estrellas. Tampoco quiero derramar la sangre de ella, ni ajar su cutis más blanco que la nieve, y más tierno que mármol sepulcral. Y con todo eso, tengo que matarla, para que no engañe a otros hombres. Apagaré esta luz… y luego aquella. Si apago esta luz y luego me arrepiento, puedo volver a encenderla, pero si te apago a ti, luz clarísima, primor y ejemplar de la naturaleza, ¿dónde hallaré el fuego de Prometeo, para volverte a dar la vida? Si arranco la flor de su tallo, ¿cómo he de restituirla su frescura y lozanía? Necesario es que se marchite. Quiero respirar por la última vez su deleitoso aroma."
+   ]
+  },
+  {
+   "stage": "La besa."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Oh regalado aliento de su boca, casi bastas para arrancar el hierro de la mano de la justicia! Otro beso y nada más. ¡Quédate así, cuando yo te mate: que muerta y todo te he de amar! Otro beso, el último. Nunca le hubo más delicioso ni más fatal: lloremos. Mi llanto es feroz, y mi ira es como la de Dios, que hiere donde más ama. Ahora se despierta."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "[Despertándose] ¿Eres tú, Otelo?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Yo soy, Desdémona."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Esposo mío, ¿quieres descansar?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Has rezado esta noche, Desdémona?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Sí."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pues pide a Dios perdón, si te acuerdas de algún crimen, que Dios no te haya perdonado todavía."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Dios mío! ¿Qué me quieres decir, esposo?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Hazlo, y pronto. Yo me alejaré entre tanto. No quiero que mueras sin confesión. No quiero condenar tu alma."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Qué? ¿Quieres matarme?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí, por cierto."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Perdón, Dios mío!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Así sea! Dilo con todas las fuerzas de tu alma."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Tú que así hablas no puedes matarme."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Con todo eso, te tiemblo. Tu mirada me aterra. Y no sé por qué es mi temor, pues de ningún crimen me reconozco culpable. Y sin embargo, tiemblo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Acuérdate de tus pecados."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Será el amor que te profeso."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Por ese amor te mato."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Matarme porque te amo? ¡Oh indigna muerte! ¿Por qué te muerdes los labios? ¡Ciega pasión te descamina! Agüeros son de mal suceso; pero yo espero que no me amenazan a mí."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Calla, calla!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Sí callaré, ¿pero qué pasa?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Tú diste a Casio aquel pañuelo, regalo mío y que yo tanto apreciaba?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡No, te lo juro por mi vida! Pregúntaselo a él."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No jures en falso, amada mía, que ya estás en el tálamo de la muerte."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Tan pronto?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "En seguida. Confiesa, pues, tus culpas, una por una, que aunque las niegues con los más firmes juramentos, no has de disminuir en un ápice mi firme convicción. De todas maneras, morirás."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Entonces, Dios tenga compasión de mí."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Así sea."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Y tenla tú también. Jamás te falté, ni aun de pensamiento. Nunca puse mi corazón en Casio ni le di prenda alguna de amor. Quísele solo con la amistad que Dios aprueba."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Dios mío! ¡Y yo que he visto el pañuelo en sus manos! ¡Tú quieres volverme loco, y hacer que trueque en asesinato lo que quiero que sea sacrificio! Yo he visto el pañuelo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Él lo encontró en el suelo. Yo no se le di. Que él venga y nos declare la verdad."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ya la ha confesado."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Y qué confesó?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Que alcanzó favores tuyos."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Ilícitos?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Falso. No lo repetirá delante de mí."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No, porque Yago le ha cerrado la boca."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Ah! Tiemblo. ¿Casio ha muerto?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Ojalá hubiera tenido tantas vidas como cabellos, para que mi venganza las hubiera devorado una por una!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Calumnia, calumnia atroz, que nos ha perdido!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Infame! ¿Y te atreves a llorarle delante de mí?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Esposo mío, destiérrame de tu presencia, pero no me mates!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Apártate, vil adúltera."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Déjame vivir siquiera esta noche. Mátame mañana."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Aún te defiendes?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Siquiera una hora de vida."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "La hora inevitable ha llegado."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Dejadme rezar una oración."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ya es tarde."
+   ]
+  },
+  {
+   "stage": "La estrangula."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "[Dentro] ¡Abrid, señor, abrid!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Quién llama? ¿Estará muerta del todo? En medio de todo, la tengo lástima, y no quiero alargar su agonía."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "[Dentro] ¡Abrid, señor!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Quién es?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "[Dentro] Señor, dejadme deciros dos palabras."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Es Emilia. — Voy a abrirla. — Ya ha muerto Desdémona. — ¿Vendrá Emilia a contarme la muerte de Casio? — Aquí era el ruido. — Está inmóvil, yerta como la losa de un sepulcro. — ¿Abriré? ¿Será una imprudencia? — ¡Me parece que se mueve! — No es nada. — ¿Qué haré? Si entra, preguntará por mi mujer. ¡Mi mujer, mi mujer! — ¿Y quién es mi mujer? Yo no la tengo. ¡Hora tristísima! ¡Ojalá hubiese ahora un eclipse de sol y de luna, y se abriera el centro de la tierra!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Abrid, señor! Que es muy importante lo que tengo que deciros."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ya no me acordaba de ti, Emilia. Entra, pero despacio. Voy a cerrar las cortinas del lecho."
+   ]
+  },
+  {
+   "stage": "Abre la puerta."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "[A Emilia] ¿Qué nuevas traes? Dímelas."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Señor, cerca de aquí acaban de matar a uno."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "En este instante."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ahora mismo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Influjos son de la luna, que anda ahora muy cerca de la tierra, y hace sentir aquí sus efectos."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Casio ha dado muerte a un mancebo veneciano llamado Rodrigo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Muerto Rodrigo? Y Casio muerto también."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No. Casio no ha muerto."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Casio no ha muerto! Entonces ese homicidio, lejos de serme grato, me es aborrecible."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Oh muerte cruel!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Qué grito ha sonado?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Grito? ¿Dónde?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Grito de mi señora. Amparadme, por Dios. Decidme algo, señora, amada Desdémona."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Muere sin culpa."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y quién la mató?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Nadie. Yo me maté. Que Otelo me conserve en su recuerdo. Adiós, esposo mío."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Pues cómo ha muerto?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Quién lo sabe?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ya has oído que ella misma dice que yo no fui."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Vos fuisteis. Y es preciso que digáis la verdad."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Por la mentira se ha condenado y baja al infierno. Yo la maté."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Ella era un ángel, vos sois un demonio!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ella fue pecadora y adúltera."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "La estáis calumniando infame y diabólicamente."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Fue falsa y mudable como el agua que corre."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Y tú violento y rápido como el fuego. Siempre te guardó fidelidad, y fue tan casta como los ángeles del cielo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Casio gozó de su amor. Que te lo cuente tu marido. ¡Oh, merecería yo pagar mi necio crimen en lo más hondo del infierno, si antes de arrojarme a la venganza, no hubiera examinado bien la justicia de los motivos! Yago lo averiguó."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Mi marido?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Tu marido."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Él averiguó que Desdémona te había sido infiel?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí, con Casio. Y si no me hubiera sido traidora, te juro que no la hubiera trocado ni por un mundo que el cielo hubiese fabricado para mí de un crisólito íntegro y sin mancha."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Mi marido!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Él me lo descubrió todo. Es hombre de bien, y aborrece toda infamia y torpeza."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Mi marido!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Por qué repites tanto: «mi marido»?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Ay pobre señora mía, cómo la maldad se burla del amor! ¡Qué negra iniquidad! ¿Y mi marido te dijo que ella había sido infiel?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí, tu marido. ¿Lo entiendes bien ahora? Yago, mi fiel amigo Yago."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Pues si tales cosas te ha dicho, consúmase su alma, un átomo cada día. ¡Ha mentido como un infame! Bien deseaba el puesto que tan caro ha comprado."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Por Dios vivo!…"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Puedes matarme: será un hecho tan indigno de memoria como lo eres tú."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Debías callar."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Aun mayor que tu poder es mi valor. ¡Necio, más estúpido que el polvo de la tierra! ¡Vaya una bravata! Me río de tu acero. Voy a contar a gritos quién eres, aunque me cueste la vida y cien vidas. ¡Socorro, que el moro ha asesinado a mi señora! ¡Socorro!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Qué pasa, general?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Ahí estás, Yago? ¡Qué habilidad tienes! ¡Dejar que un infame te acuse para disculpar sus crímenes!"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¿Pero qué ha pasado?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Si eres hombre, desmiéntele. Él cuenta que tú le dijiste que su mujer le era infiel. Yo sé bien que no lo has dicho, porque no eres tan malvado. Habla, respóndele, que el corazón quiere saltárseme."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Le dije lo que yo tenía por cierto, y lo que luego él ha averiguado."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y tú le dijiste que mi señora no era honrada?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sí que se lo dije."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Pues dijiste una mentira odiosa, infernal y diabólica. ¡Poder de Dios! ¿Y le dijiste que era infiel con Casio, con Casio?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sí, con Casio. Cállate, mujer."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No he de callar. Es necesario que yo hable. Mi pobre señora yace muerta en su lecho."
+   ]
+  },
+  {
+   "speaker": "TODOS",
+   "lines": [
+    "¡No lo consienta Dios!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Y tus delaciones son causa de su muerte."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No os asombréis, señores. Así ha sucedido."
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¡Horrenda verdad!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¡Espantoso crimen!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Aquí se esconde alguna infernal añagaza… Y empiezo a sospechar… ¡Ah, sí: ya caigo!… Lo que siempre recelé… ¡Infame! ¡Me ahoga la ira! ¡Oh trama inicua!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Estás loca? Vete a casa. Te lo mando."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Caballeros, dejadme hablar. Otra vez le obedeceré, no ahora. Y quizá nunca volveré a tu casa, Yago."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Ay! ¡Ay!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Al fin lo sientes? Ruge, ruge. Has asesinado a la más santa y hermosa criatura que ha visto nunca la luz del sol."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "[Levantándose] ¡Fue adúltera! No os había conocido, tío. [A Graciano] Ahí tenéis muerta a vuestra sobrina, y muerta a mis manos. Sé que esto os parecerá horrible…"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¡Pobre Desdémona! Cuán feliz es tu padre en haber pasado ya de esta vida. Tu boda le mató: el pesar de ella bastó a cortar el hilo de sus días. Pero si hoy viviera, y la viese muerta, pienso que había de maldecir hasta de su ángel de guarda, provocando la indignación del cielo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Qué dolor! Pero Yago sabe que ella mil veces se entregó a Casio. El mismo Casio lo confesaba, y además recibió de ella, en pago de su amor, el pañuelo, el regalo nupcial que yo le hice, un pañuelo que mi padre había dado a mi madre. Yo mismo le he visto en manos de Casio."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Dios poderoso! ¡Dios de bondad!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Calla, te digo!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No: no puedo callar, no quiero. Hablaré libre como el viento, aunque me condenen Dios y los hombres y el infierno. No callaré: debo hablar."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No digas locuras. A casa, a casa."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Jamás iré."
+   ]
+  },
+  {
+   "stage": "Yago la amenaza."
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¿Qué? ¿La espada sacáis contra una débil mujer?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Perverso Otelo! Yo encontré aquel pañuelo: yo misma se le di a mi marido, porque con muchas instancias me había pedido que lo robara."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Infame prostituta!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Que ella se lo dio a Casio? No: ¡si le encontré yo, y se le di a mi marido!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Mientes, malvada."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No miento, no. Caballeros, no miento. ¡Bestia cruel! ¡Estúpido! ¿Cómo habías tú de poder contra esa santa?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Monstruo! ¿No hay rayos en el cielo, o es que el trueno se los apropió todos?"
+   ]
+  },
+  {
+   "stage": "Se arroja sobre Yago, pero este hiere a Emilia y huye."
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Sin duda ha muerto a su mujer."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Sí: muerta soy: colocadme al lado de mi ama."
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Él ha huido dejándola muerta."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¡Infame asesino! Toma tú esta espada que he quitado de manos del moro. Guardad la puerta: no le dejéis salir, aunque sea preciso matarle. Yo iré detrás de ese malvado, el más abominable de cuantos existen en el mundo."
+   ]
+  },
+  {
+   "stage": "Vanse Montano y Graciano."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Hasta el valor he perdido: un niño podría desarmarme. Pero ¿qué importa? ¡Vaya con la virtud la honra! ¡Húndase todo!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Quiero acordarme de las palabras de tu canto, señora mía, óyeme, si es que aún tienes oídos. Moriré cantando como el cisne:",
+    "Cantad el sauce, y su verdor cantad.",
+    "Moro: ella fue honesta.",
+    "Moro: ella te amaba.",
+    "Verdad es: así yo me salve. Muero diciendo la verdad. Muero."
+   ]
+  },
+  {
+   "stage": "Cae."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Otra arma tengo aquí: una hoja española, reciamente templada en las aguas del Tajo. Ahora es cuando debo desnudarla, amado tío."
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "[Dentro] Vana empresa será el defenderte: no tienes armas, has de ceder."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Entra, y óyeme, o embestiré desnudo como estoy."
+   ]
+  },
+  {
+   "stage": "Sale Graciano."
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "¿Qué sucede?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Espada tengo, la mejor que ciñó ningún guerrero: esta hoja y este brazo han allanado obstáculos veinte veces mayores que tu resistencia. Pero ¡qué insensato alarde! ¿Quién lidia contra la fortuna? Todo ha cambiado: no me temes aunque me ves con armas. Este es el término de mi viaje, la bahía y el puerto. ¿Te retiras tembloroso? ¿A qué ese miedo? Aunque ataques a Otelo con una débil caña, Otelo cederá. ¿Y a dónde ha de ir Otelo? Déjame ver tu rostro por última vez, infeliz esposa mía. Tan pálido está como tu vestidura. Cuando los dos comparezcamos ante el tribunal divino, esa mirada tuya bastará a arrojar mi alma del cielo, y los demonios harán presa en ella con sus uñas. ¡Ay de mí, siervo del pecado! ¡Furias, arrojadme del cielo con vuestros azotes! Demonios, arrastradme en vuestro gran torbellino, hacedme hervir en azufre o en pilas de hirviente metal. ¡Desdémona, Desdémona!"
+   ]
+  },
+  {
+   "stage": "Salen Ludovico, Montano, Casio herido, y Yago preso."
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¿Dónde está este infeliz temerario?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Aquí tenéis al que fue Otelo."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¿Dónde ese basilisco, ese horrible Yago?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Lástima que seas demonio, porque no podré matarte!"
+   ]
+  },
+  {
+   "stage": "Le hiere."
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Desarmadle."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Me has herido, pero no de muerte."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Y no lo siento. Quiero que vivas, porque el morir es una dicha."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Otelo, tú que antes fuiste tan bueno y generoso, ¿cómo has caído en los lazos de este traidor artero? ¿Qué dirán de ti?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Cuanto quieran, si así lo creéis; seré un delincuente honrado. Por honor la maté, no por odio."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "En parte ya ha confesado su crimen. ¿Los dos concertasteis la muerte de Casio?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Y sin razón ninguna."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Téngolo por cierto y te pido perdón. Preguntad a ese demonio, qué motivo le pudo inducir a infernar de ese modo mi cuerpo y mi alma."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No me preguntéis nada, no he de responder. Todo lo sabéis. Desde ahora no he de hablar."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¿Ni siquiera para rezar?"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "El tormento te obligará a mover la lengua."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Bien harás."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Sabedlo todo, pues aún hay algo que no ha llegado a vuestra noticia. En el bolsillo de Rodrigo se han encontrado dos cartas. Una de ellas explica cómo Rodrigo se encargó de dar muerte a Casio."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Cobarde!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Infame!"
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "La otra carta contiene mil quejas contra Yago, pero se conoce que antes de enviarle Rodrigo la carta, encontró a Yago, y este resolvió todas sus dudas y le decidió a lo que hizo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Perro traidor! ¿Y cómo llegó a tus manos, Casio, aquel pañuelo de mi mujer?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Le hallé en mi aposento, y él mismo acaba de confesar que le dejó allí con este intento."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Necio, mentecato!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "En la misma carta le echa en cara Rodrigo, entre otras mil acusaciones, el haberle excitado en el cuerpo de guardia a que riñese conmigo, de cuya riña resultó el perder yo mi empleo. Y él ha dicho antes de morir que Yago le acusó y le hirió."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Necesario es que vengáis con nosotros sin demora. El gobierno queda en manos de Casio. Y en cuanto a Yago creed que si hay algún tormento que pueda hacerle padecer eternamente sin matarle, a él se aplicará. Vos estaréis preso, hasta que sentencie vuestra causa el Senado de Venecia."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Oídme una palabra, nada más, y luego os iréis. He servido bien y lealmente a la República, y ella lo sabe, pero no tratemos de eso. Solo os pido por favor una cosa: que cuando en vuestras cartas al Senado refiráis este lastimoso caso, no tratéis de disculparme, ni de agravar tampoco mi culpa. Decid que he sido un desdichado: que amé sin discreción y con furor, que aunque tardo en recelar, me dejé arrastrar como loco por la corriente de los celos: decid que fui tan insensato como el indio que arroja al lodo una pieza preciosa que vale más que toda su tribu. Decid que mis ojos que antes no lloraban nunca, han destilado luego largo caudal de lágrimas, como destilan su balsámico jugo los árboles de Arabia. Contádselo todo así, y decid también que un día que en Alepo un turco puso la mano en un veneciano, ultrajando la majestad de la República, yo agarré del cuello a aquel perro infiel y le maté así."
+   ]
+  },
+  {
+   "stage": "Se hiere."
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¡Lastimosa muerte!"
+   ]
+  },
+  {
+   "speaker": "GRACIANO",
+   "lines": [
+    "Vanas fueron nuestras palabras."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Esposa mía, quise besarte antes de matarte. Ahora te beso, y muero al besarte."
+   ]
+  },
+  {
+   "stage": "Muere."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Yo lo recelé, porque era de alma muy generosa, pero creí que no tenía armas."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¡Perro ladrón, más crudo y sanguinario que la muerte misma, más implacable que el mar alborotado! ¡Mira, mira los dos cadáveres que abruman ese lecho! Gózate en tu obra, cuyo solo espectáculo basta para envenenar los ojos. Cubrid el cadáver: haced guardar la casa, Graciano. Haced inventario de los bienes del moro. Sois su heredero. Y a vos, gobernador, incumbe el castigar a este perro sin ley, fijando el modo y la hora del tormento. Y ¡que sea cruel, muy cruel! Yo con lágrimas en los ojos voy a llevar a Venecia la relación del triste caso."
+   ]
+  }
+ ]
+}
