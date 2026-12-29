@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 
 from flaskblog import db, sites
 from flaskblog.admin import map_view
@@ -55,9 +56,22 @@ class LanguageMapTests(AppTestCase):
             self.assertTrue(outline.get('d') or outline.get('at'), name)
 
     def test_crimea_is_ukraine(self):
-        crimea = map_view.regions()['places']['UA-CRIMEA']
-        self.assertEqual(['uk:southeastern'], crimea['speaks'])
-        self.assertEqual({'UA-43', 'UA-40'}, set(crimea['parts']))
+        """One outline with the mainland: no border, no place of its own."""
+        places = map_view.regions()['places']
+        self.assertEqual([], [name for name, place in places.items() if name != 'UA' and (
+            'Крим' in place['name'] or {'UA-43', 'UA-40'} & set(place.get('parts', ())))])
+        self.assertIn('Крим', places['UA']['name'])
+        with open(os.path.join(self.app.static_folder, 'language-map.json'), encoding='utf-8') as handle:
+            outline = json.load(handle)['places']['UA']['d']
+        # The largest ring of Ukraine reaches the south of Crimea (44.4 N).
+        rings = []
+        for ring in outline.split('M')[1:]:
+            start, steps = ring.rstrip('z').split('l')
+            y = [int(re.findall(r'-?\d+', start)[1])]
+            for step in re.findall(r'-?\d+', steps)[1::2]:
+                y.append(y[-1] + int(step))
+            rings.append(y)
+        self.assertGreater(max(max(rings, key=len)), 5350)
 
     def test_every_listed_lesson_opens(self):
         """A lesson renamed or removed must be changed in language_regions.json."""
