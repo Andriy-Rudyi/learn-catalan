@@ -690,9 +690,14 @@ here: the text is the author's).
   and, where the sentences allow it, the division into paragraphs. A chapter
   whose paragraphs do not match the original's keeps the translator's own,
   and a selection there is translated by the browser's model as usual.
+  What Magnus had left out of *Martin Eden* (jokes about English grammar, a
+  poem, the newspapers' gossip) was translated for this site and put back, so
+  all its chapters match.
   Magnus died in 1947: free in most of Europe since 2018 and in the United
   States since 2023, but in Spain (80 years) only from 1 January 2028.
-- Still without a translation: *Winnie-the-Pooh*.
+- *Winnie-the-Pooh* is translated for this site into Catalan, Ukrainian,
+  Spanish, French and German, all ten chapters, from the English alone: the
+  published translations are protected and were not used. It waits for its day like the original (below).
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -700,7 +705,7 @@ here: the text is the author's).
   library. *Winnie-the-Pooh* (A. A. Milne, 1926; Project Gutenberg #67098)
   waits for it: public domain in the United States since 2022, in most of
   Europe from 1 January 2027 (Milne died in 1956). The English section has
-  the original, all ten chapters; the French and German sections a retelling
+  the original, all ten chapters; the French and German sections also a retelling
   in easy language (A2) of chapters 1 and 2, written for this site (not a
   translation: the published translations are still protected). Their
   `"record_now": true` lets the audiobook workflow record them already (the

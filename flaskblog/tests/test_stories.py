@@ -175,7 +175,7 @@ class OldTranslationsTests(AppTestCase):
     PLAYS = (('fr', 'François Guizot', 'JAGO'), ('es', 'Marcelino Menéndez Pelayo', 'YAGO'),
              ('de', 'Wolf Graf Baudissin', 'JAGO'))
     # Paragraphs divided as in the original, so that a selection finds its translation.
-    MATCHED = {('de', 'martin-eden'): 33, ('de', 'alice-in-wonderland'): 9,
+    MATCHED = {('de', 'martin-eden'): 46, ('de', 'alice-in-wonderland'): 9,
                ('fr', 'alice-in-wonderland'): 9, ('fr', 'rikki-tikki-tavi'): 1}
 
     def test_novels(self):
@@ -279,6 +279,26 @@ class PoohTests(AppTestCase):
             self.assertIn('Winnie-the-Pooh', self.client.get('/english/reading').get_data(as_text=True))
             page = self.client.get('/german/reading/pu-der-baer/1').get_data(as_text=True)
             self.assertIn('Pu und die Bienen', page)
+
+    def test_pooh_translated_in_full(self):
+        original = reading.work('en', 'winnie-the-pooh')
+        for code in ('ca', 'uk', 'es', 'fr', 'de'):
+            work = works.load('winnie-the-pooh') if code == 'ca' else reading.work(code, 'winnie-the-pooh')
+            self.assertEqual((original['available_from'], 'B1'), (work['available_from'], work['level']), code)
+            for number in range(1, 11):
+                english = reading.part(original, number)['paragraphs']
+                here = (works.find_chapter(work, number)[1].paragraphs if code == 'ca'
+                        else reading.part(work, number)['paragraphs'])
+                self.assertEqual([p.count(' / ') for p in english], [p.count(' / ') for p in here], (code, number))
+
+    def test_pooh_translations_wait_for_their_day(self):
+        pages = ('/reading/winnie-the-pooh/7', '/ukrainian/reading/winnie-the-pooh/7',
+                 '/spanish/reading/winnie-the-pooh/7', '/french/reading/winnie-the-pooh/7',
+                 '/german/reading/winnie-the-pooh/7')
+        for day, status in (('2026-12-31', 404), ('2027-01-01', 200)):
+            with _today(day):
+                for page in pages:
+                    self.assertEqual(status, self.client.get(page).status_code, (day, page))
 
     def test_the_date_itself(self):
         self.assertTrue(works.published({}))

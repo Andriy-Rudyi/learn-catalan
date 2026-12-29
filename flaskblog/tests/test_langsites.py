@@ -1174,7 +1174,7 @@ class ReadingTests(AppTestCase):
             work = reading.work(code, 'martin-eden')
             self.assertEqual(46, len(work['files']), code)
             self.assertTrue(reading.part(work, 1)['paragraphs'][0].startswith(first_words), code)
-            if code == 'de':  # Erwin Magnus's translation: his own paragraphs and dashes (test_stories.py)
+            if code == 'de':  # Erwin Magnus's translation: his own dashes (test_stories.py)
                 continue
             for number in range(1, len(work['files']) + 1):
                 paragraphs = reading.part(work, number)['paragraphs']
