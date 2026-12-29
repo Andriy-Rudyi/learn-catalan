@@ -690,14 +690,15 @@ here: the text is the author's).
   and, where the sentences allow it, the division into paragraphs. A chapter
   whose paragraphs do not match the original's keeps the translator's own,
   and a selection there is translated by the browser's model as usual.
-  What Magnus had left out of *Martin Eden* (jokes about English grammar, a
-  poem, the newspapers' gossip) was translated for this site and put back, so
-  all its chapters match.
+  What the translators had left out of *Martin Eden* (jokes about English
+  grammar, a poem, the newspapers' gossip) and *Alice* (a few puns) was
+  translated for this site and put back, so all the chapters match now.
   Magnus died in 1947: free in most of Europe since 2018 and in the United
   States since 2023, but in Spain (80 years) only from 1 January 2028.
 - *Winnie-the-Pooh* is translated for this site into Catalan, Ukrainian,
   Spanish, French and German, all ten chapters, from the English alone: the
-  published translations are protected and were not used. It waits for its day like the original (below).
+  published translations are protected and were not used.
+  It waits for its day like the original (below).
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors

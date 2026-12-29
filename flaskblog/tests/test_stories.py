@@ -175,8 +175,8 @@ class OldTranslationsTests(AppTestCase):
     PLAYS = (('fr', 'François Guizot', 'JAGO'), ('es', 'Marcelino Menéndez Pelayo', 'YAGO'),
              ('de', 'Wolf Graf Baudissin', 'JAGO'))
     # Paragraphs divided as in the original, so that a selection finds its translation.
-    MATCHED = {('de', 'martin-eden'): 46, ('de', 'alice-in-wonderland'): 9,
-               ('fr', 'alice-in-wonderland'): 9, ('fr', 'rikki-tikki-tavi'): 1}
+    MATCHED = {('de', 'martin-eden'): 46, ('de', 'alice-in-wonderland'): 12,
+               ('fr', 'alice-in-wonderland'): 12, ('fr', 'rikki-tikki-tavi'): 1}
 
     def test_novels(self):
         for code, slug, count, translator in self.NOVELS:

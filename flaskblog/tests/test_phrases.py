@@ -243,7 +243,7 @@ class NeuralModelTests(AppTestCase):
             self.assertTrue(book['url'].endswith('/en.json'))
             page = self.client.get('/english/reading/martin-eden/46?lang=uk').get_data(as_text=True)
             self.assertIn('"book": null', page)        # neither Ukrainian nor another English
-        for url in ('/reading/beside/ca/othello/1/en.json', '/reading/beside/de/alice-in-wonderland/3/uk.json',
+        for url in ('/reading/beside/ca/othello/1/en.json', '/reading/beside/de/pu-der-baer/1/uk.json',
                     '/reading/beside/xx/martin-eden/1/uk.json', '/reading/beside/ca/martin-eden/99/en.json'):
             self.assertEqual(404, self.client.get(url).status_code, url)
 
