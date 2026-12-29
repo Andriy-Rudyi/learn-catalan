@@ -1728,8 +1728,10 @@ flask db upgrade
 ## News
 
 `/updates` («Новини» in the menu) is a feed of what changed on the site,
-newest first. Visitors see the important news; the editors see every change
-since the first commit of July 2024, and «Те, що бачать відвідувачі»
+newest first. It starts on 28 December 2026, when the page appeared: the
+history before that, back to the first commit of July 2024, stays in the files
+but is shown to nobody (`FIRST_DAY`). Visitors see the important news; the
+editors see every change, and «Те, що бачать відвідувачі»
 (`?view=news`) shows them the visitors' feed. The code is in
 `flaskblog/updates/`:
 
