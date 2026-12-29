@@ -822,6 +822,83 @@
      "bytes": 10064065
     }
    ],
+   "sense-and-sensibility": [
+    {
+     "file": "en-sense-and-sensibility-01.mp3",
+     "seconds": 554,
+     "bytes": 2768196
+    },
+    {
+     "file": "en-sense-and-sensibility-02.mp3",
+     "seconds": 664,
+     "bytes": 3321992
+    },
+    {
+     "file": "en-sense-and-sensibility-03.mp3",
+     "seconds": 549,
+     "bytes": 2747820
+    },
+    {
+     "file": "en-sense-and-sensibility-04.mp3",
+     "seconds": 674,
+     "bytes": 3370057
+    },
+    {
+     "file": "en-sense-and-sensibility-05.mp3",
+     "seconds": 349,
+     "bytes": 1745371
+    },
+    {
+     "file": "en-sense-and-sensibility-06.mp3",
+     "seconds": 439,
+     "bytes": 2193763
+    },
+    {
+     "file": "en-sense-and-sensibility-07.mp3",
+     "seconds": 434,
+     "bytes": 2167902
+    },
+    {
+     "file": "en-sense-and-sensibility-08.mp3",
+     "seconds": 426,
+     "bytes": 2128065
+    },
+    {
+     "file": "en-sense-and-sensibility-09.mp3",
+     "seconds": 650,
+     "bytes": 3248196
+    },
+    {
+     "file": "en-sense-and-sensibility-10.mp3",
+     "seconds": 738,
+     "bytes": 3690710
+    },
+    {
+     "file": "en-sense-and-sensibility-11.mp3",
+     "seconds": 506,
+     "bytes": 2529567
+    },
+    {
+     "file": "en-sense-and-sensibility-12.mp3",
+     "seconds": 568,
+     "bytes": 2842122
+    },
+    {
+     "file": "en-sense-and-sensibility-13.mp3",
+     "seconds": 748,
+     "bytes": 3739951
+    },
+    {
+     "file": "en-sense-and-sensibility-14.mp3",
+     "seconds": 516,
+     "bytes": 2578416
+    },
+    {
+     "file": "en-sense-and-sensibility-15.mp3",
+     "seconds": 881,
+     "bytes": 4407771
+    }
+   ],
    "the-gift-of-the-magi": [
     {
      "file": "en-the-gift-of-the-magi-01.mp3",

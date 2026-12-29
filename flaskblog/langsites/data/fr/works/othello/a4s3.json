@@ -1,0 +1,300 @@
+{
+ "act": 4,
+ "scene": 3,
+ "setting": "Un appartement dans le château.",
+ "blocks": [
+  {
+   "stage": "Entrent OTHELLO, LODOVICO, DESDÉMONA, ÉMILIA et leur suite."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Seigneur, je vous en conjure, ne venez pas plus loin."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Excusez-moi, la promenade me fera du bien."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Madame, bonne nuit ; je remercie humblement Votre Seigneurie."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Votre Honneur est le bienvenu."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Vous plaît-il de venir, seigneur ? [À voix basse] Oh ! Desdémona !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Allez à l'instant vous mettre au lit, je reviens tout à l'heure. Renvoyez votre suivante. N'y manquez pas."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je le ferai, mon seigneur."
+   ]
+  },
+  {
+   "stage": "Sortent Othello, Lodovico et la suite."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Comment cela va-t-il à présent ? Il a l'air plus doux que tantôt."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Il dit qu'il va revenir tout à l'heure. Il m'a ordonné de me mettre au lit, et de te renvoyer."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "De me renvoyer ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "C'est son ordre. Ainsi, bonne Émilia, donne-moi mes vêtements de nuit, et adieu. Il ne faut pas lui déplaire maintenant."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je voudrais que vous ne l'eussiez jamais vu !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! moi, non. Mon amour le chérit tellement que même son humeur bourrue, ses dédains, ses brusqueries (je t'en prie, délace-moi) ont de la grâce et du charme pour moi."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "J'ai mis au lit les draps que vous m'avez demandés."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ô mon père, que nos cœurs sont insensés ! — [À Émilia] Si je meurs avant toi, ensevelis-moi, je t'en prie, dans un de ces draps."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Allons, allons, comme vous bavardez."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ma mère avait auprès d'elle une jeune fille, elle s'appelait Barbara. Elle était amoureuse, et celui qu'elle aimait devint fou et l'abandonna. Elle avait une chanson du saule : c'était une vieille chanson, mais qui exprimait sa destinée, et elle mourut en la chantant. Ce soir, cette chanson ne veut pas me sortir de l'esprit : j'ai bien de la peine à m'empêcher de laisser tomber de côté ma tête, et de chanter la chanson comme la pauvre Barbara. — Je t'en prie, dépêche-toi."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Irai-je chercher votre robe de nuit ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, détache cela. — Ce Lodovico est un homme agréable."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Un très bel homme."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Et il parle bien."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "J'ai connu à Venise une dame qui aurait fait pieds nus le pèlerinage de la Palestine, seulement pour toucher à ses lèvres."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "La pauvre enfant était assise, en soupirant, auprès d'un sycomore.",
+    "Chantez tous le saule vert.",
+    "Sa main sur son cœur, sa tête sur ses genoux ;",
+    "Chantez le saule, le saule, le saule.",
+    "Le frais ruisseau coulait près d'elle, et répétait en murmurant ses",
+    "gémissements ;",
+    "Chantez le saule, le saule, le saule.",
+    "Ses larmes amères coulaient de ses yeux et amollissaient les pierres ;"
+   ]
+  },
+  {
+   "stage": "À Émilia."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Laisse ceci là :",
+    "Chantez le saule, le saule, le saule,",
+    "[À Émilia] Je t'en prie, dépêche-toi ; il va rentrer.",
+    "Chantez tous le saule vert ; ses rameaux feront ma guirlande.",
+    "Que personne le blâme ; j'approuve ses dédains :",
+    "Non ; ce n'est pas là ce qui suit. — Écoute ; qui frappe ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "C'est le vent."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "J'appelais mon amour, amour trompeur ; mais que me disait-il, alors ?",
+    "Chantez le saule, le saule, le saule.",
+    "— Si je fais la cour à plus de femmes, plus d'hommes vous feront la cour."
+   ]
+  },
+  {
+   "stage": "À Émilia."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Va-t'en. Bonne nuit. Les yeux me font mal. Cela présage-t-il des pleurs ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ce n'est ni ici ni là."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je l'avais ouï dire ainsi. Oh ! ces hommes, ces hommes ! — Dis-moi, Émilia : — crois-tu en conscience qu'il y ait des femmes qui trompent si indignement leurs maris ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Il y en a ; cela n'est pas douteux."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Voudrais-tu faire une pareille chose pour le monde entier ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Et vous, madame, ne le voudriez-vous pas ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, par cette lumière du ciel."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ni moi non plus, par cette lumière du ciel. Je le ferais tout aussi bien dans l'obscurité."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mais, voudrais-tu faire une pareille chose pour le monde entier ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Le monde est bien grand ; c'est un grand prix pour une petite faute !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, en vérité, je pense que tu ne le voudrais pas."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "En vérité, je crois le contraire, et que je voudrais le défaire après l'avoir fait. Certes, je ne ferais pas une pareille chose pour un anneau d'alliance, une pièce de linon, des robes, des jupons, des chapeaux, ni pour une médiocre récompense ; mais pour le monde entier… Et qui refuserait d'être infidèle à son mari pour le faire roi ? À ce prix je risquerais le purgatoire."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que je sois maudite si je voudrais commettre un pareil crime pour le monde entier !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Bah ! Le crime n'est qu'un crime dans le monde, et si vous aviez le monde pour votre peine, votre crime serait dans votre monde, et vous en feriez sur-le-champ une vertu."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Et moi je ne crois pas qu'il y ait de pareilles femmes."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Il y en a par douzaines, et encore autant par-dessus le marché qu'il en tiendrait dans ce monde entier qui serait le prix de leur faute : mais je pense que la faute en est aux maris si les femmes succombent ; voyez-vous, ils négligent leurs devoirs, et versent nos trésors dans le sein des étrangères, ou ils éclatent en accès d'une insupportable jalousie, et nous accablent de contraintes, ou ils nous battent et diminuent pour nous faire enrager ce que nous avions à dépenser ; eh bien ! alors nous avons de la rancune, et en dépit de notre douceur, nous sommes capables de vengeance. Que les maris sachent que leurs femmes sont sensibles comme eux ; elles voient, elles sentent, elles ont un palais qui sait distinguer ce qui est doux et ce qui est amer comme les maris. Que font-ils quand ils nous abandonnent pour d'autres ? est-ce par plaisir ? je le crois ; est-ce par passion ? je le crois encore ; est-ce la légèreté qui les entraîne ? c'est aussi cela. Et nous, donc, n'avons-nous pas des passions, et le goût du plaisir et de la légèreté comme les hommes ? Qu'ils nous traitent donc bien ; sinon qu'ils sachent que, nos torts envers eux, ce sont leurs torts envers nous qui les amènent."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Bonne nuit, bonne nuit. Que le ciel m'inspire l'habitude de ne pas apprendre le mal par le mal, et de me corriger au contraire par la vue du mal !"
+   ]
+  },
+  {
+   "stage": "Elles sortent."
+  }
+ ]
+}

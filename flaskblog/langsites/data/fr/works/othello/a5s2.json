@@ -1,0 +1,1162 @@
+{
+ "act": 5,
+ "scene": 2,
+ "setting": "Une chambre à coucher. — Un flambeau allumé.",
+ "blocks": [
+  {
+   "stage": "DESDÉMONA endormie dans son lit. Entre OTHELLO."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "C'est la cause, c'est la cause, ô mon âme ! ne permettez pas que je la dise devant vous, chastes étoiles ! c'est la cause ! cependant je ne veux pas verser son sang, je ne veux pas percer son sein, ce sein plus blanc que la neige, plus uni que l'albâtre des tombeaux."
+   ]
+  },
+  {
+   "stage": "Il pose à terre son épée."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Pourtant il faut qu'elle meure, autrement elle trahira encore d'autres hommes. Éteignons ce flambeau et ensuite éteignons le flambeau de sa vie. — Si je t'éteins, toi, serviteur enflammé, je puis ressusciter ta flamme, si je venais à me repentir. — Mais que j'éteigne une fois ta flamme, toi le plus merveilleux ouvrage de la souveraine nature, je ne sais où se retrouverait le feu de Prométhée qui pourrait rallumer ta lumière. — Quand j'ai cueilli la rose, je ne puis plus la faire refleurir ; il faut qu'elle se fane. — Je veux sentir encore la rose sur sa tige."
+   ]
+  },
+  {
+   "stage": "Il l'embrasse."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ô haleine embaumée qui persuaderait presque à la justice de briser son glaive ! — Encore un baiser ; encore un ! sois telle que tu es là quand tu seras morte, et je veux te tuer et je t'aimerai après. — Encore un, voici le dernier. — Jamais baiser si doux ne fut si fatal. — Il faut que je pleure ; mais ce sont de cruelles larmes ! — C'est le courroux du ciel, il frappe ce qu'il aime. — Elle s'éveille."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Qui est là ? Othello ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, Desdémona."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Voulez-vous vous mettre au lit, seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Avez-vous fait votre prière ce soir, Desdémona ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oui, mon seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Si vous vous souvenez dans votre âme de quelque crime pour lequel vous ne soyez pas encore assurée de la grâce du ciel, implorez-la sur-le-champ."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! mon seigneur, que voulez-vous dire ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Allons, faites ce que je dis, et soyez prompte ; je vais me promener en attendant ; — je ne voudrais pas tuer votre âme avant qu'elle se fût préparée ; — non, le ciel m'en préserve ! je ne voudrais pas tuer ton âme."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Vous parlez de tuer ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, j'en parle."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que le ciel ait donc pitié de moi !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Amen, de tout mon cœur."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Si vous parlez ainsi, j'espère que vous ne me tuerez pas."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Hum !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Et cependant je vous crains ; car vous êtes fatal quand vos yeux roulent ainsi. Pourquoi je craindrais, je n'en sais rien, car je ne me connais pas de crime ; et pourtant je sens que je crains."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Pense à tes péchés."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "C'est l'amour que je vous porte."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, c'est pour cela que tu meurs."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "C'est une mort bien contre nature, que d'être tuée pour aimer. Hélas ! pourquoi mordez-vous ainsi votre lèvre inférieure ? Quelque violente passion ébranle tout votre corps : ce sont des présages sinistres ; cependant j'espère que ce n'est pas moi qu'ils menacent."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Paix, tiens-toi tranquille."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je le fais. Qu'est-ce ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ce mouchoir que j'aimais tant et que je t'avais donné, tu l'as donné à Cassio."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, sur ma vie et mon âme : envoyez-le chercher, et demandez-lui."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ma chère âme, prends garde, prends garde au parjure ; tu es sur ton lit de mort."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mais non pas pour y mourir encore."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Si, tout à l'heure : ainsi, confesse sincèrement ton crime : en vain nierais-tu chaque article avec serment, tu n'écarterais point, tu n'étoufferais point la terrible pensée qui me fait gémir. Tu vas mourir."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Dieu du ciel, ayez pitié de moi !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je dis amen."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Et vous aussi, ayez pitié de moi ! — Je ne vous ai jamais offensé de ma vie : jamais je n'aimai Cassio que de cette bienveillance générale dont le ciel me permettait de l'aimer. Je ne lui donnai jamais aucun gage."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Par le ciel, j'ai vu mon mouchoir dans ses mains : ô femme parjure ! tu changes mon cœur en pierre, et tu m'obligeras à appeler ce que je vais faire un meurtre, quand je croyais n'accomplir qu'un sacrifice. J'ai vu le mouchoir."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Il l'a donc trouvé ; je ne le lui ai jamais donné : faites-le venir ici, qu'il déclare la vérité."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Il l'a déclarée."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quoi, mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Qu'il t'avait… possédée."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quoi ! illégitimement ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Il ne le dira pas."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Non, sa bouche est fermée ; l'honnête Jago y a mis ordre."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ma crainte m'explique tout. — Quoi ! il est mort ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quand tous les cheveux de sa tête auraient été autant de vies, ma terrible vengeance avait de quoi les détruire toutes."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! il est trahi, et moi perdue !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi ! prostituée, tu le pleures sous mes yeux !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! bannissez-moi, seigneur ; mais ne me tuez pas."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "À bas, infâme !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Tuez-moi demain, laissez-moi vivre cette nuit."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ah ! si vous résistez…"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Seulement une demi-heure."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Le parti pris, point de délai."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mais seulement pendant que je dis une prière !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Il est trop tard."
+   ]
+  },
+  {
+   "stage": "Il l'étouffe."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "[Du dehors] Mon seigneur, mon seigneur ! de grâce, mon seigneur, mon seigneur !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quel est ce bruit ?… Elle n'est pas morte, pas encore tout à fait morte… Moi qui suis cruel, je suis cependant miséricordieux… Je ne veux pas te laisser languir dans ta souffrance… Non, non."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "[En dehors] Mon seigneur, mon seigneur !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Qui est là ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oh ! mon bon seigneur ! je voudrais vous dire un seul mot."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, c'est Émilia… Tout à l'heure… Elle est morte… Elle vient sans doute me parler de la mort de Cassio ; le bruit a été grand… Ah ! elle ne remue plus. Immobile comme la tombe… Entrera-t-elle ? Ferai-je bien ?… Je crois qu'elle remue encore… Non… Qui est-ce qui vaut le mieux ?… Si elle entre, elle voudra sûrement parler à ma femme… ma femme ! ma femme ! Quelle femme ?… Je n'ai plus de femme !… Ô pensée insupportable ! Ô heure accablante !… Il me semble qu'il devrait y avoir à présent une éclipse totale de lune et de soleil, et que le globe épouvanté devrait s'entr'ouvrir dans un tel bouleversement."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "[Toujours en dehors] Je vous conjure, que je puisse vous parler, mon bon seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je t'avais oubliée ; ah ! entre, Émilia… Doucement… Tout à l'heure… Tirons ces rideaux. Où es-tu ?"
+   ]
+  },
+  {
+   "stage": "Il ouvre la porte."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Que me veux-tu maintenant ?"
+   ]
+  },
+  {
+   "stage": "Entre Émilia."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oh ! mon digne seigneur ! un meurtre affreux vient d'être commis là-bas."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi ! tout à l'heure ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "À l'heure même, mon seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "C'est l'influence de la lune elle-même ; elle s'approche de la terre plus que de coutume et rend les hommes fous."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Cassio, mon seigneur, a tué un jeune Vénitien nommé Roderigo."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Roderigo tué ! — Et Cassio tué ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Non, Cassio n'est pas tué."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cassio n'est pas tué ? Le meurtre n'est plus d'accord, et la douce vengeance devient dure."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! injustement, injustement massacrée !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! quel est ce cri ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi ! quel cri ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! bon Dieu ! c'était la voix de ma maîtresse. Du secours ! du secours ! oh ! parlez-moi, madame, douce Desdémona ! Ô ma chère maîtresse, parlez."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je meurs innocente."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oh ! qui a fait cela ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Personne, moi-même. — Adieu. Recommande-moi à mon cher seigneur. Oh ! adieu !"
+   ]
+  },
+  {
+   "stage": "Elle expire."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi ! comment a-t-elle pu être assassinée ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! qui le sait ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Vous l'avez entendue le dire elle-même ; ce n'est pas moi."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Elle l'a dit ; je ne puis rapporter que la vérité."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Eh bien ! elle est partie, comme une menteuse, pour les flammes de l'enfer. C'est moi qui l'ai tuée."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oh ! elle n'en est que plus un ange et vous un plus noir démon."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Elle tournait au vice ; c'était une prostituée."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Tu la calomnies ; tu es un démon."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Elle était perfide, comme l'onde."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Tu es effréné comme le feu d'oser dire qu'elle était perfide ! Oh ! elle était d'une candeur céleste."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cassio l'avait déshonorée : demande à ton mari. Oh ! je serais damné dans le gouffre le plus profond de l'enfer, si je m'étais porté, sans de justes motifs, à cette dernière extrémité. Ton mari savait tout."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mon mari ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ton mari."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Qu'elle était infidèle au mariage ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, avec Cassio. Ah ! si elle avait été fidèle, le ciel eût-il créé pour moi un autre univers d'une seule et parfaite chrysolithe, je ne l'aurais pas changée pour cet univers."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mon mari ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, c'est lui qui me l'a dit le premier. C'est un homme d'honneur ; il abhorre l'opprobre qui s'attache aux actions infâmes."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mon mari !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "À quoi bon ces répétitions, femme ? Ton mari, te dis-je."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ô ma maîtresse ! la scélératesse s'est cruellement moquée de l'amour. Mon mari dire qu'elle était infidèle !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Lui, femme ; je dis ton mari, comprends-tu ce mot ? Mon ami, ton mari, l'honnête, l'honnête Jago."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "S'il dit cela, puisse son cœur pervers pourrir d'un demi-grain par jour ! Il ment à sa conscience. Elle était trop éprise de son indigne choix."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ah !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Faites du pis que vous pourrez. Cette action que vous avez faite n'est pas plus digne du ciel que vous n'étiez digne d'elle."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Tais-toi, tu feras bien."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Va, tu n'as pas pour me faire du mal la moitié de la force que j'ai pour l'endurer. Ô dupe ! ô insensé ! stupide comme la fange ! Tu as commis là une action !… — Je ne m'inquiète pas de ton épée. Je te ferai connaître, dussé-je perdre vingt vies !… Du secours ! du secours ! holà ! du secours !… Le More a tué ma maîtresse ! Au meurtre ! au meurtre !"
+   ]
+  },
+  {
+   "stage": "Entrent Montano, Gratiano et Jago."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Quoi donc ? que s'est-il passé, général ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oh ! vous voilà donc, Jago ! Il faut que votre conduite ait été belle, pour que les meurtriers vous chargent de leurs assassinats."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "De quoi s'agit-il ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "[À Jago] Démens ce misérable, si tu es un homme. Il dit que tu as dit que sa femme était infidèle : je sais que tu ne l'as pas dit, car tu n'es pas assez scélérat. Parle, car mon cœur est plein."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je lui ai dit ce que je pensais, et ne lui ai rien dit qu'il n'ait lui-même trouvé juste et vrai."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mais lui avez-vous jamais dit qu'elle était infidèle ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je l'ai dit."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Vous avez dit un mensonge, un odieux, un infernal mensonge, sur mon âme, un mensonge, un mensonge atroce. Elle infidèle avec Cassio ! Avez-vous dit avec Cassio ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Avec Cassio, femme ; — allez, réprimez votre langue."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je ne veux pas réprimer ma langue ! Je suis tenue de parler ; ma maîtresse est là assassinée dans son lit."
+   ]
+  },
+  {
+   "speaker": "TOUS",
+   "lines": [
+    "Oh ! le ciel nous en préserve !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Et ce sont vos rapports qui ont amené le meurtre."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Allons, n'ayez pas l'air égaré, messieurs ; c'est la vérité."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "C'est une étrange vérité !"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ô action monstrueuse !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Scélératesse ! scélératesse ! scélératesse ! — J'y songe, j'y songe. — Je démêle tout. — Ô scélératesse ! J'en ai eu la pensée alors… Je me tuerai de douleur. — Ô scélératesse ! scélératesse !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quoi ! êtes-vous folle ? Je vous ordonne de vous rendre au logis."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Dignes seigneurs, que j'aie la liberté de parler. Il convient que je lui obéisse, mais non pas en ce moment. — Peut-être, Jago, ne rentrerai-je jamais au logis."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[Se précipitant sur le lit] Oh ! oh ! oh !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oui, couche-toi et rugis ; car tu as tué la plus douce, la plus innocente femme qui jamais ait levé les yeux vers le ciel."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh ! elle était coupable. [À Gratiano] Je vous reconnaissais à peine, mon oncle. — Voilà votre nièce ; elle est morte : oui, ces mains viennent en effet d'arrêter le souffle de sa vie. Je sais que cette action paraît horrible et hideuse."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Pauvre Desdémona ! je suis bien aise que ton père soit mort. Ton mariage lui a été mortel et le chagrin seul a tranché le fil usé de ses jours. S'il vivait encore, cette vue le plongerait dans l'égarement du désespoir : oui, il maudirait son ange tutélaire, et tomberait dans la réprobation du ciel."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cela est lamentable ; mais Jago sait qu'elle s'est abandonnée mille fois à Cassio ; Cassio l'a avoué et elle a récompensé ses transports d'amour avec le premier signe, le premier gage d'amour que je lui eusse donné ; je l'ai vu dans les mains de Cassio ; c'était un mouchoir, un ancien présent que ma mère avait reçu de mon père."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ô ciel ! Ô puissances célestes !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allons, taisez-vous."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "La vérité veut sortir, elle veut sortir. — Que je me taise ! monsieur, non, non, je parlerai, libre comme l'air. Quand le ciel, les hommes, les démons, quand tous devraient crier ensemble honte sur moi, je parlerai."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Prenez garde… Allez-vous-en chez vous."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je ne veux pas."
+   ]
+  },
+  {
+   "stage": "Jago essaye de frapper sa femme de son épée."
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Fi ! tirer votre épée contre une femme !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ô toi, More stupide ! ce mouchoir dont tu parles, je le trouvai par hasard et le donnai à mon mari ; car souvent, par des instances plus sérieuses que ne méritait en effet cette bagatelle, il m'avait sollicitée de m'en emparer."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Infâme coquine !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Elle l'a donné à Cassio ! non, hélas ! c'est moi qui l'ai trouvé, et je l'ai donné à mon mari."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Malheureuse, tu mens."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Par le ciel ! je ne mens point, je ne mens point, seigneurs. — Ô meurtrier imbécile ! qu'avait à faire un pareil fou d'une si bonne femme ?"
+   ]
+  },
+  {
+   "stage": "Jago blesse Émilia et s'enfuit."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "N'y a-t-il de foudres dans le ciel que celles qui servent au tonnerre ?"
+   ]
+  },
+  {
+   "stage": "Il tombe à la renverse."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ô scélérat inouï !"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Sa femme tombe ; sûrement il a tué sa femme."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Oui, oui, oh ! couchez-moi à côté de ma maîtresse."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Il s'est enfui, mais sa femme est frappée à mort !"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "C'est un scélérat, bien évidemment. Prenez cette épée que je viens d'arracher au More. Gardez la porte au dehors : ne le laissez pas sortir, tuez-le plutôt ; je cours après ce monstre, car c'est un misérable damné."
+   ]
+  },
+  {
+   "stage": "Sortent Montano et Gratiano."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je ne suis même plus brave ! le premier petit gringalet m'enlève mon épée. Mais pourquoi l'honneur survivrait-il à la vertu ? Que tout périsse à la fois."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Que présageait ta chanson, ô ma maîtresse ! écoute, peux-tu m'entendre encore ! je veux faire comme le cygne et mourir en chantant : Le saule, le saule, le saule ! — More, elle était chaste, elle t'aimait, cruel More ! Que mon âme entre en paradis, comme il est vrai que je dis la vérité ; en disant ce que je pense, je meurs, je meurs."
+   ]
+  },
+  {
+   "stage": "Elle expire."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "J'ai dans cette chambre une autre épée ; c'est une épée d'Espagne, de la trempe de l'Èbre. — Ah ! la voici. — Mon oncle, il faut que je sorte."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "[En dehors] Si tu le tentes, il t'en coûtera cher : tu n'as point d'armes, il faut que tu te soumettes de force."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Regarde-moi donc, et me parle ; ou, désarmé comme je suis, je vais fondre sur toi."
+   ]
+  },
+  {
+   "stage": "Rentre Gratiano."
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Que veux-tu ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Vois ! j'ai une épée. Jamais arme plus sûre ne reposa sur la cuisse d'un soldat. J'ai vu le temps où avec ce faible bras et cette bonne épée je me suis fait jour à travers des obstacles vingt fois plus puissants que celui que tu m'opposes. Mais, ô vaine bravade ! qui peut surmonter sa destinée ? Il n'en est plus de même. Ne crains point quoique tu me voies armé : je suis au terme du voyage : me voilà au but, voilà l'écueil où finit ma dernière course. Tu recules troublé ? Va, c'est une crainte perdue. Avance seulement un roseau contre le sein d'Othello et il va fuir. Où irait Othello maintenant ?…"
+   ]
+  },
+  {
+   "stage": "Il se tourne vers Desdémona."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Voyons, quelle mine as-tu maintenant ? — Malheureuse enfant, née sous une étoile fatale ! pâle comme ta chemise ! Quand nous nous rencontrerons au jour du jugement, ton regard précipitera mon âme des cieux, et soudain les démons s'en saisiront. — Froide, froide, ma fille ! comme ta vertu. — Ô maudit ! maudit scélérat ! — Prenez vos fouets, démons ! frappez ! éloignez-moi de la contemplation de cet objet céleste ! lancez-moi dans les tourbillons de l'orage, rôtissez-moi dans le soufre, baignez-moi dans les abîmes où roulent des torrents de feu. — O Desdémona ! Desdémona ! Morte ! morte ! oh ! oh !"
+   ]
+  },
+  {
+   "stage": "Entrent Lodovico, Cassio qu'on apporte blessé, Montano, Jago prisonnier, et des officiers."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Où est ce forcené et malheureux homme ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Voici celui qui fut Othello. Me voici."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Où est cette vipère ? Faites avancer ce scélérat."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je regarde ses pieds. — Mais c'est une fable. Si tu es un démon, je ne puis te tuer."
+   ]
+  },
+  {
+   "stage": "Il blesse Jago."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Arrachez-lui son épée."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mon sang coule, seigneur, mais je ne suis pas mort."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je n'en suis pas fâché non plus : je désire que tu vives ; car, à mon sens, c'est un bonheur de mourir."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ô toi, Othello, jadis si bon et maintenant tombé dans les piéges d'un esclave maudit, que te dira-t-on ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Tout, tout. Dites, si vous voulez, que je suis un honorable assassin, car je n'ai rien fait par haine, mais tout par honneur."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ce misérable vient d'avouer une partie de ses perfidies. Est-il vrai que vous ayez conspiré avec lui la mort de Cassio ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Cher général, je ne vous en ai jamais donné sujet."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je le crois, et je vous demande pardon. — Voulez-vous, je vous prie, demander à ce demi-démon pourquoi il m'a ainsi enveloppé corps et âme dans ses piéges ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ne me demandez rien : vous savez ce que vous savez ; à partir de ce moment je ne dirai plus un mot."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Quoi ! pas même pour prier ?"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Les tortures te desserreront les lèvres."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Bien, vous ferez bien."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Je présume, Othello, que vous comprendrez ce qui est arrivé ; je crois que vous ne le savez pas encore. Voici une lettre trouvée dans la poche de Roderigo, et en voici une autre. L'une annonce que Roderigo se chargeait de l'assassinat de Cassio."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Traître !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Complot barbare ! Action de païen !"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "La seconde est une lettre de reproches, trouvée aussi dans la poche de Roderigo. Il paraît qu'il avait dessein de l'envoyer à cet infernal scélérat, mais que Jago survint dans l'intervalle et le satisfit."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ô le pernicieux scélérat ! — Cassio, comment étiez-vous venu en possession de ce mouchoir qui appartenait à ma femme ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je le trouvai dans ma chambre ; et il vient d'avouer lui-même tout à l'heure qu'il l'y avait laissé exprès pour un projet qui a réussi au gré de ses désirs."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ô insensé ! insensé ! insensé !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il y a encore, dans la lettre de Roderigo, des reproches à Jago de l'avoir excité à m'insulter pendant que j'étais de garde, ce qui a causé ma disgrâce ; et lui-même, qui avait longtemps paru mort, il a parlé tout à l'heure : « Jago l'avait aposté, et Jago l'a poignardé. »"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "[À Othello] Il vous faut quitter ce lieu et nous suivre ; votre pouvoir et votre emploi vous sont ôtés, et Cassio commande en Chypre. Quant à cet esclave, si par quelque torture raffinée on peut le tourmenter et le laisser vivre longtemps, elle sera son partage. Vous [À Othello], vous resterez prisonnier jusqu'à ce que le genre de votre crime soit connu du sénat de Venise. Allons, qu'on l'emmène."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Doucement : encore un mot ou deux avant que vous partiez. J'ai rendu à l'État quelques services ; on le sait, n'en parlons plus. Je vous en prie, dans vos lettres, quand vous rendrez compte de ces faits déplorables, parlez de moi comme je suis, sans rien atténuer, sans rien aggraver par malignité. Alors vous parlerez d'un homme qui a trop aimé, mais qui ne sut pas aimer sagement ; d'un homme qui ne devint pas aisément jaloux, mais qui, une fois excité, fut poussé jusqu'aux derniers excès ; d'un homme dont la main, comme celle du Juif pervers, a détruit une perle plus précieuse que toute sa race, d'un homme dont les yeux vaincus, quoique peu accoutumés à fondre en eau, répandent des larmes aussi abondamment que les arbres d'Arabie répandent leurs parfums. — Parlez de moi ainsi — et dites encore qu'un jour, dans Alep, un Turc insolent, portant le turban, frappait un Vénitien et insultait l'État, je saisis à la gorge ce chien circoncis, et le frappai ainsi."
+   ]
+  },
+  {
+   "stage": "Il se perce de son épée."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Ô sanglante catastrophe !"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Tout ce que nous avons dit ne peut plus s'accomplir."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[S'approchant du lit en chancelant] Je t'ai donné un baiser avant de te tuer. — En me tuant, je ne puis m'empêcher d'aller mourir sur tes lèvres."
+   ]
+  },
+  {
+   "stage": "Il meurt en embrassant Desdémona."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Voilà ce que je craignais. — Mais je croyais qu'il n'avait point d'arme, car il avait le cœur grand."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "[À Jago] Chien de Sparte, plus impitoyable que la douleur, la faim ou la mer, contemple le tragique fardeau dont ce lit est chargé. Voilà ton ouvrage. Ce spectacle empoisonne la vue. — Qu'on le cache. — Gratiano, gardez la maison et prenez possession des biens du More ; ils vous reviennent en héritage. [À Cassio] C'est à vous, seigneur gouverneur, qu'appartient le châtiment de cet infernal traître : choisissez le temps, le lieu, les tortures : oh ! redoublez les tortures. Moi je m'embarque à l'instant, et je vais d'un cœur désolé raconter au sénat cette désolante aventure."
+   ]
+  }
+ ]
+}

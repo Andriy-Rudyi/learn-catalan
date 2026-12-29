@@ -1,0 +1,538 @@
+{
+ "act": 5,
+ "scene": 1,
+ "setting": "Une rue.",
+ "blocks": [
+  {
+   "stage": "Entrent JAGO et RODERIGO."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Là, mets-toi derrière cette borne. — Dans l'instant il va venir. Tiens ta bonne épée nue, et plonge-la dans son sein : ferme, ferme, ne crains rien ; je serai à côté de toi. Ceci nous sauve ou nous perd : songes-y et affermis-toi dans ta résolution."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Tiens-toi près de moi : je peux manquer mon coup."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ici, sous ta main. — Sois ferme et tire ton épée."
+   ]
+  },
+  {
+   "stage": "Il se retire à peu de distance."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je ne me sens pas très porté à cette action. Cependant il m'a donné des motifs déterminants. — Après tout, ce n'est qu'un homme mort. — Allons, mon épée, sors du fourreau. — Il mourra."
+   ]
+  },
+  {
+   "stage": "Il va à son poste."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "J'ai frotté ce jeune bouton presque jusqu'à le rendre sensible, et le voilà qui s'irrite. Maintenant qu'il tue Cassio, que Cassio le tue, ou qu'ils se tuent tous deux, quoi qu'il arrive, j'y trouve mon profit. — Si Roderigo vit, il me somme de lui restituer l'or et tous les bijoux que je lui ai escamotés sous le nom de présents pour Desdémona. Il ne faut pas que cela soit. Si Cassio survit, il y a dans sa vie un éclat de tous les jours qui me rend hideux. — D'ailleurs le More peut me dévoiler à lui : je vois là un grand péril pour moi. — Non, il faut qu'il meure. — Mais chut ! je l'entends qui vient."
+   ]
+  },
+  {
+   "stage": "Entre Cassio."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je reconnais sa démarche. C'est lui."
+   ]
+  },
+  {
+   "stage": "Il s'élance et fond sur Cassio."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Misérable, tu meurs."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ce coup en effet m'eût été fatal, si mon armure n'était meilleure que tu ne croyais. Je veux éprouver la tienne."
+   ]
+  },
+  {
+   "stage": "Il tire son épée et blesse Roderigo."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Oh ! je suis mort."
+   ]
+  },
+  {
+   "stage": "Jago s'élance de sa place, frappe Cassio par derrière à la jambe, et s'en va."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je suis estropié pour toujours. Oh ! du secours ! au meurtre ! au meurtre !"
+   ]
+  },
+  {
+   "stage": "Il tombe."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[Dans l'éloignement] La voix de Cassio ! — Jago tient sa parole."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Ô misérable que je suis !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, c'est cela même."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Oh ! du secours ! un chirurgien ! de la lumière !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "C'est lui. — Ô brave Jago, homme juste et honnête qui ressens si généreusement l'injure de ton ami, tu m'enseignes mon devoir. — Femme, votre amant est couché mort et votre destin arrive à grands pas. — Prostituée, j'arrive. Hors de mon cœur et ces charmes et tes yeux, tout est effacé. Ton lit, ce lit souillé par l'impudicité, va être taché du sang de l'impudique."
+   ]
+  },
+  {
+   "stage": "Il s'éloigne."
+  },
+  {
+   "stage": "Entrent Lodovico et Gratiano, à distance."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Oh ! comment ! point de garde, pas un seul passant ? au meurtre ! au meurtre !"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "C'est quelque accident sinistre ; ces cris sont terribles."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Oh ! du secours !"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Écoutez !"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Ô perfide scélérat !"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Deux ou trois gémissements ! la nuit est noire ; ces cris pourraient être feints. — Croyez qu'il n'est pas sûr d'avancer vers ces cris sans plus de monde."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Personne ne vient. Alors je vais mourir en perdant tout mon sang."
+   ]
+  },
+  {
+   "stage": "Entre Jago un flambeau à la main."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Écoutons."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Voici quelqu'un qui vient en chemise, avec un flambeau et des armes."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Qui est là ? Quel est ce bruit ? On crie au meurtre ?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Nous ne savons pas."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "N'avez-vous pas entendu un cri ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ici, ici : au nom du ciel, secourez-moi !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Qu'est-il arrivé ?"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "C'est l'enseigne d'Othello, à ce qu'il me semble."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Lui-même en effet, un brave soldat."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Qui êtes-vous, vous qui criez si piteusement ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Jago ! — Oh ! je suis perdu, assassiné par des traîtres. Donne-moi quelque secours."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Accourant] Hélas ! vous, lieutenant ? Quels sont les misérables qui ont fait ceci ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il y en a un, je crois, à quelques pas, et qui est hors d'état de s'enfuir."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ô lâches assassins ! [À Lodovico et Gratiano] Qui êtes-vous là ? approchez, et venez à notre aide."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Oh ! secourez-moi."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est l'un d'entre eux."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Exécrable meurtrier ! Ô scélérat !"
+   ]
+  },
+  {
+   "stage": "Il perce Roderigo."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Ô infernal Jago ! Chien inhumain ! oh ! oh ! oh !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Élevant la voix] Égorger les gens dans l'obscurité ! où sont ces bandits sanguinaires ? Quel silence dans cette ville ! Au meurtre ! au meurtre ! — [Se tournant vers Lodovico] Qui pouvez-vous être ? Êtes-vous des bons ou des méchants ?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Comme nous agirons, jugez-nous."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Seigneur Lodovico ?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Lui-même."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je vous demande pardon, seigneur. — Voici Cassio blessé par des bandits."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Cassio ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À Cassio] Comment cela va-t-il, frère ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ma jambe est en deux."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Le ciel nous en préserve ! — Messieurs, de la lumière, je vais bander sa plaie avec ma chemise."
+   ]
+  },
+  {
+   "stage": "Entre Bianca."
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Quoi ? qu'est-il donc arrivé ? Qui est-ce qui criait ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Qui est-ce qui criait ?"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Ô mon doux Cassio ! mon cher Cassio ! O Cassio, Cassio, Cassio !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ô impudente coquine ! — Cassio, pourriez-vous soupçonner quels sont ceux qui vous ont ainsi mutilé ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Non."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Je suis désolé de vous trouver en cet état. J'ai été vous chercher chez vous."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Prêtez-moi une jarretière. Bon. — Oh ! si nous avions une chaise pour l'emporter doucement d'ici !"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Hélas ! il s'évanouit. O Cassio, Cassio, Cassio !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Nobles seigneurs, vous tous, je soupçonne cette malheureuse d'être de compagnie dans cet attentat. Un peu de patience, cher Cassio. — Venez, venez ; prêtez-moi une lumière."
+   ]
+  },
+  {
+   "stage": "Il va à Roderigo."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Voyons, connaissons-nous ce visage, ou non ? — Comment, mon ami, mon cher compatriote, Roderigo ! — Non… — Oui, c'est lui-même, ô ciel ! c'est Roderigo."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Quoi ! Roderigo de Venise ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Lui-même : le connaissiez-vous ?"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Si je le connaissais ? oui."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Le seigneur Gratiano ! J'implore votre pardon. Ces sanglants accidents doivent excuser la négligence de mes manières envers vous."
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "Je suis bien aise de vous voir."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! Cassio, comment vous trouvez-vous ? oh ! une chaise, une chaise !"
+   ]
+  },
+  {
+   "speaker": "GRATIANO",
+   "lines": [
+    "[Avec étonnement] Roderigo !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "C'est lui, c'est lui. — Ah ! bonne nouvelle ! voilà la chaise. — Que quelque bonne âme l'emporte soigneusement. Je cours chercher le chirurgien du général. [À Bianca] Pour vous, madame, ne prenez pas tant de peines. Celui qui est étendu là, Cassio, était mon intime ami. [À Cassio] Quelle querelle y avait-il donc entre vous deux ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nulle au monde, et je ne connais pas cet homme."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À Bianca] Pourquoi êtes-vous si pâle ? [Aux porteurs du brancard] Marchez, qu'il ne reste pas plus longtemps à l'air."
+   ]
+  },
+  {
+   "stage": "On emporte Cassio et Roderigo."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous, dignes seigneurs, demeurez. Pourquoi êtes-vous si pâle, madame ? — Remarquez-vous l'égarement de ses yeux ? — Ah ! si vous avez le regard fixe, nous en saurons davantage tout à l'heure. — Regardez-la bien, je vous prie ; observez-la : voyez-vous, messieurs ? quand les langues seraient muettes, le crime parlerait encore."
+   ]
+  },
+  {
+   "stage": "Entre Émilia."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! qu'y a-t-il donc ? qu'y a-t-il, mon mari ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Cassio vient d'être attaqué dans l'obscurité par Roderigo et des drôles qui se sont sauvés. Il est presque assassiné et Roderigo est mort."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! brave homme ! Hélas ! bon Cassio !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Voilà ce qu'on gagne à aller chez des créatures. — Émilia, je t'en prie, va savoir de Cassio où il a soupé ce soir. — [Regardant Bianca] Quoi, vous frémissez à cette question ?"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "C'est chez moi qu'il a soupé, mais je ne frémis point de le dire."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ah ! chez vous ! je vous accuse, suivez-moi."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Fi donc ! fi donc, coquine !"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Je ne suis pas une coquine. Je mène une vie aussi honnête que vous qui m'insultez."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Que moi ? pouah ! fi donc !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Généreux et nobles seigneurs, allons voir panser le pauvre Cassio. — Venez, madame, vous avez d'autres histoires à nous conter. — Émilia, cours à la citadelle, va dire à mon seigneur et à sa femme ce qui vient d'arriver. [Aux autres] Voulez-vous venir, je vous prie ? [À part] Voici la nuit qui fait ma fortune ou qui me perd."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

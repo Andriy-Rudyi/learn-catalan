@@ -1,0 +1,292 @@
+{
+ "act": 1,
+ "scene": 1,
+ "setting": "Venise. — Une rue.",
+ "blocks": [
+  {
+   "stage": "Entrent RODERIGO et JAGO."
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Allons, ne m'en parle jamais ! Je trouve très mauvais que toi, Jago, qui as disposé de ma bourse comme si les cordons en étaient dans tes mains, tu aies eu connaissance de cela."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Au diable ! mais vous ne voulez pas m'entendre. Si jamais j'ai eu le moindre soupçon de cette affaire, haïssez-moi."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Tu m'avais dit que tu le détestais."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Méprisez-moi, si cela n'est pas. Trois grands personnages de la ville, le sollicitant en personne pour qu'il me fît lieutenant, lui ont souvent ôté leur chapeau ; et foi d'homme, je sais ce que je vaux, je ne vaux pas moins qu'un tel emploi : mais lui, qui n'aime que son orgueil et ses idées, il les a payés de phrases pompeuses, horriblement hérissées de termes de guerre, et finalement il a éconduit mes protecteurs : « Je vous le proteste, leur a-t-il dit, j'ai déjà choisi mon officier. » Et qui était-ce ? Vraiment un grand calculateur, un Michel Cassio, un Florentin, un garçon prêt à se damner pour une belle femme, qui n'a jamais manoeuvré un escadron sur le champ de bataille, qui ne connaît pas plus qu'une vieille fille la conduite d'une bataille ; mais savant, le livre en main, dans la théorie que nos sénateurs en toge discuteraient aussi bien que lui. Pur bavardage sans pratique, c'est là tout son talent militaire. Voilà l'homme sur qui est tombé le choix du More ; et moi, que ses yeux ont vu à l'épreuve à Rhodes, en Chypre, et sur d'autres terres chrétiennes et infidèles, je me vois rebuté et payé par ces paroles : « Je sais ce que je vous dois ; prenez patience, je m'acquitterai un jour ! » C'est cet autre qui, dans les bons jours, sera son lieutenant ; et moi (Dieu me bénisse !), je reste l'enseigne de sa moresque seigneurie."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Par le ciel ! j'aurais mieux aimé être son bourreau."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mais à cela nul remède. Tel est le malheur du service. La promotion suit la recommandation et la faveur ; elle ne se règle plus par l'ancienne gradation, lorsque le second était toujours héritier du premier. Maintenant, seigneur, jugez vous-même si j'ai la moindre raison d'aimer le More."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "En ce cas, je ne resterais pas à son service."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Seigneur, rassurez-vous. Je le sers pour me servir moi-même contre lui. Nous ne pouvons tous être maîtres, et tous les maîtres ne peuvent être fidèlement servis. Vous trouverez beaucoup de serviteurs soumis, rampants, qui, passionnés pour leur propre servitude, usent leur vie comme l'âne de leur maître, seulement pour la nourriture de la journée. Quand ils sont vieux on les casse aux gages. Châtiez-moi ces honnêtes esclaves. Il en est d'autres qui, revêtus des formes et des apparences du dévouement, tiennent au fond toujours leur cœur à leur service. Ils ne donnent à leurs seigneurs que des démonstrations de zèle, prospèrent à leurs dépens ; et dès qu'ils ont mis une bonne doublure à leurs habits, ce n'est plus qu'à eux-mêmes qu'ils rendent hommage. Ceux-là ont un peu d'âme, et je professe d'en être ; car, seigneur, aussi vrai que vous êtes Roderigo, si j'étais le More, je ne voudrais pas être Jago. En le servant, je ne sers que moi, et le ciel m'est témoin que je ne le fais ni par amour, ni par dévouement, mais, sous ce masque, pour mon propre intérêt. Quand mon action visible et mes compliments extérieurs témoigneront au vrai la disposition naturelle et le dedans de mon âme, attendez-vous à me voir bientôt porter mon cœur sur la main, pour le donner à becqueter aux corneilles. Non, je ne suis pas ce que je suis."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Quelle bonne fortune pour ce More aux lèvres épaisses, s'il réussit de la sorte dans son dessein !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Appelez son père ; éveillez-le ; faites poursuivre le More, empoisonnez sa joie ; dénoncez-le dans les rues ; excitez les parents de la jeune fille ; au sein du paradis où le More repose, tourmentez-le par des mouches ; et quoiqu'il jouisse du bonheur, mêlez-y de telles inquiétudes que sa joie en soit troublée et décolorée."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Voici la maison de son père ; je vais l'appeler à haute voix."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Appelez avec des accents de crainte et des hurlements de terreur, comme il arrive quand on découvre l'incendie que la négligence et la nuit ont laissé se glisser au sein des cités populeuses."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Holà, holà, Brabantio ! seigneur Brabantio ! holà !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Éveillez-vous : holà, Brabantio ! des voleurs ! des voleurs ! voyez à votre maison, à votre fille, à vos coffres ! au voleur ! au voleur !"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "[À la fenêtre] Et quelle est donc la cause de ces effrayantes clameurs ? Qu'y a-t-il ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Seigneur, tout votre monde est-il chez vous ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vos portes sont-elles bien fermées ?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Comment, pourquoi me demandez-vous cela ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Par Dieu, seigneur, vous êtes volé : pour votre honneur passez votre robe : votre cœur est frappé ; vous avez perdu la moitié de votre âme : en ce moment, à l'heure même, un vieux bélier noir ravit votre brebis blanche. Levez-vous, hâtez-vous, réveillez au son de la cloche les citoyens qui ronflent ; ou le diable va cette nuit faire de vous un grand-père. Debout, vous dis-je."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Quoi donc, avez-vous perdu l'esprit ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Vénérable seigneur, reconnaissez-vous ma voix ?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Moi, non. Qui êtes-vous ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je m'appelle Roderigo."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Tu n'en es que plus mal venu. Déjà je t'ai défendu de rôder autour de ma porte. Je t'ai franchement déclaré que ma fille n'est pas pour toi : et aujourd'hui dans ta folie, encore plein de ton souper, et échauffé de boissons enivrantes, tu viens me braver méchamment et troubler mon sommeil !"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Seigneur, seigneur, seigneur…"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Mais tu peux être bien sûr que j'ai assez de pouvoir pour te faire repentir de ceci."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Modérez-vous, seigneur."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Que me parles-tu de vol ? C'est ici Venise : ma maison n'est pas une grange isolée."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Puissant Brabantio, c'est avec une âme droite et pure que je viens à vous…"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Parbleu, seigneur, vous êtes un de ces hommes qui ne veulent pas servir Dieu quand c'est Satan qui le leur commande. Parce que nous venons vous rendre service, vous nous prenez pour des bandits. Vous voulez donc voir votre fille associée à un cheval de Barbarie ? Vous voulez donc que vos petits-enfants hennissent après vous ? vous voulez avoir des coursiers pour cousins et des haquenées pour parents ?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Quel impudent misérable es-tu ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je suis un homme, seigneur, qui viens vous dire qu'à l'heure où je vous parle, dans les bras l'un de l'autre, votre-fille et le More ne font qu'un."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Tu es un coquin."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous êtes un sénateur !"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Tu me répondras de ton insolence. Je te connais, Roderigo."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Seigneur, je consens à répondre de tout. Mais de grâce écoutez-nous ; si (comme je crois le voir en partie) c'est selon votre bon plaisir et de votre aveu que votre belle fille, à cette heure sombre et bizarre de la nuit, sort sans meilleure ni pire escorte qu'un coquin aux gages du public, un gondolier, et va se livrer aux grossiers embrassements d'un More débauché ; si cela vous est connu, et que vous l'avez permis, alors nous vous avons fait un grand et insolent outrage ; mais si vous ignorez tout cela, mon caractère me garantit que vous nous repoussez à tort. Ne croyez pas que, dépourvu de tout sentiment des convenances, je voulusse plaisanter et me jouer ainsi de Votre Excellence. Votre fille, je le répète, si vous ne lui en avez pas donné la permission, a commis une étrange faute en attachant ses affections, sa beauté, son esprit, sa fortune, au sort d'un vagabond, étranger ici et partout. Éclaircissez-vous sans délai. Si elle est dans sa chambre ou dans votre maison, déchaînez contre moi la justice de l'État, pour vous avoir ainsi abusé."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Battez le briquet ! Vite ! donnez-moi un flambeau ! Appelez tous mes gens ! Cette aventure ressemble assez à mon songe : la crainte de sa vérité oppresse déjà mon cœur. De la lumière ! de la lumière !"
+   ]
+  },
+  {
+   "stage": "Brabantio se retire de la fenêtre."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À Roderigo] Adieu, il faut que je vous quitte. Il n'est ni convenable, ni sain pour ma place, qu'on me produise comme témoin contre le More, ce qui arrivera si je reste. Je sais ce qui en est ; quoique ceci lui puisse causer quelque échec, le sénat ne peut avec sûreté le renvoyer. Il s'est engagé avec tant de succès dans la guerre de Chypre maintenant en train, que, pour leur salut, les sénateurs n'ont pas un autre homme de sa force pour conduire leurs affaires. Aussi, quoique je le haïsse comme je hais les peines de l'enfer, la nécessité du moment me contraint à arborer l'étendard du zèle, et à en donner des signes ; des signes, sur mon âme, rien de plus. Pour être sûr de le trouver, dirigez vers le Sagittaire la recherche du vieillard ; j'y serai avec le More. Adieu."
+   ]
+  },
+  {
+   "stage": "Jago sort."
+  },
+  {
+   "stage": "Entrent dans la rue Brabantio et des domestiques avec des torches."
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Mon malheur n'est que trop vrai ! Elle est partie ; et ce qui me reste d'une vie déshonorée ne sera plus qu'amertume. Roderigo, où l'as-tu vue ? — Ô malheureuse fille !… Avec le More, dis-tu ? — Qui voudrait être père ? — Comment as-tu su que c'était elle ? — Oh ! tu m'as trompé au delà de toute idée. — Et que vous a-t-elle dit ? — Allumez encore des flambeaux. Éveillez tous mes parents. — Sont-ils mariés, croyez-vous ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "En vérité, je crois qu'ils le sont."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Ô ciel ! — Comment est-elle sortie ? — Ô trahison de mon sang ! — Pères, ne vous fiez plus au cœur de vos filles d'après la conduite que vous leur voyez tenir. — Mais n'est-il pas des charmes par lesquels on peut corrompre la virginité et les penchants de la jeunesse ? Roderigo, n'avez-vous rien lu sur de pareilles choses ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Oui, en vérité, seigneur, je l'ai lu."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Appelez mon frère. — Oh ! que je voudrais vous l'avoir donnée ! — Que les uns prennent un chemin, et les autres un autre. — Savez-vous où nous pourrons la surprendre avec le More ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "J'espère pouvoir le découvrir, si vous voulez emmener une bonne escorte et venir avec moi."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Ah ! je vous prie, conduisez-nous. À chaque maison je veux appeler : je puis demander du monde presque partout : Prenez vos armes, courons : rassemblez quelques officiers chargés du service de nuit. Allons ! marchons. — Honnête Roderigo, je vous récompenserai de votre peine."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

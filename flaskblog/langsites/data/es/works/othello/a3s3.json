@@ -1,0 +1,1039 @@
+{
+ "act": 3,
+ "scene": 3,
+ "setting": "Jardín del castillo.",
+ "blocks": [
+  {
+   "stage": "DESDÉMONA, EMILIA y CASIO."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Pierde el temor, amigo mío. Te prestaré toda la ayuda y favor que pueda."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Señora, os suplico que lo hagáis, porque mi marido lo toma como asunto propio."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Es muy honrado. Espero veros pronto amigos a Otelo y a ti, buen Casio."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Generosa señora, sucédame lo que quiera, Miguel Casio será siempre esclavo vuestro."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "En mucho aprecio tu amistad. Sé que hace tiempo la tienes con mi marido, y que solo se alejará de ti el breve tiempo que la prudencia lo exija."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Pero esa prudencia puede durar tanto, o acrecentarse con tan perverso alimento, o atender a tan falsas apariencias, que estando ausente yo, y sucediéndome otro en el destino, olvide el general mis servicios."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No tengas ese recelo. A Emilia pongo por testigo de que no he de desistir hasta que te restituyan el empleo. Yo cumplo siempre lo que prometo y juro. No dejaré descansar a mi marido, de día y de noche he de seguirle y abrumarle con ruegos y súplicas en tu favor. Ni en la mesa ni en el lecho cesaré de importunarle. Buen abogado vas a tener. Antes moriré que abandonar la pretensión de Casio."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Señora, el amo viene."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Adiós, señora."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quédate, y oye lo que voy a decirle."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "No puedo oírte ahora ni estoy de buen temple para hablar en causa propia."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Como queráis."
+   ]
+  },
+  {
+   "stage": "Se va Casio. — Salen Otelo y Yago."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No me parece bien esto."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué dices entre dientes?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Nada… No lo sé, señor."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿No era Casio el que hablaba con mi mujer?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Casio? No, señor. ¿Por qué había de huir él tan pronto, apenas os vio llegar?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pues me pareció que era Casio."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Tú de vuelta, amor mío? Ahora estaba hablando con un pobre pretendiente, que se queja de tus enojos."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Quién?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Tu teniente Casio. Y si en algo estimas mi amor y mis caricias, óyeme benévolo. O yo no entiendo nada de fisonomías, o Casio ha pecado más que por malicia, por ignorancia. Perdónale."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Era el que se fue de aquí ahora mismo?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Sí, tan triste y abatido, que me dejó parte de su tristeza. Haz que vuelva contento, esposo mío."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ahora no: otra vez será, esposa mía."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Pronto?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Tus ruegos adelantarán el plazo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Esta noche, a la hora de cenar?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Esta noche no puede ser."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Mañana a la hora de comer?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Mañana no comeré en casa. Tenemos junta militar en el castillo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Entonces mañana por la noche, o el martes por la mañana, por la tarde o por la noche, o el miércoles muy de madrugada. Fíjame un término y que sea corto: tres días a lo más. Ya está arrepentido. Y aunque dicen que las leyes de la guerra son duras, y que a veces exigen el sacrificio de los mejores, su falta es bien leve, y digna solo de alguna reprensión privada. Dime, Otelo: ¿cuándo volverá? Si tú me pidieras algo, no te lo negaría yo ciertamente. Mira que en nada pienso tanto como en esto. ¿No te acuerdas que Casio fue confidente de nuestros amores? ¿No sabes que él te defendía siempre, cuando yo injustamente y por algún arrebato de celos, hablaba mal de ti? ¿Por qué dudas en perdonarle? No sé cómo persuadirte…"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Basta, mujer: no me digas más. Que vuelva cuando quiera."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No te he pedido gracia, ni sacrificio, sino cosa que a ti mismo te está bien y te importa. Es como si te pidiera que te abrigaras, o que te pusieras guantes, o que comieses bien. Si mi petición fuera de cosa más difícil o costosa, a fe que tendría yo que medir y pesar bien las palabras, y aún así sabe Dios si lo alcanzaría."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Nada te negaré. Una cosa sola he de pedirte. Déjame solo un rato."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Yo dejar de obedecerte? Adiós, señor mío, adiós."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Adiós, Desdémona. Pronto seré contigo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ven, Emilia. [A Otelo] Siempre seré rendida esclava de tus voluntades."
+   ]
+  },
+  {
+   "stage": "Se van."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Alma de mi alma! Condenada sea mi alma, si yo no te quiero; y si alguna vez dejo de quererte, ¡confúndase y acábese el universo!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "General."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué dices, Yago?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Miguel Casio tuvo alguna noticia de vuestros amores con la señora?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Lo supo todo, desde el principio hasta el fin. ¿A qué esa pregunta?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Por nada: para matar un recelo mío."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué recelo?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Yo creí que nunca la había tratado."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Si fue confidente y mensajero de nuestros amores!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Eso dices?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "La verdad digo. ¿Por qué te sorprende? Pues ¿no es hombre de fiar?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sí: hombre de bien."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Muy de bien."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Así que sepa…"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué estáis murmurando?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Murmurar?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Sí, algo piensas, vive Dios! Vas repitiendo como un eco mis palabras, como si tuvieras en la conciencia algún mónstruo, y no te atrevieras a arrojarle. Hace un momento, cuando viste juntos a Casio y a mi mujer, dijiste que no te parecía bien. ¿Y por qué no? Ahora cuando te he referido que fue medianero de nuestros amores, preguntaste: «¿Es verdad eso?» y te quedaste caviloso, como si madurases alguna siniestra idea. Si eres amigo mío, dime con verdad lo que piensas."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Señor, ya sabéis que de todas veras os amo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Por lo mismo que lo sé y lo creo, y que te juzgo hombre serio y considerado en lo que dices, me asustan tus palabras y tu silencio. No los extrañaría en hombres viles y soeces, pero en un hombre honrado como tú son indicios de que el alma está ardiendo, y de que quiere estallar la indignación comprimida."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Juro que tengo a Miguel Casio por hombre de honor."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Yo también."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "El hombre debe ser lo que parece, o a lo menos, aparentarlo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Dices bien."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Repito que a Casio le tengo por hombre honrado."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Eso no es decírmelo todo. Declárame cuanto piensas y recelas, hasta lo peor y más oculto."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Perdonadme, general: os lo suplico. Yo estoy obligado a obedeceros en todo, menos en aquellas cosas donde ni el mismo esclavo debe obedecer. ¿Revelaros mi pensamiento? ¿Y si mi pensamiento fuera torpe, vil y menguado? ¿En qué palacio no penetra alguna vez la alevosía? ¿En qué pecho no caben injustos recelos y cavilosidades? Hasta con el más recto juicio pueden unirse bajos pensamientos."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Yago, faltas a la amistad, si creyendo infamado a tu amigo, no le descubres tu sospecha."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Y si mi sospecha fuera infundada? Porque yo soy naturalmente receloso y perspicaz, y quizá veo el mal donde no existe. No hagáis caso de mis malicias, vagas e infundadas, ni perturbéis vuestro reposo por ellas, ni yo como hombre honrado y pundonoroso debo revelaros el fondo de mi pensamiento."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué quieres decir con eso?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Ay, querido jefe mío!, la buena reputación, así en hombre como en mujer, es el tesoro más preciado. Poco roba quien roba mi dinero: antes fue algo, después nada: antes mío, ahora suyo, y puede ser de otros cincuenta. Pero quien me roba la fama, no se enriquece, y a mí me deja pobre."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué estás pensando? Dímelo, por Dios vivo. Quiero saberlo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No lo sabréis nunca, aunque tengáis mi corazón en la mano."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Por qué?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Señor, temed mucho a los celos, pálido mónstruo, burlador del alma que le da abrigo. Feliz el engañado que descubre el engaño y consigue aborrecer a la engañadora, pero ¡ay del infeliz que aún la ama, y duda, y vive entre amor y recelo!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Horrible tortura!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Más feliz que el rico es el pobre, cuando está resignado con su suerte. Por el contrario el rico, aunque posea todos los tesoros de la tierra, es infeliz por el temor que a todas horas le persigue, de perder su… ¡Dios mío, aparta de mis amigos, los celos!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué quieres decir? ¿Imaginas que he de pasar la vida entre sospechas y temores, cambiando de rostro como la luna? No: la duda y la resolución solo pueden durar en mí un momento, y si alguna vez hallares que me detengo en la sospecha y que no la apuro, llámame imbécil. Yo no me encelo si me dicen que mi mujer es hermosa y alegre, que canta y toca y danza con primor, o que se complace en las fiestas. Si su virtud es sincera, más brillará así. Tampoco he llegado a dudar nunca de su amor. Ojos tenía ella y entendimiento para escoger. Yago, para dudar necesito pruebas, y así que las adquiera, acabaré con el amor o con los celos."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Dices bien. Y así conocerás mejor la lealtad que te profeso. Ahora no puedo darte pruebas. Vigila a tu esposa: repárala bien cuando hable con Casio, pero que no conozcan tus recelos en la cara. No sea que se burlen de tu excesiva buena fe. Las venecianas solo confían a Dios el secreto, y saben ocultársele al marido. No consiste su virtud en no pecar, sino en esconder el pecado."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Eso dices?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "A su padre engañó por amor tuyo, y cuando fingía mayor esquiveza, era cuando más te amaba."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Verdad es."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Pues la que tan bien supo fingir, hasta engañar a su padre, que no podía explicarse vuestro amor sino como obra de hechicería… Pero ¿qué estoy diciendo? Perdóname si me lleva demasiado lejos el cariño que te profeso."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Eterna será mi gratitud."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Mal efecto te han hecho mis palabras, señor."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No. Mal efecto, ninguno."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Paréceme que sí. Repara que cuanto te he dicho ha sido por tu bien. Pero, señor, ¡estáis desconcertado! Ruégoos que no entendáis mis palabras más que como suenan, ni deis demasiado crédito e importancia a una sospecha."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Te lo prometo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Si no, lo sentiría, y aun sería más pronto el desenlace, que lo que yo imaginé. Casio es amigo mío… Pero ¡estáis turbado!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Por qué? Yo tengo a Desdémona por honrada."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Que lo sea mucho tiempo! ¡Que por muchos años lo creas tú así!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pero cuando la naturaleza comienza a extraviarse…"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ahí está el peligro. Y a decir verdad, el haber despreciado tan ventajosos casamientos de su raza, de su patria y de su condición y haberse inclinado a ti, parece indicio no pequeño de torcidas y livianas inclinaciones. La naturaleza hubiera debido moverla a lo contrario. Pero… perdonadme: al decir esto, no aludo a ella solamente, aunque temo que al compararos con los mancebos de Venecia, pudiera arrepentirse."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Adiós, adiós, y si algo más averiguas, no dejes de contármelo. Que tu mujer los vigile mucho. Adiós, Yago."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Me voy, general. Quédate con Dios."
+   ]
+  },
+  {
+   "stage": "Se aparta breve trecho."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Para qué me habré casado? Sin duda este amigo sabe mucho más que lo que me ha confesado."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Gobernador, os suplico que no volváis a pensar en eso. Dad tiempo al tiempo, y aunque parece justo que Casio recobre su empleo, puesto que es hábil para desempeñarlo, mantened las cosas en tal estado algún tiempo más, y entre tanto podéis estudiar su carácter, y advertir si vuestra mujer toma con mucho calor su vuelta. Este será vehemente indicio, pero entre tanto, inclinaos a pensar que me he equivocado en mis sospechas y temores, y no desconfiéis de su fidelidad."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Nada temas."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Adiós otra vez."
+   ]
+  },
+  {
+   "stage": "Vase."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Este Yago es buen hombre y muy conocedor del mundo. ¡Ay, halcón mío! si yo te encontrara fiel, aunque te tuviera sujeto al corazón con garfios o correas, te lanzaría al aire en busca de presa. ¿Quizá me estará engañando por ser yo viejo y negro, o por no tener la cortesía y ameno trato propios de la juventud? ¿Pero qué me importa la razón? Lo cierto es que la he perdido, que me ha engañado, y que no tengo más recurso que aborrecerla. ¡Maldita boda: ser yo dueño de tan hermosa mujer pero no de su alma! Más quisiera yo ser un sapo asqueroso o respirar la atmósfera de una cárcel, que compartir con nadie la posesión de esa mujer. Pero tal es la maldición que pesa sobre los grandes, más infelices en esto que la plebe. Maldición que nos amenaza, desde que comenzamos a respirar el vital aliento. Aquí viene Desdémona."
+   ]
+  },
+  {
+   "stage": "Salen Desdémona y Emilia."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "[Aparte] ¿Será verdad que es infiel? ¿Se burlará el cielo de sí mismo?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Otelo, ven: los nobles de la isla están ya congregados para el banquete."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Qué insensatez la mía!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Por qué hablas entre dientes? ¿Estás malo?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Me duele la cabeza."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Sin duda, por el insomnio. Pero pronto sanarás. Yo te vendaré la cabeza, y antes de una hora estarás aliviado."
+   ]
+  },
+  {
+   "stage": "Intenta ponerle el pañuelo."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ese pañuelo es pequeño."
+   ]
+  },
+  {
+   "stage": "Se cae el pañuelo."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Déjalo. Me voy contigo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mucho siento tu incomodidad."
+   ]
+  },
+  {
+   "stage": "Vanse."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Oh felicidad! Este es el pañuelo, primera ofrenda amorosa del moro. Mi marido me ha pedido mil veces que se lo robe a Desdémona, pero como ella lo tiene en tanto aprecio, y Otelo se lo encomendó tanto, jamás lo deja de la mano, y muchas veces le besa y acaricia. Haré copiar la misma labor, y se le daré a Yago, aunque no puedo atinar para qué le desea: Dios lo sabe. A mí solo me toca obedecer."
+   ]
+  },
+  {
+   "stage": "Sale Yago."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Cómo estás sola?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No te enojes, que algo tengo que regalarte."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿A mí qué? Buena cosa será."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Ya lo creo!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Eres necia, esposa mía."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Ya lo creo! ¿Cuánto me darás por aquel pañuelo?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué pañuelo?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Aquel que el moro regaló a Desdémona, y que tantas veces me has mandado robar."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Y ya lo has hecho?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No le he robado, sino que le he recogido del suelo, donde ella le dejó caer. Tómale, aquí está."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Damele, pues, amor mío."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y para qué? ¿Cómo tuviste tanto empeño en que yo le robara?"
+   ]
+  },
+  {
+   "stage": "Cogiendo el pañuelo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué te importa? Damele."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Si no le necesitas para cosa de importancia, devuélvemele pronto, Yago, porque mi señora se morirá de pena, así que eche de ver la falta."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No le confieses nada. Necesito el pañuelo. ¿Oyes? Vete."
+   ]
+  },
+  {
+   "stage": "Vase Emilia."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Voy a tirar este pañuelo en el aposento de Casio, para que allí le encuentre Otelo. La sombra más vana, la más ligera sospecha son para un celoso irrecusables pruebas. Ya comienza a hacer su efecto el veneno: al principio apenas ofende los labios, pero luego, como raudal de lava, abrasa las entrañas. Aquí viene el moro. [Aparte] No podrás conciliar hoy el sueño tan apaciblemente como ayer, aunque la adormidera, el beleño y la mandrágora mezclen para ti sus adormecedores jugos."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Infiel! ¡Infiel!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué decís, gobernador?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Lejos, lejos de mí! Tus sospechas me han puesto en el tormento. Vale más ser engañado del todo que padecer, víctima de una duda."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Por qué decís eso, general?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué me importaban sus ocultos retozos, si yo no los veía ni me percataba de ellos, ni perdía por eso el sueño, la alegría, ni el reposo? Jamás advertí en sus labios la huella del beso de Casio. Y si el robado no conoce el robo, ¿qué le importa que le hurten?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Duéleme oírte hablar así."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Yo hubiera podido ser feliz aunque los más ínfimos soldados del ejército hubiesen disfrutado de la hermosura de ella. ¡Pero haberlo sabido! ¡Adiós, paz de mi alma! ¡Adiós, bizarros escuadrones, glorioso campo de pelea, que truecas la ambición en virtud! ¡Adiós, corceles de batalla, clarín bastardo, bélicos tambores, pífanos atronantes, banderas desplegadas, pompa de los ojos, lujo y estruendo de las armas! ¡Adiós todo, que la gloria de Otelo se ha acabado!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Será verdad, señor?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Infame! Dame pruebas infalibles de que mi esposa es adúltera. ¿Me oyes? Quiero pruebas que entren por los ojos, y si no me las das, perro malvado, más te valiera no haber nacido que encontrarte al alcance de mis manos. ¡Haz que yo lo vea, o a lo menos pruébalo de tal suerte, que la duda no encuentre resquicio ni pared donde aferrarse! Y si no, ¡ay de ti!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Señor, jefe mío!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Si lo que me has dicho, si el tormento en que me has puesto no es más que una calumnia, no vuelvas a rezar en todos los días de tu vida: sigue acumulando horrores y maldades, porque tu eterna condenación es tan segura que poco puede importarte un crimen más."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Piedad, Dios mío! ¿Sois hombre, Otelo, o es que habéis perdido el juicio? Desde ahora renuncio a mi empleo. ¡Qué necio yo, cuyos favores se toman por agravios! ¡Cuán triste cosa es en este mundo ser honrado y generoso! Mucho me alegro de haberlo aprendido. Desde hoy prometo no querer bien a nadie, si la amistad se paga de este modo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No te vayas. Escúchame. Mejor es que seas honrado."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No: seré ladino y cauteloso. La bondad se convierte en insensatez cuando trabaja contra sí misma."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Por Dios vivo! Yo creo y no creo que mi mujer es casta, y creo y no creo que tú eres hombre de bien. Pruebas, pruebas. Su nombre, que resplandecía antes más que el rostro de la luna, está ahora tan oscuro y negro como el mío. No he de sufrirlo, mientras haya en el mundo cuerdas, aceros, venenos, hogueras y ríos desbordados. ¡Pruebas, pruebas!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Señor, veo que sois juguete de la pasión, y ya me va pesando de mi franqueza. ¿Queréis pruebas?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No las quiero: las tendré."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y podéis tenerlas. ¡Pero qué género de pruebas! ¿Queréis verlos juntos? ¡Qué grosería!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Condenación! ¡Muerte!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y tengo para mí que había de ser difícil sorprenderlos en tal ocasión. Buen cuidado tendrán ellos de ocultar sus adúlteras caricias de la vista de todos. ¿Qué prueba bastará convenceros? ¿Ni cómo habéis de verlos? Aunque estuviesen más ardorosos que jimios o cabras o que lobos en el celo, o más torpes y necios que la misma estupidez. De todas suertes, aunque yo no pueda daros pruebas evidentes, tengo indicios tales, que pueden llevaros a la averiguación de la verdad."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Dame alguna prueba clara y evidente de su infidelidad."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "A fe mía que no me gusta el oficio de delator, pero a tal extremo han llegado las cosas que ya no puedo evitarlo. Ya sabes que mi aposento está cerca del de Casio, y que aquejado por el dolor de muelas, no puedo dormir. Hay hombres tan ligeros que entre sueños descubren su secreto. Así Casio, que entre sueños decía: «Procedamos con cautela, amada Desdémona.» Y luego me cogió la mano, y me la estrechó con fuerza, diciéndome: «Amor mío», y me besó como si quisiera desarraigar los besos de mis labios, y dijo en altas voces: «¡Maldita fortuna la que te hizo esposa del moro!»"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Qué horror!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Pero todo eso fue un sueño."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Prueba palpable, aunque fuera sueño, puesto que descubre que su amor ha llegado a la posesión definitiva."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Esta prueba sirve para confirmar otras, aunque ninguna de ellas convence."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Quiero destrozarla."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ten prudencia. Con certidumbre no sé nada. ¿Quién sabe si será fiel todavía? ¿No has visto alguna vez un pañuelo bordado en manos de Desdémona?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Sí, por cierto; fue el primer regalo que la hice."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No lo sabía yo, pero vi en poder de Casio un pañuelo, del todo semejante. Sí: estoy seguro de que era el de vuestra mujer."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Si fuera el mismo!…"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Aquel u otro: basta que fuera de ella para ser un indicio desfavorable."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ojalá tuviera él cien mil vidas, que una sola no me basta para saciar mi venganza. Mira, Yago: con mi aliento arrojo para siempre mi amor. ¡Sal de tu caverna, hórrida venganza! Amor, ¡ríndete al mónstruo del odio! ¡Pecho mío, llénate de víboras!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Cálmate, señor."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Sangre, Yago, sangre!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sangre no: paciencia. ¿Quién sabe si mudaréis de pensamiento?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Nunca, Yago. Así como el gélido mar corre siempre con rumbo a la Propóntide y al Helesponto, sin volver nunca atrás su corriente, así mis pensamientos de venganza no se detienen nunca en su sanguinaria carrera, ni los templará el amor, mientras no los devore la venganza. Lo juro solemnemente por el cielo que nos cubre."
+   ]
+  },
+  {
+   "stage": "Se arrodilla."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No os levantéis."
+   ]
+  },
+  {
+   "stage": "Se arrodilla también."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sed testigos, vosotros, luceros de la noche, y vosotros, elementos que giráis en torno del mundo, de que Yago va a dedicar su corazón, su ingenio y su mano a la venganza de Otelo. Lo que él mande, yo lo obedeceré, aunque me parezca feroz y sanguinario."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Gracias, y acepto gustoso tus ofertas, y voy a ponerte a prueba en seguida. Ojalá dentro de tres días puedas decirme: «ya no existe Casio.»"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Dad por muerto a mi amigo, aunque ella viva."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No, no: ¡vaya al infierno esa mujer carnal y lujuriosa! Voy a buscar astutamente medios de dar muerte a tan hermoso demonio. Yago, desde hoy serás mi teniente."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Esclavo vuestro siempre."
+   ]
+  }
+ ]
+}
