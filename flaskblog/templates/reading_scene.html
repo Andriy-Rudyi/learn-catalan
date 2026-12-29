@@ -11,6 +11,7 @@
 
   <div class="reader-grid">
     <section class="content-section reader-main">
+      {% include "partials/reading_modes.html" %}
       <header class="play-head" lang="ca">
         <p class="play-act">{{ act_title(scene.act) }}</p>
         <h1 class="play-scene">Escena {{ scene.scene }}</h1>
@@ -71,4 +72,5 @@
 {% block scripts %}
 {% include 'partials/neural_model.html' %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
+{% include "partials/reading_modes_script.html" %}
 {% endblock %}

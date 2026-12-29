@@ -838,6 +838,48 @@
  },
  {
   "date": "2026-12-29",
+  "feature": "sections",
+  "path": "/english/reading/sense-and-sensibility",
+  "title": {
+   "uk": "Sense and Sensibility з аналізом",
+   "en": "Sense and Sensibility with an analysis",
+   "es": "Sense and Sensibility con análisis",
+   "fr": "Sense and Sensibility avec une analyse",
+   "ca": "Sense and Sensibility amb anàlisi",
+   "de": "Sense and Sensibility mit Analyse"
+  },
+  "text": {
+   "uk": "Роман Джейн Остін англійською, усі 50 розділів. Цифри в тексті пояснюють іронію, характери й звичаї доби.",
+   "en": "Jane Austen’s novel in English, all 50 chapters. Numbers in the text explain its irony, characters and the customs of the time.",
+   "es": "La novela de Jane Austen en inglés, los 50 capítulos. Los números del texto explican la ironía, los personajes y las costumbres de la época (en inglés).",
+   "fr": "Le roman de Jane Austen en anglais, les 50 chapitres. Les numéros dans le texte expliquent l’ironie, les personnages et les usages de l’époque (en anglais).",
+   "ca": "La novel·la de Jane Austen en anglès, els 50 capítols. Els números del text expliquen la ironia, els personatges i els costums de l’època (en anglès).",
+   "de": "Jane Austens Roman auf Englisch, alle 50 Kapitel. Zahlen im Text erklären Ironie, Figuren und Bräuche der Zeit (auf Englisch)."
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "feature": "reading",
+  "path": "/reading",
+  "title": {
+   "uk": "Ваші нотатки до книг",
+   "en": "Your notes on the books",
+   "es": "Sus notas de los libros",
+   "fr": "Vos notes sur les livres",
+   "ca": "Les vostres notes dels llibres",
+   "de": "Ihre Notizen zu den Büchern"
+  },
+  "text": {
+   "uk": "У кожній книзі ввімкніть «Мої нотатки» над текстом, натисніть речення й запишіть свою думку. Її бачите лише ви.",
+   "en": "In any book, turn on “My notes” above the text, tap a sentence and write down your thoughts. Only you see them.",
+   "es": "En cualquier libro, active «Mis notas» encima del texto, pulse una frase y escriba lo que piensa. Solo lo ve usted.",
+   "fr": "Dans chaque livre, activez « Mes notes » au-dessus du texte, touchez une phrase et écrivez vos idées. Vous seul les voyez.",
+   "ca": "A qualsevol llibre, activeu «Les meves notes» damunt del text, toqueu una frase i escriviu què en penseu. Només ho veieu vós.",
+   "de": "Schalten Sie in einem Buch über dem Text „Meine Notizen“ ein, tippen Sie auf einen Satz und schreiben Sie Ihre Gedanken auf. Nur Sie sehen sie."
+  }
+ },
+ {
+  "date": "2026-12-29",
   "path": "/german/grammar",
   "title": {
    "uk": "Німецька А2: повний курс граматики",

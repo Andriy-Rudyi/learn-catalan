@@ -128,6 +128,7 @@ def create_app(config_class=Config):
     from flaskblog.course.routes import course
     from flaskblog.langsites.routes import langsites
     from flaskblog.audiobooks import audio_files
+    from flaskblog.notes.books import book_notes
     from flaskblog.notes.routes import notes
     from flaskblog.ai_keys.routes import ai_keys
     from flaskblog.assistant.routes import assistant
@@ -150,6 +151,7 @@ def create_app(config_class=Config):
     app.register_blueprint(langsites)
     app.register_blueprint(audio_files)
     app.register_blueprint(notes)
+    app.register_blueprint(book_notes)
     app.register_blueprint(ai_keys)
     app.register_blueprint(assistant)
     app.register_blueprint(telegram)
