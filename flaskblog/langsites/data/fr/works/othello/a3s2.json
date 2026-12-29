@@ -1,0 +1,37 @@
+{
+ "act": 3,
+ "scene": 2,
+ "setting": "Une chambre dans le château.",
+ "blocks": [
+  {
+   "stage": "Entrent OTHELLO, JAGO et DES OFFICIERS."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Jago, remettez ces lettres au pilote, et chargez-le d'offrir mes hommages au sénat ; après quoi, revenez me joindre aux forts que je vais visiter."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Bon, mon seigneur, je vais le faire."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[Aux officiers] Ces fortifications, messieurs, allons-nous les voir ?"
+   ]
+  },
+  {
+   "speaker": "LES OFFICIERS",
+   "lines": [
+    "Nous voilà prêts à suivre Votre Seigneurie."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

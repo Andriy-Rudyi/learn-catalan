@@ -1,0 +1,19 @@
+{
+ "act": 2,
+ "scene": 2,
+ "setting": "Straße.",
+ "blocks": [
+  {
+   "stage": "Ein Herold tritt auf."
+  },
+  {
+   "speaker": "HEROLD",
+   "lines": [
+    "Es ist Othellos, unsres edeln und tapfern Generals Wunsch, daß auf die zuverlässige, jetzt eingegangene Nachricht von der gänzlichen Vernichtung der türkischen Flotte jedermann seine Freude kundtue, sei es durch Tanz oder Lustfeuer, oder wie ihn sonst seine Neigung zu Spiel und Kurzweil treibt; denn außer jenem erfreulichen Ereignis feiert er heut seine Hochzeit. Solches wird auf seinen Befehl ausgerufen. Alle Säle des Palastes sind geöffnet, und volle Freiheit zu Schmaus und Fest von jetzt fünf Uhr an, bis die elfte Stunde geschlagen. Der Himmel segne die Insel Zypern und unsern edlen General Othello!"
+   ]
+  },
+  {
+   "stage": "Ab."
+  }
+ ]
+}

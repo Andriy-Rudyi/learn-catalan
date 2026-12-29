@@ -1,0 +1,1000 @@
+{
+ "act": 4,
+ "scene": 1,
+ "setting": "Devant le château.",
+ "blocks": [
+  {
+   "stage": "Entrent OTHELLO et JAGO."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Voulez-vous vous arrêter à cette pensée ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "À cette pensée, Jago."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quoi, donner en secret un baiser !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Un baiser que rien ne légitime !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ou s'enfermer seule avec un amant, dans la nuit, une heure ou deux, sans aucun mauvais dessein !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "S'enfermer seule, Jago, et sans mauvais dessein ! C'est vouloir user d'hypocrisie avec le diable. Ceux qui, avec des intentions pures, s'exposent ainsi, tentent le ciel, et le diable tente leur vertu."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "S'ils s'en tiennent là, c'est une faute légère : mais si je donne à ma femme un mouchoir…"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Eh bien ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! alors il est à elle, seigneur ; et dès qu'il est à elle, elle est libre, je pense, de le donner à qui il lui plaît."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Son honneur lui appartient de même : peut-elle aussi le donner ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "L'honneur est un être invisible. Bien des femmes qui ne l'ont plus l'ont encore à nos yeux : mais pour le mouchoir…"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Par le ciel, je l'aurais oublié volontiers. — Tu dis ? — Oh ! cette idée revient dans ma mémoire, comme sur la maison infestée revient le corbeau, présage de malheur. — Il a eu mon mouchoir !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oui, qu'importe ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cela se gâte, maintenant…"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Que serait-ce si je disais l'avoir vu vous faire outrage, lui avoir entendu dire… ? Car il est de par le monde des misérables qui, après avoir, à force de poursuites importunes, subjugué une maîtresse, ou reçu d'elle de volontaires faveurs, ne peuvent s'empêcher de bavarder."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "A-t-il dit quelque chose ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oui, seigneur ; mais, soyez-en bien sûr, il n'a rien dit qu'il ne soit prêt à nier."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Qu'a-t-il dit ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ma foi… qu'il a… Je ne sais pas ce qu'il a fait."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi, quoi ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Été reçu…"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Où ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Dans son lit."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Avec elle ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Avec elle, auprès d'elle. — Tout ce que vous voudrez."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Reçu dans son lit ! — Avec elle ! — Auprès d'elle ! — Dans son lit ! — Ô cela est horrible ! — Le mouchoir ! — Des aveux ! — Le mouchoir ! — Qu'il avoue et qu'il soit pendu pour son forfait. — Non, d'abord pendu, et il avouera après… — J'en frissonne. — Non, la nature ne serait point ainsi saisie et possédée par une passion souveraine, sans un motif réel. — Non, ce ne sont point des paroles qui me bouleversent de la sorte ! — Ses yeux ! — Ses joues ! — Ses lèvres ! — Est-il possible ? — Avoue. — Le mouchoir ! — Ô démon !"
+   ]
+  },
+  {
+   "stage": "Il tombe sans connaissance."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Opérez, mes poisons, opérez. Voilà comment se laissent prendre les fous crédules, et comment, malgré leur innocence, de chastes et vertueuses dames subissent les reproches. — Holà, seigneur ! mon seigneur ! Othello !"
+   ]
+  },
+  {
+   "stage": "Entre Cassio."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ah ! Cassio, quelle nouvelle !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Qu'est-il donc arrivé ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mon seigneur vient de tomber dans une attaque d'épilepsie ; c'est la seconde ; il en eut une hier."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Frottons-lui les tempes."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Non, laissez ; il faut que cet engourdissement léthargique ait son libre cours, autrement vous le verrez écumer et passer bientôt à une sauvage frénésie. — Regardez, il s'agite : retirez-vous pour quelque temps ; il va reprendre ses sens : dès qu'il m'aura quitté, j'ai à vous parler d'une affaire importante."
+   ]
+  },
+  {
+   "stage": "Cassio sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! général, comment vous trouvez-vous ? ne vous êtes-vous pas blessé à la tête !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Te moques-tu de moi ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Me moquer de vous ? non par le ciel ; je voudrais que vous supportassiez votre sort en homme."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Un homme qui porte des cornes n'est plus qu'une brute, un monstre."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il y a donc bien des brutes et des monstres dans une grande ville ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "L'a-t-il avoué ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mon bon seigneur, soyez un homme. Croyez qu'un même sort attelle avec vous tout homme qui a subi le joug du mariage. Il y a, à l'heure qu'il est, des millions de maris qui la nuit dorment dans des lits où d'autres ont pris place, et qu'ils jureraient n'appartenir qu'à eux seuls. Votre situation vaut mieux : oh ! c'est être le jouet de l'enfer, et subir les suprêmes moqueries du démon, que d'embrasser une prostituée et de reposer avec sécurité près d'elle, en la croyant chaste. — Non, que je sache tout ; et sachant ce que je suis, je saurai aussi ce qu'elle doit devenir à son tour."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh ! tu as raison ! cela est certain."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Restez un moment à l'écart, et prêtez l'oreille avec patience. Tandis que vous étiez ici, il y a un moment, fou de votre malheur (passion indigne d'un homme tel que vous), Cassio est arrivé ; je l'ai congédié en donnant à votre évanouissement une cause naturelle ; mais je lui ai dit de revenir bientôt me parler, et il l'a promis. Cachez-vous dans cet enfoncement, et de là observez les airs moqueurs, les dédains, les sourires insultants qui viendront se peindre sur chaque trait de son visage. Je lui ferai raconter de nouveau toute l'aventure, où, comment, combien de fois, depuis quelle époque et quand il a été et doit être encore reçu par votre femme ; remarquez seulement ses gestes ; mais de la patience, seigneur, ou je dirai que vous n'êtes après tout que colère et que vous n'avez rien d'un homme."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Entends-tu, Jago ? je serai bien prudent dans ma patience ; mais aussi, entends-tu ? bien sanguinaire."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et ce ne sera pas sans raison ; mais laissez venir le temps pour tout. Voulez-vous vous retirer ?"
+   ]
+  },
+  {
+   "stage": "Othello s'éloigne et se cache."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Maintenant je veux questionner Cassio sur Bianca. C'est une aventurière qui, en vendant ses caresses, s'achète du pain et des vêtements. Cette créature est passionnée pour Cassio ; car c'est le fléau des filles de tromper cent hommes, pour être trompées par un seul. Quand on parle d'elle à Cassio, il ne peut s'empêcher d'éclater de rire. — Il vient. — Dès qu'il va sourire, Othello deviendra furieux, et son aveugle jalousie verra tout de travers les sourires, les gestes, les airs libres du pauvre Cassio."
+   ]
+  },
+  {
+   "stage": "Entre Cassio."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! lieutenant, comment êtes-vous maintenant ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "D'autant plus mal, que vous me donnez un titre dont la privation me tue."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Élevant la voix] Cultivez bien Desdémona et vous êtes sûr du succès. [Baissant le ton] Oh ! si cette grâce dépendait de Bianca, comme vos désirs seraient bientôt satisfaits !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ah ! bonne petite âme !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Voyez comme il sourit déjà."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À voix haute] Je n'ai jamais vu femme si passionnée pour un homme."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Oh ! la pauvre créature, je crois en effet qu'elle m'aime."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Oui, il le nie faiblement, et sourit."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "M'entendez-vous, Cassio ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Maintenant il le presse de tout raconter. Va ; poursuis : bien dit, bien dit."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Elle fait courir le bruit que vous comptez l'épouser : en avez-vous l'intention ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ha ! ha ! ha !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Triomphes-tu, Romain ? triomphes-tu ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Moi l'épouser ? Qui ? une fille ! Aie, je t'en prie, un peu meilleure opinion de mon esprit ; ne lui crois pas si mauvais goût. Ha ! ha ! ha !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Oui, oui, ils rient ceux qui remportent la victoire."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "En vérité, le bruit court que vous l'épouserez."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "De grâce, parle vrai."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je suis un drôle si je mens."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] As-tu fait mon compte ? Bien, bien."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est un propos de cette créature : elle s'est, dans son amour et sa vanterie, persuadée que je l'épouserais ; mais je ne lui ai rien promis."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Jago me fait signe : sans doute Cassio commence l'histoire."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Elle était ici, il n'y a qu'un moment ; elle me poursuit partout. L'autre jour j'étais sur le bord de la mer, causant avec quelques Vénitiens ; tout à coup arrive la folle, et elle se jette ainsi à mon cou…"
+   ]
+  },
+  {
+   "stage": "Cassio peint, par son geste, le mouvement de Bianca."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] S'écriant, ô mon cher Cassio ! c'est ce que son geste exprime, je le vois."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Et elle se pend à mon cou, et s'y balance, et pleure, et me tire, et me pousse. Ha ! ha ! ha !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Il raconte maintenant comment elle l'a entraîné dans ma chambre. Oh ! je vois maintenant ton nez, mais non le chien auquel je le jetterai."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il faut que j'évite sa rencontre."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Devant moi ! Tenez, la voilà qui vient."
+   ]
+  },
+  {
+   "stage": "Entre Bianca."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ardente comme une chatte sauvage ! — Mais celle-ci est parfumée. — [À Bianca] Que me voulez-vous en me poursuivant de la sorte ?"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Que le diable et sa femme vous poursuivent ! Que me vouliez-vous vous-même, avec ce mouchoir que vous m'avez remis tantôt ? J'étais une grande dupe de le prendre : et ne faut-il pas que j'en copie le dessin ? Oui, sans doute, il est bien vraisemblable que vous l'ayez trouvé dans votre chambre, sans savoir qui peut l'y avoir laissé. C'est un don de quelque péronnelle, et il faut que j'en copie le dessin !"
+   ]
+  },
+  {
+   "stage": "Elle lui jette le mouchoir."
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Tenez, rendez-le à votre belle. Où que vous l'ayez pris, je n'en copierai pas un point."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Comment, ma douce Bianca ? Quoi donc ? quoi donc ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À part] Par le ciel, voilà sûrement mon mouchoir !"
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Si vous voulez venir souper ce soir, vous en êtes le maître ; sinon, venez quand il vous plaira."
+   ]
+  },
+  {
+   "stage": "Elle sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Suivez-la, suivez-la."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il le faut bien, sans quoi elle va bavarder dans la rue."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Soupez-vous chez elle ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Oui, c'est mon projet."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Peut-être pourrai-je vous y voir ; car j'ai vraiment besoin de causer avec vous."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Venez-y, je vous prie : voulez-vous ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "N'en dites pas plus, partez."
+   ]
+  },
+  {
+   "stage": "Cassio sort."
+  },
+  {
+   "stage": "Othello s'avance."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Comment le tuerai-je, Jago ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Avez-vous remarqué comme il s'applaudissait de son infâme action ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O Jago !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et le mouchoir, l'avez-vous vu ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Était-ce le mien ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Le vôtre : je vous jure. Et de voir le cas qu'il fait de cette femme insensée, votre femme ! Elle lui a donné ce mouchoir, et il l'a donné à sa maîtresse !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je voudrais que son supplice pût durer neuf ans. — Une femme accomplie ! une femme si belle ! une femme si douce !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allons, il faut oublier tout cela."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui ; qu'elle meure, qu'elle périsse, qu'elle soit damnée cette nuit ; elle ne vivra point. — Non, mon cœur est changé en pierre, je le frappe et cela me fait mal à la main. — Oh ! l'univers n'avait pas une plus douce créature. — Elle était digne de partager la couche d'un empereur, et de lui imposer ses lois."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh ! ce n'est pas là votre objet."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Qu'elle soit maudite ! Je ne dis que ce qu'elle est en effet. — Si habile avec son aiguille ! — Une musicienne admirable ! — Oh ! elle adoucirait en chantant la férocité d'un ours. — D'un esprit si élevé, d'une imagination si féconde !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Elle n'en est que plus coupable."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh ! mille, mille fois plus ! — Et puis, de si bonne naissance !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oui, trop bonne !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, cela est certain : mais vois, Jago, quelle pitié ! — Oh ! Jago ! quelle pitié, Jago !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Si vous êtes si épris même de sa perfidie, donnez-lui pleine licence de vous outrager ; car si l'injure ne vous touche point, elle n'offense personne."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je veux la mettre en pièces. — Me déshonorer !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oh ! cela est infâme de sa part."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Avec mon officier !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Cela est plus infâme encore."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Procure-moi du poison, Jago, pour cette nuit ; je ne veux point entrer en explication avec elle, de peur que ses grâces et sa beauté ne désarment encore mon âme. — Cette nuit, Jago."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ne vous servez pas de poison : étranglez-la plutôt dans son lit ; dans ce lit même qu'elle a souillé."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Bon, bon ! cette justice me plaît. — Excellente idée."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Et pour Cassio, laissez-moi faire, je me charge de lui : vers minuit vous en saurez davantage."
+   ]
+  },
+  {
+   "stage": "Une trompette se fait entendre au dehors."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Excellente idée. Qu'annonce cette trompette ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Sûrement quelque nouvelle de Venise. Ah ! c'est Lodovico envoyé par le duc : et voyez, votre femme l'accompagne."
+   ]
+  },
+  {
+   "stage": "Entrent Lodovico, Desdémona et leur suite."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Salut, brave général."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "De tout mon cœur, seigneur."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Le duc et le sénat de Venise vous saluent."
+   ]
+  },
+  {
+   "stage": "Il remet une dépêche à Othello."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je baise cet écrit, interprète de leur bon plaisir."
+   ]
+  },
+  {
+   "stage": "Othello ouvre et lit la dépêche."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Et quelles nouvelles, cher cousin Lodovico ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je suis ravi de vous voir, seigneur : soyez le bienvenu en Chypre."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Je vous remercie ; comment se porte le lieutenant Cassio ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il vit, seigneur."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon cousin, il est survenu entre lui et mon seigneur une mésintelligence fâcheuse : mais vous saurez tout arranger."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À demi-voix] En êtes-vous bien sûre ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[Continuant de lire] « Ne manquez pas de vous y conformer ! Si vous voulez…"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "[À Desdémona] Il ne s'adressait à personne ; c'est de la lettre qu'il est occupé. — Est-ce qu'il y a de la division entre le général et Cassio ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Une division tout à fait malheureuse ; je ferais beaucoup pour les réconcilier, à cause de l'amitié que je porte à Cassio."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[D'une voix étouffée] Feux et soufre !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Avez-vous votre bon sens ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quoi, est-il en colère ?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Il se peut que la lettre lui cause cette émotion ; car le sénat, je crois, le rappelle à Venise, et donne à Cassio son gouvernement."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "En vérité, j'en suis bien aise."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "En vérité ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je suis bien aise, moi, de vous voir folle."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Pourquoi, cher Othello ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Démon !"
+   ]
+  },
+  {
+   "stage": "Il la frappe."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je n'ai pas mérité ceci."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Seigneur, on ne croirait pas cela à Venise, quand je jurerais que je l'ai vu de mes yeux. C'est beaucoup trop. Consolez-la, elle pleure."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oh ! démon, démon ! Si les pleurs d'une femme pouvaient féconder la terre, chaque larme qu'elle laisse tomber deviendrait un crocodile. — [À Desdémona] Hors de ma vue !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je ne veux pas rester, puisque je vous offense."
+   ]
+  },
+  {
+   "stage": "Elle fait quelques pas pour sortir."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "En vérité, voilà une femme bien soumise. Je vous en conjure, seigneur, rappelez-la."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Madame ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À Lodovico] Que lui voulez-vous ?"
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Qui ! moi, seigneur ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, vous ; vous avez désiré que je la fisse revenir : seigneur, elle peut revenir et s'en aller, et revenir encore : et elle peut pleurer, seigneur, pleurer ; et elle est soumise, comme vous dites, soumise, oh ! très soumise. — [À Desdémona] Continuez, pleurez, pleurez. [À Lodovico] Quant à cette lettre, seigneur… — [À Desdémona] Oh ! passion bien jouée ! — [À lui-même] On me rappelle à Venise. — [À Desdémona] Sortez ; je vous enverrai chercher tout à l'heure. — [À Lodovico] Seigneur, j'obéis aux ordres ; et je vais me rendre à Venise. — [À Desdémona] Hors d'ici, sortez !"
+   ]
+  },
+  {
+   "stage": "Desdémona sort."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cassio prendra ma place : et [À Lodovico] seigneur, je vous invite à souper chez moi ce soir. Vous êtes le bienvenu à Chypre. — [En s'en allant] Chèvres et guenons !"
+   ]
+  },
+  {
+   "stage": "Il sort."
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Est-ce là ce noble More que tout notre sénat regarde comme suffisant à tout et pour tout ? — Est-ce là ce grand caractère que la passion ne peut ébranler, et ce ferme courage qu'aucun accident, ni aucun coup du sort ne peut troubler ni abattre ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il est bien changé."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Sa tête est-elle saine ? son cerveau n'est-il pas dérangé ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il est ce qu'il est : je ne puis me permettre de dire ce que je pense de lui, ce qu'il pourrait être… — S'il n'est pas tout ce qu'il pourrait être, je prie le ciel qu'il le soit."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Comment ! frapper sa femme !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "En effet cela n'était pas trop bien ; et cependant je voudrais être sûr que ce coup-là sera le plus violent."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Est-ce son habitude ? ou les lettres du sénat lui auraient-elles allumé le sang, et l'ont-elles jeté pour la première fois dans cet emportement ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Hélas ! hélas ! il ne serait pas honnête à moi de dire ce que j'ai vu et su. Vous l'observerez, et ses propres démarches le feront assez connaître pour me dispenser de parler. Suivez-le seulement, et voyez comment il agit."
+   ]
+  },
+  {
+   "speaker": "LODOVICO",
+   "lines": [
+    "Je suis fâché de m'être trompé sur son compte."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

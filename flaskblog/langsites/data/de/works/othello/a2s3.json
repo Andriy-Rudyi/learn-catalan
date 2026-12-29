@@ -1,0 +1,869 @@
+{
+ "act": 2,
+ "scene": 3,
+ "setting": "Schloß.",
+ "blocks": [
+  {
+   "stage": "Othello, Desdemona, Cassio und Gefolge treten auf."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Mein lieber Michael,",
+    "Halt ja genaue Wache diese Nacht.",
+    "Wir müssen selbst auf ehrbar Maß bedacht sein,",
+    "Daß nicht die Lust unbändig werde."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Jago ward schon befehligt, was zu tun;",
+    "Doch außerdem noch soll mein eignes Auge",
+    "Auf alles sehn."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Jago ist treu bewährt.",
+    "Gut Nacht! Auf morgen mit dem Frühesten",
+    "Hab ich mit dir zu reden. – Komm, Geliebte!",
+    "Es soll, wer einen Handel hat geschlossen,",
+    "Gewinn ziehn; teiln wir ihn uns als Genossen! –",
+    "Gut Nacht!"
+   ]
+  },
+  {
+   "stage": "Othello und Desdemona ab. Jago tritt auf."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Willkommen, Jago! Wir müssen auf die Wache."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Jetzt noch nicht, Leutnant, es ist noch nicht zehn Uhr. Unser General schickt uns so früh fort aus Liebe zu seiner Desdemona, und wir dürfen ihn drum nicht tadeln; es ist seine erste glückliche Nacht, und sie ist Jupiters würdig."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Sie ist eine unvergleichliche Frau."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Und dafür steh ich, sie hat Feuer."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Gewiß, sie ist ein blühendes, süßes Geschöpf."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Welch ein Auge! Mir scheint es wie ein Aufruf zur Verführung."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ein einladendes Auge, und doch, wie mir scheint, ein höchst sittsames."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Und wenn sie spricht, ists nicht eine Herausforderung zur Liebe?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Sie ist in der Tat die Vollkommenheit selbst."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Nun, Heil ihrem Bette! Komm, Leutnant, ich habe ein Stübchen Wein, und hier draußen sind ein paar muntre Jungen aus Zypern, die gern eine Flasche auf die Gesundheit des schwarzen Othello ausstechen möchten."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nicht heut abend, lieber Jago; ich habe einen sehr schwachen, unglücklichen Kopf zum Trinken. Mir wärs lieb, wenn die Höflichkeit eine andere Sitte der Unterhaltung erfände."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oh, es sind gute Freunde; nur einen Becher; ich will für dich trinken."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich habe heut abend nur einen Becher getrunken, der noch dazu stark mit Wasser gemischt war, und sieh nur, wie's mich verändert hat. Ich habe leider diese Schwäche und darf meinen Kräften nicht mehr zumuten."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ei, Lieber, es ist ja Fastnacht heut. Die jungen Leute wünschen es."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Wo sind sie?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Hier vor der Tür; ich bitte dich, ruf sie herein."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich wills tun, aber es geschieht ungern."
+   ]
+  },
+  {
+   "stage": "Geht ab."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wenn ich ihm nur ein Glas aufdrängen kann,",
+    "Zu dem, was er an diesem Abend trank,",
+    "Wird er so voller Zank und Ärger sein",
+    "Als einer Dame Schoßhund. – Rodrigo nun, mein Gimpel,",
+    "Den Liebe wie 'nen Handschuh umgewendet,",
+    "Hat Desdemonen manchen tiefen Humpen",
+    "Heut jubelnd schon geleert und muß zur Wache.",
+    "Drei jungen Zyprern, hochgesinnt und rasch,",
+    "Im Punkt der Ehre keck und leicht gereizt,",
+    "Dem wahren Ausbund hier der mutigen Jugend,",
+    "Hab ich mit vollen Flaschen zugesetzt;",
+    "Die wachen auch. – Nun, in der trunknen Schar",
+    "Reiz ich Herrn Cassio wohl zu solcher Tat,",
+    "Die alles hier empört. – Doch still, sie kommen. –",
+    "Hat nur Erfolg, was jetzt mein Kopf ersinnt,",
+    "Dann fährt mein Schiff mit vollem Strom und Wind."
+   ]
+  },
+  {
+   "stage": "Es kommen Cassio, Montano und mehrere Edelleute."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Auf Ehre, haben sie mir nicht schon einen Hieb beigebracht!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ei, der wäre klein! Kaum eine Flasche, so wahr ich ein Soldat bin!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wein her!",
+    "[Singt] Wein her, Burschen!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Auf Ehre, ein allerliebstes Lied."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich habs in England gelernt, wo sie, das muß man sagen, sich gewaltig auf das Bechern verstehn. Euer Däne, Euer Deutscher, Euer dickbäuchiger Holländer – zu trinken, he! – sind alle nichts gegen den Engländer."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ist denn der Engländer so sehr ausbündig im Trinken?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ei wohl! Den Dänen trinkt er Euch mit Gemächlichkeit untern Tisch, es wird ihn wenig angreifen, den Deutschen kaputtzumachen, und den Holländer zwingt er zur Übergabe, eh der nächste Humpen gefüllt werden kann."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Auf unsers Gouverneurs Gesundheit!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Da trink ich mit, Leutnant, und ich will Euch Bescheid tun."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O das liebe England! –",
+    "[Singt] Wein her, sag ich!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ei, das Lied ist noch viel herrlicher als das erste."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wollt Ihrs nochmals hören?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nein, denn ich glaube, der ist seiner Stelle unwürdig, der so was tut. – Wie gesagt – der Himmel ist über uns allen; und es sind Seelen, die müssen selig werden, und andre, die müssen nicht selig werden."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Sehr wahr, lieber Leutnant."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich meinesteils – ohne dem General oder sonst einer hohen Person vorzugreifen –, ich hoffe, selig zu werden."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Und ich auch, Leutnant."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Aber, mit Eurer Erlaubnis, nicht vor mir – der Leutnant muß vor dem Fähnrich selig werden. Nun genug hievon; wir wollen auf unsre Posten. – Vergib uns unsre Sünden! – Meine Herren, wir wollen nach unserm Dienst sehn. Ihr müßt nicht glauben, meine Herrn, daß ich betrunken bin. Dies ist mein Fähnrich – dies ist meine rechte Hand – dies meine linke Hand – ich bin also nicht betrunken; ich stehe noch ziemlich gut und spreche noch ziemlich gut."
+   ]
+  },
+  {
+   "speaker": "ALLE",
+   "lines": [
+    "Außerordentlich gut!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Nun, recht gut also; Ihr müßt also nicht meinen, daß ich betrunken bin."
+   ]
+  },
+  {
+   "stage": "Er geht ab."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Jetzt zur Terrasse; laßt die Wachen stellen!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Da seht den jungen Mann, der eben ging! –",
+    "Ein Krieger, wert, bei Cäsar selbst zu stehn",
+    "Und zu befehlen; doch ihr seht sein Laster,",
+    "Es ist das Äquinoktium seiner Tugend,",
+    "Eins ganz dem andern gleich, 's ist schad um ihn!",
+    "Das Zutraun, fürcht ich, das der Mohr ihm schenkt,",
+    "Bringt Zypern Unglück, trifft die Schwachheit ihn",
+    "Zu ungelegner Stunde."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ist er oft so?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "So ist er immer vor dem Schlafengehn:",
+    "Er wacht des Zeigers Umkreis zweimal durch,",
+    "Wiegt ihn der Trunk nicht ein."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Dann wär es gut,",
+    "Man meldete den Fall dem General.",
+    "Vielleicht, daß ers nicht sieht; vielleicht gewahrt",
+    "Sein gutes Herz die Tugend nur am Cassio,",
+    "Und ihm entgehn die Fehler; ists nicht so?"
+   ]
+  },
+  {
+   "stage": "Rodrigo tritt auf."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Was solls, Rodrigo?",
+    "Ich bitt Euch, folgt dem Leutnant nach, geht doch!"
+   ]
+  },
+  {
+   "stage": "Rodrigo ab."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Und wahrlich schade, daß der edle Mohr",
+    "So wichtigen Platz wie den gleich nach ihm selbst",
+    "Dem Mann vertraut, in dem die Schwachheit wuchert.",
+    "Der tät ein gutes Werk, wer dies dem Mohren",
+    "Entdeckte."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich täts nicht, nicht für ganz Zypern.",
+    "Ich liebe Cassio sehr und gäbe viel,",
+    "Könnt ich ihn heilen. Horch! Was für ein Lärm?"
+   ]
+  },
+  {
+   "stage": "Man ruft hinter der Szene: Hülfe! Hülfe: Cassio kommt zurück und verfolgt den Rodrigo."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Du Lump! Du Schuft!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Nun, Leutnant, was ist Euch?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der Schurke Pflicht mich lehren?",
+    "In eine Korkflasch prügl ich ihn hinein!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Mich prügeln?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Muckst du, Kerl?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Still, lieber Leutnant!"
+   ]
+  },
+  {
+   "stage": "Er hält den Cassio zurück."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ich bitt Euch, haltet ein!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Herr, laßt mich gehn,",
+    "Sonst zeichn ich Eure Fratze!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Geht, Ihr seid trunken!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Trunken?"
+   ]
+  },
+  {
+   "stage": "Sie fechten."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Leise zu Rodrigo] Fort, sag ich! Eil und rufe Meuterei!"
+   ]
+  },
+  {
+   "stage": "Rodrigo ab."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Still doch, Herr Leutnant! Still doch, liebe Herrn!",
+    "He, Hülfe! Leutnant – Herr – Montano – Herr! –",
+    "Helft, Nachbarn! – Nun, das ist 'ne saubre Wache!",
+    "Wer zieht die Glocke denn? O Diavolo!",
+    "Die Stadt wird wach – Pfui, pfui doch, Leutnant! Halt!",
+    "Ihr macht Euch ewige Schande."
+   ]
+  },
+  {
+   "stage": "Othello kommt mit Gefolge."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Was gibts hier?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Teufel, ich blute stark! Er traf mich tödlich!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Bei Euerm Leben, halt!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Halt, Leutnant! Herr! Montano – liebe Herrn –",
+    "Vergaßt Ihr allen Sinn für Rang und Pflicht?",
+    "Halt, hört den General! O schämt Euch! Halt!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Was gibt es hier? Woher entspann sich dies?",
+    "Sind wir denn Türken? Tun uns selber das,",
+    "Was den Ungläubigen der Himmel wehrt?",
+    "Schämt Euch als Christen! Laßt Eur heidnisch Raufen;",
+    "Wer sich noch rührt und zäumt nicht seine Wut,",
+    "Der wagt sein Leben dran; ein Schritt ist Tod.",
+    "Still mit dem Sturmgeläut! Es schreckt die Insel",
+    "Aus ihrer Fassung. Was geschah. Ihr Herrn?",
+    "Ehrlicher Jago, du bist bleich vor Gram,",
+    "Sprich, wer hob an? Bei deiner Lieb, ich wills."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich weiß nicht. Freunde jetzt noch, jetzt im Nu,",
+    "Liebreich und gut wie Bräutigam und Braut,",
+    "Wenn sie zu Bette gehn; und drauf im Nu,",
+    "Als ob sie plötzlich ein Planet verwirrt,",
+    "Das Schwert heraus, und aufeinander stechend",
+    "In blutiger Gegnerschaft. Ich kann nicht sagen,",
+    "Wie dieser wunderliche Kampf begann,",
+    "Und hätt in guter Schlacht die Beine lieber",
+    "Verloren, die dazu hieher mich trugen."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wie, Cassio, kams, daß du dich so vergaßest?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich bitt Euch, Herr, verzeiht, ich kann nicht reden."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Würdger Montan, Ihr schient mir sonst gesittet;",
+    "Die Ruh und edle Haltung Eurer Jugend",
+    "Pries alle Welt, und Euer Name prangte",
+    "Im Lob der Weisen: Sagt mir denn, wie kams,",
+    "Daß Ihr so abgestreift den guten Leumund",
+    "Und Eures Ansehns Reichtum für den Ruf",
+    "Nächtlicher Rauflust hinwerft? Gebt mir Antwort!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Würdger Othello, ich bin schwer verwundet,",
+    "Eur Fähnrich Jago kann Euch Meldung tun",
+    "– Mir fällt das Reden schwer, ich spart es gern –",
+    "Von allem, was ich weiß; doch wüßt ich nicht,",
+    "Worin ich mich in Wort und Tat versündigt,",
+    "Wenn Selbsterhaltung nicht ein Frevel ist",
+    "Und unser Leben schützen ein Vergehn,",
+    "Wann uns Gewalt bedrohte."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Nun, beim Himmel,",
+    "Mein Blut beginnt zu meistern die Vernunft,",
+    "Und Leidenschaft, mein helles Urteil trübend,",
+    "Maßt sich der Führung an; reg ich mich erst,",
+    "Erheb ich nur den Arm, dann soll der Beste",
+    "Vor meinem Streiche fallen. Tut mir kund:",
+    "Wie kam der schnöde Zank? Wer bracht ihn auf?",
+    "Wer immer hier verschuldet dies Vergehn,",
+    "Wär er mir blutsverwandt, mein Zwillingsbruder,",
+    "Verliert mich. –... Was! In der Festung selbst",
+    "– Das Volk noch ungewiß, von Angst betäubt –",
+    "Privatgezänk und Händel anzustiften",
+    "Bei Nacht, und auf des Schlosses höchster Wache?",
+    "'s ist ungeheuer. – Jago, wer begann?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Wer hier parteiisch oder dienstbefreundet",
+    "Mehr oder minder als die Wahrheit spricht,",
+    "Ist kein Soldat."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ha, leg mirs nicht so nah!",
+    "Ich büßte ja die Zunge lieber ein,",
+    "Als daß sie gegen Michael Cassio zeugte;",
+    "Doch glaub ich fest, die Wahrheit reden bringt",
+    "Ihm keinen Nachteil. – So geschahs, mein Feldherr:",
+    "Ich und Montano waren im Gespräch,",
+    "Da kommt ein Mensch, der laut um Hülfe schreit,",
+    "Und Cassio folgt ihm mit gezücktem Schwert,",
+    "Ihn zu verwunden; drauf trat dieser Herr",
+    "Cassio entgegen, bat ihn, still zu sein,",
+    "Und ich derweil verfolgte jenen Schreier,",
+    "Damit sein Ruf nicht, wie es doch geschah,",
+    "Die Stadt erschrecke. Jener, leicht zu Fuß,",
+    "Entlief mir; und ich kehrte um so schneller,",
+    "Weil ich Geklirr und Waffenlärm vernahm",
+    "Und Cassios lautes Fluchen, was bis heut",
+    "Ich nie von ihm gehört: Als ich zurückkam",
+    "– Und das war gleich –, fand ich sie hart zusammen,",
+    "Auf Hieb und Stoß; ganz, wie das zweite Mal,",
+    "Als Ihr sie selber trenntet.",
+    "Mehr von dem Vorfall ist mir nicht bekannt. –",
+    "Doch Mensch ist Mensch, der Beste fehlt einmal;",
+    "Und ob ihm Cassio gleich zu nah getan",
+    "– Wie man in Wut den besten Freund ja schlägt –,",
+    "Doch denk ich, ward von dem, der floh, an Cassio",
+    "So große Kränkung wohl geübt, als kaum",
+    "Geduld ertragen mag."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich weiß wohl, Jago,",
+    "Aus Lieb und Bravheit milderst du die Sache",
+    "Zugunsten Cassios. – Cassio, ich lieb dich;",
+    "Allein mein Leutnant bist du länger nicht. –"
+   ]
+  },
+  {
+   "stage": "Desdemona kommt mit Gefolge."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Seht, ward mein liebes Weib nicht auch geweckt! –",
+    "Ich geb an dir ein Beispiel."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Was gabs hier, mein Teurer?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "'s ist alles gut schon, Liebe, komm zu Bett! –",
+    "Ich selbst will Arzt sein, Herr, für Eure Wunden. –",
+    "Führt ihn nach Haus!"
+   ]
+  },
+  {
+   "stage": "Montano wird weggeführt."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Du, Jago, sieh mit Sorgtalt auf die Stadt,",
+    "Beschwichtige, wen der schnöde Lärm geängstet! –",
+    "Komm, Desdemona; oft im Kriegerleben",
+    "Wird süßer Schlaf der Störung preisgegeben."
+   ]
+  },
+  {
+   "stage": "Alle ab; es bleiben Jago und Cassio."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Seid Ihr verwundet, Leutnant?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "O ja, so, daß kein Arzt mir hilft!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ei, das verhüte der Himmel! –"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Guter Name! Guter Name! Guter Name! O ich habe meinen guten Namen verloren! Ich habe das unsterbliche Teil von mir selbst verloren, und was übrigbleibt, ist tierisch. – Mein guter Name, Jago, mein guter Name! –"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "So wahr ich ein ehrlicher Mann bin, ich dachte, du hättest eine körperliche Wunde empfangen, und das bedeutet mehr als mit dem guten Namen. Der gute Name ist eine nichtige und höchst trügliche Einbildung, oft ohne Verdienst erlangt und ohne Schuld verloren. Du hast überhaupt gar keinen guten Namen verloren, wenn du nicht an diesen Verlust glaubst. Mut, Freund, es gibt ja Mittel, den General wieder zu gewinnen. Du bist jetzt nur in seiner Heftigkeit kassiert; er straft mehr aus Klugheit als aus böser Absicht, just als wenn einer seinen harmlosen Hund schlüge, um einen drohenden Löwen zu schrecken. Gib ihm wieder ein gutes Wort, und er ist dein."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Lieber will ich ein gutes Wort einlegen, daß er mich ganz verstoße, als einen so guten Feldherrn noch länger hintergehn mit einem so leichtsinnigen, trunkenen und unbesonnenen Offizier. Trunken sein? Und wie ein Papagei plappern? Und renommieren und toben, fluchen und Bombast schwatzen mit dem eignen Schatten? O du unsichtbarer Geist des Weins, wenn du noch keinen Namen hast, an dem man dich kennt, so heiße Teufel!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wer wars, den du mit dem Degen verfolgtest? Was hatte er dir getan?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich weiß nicht."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ists möglich?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich besinne mich auf einen Haufen Dinge, aber auf nichts deutlich, auf einen Zank, aber nicht weswegen. O daß wir einen bösen Feind in den Mund nehmen, damit er unser Gehirn stehle! Daß wir durch Frohlocken, Schwärmen, Vergnügen und Aufregung uns in Vieh verwandeln!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Nun, aber du scheinst mir jetzt recht wohl; wie hast du dich so schnell erholt?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Es hat dem Teufel Trunkenheit gefallen, dem Teufel Zorn Platz zu machen. Eine Schwachheit enthüllt mir die andre, damit ich mich recht von Herzen verachten möge."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Geh, du bist ein zu strenger Moralist! Wie Zeit, Ort und die Umstände des Landes beschaffen sind, wünschte ich von Herzen, dies wäre nicht geschehn; da es aber nun einmal so ist, so richte es wieder ein zu deinem Besten!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich will wieder um meine Stelle bei ihm nachsuchen, er wird mir antworten, ich sei ein Trunkenbold! Hätte ich so viel Mäuler als die Hydra, solch eine Antwort würde sie alle stopfen. Jetzt ein vernünftiges Wesen sein, bald darauf ein Narr und plötzlich ein Vieh – o furchtbar! Jedes Glas zuviel ist verflucht, und sein Inhalt ist ein Teufel!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Geh, geh; guter Wein ist ein gutes, geselliges Ding, wenn man mit ihm umzugehn weiß. Scheltet mir nicht mehr auf ihn! Und, lieber Leutnant, ich denke, du denkst, ich liebe dich."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich habe Beweise davon, Freund. – Ich betrunken!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Du oder jeder andre Erdensohn kann sich wohl einmal betrinken, Freund. Ich will dir sagen, was du zu tun hast. Unsers Generals Frau ist jetzt General – das darf ich insofern sagen, als er sich ganz dem Anschauen, der Bewunderung und Auffassung ihrer Reize und Vollkommenheiten hingegeben und geweiht hat. Nun, beichte ihr alles frei heraus, bestürme sie, sie wird dir schon wieder zu deinem Amt verhelfen! Sie ist von so offener, freundlicher, hilfreicher, gnädiger Art, daß sie's für einen Flecken in ihrer Güte halten würde, nicht noch mehr zu tun, als um was sie gebeten wird. Dies zerbrochne Glied zwischen dir und ihrem Manne bitte sie zu schienen; und, mein Vermögen gegen irgend etwas, das Namen hat, dieser Freundschaftsbruch wird die Liebe fester machen als zuvor."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Du rätst mir gut."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich beteure es mit aufrichtiger Liebe und redlichem Wohlwollen."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Das glaube ich zuversichtlich, und gleich morgen früh will ich die tugendhafte Desdemona ersuchen, sich für mich zu verwenden. Ich verzweifle an meinem Glück, wenns mich hier zurückstößt."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ganz recht. Gute Nacht, Leutnant, ich muß auf die Wache."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Gute Nacht, ehrlicher Jago!"
+   ]
+  },
+  {
+   "stage": "Er geht ab."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Und wer ist nun, der sagt, ich sei ein Schurke?",
+    "Da dieser Rat aufrichtig ist und redlich,",
+    "Geprüft erscheint und, in der Tat, der Weg,",
+    "Den Mohren umzustimmen? Denn sehr leicht",
+    "Wird Desdemonas mildes Herz bewegt",
+    "Für eine gute Sache. Segenspendend",
+    "Ist sie wie die Natur. Und dann für sie",
+    "Den Mohren zu gewinnen – gälts der Taufe",
+    "Und der Erlösung Siegel zu entsagen,",
+    "Sein Herz ist so verstrickt von ihrer Liebe,",
+    "Daß sie ihn formt, umformt, tut, was sie will,",
+    "Wie's ihr gelüsten mag, den Gott zu spielen",
+    "Mit seiner Weichheit. Bin ich denn ein Schurke?",
+    "Rat ich dem Cassio solchen Richtweg an",
+    "Zu seinem Glücke? – Höllenpriesterrat!",
+    "Wenn Teufel ärgste Sünde fördern wollen,",
+    "So locken sie zuerst durch frommen Schein,",
+    "Wie ich jetzt tu. Derweil der gute Tropf",
+    "In Desdemona dringt, ihm beizustehn,",
+    "Und sie mit Nachdruck sein Gesuch begünstigt,",
+    "Träuf ich den Gifttrank in Othellos Ohr:",
+    "Daß sie zu eigner Lust zurück ihn ruft.",
+    "Und um so mehr sie strebt, ihm wohlzutun,",
+    "Vernichtet sie beim Mohren das Vertraun.",
+    "So wend ich ihre Tugend selbst zum Laster,",
+    "Und strick ein Netz aus ihrer eignen Güte,",
+    "Das alle soll umgarnen. –",
+    "Nun, Rodrigo?"
+   ]
+  },
+  {
+   "stage": "Rodrigo kommt."
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Ich folge hier der Meute, nicht wie ein Hund, der jagt, sondern wie einer, der nur mit anschlägt. Mein Geld ist fast vertan, ich bin heut nacht tüchtig durchgeprügelt, und ich denke, das Ende wird sein, daß ich für meine Mühe doch etwas Erfahrung gewinne, und so, ganz ohne Geld und mit etwas mehr Verstand, nach Venedig heimkehre."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wie arm sind die, die nicht Geduld besitzen!",
+    "Wie heilten Wunden, als nur nach und nach?",
+    "Du weißt, man wirkt durch Witz und nicht durch Zauber,",
+    "Und Witz beruht auf Stund und günstiger Zeit.",
+    "Gehts denn nicht gut? Cassio hat dich geschlagen,",
+    "Und du, mit wenig Schmerz, kassierst den Cassio.",
+    "Gedeihn auch andre Dinge in der Sonne,",
+    "Die erste Frucht bringt, was zuerst geblüht.",
+    "Beruhige dich! – Beim Kreuz, der Morgen graut,",
+    "Vergnügen und Geschäft verkürzt die Zeit.",
+    "Nun laß mich erst, geh jetzt in dein Quartier!",
+    "Fort, sag ich, du erfährst in kurzem mehr.",
+    "Nein, geh doch nur."
+   ]
+  },
+  {
+   "stage": "Rodrigo ab."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Zwei Dinge sind zu tun:",
+    "Mein Weib muß ihre Frau für Cassio bitten,",
+    "Ich stimme sie dazu;",
+    "Indes nehm ich den Mohren auf die Seite,",
+    "Und führ ihn just hinein, wenn Cassio dringend",
+    "Sein Weib angeht. – Nun helfe mir der Trug!",
+    "So muß es gehn ohn Lauheit und Verzug! –"
+   ]
+  },
+  {
+   "stage": "Er geht ab."
+  }
+ ]
+}

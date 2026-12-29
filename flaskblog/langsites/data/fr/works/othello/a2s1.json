@@ -1,0 +1,618 @@
+{
+ "act": 2,
+ "scene": 1,
+ "setting": "Un port de mer dans l'île de Chypre. — Une plate-forme.",
+ "blocks": [
+  {
+   "stage": "Entrent MONTANO et DEUX OFFICIERS."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "De la pointe du cap que découvrez-vous en mer ?"
+   ]
+  },
+  {
+   "speaker": "PREMIER OFFICIER",
+   "lines": [
+    "Rien du tout, tant les vagues sont fortes ! Entre la mer et le ciel je ne puis reconnaître une voile."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Il me semble que le vent a soufflé bien fort sur terre ; jamais plus fougueux ouragan n'ébranla nos remparts. S'il s'est ainsi déchaîné sur les eaux, quels flancs de chêne pourraient garder leur emboîture, quand des montagnes viennent fondre sur eux ? Qu'apprendrons-nous de ceci ?"
+   ]
+  },
+  {
+   "speaker": "SECOND OFFICIER",
+   "lines": [
+    "La dispersion de la flotte ottomane. Avancez seulement sur le rivage écumant : les flots grondants semblent frapper les nuages ; les lames chassées par le vent, soulevées en masses énormes, semblent jeter leurs eaux sur l'ourse brûlante, et éteindre les étoiles qui gardent le pôle immobile. Je n'ai point encore vu de semblable tourmente sur la mer en furie."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Si la flotte turque n'a pas gagné l'abri de quelque rade, ils sont noyés : il est impossible de supporter ceci au large."
+   ]
+  },
+  {
+   "stage": "Entre un troisième officier."
+  },
+  {
+   "speaker": "TROISIÈME OFFICIER",
+   "lines": [
+    "Des nouvelles, seigneurs ! Nos campagnes sont finies : la tempête effrénée a tellement accablé les Turcs, que leurs projets en sont arrêtés. Un noble vaisseau de Venise a vu la détresse et le terrible naufrage atteindre la plus grande partie de leur flotte."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Quoi ! dites-vous vrai ?"
+   ]
+  },
+  {
+   "speaker": "TROISIÈME OFFICIER",
+   "lines": [
+    "Le navire est déjà sous le môle, un bâtiment de Vérone ; Michel Cassio, lieutenant d'Othello, le vaillant More, est déjà à terre ; le More lui-même est en mer, muni d'une commission expresse pour commander en Chypre."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "J'en suis ravi ; c'est un digne gouverneur."
+   ]
+  },
+  {
+   "speaker": "TROISIÈME OFFICIER",
+   "lines": [
+    "Mais ce même Cassio, en exprimant sa joie du désastre des Turcs, paraît cependant triste, et prie pour le salut du More ; car ils ont été séparés par cette horrible et violente tempête."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Plaise au ciel qu'il soit en sûreté ! J'ai servi sous lui, et l'homme commande en vrai soldat. Allons sur la plage pour voir le navire qui vient d'aborder, et pour chercher des yeux ce brave Othello, jusqu'à ce que les flots et le bleu des airs se confondent sous nos regards en une seule et même étendue."
+   ]
+  },
+  {
+   "speaker": "PREMIER OFFICIER",
+   "lines": [
+    "Allons, car à chaque minute on attend de nouvelles arrivées."
+   ]
+  },
+  {
+   "stage": "Entre Cassio."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Grâces au vaillant officier de cette île belliqueuse qui rend ainsi justice au More ! Oh ! que le ciel prenne sa défense contre les éléments, car je l'ai perdu sur une dangereuse mer !"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Monte-t-il un bon vaisseau ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Sa barque est solidement pontée ; son pilote est habile, et d'une expérience consommée. Aussi l'espérance n'est pas morte dans mon cœur ; elle s'enhardit à l'idée des ressources."
+   ]
+  },
+  {
+   "speaker": "DES VOIX",
+   "lines": [
+    "[Dans le lointain] Une voile ! une voile ! une voile !"
+   ]
+  },
+  {
+   "stage": "Entre un quatrième officier."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Quel est ce bruit ?"
+   ]
+  },
+  {
+   "speaker": "UN OFFICIER",
+   "lines": [
+    "La ville est déserte : des rangées de peuple debout sur le bord de la mer crient : une voile !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Mes espérances lui font prendre la forme du gouverneur."
+   ]
+  },
+  {
+   "stage": "Le canon tire."
+  },
+  {
+   "speaker": "L'OFFICIER",
+   "lines": [
+    "On tire la salve d'honneur. Ce sont nos amis du moins."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Allez, je vous prie, et revenez nous apprendre qui est arrivé."
+   ]
+  },
+  {
+   "speaker": "L'OFFICIER",
+   "lines": [
+    "J'y cours."
+   ]
+  },
+  {
+   "stage": "Il sort."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Dites-moi, cher lieutenant, votre général est-il marié ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Très heureusement… Il a conquis une jeune fille au-dessus de toute description et des récits de la renommée, chef-d'œuvre que ne sauraient peindre les plus habiles pinceaux, et qui dépasse tout ce que la création a de plus parfait."
+   ]
+  },
+  {
+   "stage": "L'officier rentre."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Eh bien ! qui a pris terre ?"
+   ]
+  },
+  {
+   "speaker": "L'OFFICIER",
+   "lines": [
+    "Un officier nommé Jago, l'enseigne du général."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il a fait une heureuse et rapide traversée ! Ainsi les tempêtes elles-mêmes, les mers en courroux, et les vents mugissants, et les tranchants écueils, et les sables amoncelés, traîtres cachés sous les eaux pour arrêter la nef innocente, toutes ces puissances, comme si elles étaient sensibles à la beauté, oublient leur nature malfaisante, et laissent passer en sûreté la divine Desdémona."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Qui est-elle ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Celle dont je vous parlais ; le général de notre grand général qui l'a remise à la conduite du hardi Jago. Son arrivée ici devance nos pensées ; en sept jours de passage ! Grand Jupiter ! garde Othello. Enfle sa voile de ton souffle puissant ; permets que son grand vaisseau apporte la joie dans cette rade ; qu'il vienne sentir les vifs transports de l'amour dans les bras de Desdémona, allumer notre courage éteint, et répandre la confiance dans Chypre."
+   ]
+  },
+  {
+   "stage": "Entrent Desdémona, Émilia, Jago, Roderigo et des serviteurs."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "— Oh ! voyez ! le trésor du vaisseau est descendu à terre ! Habitants de Chypre, fléchissez le genou devant elle. Salut à toi, noble dame ; que la faveur des cieux te précède, te suive, t'environne de toutes parts !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je vous remercie, brave Cassio ; quelles nouvelles pouvez-vous m'apprendre de mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il n'est pas encore arrivé ; tout ce que je sais, c'est qu'il est bien et sera bientôt ici."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh !… Je crains pourtant… Comment avez-vous été séparés ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est ce grand combat des cieux et des mers qui nous a séparés. — Mais écoutons ; une voile !"
+   ]
+  },
+  {
+   "speaker": "DES VOIX",
+   "lines": [
+    "[Au loin] Une voile ! une voile !"
+   ]
+  },
+  {
+   "stage": "On entend des coups de canon."
+  },
+  {
+   "speaker": "UN OFFICIER",
+   "lines": [
+    "Ils saluent la citadelle. C'est sans doute encore un ami."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Allez aux nouvelles. — Cher enseigne, vous êtes le bienvenu. [À Émilia] Et vous aussi, madame. — Bon Jago, ne vous offensez point de ma hardiesse ; c'est mon éducation qui me donne cette courtoisie téméraire."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Si elle était pour vous aussi prodigue de ses lèvres qu'elle l'est souvent pour moi de sa langue, vous en auriez bientôt assez."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! elle ne parle jamais."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Beaucoup trop, sur mon âme. Je l'éprouve toujours, quand j'ai envie de dormir. Devant vous, madame, je l'avoue, elle retient sa langue au fond de son cœur, et ne querelle que dans ses pensées."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Vous avez peu de raisons de parler ainsi."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allez, allez, vous êtes muettes comme des peintures hors de chez vous, et bruyantes comme des cloches dans vos chambres ; de vrais chats sauvages dans la maison, des saintes quand vous injuriez ; des démons quand on vous offense ; vous perdez à vous divertir le temps que vous devriez à vos affaires, et vous n'êtes des femmes de ménage que dans vos lits."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Fi ! calomniateur !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oui, que je sois un Turc s'il n'est pas vrai que vous vous levez pour jouer, et que vous vous couchez pour travailler."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je ne vous chargerai pas d'écrire mon éloge."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Non, ne m'en chargez pas."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que dirais-tu de moi si tu avais à me louer ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Belle dame, dispensez-m'en ; je ne suis rien si je ne puis critiquer."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Allons, essaye. A-t-on couru vers le port ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oui, madame."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je ne suis pas gaie ; mais je trompe ce que je suis en m'efforçant de paraître autrement. — Voyons, comment ferais-tu mon éloge ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "J'y songe, mais ma pensée tient à ma tête comme la glu à la laine ; il faut, pour l'en faire sortir, arracher le cerveau et tout. — Cependant ma muse est en travail, et voici de quoi elle accouche :",
+    "Sa femme est belle et spirituelle.",
+    "La beauté est faite pour qu'on en jouisse,",
+    "Et l'esprit sert à faire jouir de la beauté."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Bel éloge ! — Et si elle est noire et spirituelle ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Si elle est noire et spirituelle,",
+    "Elle trouvera un blanc qui s'accommodera de sa noirceur."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "C'est pis encore."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mais si elle est belle et sotte ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Celle qui est belle n'est jamais sotte ;",
+    "Car sa sottise même l'aide à avoir un enfant."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ce sont de vieux propos bons pour faire rire les fous dans un cabaret. Et quel misérable éloge as-tu à donner à celle qui est laide et sotte ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il n'y en a point de si laide et de si sotte",
+    "Qui ne fasse tous les malins tours que font celles",
+    "Qui sont spirituelles et jolies."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! quelle lourde ignorance ! tu loues le mieux celle qui le mérite le moins. Mais quel éloge réserves-tu à la femme vraiment méritante qui, par l'autorité de sa vertu, obtient de force les hommages de la malice même ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Celle qui a toujours été belle et jamais vaine,",
+    "Qui a su parler et n'a jamais crié ;",
+    "Qui n'a jamais manqué d'or, et cependant n'a jamais fait de sottises ;",
+    "Qui s'est refusé ses fantaisies, en disant : — Maintenant je pourrais ;",
+    "Celle qui, étant courroucée et maîtresse de se venger,",
+    "À ordonné à l'offense de demeurer et à la colère de s'enfuir ;",
+    "Celle qui n'a jamais été assez fragile dans sa sagesse",
+    "Pour échanger la tête d'un brochet contre la queue d'un saumon ;",
+    "Celle qui a pu penser et ne pas découvrir sa pensée ;",
+    "Qui a pu voir des amants la suivre, et ne pas regarder par derrière,",
+    "Celle-là est un phénix, si jamais il y a eu un phénix."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Et à quoi est-elle bonne ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "À allaiter des idiots et à inscrire le compte de la petite bière."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! la sotte et ridicule conclusion ! Émilia, n'apprends rien de lui, quoiqu'il soit ton mari. Qu'en dites-vous, Cassio ? N'est-ce pas un censeur bien hardi et bien libre ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Il parle grossièrement, madame : vous l'aimerez mieux comme soldat que comme bel esprit."
+   ]
+  },
+  {
+   "stage": "Desdémona fait quelques pas vers le port, Cassio lui donne la main et s'éloigne avec elle."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il lui prend la main. — Ah ! bon, parle-lui à l'oreille. — Oui, avec ce réseau si frêle, je prendrai ce grand papillon de Cassio. — Souris-lui ; bon, va. — C'est avec ta galanterie même que je t'attraperai. — Tu parles bien : c'est cela. — Si pour ces fadaises tu te vois dépouillé de ta lieutenance, mieux eût valu baiser moins souvent tes trois doigts ; — voilà que tu recommences à te donner les airs d'un aimable galant. — À merveille ! beau baiser, superbe révérence ! — Rien de mieux. — Comment, encore ! tes doigts pressés sur tes lèvres ? — Je voudrais, tant je t'aime, qu'ils fussent des tuyaux de seringue !"
+   ]
+  },
+  {
+   "stage": "Une trompette se fait entendre."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "— Ah ! le More ; je reconnais sa trompette."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "C'est lui-même."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Courons au-devant de lui ; allons le recevoir."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Regardez, le voici qui s'avance."
+   ]
+  },
+  {
+   "stage": "Entre Othello avec sa suite."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ô ma belle guerrière !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon cher Othello !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je suis aussi surpris que charmé de vous trouver ici arrivée avant moi ! Ô joie de mon âme ! Si chaque tempête doit être suivie de pareils calmes, que les vents se déchaînent jusqu'à réveiller la mort ; que la barque labourant les mers s'élève sur des montagnes de vagues aussi hautes que l'Olympe, et redescende ensuite aussi bas que l'enfer ! Ah ! c'est maintenant qu'il faudrait mourir pour comble de bonheur ; car mon âme est pleine d'une joie si parfaite qu'aucun ravissement semblable ne pourra m'être accordé dans le cours inconnu de ma destinée."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que le ciel ne le permette pas ! mais plutôt puissent notre amour et nos joies aller toujours croissant avec le nombre de nos jours !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Exaucez son vœu, puissances célestes ! Je ne saurais assez parler de mon bonheur : il m'étouffe. C'est trop de joie ! Ah ! que ce baiser, et cet autre encore…"
+   ]
+  },
+  {
+   "stage": "Il l'embrasse."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "soient toute la dispute que jamais nos cœurs élèvent entre nous !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À part] Oh ! vous voilà à l'unisson : mais sur mon honneur je relâcherai les cordes qui font cette musique."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Venez, allons à la citadelle : j'ai des nouvelles, amis, nos guerres sont terminées : les Turcs sont engloutis. Comment se portent nos vieilles connaissances de l'île ? — Mon amour, vous êtes bien accueillie en Chypre : j'ai trouvé beaucoup d'affection parmi eux. Ô ma chère, je parle à tort et à travers, je suis fou de joie. Bon Jago, je te prie ; va au port, et fais débarquer mon bagage : amène avec toi le pilote à la citadelle ; c'est un brave marin, et son mérite a droit à nos égards. Viens, Desdémona, encore une fois sois la bienvenue à Chypre !"
+   ]
+  },
+  {
+   "stage": "Othello et Desdémona sortent avec leur suite."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Viens me retrouver au port ; viens. — On dit que les hommes pusillanimes, quand ils sont amoureux, ont plus de courage qu'ils n'en ont reçu de la nature. Si donc tu as du cœur, écoute-moi. Le lieutenant veille cette nuit au corps de garde : avant tout, je dois te prévenir que Desdémona est décidément éprise de lui."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "De lui ? cela n'est pas possible."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mets ainsi le doigt sur tes lèvres, et laisse ton âme s'instruire. Remarque avec quelle violence elle a d'abord aimé le More ; et pourquoi ? pour ses forfanteries, et les mensonges bizarres qu'il lui débitait. L'aimera-t-elle toujours pour ce bavardage ? garde-toi de le penser. Il faut à ses yeux quelque chose qui nourrisse son amour ; et quel plaisir trouvera-t-elle à regarder le diable ? — Quand la jouissance a refroidi le sang, pour l'enflammer de nouveau et redonner à la satiété de nouveaux désirs, il faut de l'agrément dans la figure, de la sympathie d'âge, de goûts, de beauté, toutes choses qui manquent au More. Faute de ces convenances nécessaires, sa délicatesse va sentir qu'elle a été abusée ; bientôt son cœur commencera à se soulever, elle se dégoûtera du More, et le détestera : la nature elle-même saura bien l'instruire, et la pousser à quelque nouveau choix. Maintenant, Roderigo, cela convenu (et c'est une conséquence naturelle, et qui n'est pas forcée), quel homme est placé aussi près de cette bonne fortune que Cassio ? C'est un drôle très bavard ; sa conscience ne va pas plus loin qu'à lui faire prendre des formes décentes et convenables, pour satisfaire plus sûrement ses désirs cachés et ses penchants déréglés. Non, nul n'est mieux placé que lui : le drôle est adroit et souple, habile à saisir l'occasion : il sait feindre et revêtir les apparences de toutes les qualités qu'il n'a pas. C'est un fourbe diabolique : d'ailleurs le drôle est beau, jeune ; il a tout ce que cherchent la folie et les esprits sans expérience. C'est un fourbe accompli, dangereux comme la peste, et déjà la femme a appris à le connaître."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je ne puis croire ce que vous dites ; elle est du naturel le plus vertueux."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Fausse monnaie ! le vin qu'elle boit est fait de raisin. Si elle avait été si vertueuse, elle n'eût jamais aimé le More. Pure grimace ! Ne l'avez-vous pas vue jouer avec la main de Cassio ? ne l'avez-vous pas remarqué ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Oui, je l'ai vu ; mais c'était une pure politesse."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Pure corruption ; j'en jure par cette main : c'est le prélude mystérieux de toute l'histoire des voluptés et des pensées impures. Leurs lèvres s'approchaient de si près que leurs haleines s'embrassaient : pensées honteuses, Roderigo ! quand ces avances mutuelles ouvrent ainsi la voie, les actions décisives suivent de près, comme un dénoûment infaillible. Allons donc… — Mais seigneur, laissez-moi vous diriger. Je vous ai amené de Venise ; veillez cette nuit ; voici la consigne que je vous impose : Cassio ne vous connaît point ; je ne serai pas loin de vous ; trouvez quelque occasion d'irriter Cassio, soit en prenant un ton haut, soit en vous moquant de sa discipline, ou sur tout autre prétexte qu'il vous plaira : le moment vous le fournira mieux que moi."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Soit."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il est violent et prompt à la colère ; peut-être vous frappera-t-il de sa canne. Provoquez-le pour qu'il vous frappe ; car, sous ce prétexte, j'exciterai dans l'île une émeute si forte que, pour l'apaiser, il faudra que Cassio tombe. Par là, aidé des moyens que j'aurai alors pour vous servir, vous vous verrez plus tôt au terme de vos désirs ; et les obstacles seront tous écartés : sans quoi nul espoir de succès pour nous."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je le ferai, si j'en trouve une occasion favorable."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Je vous le garantis. Venez dans un moment me rejoindre à la citadelle. Je suis chargé de transporter ses équipages à terre. Adieu."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Adieu."
+   ]
+  },
+  {
+   "stage": "Roderigo sort."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Seul] Que Cassio l'aime, je le crois sans peine : qu'elle aime Cassio, cela est naturel et très vraisemblable. Le More, quoique je ne le puisse souffrir, est d'une nature constante, aimante et noble ; j'ose répondre qu'il sera pour Desdémona un mari tendre. — Et moi je l'aime, non pas précisément par amour du plaisir, quoique peut-être j'aie à répondre d'un péché aussi grave ; mais j'y suis conduit en partie par le besoin de nourrir ma vengeance, car je soupçonne que ce More lascif s'est glissé dans ma couche. Cette pensée, comme une substance empoisonnée, me ronge le cœur : et rien ne peut, rien ne pourra satisfaire mon âme, que je ne lui aie rendu la pareille, femme pour femme, ou si j'échoue de ce côté, que je n'aie plongé le More dans une jalousie si terrible, qu'elle soit incurable à la raison. Or, pour y réussir, si ce pauvre traqueur amené de Venise, et que j'emploie à cause de l'ardeur qu'il met à chasser, demeure ferme où je l'ai mis, je tiendrai notre Michel Cassio à la gorge, je le noircirai auprès du More sans ménagement ; — oui ; car je crains que Cassio n'ait eu envie aussi de mon bonnet de nuit. — Je veux amener le More à me chérir, à me remercier, à me récompenser d'avoir si bien fait de lui un âne, et d'avoir troublé la paix de son âme jusqu'à la frénésie : — Tout est ici ; [Ridant son front] mais confus encore. La fourberie ne se laisse jamais voir en face qu'au moment d'agir."
+   ]
+  },
+  {
+   "stage": "Il sort."
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "act": 3,
+ "scene": 1,
+ "setting": "Sala del castillo.",
+ "blocks": [
+  {
+   "stage": "CASIO y MÚSICOS."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Yo os pago. Tocad un breve rato para festejar el natalicio del gobernador."
+   ]
+  },
+  {
+   "stage": "Sale el Bufón."
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Señores, ¿vuestros instrumentos han adquirido en Nápoles esa voz tan gangosa?"
+   ]
+  },
+  {
+   "speaker": "MÚSICOS",
+   "lines": [
+    "¿Qué decís?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Tomad dinero: el gobernador gusta tanto de vuestra música que os paga para que no continuéis."
+   ]
+  },
+  {
+   "speaker": "MÚSICO 1.º",
+   "lines": [
+    "Bien, señor. Callaremos."
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Tocad solo alguna música que no se oiga, si es que la sabéis. En cuanto a la que se oye, el general no puede sufrirla."
+   ]
+  },
+  {
+   "speaker": "MÚSICOS",
+   "lines": [
+    "Nunca hemos sabido tales músicas."
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Pues idos con la vuestra a otra parte, porque si no, me iré yo. ¡Idos lejos!"
+   ]
+  },
+  {
+   "stage": "Se van."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Oyes, amigo?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "No oigo al amigo: te oigo a ti."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Basta de bromas: toma una moneda de oro. Si la dama que acompaña a la mujer del gobernador está ya levantada, dile que un tal Casio quiere hablarla. ¿Se lo dirás?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Ya está levantada, y si la encuentro, le diré lo que deseáis."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Díselo, amigo mío."
+   ]
+  },
+  {
+   "stage": "Se va el Bufón. — Sale Yago."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Bien venido, Yago."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿No os habéis acostado?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Era casi de día, cuando me separé de ti. Ahora he enviado un recado a tu mujer, para que me facilite una entrevista con Desdémona."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Yo haré que la veas, y procuraré alejar a Otelo, para que no os interrumpa."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "De todas veras te lo agradeceré. [Aparte] Ni en Florencia misma he hallado hombre tan cortés y atento."
+   ]
+  },
+  {
+   "stage": "Sale Emilia."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Buenos días, teniente. Mucho siento el percance que os ha pasado, pero creo que al fin ha de remediarse. De ello están hablando el gobernador y su mujer. Ella os defiende mucho. Otelo replica que heristeis a una persona muy conocida en Chipre: que era forzoso el castigo, y que por eso os destituyó. Pero como es tan amigo vuestro, no tardará en devolveros el empleo, apenas haya ocasión propicia."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "A pesar de todo, me parece conveniente hablar a solas a Desdémona, si es que mi pretensión no te parece descabellada."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ven conmigo: yo te llevaré a sitio donde puedas hablarla con toda libertad."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Mucho os agradeceré tal favor."
+   ]
+  },
+  {
+   "stage": "Se van."
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+{
+ "act": 4,
+ "scene": 2,
+ "setting": "Une chambre dans le château.",
+ "blocks": [
+  {
+   "stage": "Entrent OTHELLO, ÉMILIA."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Vous n'avez donc rien vu ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ni rien entendu, ni jamais rien soupçonné."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Mais vous les avez vus elle et Cassio ensemble."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mais alors je n'ai rien vu de mal ; et cependant j'entendais chaque syllabe qui était prononcée entre eux."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi ! ils ne se sont jamais parlé bas ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Jamais, mon seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ils ne vous ont jamais renvoyée ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Jamais."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Pour aller lui chercher son éventail, ses gants, son masque, ou quoi que ce soit ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Jamais, mon seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cela est étrange."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "J'ose vous répondre, seigneur, qu'elle est fidèle : j'y engage mon âme. Si vous pensez autre chose, bannissez cette pensée, elle abuse votre cœur. Si quelque misérable vous a mis des soupçons en tête, que le ciel lui envoie pour salaire la malédiction du serpent ; car si elle n'est pas vertueuse, chaste et sincère, il n'y a point de mari heureux ; la plus pure des femmes est impure comme la calomnie."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Dites-lui de venir, allez."
+   ]
+  },
+  {
+   "stage": "Émilia sort."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Elle en dit assez ; mais ce n'est qu'une entremetteuse qui n'en peut dire davantage. — L'autre est une adroite coquine qui tient enfermés sous le verrou et la clef d'infâmes secrets, et cependant elle se met à genoux, et elle prie !… Je le lui ai vu faire."
+   ]
+  },
+  {
+   "stage": "Entre Desdémona avec Émilia."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mon seigneur, que voulez-vous de moi ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Je vous prie, ma poule, venez ici."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Où vous plaît-il ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Que je voie dans vos yeux. Regardez-moi en face."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quelle horrible fantaisie vous saisit ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "[À Émilia] Les femmes de votre métier, madame, laissent les amants tête-à-tête et ferment la porte ; puis elles toussent ou crient hem ! hem ! si quelqu'un survient. À votre office, à votre office. — Allons, dépêchez-vous."
+   ]
+  },
+  {
+   "stage": "Émilia sort."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "[Tombe à genoux] Je vous le demande à genoux, mon seigneur, que signifie votre discours ? J'entends votre fureur dans vos paroles, mais je ne comprends pas vos paroles."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Qu'es-tu ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Votre femme, monseigneur, votre fidèle et loyale femme."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Viens, jure-le, damne-toi, de peur, comme tu ressembles aux êtres célestes, que les démons eux-mêmes n'osent s'emparer de toi. Damne-toi donc par un double crime ; jure que tu m'es fidèle."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Le ciel sait que cela est vrai !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Le ciel sait que tu es perfide comme l'enfer."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Envers qui, mon seigneur ? avec qui ? Comment suis-je perfide ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ah ! Desdémona ! va-t'en, va-t'en, va-t'en !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! jour fatal ! pourquoi pleurez-vous ? Suis-je la cause de ces larmes, mon seigneur ? Si vous soupçonnez mon père d'être l'auteur de votre rappel, n'en rejetez pas le reproche sur moi : si vous l'avez perdu, moi aussi je l'ai perdu."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "S'il avait plu au ciel de m'éprouver par le malheur, s'il avait fait pleuvoir sur ma tête nue tous les maux et toutes les humiliations, s'il m'avait plongé jusqu'au cou dans la pauvreté, s'il avait livré aux fers moi et mes plus belles espérances, j'aurais trouvé dans quelque coin de mon âme un reste de patience : mais, hélas ! faire de moi un objet en butte au mépris qui dirigera vers moi son doigt immobile… Oh ! oh !… Eh bien ! cela même, j'aurais pu le supporter. — Oui, oui, je l'aurais pu. — Mais l'asile où j'avais enfermé tous les trésors de mon cœur, là où je dois vivre ou perdre la vie, la source où je puise mon existence, qui autrement se tarit, en être chassé, ou ne la garder que comme une citerne où d'impurs crapauds viennent s'unir ! — Toi-même, ô patience, jeune chérubin aux lèvres de rose, voilà de quoi décolorer ton teint et rendre ta face aussi sombre que l'enfer !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "J'espère que mon noble seigneur me tient pour vertueuse."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Oui, comme les mouches d'été, dans les boucheries, qui s'animent en battant des ailes. — Ô toi, fleur des bois qui es si belle et exhales un parfum si doux que tu enivres les sens !… — Je voudrais que tu ne fusses jamais née !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! quel crime ai-je commis, sans le savoir ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ce beau visage, ce livre admirable était-il donc fait pour écrire dessus prostituée ? — Ce que tu as, ce que tu as commis ? — Ô fille publique, si je disais ce que tu as fait, un feu ardent embraserait mes joues et toute pudeur serait réduite en cendres ! Ce que tu as commis ? le ciel s'en bouche le nez et la lune ferme les yeux ; le souffle lascif du vent qui baise tout ce qu'il rencontre se tait dans le sein de la terre, pour ne pas l'entendre. Ce que tu as commis ? Indigne effrontée !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Au nom du ciel, vous me faites injure."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "N'êtes-vous pas une prostituée ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, comme il est vrai que je suis chrétienne. Si me conserver à mon époux pure de tout attouchement illégitime, c'est n'être pas une impudique ; non, je ne suis pas une…"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quoi ! tu n'es pas une prostituée ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, sur mon salut."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Est-il possible ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! Dieu, aie pitié de nous !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "En ce cas je vous demande grâce. Je vous prenais pour cette rusée courtisane de Venise qui a épousé Othello."
+   ]
+  },
+  {
+   "stage": "Rentre Émilia."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "— Vous, madame, qui remplissez l'office opposé à celui de saint Pierre, et qui ouvrez les portes de l'enfer : vous ! vous ! oui, vous ! nous avons fini. — Voilà de l'argent pour votre peine : je vous prie, tournez la clef et gardez-nous le secret."
+   ]
+  },
+  {
+   "stage": "Il sort."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! que rêve donc cet homme ? comment êtes-vous, madame ? ma chère maîtresse, comment êtes-vous ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "À moitié endormie, je crois."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Chère maîtresse, qu'est-il arrivé à mon seigneur ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "À qui ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hé ! à mon seigneur, madame."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Qui est ton seigneur ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Celui qui est aussi le vôtre, chère maîtresse."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je n'en ai point : ne me parle pas, Émilia. Je ne puis pas pleurer, et je ne pourrais te répondre que par mes larmes. — Je t'en prie, place ce soir sur mon lit les draps du jour de mes noces ; — ne l'oublie pas ; et va cherches ton mari."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Dieu ! quel changement !"
+   ]
+  },
+  {
+   "stage": "Elle sort."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Il était juste que je fusse ainsi traitée. Oui, bien juste. — Comment me suis-je conduite pour qu'il ait pu concevoir sur moi le moindre soupçon du plus grand des crimes ?"
+   ]
+  },
+  {
+   "stage": "Rentrent Jago et Émilia."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quel est votre bon plaisir, madame ? comment vous trouvez-vous ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je ne saurais le dire. Ceux qui instruisent de jeunes enfants s'y prennent avec douceur et en leur imposant des tâches légères. Il aurait dû me gronder ainsi ; car en vérité je suis une enfant quand on me gronde."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Qu'y a-t-il donc, madame ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Hélas ! Jago, mon seigneur l'a traitée d'infâme ; il l'a accablée de tant de mépris et d'outrages qu'un cœur fidèle ne peut le supporter."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Suis-je ce qu'il m'a nommée, Jago ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quel nom, belle dame ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Celui qu'elle a dit que mon mari m'avait donné."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Il l'a appelée prostituée. Un mendiant dans son ivresse n'eût pas vomi de semblables injures sur la compagne de sa misère."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Pourquoi s'est-il emporté de la sorte ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je n'en sais rien : je suis certaine que je ne suis pas ce qu'il dit."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ne pleurez pas, ne pleurez pas : hélas ! funeste jour !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "A-t-elle renoncé à tant de nobles alliances, à son père et à son pays, et à ses amis, pour s'entendre appeler prostituée ? Cela ne ferait-il pas pleurer ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "C'est ma misérable destinée."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Que le ciel le punisse de son emportement ! D'où lui vient cette fantaisie ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ah ! Dieu le sait."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je veux être pendue si ce n'est pas quelque infatigable coquin, quelque drôle actif et adroit, quelque esclave perfide et flagorneur, qui, pour surprendre quelque emploi, aura forgé cette calomnie : je veux être pendue, si cela n'est pas !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Fi ! cela est impossible ; il n'y a point d'homme semblable."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "S'il y en a un, que le ciel lui pardonne !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Que le gibet lui pardonne, et que l'enfer dévore ses os ! — Pourquoi l'appellerait-il prostituée ? Qui lui fait la cour ? en quel lieu ? dans quel temps ? de quelle manière ? avec quelle apparence ? Le More est trompé par quelque indigne misérable, quelque grossier coquin, quelque méchant fourbe. Ô ciel ! que ne démasques-tu de pareils scélérats ? Que ne mets-tu à la main de chaque honnête homme un fouet pour flageller le drôle tout nu, d'un bout du monde à l'autre, depuis l'orient jusqu'au couchant !"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Parlez plus bas."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ô fi ! fi ! de cet homme. C'était aussi quelque compagnon de cette trempe qui vous mit l'esprit sens dessus dessous, quand vous me soupçonnâtes d'une intrigue avec le More."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Allez, vous êtes une écervelée."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ô bon Jago, que ferai-je pour ramener le cœur de mon mari ? Bon ami, va le trouver ; par cette lumière du ciel, j'ignore comment j'ai pu le perdre. Je tombe ici à genoux ; si jamais ma volonté eut quelque tort envers son amour, en pensée, en parole ou en action ; si jamais mes yeux, mes oreilles, aucun de mes sens, ont pu se complaire en quelque autre objet que lui ; et s'il n'est pas vrai que je l'aime encore, que je l'ai toujours aimé, et que je l'aimerai toujours tendrement quand il me rejetterait loin de lui dans la misère par un divorce… que toute consolation m'abandonne ! La dureté peut beaucoup, et sa dureté peut détruire ma vie, mais jamais altérer mon amour. Je ne peux pas dire prostituée : — ce mot me fait horreur maintenant que je le prononce ; mais tous les vains trésors du monde ne me feraient pas commettre l'action qui pourrait mériter ce titre."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Calmez-vous, je vous prie ; ce n'est qu'un moment d'humeur. Les affaires d'État l'irritent, et c'est vous qu'il gronde."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "S'il n'y avait pas d'autre cause…"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ce n'est que cela, je le garantis."
+   ]
+  },
+  {
+   "stage": "Des trompettes."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Écoutez : ces trompettes annoncent le souper. Les grands messagers de Venise vous attendent. Entrez et ne pleurez plus ; tout ira bien."
+   ]
+  },
+  {
+   "stage": "Sortent Desdémona et Émilia."
+  },
+  {
+   "stage": "Entre Roderigo."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! Roderigo ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je ne trouve pas que tu agisses franchement avec moi."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quelle preuve du contraire ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Chaque jour tu me trompes par quelque nouvelle ruse, et à ce qu'il me semble, tu m'éloignes de toutes les occasions, bien plutôt que tu ne me procures quelque espérance. Je ne veux pas le supporter plus longtemps ; et même je ne suis pas encore décidé à digérer en silence ce que j'ai déjà follement souffert."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Voulez-vous m'écouter, Roderigo ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Bah ! je n'ai que trop écouté. Vos paroles et vos actions ne sont pas cousines."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous m'accusez très injustement."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "De rien qui ne soit vrai. Je me suis dépouillé de toutes mes ressources. Les bijoux que vous avez reçus de moi pour les offrir à Desdémona auraient à demi corrompu une religieuse. Vous m'avez dit qu'elle les avait acceptés ; et en retour vous m'avez apporté l'espoir et la consolation d'égards prochains et d'un payement assuré ; mais je ne vois rien."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Bon, poursuivez, fort bien."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Fort bien, poursuivez : je ne puis poursuivre, voyez-vous, et cela n'est pas fort bien ; au contraire, je dis qu'il y a ici de la fraude, et je commence à croire que je suis dupe."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Fort bien."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je vous répète que ce n'est pas fort bien. — Je veux me faire connaître à Desdémona. Si elle me rend mes bijoux, j'abandonnerai ma poursuite, et je me repentirai de mes recherches illégitimes. Sinon, soyez sûr que j'aurai raison de vous."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous avez tout dit ?"
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Oui ; et je n'ai rien dit que je ne sois bien résolu d'exécuter."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Eh bien ! je vois maintenant que tu as du sang dans les veines, et je commence à prendre de toi meilleure opinion que par le passé. Donne-moi ta main, Roderigo ; tu as conçu contre moi de très justes soupçons ; cependant je te jure que j'ai agi très sincèrement dans ton intérêt."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Il n'y a pas paru."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Il n'y a pas paru, je l'avoue ; et vos doutes ne sont point dénués de raison et de jugement. Mais, Roderigo, si tu as vraiment en toi ce que je suis maintenant plus disposé que jamais à y croire, je veux dire de la résolution, du courage et de la valeur, montre-le cette nuit ; et si la nuit suivante tu ne possèdes pas Desdémona, fais-moi sortir traîtreusement de ce monde, et dresse des embûches contre ma vie."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Quoi ! qu'est ceci ? Y a-t-il en cela quelque lueur, quelque apparence de raison ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Seigneur, il est arrivé des ordres exprès de Venise pour mettre Cassio à la place d'Othello."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Est-il vrai ? Othello et Desdémona vont donc retourner à Venise ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Non, non ; il va en Mauritanie, et emmène avec lui la belle Desdémona, à moins que son séjour ici ne soit prolongé par quelque accident ; et pour cela, il n'est point de plus sûr moyen que d'écarter ce Cassio."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Que voulez-vous dire ? — L'écarter ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Quoi ! en le mettant hors d'état de succéder à Othello, en lui faisant sauter la cervelle."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Et c'est là ce que vous voulez que je fasse ?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Oui, si vous osez vous rendre service et justice vous-même. Ce soir il soupe chez une fille de mauvaise vie, et je dois aller l'y trouver. Il ne sait rien encore de sa brillante fortune. Si vous voulez l'épier au sortir de là (et je m'arrangerai pour que ce soit entre minuit et une heure), vous pourrez faire de lui tout ce qu'il vous plaira. Je serai à deux pas prêt à vous seconder ; il tombera entre nous deux. Venez, ne restez pas ébahi du projet ; mais suivez-moi. Je vous prouverai si bien la nécessité de sa mort, que vous vous sentirez obligé de la lui donner. Allons, il est grandement l'heure de souper, et la nuit s'avance vers son milieu. À l'œuvre."
+   ]
+  },
+  {
+   "speaker": "RODERIGO",
+   "lines": [
+    "Je veux bien savoir auparavant la raison de tout ceci."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Vous serez satisfait."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "act": 3,
+ "scene": 4,
+ "setting": "Toujours dans le château.",
+ "blocks": [
+  {
+   "stage": "Entrent DESDÉMONA et ÉMILIA suivies du BOUFFON."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Savez-vous, drôle, où est caché le lieutenant Cassio ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Je ne puis dire qu'il soit caché quelque part."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quoi donc ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "C'est un soldat, et, pour moi, dire qu'un soldat se cache, c'est le frapper."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Allons-donc, où loge-t-il ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Vous dire où il loge, ce serait vous dire par où je mens."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que veut dire tout cela ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Je ne sais où il loge ; et pour moi, supposer un logement et vous dire : « Il loge ici ou là, » ce serait mentir par ma gorge."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Pouvez-vous aller le chercher et vous informer du lieu où il est ?"
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Je questionnerai tout le monde sur lui, et par mes questions, je dicterai les réponses."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Cherchez-le, dites-lui de venir, annoncez-lui que j'ai touché mon seigneur en sa faveur, et que j'espère que tout ira bien."
+   ]
+  },
+  {
+   "speaker": "LE BOUFFON",
+   "lines": [
+    "Ceci est à la portée de l'esprit d'un homme, et je vais l'entreprendre."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Où puis-je avoir perdu ce mouchoir, Émilia ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je ne sais, madame."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Crois-moi, j'aimerais mieux avoir perdu ma bourse pleine de crusades : et si mon noble More n'avait pas une belle âme où n'entrent point les bassesses de tant de jalouses créatures, il y en aurait assez pour lui donner de mauvaises pensées."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Il n'est donc pas jaloux ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Qui, lui ? Je crois que le soleil sous lequel il est né a purgé son sang de toutes ces humeurs."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Regardez, le voilà qui vient."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je ne le quitte plus qu'il n'ait rappelé Cassio."
+   ]
+  },
+  {
+   "stage": "Entre Othello."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Eh bien ! seigneur, comment allez-vous ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Bien, ma bonne dame. [À part] Oh ! qu'il est difficile de dissimuler ! — Comment vous portez-vous, Desdémona ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Bien, mon bon seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Donnez-moi votre main. Cette main est moite, madame."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Elle n'a encore éprouvé ni les atteintes de l'âge, ni celles du chagrin."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ceci dénote une grande fécondité et un cœur facile. — Chaude, chaude et moite ! — Cette main dit qu'il vous faut de la retraite, moins de liberté, des jeûnes, des prières, des mortifications, de pieux exercices ; car il y a ici un jeune et ardent démon, qui souvent se révolte : voilà une bonne main, une main bien franche !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oh ! vous pouvez bien le dire avec vérité, car ce fut cette main qui donna mon cœur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Une main libérale ! Jadis le cœur donnait la main ; maintenant, dans notre blason moderne, c'est la main qu'on donne et non plus le cœur."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je ne sais ce que vous voulez dire ; revenons à votre promesse."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Quelle promesse, ma belle ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "J'ai envoyé dire à Cassio de venir vous parler."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "J'ai un rhume opiniâtre qui m'importune : prêtez-moi votre mouchoir."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Le voilà, seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Celui que je vous ai donné."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je ne l'ai pas sur moi."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Non ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Non, en vérité, seigneur."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Vous avez tort. C'est une Égyptienne qui avait donné ce mouchoir à ma mère ! et c'était une magicienne qui savait presque lire dans les pensées. Elle lui promit que, tant qu'elle le conserverait, il la rendrait toujours aimable et soumettrait complétement mon père à son amour ; mais que si elle le perdait ou le donnait, les yeux de mon père ne la verraient plus qu'avec dégoût, et chercheraient ailleurs de nouveaux caprices. En mourant elle me le donna, et me recommanda, quand ma destinée me ferait épouser une femme, de le lui donner aussi. Je l'ai fait, et prenez-en bien soin. Conservez-le précieusement comme la prunelle de votre œil. Le perdre ou le donner serait un malheur que n'égalerait aucun autre."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Est-il possible ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Cela est vrai. — Il y a une vertu magique dans le tissu de ce mouchoir. — Une prêtresse, qui deux cents fois avait vu le soleil parcourir le cercle de l'année, en ourdit la trame dans ses fureurs prophétiques ; les vers qui ont fourni la soie étaient consacrés ; et il fut teint avec la couleur de momie que d'habiles gens tiraient des cœurs de jeunes filles."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "En vérité, cela est-il vrai ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Rien n'est plus vrai. Ainsi prenez-y bien garde."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ah ! plût au ciel que je ne l'eusse jamais vu !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ah ! pourquoi ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Pourquoi me parlez-vous d'un ton si brusque et emporté ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Est-il perdu ? Est-il sorti de vos mains ? parlez, ne l'avez-vous plus ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Le ciel nous bénisse !"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Que dites-vous ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Il n'est pas perdu : mais quoi ? quand il le serait ?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ah !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je vous dis qu'il n'est pas perdu."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Allez le chercher, je veux le voir."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Oui, monsieur, je le pourrais ; mais en ce moment, je ne veux pas. C'est une ruse de votre part, pour me faire perdre de vue ma demande. Je vous en prie, que Cassio rentre en grâce."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Trouvez-moi le mouchoir ; j'augure mal…"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Allons, cédez, vous ne retrouverez jamais un officier plus capable."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Le mouchoir !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "De grâce, parlez-moi de Cassio."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Le mouchoir !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Un homme qui toute sa vie a fondé l'espoir de sa fortune sur votre amitié, qui partagea tous vos dangers."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Le mouchoir !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "En vérité, vous méritez mes reproches."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Allez-vous-en !"
+   ]
+  },
+  {
+   "stage": "Il sort."
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Cet homme n'est-il pas jaloux ?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je n'avais encore rien vu de semblable ! Sûrement il y a quelque charme dans ce mouchoir. Je suis bien malheureuse de l'avoir perdu !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Ce n'est pas une année ou deux qui nous montrent le cœur d'un homme : d'abord ils sont comme affamés, et nous sommes leur proie ; ils nous dévorent avec avidité ; puis, quand ils sont rassasiés, ils nous repoussent. — Voyez ! C'est Cassio et mon mari."
+   ]
+  },
+  {
+   "stage": "Entrent Jago et Cassio."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[À Cassio] Il n'y a pas d'autre moyen : c'est elle qui peut l'obtenir. [Apercevant Desdémona] Et voyez, le bonheur ! Allez, pressez-la."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Qu'y a-t-il, bon Cassio ? Quel nouveau sujet vous amène ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Madame, toujours mon ancienne prière. Je vous en conjure, que par vos généreux secours je revienne à la vie et reprenne ma place dans l'amitié de celui que j'honore de tout l'hommage de mon cœur. Je ne voudrais pas essuyer tant de délais. Si mon offense est mortelle ; si mes chagrins actuels, ni mes services passés, ni ceux que je me propose pour l'avenir ne peuvent racheter son amitié, en être instruit est du moins une grâce qui m'est due. Alors, je me revêtirai d'une satisfaction forcée, j'irai me jeter dans quelque autre route à la merci de la fortune."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! trop honnête Cassio, mes sollicitations ne sont pas maintenant à l'unisson de son âme. Mon seigneur n'est plus mon seigneur ! Et je ne le reconnaîtrais pas si ses traits étaient aussi changés que son humeur. Que tous les saints esprits du ciel me soient propices, comme il est vrai que j'ai parlé pour vous de mon mieux, et que je suis restée en butte à son déplaisir pour m'être expliquée librement ! Il vous faut patienter quelque temps : ce que je puis, je le ferai ; et je tenterai pour vous plus que je n'oserais pour moi-même. Que cela vous suffise."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Mon seigneur est-il en colère ?"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Il vient de sortir, et certes dans une étrange agitation."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Peut-il être en colère ? J'ai vu le canon faire voler en l'air les files de ses soldats, et, comme le diable lui-même, venir emporter son frère jusque dans ses bras… Et il serait en colère ! Il faut quelque chose de bien grave… Je vais aller le trouver. La chose doit être bien grave, s'il est en colère."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je t'en prie, vas-y."
+   ]
+  },
+  {
+   "stage": "Jago sort."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Sûrement quelque nouvelle importante arrivée de Venise, ou quelque complot tramé sourdement dans Chypre, et dont il aura découvert le secret, aura troublé la paix de son âme ; et dans de tels cas l'humeur des hommes s'en prend à de petites choses, bien que ce soient les grandes qui les occupent : voilà comme nous sommes ; que nous ayons mal à un doigt, le sentiment de la douleur se répand dans tous nos autres membres qui se portent bien ; car enfin nous devons penser que les hommes ne sont pas des dieux. Nous ne devons pas toujours nous attendre, de leur part, à ces soins qui conviennent au jour des noces. Gronde-moi, Émilia ; juge injuste que j'étais, je l'accusais dans mon âme de dureté, mais je reconnais maintenant que le témoin était suborné, et qu'il était faussement accusé."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Je prie le ciel que ce soit, comme vous le croyez, quelque affaire d'État, et non aucune idée, aucun soupçon de jalousie, qui l'aigrisse contre vous."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hélas ! le malheureux jour ! — Jamais je ne lui en donnai sujet."
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Mais les cœurs jaloux ne se satisfont pas de cette réponse : ils ne sont pas toujours jaloux pour quelque raison ; mais ils sont toujours jaloux, parce qu'ils sont jaloux. La jalousie est un monstre qui s'engendre lui-même, et qui naît de lui-même."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Que le ciel écarte ce monstre du cœur d'Othello !"
+   ]
+  },
+  {
+   "speaker": "ÉMILIA",
+   "lines": [
+    "Amen, madame !"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Je veux l'aller chercher. Cassio, promenez-vous par ici. Si je le trouve disposé, je lui rappellerai votre demande, et je ferai tout ce que je pourrai pour en obtenir le succès."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je remercie humblement Votre Seigneurie."
+   ]
+  },
+  {
+   "stage": "Desdémona et Émilia sortent."
+  },
+  {
+   "stage": "Entre Bianca."
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Ah ! Dieu vous garde, cher Cassio !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Qui est-ce qui vous fait sortir de chez vous ? Comment vous portez-vous, ma belle Bianca ? D'honneur, ma douce amie, j'allais de ce pas chez vous."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Et moi j'allais chez vous, Cassio. Comment ! me fuir une semaine entière, sept jours et sept nuits, huit fois vingt heures ! Et les heures de l'absence des amants sont cent fois plus lentes que les heures du cadran. Oh ! triste calcul !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Excusez-moi, Bianca ; tout ce temps j'ai été oppressé de pensées accablantes ; mais avec moins d'interruptions j'effacerai le souvenir de cette longue suite d'absences. Chère Bianca (il tire de sa poche le mouchoir de Desdémona et le lui présente), copiez-moi ce dessin."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Oh ! Cassio, d'où vient ceci ? C'est le don de quelque nouvelle amie ? Ah ! je devine la cause d'une absence que j'ai trop sentie. En êtes-vous là ? Bien, bien !"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Allez, femme, rejetez vos vils soupçons dans la gueule du diable où vous les avez pris. Vous êtes jalouse, maintenant ? Vous croyez que ceci vient de quelque maîtresse, que c'est un souvenir ? Non, en bonne foi, Bianca."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Eh bien ! à qui appartient-il ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je n'en sais rien encore, ma chère. Je l'ai trouvé dans ma chambre ; le travail m'en plaît fort : avant qu'on le redemande, comme cela arrivera probablement, je voudrais en avoir le dessin : prenez-le, copiez-le, et laissez-moi pour le moment."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Vous laisser, et pourquoi ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "J'attends ici le général, et je n'ai pas envie, car ce ne serait pas une recommandation pour moi, qu'il me trouve accosté d'une femme."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Et pourquoi, s'il vous plaît ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ce n'est pas que je ne vous aime."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "Non, non, vous ne m'aimez point : je vous prie, du moins reconduisez-moi quelques pas ; et dites si je vous verrai de bonne heure ce soir ?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Je ne puis vous accompagner bien loin, car c'est ici même que j'attends ; mais je vous verrai de bonne heure."
+   ]
+  },
+  {
+   "speaker": "BIANCA",
+   "lines": [
+    "C'est bon, bon. Il faut bien que je me plie aux circonstances."
+   ]
+  },
+  {
+   "stage": "Ils sortent."
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "act": 4,
+ "scene": 3,
+ "setting": "Sala del castillo.",
+ "blocks": [
+  {
+   "stage": "OTELO, LUDOVICO, DESDÉMONA, EMILIA."
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Señor: no os molestéis en acompañarme."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No: me place andar en vuestra compañía."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "Adiós, señora. Os doy muy cumplidas gracias."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Y yo me felicito de vuestra venida."
+   ]
+  },
+  {
+   "speaker": "LUDOVICO",
+   "lines": [
+    "¿Vamos, caballero? ¡Oh! aquí está Desdémona."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Esposo mío!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Retírate pronto a acostar. No tardaré en volver. Despide a la criada, y obedéceme."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Así lo haré, esposo mío."
+   ]
+  },
+  {
+   "stage": "Vanse todos menos Emilia y Desdémona."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Qué tal? ¿Se ha amansado en algo el mal humor de tu marido?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Me prometió volver pronto, y me mandó que me acostase, despidiéndose en seguida."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y por qué dejarte sola?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Él lo mandó y solo me toca obedecer, y no resistirme en nada. Dame la ropa de noche, y aléjate."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Ojalá no le hubieras conocido nunca!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Nunca diré yo eso. Le amo con tal extremo que hasta sus celos y sus furores me encantan. Desátame las cintas."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ya está; ¿adorno vuestro lecho con las ropas nupciales como me dijisteis?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Lo mismo da. ¡Qué fáciles somos en cambiar de pensamientos! Si muero antes que tú, amortájame con esas ropas."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Pensar ahora en morirte! ¡Qué absurdo!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Bárbara se llamaba una doncella de mi madre. Su amante la abandonó, y ella solía entonar una vieja canción del sauce, que expresaba muy bien su desconsuelo. Todavía la cantaba al tiempo de morir. Esta noche me persigue tenazmente el recuerdo de aquella canción, y al repetirla siento la misma tristeza que Bárbara sentía. No te detengas… ¡Es agradable Ludovico!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Mozo gallardo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Y muy discreto en sus palabras."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Dama veneciana hay, que iría de buen grado en romería a Tierra Santa solo por conquistar un beso de Ludovico."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "[Canta] «Llora la niña al pie del sicomoro. Cantad el sauce: cantad su verdor. Con la cabeza en la rodilla y la mano en el pecho, llora la infeliz. Cantad el fúnebre y lloroso sauce. La fuente corría repitiendo sus quejas. Cantad el sauce y su verdor. Hasta las piedras se movían a compasión de oírla.»",
+    "Recoge esto.",
+    "«Cantad el sauce, cantad su verdor.»",
+    "Vete, que él volverá muy pronto.",
+    "[Canta] «Tejed una guirnalda de verde sauce. No os quejéis de él, pues su desdén fue justo.»",
+    "No, no es así el cantar. Alguien llama."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Es el viento."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "[Canta] «Yo me quejé de su inconstancia, y él ¿qué me respondió? Cantad el sauce, cantad su verdor. Si yo me miro en la luz de otros ojos, busca tú otro amante.»",
+    "Buenas noches. Los ojos me pican. ¿Será anuncio de lágrimas?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No es anuncio de nada."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Siempre lo he oído decir. ¡Qué hombres! ¿Crees, Emilia, que existen mujeres que engañen a sus maridos de tan ruin manera?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ya lo creo que existen."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Lo harías tú, Emilia, aunque te diesen todos los tesoros del mundo?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y tú qué harías?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Nunca lo haría, te lo juro por esa luz."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Yo no lo haría por esa luz, pero quizá lo haría a oscuras."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Lo harías, si te dieran el mundo entero?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Grande es el mundo, y comparado con él, parece pequeño ese delito."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Yo creo que no lo harías."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Sí que lo haría, para deshacerlo después. No lo haría por un collar ni por una sortija ni por un manto, pero si me daban el mundo, y podía yo hacer rey a mi marido, ¿cómo había de dudar?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Pues yo, ni por todo el mundo haría tal ofensa a mi marido."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Es que el mundo no la juzgaría ofensa, y si os daban el mundo, como la ofensa era en vuestro mundo, fácil era convertirla en bien."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Pues yo no creo que haya tales mujeres."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Más de una y más de veinte: tantas que bastarían para llenar un mundo. Pero la culpa es de los maridos. Si ellos van a prodigar con otras el amor que es nuestro, o nos encierran en casa por ridículos celos, o nos golpean, o gastan malamente nuestra hacienda, ¿no hemos de enfurecernos también? Cierto que somos benignas de condición, pero capaces de ira. Y sepan los maridos que las mujeres tienen sentidos lo mismo que ellos, y ven y tocan y saborean, y saben distinguir lo dulce de lo amargo. Cuando ellos abandonan a su mujer por otra, ¿qué es lo que buscan sino el placer? ¿qué les domina sino la pasión? ¿qué les vence sino la flaqueza? ¿nosotras no tenemos también apetitos, pasiones y flaquezas? Conforme nos traten, así seremos."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Adiós. El Señor me ampare, y haga que el maltrato de mi marido produzca en mí virtudes, y no vicios."
+   ]
+  }
+ ]
+}

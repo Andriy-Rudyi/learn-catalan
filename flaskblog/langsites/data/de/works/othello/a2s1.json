@@ -1,0 +1,755 @@
+{
+ "act": 2,
+ "scene": 1,
+ "setting": "Hauptstadt in Zypern. Platz am Hafen.",
+ "blocks": [
+  {
+   "stage": "Montano und zwei Edelleute treten auf."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Was unterscheidet man vom Damm zur See?"
+   ]
+  },
+  {
+   "speaker": "ERSTER EDELMANN",
+   "lines": [
+    "Nichts, weit und breit – 's ist hochbewegte Flut,",
+    "Und nirgend zwischen Meer und Himmel kann ich",
+    "Ein Schiff entdecken."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Mir scheint, der Wind blies überlaut ans Ufer;",
+    "Nie traf so voller Sturm die Außenwerke.",
+    "Wenns ebenso rumort hat auf der See,",
+    "Welch eichner Kiel, wenn Berge niederfluten,",
+    "Bleibt festgefügt? Was werden wir noch hören?"
+   ]
+  },
+  {
+   "speaker": "ZWEITER EDELMANN",
+   "lines": [
+    "Zerstreuung wohl des türkischen Geschwaders.",
+    "Denn, stellt Euch nur an den beschäumten Strand,",
+    "Die zornige Woge sprüht bis an die Wolken;",
+    "Die sturmgepeitschte Flut will mächtigen Schwalls",
+    "Den Schaum hinwerfen auf den glühnden Bären,",
+    "Des ewig festen Poles Wacht zu löschen.",
+    "Nie sah ich so verderblichen Tumult",
+    "Des zornigen Meers."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Wenn nicht die Türkenflotte",
+    "Sich barg in Bucht und Hafen, so versank sie,",
+    "Es ist unmöglich, daß sie's überstand."
+   ]
+  },
+  {
+   "stage": "Ein dritter Edelmann tritt auf."
+  },
+  {
+   "speaker": "DRITTER EDELMANN",
+   "lines": [
+    "Botschaft, Ihr Herrn! Der Krieg ist aus,",
+    "Der tolle Sturm nahm so die Türken mit,",
+    "Daß ihre Landung hinkt. Ein Kriegsschiff von Venedig",
+    "War Zeuge grauser Not und Havarie",
+    "Des Hauptteils ihrer Flotte."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Wie? Ist das wahr?"
+   ]
+  },
+  {
+   "speaker": "DRITTER EDELMANN",
+   "lines": [
+    "Das Schiff hat angelegt;",
+    "Ein Veroneser, Michael Cassio,",
+    "Leutnant des kriegerischen Mohrn Othello,",
+    "Stieg hier ans Land; der Mohr ist auf der See",
+    "Mit höchster Vollmacht unterwegs nach Zypern."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Mich freuts; er ist ein würdiger Gouverneur."
+   ]
+  },
+  {
+   "speaker": "DRITTER EDELMANN",
+   "lines": [
+    "Doch dieser Cassio, spricht er gleich so tröstlich",
+    "Vom türkischen Verlust, scheint sehr besorgt",
+    "Und betet für den Mohren, denn es trennte",
+    "Ein grauser, schwerer Sturm sie."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Schütz ihn Gott!",
+    "Ich diente unter ihm; der Mann ist ganz",
+    "Soldat und Feldherr. Kommt zum Strande, ho,",
+    "Sowohl das eingelaufne Schiff zu sehn,",
+    "Als nach dem tapfern Mohren auszuschaun,",
+    "Bis wo die Meerflut und des Äthers Blau",
+    "Dem Aug in eins verschmilzt."
+   ]
+  },
+  {
+   "speaker": "DRITTER EDELMANN",
+   "lines": [
+    "Das laßt uns tun;",
+    "Denn jeder Augenblick ist jetzt Erwartung",
+    "Von neuer Ankunft."
+   ]
+  },
+  {
+   "stage": "Cassio tritt auf."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Dank allen Tapfern dieser mutigen Insel,",
+    "Die so den Mohren lieben; möcht ihn doch",
+    "Der Himmel schützen vor dem Element,",
+    "Denn ich verlor ihn auf der schlimmsten See!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Hat er ein gutes Fahrzeug?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Sein Schiff ist stark gebaut, und sein Pilot",
+    "Von wohlgeprüfter, kundiger Meisterschaft;",
+    "Drum harrt mein Hoffen, noch nicht tödlich krank,",
+    "Kühn auf Genesung."
+   ]
+  },
+  {
+   "stage": "Mehrere Stimmen draußen: Ein Schiff! Ein Schiff! Ein Schiff!"
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Was rufen sie?"
+   ]
+  },
+  {
+   "speaker": "ERSTER EDELMANN",
+   "lines": [
+    "Die Stadt ist leer; am Meeresufer steht",
+    "Gedrängt das Volk, man ruft: Ein Schiff! Ein Schiff!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Mein Hoffen will, es sei der Gouverneur."
+   ]
+  },
+  {
+   "stage": "Man hört Schüsse."
+  },
+  {
+   "speaker": "ZWEITER EDELMANN",
+   "lines": [
+    "Mit Freudenschüssen salutieren sie;",
+    "Zum mindsten Freunde sinds."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich bitt Euch, Herr,",
+    "Geht, bringt uns sichre Nachricht, wer gelandet."
+   ]
+  },
+  {
+   "speaker": "ZWEITER EDELMANN",
+   "lines": [
+    "Sogleich."
+   ]
+  },
+  {
+   "stage": "Geht ab."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Sagt, Leutnant, ist der General vermählt?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ja, äußerst glücklich. Er gewann ein Fräulein,",
+    "Das jeden schwärmerischen Preis erreicht,",
+    "Kunstreicher Federn Lobspruch überbietet",
+    "Und in der Schöpfung reichbegabter Fülle",
+    "Die Dichtung selbst ermattet. –",
+    "Nun, wer wars?"
+   ]
+  },
+  {
+   "stage": "Der Edelmann kommt zurück."
+  },
+  {
+   "speaker": "ZWEITER EDELMANN",
+   "lines": [
+    "Des Feldherrn Fähnrich, ein gewisser Jago."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der hat höchst schnelle, günstige Fahrt gehabt.",
+    "Die Stürme selbst, die Strömung, wilde Wetter,",
+    "Gezackte Klippen, aufgehäufter Sand,",
+    "Unschuldigen Kiel zu fährden leicht verhüllt,",
+    "Als hätten sie für Schönheit Sinn, vergaßen",
+    "Ihr tödlich Amt und ließen ungekränkt",
+    "Die hohe Desdemona durch."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Wer ist sie?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Die ich genannt, die Herrin unsres Herrn,",
+    "Der Führung anvertraut des kühnen Jago,",
+    "Des Landung unserm Hoffen vorgeeilt",
+    "Um eine Woche. – Gott, beschütz Othello!",
+    "Sein Segel schwelle dein allmächtger Hauch,",
+    "Daß bald sein wackres Schiff den Hafen segne;",
+    "Dann eil er liebend an der Gattin Brust,",
+    "Entflamme glühend unsern lauen Mut",
+    "Und bringe Zypern Tröstung! – Seht, o seht! –"
+   ]
+  },
+  {
+   "stage": "Desdemona, Jago, Rodrigo und Emilia treten auf."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Des Schiffes Reichtum ist ans Land gekommen! –",
+    "Ihr, Zyperns Edle, neigt Euch huldigend:",
+    "Heil dir, o Herrin! Und des Himmels Gnade",
+    "Begleite dich auf allen Seiten stets,",
+    "Dich rings umschließend."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Dank Euch, wackrer Cassio!",
+    "Was wißt Ihr mir von meinem Herrn zu sagen?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Noch ist er nicht gekommen, und ich weiß nichts,",
+    "Als daß er wohl und bald hier landen muß."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich fürchte nur – wie habt Ihr ihn verloren?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der große Kampf des Himmels und des Meers",
+    "Trennt' unsern Lauf – doch horcht! Es naht ein Schiff!"
+   ]
+  },
+  {
+   "stage": "Draußen: Ein Schiff! Ein Schiff!"
+  },
+  {
+   "stage": "Man hört schießen."
+  },
+  {
+   "speaker": "ZWEITER EDELMANN",
+   "lines": [
+    "Der Zitadelle bringt es seinen Gruß;",
+    "Auch dies sind Freunde."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Geht und schafft uns Nachricht!"
+   ]
+  },
+  {
+   "stage": "Der zweite Edelmann ab."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Willkommen, Fähnrich;",
+    "werte Frau, willkommen!",
+    "Nicht reiz es Euern Unmut, guter Jago,",
+    "Daß ich die Freiheit nahm; denn meine Heimat",
+    "Erlaubt so kühnen Brauch der Höflichkeit."
+   ]
+  },
+  {
+   "stage": "Er küßt Emilien."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Herr, gäben ihre Lippen Euch so viel,",
+    "Als sie mir oft beschert mit ihrer Zunge,",
+    "Ihr hättet gnug."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Die Arme spricht ja kaum!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ei, viel zuviel!",
+    "Das merk ich immer, wenn ich schlafen möchte;",
+    "Vor Euer Gnaden freilich, glaub ichs wohl,",
+    "Legt sie die Zung ein wenig in ihr Herz,",
+    "Und keift nur in Gedanken."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Du sprichst ohne Grund so!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Geht, geht, ihr seid Gemälde außerm Haus,",
+    "Drin Schellen, in den Küchen wilde Katzen;",
+    "Verletzt ihr, Heilige; Teufel, kränkt man euch;",
+    "Spielt mit dem Haushalt, haltet Haus im Bett."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O schäme dich, Verleumder!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Nein, das ist wahr! Ich irr nicht um ein Haar breit:",
+    "Ihr steht zum Spiel auf, geht ins Bett zur Arbeit!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ihr sollt mein Lob nicht schreiben."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Wills auch nicht."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Was schriebst du wohl von mir, solltst du mich loben?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "O gnädige Frau, nicht fordert so mich auf;",
+    "Denn ich bin nichts, wenn ich nicht lästern darf."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Also probierts! – Ging einer hin zum Hafen?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ja, edle Frau."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ich bin nicht fröhlich, doch verhüll ich gern",
+    "Den innern Zustand durch erborgten Schein. –",
+    "Nun sag, wie lobst du mich?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich sinne schon; doch leider, mein Erfinden",
+    "Geht mir vom Kopf wie Vogelleim vom Fries,",
+    "Reißt Hirn und alles mit. Doch kreißt die Muse",
+    "Und wird also entbunden:",
+    "Ist eine schön und klug, dient dem Gebrauch",
+    "Die Schönheit, und die Klugheit nutzt sie auch."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Ganz hübsch! Wie, wenn sie häßlich ist und witzig?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ist eine häßlich, aber witzig doch,",
+    "Die macht sich einen Hübschen willig noch."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Schlimm und schlimmer!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Wenn aber schön und dumm?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "So gänzlich dumm sich keine Schöne findt,",
+    "Grad ihre Dummheit hilft ihr noch zum Kind."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Das sind abgeschmackte alte Reime, um die Narren im Bierhause zum Lachen zu bringen. Was für ein erbärmliches Lob hast du denn für eine, die häßlich und dumm ist?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Keine so häßlich und so dumm zugleich,",
+    "Wie kluge Schöne macht sie dumme Streich."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O grober Unverstand! Du preist die Schlechteste am besten. Aber welches Lob bleibt dir für eine wirklich verdienstvolle Frau; für eine, die in dem Adel ihres Werts mit Recht den Ausspruch der Bosheit selbst herausfordern darf?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Die immer schön, doch nicht dem Stolz vertraut,",
+    "Von Zunge flink, doch niemals sprach zu laut;",
+    "Nicht arm an Gold, nie bunten Schmuck sich gönnte,",
+    "Den Wunsch erstickt und dennoch weiß: ich könnte;",
+    "Die selbst im Zorn, wenn Rache nah zur Hand,",
+    "Die Kränkung trägt und ihren Groll verbannt;",
+    "Die nie von Überwitz sich läßt berauschen,",
+    "'nen Stockfischkopf fürn Salmschwanz einzutauschen;",
+    "Sie, die viel denkt, die Meinung doch verschweigt",
+    "Und keinen Blick dem Schwarm der Werber zeigt:",
+    "Die nennt ich gut – wär sie nur aufzutreiben –"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Nun wozu?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "– Narrn aufzuziehn und Dünnbier anzuschreiben."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "O über solchen lahmen, hinkenden Schluß! Lerne nichts von ihm, Emilie, wenn er auch dein Mann ist. – Was meint Ihr, Cassio? Ist er nicht ein heilloser, ausgelaßner Schwätzer?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Er redet derb, gnädige Frau; der Soldat wird Euch besser an ihm gefallen als der Gelehrte."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Beiseit] Er faßt sie bei der Hand – so recht! Flüstert nur! Mit solchem kleinen Gewebe will ich eine so große Fliege umgarnen wie Cassio. Ja, lächle du sie an! Nur zu! Deine eignen Kratzfüße sollen dir Beinschellen werden. Ganz recht! In der Tat, so ists: Wenn solche Manieren dich um deine Leutnantschaft bringen, so wärs besser gewesen, du hättest deine drei Finger nicht so oft geküßt, mit denen du jetzt wieder so stattlich den Kavalier spielst. Sehr gut! Wohl geküßt! Eine herrliche Verbeugung! Ja, ja, so ists! Schon wieder die Finger an den Mund? So wollt ich doch, es wären Klistierspritzen, um deinetwillen! –"
+   ]
+  },
+  {
+   "stage": "Trompetenstoß."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Der Mohr! Ich kenne sein Signal."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Er ists."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Wir wollen ihm entgegen, ihn empfangen!"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Da kommt er schon."
+   ]
+  },
+  {
+   "stage": "Othello kommt mit Gefolge."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "O meine holde Kriegrin!"
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Mein Othello!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ein Wunder dünkt michs, groß wie meine Freude,",
+    "Dich hier zu sehn vor mir. O mein Entzücken!",
+    "Wenn jedem Sturm so heitre Stille folgt,",
+    "Dann blast, Orkane, bis den Tod ihr weckt!",
+    "Dann klimme, Schiff, die Wogenberg hinan,",
+    "Hoch wie Olymp, und tauch hinunter tief",
+    "Zum Grund der Hölle! Gält es, jetzt zu sterben,",
+    "Jetzt wär mirs höchste Wonne, denn ich fürchte,",
+    "So volles Maß der Freude füllt mein Herz,",
+    "Daß nie ein andres Glück mir, diesem gleich,",
+    "Im Schoß der Zukunft harrt."
+   ]
+  },
+  {
+   "speaker": "DESDEMONA",
+   "lines": [
+    "Verhüte Gott,",
+    "Daß unsre Lieb und Glück nicht sollten wachsen,",
+    "Wie unsrer Tage Zahl!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Amen, ihr holden Mächte! –",
+    "Nicht auszusprechen weiß ich diese Wonne,",
+    "Hier stockt es; oh, es ist zu viel der Freude:"
+   ]
+  },
+  {
+   "stage": "Er küßt sie."
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Und dies, und dies, der größte Mißklang sei's,",
+    "Den unser Herz je tönt."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Beiseit] Noch seid ihr wohlgestimmt;",
+    "Doch dieses Einklangs Wirbel spann ich ab,",
+    "So wahr ich ehrlich bin."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Gehn wir aufs Schloß –",
+    "Wißt ihrs? Der Krieg ist aus, der Türk ertrank. –",
+    "Wie gehts den alten Freunden hier auf Zypern? –",
+    "Liebchen, dich wird man hoch in Ehren halten,",
+    "Ich fand hier große Gunst. O süßes Herz,",
+    "Ich schwatze alles durcheinander, schwärme",
+    "Im neuen Glück. – Ich bitt dich, guter Jago,",
+    "Geh nach der Bucht und schaff ans Land die Kisten,",
+    "Bring auch den Schiffsherrn mir zur Zitadelle;",
+    "Es ist ein wackrer Seemann, des Verdienst",
+    "Ich hoch belohnen muß. Komm, Desdemona,",
+    "Nochmals begrüßt in Zypern!"
+   ]
+  },
+  {
+   "stage": "Othello, Desdemona und Gefolge ab."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "[Zu einem Diener] Geh du sogleich zum Hafen und erwarte mich dort.",
+    "[Zu Rodrigo] Komm näher. Wenn du ein Mann bist – denn man sagt, daß auch Feige, wenn sie verliebt sind, sich zu höherer Gesinnung erheben, als ihnen angeboren war –, so höre mich an. Der Leutnant hat diese Nacht die Wache auf dem Schloßhof – vorerst aber muß ich dir sagen: Desdemona ist richtig in ihn verliebt."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "In ihn? Unmöglich."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Leg deinen Finger so, und laß dich belehren. Besinne dich nur, wie heftig sie zuerst den Mohren liebte, nur weil er prahlte und ihr unerhörte Lügen auftischte. Wird sie ihn immer für sein Schwatzen lieben? Das kann deine verständige Seele nicht glauben wollen. Ihr Auge verlangt Nahrung, und welches Wohlgefallen kann ihrs gewähren, den Teufel anzusehn? Wenn das Blut durch den Genuß abgekühlt ist, dann bedarf es, um sich aufs neue zu entflammen und der Sättigung neue Begier zu wecken, Anmut der Gestalt, Übereinstimmung in Jahren, Gesittung und Schönheit; und an dem allem fehlts dem Mohren. Nun, beim Mangel aller dieser ersehnten Annehmlichkeiten wird ihr feiner Sinn sich getäuscht fühlen; sie wird des Mohren erst satt, dann überdrüssig werden und endlich ihn verabscheuen; die Natur selbst wird sie anleiten und sie zu einer neuen Wahl treiben. Nun, Freund, dies eingeräumt – wie es denn eine völlig überzeugende und ungezwungne Voraussetzung ist –, wer steht wohl so gewiß auf der Stufe dieses Glücks als Cassio, ein Spitzbube, sehr gewandt und gewissenhaft nur so weit, als er die äußere Form eines sittsamen und gebildeten Betragens annimmt, um seine lockern, geheimen, wilden Neigungen um so leichter zu befriedigen? – Nein, keiner! Keiner! Ein glatter, geschmeidiger Spitzbub; ein Gelegenheitshascher, dessen Blick Vorteile prägt und falschmünzt, wenn selbst kein wirklicher Vorteil sich ihm darbietet; ein Teufelsspitzbub! Außerdem ist der Spitzbub hübsch, jung und hat alle die Eigenschaften, wonach Torheit und grüner Verstand hinschielen: ein verdammter, ausgemachter Spitzbub, und die Frau hat ihn schon herausgefunden!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Das kann ich von ihr nicht glauben; sie ist von ganz himmlischem Wesen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Himmlisch! Was heißt das schon! Der Wein, den sie trinkt, ist aus Trauben gepreßt; wäre sie so himmlisch, dann hätte sie nie den Mohren lieben können! Himmlisch? Lauter Kohl! Sahst du nicht, wie sie mit seiner flachen Hand tätschelte? Hast du das nicht bemerkt?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "O ja, aber das war nur Höflichkeit."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Verbuhltheit, bei dieser Hand! – Eine Einleitung und dunkler Prologus zum Schauspiel der Lust und der schnöden Gedanken. Sie kamen sich so nah mit ihren Lippen, daß ihr Hauch sie liebkoste. Bübische Gedanken, Rodrigo! Wenn diese Vertraulichkeiten so den Weg bahnen, so kommt gleich hinterdrein der Zweck und die Ausübung, der fleischliche Beschluß, he? Aber, Freund, laß dir von mir raten; ich habe dich von Venedig hergeführt. Steh heut nacht mit Wache; ich nehme es auf mich, dir deinen Posten anzuweisen. Cassio kennt dich nicht; ich werde nicht weit sein; find nur eine Gelegenheit, Cassio zum Zorn zu reizen, sei's, daß du laut redest oder ihm die Disziplin verdirbst, oder welchen andern Anlaß du sonst wahrnimmst, den die günstige Zeit dir eben darbietet."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Gut."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Er ist heftig und sehr jähzornig und schlägt vielleicht mit seinem Stabe nach dir; reize ihn nur, daß ers tut, denn das genügt mir schon, um die Zyprier zum Aufruhr zu bringen, der nicht wieder beschwichtigt werden kann als durch Cassios Absetzung. So findest du einen kürzern Weg zu deinem Ziel, durch die Mittel, die ich dann habe, dir Vorschub zu tun, und wir schaffen das Hindernis aus dem Wege, ohne dessen Besiegung kein Erfolg erwartet werden darf."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Das will ich tun, wenn du mir Gelegenheit gibst."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Dafür steh ich dir. Komm nur sogleich auf die Zitadelle, ich muß jetzt sein Gepäck ans Land schaffen. Leb wohl!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Gott befohlen!"
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Daß Cassio sie liebt, das glaub ich wohl;",
+    "Daß sie ihn liebt, ist denkbar und natürlich.",
+    "Der Mohr, obschon ich ihm von Herzen gram,",
+    "Ist liebevoller, treuer, edler Art,",
+    "Und wird für Desdemona, denk ich, sicher",
+    "Ein wackrer Ehmann. Jetzt lieb ich sie auch;",
+    "Nicht zwar aus Lüsternheit – wiewohl vielleicht",
+    "Nicht kleinre Sünde mir zuschulden kommt –,",
+    "Nein, mehr, um meine Rach an ihm zu weiden,",
+    "Weil ich vermute, daß der lüsterne Mohr",
+    "Mir ins Gehege kam, und der Gedanke",
+    "Nagt wie ein fressend Gift an meinem Innern.",
+    "Nichts kann und soll mein Herz beruhigen,",
+    "Bis ich ihm wett geworden, Weib um Weib;",
+    "Oder, schlägt dies mir fehl, bring ich den Mohren",
+    "In Eifersucht so wilder Art, daß nie",
+    "Vernunft sie heilen kann. Dies zu vollbringen,",
+    "Hält nur mein Köter von Venedig stand,",
+    "Den ich am Riemen führe zu der Hatz,",
+    "Pack ich den Michael Cassio bei der Hüfte,",
+    "Verschwärz ihn dann dem Mohren als gefährlich;",
+    "Denn Cassio fürcht ich auch für meine Nachthaub.",
+    "So dankt Othello mirs, liebt mich, belohnt mich,",
+    "Daß ich so stattlich ihn zum Esel machte,",
+    "Und seine Ruh und Freud ihm ganz verkehrt'",
+    "Zum Wahnsinn. – Ja, hier liegts, noch nicht entfaltet;",
+    "Die Bosheit wird durch Tat erst ganz gestaltet."
+   ]
+  },
+  {
+   "stage": "Ab."
+  }
+ ]
+}

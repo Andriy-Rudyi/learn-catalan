@@ -1,0 +1,580 @@
+{
+ "act": 3,
+ "scene": 4,
+ "setting": "Explanada delante del castillo.",
+ "blocks": [
+  {
+   "stage": "Salen DESDÉMONA, EMILIA y un BUFÓN."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Dime: ¿dónde está Casio?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "No en parte alguna que yo sepa."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Por qué dices eso? ¿No sabes a lo menos cuál es su alojamiento?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Si os lo dijera, sería una mentira."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿No me dirás algo con seriedad?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "No sé cuál es su posada, y si yo la inventara ahora, sería hospedarme yo mismo en el pecado mortal."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Podrás averiguarlo y adquirir noticias de él?"
+   ]
+  },
+  {
+   "speaker": "BUFÓN",
+   "lines": [
+    "Preguntaré como un catequista, y os traeré las noticias que me dieren."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Vete a buscarle; dile que venga, porque ya he persuadido a mi esposo en favor suyo, y tengo por arreglado su negocio."
+   ]
+  },
+  {
+   "stage": "Vase."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Emilia, ¿dónde habré perdido aquel pañuelo?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No lo sé, señora mía."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Créeme. Preferiría yo haber perdido un bolsillo lleno de ducados. A fe que si el moro no fuera de alma tan generosa y noble incapaz de dar en la ceguera de los celos, bastaría esto para despertar sus sospechas."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿No es celoso?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "El sol de su nativa África limpió su corazón de todas esas malas pasiones."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Por allí viene."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No me separaré de él hasta que llegue Casio."
+   ]
+  },
+  {
+   "stage": "Sale Otelo."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Cómo estás, Otelo?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Muy bien, esposa mía. [Aparte] ¡Cuán difícil me parece el disimulo! ¿Cómo te va, Desdémona?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Bien, amado esposo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Dame tu mano, amor mío. ¡Qué húmeda está!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No la quitan frescura ni la edad ni los pesares."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Es indicio de un alma apasionada. Es húmeda y ardiente. Requiere oración, largo ayuno, mucha penitencia y recogimiento, para que el diablillo de la carne no se subleve. Mano tierna, franca y generosa."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Y tú puedes decirlo, pues con esa mano te di toda el alma."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Qué mano tan dadivosa! En otros tiempos el alma hacia el regalo de la mano. Hoy es costumbre dar manos sin alma."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Nada sé de eso. ¿Te has olvidado de tu palabra?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué palabra?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "He mandado a llamar a Casio para que hable contigo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Tengo un fuerte resfriado. Dame tu pañuelo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Tómale, esposo mío."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "El que yo te di."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No le tengo aquí."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿No?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No, por cierto."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Falta grave es esa, porque aquel pañuelo se lo dio a mi madre una sabia hechicera, muy hábil en leer las voluntades de las gentes, y díjole que mientras le conservase, siempre sería suyo el amor de mi padre, pero si perdía el pañuelo, su marido la aborreceria y buscaría otros amores. Al tiempo de su muerte me lo entregó, para que yo se le regalase a mi esposa el día que llegara a casarme. Hícelo así, y repito que debes guardarle bien y con tanto cariño cómo a las niñas de tus ojos, porque igual desdicha sería para ti perderlo que regalarlo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Será verdad lo que cuentas?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Indudable. Hay en esos hilos oculta y maravillosa virtud, como que los tejió una sibila agitada de divina inspiración. Los gusanos que hilaron la seda eran asimismo divinos. Licor de momia y corazón de virgen sirvieron para el hechizo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Dices verdad?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "No lo dudes. Y haz por no perderle."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Ojalá que nunca hubiera llegado a mis manos!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Por qué? ¿Qué ha sucedido?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Por qué hablas con tal aceleramiento?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Le has perdido? ¿Dónde? Contéstame."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Favor del cielo!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué estás diciendo?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No le perdí. Y si por casualidad le hubiera perdido…"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Perderle?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Te juro que no le perdí."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pues damele, para que yo le vea."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ahora mismo podría dártele, pero no quiero hacerlo, porque tú no accedes a mis ruegos, ni vuelves su empleo a Casio."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Muéstrame el pañuelo. Mis sospechas crecen."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hazme ese favor, Otelo. Nunca hallarás hombre más hábil e inteligente."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡El pañuelo!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hablemos de Casio."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡El pañuelo!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Casio que en todo tiempo fue amigo y protegido tuyo, que a tu lado corrió tantas aventuras…"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡El pañuelo!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Grande es tu impaciencia."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Aparta!"
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Estará celoso?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Es la primera vez que le veo así. Sin duda aquel pañuelo está encantado. ¡Cuánto siento haberlo perdido!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No bastan un año ni dos, para conocer el carácter de un hombre. Son abismos que a nosotras nos devoran, y cuando se hartan, nos arrojan de sí. Aquí vienen mi marido y Casio."
+   ]
+  },
+  {
+   "stage": "Salen Casio y Yago."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ya no queda otro recurso. Ella es quien ha de hacerlo. Allí está. ¡Oh fortuna! Id a rogárselo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Qué noticias traes, Casio?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Nada, sino mi antigua pretensión, señora. Deseo, merced a vuestra generosa intercesión, volver a la luz, a la vida, a la amistad del hombre a quien tanto respeto y agradecimiento debo. Solo os suplico que intercedáis con mucha eficacia, y si mi culpa es tan grande que ni mis servicios pasados, ni mi infortunio presente, ni mis méritos futuros bastan a que sea perdonada, sépalo yo de cierto, y alegrándome, con forzada alegría, de saberlo, pediré limosna a la fortuna por otro camino."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Ay, buen señor Casio! Mis ruegos no suenan ya bien en los oídos de mi señor. Mi esposo no es el de antes. Si su rostro hubiera cambiado tanto como su índole, de fijo que yo no le conocería. Todos los santos me sean testigos de que le he suplicado en favor tuyo con cuanto empeño he podido, hasta incurrir en su indignación por mi atrevimiento y tenacidad. Es preciso dar tiempo al tiempo. Yo haré lo que pueda, y más que si se tratase de negocio mío."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Se enojó contra ti el general?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ahora acaba de irse de aquí, con ceño muy torvo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Será verdad? Grave será el motivo de su enojo, porque nunca le he visto inmutarse, ni siquiera cuando a su lado una bala de cañón mató a su hermano. Voy a buscar a Otelo."
+   ]
+  },
+  {
+   "stage": "Vase."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Será sin duda algún negocio político, del gobierno de Venecia, o alguna conspiración de Chipre lo que ha turbado la calma de mi marido. Cuando los hombres por cualquier motivo grave se enojan, riñen hasta sobre las cosas más insignificantes. De la misma suerte, con un dedo que nos duela, todos los demás miembros se resienten. Los hombres no son dioses, ni tenemos derecho para pedirles siempre ternura. Bien haces, Emilia, en reprenderme mi falta de habilidad. Cuando ya bien a las claras mostraba su ánimo el enojo, yo misma soborné a los testigos, levantándole falso testimonio."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Quiera Dios que sean negocios de Estado, como sospecháis, y no vanos recelos y sospechas infundadas."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Celos de mí! ¿Y por qué causa, si nunca le he dado motivo?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "No basta eso para convencer a un celoso. Los celos nunca son razonados. Son celos porque lo son: mónstruo que se devora a sí mismo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Quiera Dios que nunca tal mónstruo se apodere del alma de Otelo."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Así sea, señora mía."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Yo le buscaré. No te alejes mucho, amigo Casio. Y si él se presenta propicio, redoblaré mis instancias, hasta conseguir lo que deseas."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Humildemente os lo agradezco, reina."
+   ]
+  },
+  {
+   "stage": "Vanse Emilia y Desdémona."
+  },
+  {
+   "stage": "Sale Blanca."
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "Buenos días, amigo Casio."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Cómo has venido, hermosa Blanca? Bien venida, seas siempre. Ahora mismo pensaba ir a tu casa."
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "Y yo a tu posada, Casio amigo. ¡Una semana sin verme! ¡Siete días y siete noches! ¡Veinte veces ocho horas, más otras ocho! ¡Y horas más largas que las del reloj, para el alma enamorada! ¡Triste cuenta!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "No te enojes, Blanca mía. La pena me ahogaba. En tiempo más propicio pagaré mi deuda. Hermosa Blanca, cópiame la labor de este pañuelo."
+   ]
+  },
+  {
+   "stage": "Se le da."
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "Casio, ¿de dónde te ha venido este pañuelo? Sin duda de alguna nueva querida. Si antes lloré tu ausencia, ahora debo llorar más el motivo."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Calla, niña. Maldito sea el demonio que tales dudas te inspiró. Ya tienes celos y crees que es de alguna dama. Pues no es cierto, Blanca mía."
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "¿De quién es?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Lo ignoro. En mi cuarto lo encontré, y porque me gustó la labor, quiero que me la copies, antes que vengan a reclamármelo. Hazlo, bien mío, te lo suplico. Ahora vete."
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "¿Y por qué he de irme?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Porque va a venir el general, y no me parece bien que me encuentre con mujeres."
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "¿Y por qué?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "No porque yo no te adore."
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "Porque no me amas. Acompáñame un poco. ¿Vendrás temprano esta noche?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Poco tiempo podré acompañarte, porque estoy de espera. Pero no tardaremos en vernos."
+   ]
+  },
+  {
+   "speaker": "BLANCA",
+   "lines": [
+    "Bien está. Es fuerza acomodarse al viento."
+   ]
+  }
+ ]
+}
