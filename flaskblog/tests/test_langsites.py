@@ -1172,7 +1172,7 @@ class ReadingTests(AppTestCase):
         for code, first_words in (('uk', 'Перший відімкнув'), ('es', 'El uno abrió'),
                                   ('fr', 'Le premier ouvrit'), ('de', 'Der eine öffnete')):
             work = reading.work(code, 'martin-eden')
-            self.assertEqual({'uk': 32, 'es': 32, 'fr': 32, 'de': 46}[code], len(work['files']), code)
+            self.assertEqual({'uk': 40, 'es': 40, 'fr': 40, 'de': 46}[code], len(work['files']), code)
             self.assertTrue(reading.part(work, 1)['paragraphs'][0].startswith(first_words), code)
             if code == 'de':  # Erwin Magnus's translation: his own paragraphs and dashes (test_stories.py)
                 continue
