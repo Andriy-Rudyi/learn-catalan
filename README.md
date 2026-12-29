@@ -1405,6 +1405,12 @@ look (same templates' markup and CSS classes, the same word panel,
   Its course part has reviews, a final test of 20 questions for each level and
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
+  German grammar at A2 is a whole course: 81 lessons, one topic to a lesson,
+  in Catalan and Spanish (two also in Ukrainian), 2000 questions in all. Each
+  is split into blocks A, B, C, D (`more`, the letter is in the title), the
+  last of them a dialogue or a text, and has a picture, the usual mistakes and
+  five or six exercises; the instruction of an exercise names the block it
+  practises. The texts and exercises are our own.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, an overview of reading and of listening and a
   lesson for each of their four parts (what is asked, a strategy in steps, a
@@ -1417,12 +1423,12 @@ look (same templates' markup and CSS classes, the same word panel,
   own and recordings to `listen` to: the browser reads them line by line, a
   dialogue in two pitches, and the words stay under a fold. A line break in
   an exercise's question is shown (the options a, b, c).
-  English grammar goes from A1 to C1 (480 lessons: 28 A1, 65 A2, 113 B1, 157 B2
-  and 117 C1, one topic to a lesson; a lesson on two topics, such as "Past
+  English grammar goes from A1 to C2 (519 lessons: 28 A1, 65 A2, 113 B1, 157 B2,
+  117 C1 and 39 C2, one topic to a lesson; a lesson on two topics, such as "Past
   Simple or Present Perfect", only compares them), in Ukrainian; 148 of them
   also have `ca` and `es` blocks that point out the mistakes to watch for from
-  each language, the other 332 wait for their translations.
-  Every lesson has one to three exercises, the same in every language but
+  each language, the other 371 wait for their translations.
+  Every lesson has one to three exercises (a C2 one five or six), the same in every language but
   for their instructions. Every lesson is also explained in detail, with a
   picture and the usual mistakes of Ukrainian speakers, in Ukrainian only for
   now. The texts, examples and exercises are written for this site.
@@ -1437,12 +1443,17 @@ look (same templates' markup and CSS classes, the same word panel,
   detailed explanations, pictures and usual mistakes, the last three in
   Ukrainian only.
   English also has a part "Лексика" (`"vocabulary"` in content.json):
-  1757 lessons from A1 to C1 (everyday topics, word formation, collocations,
+  1796 lessons from A1 to C2 (everyday topics, word formation, collocations,
   phrasal verbs, idioms, business, academic and professional English: management,
   finance, medicine, marketing, law, engineering, computers), one
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. All of them are explained in
   detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2.
+  A C2 lesson of English (39 of grammar, 39 of vocabulary) is a whole unit of a
+  textbook on its one topic: four blocks A, B, C, D (the titles of its `more`
+  parts begin with the letter, and the exercises name the block they practise),
+  a text to read, usual mistakes and at least five exercises with 28 questions
+  (the tests check it).
   French has 30 topics of A2 (`FrenchA2Tests` in the tests), in Ukrainian,
   Catalan and Spanish: after the main table each lesson goes on in blocks
   A, B, C, D (more words, how to say it, a dialogue, a text), with 30 or
