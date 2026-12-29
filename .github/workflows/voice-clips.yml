@@ -1,6 +1,8 @@
 # Voice clips: the words and examples behind the 🔊 buttons, said by Azure
 # neural voices (scripts/voice_clips.py), for the devices that have no voice
-# of the language. The packs of clips go to the GitHub release "voice-clips".
+# of the language. The packs of clips go to the GitHub release "voice-clips",
+# and from there each clip to Cloudflare R2 (scripts/voice_clips_upload.py),
+# where the site plays it (flaskblog/static/speak.js).
 #
 # Runs by hand only (Actions → Voice clips → Run workflow): it spends Azure
 # characters, about 5.7 million for everything, far more than the free tier
@@ -10,6 +12,10 @@ name: Voice clips
 on:
   workflow_dispatch:
     inputs:
+      say:
+        description: Say new texts (off - only copy to R2 what is there)
+        type: boolean
+        default: true
       budget:
         description: Characters to say at most
         default: '450000'
@@ -31,6 +37,7 @@ env:
 
 jobs:
   say:
+    if: inputs.say
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -63,3 +70,29 @@ jobs:
             --publish "gh release upload $RELEASE -R $GITHUB_REPOSITORY --clobber" || code=$?
           if [ "$code" = 3 ]; then echo "Stopped; run it again to go on."; exit 0; fi
           exit "$code"
+
+  r2:
+    needs: say
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [ca, ca2, en, es, fr, de, uk]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Copy the new clips to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          pip install -q boto3
+          mkdir -p packs
+          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "clips-${{ matrix.lang }}-*.tar" --dir packs
+          python scripts/voice_clips_upload.py --packs packs --lang "${{ matrix.lang }}"
