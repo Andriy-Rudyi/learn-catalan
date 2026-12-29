@@ -139,7 +139,7 @@
       body.appendChild(title);
       items.forEach(function (item) { body.appendChild(card(item)); });
     }
-    var all = el('a', 'small d-inline-block mt-3', S.all);
+    var all = el('a', 'small d-block mt-3', S.all);
     all.href = config.allUrl;
     body.appendChild(all);
   }
@@ -304,6 +304,34 @@
     });
   }
 
+  // A part of a note that opens at a touch. The English of the notes stays
+  // open, or closed, in every note once the reader has chosen.
+  var ENGLISH = 'langwave:reading:english';
+
+  function inEnglish() {
+    try { return window.localStorage.getItem(ENGLISH) === '1'; } catch (e) { return false; }
+  }
+
+  function fold(className, title, words) {
+    var node = el('details', className);
+    node.appendChild(el('summary', null, title));
+    var line = el('p', null, words);
+    line.lang = 'en';
+    node.appendChild(line);
+    keepOpen(node);
+    return node;
+  }
+
+  function keepOpen(node) {
+    if (!node.classList.contains('in-english')) { return; }
+    node.open = inEnglish();
+    node.querySelector('summary').addEventListener('click', function () {
+      try { window.localStorage.setItem(ENGLISH, node.open ? '0' : '1'); } catch (e) { /* ignore */ }
+    });
+  }
+
+  document.querySelectorAll('.analysis-list .in-english').forEach(keepOpen);
+
   function explain(note, go) {
     var list = reader.words();
     var body = reader.panel();
@@ -319,6 +347,11 @@
     var words = el('p', 'book-note-text', note.text);
     words.lang = note.lang;
     body.appendChild(words);
+    if (note.english) { body.appendChild(fold('in-english', S.english, note.english)); }
+    if (note.essay) { body.appendChild(fold('analysis-essay', S.essay, note.essay)); }
+    // The tags are those of the list under the text.
+    var tags = document.querySelector('#analysis-' + note.number + ' .analysis-tags');
+    if (tags) { body.appendChild(tags.cloneNode(true)); }
     var row = el('div', 'book-note-actions');
     [[-1, '← ' + S.previous], [1, S.next + ' →']].forEach(function (step) {
       var other = setup.analysis[note.number - 1 + step[0]];
@@ -380,15 +413,19 @@
     }
   });
 
-  // ?notes=1 opens the reader's notes, ?note=12 that note; else the mode of
+  // ?notes=1 opens the reader's notes, ?note=12 that note, ?explain=3 that
+  // number of the analysis (from the exam page); else the mode of
   // the last chapter, or the analysis where there is one.
   putNumbers();
   var asked = /[?&]note=(\d+)/.exec(window.location.search);
   var first = null;
   try { first = window.localStorage.getItem(setup.store); } catch (e) { /* ignore */ }
   if (asked || /[?&]notes=1/.test(window.location.search)) { first = 'notes'; }
+  var number = /[?&]explain=(\d+)/.exec(window.location.search);
+  if (number) { first = 'analysis'; }
   if (!first || !has(first)) { first = has('analysis') ? 'analysis' : 'words'; }
   turn(first);
+  if (number && setup.analysis[number[1] - 1]) { explain(setup.analysis[number[1] - 1], true); }
   var wanted = asked && items.filter(function (item) { return item.id === Number(asked[1]); })[0];
   if (wanted) {
     edit(wanted);

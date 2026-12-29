@@ -1399,9 +1399,9 @@ MESSAGES = {
     'Попереднє': 'Précédente',
     'Наступне': 'Suivante',
     'Цифри в тексті — це пояснення до нього. Натисніть цифру, щоб прочитати, або слово, щоб побачити переклад.':
-        'Les numéros dans le texte sont des explications (en anglais). Touchez un numéro pour lire la sienne, ou un mot pour voir sa traduction.',
+        'Les numéros dans le texte sont des explications. Touchez un numéro pour lire la sienne, ou un mot pour voir sa traduction.',
     'Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.':
-        'Les numéros dans le texte expliquent l’ironie, les personnages et les usages de l’époque. Explications, en anglais : {count}.',
+        'Les numéros dans le texte expliquent l’ironie, les personnages et les usages de l’époque. Explications : {count}.',
     # The admin panel (flaskblog/admin).
     'Головна': 'Accueil',
     'Створити': 'Créer',
@@ -1652,4 +1652,16 @@ MESSAGES = {
     'Сайт': 'Site',
     'Допис': 'Article',
     'без перевірки': 'non vérifiée',
+    'Підготовка до іспиту': 'Préparation à l’examen',
+    'теми, прийоми, цитати й питання для есе': 'thèmes, procédés, citations et sujets de dissertation',
+    'Для есе (може розкрити сюжет)': 'Pour une dissertation (peut révéler l’intrigue)',
+    'Ще цитати: {count}': 'Autres citations : {count}',
+    'Теми': 'Thèmes',
+    'Прийоми': 'Procédés littéraires',
+    'Персонажі': 'Personnages',
+    'Роман і його доба': 'Le roman et son époque',
+    'Критики про роман': 'La critique sur le roman',
+    'Питання для есе': 'Sujets de dissertation',
+    'Терміни, цитати й зразкові речення для есе подано англійською, як на іспиті. Сторінка розкриває кінець роману.':
+        'Les termes, les citations et les phrases modèles pour la dissertation sont en anglais, comme à l’examen. Cette page révèle la fin du roman.',
 }

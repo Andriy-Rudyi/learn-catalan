@@ -191,7 +191,7 @@
     if (span && span.getBoundingClientRect) {
       var top = span.getBoundingClientRect().top;
       var wanted = window.innerHeight * 0.25;
-      if (top > window.innerHeight * 0.4 || top < 60) {
+      if (top > window.innerHeight * 0.4 || top < 110) {
         window.scrollBy({ top: top - wanted, behavior: 'smooth' });
       }
     }

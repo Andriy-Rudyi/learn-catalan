@@ -9,9 +9,8 @@
     {% if listen_part %} <span class="nav-divider" aria-hidden="true"></span><a href="{{ listen_part }}">🎧 {{ _('Слухати') }}</a>{% endif %}
   </p>
 
-  <div class="reader-grid">
+  <div class="reader-grid has-modes">
     <section class="content-section reader-main">
-      {% include "partials/reading_modes.html" %}
       <header class="play-head" lang="ca">
         <p class="play-act">{{ work.title }}</p>
         <h1 class="play-scene">{{ chapter_label(chapter) }}</h1>
@@ -27,12 +26,15 @@
         {{ _('Виділіть кілька слів, щоб перекласти їх разом (з клавіатури: Shift і стрілки).') }}</p>
     </section>
 
-    <aside class="content-section reader-panel" id="reader-panel" aria-live="polite">
-      <button class="reader-panel-close" type="button" id="reader-panel-close"
-              aria-label="{{ _('Закрити') }}" title="{{ _('Закрити') }}">×</button>
-      <p class="text-muted mb-0" id="reader-panel-empty">{{ _('Тут з’являться переклад, форма й синоніми слова, яке ви натиснете.') }}</p>
-      <div id="reader-panel-body"></div>
-    </aside>
+    <div class="reader-side">
+      {% include "partials/reading_modes.html" %}
+      <aside class="content-section reader-panel" id="reader-panel" aria-live="polite">
+        <button class="reader-panel-close" type="button" id="reader-panel-close"
+                aria-label="{{ _('Закрити') }}" title="{{ _('Закрити') }}">×</button>
+        <p class="text-muted mb-0" id="reader-panel-empty">{{ _('Тут з’являться переклад, форма й синоніми слова, яке ви натиснете.') }}</p>
+        <div id="reader-panel-body"></div>
+      </aside>
+    </div>
   </div>
 
   <nav class="reading-pager" aria-label="{{ _('Розділи') }}">
