@@ -1395,9 +1395,9 @@ MESSAGES = {
     'Попереднє': 'Anterior',
     'Наступне': 'Siguiente',
     'Цифри в тексті — це пояснення до нього. Натисніть цифру, щоб прочитати, або слово, щоб побачити переклад.':
-        'Los números del texto son explicaciones (en inglés). Pulsa un número para leer la suya, o una palabra para ver su traducción.',
+        'Los números del texto son explicaciones. Pulsa un número para leer la suya, o una palabra para ver su traducción.',
     'Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.':
-        'Los números del texto explican la ironía, los personajes y las costumbres de la época. Explicaciones, en inglés: {count}.',
+        'Los números del texto explican la ironía, los personajes y las costumbres de la época. Explicaciones: {count}.',
     # The admin panel (flaskblog/admin).
     'Головна': 'Inicio',
     'Створити': 'Crear',
@@ -1638,4 +1638,16 @@ MESSAGES = {
     'у більшості Європи': 'en la mayor parte de Europa',
     'в Іспанії': 'en España',
     'у США': 'en Estados Unidos',
+    'Підготовка до іспиту': 'Preparación del examen',
+    'теми, прийоми, цитати й питання для есе': 'temas, recursos, citas y preguntas de ensayo',
+    'Для есе (може розкрити сюжет)': 'Para un ensayo (puede desvelar la trama)',
+    'Ще цитати: {count}': 'Más citas: {count}',
+    'Теми': 'Temas',
+    'Прийоми': 'Recursos literarios',
+    'Персонажі': 'Personajes',
+    'Роман і його доба': 'La novela y su época',
+    'Критики про роман': 'La crítica sobre la novela',
+    'Питання для есе': 'Preguntas de ensayo',
+    'Терміни, цитати й зразкові речення для есе подано англійською, як на іспиті. Сторінка розкриває кінець роману.':
+        'Los términos, las citas y las frases modelo para el ensayo están en inglés, como en el examen. Esta página desvela el final de la novela.',
 }

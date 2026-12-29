@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{#- A work for a literature exam (flaskblog/reader/analysis.py, exam.json): the
+    explanations in the reader's language, the terms, quotations and sentences
+    for an essay in the language of the exam. -#}
+{% macro texts(item) %}
+  <p lang="{{ item.lang }}">{{ item.text }}</p>
+  {% if item.english %}<details class="in-english"><summary>{{ _('Англійською') }}</summary><p lang="en">{{ item.english }}</p></details>{% endif %}
+{% endmacro %}
+{% macro quotation(quote, essay=true) %}
+  <li><a class="book-note-quote" lang="{{ lang_site.code }}" href="{{ url_for('langsites.read', slug=lang_site.slug, work_slug=work.slug, number=quote.chapter) }}?explain={{ quote.number }}">{{ quote.quote }}</a>
+    <span class="small text-muted">{{ _('Розділ') }} {{ quote.chapter }}</span>
+    {% if essay and quote.essay %}<p lang="en">{{ quote.essay }}</p>{% endif %}</li>
+{% endmacro %}
+{% macro topic(item, essay) %}
+  <article class="exam-topic" id="{{ item.key }}">
+    <h3 class="h6"><span lang="en">{{ item.term }}</span>{% if item.name %} · {{ item.name }}{% endif %}</h3>
+    {{ texts(item) }}
+    {% set main = item.quotes | selectattr('essay') | list %}
+    {% set other = item.quotes | rejectattr('essay') | list %}
+    {% if main %}<ul class="exam-quotes">{% for quote in main %}{{ quotation(quote, essay) }}{% endfor %}</ul>{% endif %}
+    {% if other %}
+    <details><summary>{{ _('Ще цитати: {count}', count=other | length) }}</summary>
+      <ul class="exam-quotes">{% for quote in other %}{{ quotation(quote) }}{% endfor %}</ul>
+    </details>
+    {% endif %}
+  </article>
+{% endmacro %}
+{% block content %}
+{% include "partials/langsite_header.html" %}
+{% set sections = [('themes', _('Теми')), ('devices', _('Прийоми')), ('characters', _('Персонажі')),
+                   ('context', _('Роман і його доба')), ('critics', _('Критики про роман')), ('questions', _('Питання для есе'))] %}
+<div class="reading exam">
+  <p class="small"><a href="{{ url_for('langsites.work_page', slug=lang_site.slug, work_slug=work.slug) }}" lang="{{ lang_site.code }}">← {{ work.title }}</a></p>
+  <h1 class="mb-1">{{ _('Підготовка до іспиту') }}</h1>
+  <p class="text-muted"><span lang="{{ lang_site.code }}">{{ work.author }}, {{ work.title }}</span>. {{ _('Терміни, цитати й зразкові речення для есе подано англійською, як на іспиті. Сторінка розкриває кінець роману.') }}</p>
+  <nav class="exam-nav" aria-label="{{ _('Зміст') }}">
+    {% for key, name in sections %}<a class="btn btn-sm btn-outline-info" href="#exam-{{ key }}">{{ name }}</a>{% endfor %}
+  </nav>
+  {% for key, name in sections %}
+  <section class="content-section" id="exam-{{ key }}">
+    <h2 class="h5">{{ name }}</h2>
+    {% for item in exam[key] %}
+      {% if key in ('themes', 'devices') %}{{ topic(item, key == 'themes') }}
+      {% else %}
+      <article class="exam-topic">
+        <h3 class="h6" lang="en">{{ item.title }}</h3>
+        {{ texts(item) }}
+      </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock content %}

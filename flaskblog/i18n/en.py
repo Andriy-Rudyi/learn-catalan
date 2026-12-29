@@ -1767,4 +1767,16 @@ MESSAGES = {
     'у більшості Європи': 'in most of Europe',
     'в Іспанії': 'in Spain',
     'у США': 'in the United States',
+    'Підготовка до іспиту': 'Exam preparation',
+    'теми, прийоми, цитати й питання для есе': 'themes, devices, quotations and essay questions',
+    'Для есе (може розкрити сюжет)': 'For an essay (may give away the plot)',
+    'Ще цитати: {count}': 'More quotations: {count}',
+    'Теми': 'Themes',
+    'Прийоми': 'Literary devices',
+    'Персонажі': 'Characters',
+    'Роман і його доба': 'The novel and its time',
+    'Критики про роман': 'Critics on the novel',
+    'Питання для есе': 'Essay questions',
+    'Терміни, цитати й зразкові речення для есе подано англійською, як на іспиті. Сторінка розкриває кінець роману.':
+        'Terms, quotations and model sentences for an essay are in English, as in the exam. This page gives away the end of the novel.',
 }

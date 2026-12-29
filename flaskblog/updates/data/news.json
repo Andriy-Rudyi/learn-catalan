@@ -851,10 +851,10 @@
   "text": {
    "uk": "Роман Джейн Остін англійською, усі 50 розділів. Цифри в тексті пояснюють іронію, характери й звичаї доби.",
    "en": "Jane Austen’s novel in English, all 50 chapters. Numbers in the text explain its irony, characters and the customs of the time.",
-   "es": "La novela de Jane Austen en inglés, los 50 capítulos. Los números del texto explican la ironía, los personajes y las costumbres de la época (en inglés).",
-   "fr": "Le roman de Jane Austen en anglais, les 50 chapitres. Les numéros dans le texte expliquent l’ironie, les personnages et les usages de l’époque (en anglais).",
-   "ca": "La novel·la de Jane Austen en anglès, els 50 capítols. Els números del text expliquen la ironia, els personatges i els costums de l’època (en anglès).",
-   "de": "Jane Austens Roman auf Englisch, alle 50 Kapitel. Zahlen im Text erklären Ironie, Figuren und Bräuche der Zeit (auf Englisch)."
+   "es": "La novela de Jane Austen en inglés, los 50 capítulos. Los números del texto explican la ironía, los personajes y las costumbres de la época.",
+   "fr": "Le roman de Jane Austen en anglais, les 50 chapitres. Les numéros dans le texte expliquent l’ironie, les personnages et les usages de l’époque.",
+   "ca": "La novel·la de Jane Austen en anglès, els 50 capítols. Els números del text expliquen la ironia, els personatges i els costums de l’època.",
+   "de": "Jane Austens Roman auf Englisch, alle 50 Kapitel. Zahlen im Text erklären Ironie, Figuren und Bräuche der Zeit."
   }
  },
  {
@@ -897,6 +897,27 @@
    "fr": "30 nouvelles leçons par thème, du logement à la santé : des mots, un dialogue, un texte et au moins 30 questions dans chacune. Chaque leçon de grammaire A2 a maintenant un texte à lire et de nouveaux exercices.",
    "ca": "30 lliçons noves per temes, de l’habitatge a la salut: paraules, un diàleg, un text i 30 tasques o més a cadascuna. Cada lliçó de gramàtica A2 té ara un text per llegir i exercicis nous.",
    "de": "30 neue Lektionen nach Themen, von Wohnen bis Gesundheit: Wörter, ein Dialog, ein Text und mindestens 30 Aufgaben in jeder. Jede A2-Grammatiklektion hat jetzt einen Lesetext und neue Übungen."
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "feature": "sections",
+  "path": "/english/reading/sense-and-sensibility/exam",
+  "title": {
+   "uk": "Sense and Sensibility: підготовка до іспиту",
+   "en": "Sense and Sensibility: exam preparation",
+   "es": "Sense and Sensibility: preparación del examen",
+   "fr": "Sense and Sensibility : préparation à l’examen",
+   "ca": "Sense and Sensibility: preparació de l’examen",
+   "de": "Sense and Sensibility: Prüfungsvorbereitung"
+  },
+  "text": {
+   "uk": "Теми, прийоми, персонажі, цитати й питання для есе. Пояснення українською і англійською.",
+   "en": "Themes, devices, characters, quotations and essay questions.",
+   "es": "Temas, recursos, personajes, citas y preguntas de ensayo. Con explicaciones en español y en inglés.",
+   "fr": "Thèmes, procédés, personnages, citations et sujets de dissertation. Explications en français et en anglais.",
+   "ca": "Temes, recursos, personatges, citacions i preguntes d’assaig. Amb explicacions en català i en anglès.",
+   "de": "Themen, Stilmittel, Figuren, Zitate und Essayfragen. Erklärungen auf Deutsch und Englisch."
   }
  }
 ]

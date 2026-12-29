@@ -14,6 +14,7 @@ from flaskblog.reader import analysis
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.users.accounts import delete_account
 
+LANGUAGES = ('uk', 'en', 'es', 'fr', 'ca', 'de')
 BOOK = '/english/reading/sense-and-sensibility'
 
 
@@ -47,6 +48,8 @@ class AnalysisTests(AppTestCase):
         work = reading.work('en', 'sense-and-sensibility')
         folder = os.path.dirname(work['files'][0])
         notes = analysis.load(folder)
+        exam = analysis.load(folder, 'exam.json')
+        known = {item['key'] for item in exam['themes'] + exam['devices']}
         self.assertEqual([str(number) for number in range(1, 51)], list(notes))
         self.assertEqual(186, analysis.count(folder))
         for number, items in notes.items():
@@ -55,8 +58,12 @@ class AnalysisTests(AppTestCase):
             for item in items:
                 self.assertEqual(1, text.count(item['at']), (number, item['at']))
                 self.assertRegex(item['uk'], '[а-яіїєґ]')
-                self.assertNotRegex(item['en'], '[а-яіїєґА-ЯІЇЄҐ]')
-            for lang in ('uk', 'en'):
+                self.assertTrue(set(item['tags']) <= known and item['tags'], item['at'])
+                for lang in ('en', 'es', 'fr', 'ca', 'de'):
+                    self.assertTrue(item[lang])
+                    self.assertNotRegex(item[lang] + item.get('essay', ''), '[а-яіїєґА-ЯІЇЄҐ]')
+                self.assertEqual(6, len({item[lang] for lang in LANGUAGES}), item['at'])
+            for lang in LANGUAGES:
                 found = analysis.chapter(folder, int(number), text.split('\n'), lang)
                 self.assertEqual(len(items), len(found))
                 self.assertEqual(sorted(note['last'] for note in found), [note['last'] for note in found], number)
@@ -70,9 +77,45 @@ class AnalysisTests(AppTestCase):
         self.assertIsNone(found['notes'])
         self.assertIn('Роман починається не з почуттів', page.split('id="analysis"')[1].split('</section>')[0])
         self.assertIn('186', self.client.get(BOOK).get_data(as_text=True))
+        # In the language the reader knows, with the English beside it.
         page = self.client.get(BOOK + '/1?lang=fr').get_data(as_text=True)
-        self.assertEqual({'en'}, {note['lang'] for note in modes(page)['analysis']})
-        self.assertIn('The novel opens not with feelings', page)
+        note = modes(page)['analysis'][0]
+        self.assertEqual('fr', note['lang'])
+        self.assertIn('Le roman ne s’ouvre pas', note['text'])
+        self.assertIn('The novel opens not with feelings', note['english'])
+        self.assertIn('<details class="in-english">', page)
+        self.assertIn('exam#money', page)
+        page = self.client.get(BOOK + '/1?lang=en').get_data(as_text=True)
+        self.assertIsNone(modes(page)['analysis'][0]['english'])
+        self.assertNotIn('<details class="in-english">', page)
+
+    def test_exam_page(self):
+        self.assertIn(BOOK + '/exam', self.client.get(BOOK).get_data(as_text=True))
+        for lang, words in (('uk', 'невласне-пряма мова'), ('ca', 'estil indirecte lliure'), ('de', 'erlebte Rede')):
+            page = self.client.get(BOOK + '/exam?lang=' + lang).get_data(as_text=True)
+            self.assertIn('Free indirect discourse', page)
+            self.assertIn(words, page)
+            self.assertIn('Austen is one of the first English novelists', page)
+            self.assertIn('She was stronger alone', page)
+            self.assertIn(BOOK + '/23?explain=3', page)
+            self.assertIn('Marilyn Butler', page)
+        for url in ('/english/reading/alice-in-wonderland', '/english/reading/othello', '/english/reading/nothing'):
+            self.assertEqual(404, self.client.get(url + '/exam').status_code)
+        self.assertNotIn('/exam"', self.client.get('/english/reading/othello').get_data(as_text=True))
+
+    def test_whole_sentences(self):
+        text = ['He met Mr. Palmer. "It is folly," said he, "to stay. I go." She wept!']
+        self.assertEqual('He met Mr. Palmer.', analysis.sentence(text, 'Palmer'))
+        self.assertEqual('"It is folly," said he, "to stay."', analysis.sentence(text, 'folly'))
+        self.assertEqual('"I go."', analysis.sentence(text, 'I go'))
+        self.assertEqual('She wept!', analysis.sentence(text, 'wept'))
+
+    def test_the_switch_stands_by_the_panel(self):
+        for url in (BOOK + '/1', '/reading/othello/1/1', '/reading/martin-eden/1'):
+            page = self.client.get(url).get_data(as_text=True)
+            side = page.split('class="reader-side"')[1]
+            self.assertLess(side.index('class="reading-modes"'), side.index('id="reader-panel"'))
+            self.assertNotIn('class="reading-modes"', page.split('class="reader-side"')[0])
 
     def test_other_books_have_none(self):
         for url in ('/english/reading/alice-in-wonderland/1', '/reading/othello/1/1'):

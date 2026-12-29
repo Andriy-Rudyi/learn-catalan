@@ -590,7 +590,24 @@ def work_page(slug, work_slug):
                            page_key='reading', work=work,
                            notes_url=books.notes_url(books.section_book(site, work)),
                            explanations=analysis.count(os.path.dirname(work['files'][0])),
+                           exam=bool(analysis.load(os.path.dirname(work['files'][0]), 'exam.json')),
                            audiobook=audiobooks.available(site.code, work_slug), **_common(site))
+
+
+@langsites.route(_PREFIX + '/reading/<work_slug>/exam')
+def exam_page(slug, work_slug):
+    """A work with an exam.json: its themes with their quotations, devices,
+    characters, critics and essay questions."""
+    from flaskblog.reader import analysis
+
+    site = _section(slug)
+    work = reading.shown_work(site.code, work_slug)
+    exam = work and analysis.exam(os.path.dirname(work['files'][0]), get_locale(),
+                                  lambda number: reading.part(work, number)['paragraphs'])
+    if not exam:
+        abort(404)
+    return render_template('langsite_exam.html', title=_('Підготовка до іспиту') + ' · ' + work['title'],
+                           page_key='reading', work=work, exam=exam, **_common(site))
 
 
 @langsites.route(_PREFIX + '/reading/<work_slug>/listen')
@@ -646,6 +663,7 @@ def read(slug, work_slug, number):
                            page_key='reading', work=work, number=number, text=text,
                            total=len(work['files']), parts=work['parts'],
                            modes=books.modes(books.section_book(site, work), number, explained),
+                           exam_url=url_for('langsites.exam_page', slug=slug, work_slug=work_slug) if explained else None,
                            audiobook=audiobooks.available(site.code, work_slug),
                            panel_config=dict(_panel_config(site, 'read'), book=book), **_common(site))
 
