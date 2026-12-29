@@ -7,7 +7,6 @@ from flaskblog.i18n import content_language, get_locale, gettext
 from flaskblog.languages import CODES as LANGUAGE_CODES, SOURCE, fallback_chain
 from flaskblog.permissions import is_admin
 from flask_login import UserMixin
-from flask_admin import AdminIndexView
 from slugify import slugify
 from sqlalchemy import event
 from sqlalchemy.orm import attribute_keyed_dict, declared_attr
@@ -16,10 +15,6 @@ import json
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
-
-class MyAdminIndexView(AdminIndexView):
-    def is_accessible(self):
-        return is_admin()
 
 # The confirmation date of the accounts made before email confirmation:
 # their address was accepted as typed (the migration that added the column).
@@ -77,6 +72,19 @@ class User(db.Model, UserMixin):
         return f"{self.id}. {self.username}"
     
 class UserView(PanelView):
+    # An account is made on the site only: a password typed here would be
+    # stored as it is, and nobody could log in with it. What belongs to the
+    # person (words, notes, keys) is not in the form: a slip there deletes it.
+    can_create = False
+    column_list = ['username', 'email', 'email_confirmed_at', 'telegram_id', 'google_id']
+    column_searchable_list = ['username', 'email']
+    column_default_sort = ('id', True)
+    column_formatters = {'email_confirmed_at': lambda view, context, user, name: (
+        gettext('без перевірки') if user.email_confirmed_at == EMAIL_ACCEPTED
+        else view.show_date(user.email_confirmed_at))}
+    form_columns = ['username', 'email', 'email_confirmed_at', 'email_pending', 'image_file',
+                    'telegram_id', 'google_id']
+
     def is_accessible(self):
         return is_admin()
     
@@ -106,13 +114,24 @@ class Post(db.Model):
     def __repr__(self):
         return f"User('{self.title}', '{self.date_posted}')"
 
+    def __str__(self):
+        return self.title
+
 
 class PostView(PanelView):
-    form_columns = ['title', 'content', 'user_id', 'video_links']
-    column_list = ['title', 'author']
+    form_columns = ['title', 'content', 'author', 'video_links']
+    form_ajax_refs = {'author': {'fields': ['username'], 'page_size': 20}}
+    column_list = ['title', 'author', 'date_posted']
+    column_searchable_list = ['title']
+    column_default_sort = ('date_posted', True)
 
     def is_accessible(self):
         return is_admin()
+
+    def on_model_change(self, form, model, is_created):
+        # Flask-Admin makes the record without Post.__init__.
+        if not model.slug and model.title:
+            model.slug = slugify(model.title)
 
 
 class Comment(db.Model):
@@ -123,9 +142,12 @@ class Comment(db.Model):
     post_id = db.Column(db.Integer, db.ForeignKey('post.id', ondelete="CASCADE"), nullable=False)
 
 class CommentView(PanelView):
-    form_columns = ['text', 'date_posted', 'user_id', 'post_id']
-    column_list = ['id', 'text', 'date_posted', 'user_id', 'post_id']
-
+    form_columns = ['text', 'date_posted', 'author', 'post']
+    form_ajax_refs = {'author': {'fields': ['username'], 'page_size': 20},
+                      'post': {'fields': ['title'], 'page_size': 20}}
+    column_list = ['text', 'author', 'post', 'date_posted']
+    column_searchable_list = ['text']
+    column_default_sort = ('date_posted', True)
 
     def is_accessible(self):
         return is_admin()
@@ -873,7 +895,7 @@ class WordTranslationView(PanelView):
     """Translations of dictionary words, one row per language: add French,
     Polish... here (or in bulk with a CSV file)."""
 
-    column_list = ['word', 'lang', 'translation', 'example', 'reviewed']
+    column_list = ['word.term', 'lang', 'translation', 'example', 'reviewed']
     column_filters = ['lang', 'reviewed']
     column_editable_list = ['reviewed']
     column_searchable_list = ['translation', 'word.term']
@@ -923,8 +945,13 @@ class TranslatorView(PanelView):
 
 
 class UserWordView(PanelView):
-    column_list = ['id', 'user_id', 'word_id', 'term', 'translation', 'status']
+    column_list = ['display_term', 'display_translation', 'owner', 'lang', 'status', 'date_added']
     column_filters = ['status']
+    column_default_sort = ('date_added', True)
+    form_columns = ['owner', 'word', 'term', 'translation', 'note', 'lang', 'part_of_speech', 'status',
+                    'box', 'due_at']
+    form_ajax_refs = {'owner': {'fields': ['username'], 'page_size': 20},
+                      'word': {'fields': ['term'], 'page_size': 20}}
 
     def is_accessible(self):
         return is_admin()
@@ -1040,6 +1067,7 @@ class GrammarUnitView(PanelView):
         'examples', 'exercises', 'translations',
     ]
     column_list = ['number', 'title', 'section', 'level']
+    name_column = 'title'
     column_searchable_list = ['title', 'section']
     column_filters = ['section', 'level']
     column_default_sort = 'number'

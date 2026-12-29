@@ -1,7 +1,9 @@
 {#- Every admin page (Flask-Admin's own templates extend 'admin/master.html'):
-    Flask-Admin's page with the site's colours and its light or dark theme
-    (static/admin.css). It extends Flask-Admin's own base, never the site's
-    layout.html, whose blocks and variables the admin pages do not have. -#}
+    the menu at the side (on a phone, behind the button at the top), the page
+    beside it, in the site's colours and its light or dark theme
+    (static/admin.css, static/admin.js). It extends Flask-Admin's own base,
+    never the site's layout.html, whose blocks and variables the admin pages
+    do not have. -#}
 {% extends 'admin/base.html' %}
 {% block head_css %}
   {{ super() }}
@@ -18,15 +20,56 @@
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
 {% endblock %}
-{% block brand %}
-  <a class="navbar-brand" href="{{ admin_view.admin.url }}">{{ admin_view.admin.name }}</a>
-  <a class="nav-link admin-site-link" href="{{ url_for('main.home') }}">← {{ _('На сайт') }}</a>
+
+{% block page_body %}
+{% import 'admin/layout.html' as layout with context %}
+{%- macro menu_item(item) %}
+  <li><a class="admin-link" href="{{ item.get_url() }}"{% if item.is_active(admin_view) %} aria-current="page"{% endif %}>{{ layout.menu_icon(item) }}<span>{{ item.name }}</span></a></li>
+{%- endmacro %}
+<a class="admin-skip" href="#admin-page">{{ _('Перейти до вмісту') }}</a>
+<aside class="admin-side">
+  <div class="admin-top">
+    <a class="admin-brand" href="{{ admin_view.admin.url }}">{{ admin_view.admin.name }}</a>
+    <button class="admin-menu-button" type="button" data-toggle="collapse" data-target="#admin-menu" aria-controls="admin-menu" aria-expanded="false">
+      <i class="fa fa-bars" aria-hidden="true"></i> {{ _('Меню') }}</button>
+  </div>
+  <div id="admin-menu" class="collapse">
+    <nav aria-label="{{ _('Меню') }}">
+      {% for item in admin_view.admin.menu() %}
+      {% if item.is_category() %}
+      {% set children = item.get_children() %}
+      {% if children %}
+      <h2>{{ _(item.name) }}</h2>
+      <ul>{% for child in children %}{{ menu_item(child) }}{% endfor %}</ul>
+      {% endif %}
+      {% elif item.is_accessible() and item.is_visible() %}
+      <ul>{{ menu_item(item) }}</ul>
+      {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="admin-foot">
+      <a class="admin-link" href="{{ url_for('main.home') }}"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>{{ _('На сайт') }}</span></a>
+      <button class="admin-link" type="button" data-admin-theme><i class="fa fa-adjust" aria-hidden="true"></i><span>{{ _('Перемкнути тему') }}</span></button>
+      <ul class="admin-languages" aria-label="{{ _('Мова сайту') }}">
+        {% for code in site_languages %}
+        <li><a href="{{ url_with_lang(code) }}" lang="{{ code }}" title="{{ language_names[code] }}"
+               {% if code == current_lang %}aria-current="true"{% endif %}>{{ language_short[code] }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</aside>
+<main id="admin-page" class="admin-main" tabindex="-1">
+  {% block messages %}{{ layout.messages() }}{% endblock %}
+  {# Flask-Admin's form rules read it. #}
+  {% set render_ctx = h.resolve_ctx() %}
+  {% block body %}{% endblock %}
+</main>
 {% endblock %}
-{% block access_control %}
-  <ul class="nav navbar-nav admin-languages" aria-label="{{ _('Мова сайту') }}">
-    {% for code in site_languages %}
-    <li><a class="nav-link" href="{{ url_with_lang(code) }}" lang="{{ code }}" title="{{ language_names[code] }}"
-           {% if code == current_lang %}aria-current="true"{% endif %}>{{ language_short[code] }}</a></li>
-    {% endfor %}
-  </ul>
+
+{% block title %}{{ admin_view.name }} - {{ admin_view.admin.name }}{% endblock %}
+
+{% block tail_js %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='admin.js') }}"></script>
 {% endblock %}

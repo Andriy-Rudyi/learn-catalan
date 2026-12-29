@@ -1,0 +1,6 @@
+{% extends 'admin/model/edit.html' %}
+{% block navlinks %}
+<header class="admin-head">
+  <h1><a class="admin-back" href="{{ return_url }}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{ admin_view.name }}</a> {{ admin_view.record_name(model) or _gettext('Edit Record') }}</h1>
+</header>
+{% endblock %}

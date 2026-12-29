@@ -12,6 +12,8 @@ module replaces it first: import ModelView through ``PanelView`` here, never
 from flask_admin.contrib.sqla.
 """
 
+from datetime import datetime
+
 from flask_admin import babel
 
 from flaskblog.i18n import gettext, get_locale, lazy_gettext as _l
@@ -107,6 +109,8 @@ babel.gettext, babel.ngettext, babel.lazy_gettext = _panel_text, _panel_plural, 
 
 from flask_admin.contrib.sqla import ModelView  # noqa: E402 (after the replacement, see above)
 from flask_admin.form import BaseForm  # noqa: E402
+from flask_admin.model.typefmt import BASE_FORMATTERS  # noqa: E402
+from flask_admin.tools import rec_getattr  # noqa: E402
 
 
 class _FormTranslations:
@@ -140,6 +144,8 @@ LABELS = {
     'count': _l('Скільки разів'),
     'date_added': _l('Додано'),
     'date_posted': _l('Опубліковано'),
+    'display_term': _l('Слово'),
+    'display_translation': _l('Переклад'),
     'due_at': _l('Повторити'),
     'email': _l('Електронна адреса'),
     'email_confirmed_at': _l('Адресу підтверджено'),
@@ -164,6 +170,7 @@ LABELS = {
     'owner': _l('Власник'),
     'part_of_speech': _l('Частина мови'),
     'password': _l('Пароль (зашифрований)'),
+    'post': _l('Допис'),
     'post_id': _l('Номер допису'),
     'pronunciation': _l('Вимова'),
     'reviewed': _l('Перевірено'),
@@ -192,9 +199,28 @@ LABELS = {
 
 class PanelView(ModelView):
     """A table of the database in the panel, with its columns named in the
-    language of the page."""
+    language of the page.
+
+    One column names the record (the first, or ``name_column``): in the list
+    it leads to the form, and it heads the form."""
+
+    name_column = None
 
     column_labels = LABELS
+    column_type_formatters = {**BASE_FORMATTERS, datetime: lambda view, value, name: view.show_date(value)}
+    can_set_page_size = True
+    list_template = 'admin/panel_list.html'
+    create_template = 'admin/panel_create.html'
+    edit_template = 'admin/panel_edit.html'
+
+    @staticmethod
+    def show_date(value):
+        return value.strftime('%d.%m.%Y %H:%M') if value else ''
+
+    def record_name(self, record):
+        value = rec_getattr(record, self.name_column or self.column_list[0], None)
+        name = ' '.join(str(value or '').split())
+        return name if len(name) <= 80 else name[:79] + '…'
 
     def search_placeholder(self):
         if not self.column_searchable_list:

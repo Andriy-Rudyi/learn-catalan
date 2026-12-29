@@ -1,43 +1,37 @@
 {% extends 'admin/master.html' %}
 {#- /admin/features/ (flaskblog/admin/features_view.py). -#}
 {% block body %}
-<h1 class="h3 mt-3">{{ _('Перемикачі') }}</h1>
+<header class="admin-head"><h1>{{ _('Перемикачі') }}</h1></header>
 <p class="text-muted">
   {{ _('Вмикають і вимикають частини сайту без деплою, одразу для всіх відвідувачів (інші процеси сервера бачать зміну протягом 30 секунд).') }}
   <strong>{{ _('Діють тільки на тестовому сайті.') if test_site else _('Діють тільки на цьому сайті.') }}</strong>
   {{ _('У тестового й основного сайтів окремі бази, тож на основному сайті перемикайте в його адмінці.') }}
   {{ _('«Як у налаштуваннях» прибирає перемикач, і діє змінна середовища (TRANSLATOR=True…).') }}
 </p>
-<table class="table table-striped feature-table">
-  <thead>
-    <tr><th>{{ _('Частина сайту') }}</th><th>{{ _('Зараз') }}</th><th>{{ _('Налаштування') }}</th><th>{{ _('Змінено') }}</th><th></th></tr>
-  </thead>
-  <tbody>
-  {% for row in rows %}
-    {% set item = row.feature %}
-    <tr>
-      <td><strong>{{ _(item.label) }}</strong><div class="small text-muted">{{ _(item.description) }}</div></td>
-      <td><span class="feature-state {{ 'on' if row.enabled else 'off' }}">{{ _('увімкнено') if row.enabled else _('вимкнено') }}</span>
-        {% if row.override is not none %}<div class="small text-muted">{{ _('перемикачем') }}</div>{% endif %}</td>
-      <td class="small"><code>{{ item.setting }}={{ row.setting }}</code></td>
-      <td class="small text-muted">
-        {% if row.row %}{{ row.row.date_updated.strftime('%d.%m.%Y %H:%M') }} UTC{% if row.row.updated_by %}, {{ row.row.updated_by.username }}{% endif %}{% endif %}
-      </td>
-      <td class="feature-actions text-nowrap">
-        {% for state, text in (('on', _('Увімкнути')), ('off', _('Вимкнути')), ('setting', _('Як у налаштуваннях'))) %}
-          {% set current = (state == 'setting' and row.override is none)
-                           or (state == 'on' and row.override == true) or (state == 'off' and row.override == false) %}
-          <form method="POST" action="{{ url_for('.index') }}">
-            {{ form.hidden_tag() }}
-            <input type="hidden" name="key" value="{{ item.key }}">
-            <input type="hidden" name="state" value="{{ state }}">
-            <button class="btn btn-sm {{ 'btn-secondary' if current else 'btn-outline-secondary' }}" type="submit"
-                    {% if current %}disabled{% endif %}>{{ text }}</button>
-          </form>
-        {% endfor %}
-      </td>
-    </tr>
-  {% endfor %}
-  </tbody>
-</table>
+<input type="search" class="form-control admin-find" data-admin-find=".feature" placeholder="{{ _('Знайти в списку') }}" aria-label="{{ _('Знайти в списку') }}">
+<ul class="feature-list">
+{% for row in rows %}
+  {% set item = row.feature %}
+  <li class="feature">
+    <div class="feature-about">
+      <h2>{{ _(item.label) }} <span class="feature-state {{ 'on' if row.enabled else 'off' }}">{{ _('увімкнено') if row.enabled else _('вимкнено') }}{% if row.override is not none %}, {{ _('перемикачем') }}{% endif %}</span></h2>
+      <p>{{ _(item.description) }}</p>
+      <p class="feature-origin"><code>{{ item.setting }}={{ row.setting }}</code>
+        {% if row.row %}<span>{{ _('Змінено') }}: {{ row.row.date_updated.strftime('%d.%m.%Y %H:%M') }} UTC{% if row.row.updated_by %}, {{ row.row.updated_by.username }}{% endif %}</span>{% endif %}</p>
+    </div>
+    <div class="feature-actions" role="group" aria-label="{{ _(item.label) }}">
+      {% for state, text in (('on', _('Увімкнути')), ('off', _('Вимкнути')), ('setting', _('Як у налаштуваннях'))) %}
+        {% set current = (state == 'setting' and row.override is none)
+                         or (state == 'on' and row.override == true) or (state == 'off' and row.override == false) %}
+        <form method="POST" action="{{ url_for('.index') }}">
+          {{ form.hidden_tag() }}
+          <input type="hidden" name="key" value="{{ item.key }}">
+          <input type="hidden" name="state" value="{{ state }}">
+          <button type="submit" {% if current %}class="current" disabled{% endif %}>{{ text }}</button>
+        </form>
+      {% endfor %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
 {% endblock %}

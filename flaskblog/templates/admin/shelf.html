@@ -1,7 +1,7 @@
 {% extends 'admin/master.html' %}
 {#- /admin/shelf/ (flaskblog/admin/shelf_view.py). -#}
 {% block body %}
-<h1 class="h3 mt-3">{{ _('Закрита полиця') }}</h1>
+<header class="admin-head"><h1>{{ _('Закрита полиця') }}</h1></header>
 <p class="text-muted">
   {{ _('Підручники й записи, захищені авторським правом. Їх бачать тільки редактори й тільки на тестовому сайті; у код сайту вони не потрапляють. Не давайте посилань і файлів іншим.') }}
 </p>
@@ -24,14 +24,15 @@
   <label>{{ _('Папка (можна не писати: буде назва файлу)') }}
     <input type="text" name="folder" class="form-control" maxlength="100"></label>
   <button class="btn btn-primary" type="submit">{{ _('Завантажити') }}</button>
-  <p id="shelf-state" class="mt-2 mb-0" role="status"></p>
+  <progress id="shelf-progress" max="100" value="0" hidden></progress>
+  <p id="shelf-state" class="mb-0" role="status"></p>
 </form>
 
 {% for folder in folders %}
 <details class="shelf-folder">
   <summary><strong>{{ folder.path or _('Без папки') }}</strong>
     <span class="text-muted">({{ folder.files|length }})</span></summary>
-  <table class="table table-striped">
+  <table class="table shelf-files">
     <tbody>
     {% for file in folder.files %}
       <tr>
@@ -82,6 +83,7 @@
 
   var form = document.getElementById('shelf-upload');
   var state = document.getElementById('shelf-state');
+  var progress = document.getElementById('shelf-progress');
   var CHUNK = 4 * 1024 * 1024;
 
   function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
@@ -119,12 +121,15 @@
       for (var i = 0; i < files.length; i++) {
         var answer = {received: 0, done: false};
         while (!answer.done) {
-          state.textContent = files[i].name + ': ' + Math.floor(100 * answer.received / files[i].size) + '%';
+          progress.hidden = false;
+          progress.value = Math.floor(100 * answer.received / files[i].size) || 0;
+          state.textContent = files[i].name + ': ' + progress.value + '%';
           answer = await send(files[i], answer.received);
         }
       }
       window.location.reload();
     } catch (error) {
+      progress.hidden = true;
       state.textContent = error.message;
       button.disabled = false;
     }
