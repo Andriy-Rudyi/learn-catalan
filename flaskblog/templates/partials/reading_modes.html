@@ -1,0 +1,11 @@
+{#- The switch over a text (static/book-notes.js): its analysis where it has one,
+    a word's translation, and the reader's own notes (flaskblog/notes/books.py). -#}
+<div class="reading-modes" role="group" aria-label="{{ _('Режим читання') }}">
+  {% if modes.analysis %}<button type="button" data-mode="analysis" aria-pressed="false">{{ _('Аналіз') }}</button>{% endif %}
+  <button type="button" data-mode="words" aria-pressed="true">{{ _('Переклад') }}</button>
+  {% if modes.notes %}
+    <button type="button" data-mode="notes" aria-pressed="false">{{ _('Мої нотатки') }}</button>
+  {% else %}
+    <a href="{{ url_for('users.login', next=request.path ~ '?notes=1') }}" title="{{ _('Увійдіть, щоб робити нотатки до книги.') }}">{{ _('Мої нотатки') }}</a>
+  {% endif %}
+</div>

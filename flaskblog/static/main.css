@@ -3170,6 +3170,11 @@ button.course-chip:hover {
 }
 
 @media (max-width: 767.98px) {
+  .reading-modes > * {
+    padding: .3rem .65rem;
+    font-size: .85rem;
+  }
+
   .reading-columns {
     grid-template-columns: 1fr;
   }
@@ -3519,6 +3524,151 @@ button.course-chip:hover {
   .reader-panel {
     transition: none;
   }
+}
+
+/* The ways to read a book (book-notes.js): the switch stays in sight over the
+   text; the numbers of its analysis; the passages with the reader's own note. */
+.reading-modes {
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  padding: 3px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.reading-modes > * {
+  padding: .3rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.reading-modes [aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.reader-word.has-note:not(.is-active):not(.is-phrase) {
+  border-radius: 0;
+  background: rgba(224, 165, 38, .14);
+  box-shadow: inset 0 -2px 0 rgba(224, 165, 38, .8);
+}
+
+.analysis-mark {
+  display: none;
+  margin-left: .1em;
+  padding: 0 .3em;
+  border-radius: .6em;
+  background: rgba(224, 165, 38, .28);
+  color: inherit;
+  font-family: var(--bs-body-font-family);
+  font-size: .68em;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: super;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.has-numbers .analysis-mark {
+  display: inline;
+}
+
+.analysis-mark:hover,
+.analysis-mark:focus-visible {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.analysis-list {
+  margin-top: 1rem;
+}
+
+.analysis-list li {
+  margin-bottom: 1rem;
+  scroll-margin-top: 80px;
+}
+
+.analysis-list li p {
+  margin: 0;
+}
+
+.analysis-list .book-note-quote {
+  margin-bottom: .25rem;
+  text-decoration: none;
+}
+
+.book-note + .book-note {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.book-note-quote {
+  display: block;
+  margin: 0 0 .6rem;
+  padding-left: .75rem;
+  border-left: 3px solid rgba(224, 165, 38, .8);
+  color: var(--muted-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+.book-note-form .book-note-quote {
+  max-height: 9rem;
+  overflow-y: auto;
+}
+
+.book-note-quote.is-short {
+  display: -webkit-box;
+  margin-bottom: .35rem;
+  overflow: hidden;
+  font-size: .85rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.book-note-text {
+  display: block;
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.book-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-top: .6rem;
+}
+
+.book-note-card {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.book-note-card:hover,
+.book-note-card:focus-visible {
+  border-color: var(--brand);
 }
 
 /* "Beta" label on new features (the Text page). */

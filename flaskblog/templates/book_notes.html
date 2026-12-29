@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{#- All the reader's notes to a book, chapter by chapter (flaskblog/notes/books.py). -#}
+{% block content %}
+{% if lang_site is defined %}{% include "partials/langsite_header.html" %}{% endif %}
+<div class="reading book-notes">
+  <p class="small"><a href="{{ book.url }}">← <span lang="{{ book.lang }}">{{ book.title }}</span></a></p>
+  <h1 class="mb-1">{{ _('Мої нотатки до книги') }}</h1>
+  <p class="text-muted"><span lang="{{ book.lang }}">{% if book.author %}{{ book.author }}, {% endif %}{{ book.title }}</span>. {{ _('Їх бачите лише ви.') }}</p>
+
+  {% for part, items in chapters %}
+  <section class="content-section">
+    <h2 class="h5"><a href="{{ part.url }}?notes=1"{% if part.lang %} lang="{{ part.lang }}"{% endif %}>{{ part.label }}</a></h2>
+    {% for note in items %}
+    <article class="book-note">
+      {% if note.quote %}<blockquote class="book-note-quote" lang="{{ book.lang }}">{{ note.quote }}</blockquote>{% endif %}
+      <p class="book-note-text">{{ note.text }}</p>
+      <div class="book-note-actions">
+        <span class="small text-muted">{{ note.date_updated.strftime('%d.%m.%Y') }}</span>
+        <a class="btn btn-sm btn-outline-info" href="{{ part.url }}?note={{ note.id }}">{{ _('Відкрити в тексті') }}</a>
+        <form method="POST" action="{{ delete_url(note) }}"
+              onsubmit='return confirm({{ _('Вилучити цю нотатку?') | tojson }});'>
+          <input type="hidden" name="csrf_token" value="{{ token }}">
+          <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Вилучити') }}</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon" aria-hidden="true">📝</div>
+    <p>{{ _('Нотаток поки немає. Відкрийте розділ, увімкніть «Мої нотатки» над текстом і натисніть потрібне місце.') }}</p>
+    <a class="btn btn-outline-info" href="{{ book.parts[0].url }}?notes=1">{{ _('Почати читати') }}</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock content %}
