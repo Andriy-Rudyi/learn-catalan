@@ -1,0 +1,49 @@
+{% extends 'admin/model/list.html' %}
+{#- The list of a table (PanelView): Flask-Admin's, with a heading, one bar of
+    tools, and rows that become cards on a phone (data-label). -#}
+{% block model_menu_bar %}
+<header class="admin-head">
+  <h1>{{ admin_view.name }}{% if count %} <span class="admin-count">{{ count }}</span>{% endif %}</h1>
+  {% if admin_view.can_create %}
+  <a class="btn btn-primary" href="{{ get_url('.create_view', url=return_url) }}"><i class="fa fa-plus" aria-hidden="true"></i> {{ _gettext('Create') }}</a>
+  {% endif %}
+</header>
+<div class="admin-tools">
+  {% if search_supported %}{{ model_layout.search_form() }}{% endif %}
+  {% if filters %}<div class="dropdown">{{ model_layout.filter_options('btn btn-outline-secondary dropdown-toggle') }}</div>{% endif %}
+  {% if actions %}<div class="dropdown" data-admin-selected="{{ _('Вибрано: {count}') }}">{{ actionlib.dropdown(actions, 'btn btn-outline-secondary dropdown-toggle') }}</div>{% endif %}
+  {% if can_set_page_size %}<div class="dropdown admin-page-size">{{ model_layout.page_size_form(page_size_url, 'btn btn-outline-secondary dropdown-toggle') }}</div>{% endif %}
+</div>
+{% endblock %}
+
+{% block list_row scoped %}
+  {% set edit_url = get_url('.edit_view', id=get_pk_value(row), url=return_url) if admin_view.can_edit else none %}
+  {% if actions %}
+  <td class="list-checkbox-column"><input type="checkbox" name="rowid" class="action-checkbox" value="{{ get_pk_value(row) }}" title="{{ _gettext('Select record') }}"></td>
+  {% endif %}
+  {% if admin_view.column_display_actions %}
+  <td class="list-buttons-column">{% for action in list_row_actions %}{{ action.render_ctx(get_pk_value(row), row) }}{% endfor %}</td>
+  {% endif %}
+  {% for c, name in list_columns %}
+  {% set names_it = c == (admin_view.name_column or list_columns[0][0]) %}
+  <td class="col-{{ c }}{% if names_it %} admin-row-name{% endif %}" data-label="{{ name }}">
+    {%- if admin_view.is_editable(c) -%}
+      {% set form = list_forms[get_pk_value(row)] %}
+      {{ form[c](pk=get_pk_value(row), display_value=get_value(row, c), data_placement='left', **({'csrf': form.csrf_token._value()} if form.csrf_token else {})) }}
+    {%- elif names_it and edit_url -%}
+      <a href="{{ edit_url }}">{{ get_value(row, c) }}</a>
+    {%- else -%}
+      {{ get_value(row, c) }}
+    {%- endif -%}
+  </td>
+  {% endfor %}
+{% endblock %}
+
+{% block list_pager %}
+<div class="admin-pager">
+  {% if count and data %}
+  <span class="text-muted">{{ page * page_size + 1 }}–{{ page * page_size + data|length }} {{ _('з {count}', count=count) }}</span>
+  {% endif %}
+  {{ super() }}
+</div>
+{% endblock %}

@@ -58,9 +58,9 @@ class AdminLanguageTests(ShelfCase):
     def test_flask_admins_words(self):
         db.session.add(Update(title='x', content='y'))
         db.session.commit()
-        for lang, words in (('uk', ('Список', 'Створити', 'Опубліковано', 'З вибраними')),
-                            ('en', ('List', 'Create', 'Published', 'With selected')),
-                            ('ca', ('Llista', 'Crea', 'Publicat', 'Amb els seleccionats'))):
+        for lang, words in (('uk', ('на сторінці', 'Створити', 'Опубліковано', 'З вибраними')),
+                            ('en', ('per page', 'Create', 'Published', 'With selected')),
+                            ('ca', ('per pàgina', 'Crea', 'Publicat', 'Amb els seleccionats'))):
             page = self._page('/admin/update/?lang=' + lang)
             for word in words:
                 self.assertIn(word, page, lang)
@@ -87,7 +87,7 @@ class AdminLanguageTests(ShelfCase):
         # The language stays with the page, not with its links.
         page = self._page('/admin/word/?search=casa&lang=ca')
         self.assertNotIn('lang=ca&amp;', page)
-        self.assertIn('Llista', self._page('/admin/word/'))
+        self.assertIn('Paraules', self._page('/admin/word/'))
 
     def test_the_switches(self):
         self.client.get('/?lang=en')

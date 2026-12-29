@@ -1614,8 +1614,20 @@ does not exist, because everything behind it rested on one password. The
 editors' other pages there (new lessons, word editing, suggestions) stay. A
 developer's machine sets `ADMIN_PANEL=True` (or `TEST_SITE=True`) to use it.
 
+**How the panel looks.** The menu is at the side (on a phone, behind the button
+at the top), in the groups named by `GROUPS` in `flaskblog/admin/routes.py`; a
+new page gets its group and icon (Font Awesome 4) there. `/admin/`
+(`flaskblog/admin/home_view.py`) shows what waits for an editor (suggested
+material and translations, teachers' pages) and the number of records in every
+table. Lists and forms are Flask-Admin's own templates with a few blocks
+replaced (`templates/admin/panel_*.html`): on a phone a row becomes a card. The
+look is `static/admin.css`, the little behaviour there is `static/admin.js`.
+In a `PanelView` the first column names the record, or the one in
+`name_column`. Accounts are not created in the panel, and their passwords and
+keys are not shown there.
+
 **The panel's languages.** The panel follows the language of the site; the
-links in its bar (EN, UA, CA…) change it. Its strings are in the interface
+links at the foot of its menu (EN, UA, CA…) change it. Its strings are in the interface
 catalogues like all others. Flask-Admin's own words ("List", "Save and Add
 Another") and the names of the columns are matched to ours in
 `flaskblog/admin/panel.py`: a new table's view extends `PanelView`, and its new

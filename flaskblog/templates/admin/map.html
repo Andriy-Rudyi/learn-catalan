@@ -1,15 +1,9 @@
 {% extends 'admin/master.html' %}
 {#- /admin/map/ (flaskblog/admin/map_view.py); the map and the panel beside it
     are drawn by static/language-map.js. -#}
-{% block head_css %}
-  {{ super() }}
-  <style>.container { max-width: 1500px; }</style>
-{% endblock %}
 {% block body %}
-<header class="map-head">
-  <h1 class="h3">{{ _('Карта мов') }}</h1>
-  <p class="text-muted">{{ _('Де говорять мовами сайту і що для кожного місця вже готово.') }}</p>
-</header>
+<header class="admin-head"><h1>{{ _('Карта мов') }}</h1></header>
+<p class="text-muted">{{ _('Де говорять мовами сайту і що для кожного місця вже готово.') }}</p>
 
 <div class="map-languages" role="group" aria-label="{{ _('Мова на карті') }}">
   <button type="button" class="map-language" data-lang="" aria-pressed="true">
@@ -46,7 +40,7 @@
   <section id="map-details" class="map-details" aria-live="polite"></section>
 </div>
 
-<h2 class="h5 map-title">{{ _('Усі різновиди') }}</h2>
+<h2 class="admin-title">{{ _('Усі різновиди') }}</h2>
 <div class="map-tables">
   {% for language in languages %}
   <details class="map-card" data-lang="{{ language.code }}">

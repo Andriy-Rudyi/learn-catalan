@@ -1,11 +1,27 @@
 {% extends 'admin/master.html' %}
+{#- /admin/ (flaskblog/admin/home_view.py). -#}
 {% block body %}
-<h1 class="h3 mt-3">{{ _('Адмінка') }}</h1>
-<div class="row">
-  {% for item in admin_view.admin.menu() if item.is_accessible() and item.is_visible() and item.get_url() %}
-  <div class="col-sm-6 col-lg-4 mb-3">
-    <a class="card card-body h-100" href="{{ item.get_url() }}">{{ item.name }}</a>
-  </div>
-  {% endfor %}
-</div>
+{% import 'admin/layout.html' as layout with context %}
+<header class="admin-head"><h1>{{ _('Адмінка') }}</h1></header>
+
+<section class="admin-group">
+  <h2>{{ _('Чекають на редактора') }}</h2>
+  <ul class="admin-waiting">
+    {% for item in waiting %}
+    <li><a href="{{ item.url }}"{% if item.count %} class="some"{% endif %}><strong>{{ item.count }}</strong><span>{{ item.name }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% for group in admin_view.admin.menu() if group.is_category() and group.get_children() %}
+<section class="admin-group">
+  <h2>{{ _(group.name) }}</h2>
+  <ul class="admin-cards">
+    {% for item in group.get_children() %}
+    {% set count = counts.get(item._view.endpoint) %}
+    <li><a href="{{ item.get_url() }}">{{ layout.menu_icon(item) }}<span>{{ item.name }}</span>{% if count is not none %}<b>{{ count }}</b>{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 {% endblock %}
