@@ -220,10 +220,12 @@ def work(slug):
     if not found or not found['parts']:
         abort(404)
     from flaskblog import audiobooks
+    from flaskblog.notes import books
     return render_template('reading_work.html', title=found['short_title'], work=found,
                            act_title=works.act_title, scene_label=works.scene_label,
                            chapter_label=works.chapter_label,
-                           audiobook=audiobooks.available('ca', slug))
+                           audiobook=audiobooks.available('ca', slug),
+                           notes_url=books.notes_url(books.catalan_book(found)))
 
 
 def _listen_part(slug, position):
@@ -269,6 +271,7 @@ def listen_text(slug, number):
 
 @reader.route('/reading/<slug>/<int:act>/<int:scene>')
 def scene(slug, act, scene):
+    from flaskblog.notes import books
     _reading_on()
     found = works.shown(slug)
     place = works.find_scene(found, act, scene) if found else None
@@ -282,11 +285,13 @@ def scene(slug, act, scene):
         act_title=works.act_title, scene_label=works.scene_label,
         panel_strings=panel_strings(), action_form=ActionForm(),
         listen_part=_listen_part(slug, found['scenes'].index(current) + 1),
+        modes=books.modes(books.catalan_book(found), found['scenes'].index(current) + 1),
     )
 
 
 @reader.route('/reading/<slug>/<int:number>')
 def chapter(slug, number):
+    from flaskblog.notes import books
     _reading_on()
     found = works.shown(slug)
     place = works.find_chapter(found, number) if found else None
@@ -300,6 +305,7 @@ def chapter(slug, number):
         chapter_label=works.chapter_label,
         panel_strings=panel_strings(), action_form=ActionForm(),
         listen_part=_listen_part(slug, found['chapters'].index(current) + 1),
+        modes=books.modes(books.catalan_book(found), found['chapters'].index(current) + 1),
         book=book_config('ca', slug, number),
     )
 
