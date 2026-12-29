@@ -730,6 +730,28 @@ here: the text is the author's).
   Kipling's *Rikki-Tikki-Tavi* (from #236). A poem is one paragraph, its lines
   joined with " / "; the lines of later editions that #11 gives in brackets
   are left out.
+- Jane Austen's *Sense and Sensibility* (1811, Project Gutenberg #161), all
+  fifty chapters in the English section. The closing lines of a letter are one
+  paragraph, joined with " / " like the lines of a poem.
+- **Analysis.** `analysis.json` in a work's folder (language sections, novels)
+  holds numbered notes for every reader, for now to *Sense and Sensibility*:
+  186 of them on its irony, characters and the customs of the time, without
+  giving away what comes later, in Ukrainian and English (the other interface
+  languages show the English). Each note names the passage it belongs to,
+  letter for letter (`"at"`); its number stands after it in the text, opens it
+  in the panel, and the notes are listed under the chapter
+  (`flaskblog/reader/analysis.py`).
+- **My notes to a book.** Over the text of every chapter and scene, Catalan or
+  of a section, a switch (`partials/reading_modes.html`,
+  `static/book-notes.js`): "Analysis" where there is one, "Translation", "My
+  notes". In "My notes" a word clicked quotes its sentence, words selected
+  quote themselves, and the reader's own note is written in the panel; there
+  can also be a note to the whole chapter. Passages with a note are marked and
+  open it. `/reading/<work>/notes` and `/<section>/reading/<work>/notes` have
+  all the reader's notes to the book. They need an account and are private
+  (`flaskblog/notes/books.py`, table `book_note`). A note keeps the numbers of
+  its words in the chapter and the quotation itself: if the text is corrected
+  later, a note whose passage changed loses its mark, not its words.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -1349,7 +1371,9 @@ look (same templates' markup and CSS classes, the same word panel,
   grammars, the texts and examples are our own.
   All of them (`FRENCH_IN_DETAIL` in the tests) and the 12 phonetics lessons
   are explained in detail in all three languages, with a picture, a short
-  dialogue, the usual mistakes and three or four exercises.
+  dialogue, the usual mistakes and three or four exercises. The 98 lessons of
+  A2 also have a short text to read (the last part of `more`) and three more
+  exercises, the last of them about the text: 27 questions or more in each.
   Its course part has reviews, a final test of 20 questions for each level and
   situations (a dialogue or a story around one grammar point), all written for
   this site; 39 main verbs have a table of forms on the conjugator page.
@@ -1391,6 +1415,10 @@ look (same templates' markup and CSS classes, the same word panel,
   topic to a lesson, a table of words with listen buttons, examples and
   exercises, in Ukrainian for now. All of them are explained in
   detail, with a picture and usual mistakes. Spanish has it too: 85 topics from A1 to B2.
+  French has 30 topics of A2 (`FrenchA2Tests` in the tests), in Ukrainian,
+  Catalan and Spanish: after the main table each lesson goes on in blocks
+  A, B, C, D (more words, how to say it, a dialogue, a text), with 30 or
+  more questions.
   All the Spanish lessons can be read in English too (`en` blocks with
   everything the Ukrainian lesson has, hints and answers in the exercises
   included; comparisons with Ukrainian are rewritten for English speakers);

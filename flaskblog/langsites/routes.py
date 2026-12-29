@@ -1,5 +1,6 @@
 """Pages of the language sections (see flaskblog/langsites/__init__.py)."""
 
+import os
 import re
 from datetime import datetime
 
@@ -578,12 +579,17 @@ def library(slug):
 
 @langsites.route(_PREFIX + '/reading/<work_slug>')
 def work_page(slug, work_slug):
+    from flaskblog.notes import books
+    from flaskblog.reader import analysis
+
     site = _section(slug)
     work = reading.shown_work(site.code, work_slug)
     if work is None:
         abort(404)
     return render_template('langsite_work.html', title=work.get('short_title') or work['title'],
                            page_key='reading', work=work,
+                           notes_url=books.notes_url(books.section_book(site, work)),
+                           explanations=analysis.count(os.path.dirname(work['files'][0])),
                            audiobook=audiobooks.available(site.code, work_slug), **_common(site))
 
 
@@ -622,6 +628,8 @@ def listen_text(slug, work_slug, number):
 
 @langsites.route(_PREFIX + '/reading/<work_slug>/<int:number>')
 def read(slug, work_slug, number):
+    from flaskblog.notes import books
+    from flaskblog.reader import analysis
     from flaskblog.reader.routes import book_config
 
     site = _section(slug)
@@ -632,9 +640,12 @@ def read(slug, work_slug, number):
     if text is None:
         abort(404)
     book = book_config(site.code, work_slug, text['chapter']) if work['kind'] == 'novel' else None
+    explained = analysis.chapter(os.path.dirname(work['files'][number - 1]), number, text['paragraphs'],
+                                 get_locale()) if work['kind'] == 'novel' else []
     return render_template('langsite_read.html', title=work.get('short_title') or work['title'],
                            page_key='reading', work=work, number=number, text=text,
                            total=len(work['files']), parts=work['parts'],
+                           modes=books.modes(books.section_book(site, work), number, explained),
                            audiobook=audiobooks.available(site.code, work_slug),
                            panel_config=dict(_panel_config(site, 'read'), book=book), **_common(site))
 
