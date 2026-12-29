@@ -1541,6 +1541,17 @@ does not exist, because everything behind it rested on one password. The
 editors' other pages there (new lessons, word editing, suggestions) stay. A
 developer's machine sets `ADMIN_PANEL=True` (or `TEST_SITE=True`) to use it.
 
+**The panel's languages.** The panel follows the language of the site; the
+links in its bar (EN, UA, CA…) change it. Its strings are in the interface
+catalogues like all others. Flask-Admin's own words ("List", "Save and Add
+Another") and the names of the columns are matched to ours in
+`flaskblog/admin/panel.py`: a new table's view extends `PanelView`, and its new
+columns get a name in `LABELS`. The names in the panel's data files (places on
+the map, books, topics of the shelf's textbooks) are written in Ukrainian and
+translated into English and Catalan in `flaskblog/admin/names.tsv`; the other
+languages show the English. A test reports a name without a line there. What
+is in the database (words, posts, codes such as `noun`) is shown as it is.
+
 **The private shelf** (`/admin/shelf/`, `flaskblog/admin/shelf_view.py`).
 Textbooks and recordings under copyright never go into this public repository
 or onto the main site. The editors upload their own copies (PDF, audio,
@@ -1557,7 +1568,7 @@ the pages as pictures (pypdfium2), one when it is asked for, and keeps them in
 the hidden folder `.pages` of the shelf until the book is deleted. The reader
 remembers the page, shows one page or two, turns them by keys and swipes,
 keeps notes in the browser and opens "<Book> Corrigés.pdf" beside "<Book>.pdf".
-For the books named in `shelf_books.json` it also has the topics in Ukrainian,
+For the books named in `shelf_books.json` it also has the topics,
 our own lessons for each, the recordings of the page and the page of the
 answers. That file holds page numbers and titles in our own words only; never
 put anything copied from a book into it. Its lesson numbers are the places of

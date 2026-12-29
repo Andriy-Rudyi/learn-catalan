@@ -7,14 +7,14 @@
 {% endblock %}
 {% block body %}
 <header class="map-head">
-  <h1 class="h3">Карта мов</h1>
-  <p class="text-muted">Де говорять мовами сайту і що для кожного місця вже готово.</p>
+  <h1 class="h3">{{ _('Карта мов') }}</h1>
+  <p class="text-muted">{{ _('Де говорять мовами сайту і що для кожного місця вже готово.') }}</p>
 </header>
 
-<div class="map-languages" role="group" aria-label="Мова на карті">
+<div class="map-languages" role="group" aria-label="{{ _('Мова на карті') }}">
   <button type="button" class="map-language" data-lang="" aria-pressed="true">
-    <strong>Усі мови</strong>
-    <span>місць на карті: {{ data.places|length }}</span>
+    <strong>{{ _('Усі мови') }}</strong>
+    <span>{{ _('місць на карті: {count}', count=data.places|length) }}</span>
   </button>
   {% for language in languages %}
   {% set done = language.varieties|selectattr('level', 'equalto', 3)|list|length %}
@@ -23,18 +23,18 @@
     <span class="map-bar" aria-hidden="true">
       {% for variety in language.varieties|sort(attribute='level', reverse=true) %}<i class="level-{{ variety.level }}"></i>{% endfor %}
     </span>
-    <span>опрацьовано {{ done }} з {{ language.varieties|length }} різновидів{% if not language.shown %}, прихована{% endif %}</span>
+    <span>{{ _('опрацьовано {done} з {count} різновидів', done=done, count=language.varieties|length) }}{% if not language.shown %}, {{ _('прихована') }}{% endif %}</span>
   </button>
   {% endfor %}
 </div>
 
 <div class="map-layout">
   <div class="map-frame">
-    <svg id="language-map" role="img" aria-label="Карта світу; те саме є в таблиці нижче"
+    <svg id="language-map" role="img" aria-label="{{ _('Карта світу; те саме є в таблиці нижче') }}"
          data-src="{{ url_for('static', filename='language-map.json') }}"></svg>
     <div class="map-tools">
-      <div><button type="button" data-view="world">Світ</button><button type="button" data-view="europe">Європа</button></div>
-      <div><button type="button" data-zoom="out" aria-label="Віддалити">−</button><button type="button" data-zoom="in" aria-label="Наблизити">+</button></div>
+      <div><button type="button" data-view="world">{{ _('Світ') }}</button><button type="button" data-view="europe">{{ _('Європа') }}</button></div>
+      <div><button type="button" data-zoom="out" aria-label="{{ _('Віддалити') }}">−</button><button type="button" data-zoom="in" aria-label="{{ _('Наблизити') }}">+</button></div>
     </div>
     <ul class="map-legend">
       {% for level, name, text in levels %}
@@ -46,24 +46,24 @@
   <section id="map-details" class="map-details" aria-live="polite"></section>
 </div>
 
-<h2 class="h5 map-title">Усі різновиди</h2>
+<h2 class="h5 map-title">{{ _('Усі різновиди') }}</h2>
 <div class="map-tables">
   {% for language in languages %}
   <details class="map-card" data-lang="{{ language.code }}">
-    <summary><h3 class="h6">{{ language.name }}</h3> <span class="text-muted">різновидів: {{ language.varieties|length }}</span></summary>
+    <summary><h3 class="h6">{{ language.name }}</h3> <span class="text-muted">{{ _('різновидів: {count}', count=language.varieties|length) }}</span></summary>
     <table class="map-table">
-      <thead><tr><th>Різновид</th><th>Стан</th><th>Місцеві слова</th><th>Уроки</th><th>Де говорять</th></tr></thead>
+      <thead><tr><th>{{ _('Різновид') }}</th><th>{{ _('Стан') }}</th><th>{{ _('Місцеві слова') }}</th><th>{{ _('Уроки') }}</th><th>{{ _('Де говорять') }}</th></tr></thead>
       <tbody>
       {% for variety in language.varieties %}
       {% set found = spoken.get(variety.key, ()) %}
       <tr>
         <td><strong>{{ variety.name }}</strong></td>
         <td><span class="map-pill"><span class="map-swatch level-{{ variety.level }}"></span>{{ level_names[variety.level] }}</span></td>
-        <td data-label="Слова">{% for item in variety.words %}<a href="{{ item.url }}">{{ item.name }}: {{ item.count }}</a>{{ ', ' if not loop.last }}{% else %}<span class="text-muted">—</span>{% endfor %}</td>
-        <td data-label="Уроки">{% if variety.lessons %}{{ variety.lessons|length }}{% else %}<span class="text-muted">—</span>{% endif %}</td>
+        <td data-label="{{ _('Слова') }}">{% for item in variety.words %}<a href="{{ item.url }}">{{ item.name }}: {{ item.count }}</a>{{ ', ' if not loop.last }}{% else %}<span class="text-muted">—</span>{% endfor %}</td>
+        <td data-label="{{ _('Уроки') }}">{% if variety.lessons %}{{ variety.lessons|length }}{% else %}<span class="text-muted">—</span>{% endif %}</td>
         <td>
           {%- macro buttons(places) %}{% for place in places %}<button type="button" class="map-place" data-place="{{ place.id }}">{{ place.name }}</button>{% endfor %}{% endmacro %}
-          {%- if found|length > 6 %}<details><summary>Місць: {{ found|length }}</summary>{{ buttons(found) }}</details>{% else %}{{ buttons(found) }}{% endif -%}
+          {%- if found|length > 6 %}<details><summary>{{ _('Місць: {count}', count=found|length) }}</summary>{{ buttons(found) }}</details>{% else %}{{ buttons(found) }}{% endif -%}
         </td>
       </tr>
       {% endfor %}
@@ -73,8 +73,7 @@
   {% endfor %}
 </div>
 <p class="small text-muted">
-  Кількості рахуються з матеріалів сайту щоразу, коли відкривається сторінка.
-  Межі говірок приблизні: за областями, провінціями й землями.
+  {{ _('Кількості рахуються з матеріалів сайту щоразу, коли відкривається сторінка. Межі говірок приблизні: за областями, провінціями й землями.') }}
 </p>
 <script type="application/json" id="map-data">{{ data|tojson }}</script>
 <script src="{{ url_for('static', filename='language-map.js') }}"></script>
