@@ -702,8 +702,8 @@ class SectionTests(AppTestCase):
         page = self.client.get('/french/conjugator?lang=es').get_data(as_text=True)
         self.assertIn("que j&#39;écrive", page)
 
-    def test_english_grammar_from_a1_to_c1(self):
-        """Every English grammar lesson, A1 to C1, is explained in Ukrainian;
+    def test_english_grammar_from_a1_to_c2(self):
+        """Every English grammar lesson, A1 to C2, is explained in Ukrainian;
         the translated ones in Catalan and Spanish too, with the same examples
         and exercises. The newer lessons wait for their translations."""
         from flaskblog.langsites import content
@@ -712,7 +712,7 @@ class SectionTests(AppTestCase):
         raw = content_of('en')['grammar']
         levels = [item['level'] for item in raw]
         self.assertEqual(sorted(levels), levels)
-        self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1'}, set(levels))
+        self.assertEqual({'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}, set(levels))
         waiting = [item for item in raw if not ('ca' in item and 'es' in item)]
         self.assertGreaterEqual(len(raw) - len(waiting), 148)
         for item in waiting:  # both translations or none
@@ -778,6 +778,28 @@ class SectionTests(AppTestCase):
         self.assertIn('<td lang="en">have finished</td>', lesson)
         self.assertIn('data-lang="en-US"', lesson)
 
+    def test_english_c2_lessons_in_blocks(self):
+        """A C2 lesson is a whole unit of a textbook: one topic in blocks A, B,
+        C, D, a text to read and at least five exercises."""
+        for part in ('grammar', 'vocabulary'):
+            lessons = [(number, item) for number, item in enumerate(content_of('en')[part], 1) if item['level'] == 'C2']
+            self.assertGreaterEqual(len(lessons), 39, part)
+            for number, item in lessons:
+                name = item['title']
+                self.assertEqual(['A', 'B', 'C', 'D'], [block['title'].split('. ')[0] for block in item['more']], name)
+                self.assertTrue(any(block.get('text') for block in item['more']), name)
+                self.check_exercises(item)
+                self.assertGreaterEqual(len(item['exercises']), 5, name)
+                questions = [(block['instruction'], task['q']) for block in item['exercises'] for task in block['items']]
+                self.assertGreaterEqual(len(questions), 28, name)
+                self.assertEqual(len(questions), len(set(questions)), name)
+            number, item = lessons[0]
+            page = self.client.get(f'/english/{part}/{number}?lang=uk').get_data(as_text=True)
+            for block in item['more']:
+                self.assertIn('<h2>{}</h2>'.format(html.escape(block['title'], quote=False)), page)
+            self.assertIn('class="lesson-text"', page)
+            self.assertIn('id="C2"', self.client.get(f'/english/{part}').get_data(as_text=True))
+
     def test_vocabulary_by_topic(self):
         """Only a section with vocabulary lessons has that part; the English
         words have listen buttons; the lessons are in Ukrainian for now."""
@@ -801,7 +823,7 @@ class SectionTests(AppTestCase):
         self.assertIn('Лексика', home)
         listing = self.client.get('/english/vocabulary').get_data(as_text=True)
         self.assertIn('Вітання і знайомство', listing)
-        for level in ('A1', 'A2', 'B1', 'B2', 'C1'):  # jump to a level in the long list
+        for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):  # jump to a level in the long list
             self.assertIn('href="#{}"'.format(level), listing)
             self.assertEqual(1, listing.count(' id="{}"'.format(level)), level)
         lesson = self.client.get('/english/vocabulary/1').get_data(as_text=True)

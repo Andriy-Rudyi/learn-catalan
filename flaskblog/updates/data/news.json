@@ -835,5 +835,26 @@
    "ca": "Les paraules i els exemples en sis llengües sonen en qualsevol telèfon, sense instal·lar res. Les catalanes tenen dues veus: torneu a prémer 🔊.",
    "de": "Wörter und Beispiele in sechs Sprachen sind auf jedem Telefon zu hören, ohne etwas zu installieren. Katalanisch lesen zwei Stimmen: Drücken Sie 🔊 noch einmal."
   }
+ },
+ {
+  "date": "2026-12-29",
+  "path": "/english/grammar",
+  "feature": "sections",
+  "title": {
+   "uk": "Англійська C2: 78 великих уроків",
+   "en": "English C2: 78 full lessons",
+   "es": "Inglés C2: 78 lecciones completas",
+   "fr": "Anglais C2 : 78 leçons complètes",
+   "ca": "Anglès C2: 78 lliçons completes",
+   "de": "Englisch C2: 78 ausführliche Lektionen"
+  },
+  "text": {
+   "uk": "39 уроків граматики й 39 лексики. У кожному чотири блоки (A, B, C, D), текст для читання, типові помилки й близько 30 завдань. Пояснення поки що українською.",
+   "en": "39 grammar and 39 vocabulary lessons. Each has four blocks (A, B, C, D), a text to read, usual mistakes and about 30 questions. The explanations are in Ukrainian for now.",
+   "es": "39 lecciones de gramática y 39 de vocabulario. Cada una tiene cuatro bloques (A, B, C, D), un texto, errores típicos y unas 30 preguntas. Por ahora las explicaciones están en ucraniano.",
+   "fr": "39 leçons de grammaire et 39 de vocabulaire. Chacune a quatre blocs (A, B, C, D), un texte à lire, les erreurs courantes et environ 30 questions. Les explications sont pour l’instant en ukrainien.",
+   "ca": "39 lliçons de gramàtica i 39 de vocabulari. Cadascuna té quatre blocs (A, B, C, D), un text per llegir, errors habituals i unes 30 preguntes. De moment les explicacions són en ucraïnès.",
+   "de": "39 Lektionen Grammatik und 39 Lektionen Wortschatz. Jede hat vier Blöcke (A, B, C, D), einen Lesetext, typische Fehler und etwa 30 Aufgaben. Die Erklärungen sind vorerst auf Ukrainisch."
+  }
  }
 ]
