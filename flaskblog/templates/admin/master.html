@@ -6,6 +6,7 @@
 {% block head_css %}
   {{ super() }}
   <script>
+    document.documentElement.lang = {{ current_lang|tojson }};
     (function () {
       var stored = null;
       try { stored = localStorage.getItem('theme'); } catch (e) {}
@@ -19,5 +20,13 @@
 {% endblock %}
 {% block brand %}
   <a class="navbar-brand" href="{{ admin_view.admin.url }}">{{ admin_view.admin.name }}</a>
-  <a class="nav-link admin-site-link" href="{{ url_for('main.home') }}">← На сайт</a>
+  <a class="nav-link admin-site-link" href="{{ url_for('main.home') }}">← {{ _('На сайт') }}</a>
+{% endblock %}
+{% block access_control %}
+  <ul class="nav navbar-nav admin-languages" aria-label="{{ _('Мова сайту') }}">
+    {% for code in site_languages %}
+    <li><a class="nav-link" href="{{ url_with_lang(code) }}" lang="{{ code }}" title="{{ language_names[code] }}"
+           {% if code == current_lang %}aria-current="true"{% endif %}>{{ language_short[code] }}</a></li>
+    {% endfor %}
+  </ul>
 {% endblock %}
