@@ -815,5 +815,25 @@
    "ca": "Hi falta alguna cosa? Escriviu-ho al final de la lliçó o a la pàgina amb la llista de lliçons o llibres.",
    "de": "Fehlt etwas? Schreiben Sie es am Ende der Lektion oder auf der Seite mit der Liste der Lektionen oder Bücher."
   }
+ },
+ {
+  "date": "2026-12-29",
+  "path": "/tongue-twisters",
+  "title": {
+   "uk": "Кнопки 🔊 говорять записаними голосами",
+   "en": "The 🔊 buttons now play recordings",
+   "es": "Los botones 🔊 ahora reproducen grabaciones",
+   "fr": "Les boutons 🔊 lisent désormais des enregistrements",
+   "ca": "Els botons 🔊 ara reprodueixen enregistraments",
+   "de": "Die 🔊-Tasten spielen jetzt Aufnahmen ab"
+  },
+  "text": {
+   "uk": "Слова й приклади шістьма мовами звучать на будь-якому телефоні, нічого встановлювати не треба. Каталанські читають два голоси: натисніть 🔊 ще раз.",
+   "en": "Words and examples in six languages sound on any phone, with nothing to install. The Catalan ones have two voices: press 🔊 again.",
+   "es": "Las palabras y los ejemplos en seis idiomas suenan en cualquier teléfono, sin instalar nada. Las catalanas tienen dos voces: pulse 🔊 otra vez.",
+   "fr": "Les mots et les exemples en six langues s’écoutent sur n’importe quel téléphone, sans rien installer. En catalan, il y a deux voix : appuyez encore sur 🔊.",
+   "ca": "Les paraules i els exemples en sis llengües sonen en qualsevol telèfon, sense instal·lar res. Les catalanes tenen dues veus: torneu a prémer 🔊.",
+   "de": "Wörter und Beispiele in sechs Sprachen sind auf jedem Telefon zu hören, ohne etwas zu installieren. Katalanisch lesen zwei Stimmen: Drücken Sie 🔊 noch einmal."
+  }
  }
 ]

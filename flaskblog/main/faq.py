@@ -89,9 +89,11 @@ UK = [
                 'id': 'sound',
                 'q': 'Як увімкнути звук у розділі «Фонетика»?',
                 'a': """
-<p>Кнопки 🔊 у фонетиці (а також у словнику, дієвідміні й граматиці) читають каталонські слова
-голосом, який уже є на вашому телефоні чи комп’ютері. Сайт нічого не надсилає стороннім
-сервісам, тому для звуку на пристрої має бути встановлений <strong>каталонський голос</strong>.</p>
+<p>Кнопки 🔊 у фонетиці (а також у словнику, дієвідміні й граматиці) відтворюють записи: слова й
+приклади сайту вже прочитані синтезованими голосами, жіночим і чоловічим. Натисніть 🔊 ще раз, і
+почуєте другий. Нічого встановлювати не треба, досить інтернету.</p>
+<p>Коли запису немає (наприклад, для вашого тексту в перекладачі), читає голос вашого телефона чи
+комп’ютера. Для цього на пристрої має бути встановлений <strong>каталонський голос</strong>.</p>
 <ol class="faq-steps">
   <li><strong>Перевірте гучність.</strong> Увімкніть звук і збільште гучність медіа.
     На iPhone вимкніть беззвучний режим (перемикач або кнопка дії збоку).</li>
@@ -122,8 +124,9 @@ UK = [
                 'a': """
 <ul>
   <li><strong>З’являється жовте повідомлення</strong> «На цьому пристрої немає каталонського голосу»:
-    голос ще не встановлено або браузер його не бачить. Повторіть встановлення й перезапустіть браузер.</li>
-  <li><strong>Кнопок 🔊 немає зовсім:</strong> ваш браузер не вміє озвучувати текст.
+    запису цього тексту немає або він не завантажився, а голос на пристрої не встановлено.
+    Перевірте інтернет або встановіть голос і перезапустіть браузер.</li>
+  <li><strong>Кнопок 🔊 немає зовсім:</strong> ваш браузер не вміє відтворювати звук.
     Відкрийте сайт у Chrome, Safari або Edge.</li>
   <li><strong>Кнопка підсвічується, але тихо:</strong> перевірте гучність саме медіа (не дзвінка)
     і чи не підключені навушники або колонка Bluetooth.</li>
@@ -134,7 +137,8 @@ UK = [
                 'id': 'sound-speed',
                 'q': 'Чому слова звучать повільніше, ніж у житті?',
                 'a': """
-<p>Ми трохи сповільнюємо озвучення, щоб було легше розчути кожен звук, особливо ненаголошені голосні.
+<p>Кожне слово записано окремо й чітко, а голос пристрою ми трохи сповільнюємо, щоб було легше
+розчути кожен звук, особливо ненаголошені голосні.
 Як звучить мова в живому темпі, пояснюють уроки розділу «Вимова у мовленні».</p>""",
             },
             {
@@ -306,8 +310,11 @@ The moon or sun button switches between light and dark mode. Until you press it,
                 'q': 'How do I turn on audio in the Pronunciation section?',
                 'a': """
 <p>The 🔊 buttons in the pronunciation lessons (and in the dictionary, conjugation and grammar)
-read Catalan words aloud with a voice that is already on your phone or computer. The site sends
-nothing to outside services, so your device needs a <strong>Catalan voice</strong> installed.</p>
+play recordings: synthetic voices, a woman’s and a man’s, have already read the words and examples
+of the site. Press 🔊 again to hear the other one. There is nothing to install, you only need the
+internet.</p>
+<p>Where there is no recording (your own text in the translator, for example), the voice of your phone
+or computer reads. For that your device needs a <strong>Catalan voice</strong> installed.</p>
 <ol class="faq-steps">
   <li><strong>Check the volume.</strong> Turn the sound on and raise the media volume.
     On an iPhone, turn off Silent mode (the switch or Action button on the side).</li>
@@ -338,8 +345,9 @@ nothing to outside services, so your device needs a <strong>Catalan voice</stron
                 'a': """
 <ul>
   <li><strong>A yellow message appears</strong> saying “This device has no Catalan voice”:
-    the voice is not installed yet or the browser cannot see it. Install it again and restart the browser.</li>
-  <li><strong>There are no 🔊 buttons at all:</strong> your browser cannot read text aloud.
+    there is no recording of this text or it did not load, and the device has no voice of its own.
+    Check the internet, or install the voice and restart the browser.</li>
+  <li><strong>There are no 🔊 buttons at all:</strong> your browser cannot play sound.
     Open the site in Chrome, Safari or Edge.</li>
   <li><strong>The button lights up but you hear nothing:</strong> check the media volume (not the ringer)
     and whether headphones or a Bluetooth speaker are connected.</li>
@@ -350,7 +358,8 @@ nothing to outside services, so your device needs a <strong>Catalan voice</stron
                 'id': 'sound-speed',
                 'q': 'Why are words read more slowly than in real life?',
                 'a': """
-<p>We slow the audio down a little so every sound is easier to hear, especially unstressed vowels.
+<p>Each word is recorded on its own, clearly, and we slow your device’s voice down a little, so every
+sound is easier to hear, especially unstressed vowels.
 The lessons in “Connected speech” explain how Catalan sounds at natural speed.</p>""",
             },
             {

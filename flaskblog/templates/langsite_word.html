@@ -2,12 +2,19 @@
 {% block content %}
 {% include "partials/langsite_header.html" %}
 {% include "partials/langsite_search.html" %}
-<h1 lang="{{ lang_site.code }}">{{ entries[0].w }}</h1>
+{% macro listen(entry) -%}
+<button class="btn-speak" type="button" data-say="{{ entry.w }}" data-lang="{{ lang_site.code }}"
+        aria-label="{{ _('Прослухати') }}: {{ entry.w }}" title="{{ _('Прослухати') }}">🔊</button>
+{%- endmacro %}
+<div class="d-flex align-items-center gap-2 mb-2">
+  <h1 class="mb-0" lang="{{ lang_site.code }}">{{ entries[0].w }}</h1>
+  {{ listen(entries[0]) }}
+</div>
 {% for entry in entries %}
 {% set about = info(entry._n) if info else {'level': '', 'topics': [], 'dialects': []} %}
 <section class="mb-4">
   <div class="d-flex justify-content-between align-items-start gap-2">
-    {% if entries | length > 1 %}<h2 class="h5" lang="{{ lang_site.code }}">{{ entry.w }}</h2>{% else %}<span></span>{% endif %}
+    {% if entries | length > 1 %}<h2 class="h5" lang="{{ lang_site.code }}">{{ entry.w }}{% if entry.w != entries[0].w %} {{ listen(entry) }}{% endif %}</h2>{% else %}<span></span>{% endif %}
     {% if current_user.is_authenticated %}
       {% if entry.k in saved %}
         <span class="badge bg-body-secondary text-body-secondary">{{ _('у словнику') }}</span>

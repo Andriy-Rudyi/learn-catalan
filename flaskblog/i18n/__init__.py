@@ -275,6 +275,8 @@ def language_chosen():
 def init_app(app):
     _localize_forms(app)
 
+    from flaskblog.audiobooks import clips_base
+
     @app.context_processor
     def inject_i18n():
         locale = get_locale()
@@ -289,6 +291,7 @@ def init_app(app):
             'language_short': LANGUAGE_SHORT,
             'url_with_lang': url_with_lang,
             'speak_hint': gettext(SPEAK_HINT),
+            'voice_clips': clips_base(),
         }
 
     @app.after_request

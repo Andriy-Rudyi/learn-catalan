@@ -425,7 +425,7 @@
         })();
       </script>
       {% set sound_help = (' <a href="' ~ url_for('main.faq', _anchor='sound') ~ '">' ~ _('Докладна інструкція') ~ '</a>') if feature('faq') else '' %}
-      <script>window.SPEAK_HINT = {{ (speak_hint ~ sound_help) | tojson }};</script>
+      <script>window.SPEAK_HINT = {{ (speak_hint ~ sound_help) | tojson }}; window.CLIPS = {{ voice_clips | tojson }};</script>
       {% if not in_section %}
       <script>
         // Word suggestions for the search box in the header.

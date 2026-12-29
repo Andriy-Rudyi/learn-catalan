@@ -61,7 +61,7 @@
     // The sample and the recording are not heard over each other.
     sample.addEventListener('click', function () { audio.pause(); });
     audio.addEventListener('play', function () {
-      if (window.speechSynthesis) { window.speechSynthesis.cancel(); }
+      if (window.stopSpeaking) { window.stopSpeaking(); }
     });
     box.appendChild(sample);
     box.appendChild(el('span', 'small', S.yours + ':'));
@@ -84,7 +84,7 @@
     stop();
     if (same) { return; }
     // Otherwise the microphone would hear the sample.
-    if (window.speechSynthesis) { window.speechSynthesis.cancel(); }
+    if (window.stopSpeaking) { window.stopSpeaking(); }
     document.querySelectorAll('.record-result audio').forEach(function (audio) { audio.pause(); });
     waiting = true;
     window.voiceRecorder.start(function (blob) {
