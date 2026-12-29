@@ -25,6 +25,8 @@ from flask_login import current_user
 from flask_wtf.csrf import generate_csrf
 
 from flaskblog.admin import shelf_books
+from flaskblog.admin.names import name as translated
+from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.langsites import content
 from flaskblog.permissions import is_admin
 from flaskblog.vocabulary.forms import ActionForm
@@ -104,7 +106,7 @@ def books(folders):
             if _kind(file['name']) == '.pdf' and file['name'] not in keys:
                 book = shelf_books.recognise(file['name'])
                 found.append({'path': file['path'], 'folder': folder['path'],
-                              'title': book['title'] if book else os.path.splitext(file['name'])[0],
+                              'title': translated(book['title']) if book else os.path.splitext(file['name'])[0],
                               'order': shelf_books.known().index(book) if book else len(shelf_books.known())})
     return sorted(found, key=lambda each: each['order'])
 
@@ -113,7 +115,7 @@ def _check_room(size):
     os.makedirs(os.path.join(root(), _PARTS), exist_ok=True)
     disk = shutil.disk_usage(root())
     if disk.free - size < max(KEEP_FREE, disk.total * KEEP_FREE_SHARE):
-        raise ShelfError('На диску сервера замало місця для цього файлу.')
+        raise ShelfError(_('На диску сервера замало місця для цього файлу.'))
 
 
 def _forget_unfinished():
@@ -137,10 +139,10 @@ def _unpack(archive, folder, work):
                     continue
                 entries.append((info, parts))
             if not entries:
-                raise ShelfError('В архіві немає PDF, аудіо чи зображень.')
+                raise ShelfError(_('В архіві немає PDF, аудіо чи зображень.'))
             size = sum(info.file_size for info, _parts in entries)
             if len(entries) > MAX_ENTRIES or size > MAX_UNPACKED:
-                raise ShelfError('Архів завеликий.')
+                raise ShelfError(_('Архів завеликий.'))
             _check_room(size)
             # A folder that holds everything only repeats the archive's name.
             while len({parts[0] for _info, parts in entries}) == 1 and all(len(p) > 1 for _i, p in entries):
@@ -151,7 +153,7 @@ def _unpack(archive, folder, work):
                 with bundle.open(info) as source, open(target, 'wb') as out:
                     shutil.copyfileobj(source, out, 1024 * 1024)
     except (zipfile.BadZipFile, RuntimeError, NotImplementedError, EOFError):
-        raise ShelfError('Архів не відкривається: він пошкоджений або з паролем.')
+        raise ShelfError(_('Архів не відкривається: він пошкоджений або з паролем.'))
     for _info, parts in entries:
         _put(os.path.join(work, *parts), [folder] + parts)
     return len(entries)
@@ -163,7 +165,7 @@ def _put(source, parts):
         os.makedirs(os.path.dirname(target), exist_ok=True)
         os.replace(source, target)
     except OSError:
-        raise ShelfError('Не вдалося зберегти «{}»: папка з такою назвою вже є.'.format(parts[-1]))
+        raise ShelfError(_('Не вдалося зберегти «{name}»: папка з такою назвою вже є.', name=parts[-1]))
 
 
 def receive(name, folder, total, modified, offset, chunk):
@@ -173,9 +175,9 @@ def receive(name, folder, total, modified, offset, chunk):
     name, kind = clean_name(name), _kind(clean_name(name))
     folder = clean_name(folder) or os.path.splitext(name)[0]
     if kind not in KINDS + ('.zip',) or not folder:
-        raise ShelfError('Можна додавати PDF, аудіо, зображення та zip-архіви.')
+        raise ShelfError(_('Можна додавати PDF, аудіо, зображення та zip-архіви.'))
     if not 0 < total <= MAX_SIZE:
-        raise ShelfError('Файл порожній або більший за 1 ГБ.')
+        raise ShelfError(_('Файл порожній або більший за 1 ГБ.'))
     _check_room(total if offset == 0 else 0)
     _forget_unfinished()
     key = hashlib.sha256('|'.join(map(str, (current_user.id, folder, name, total, modified))).encode()).hexdigest()
@@ -184,7 +186,7 @@ def receive(name, folder, total, modified, offset, chunk):
     if offset == received:
         data = chunk.read()
         if received + len(data) > total:
-            raise ShelfError('Файл змінився під час завантаження. Почніть спочатку.')
+            raise ShelfError(_('Файл змінився під час завантаження. Почніть спочатку.'))
         with open(part, 'ab') as out:
             out.write(data)
         received += len(data)
@@ -221,17 +223,19 @@ def _reader(path, full, count):
     data = {'path': path, 'count': count, 'offset': 0, 'contents': [], 'tracks': [], 'answers': [],
             'page_url': url_for('.page', path=path, number=0),
             'key_url': url_for('.page', path=key_path, number=0) if key else None,
-            'key_count': shelf_books.page_count(locate(key_path)) if key else 0}
+            'key_count': shelf_books.page_count(locate(key_path)) if key else 0,
+            'words': {'page': _('Сторінка {number}'), 'failed': _('Сторінка не завантажилася. Оновіть сторінку.'),
+                      'lessons': _('Наші уроки з вправами:'), 'answers': _('Відповіді, {number} з {count}')}}
     if not book:
         return data
     files = [file['path'] for each in listing()
              if each['path'] == folder or not folder or each['path'].startswith(folder + '/')
              for file in each['files']]
     recordings = shelf_books.recordings(book, files)
-    lessons = content.load('fr', 'uk').get('grammar', ())
+    lessons = content.load('fr', get_locale()).get('grammar', ())
     data.update(
         offset=book['offset'],
-        contents=[{'title': title, 'page': page + book['offset'],
+        contents=[{'title': translated(title), 'page': page + book['offset'],
                    'lessons': [{'title': lessons[number - 1]['title'],
                                 'url': url_for('langsites.lesson', slug='french', page='grammar', number=number)}
                                for number in numbers]}
@@ -261,11 +265,11 @@ class ShelfView(BaseView):
         full = _pdf(path)
         count = shelf_books.page_count(full)
         if not count:
-            flash('Цей PDF не відкривається: можливо, файл пошкоджений або з паролем.', 'warning')
+            flash(_('Цей PDF не відкривається: можливо, файл пошкоджений або з паролем.'), 'warning')
             return redirect(url_for('.index'))
         book = shelf_books.recognise(os.path.basename(full))
         return self.render('admin/shelf_book.html', reader=_reader(path, full, count),
-                           title=book['title'] if book else os.path.splitext(os.path.basename(full))[0])
+                           title=translated(book['title']) if book else os.path.splitext(os.path.basename(full))[0])
 
     @expose('/page/<int:number>/<path:path>')
     def page(self, number, path):
@@ -280,8 +284,8 @@ class ShelfView(BaseView):
     @expose('/upload', methods=['POST'])
     def upload(self):
         if not ActionForm().validate_on_submit():
-            return jsonify(error='Сторінка застаріла. Оновіть її і виберіть файли ще раз: '
-                                 'завантаження продовжиться.'), 400
+            return jsonify(error=_('Сторінка застаріла. Оновіть її і виберіть файли ще раз: '
+                                   'завантаження продовжиться.')), 400
         chunk = request.files.get('chunk')
         try:
             total, offset = int(request.form['total']), int(request.form['offset'])
@@ -300,14 +304,14 @@ class ShelfView(BaseView):
     @expose('/delete', methods=['POST'])
     def delete(self):
         if not ActionForm().validate_on_submit():
-            flash('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.', 'warning')
+            flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
             return redirect(url_for('.index'))
         full = locate(request.form.get('path') or '')
         if full is None:
             abort(404)
         shutil.rmtree(full) if os.path.isdir(full) else os.remove(full)
         shelf_books.forget_pages(root())
-        flash('Видалено.', 'success')
+        flash(_('Видалено.'), 'success')
         return redirect(url_for('.index'))
 
     @expose('/file/<path:path>')

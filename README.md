@@ -730,6 +730,28 @@ here: the text is the author's).
   Kipling's *Rikki-Tikki-Tavi* (from #236). A poem is one paragraph, its lines
   joined with " / "; the lines of later editions that #11 gives in brackets
   are left out.
+- Jane Austen's *Sense and Sensibility* (1811, Project Gutenberg #161), all
+  fifty chapters in the English section. The closing lines of a letter are one
+  paragraph, joined with " / " like the lines of a poem.
+- **Analysis.** `analysis.json` in a work's folder (language sections, novels)
+  holds numbered notes for every reader, for now to *Sense and Sensibility*:
+  186 of them on its irony, characters and the customs of the time, without
+  giving away what comes later, in Ukrainian and English (the other interface
+  languages show the English). Each note names the passage it belongs to,
+  letter for letter (`"at"`); its number stands after it in the text, opens it
+  in the panel, and the notes are listed under the chapter
+  (`flaskblog/reader/analysis.py`).
+- **My notes to a book.** Over the text of every chapter and scene, Catalan or
+  of a section, a switch (`partials/reading_modes.html`,
+  `static/book-notes.js`): "Analysis" where there is one, "Translation", "My
+  notes". In "My notes" a word clicked quotes its sentence, words selected
+  quote themselves, and the reader's own note is written in the panel; there
+  can also be a note to the whole chapter. Passages with a note are marked and
+  open it. `/reading/<work>/notes` and `/<section>/reading/<work>/notes` have
+  all the reader's notes to the book. They need an account and are private
+  (`flaskblog/notes/books.py`, table `book_note`). A note keeps the numbers of
+  its words in the chapter and the quotation itself: if the text is corrected
+  later, a note whose passage changed loses its mark, not its words.
 - A chapter may have a `"title"` (a story of a collection): the contents
   and the page show it instead of "Capítol I" / "Chapter 1".
 - `"available_from": "2027-01-01"` in `work.json` shows a work to visitors
@@ -1546,6 +1568,17 @@ does not exist, because everything behind it rested on one password. The
 editors' other pages there (new lessons, word editing, suggestions) stay. A
 developer's machine sets `ADMIN_PANEL=True` (or `TEST_SITE=True`) to use it.
 
+**The panel's languages.** The panel follows the language of the site; the
+links in its bar (EN, UA, CA…) change it. Its strings are in the interface
+catalogues like all others. Flask-Admin's own words ("List", "Save and Add
+Another") and the names of the columns are matched to ours in
+`flaskblog/admin/panel.py`: a new table's view extends `PanelView`, and its new
+columns get a name in `LABELS`. The names in the panel's data files (places on
+the map, books, topics of the shelf's textbooks) are written in Ukrainian and
+translated into English and Catalan in `flaskblog/admin/names.tsv`; the other
+languages show the English. A test reports a name without a line there. What
+is in the database (words, posts, codes such as `noun`) is shown as it is.
+
 **The private shelf** (`/admin/shelf/`, `flaskblog/admin/shelf_view.py`).
 Textbooks and recordings under copyright never go into this public repository
 or onto the main site. The editors upload their own copies (PDF, audio,
@@ -1562,7 +1595,7 @@ the pages as pictures (pypdfium2), one when it is asked for, and keeps them in
 the hidden folder `.pages` of the shelf until the book is deleted. The reader
 remembers the page, shows one page or two, turns them by keys and swipes,
 keeps notes in the browser and opens "<Book> Corrigés.pdf" beside "<Book>.pdf".
-For the books named in `shelf_books.json` it also has the topics in Ukrainian,
+For the books named in `shelf_books.json` it also has the topics,
 our own lessons for each, the recordings of the page and the page of the
 answers. That file holds page numbers and titles in our own words only; never
 put anything copied from a book into it. Its lesson numbers are the places of

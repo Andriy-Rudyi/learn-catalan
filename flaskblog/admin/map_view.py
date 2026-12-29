@@ -19,6 +19,8 @@ from flask import abort, url_for
 from flask_admin import BaseView, expose
 
 from flaskblog import db, features, sites
+from flaskblog.admin.names import name as translated
+from flaskblog.i18n import get_locale, gettext as _, lazy_gettext as _l
 from flaskblog.permissions import is_admin
 
 REGIONS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'language_regions.json')
@@ -26,10 +28,10 @@ REGIONS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'languag
 # What there is for a variety, from nothing to everything.
 NOTHING, GENERAL, SOME, FULL = range(4)
 LEVELS = (
-    (FULL, 'Опрацьовано', 'цей різновид і вчить сайт, або про нього є і слова, і уроки'),
-    (SOME, 'Частково', 'є лише місцеві слова або лише уроки про цей різновид'),
-    (GENERAL, 'Лише загальний курс', 'мову вивчати можна, а про місцевий різновид нічого немає'),
-    (NOTHING, 'Нічого', 'матеріалу цієї мови ще немає'),
+    (FULL, _l('Опрацьовано'), _l('цей різновид і вчить сайт, або про нього є і слова, і уроки')),
+    (SOME, _l('Частково'), _l('є лише місцеві слова або лише уроки про цей різновид')),
+    (GENERAL, _l('Лише загальний курс'), _l('мову вивчати можна, а про місцевий різновид нічого немає')),
+    (NOTHING, _l('Нічого'), _l('матеріалу цієї мови ще немає')),
 )
 
 
@@ -40,7 +42,7 @@ def regions():
 
 
 def _part(name, url, ready, count=None, on=True):
-    return {'name': name, 'url': url if on else None, 'count': count,
+    return {'name': _(name), 'url': url if on else None, 'count': count,
             'state': 'off' if not on else 'ready' if ready else 'none'}
 
 
@@ -85,17 +87,17 @@ def _section_parts(site):
 def _catalan_words(codes):
     from flaskblog.models import Word
     from flaskblog.vocabulary import service
-    from flaskblog.vocabulary.varieties import VARIETY_LABELS, parse_codes
+    from flaskblog.vocabulary.varieties import parse_codes, variety_label
     marks = service.shown(db.session.query(Word.variety)).filter(Word.variety.isnot(None))
     found = Counter(code for value, in marks for code in parse_codes(value))
     url = url_for('vocabulary.dictionary', variety='regional')
-    return {code: {'name': VARIETY_LABELS[code], 'count': found[code], 'url': url} for code in codes}
+    return {code: {'name': variety_label(code), 'count': found[code], 'url': url} for code in codes}
 
 
 def _section_words(site, codes):
     from flaskblog.langsites import catalog, routes
     listed = catalog.load(site.code)
-    return {code: {'name': routes._DIALECT_LABELS[code],
+    return {code: {'name': routes.dialect_label(code),
                    'count': listed.page(0, 0, dialect=code)[1] if listed else 0,
                    'url': url_for('langsites.dictionary_page', slug=site.slug, dialect=code)} for code in codes}
 
@@ -103,13 +105,16 @@ def _section_words(site, codes):
 def _lesson(site, page, name):
     """The title and address of a lesson about a variety, None if it is gone."""
     if site is sites.DEFAULT:
-        from flaskblog.phonetics.service import DATA_FILE, load_lessons
-        title = next((item['title'] for item in load_lessons(DATA_FILE) if item['slug'] == name), None)
+        from flaskblog.phonetics.service import load_lessons
+        title = next((item['title'] for item in load_lessons() if item['slug'] == name), None)
         return title and {'name': title, 'url': url_for('phonetics.lesson', slug=name)}
     from flaskblog.langsites import content
     for number, item in enumerate(content.load(site.code).get(page, ()), 1):
         if item.get('title') == name:
-            return {'name': name, 'url': url_for('langsites.lesson', slug=site.slug, page=page, number=number)}
+            shown = content.load(site.code, get_locale())[page][number - 1]
+            # Explained in Ukrainian only: at least its title.
+            title = translated(name) if shown['title'] == name else shown['title']
+            return {'name': title, 'url': url_for('langsites.lesson', slug=site.slug, page=page, number=number)}
     return None
 
 
@@ -131,13 +136,27 @@ def languages():
             lessons = [item for item in (_lesson(site, *lesson) for lesson in variety.get('lessons', ())) if item]
             level = (NOTHING if not started else FULL if variety.get('base') or (own and lessons)
                      else SOME if own or lessons else GENERAL)
-            varieties.append({'key': '{}:{}'.format(site.code, key), 'name': variety['name'], 'level': level,
-                              'note': variety.get('note', ''), 'base': bool(variety.get('base')),
+            varieties.append({'key': '{}:{}'.format(site.code, key), 'name': translated(variety['name']), 'level': level,
+                              'note': translated(variety.get('note', '')), 'base': bool(variety.get('base')),
                               'words': own, 'lessons': lessons})
-        result.append({'code': site.code, 'name': site.name.text, 'native': site.native, 'shown': sites.shown(site),
+        result.append({'code': site.code, 'name': str(site.name), 'native': site.native, 'shown': sites.shown(site),
                        'ready': sum(part['state'] == 'ready' for part in parts), 'parts': parts,
                        'varieties': varieties})
     return result
+
+
+def _map_words():
+    """What static/language-map.js says."""
+    return {
+        'course': _('Загальний курс мови'), 'off': _('вимкнено'), 'notYet': _('ще немає'), 'none': _('Ще немає'),
+        'colours': _('Що означають кольори'),
+        'help': _('Натисніть місце на карті, щоб побачити його слова, уроки й частини курсу. '
+                  'Рухайте карту мишкою або пальцем, наближайте кнопками чи Ctrl і коліщатком.'),
+        'varieties': _('Різновиди'), 'wholeLanguage': _('Уся мова'), 'allLanguages': _('Усі мови'),
+        'base': _('Основний різновид сайту'), 'words': _('Місцеві слова у словнику'),
+        'lessons': _('Уроки про цей різновид'),
+        'failed': _('Карта не завантажилася. Оновіть сторінку; усе, що на ній, є в таблиці нижче.'),
+    }
 
 
 class MapView(BaseView):
@@ -154,12 +173,14 @@ class MapView(BaseView):
         spoken = {}
         for name, place in places.items():
             for key in place['speaks']:
-                spoken.setdefault(key, []).append({'id': name, 'name': place['name']})
+                spoken.setdefault(key, []).append({'id': name, 'name': translated(place['name'])})
         found = languages()
-        return self.render('admin/map.html', languages=found, spoken=spoken, levels=LEVELS,
-                           level_names={level: name for level, name, _text in LEVELS},
-                           data={'languages': found, 'levels': {level: name for level, name, _text in LEVELS},
+        levels = [(level, str(name), str(text)) for level, name, text in LEVELS]
+        level_names = {level: name for level, name, _text in levels}
+        return self.render('admin/map.html', languages=found, spoken=spoken, levels=levels, level_names=level_names,
+                           data={'languages': found, 'levels': level_names,
                                  'legend': [{'level': level, 'name': name, 'text': text}
-                                            for level, name, text in LEVELS],
-                                 'places': {name: {'name': place['name'], 'speaks': place['speaks']}
-                                            for name, place in places.items()}})
+                                            for level, name, text in levels],
+                                 'places': {name: {'name': translated(place['name']), 'speaks': place['speaks']}
+                                            for name, place in places.items()},
+                                 'words': _map_words()})
