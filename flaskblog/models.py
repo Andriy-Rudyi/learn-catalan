@@ -2,11 +2,11 @@ from datetime import datetime
 from itsdangerous.url_safe import URLSafeTimedSerializer as Serializer
 from flask import current_app
 from flaskblog import db, login_manager
+from flaskblog.admin.panel import PanelView
 from flaskblog.i18n import content_language, get_locale, gettext
 from flaskblog.languages import CODES as LANGUAGE_CODES, SOURCE, fallback_chain
 from flaskblog.permissions import is_admin
 from flask_login import UserMixin
-from flask_admin.contrib.sqla import ModelView
 from flask_admin import AdminIndexView
 from slugify import slugify
 from sqlalchemy import event
@@ -76,7 +76,7 @@ class User(db.Model, UserMixin):
     def __str__(self):
         return f"{self.id}. {self.username}"
     
-class UserView(ModelView):
+class UserView(PanelView):
     def is_accessible(self):
         return is_admin()
     
@@ -107,7 +107,7 @@ class Post(db.Model):
         return f"User('{self.title}', '{self.date_posted}')"
 
 
-class PostView(ModelView):
+class PostView(PanelView):
     form_columns = ['title', 'content', 'user_id', 'video_links']
     column_list = ['title', 'author']
 
@@ -122,7 +122,7 @@ class Comment(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete="CASCADE"), nullable=False)
     post_id = db.Column(db.Integer, db.ForeignKey('post.id', ondelete="CASCADE"), nullable=False)
 
-class CommentView(ModelView):
+class CommentView(PanelView):
     form_columns = ['text', 'date_posted', 'user_id', 'post_id']
     column_list = ['id', 'text', 'date_posted', 'user_id', 'post_id']
 
@@ -136,7 +136,7 @@ class Update(db.Model):
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     content = db.Column(db.Text, nullable=False)
 
-class UpdateView(ModelView):
+class UpdateView(PanelView):
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -151,7 +151,7 @@ class Announcement(db.Model):
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     content = db.Column(db.Text, nullable=False)
 
-class AnnouncementView(ModelView):
+class AnnouncementView(PanelView):
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -840,7 +840,7 @@ class SiteSuggestion(db.Model):
         return f"SiteSuggestion('{self.kind}', '{self.title}', '{self.status}')"
 
 
-class WordSuggestionView(ModelView):
+class WordSuggestionView(PanelView):
     column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
     column_filters = ['lang']
     column_searchable_list = ['term', 'translation']
@@ -851,7 +851,7 @@ class WordSuggestionView(ModelView):
         return is_admin()
 
 
-class WordView(ModelView):
+class WordView(PanelView):
     form_columns = [
         'term', 'part_of_speech', 'gender', 'pronunciation',
         'topic', 'level', 'example_ca', 'variety', 'variety_source',
@@ -869,7 +869,7 @@ class WordView(ModelView):
             model.slug = slugify(model.term)
 
 
-class WordTranslationView(ModelView):
+class WordTranslationView(PanelView):
     """Translations of dictionary words, one row per language: add French,
     Polish... here (or in bulk with a CSV file)."""
 
@@ -909,7 +909,7 @@ class WordTranslationView(ModelView):
             db.session.commit()
 
 
-class TranslatorView(ModelView):
+class TranslatorView(PanelView):
     """Who may translate and review which language on /translate
     ('*' for every language)."""
 
@@ -922,7 +922,7 @@ class TranslatorView(ModelView):
         return is_admin()
 
 
-class UserWordView(ModelView):
+class UserWordView(PanelView):
     column_list = ['id', 'user_id', 'word_id', 'term', 'translation', 'status']
     column_filters = ['status']
 
@@ -1034,7 +1034,7 @@ class GrammarUnit(db.Model):
         return f"{self.number}. {self.title}"
 
 
-class GrammarUnitView(ModelView):
+class GrammarUnitView(PanelView):
     form_columns = [
         'number', 'title', 'section', 'level', 'summary', 'explanation',
         'examples', 'exercises', 'translations',

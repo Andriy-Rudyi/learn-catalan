@@ -2,6 +2,7 @@
 // as pictures, with the topics, recordings and answers of the page beside them.
 (function () {
   var book = JSON.parse(document.getElementById('shelf-book-data').textContent);
+  var words = book.words;  // in the language of the page
   var box = document.getElementById('shelf-book');
   var view = document.getElementById('shelf-view');
   var place = document.getElementById('shelf-place');
@@ -33,9 +34,9 @@
 
   function image(number) {
     var picture = new Image();
-    picture.alt = 'Сторінка ' + (number - book.offset);
+    picture.alt = words.page.replace('{number}', number - book.offset);
     picture.draggable = false;
-    picture.addEventListener('error', function () { picture.alt = 'Сторінка не завантажилася. Оновіть сторінку.'; });
+    picture.addEventListener('error', function () { picture.alt = words.failed; });
     picture.src = address(book.page_url, number);
     return picture;
   }
@@ -66,7 +67,7 @@
     lessons.textContent = '';
     lessons.hidden = !(topic && topic.lessons.length);
     if (lessons.hidden) { return; }
-    lessons.append('Наші уроки з вправами: ');
+    lessons.append(words.lessons + ' ');
     topic.lessons.forEach(function (lesson, index) {
       var link = document.createElement('a');
       link.href = lesson.url;
@@ -78,7 +79,8 @@
 
   function showKey() {
     if (!key) { return; }
-    document.getElementById('shelf-key-place').textContent = 'Відповіді, ' + keyPage + ' з ' + book.key_count;
+    document.getElementById('shelf-key-place').textContent =
+      words.answers.replace('{number}', keyPage).replace('{count}', book.key_count);
     if (!document.getElementById('shelf-answers').hidden) { key.src = address(book.key_url, keyPage); }
   }
 
