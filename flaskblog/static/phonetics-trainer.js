@@ -82,6 +82,11 @@
   }
 
   // -- a voice of the language (the same choice as speak.js) ----------------------------------
+  // The words of the "listen" tasks were recorded (scripts/voice_clips.py), except these.
+  var NOT_RECORDED = ['said', 'heard', 'could', 'caught'];
+  function recorded(task) {
+    return !!window.CLIPS && task.options.every(function (word) { return NOT_RECORDED.indexOf(word) < 0; });
+  }
   function hasVoice() {
     if (!('speechSynthesis' in window)) { return false; }
     return window.speechSynthesis.getVoices().some(function (voice) {
@@ -164,7 +169,7 @@
   function start(unitKey) {
     var voice = hasVoice();
     var all = tasksOf(unitKey);
-    var usable = all.filter(function (item) { return voice || item.task.type !== 'listen'; });
+    var usable = all.filter(function (item) { return item.task.type !== 'listen' || voice || recorded(item.task); });
     round = {
       unit: unitKey,
       items: shuffle(usable).slice(0, config.perRound),

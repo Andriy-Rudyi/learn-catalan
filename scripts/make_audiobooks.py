@@ -136,12 +136,13 @@ TIMINGS = os.path.join(ROOT, 'flaskblog', 'audiobook_timings')
 def voice_label(lang, voice_id):
     """The name shown in the player for a voice, as scripts/azure_voices.json
     has it now (so a renamed voice changes without making the parts again)."""
-    if voice_id != 'azure':
+    part = {'azure': 'voices', 'azure2': 'second'}.get(voice_id)
+    if part is None:
         return None
     path = os.path.join(ROOT, 'scripts', 'azure_voices.json')
     try:
         with io.open(path, encoding='utf-8') as handle:
-            return json.load(handle)['voices'][lang]['label']
+            return json.load(handle)[part][lang]['label']
     except (OSError, ValueError, KeyError):
         return None
 
