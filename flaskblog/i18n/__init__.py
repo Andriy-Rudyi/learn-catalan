@@ -1,14 +1,14 @@
-"""Site languages: English (the main one), Ukrainian, Spanish, French and Catalan.
+"""Site languages: English (the main one), Ukrainian, Spanish, French, Catalan and German.
 
 Strings in the code and templates are written in Ukrainian and wrapped in
 ``_()``; other languages look them up in their catalogue (en.MESSAGES,
-es.MESSAGES, fr.MESSAGES, ca.MESSAGES). English is the default and the fallback for everything:
+es.MESSAGES, fr.MESSAGES, ca.MESSAGES, de.MESSAGES). English is the default and the fallback for everything:
 visitors whose browser asks for none of the site's languages get English,
-a string missing from the French catalogue is shown in English, and so is
-course content that has no French version yet (grammar, pronunciation,
+a string missing from the French or German catalogue is shown in English, and so is
+course content that has no version in that language yet (grammar, pronunciation,
 FAQ). The dictionary shows French translations where they exist.
 
-The test suite checks that English, French and Catalan pages contain no
+The test suite checks that English, French, Catalan and German pages contain no
 Cyrillic, so gaps in the catalogues are caught.
 
 The language comes from ``?lang=`` (remembered in a cookie), then the cookie,
@@ -23,13 +23,14 @@ import time
 from flask import current_app, has_app_context, has_request_context, request
 
 from flaskblog.i18n.ca import MESSAGES as CA_MESSAGES
+from flaskblog.i18n.de import MESSAGES as DE_MESSAGES
 from flaskblog.i18n.en import MESSAGES as EN_MESSAGES
 from flaskblog.i18n.es import MESSAGES as ES_MESSAGES
 from flaskblog.i18n.fr import MESSAGES as FR_MESSAGES
 
-LANGUAGES = ('en', 'uk', 'es', 'fr', 'ca')
+LANGUAGES = ('en', 'uk', 'es', 'fr', 'ca', 'de')
 # Languages the browser's Accept-Language header may pick (see above).
-_BROWSER_LANGUAGES = ('en', 'uk', 'es', 'fr')
+_BROWSER_LANGUAGES = ('en', 'uk', 'es', 'fr', 'de')
 SOURCE_LANGUAGE = 'uk'   # the language the strings are written in
 FALLBACK_LANGUAGE = 'en'  # used for anything missing in the chosen language
 DEFAULT_LANGUAGE = 'en'   # when nothing tells us what the visitor reads
@@ -37,10 +38,12 @@ COOKIE_NAME = 'lang'
 COOKIE_MAX_AGE = 365 * 24 * 3600
 _ENVIRON_KEY = 'learn_catalan.locale'
 
-LANGUAGE_NAMES = {'en': 'English', 'uk': 'Українська', 'es': 'Español', 'fr': 'Français', 'ca': 'Català'}
-LANGUAGE_SHORT = {'en': 'EN', 'uk': 'UA', 'es': 'ES', 'fr': 'FR', 'ca': 'CA'}
+LANGUAGE_NAMES = {'en': 'English', 'uk': 'Українська', 'es': 'Español', 'fr': 'Français', 'ca': 'Català',
+                  'de': 'Deutsch'}
+LANGUAGE_SHORT = {'en': 'EN', 'uk': 'UA', 'es': 'ES', 'fr': 'FR', 'ca': 'CA', 'de': 'DE'}
 
-_CATALOGS = {'en': EN_MESSAGES, 'es': ES_MESSAGES, 'fr': FR_MESSAGES, 'ca': CA_MESSAGES}
+_CATALOGS = {'en': EN_MESSAGES, 'es': ES_MESSAGES, 'fr': FR_MESSAGES, 'ca': CA_MESSAGES,
+             'de': DE_MESSAGES}
 # Languages the courses (grammar, pronunciation, FAQ) are written for; the
 # others are shown the English course.
 COURSE_LANGUAGES = ('uk', 'en')
@@ -272,6 +275,8 @@ def language_chosen():
 def init_app(app):
     _localize_forms(app)
 
+    from flaskblog.audiobooks import clips_base
+
     @app.context_processor
     def inject_i18n():
         locale = get_locale()
@@ -286,6 +291,7 @@ def init_app(app):
             'language_short': LANGUAGE_SHORT,
             'url_with_lang': url_with_lang,
             'speak_hint': gettext(SPEAK_HINT),
+            'voice_clips': clips_base(),
         }
 
     @app.after_request

@@ -507,6 +507,16 @@ def apply_varieties(entries=None):
     return changed
 
 
+def _all_words(size=1000):
+    """Every word by its term, a part at a time: all of them at once, with
+    their translations, take more memory than Render's free plan has."""
+    ids = [word_id for word_id, in db.session.query(Word.id).order_by(Word.term, Word.id)]
+    for start in range(0, len(ids), size):
+        part = ids[start:start + size]
+        found = {word.id: word for word in Word.query.filter(Word.id.in_(part))}
+        yield from (found[word_id] for word_id in part if word_id in found)
+
+
 def export_csv(words=None):
     """Serialise the dictionary (or *words*) as CSV text.
 
@@ -515,11 +525,11 @@ def export_csv(words=None):
     and notes_<lang>, so the file imports back unchanged.
     """
     if words is None:
-        words = Word.query.order_by(Word.term).all()
-    others = [
-        lang for lang in LANGUAGE_CODES
-        if lang not in ('uk', 'en') and any(lang in word.translations for word in words)
-    ]
+        used = {lang for lang, in db.session.query(WordTranslation.lang).distinct()}
+        words = _all_words()
+    else:
+        used = {lang for word in words for lang in word.translations}
+    others = [lang for lang in LANGUAGE_CODES if lang not in ('uk', 'en') and lang in used]
     columns = list(CSV_COLUMNS) + [
         column_name(lang, field) for lang in others for field in TRANSLATION_FIELDS + ('reviewed',)
     ]

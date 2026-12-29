@@ -5,6 +5,7 @@ book of them (render.py lays it out like a grammar workbook).
 /grammar/pdf?level=A1           the Catalan grammar as a book (all of it without level)
 /<section>/<page>/<n>/pdf       a lesson of a language section
 /<section>/<page>/pdf?level=B2&volume=2   a section's part as a book, a level at a time
+?hand=plain                     the other model of handwriting (writing lessons, langsites/hands.py)
 
 A book is at most BOOK_SIZE lessons; a level with more comes in volumes.
 Each PDF is in the interface language and is kept in a cache folder under
@@ -29,11 +30,11 @@ lesson_pdf = Blueprint('lesson_pdf', __name__)
 
 BOOK_SIZE = 100  # about 8 s for the heaviest lessons; the main site has one worker
 LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')
-_VERSION = '1'  # change to make every cached PDF again
+_VERSION = '4'  # change to make every cached PDF again
 _CACHE = os.path.join(tempfile.gettempdir(), 'lesson-pdf')
 _CACHE_FILES = 300
 _SLUGS = ','.join(site.slug for site in sites.SECTIONS)
-_PAGES = 'grammar,vocabulary,phonetics,course'
+_PAGES = 'grammar,vocabulary,phonetics,writing,course'
 
 
 def _on():
@@ -81,20 +82,24 @@ def volumes(count):
 
 
 def book_choices(levels):
-    """[(label, level, volume)] for the book buttons of a list of lessons
-    (*levels*: the level of each): the whole list when it fits in one book,
-    and each level, in volumes where a level is long."""
-    choices = []
-    if len(levels) <= BOOK_SIZE:
-        choices.append((_('Уся книга'), None, None))
+    """What the book menu of a list offers (*levels*: the level of each
+    lesson): {'whole': count or None, 'levels': [{label, level, volume,
+    count}]}, the whole list when it fits in one book, each level when there
+    are several, in volumes where a level is long."""
+    whole = len(levels) if len(levels) <= BOOK_SIZE else None
+    by_level = []
     present = [level for level in LEVELS if level in levels]
-    if len(present) > 1 or len(levels) > BOOK_SIZE:
+    if len(present) > 1 or whole is None:
         for level in present:
-            total = volumes(levels.count(level))
+            count = levels.count(level)
+            total = volumes(count)
             for volume in range(1, total + 1):
-                label = level if total == 1 else '{} ({}/{})'.format(level, volume, total)
-                choices.append((label, level, volume if total > 1 else None))
-    return choices
+                size = min(BOOK_SIZE, count - (volume - 1) * BOOK_SIZE)
+                by_level.append({'label': level, 'part': '{}/{}'.format(volume, total) if total > 1 else '',
+                                 'level': level, 'volume': volume if total > 1 else None, 'count': size})
+    if whole is None and not by_level:
+        return None
+    return {'whole': whole, 'levels': by_level}
 
 
 def _chosen(lessons_with_levels):
@@ -172,6 +177,14 @@ def _section_lessons(slug, page):
     return site, name, content.get(page, ())
 
 
+def _hand():
+    from flaskblog.langsites import hands
+    hand = request.args.get('hand') or hands.DEFAULT
+    if hand not in hands.FILES:
+        abort(404)
+    return hand
+
+
 def _section_labels(site):
     return source.labels('LangWave', _('Урок'))
 
@@ -182,7 +195,7 @@ def section_lesson(slug, page, number):
     site, name, items = _section_lessons(slug, page)
     if not 1 <= number <= len(items):
         abort(404)
-    lesson = source.from_section_lesson(items[number - 1], number, name)
+    lesson = source.from_section_lesson(items[number - 1], number, name, _hand())
     labels = _section_labels(site)
     data = _cached([site.code, page, get_locale(), lesson, labels], lambda: render.lesson_pdf(lesson, labels))
     return _send(data, '{}-{}-{}'.format(site.slug, page, number))
@@ -192,7 +205,8 @@ def section_lesson(slug, page, number):
 def section_book(slug, page):
     _on()
     site, name, items = _section_lessons(slug, page)
-    every = [(item.get('level'), source.from_section_lesson(item, index, name))
+    hand = _hand()
+    every = [(item.get('level'), source.from_section_lesson(item, index, name, hand))
              for index, item in enumerate(items, 1)]
     if not request.args.get('level') and len(every) > BOOK_SIZE:
         abort(404)  # a long part is downloaded a level at a time

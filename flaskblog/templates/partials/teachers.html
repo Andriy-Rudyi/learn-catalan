@@ -1,0 +1,40 @@
+{#- Pieces shared by the teachers' pages (flaskblog/teachers). -#}
+{% macro euros(amount) -%}
+{{ _('безкоштовно') if amount == 0 else amount ~ ' €' }}
+{%- endmacro %}
+
+{% macro kind_badge(teacher) -%}
+<span class="badge teacher-kind teacher-kind-{{ teacher.kind }}">{{ teacher_labels(teacher, 'kind')[0] }}</span>
+{%- endmacro %}
+
+{% macro facts(teacher) %}
+<ul class="teacher-facts">
+  <li><span class="text-muted">{{ _('Викладає') }}:</span> {{ teacher_labels(teacher, 'teaches') | join(', ') }}</li>
+  <li><span class="text-muted">{{ _('Пояснює мовами') }}:</span> {{ teacher_labels(teacher, 'speaks') | join(', ') }}</li>
+  {% if teacher.lesson_types %}
+  <li><span class="text-muted">{{ _('Уроки') }}:</span> {{ teacher_labels(teacher, 'lesson_types') | join(', ') }}</li>
+  {% endif %}
+</ul>
+{% endmacro %}
+
+{% macro prices(teacher) %}
+<p class="teacher-price mb-0"><strong>{{ euros(teacher.price) }}</strong> <span class="small text-muted">/ {{ _('60 хв') }}</span></p>
+{% if teacher.trial_price is not none %}
+<p class="small mb-0">{{ _('Пробний урок') }}: {{ euros(teacher.trial_price) }}</p>
+{% endif %}
+{% endmacro %}
+
+{#- A paragraph per line of what the teacher wrote; the text is escaped. -#}
+{% macro prose(text) %}<div class="teacher-prose">{{ text }}</div>{% endmacro %}
+
+{% macro video(teacher) %}
+{% if teacher.video_id %}
+<div class="lesson-video">
+  <a class="lesson-video-open" href="https://www.youtube.com/watch?v={{ teacher.video_id }}" target="_blank" rel="noopener" data-video="{{ teacher.video_id }}">
+    <span class="lesson-video-play" aria-hidden="true">▶</span>
+    <span><span class="lesson-video-title">{{ _('Відео-знайомство') }}</span>
+      <span class="small text-muted">{{ _('Відео завантажується з YouTube лише після натискання.') }}</span></span>
+  </a>
+</div>
+{% endif %}
+{% endmacro %}

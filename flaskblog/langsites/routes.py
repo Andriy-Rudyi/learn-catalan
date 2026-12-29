@@ -12,7 +12,7 @@ from flaskblog import audiobooks, db, features, sites
 from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
-                                 phrases, reading)
+                                 hands, phrases, reading, strokes)
 from flaskblog.models import UserWord
 from flaskblog.reader.phrases import around
 from flaskblog.vocabulary import review as vocabulary_review, service as vocabulary_service
@@ -20,6 +20,7 @@ from flaskblog.vocabulary.constants import part_of_speech_label, topic_label
 from flaskblog.vocabulary.forms import ActionForm, UserWordForm, UserWordNoteForm
 from flaskblog.vocabulary.routes import render_cards
 from flaskblog.permissions import is_admin
+from flaskblog.phonetics import twisters
 
 langsites = Blueprint('langsites', __name__)
 
@@ -39,6 +40,8 @@ PAGES = (
     ('dictionary', 'Словник', 'dictionary'),
     ('conjugator', 'Дієвідміна', 'conjugator'),
     ('phonetics', 'Фонетика', 'phonetics'),
+    ('writing', 'Письмо', 'writing'),
+    ('tongue-twisters', 'Скоромовки', 'tongue-twisters'),
     ('course', 'Курс та іспити', 'course'),
     ('text', 'Текст', 'text'),
     ('reading', 'Читання', 'book'),
@@ -47,7 +50,7 @@ PAGES = (
 # Parts that still show "being prepared" (the others have their own pages).
 _EMPTY = ('translator',)
 # Parts that only the sections with material for them have.
-_OPTIONAL = ('vocabulary',)
+_OPTIONAL = ('vocabulary', 'tongue-twisters', 'writing')
 
 _GENDERS = {'m': 'чоловічий рід', 'f': 'жіночий рід', 'n': 'середній рід'}
 _ASPECTS = {'pf': 'доконаний вид', 'ipf': 'недоконаний вид'}
@@ -91,7 +94,7 @@ def remember_section(response):
     requests a page's own scripts make leave it as it is."""
     endpoint = request.endpoint or ''
     if (request.method != 'GET' or response.status_code != 200 or response.mimetype != 'text/html'
-            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'static')):
+            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'main.updates', 'static')):
         return response
     slug = (request.view_args or {}).get('slug')
     if slug in _SECTION_SLUGS:
@@ -143,7 +146,23 @@ def _ready(site, page):
         return bool(reading.shown_works(site.code))
     if page == 'text':
         return dictionary.available(site.code)
+    if page == 'tongue-twisters':
+        return features.enabled('tongue_twisters') and bool(twisters.load(site.code))
     return bool(sections_content.load(site.code, get_locale()).get(page))
+
+
+def _alphabet(site):
+    """The number of the phonetics lesson with the alphabet ("alphabet":
+    true in content.json), None where there is none."""
+    lessons = sections_content.load(site.code, get_locale()).get('phonetics', ())
+    return next((number for number, item in enumerate(lessons, 1) if item.get('alphabet')), None)
+
+
+def _hand():
+    """The model of handwriting the visitor chose (?hand=, remembered)."""
+    if request.args.get('hand') in hands.FILES:
+        session['hand'] = request.args['hand']
+    return session.get('hand') if session.get('hand') in hands.FILES else hands.DEFAULT
 
 
 def _common(site):
@@ -154,6 +173,8 @@ def _common(site):
             return url_for('langsites.library', slug=site.slug)
         if key == 'text':
             return url_for('langsites.text_page', slug=site.slug)
+        if key == 'tongue-twisters':
+            return url_for('langsites.tongue_twisters', slug=site.slug)
         if key in _EMPTY:
             return url_for('langsites.page', slug=site.slug, page=key)
         if key == 'conjugator':
@@ -162,6 +183,10 @@ def _common(site):
 
     pages = [{'key': key, 'name': _(name), 'icon': icon, 'ready': _ready(site, key), 'url': url(key)}
              for key, name, icon in PAGES if key not in _OPTIONAL or _ready(site, key)]
+    alphabet = _alphabet(site)
+    if alphabet:  # where a beginner starts, one click away
+        pages.insert(0, {'key': 'alphabet', 'name': _('Абетка'), 'icon': 'alphabet', 'ready': True,
+                         'url': url_for('langsites.lesson', slug=site.slug, page='phonetics', number=alphabet)})
     sections = {s.code: s.slug for s in sites.SECTIONS if sites.shown(s) or is_admin()}
 
     def word_url(lang, word):
@@ -657,7 +682,7 @@ def conjugator_page(slug):
                            **_common(site))
 
 
-_LESSON_PAGES = 'grammar,vocabulary,phonetics,course'
+_LESSON_PAGES = 'grammar,vocabulary,phonetics,writing,course'
 
 
 def _summary(item):
@@ -693,6 +718,23 @@ def trainer_page(slug):
                            **_common(site))
 
 
+@langsites.route(_PREFIX + '/tongue-twisters')
+def tongue_twisters(slug):
+    site = _section(slug)
+    if not _ready(site, 'tongue-twisters'):
+        abort(404)
+    items = sections_content.load(site.code, get_locale()).get('phonetics', ())
+    lessons = {}
+    for number, item in enumerate(items, 1):
+        # A lesson only in Ukrainian goes by its number on the other pages.
+        foreign = item['explained_in'] == 'uk' and get_locale() != 'uk'
+        lessons[twisters.lesson_key(item)] = (
+            number if foreign else item['title'],
+            url_for('langsites.lesson', slug=site.slug, page='phonetics', number=number))
+    return render_template('langsite_twisters.html', title=_('Скоромовки'), page_key='tongue-twisters',
+                           **twisters.page(site.code, lessons), **_common(site))
+
+
 @langsites.route(_PREFIX + '/<any({}):page>'.format(_LESSON_PAGES))
 def content_page(slug, page):
     site = _section(slug)
@@ -707,7 +749,8 @@ def content_page(slug, page):
         pdf_choices = book_choices([item.get('level') for item in items])
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
                            items=items, explained_in=content.get('explained_in', 'uk'),
-                           trainer_url=_trainer_url(site, page), pdf_choices=pdf_choices, **_common(site))
+                           trainer_url=_trainer_url(site, page), pdf_choices=pdf_choices,
+                           hand=_hand() if page == 'writing' else None, **_common(site))
 
 
 @langsites.route(_PREFIX + '/<any({}):page>/<int:number>'.format(_LESSON_PAGES))
@@ -722,6 +765,10 @@ def lesson(slug, page, number):
     item = items[number - 1]
     return render_template('langsite_lesson.html', title='{} · {}'.format(item['title'], name),
                            page_key=page, page_name=name, item=item, items=items, number=number,
-                           icons=sections_content.icons(),
+                           icons=sections_content.icons(), strokes=strokes, hands=hands,
+                           hand=_hand() if (item.get('sheet') or {}).get('style') == 'hand' else None,
                            explained_in=item['explained_in'], show_answers=request.args.get('answers') == '1',
-                           trainer_url=_trainer_url(site, page, item.get('slug', '')), **_common(site))
+                           trainer_url=_trainer_url(site, page, item.get('slug', '')),
+                           twisters=(twisters.of_lesson(twisters.lesson_key(item), site.code)
+                                     if page == 'phonetics' and features.enabled('tongue_twisters') else []),
+                           **_common(site))

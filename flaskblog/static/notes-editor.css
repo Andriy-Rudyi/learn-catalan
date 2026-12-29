@@ -1,47 +1,199 @@
-/* "My notes": the editor (Jodit) in the site's colours, light and dark
-   (static/notes-editor.js switches Jodit's dark theme with the site's). */
-.note-editor .jodit-container { border-radius: .5rem; }
+/* "My notes": the page where a note is written (note_edit.html) and its
+   editor (Jodit) in the site's colours, light and dark (notes-editor.js
+   switches Jodit's dark theme with the site's). */
+.note-page { --note-line: #b4bdc8; --note-head: #e9eff6; --note-soft: #f1f4f7; }
+[data-bs-theme=dark] .note-page { --note-line: #51657a; --note-head: #26384a; --note-soft: #1f2c38; }
+
+.note-head { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: .6rem; }
+.note-sheet { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px; }
+.note-title {
+  display: block;
+  width: 100%;
+  padding: 1.1rem 1.25rem .25rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.note-title::placeholder { color: var(--muted-text); opacity: .6; }
+
+/* The tools stay under the site's header (it is fixed) while the note scrolls. */
+.note-bar {
+  position: sticky;
+  top: var(--header-height, 44px);
+  z-index: 20;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 16px 16px 0 0;
+  background: var(--surface);
+}
+.note-bar-row { display: flex; align-items: center; padding: 6px 8px; }
+.note-tools { flex: 1 1 auto; min-width: 0; min-height: 36px; }
+.note-tools .jodit-toolbar__box { border: 0; border-radius: 0; background: transparent !important; }
+.note-tools .jodit-toolbar-editor-collection { background-image: none; }
+.note-tools .jodit-ui-group { background: transparent; }
+.note-save { flex: none; display: inline-flex; align-items: center; margin-left: 8px; }
+.note-save svg { display: none; margin-right: 6px; }
+.note-save[data-state=saved] svg { display: block; }
+.note-save[data-state=saved],
+.note-save[data-state=saving] { opacity: .6; }
+.note-save[data-state=failed] { background: #c0392b; border-color: #c0392b; color: #fff; }
+.note-problem { padding: .5rem 1rem; border-top: 1px solid var(--border-soft); color: #c0392b; font-size: .875rem; }
+[data-bs-theme=dark] .note-problem { color: #ff9a8f; }
+
+/* The table's own row of tools, while the caret is in a table: over the
+   note rather than in it, so that the text does not jump under the hand. */
+.note-table-tools {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+.note-table-tools[hidden] { display: none; }
+.note-table-tools .note-tools { white-space: nowrap; }
+.note-table-tools button:not(.dropdown-item) {
+  min-height: 34px;
+  margin-right: 6px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--note-soft);
+  color: inherit;
+  font-size: .85rem;
+}
+.note-table-tools button:not(.dropdown-item):hover { background: var(--note-head); }
+.note-table-more { flex: none; margin-left: 8px; }
+.note-table-more > button { margin-right: 0 !important; }
+.note-table-more .dropdown-menu {
+  max-height: 60vh;
+  overflow-y: auto;
+  border-color: var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(15, 30, 50, .18);
+  font-size: .9rem;
+}
+.note-table-more .dropdown-item.active { background: var(--note-head); color: inherit; }
+.note-table-more .dropdown-item.active::after { content: " ✓"; }
+.note-table-more .dropdown-item:disabled { opacity: .45; }
+.note-valign { padding: .25rem 1rem; white-space: nowrap; }
+.note-valign span { display: block; margin-bottom: 4px; }
+
+/* The text. */
+.note-editor .jodit-container:not(.jodit_inline) { border: 0; border-radius: 0 0 16px 16px; background: transparent; }
+.note-editor .jodit-container .jodit-workplace { border: 0; background: transparent; }
 /* A wide table scrolls inside the note rather than out of the page. */
-.note-editor .jodit-wysiwyg { font-size: 1rem; line-height: 1.5; overflow-x: auto; }
-.note-editor .jodit-wysiwyg table { border-collapse: collapse; margin: .5rem 0; }
+.note-editor .jodit-wysiwyg.jodit-wysiwyg { padding: .5rem 1.25rem 2.5rem; font-size: 1rem; line-height: 1.55; overflow-x: auto; }
+.note-editor .jodit-placeholder { padding: .5rem 1.25rem !important; }
+.note-editor .jodit-wysiwyg h2 { margin: 1.25rem 0 .5rem; font-size: 1.35rem; font-weight: 700; }
+.note-editor .jodit-wysiwyg h3 { margin: 1rem 0 .4rem; font-size: 1.1rem; font-weight: 700; }
+.note-editor .jodit-wysiwyg p { margin: 0 0 .6rem; }
+.note-editor .jodit-wysiwyg ul,
+.note-editor .jodit-wysiwyg ol { margin: 0 0 .6rem; padding-left: 1.6rem; }
+.note-editor .jodit-wysiwyg blockquote { margin: 0 0 .6rem; padding: .1rem 0 .1rem .9rem; border-left: 3px solid var(--brand); color: inherit; }
+/* Lines around every cell, whatever a pasted table says of its own. */
+.note-editor .jodit-wysiwyg table { border: 0 !important; border-collapse: collapse !important; margin: .6rem 0 1rem; }
 .note-editor .jodit-wysiwyg td,
-.note-editor .jodit-wysiwyg th { border: 1px solid var(--bs-border-color); padding: .25rem .5rem; min-width: 3rem; vertical-align: top; }
-.note-editor .jodit-wysiwyg th { background: var(--bs-tertiary-bg); font-weight: 600; }
+.note-editor .jodit-wysiwyg th {
+  min-width: 3rem;
+  height: 2.3rem;
+  padding: .35rem .6rem !important;
+  border: 1px solid var(--note-line) !important;
+  vertical-align: top;
+}
+.note-editor .jodit-wysiwyg th { background: var(--note-head); font-weight: 600; text-align: left; }
+.note-editor .jodit-wysiwyg td > :last-child,
+.note-editor .jodit-wysiwyg th > :last-child { margin-bottom: 0; }
 /* A highlight keeps dark text, whatever the theme. */
 .note-editor .jodit-wysiwyg [style*="background-color"],
 .note-editor .jodit-wysiwyg mark { color: #1d1d1f; }
 .note-editor .jodit-wysiwyg span[style*="background-color"],
 .note-editor .jodit-wysiwyg mark { padding: 0 .1em; border-radius: .15em; }
 .jodit_theme_dark {
-  --jd-dark-background-color: var(--bs-body-bg);
-  --jd-dark-background-darknes: var(--bs-tertiary-bg);
-  --jd-dark-toolbar-color: var(--bs-tertiary-bg);
+  --jd-dark-background-color: transparent;
   --jd-dark-text-color: var(--bs-body-color);
   --jd-dark-icon-color: var(--bs-body-color);
   --jd-color-border: var(--bs-border-color);
 }
-.jodit_theme_dark .jodit-wysiwyg { color: var(--bs-body-color); background: var(--bs-body-bg); }
-.jodit_theme_dark .jodit-toolbar__box:not(:empty) { background: var(--bs-tertiary-bg); }
-/* The colour popups: a text colour on the "Text" tab, a highlight on the
-   "Highlight" one, and nothing else (no border colour, no colour of one's
-   own: the server would move it to the palette anyway). */
-.jodit-popup .jodit-tabs__button { min-width: 7rem; }
-.jodit-popup .jodit-ui-button_Border,
-.jodit-popup .jodit-color-picker__hex,
-.jodit-popup .jodit-color-picker__native { display: none; }
-.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Text:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(1) .jodit-color-picker__group-background,
-.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Text:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(2) .jodit-color-picker__group-text,
-.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Background:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(1) .jodit-color-picker__group-text,
-.jodit-tabs:has(> .jodit-tabs__buttons > .jodit-ui-button_Background:first-child) > .jodit-tabs__wrapper > .jodit-tab:nth-child(2) .jodit-color-picker__group-background { display: none; }
-/* Popups are outside the editor: they follow the site's dark theme here. */
-[data-bs-theme=dark] .jodit-popup {
-  --jd-color-background-default: var(--bs-tertiary-bg);
-  --jd-color-text: var(--bs-body-color);
+.jodit_theme_dark .jodit-wysiwyg { color: var(--bs-body-color); background: transparent; }
+
+/* The tools' buttons and the popups (outside the page's flow) in the site's colours. */
+.note-tools, .jodit-popup {
   --jd-color-icon: var(--bs-body-color);
-  --jd-color-border: var(--bs-border-color);
-  --jd-color-label: var(--bs-secondary-color);
-  --jd-color-button-background-hover: var(--bs-secondary-bg);
-  --jd-color-background-button-hover: var(--bs-secondary-bg);
+  --jd-color-text: var(--bs-body-color);
+  --jd-color-text-icons: var(--bs-body-color);
+  --jd-color-border: var(--border-soft);
+  --jd-color-background-default: var(--surface);
+  --jd-color-button-background-hover: var(--menu-hover);
+  --jd-color-button-background-hover-opacity60: var(--menu-hover);
+  --jd-color-background-button-hover: var(--menu-hover);
 }
-[data-bs-theme=dark] .jodit-popup .jodit-popup__content { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
-[data-bs-theme=dark] .jodit-popup .jodit-tabs__buttons { background: var(--bs-body-bg); }
+.note-tools .jodit-toolbar-button__button,
+.note-tools .jodit-toolbar-button__trigger { border-radius: 8px; color: var(--bs-body-color); }
+.note-tools .jodit-toolbar-button__button[aria-pressed=true],
+.note-tools .jodit-toolbar-button__button[aria-expanded=true],
+.note-tools .jodit-toolbar-button__button:hover:not([disabled]) { background-color: var(--menu-hover) !important; }
+/* The two colour buttons are drawn with lines, not filled as Jodit's. */
+.note-tools .jodit-icon_note_colour, .note-tools .jodit-icon_note_highlight { fill: none !important; }
+.note-tools .jodit-toolbar-button { flex: none; }
+.note-tools .jodit-toolbar-button__button[aria-pressed=true] { color: var(--brand); }
+.note-tools .jodit-toolbar-button__button[aria-pressed=true] .jodit-icon { fill: var(--brand); }
+.jodit-popup .jodit-popup__content {
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--bs-body-color);
+  box-shadow: 0 12px 32px rgba(15, 30, 50, .18);
+}
+.note-palette { padding: 6px; white-space: nowrap; }
+.jodit-popup .jodit-toolbar-editor-collection_mode_vertical :is(h2, h3), .jodit-popup .jodit-ui-button__text :is(h2, h3) { font-size: 1.15rem; }
+.note-palette button { width: 34px; height: 34px; margin: 3px; border: 1px solid rgba(0, 0, 0, .12); border-radius: 50%; }
+.note-palette .note-no-colour {
+  border: 1px solid var(--muted-text);
+  background: linear-gradient(135deg, transparent 47%, #e53935 47%, #e53935 53%, transparent 53%);
+}
+/* The table's size: squares a finger can hit. */
+.jodit-popup .jodit-form__container { width: auto !important; min-width: 0 !important; }
+.jodit-popup .jodit-form__container [role=row] { white-space: nowrap; }
+.jodit-popup .jodit-form__container [role=gridcell] {
+  width: 34px !important;
+  height: 28px !important;
+  margin: 2px !important;
+  border: 1px solid #9fabb8 !important;
+  border-radius: 5px;
+}
+.jodit-popup .jodit-form__container .jodit_hovered { border-color: var(--brand) !important; background: var(--brand) !important; }
+.jodit-popup .jodit-form__center { color: var(--bs-body-color); }
+
+@media (max-width: 575.98px) {
+  .note-title { padding: .9rem 1rem .1rem; font-size: 1.4rem; }
+  .note-editor .jodit-wysiwyg.jodit-wysiwyg { padding: .5rem 1rem 2.5rem; }
+  .note-editor .jodit-placeholder { padding: .5rem 1rem !important; }
+  .note-bar-row { padding: 4px 6px; }
+  /* One row to slide along, its end fading under "Save". */
+  .note-tools { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+  .note-tools::-webkit-scrollbar { display: none; }
+  .note-tools .jodit-ui-group { flex-wrap: nowrap; }
+  .note-tools .jodit-toolbar__box { width: max-content; padding-right: 20px; }
+  .note-palette { width: 132px; white-space: normal; }
+  .note-save { padding: .4rem .7rem; font-size: .85rem; }
+}
+
+/* Corrections suggested for a note read from a photo. */
+.note-mistake {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 0;
+  border-top: 1px solid var(--bs-border-color);
+}
+.note-mistake-text { flex: 1 1 16rem; min-width: 0; margin-right: 1rem; overflow-wrap: anywhere; }
+.note-mistake-text .btn-link { text-align: left; vertical-align: baseline; }
+.note-mistake-buttons { margin: .25rem 0; }

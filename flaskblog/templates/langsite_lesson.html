@@ -28,9 +28,13 @@
         {% for original, translation in examples %}
           <tr>
             <td class="ca-cell">
-              <div class="d-flex align-items-start gap-2">
+              <div class="d-flex align-items-start gap-2 record-row">
                 <button class="btn-speak btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
                         aria-label="{{ _('Прослухати') }}">🔊</button>
+                {% if page_key == 'phonetics' %}
+                <button class="btn-record btn-speak-sm" type="button" data-say="{{ original }}" data-lang="{{ say_lang }}"
+                        title="{{ _('Запиши себе й порівняй') }}" aria-label="{{ _('Запиши себе й порівняй') }}: {{ original }}"><span class="btn-record-icon">🎙</span></button>
+                {% endif %}
                 <span lang="{{ lang_site.code }}">{{ original }}</span>
               </div>
             </td>
@@ -67,15 +71,30 @@
     <span class="unit-number-big">{{ number }}</span>
     <h1 class="mb-0">{{ item.title }}</h1>
     {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
-    {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number)) }}</span>{{ pdf_script() }}{% endif %}
+    {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number, hand=hand)) }}</span>{{ pdf_script() }}{% endif %}
   </div>
   <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% if page_key == 'phonetics' %}<p class="small text-muted record-hint">🎙 {{ _('Запиши себе й порівняй') }}. {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}</p>{% endif %}
   {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
 
   <div class="content-section explanation" lang="{{ explained_in }}">
     {% for paragraph in item.paragraphs or () %}<p>{{ paragraph }}</p>{% endfor %}
     {{ lesson_table(item.table) }}
   </div>
+
+  {% if item.sheet %}
+    {% if feature('lesson_pdf') %}
+      <div class="content-section sheet-download">
+        <div>
+          <strong>{{ _('Прописи для друку') }}</strong>
+          <div class="small text-muted">{{ _('Кожна літера з контурами, пунктиром і порожніми рядками, на аркушах А4.') }}</div>
+        </div>
+        <a class="btn btn-info" data-pdf target="_blank" rel="noopener"
+           href="{{ url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number, hand=hand) }}">{{ _('Завантажити PDF') }}</a>
+      </div>
+    {% endif %}
+    {% include "partials/lesson_sheet.html" %}
+  {% endif %}
 
   {% if item.picture %}{% include "partials/lesson_picture.html" %}{% endif %}
 
@@ -111,6 +130,22 @@
     </ul>
   {% endif %}
 
+  {% if item.videos %}
+    <h4 class="grammar-heading">{{ _('Відео до теми') }}</h4>
+    <div class="lesson-videos">
+      {% for video in item.videos %}
+        <div class="lesson-video">
+          <a class="lesson-video-open" href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener" data-video="{{ video.id }}">
+            <span class="lesson-video-play" aria-hidden="true">▶</span>
+            <span><span class="lesson-video-title" lang="{{ lang_site.code }}">{{ video.title }}</span>
+              <span class="small text-muted">{{ video.channel }} · YouTube</span></span>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="small text-muted">{{ _('Відео завантажується з YouTube лише після натискання.') }}</p>
+  {% endif %}
+
   {% with exercises = item.exercises, exercise_lang = lang_site.code %}{% include "partials/exercises.html" %}{% endwith %}
 
   {% if trainer_url %}
@@ -122,6 +157,10 @@
       <a class="btn btn-info" href="{{ trainer_url }}">{{ _('Тренуватися') }}</a>
     </div>
   {% endif %}
+
+  {% if twisters %}{% with lang = lang_site.code, twisters_url = url_for('langsites.tongue_twisters', slug=lang_site.slug) %}{% include "partials/lesson_twisters.html" %}{% endwith %}{% endif %}
+
+  {% with suggest_kind = 'lesson', suggest_prompt = _('Хочете щось додати до цього уроку?') %}{% include "partials/suggest_box.html" %}{% endwith %}
 
   <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">
     {% if number > 1 %}
@@ -136,4 +175,9 @@
     {% endif %}
   </nav>
 </div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+{% if item.videos %}<script src="{{ url_for('static', filename='lesson-video.js') }}"></script>{% endif %}
+{% if page_key == 'phonetics' %}{% include "partials/record_compare.html" %}{% endif %}
 {% endblock %}

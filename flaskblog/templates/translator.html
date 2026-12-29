@@ -29,7 +29,7 @@
                   placeholder="{{ _('Введіть текст…') }}"></textarea>
         <div class="reader-actions">
           <button class="btn btn-info" type="submit" id="translator-go">{{ _('Перекласти') }}</button>
-          <button class="btn btn-sm btn-outline-secondary" type="button" id="translator-say" data-say="" hidden>🔊 {{ _('Прослухати') }}</button>
+          <button class="btn-speak btn-speak-text" type="button" id="translator-say" data-typed="yes" data-say="" hidden>🔊 {{ _('Прослухати') }}</button>
           <span class="small text-muted ms-auto" id="translator-count">0 / {{ max_text }}</span>
         </div>
       </form>
@@ -39,7 +39,7 @@
       <div id="translator-result" class="translator-result" hidden>
         <div class="reader-actions reader-toolbar">
           <button class="btn btn-sm btn-outline-secondary" type="button" id="translator-copy">{{ _('Копіювати переклад') }}</button>
-          <button class="btn btn-sm btn-outline-secondary" type="button" id="translator-say-result" data-say="" hidden>🔊 {{ _('Прослухати') }}</button>
+          <button class="btn-speak btn-speak-text" type="button" id="translator-say-result" data-typed="yes" data-say="" hidden>🔊 {{ _('Прослухати') }}</button>
         </div>
         <div id="translator-sentences"></div>
         <div id="reader-text" class="reader-text translator-catalan" lang="ca" tabindex="0" hidden

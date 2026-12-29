@@ -70,7 +70,7 @@
       {% endfor %}
     </div>
     <p class="small text-muted">
-      {{ _('Озвучення використовує каталонський голос вашого браузера або телефона.') }}
+      {{ _('Слова записані синтезованим голосом: натисніть 🔊 ще раз, і їх прочитає інший.') }}
       {% if feature('faq') %}
         <a href="{{ url_for('main.faq', _anchor='sound') }}">{{ _('Не чути звуку?') }}</a>
       {% endif %}
@@ -118,6 +118,10 @@
       <a class="btn btn-info" href="{{ url_for('phonetics.trainer_page', _anchor=lesson.slug) }}">{{ _('Тренуватися') }}</a>
     </div>
   {% endif %}
+
+  {% with lang = 'ca', twisters_url = url_for('phonetics.tongue_twisters') %}{% include "partials/lesson_twisters.html" %}{% endwith %}
+
+  {% with suggest_kind = 'lesson', suggest_prompt = _('Хочете щось додати до цього уроку?') %}{% include "partials/suggest_box.html" %}{% endwith %}
 
   <nav class="d-flex justify-content-between gap-2 mt-4">
     {% if previous %}

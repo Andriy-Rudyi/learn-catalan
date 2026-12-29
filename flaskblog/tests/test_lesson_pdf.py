@@ -1,6 +1,7 @@
 """Lessons and books as PDF (flaskblog/lesson_pdf)."""
 
 import io
+import re
 import shutil
 import tempfile
 from unittest import mock
@@ -68,12 +69,11 @@ class LessonPdfTests(AppTestCase):
         self.assertIn('Каталанська граматика', text[0])
         contents = next(index for index, page in enumerate(text) if page.lstrip().startswith('Зміст'))
         self.assertGreater(contents, 0)
-        from flaskblog.models import GrammarUnit
-        titles = {unit.number: unit.l_title for unit in GrammarUnit.query}
+        # A unit's page opens with "ЮНІТ n" and its title; its exercises page with "Вправи".
         starts = [index + 1 for index, page in enumerate(text)
-                  if index > contents and page.lstrip().startswith(('1\r\n', '1\n')) is False
-                  and any(page.lstrip().startswith('{}\r\n{}'.format(n, t)) or
-                          page.lstrip().startswith('{}\n{}'.format(n, t)) for n, t in titles.items())]
+                  if index > contents and re.match(r'\s*ЮНІТ \d+', page)
+                  and page.splitlines()[1].strip() != 'Вправи']
+        self.assertEqual(71, len(starts))
         self.assertTrue(starts)
         self.assertTrue(all(number % 2 == 0 for number in starts), starts)
         self.assertIn('Відповіді', text[-1])
@@ -90,12 +90,26 @@ class LessonPdfTests(AppTestCase):
         self.get_pdf('/german/grammar/pdf')
         self.assertEqual(404, self.client.get('/german/grammar/9999/pdf').status_code)
 
+    def test_practice_sheets(self):
+        """A writing lesson: its letters with their words, then a page of empty lines."""
+        for number, word in ((1, 'та́то'), (6, 'па́спорт'), (10, 'Щасливої дороги!')):
+            text = self.get_pdf('/ukrainian/writing/{}/pdf'.format(number))
+            self.assertIn(word.replace('\u0301', ''), ''.join(text).replace('\u0301', ''))
+            self.assertIn('Порожні рядки', text[-1])
+        self.get_pdf('/ukrainian/writing/pdf')
+        self.assertIn('па́спорт', ''.join(self.get_pdf('/ukrainian/writing/6/pdf?hand=plain')))
+        joined, plain = (self.client.get('/ukrainian/writing/6/pdf?hand=' + hand).data for hand in ('joined', 'plain'))
+        self.assertIn(b'PropysJoined', joined)
+        self.assertIn(b'PropysPlain', plain)
+        self.assertEqual(404, self.client.get('/ukrainian/writing/6/pdf?hand=other').status_code)
+
     def test_a_long_part_comes_a_level_at_a_time(self):
         self.assertEqual(404, self.client.get('/english/vocabulary/pdf').status_code)
         choices = lesson_pdf.book_choices(['B2'] * 220 + ['C1'] * 10)
-        self.assertEqual([('B2 (1/3)', 'B2', 1), ('B2 (2/3)', 'B2', 2), ('B2 (3/3)', 'B2', 3), ('C1', 'C1', None)],
-                         choices)
-        self.assertEqual('Уся книга', lesson_pdf.book_choices(['A1'] * 5)[0][0])
+        self.assertIsNone(choices['whole'])
+        self.assertEqual([('B2', '1/3', 1, 100), ('B2', '2/3', 2, 100), ('B2', '3/3', 3, 20), ('C1', '', None, 10)],
+                         [(item['label'], item['part'], item['volume'], item['count']) for item in choices['levels']])
+        self.assertEqual({'whole': 5, 'levels': []}, lesson_pdf.book_choices(['A1'] * 5))
 
     def test_buttons_and_the_switch(self):
         from flaskblog.models import GrammarUnit
@@ -132,7 +146,8 @@ class LessonPdfTests(AppTestCase):
 class RenderTests(AppTestCase):
 
     def test_signs_missing_in_the_font(self):
-        self.assertIn('DejaVu', render.markup('a → b'))
+        self.assertIn('DejaVu', render.markup('a\u0329'))
+        self.assertNotIn('DejaVu', render.markup('a → b'))
         self.assertEqual('l·l &lt;b&gt;', render.markup('l·l <b>'))
 
     def test_every_block(self):

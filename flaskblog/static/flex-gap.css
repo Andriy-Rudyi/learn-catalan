@@ -2,6 +2,9 @@
    margins in place of flex gap for browsers without it (html.no-flex-gap).
    Do not edit by hand. */
 /* main.css */
+html.no-flex-gap .record-result > :not(:last-child) { margin-right: .5rem; }
+
+/* main.css */
 html.no-flex-gap .phonetics .practice-word > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */
@@ -147,6 +150,13 @@ html.no-flex-gap .lang-pick .dropdown-item > :not(:last-child) { margin-right: 1
 
 /* main.css */
 html.no-flex-gap .lang-picks > :not(:last-child) { margin-right: 6px; }
+
+/* main.css */
+html.no-flex-gap .pdf-menu-whole > :not(:last-child) { margin-right: 10px; }
+
+/* main.css */
+html.no-flex-gap .assistant-bar > :not(:last-child),
+html.no-flex-gap .assistant-starters > :not(:last-child) { margin-right: .5rem; }
 
 /* modern.css */
 html.no-flex-gap[data-design="modern"] .lc-logo > :not(:last-child),

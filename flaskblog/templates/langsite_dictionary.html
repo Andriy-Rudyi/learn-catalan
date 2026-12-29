@@ -104,7 +104,11 @@
         {% set about = info(entry._n) if info else {'level': '', 'topics': [], 'dialects': []} %}
         <li class="mb-3">
           <div class="d-flex justify-content-between align-items-start gap-2">
-            <a class="h5" href="{{ url_for('langsites.word', slug=lang_site.slug, word=entry.k) }}" lang="{{ lang_site.code }}">{{ entry.w }}</a>
+            <span>
+              <a class="h5" href="{{ url_for('langsites.word', slug=lang_site.slug, word=entry.k) }}" lang="{{ lang_site.code }}">{{ entry.w }}</a>
+              <button class="btn-speak btn-speak-sm" type="button" data-say="{{ entry.w }}" data-lang="{{ lang_site.code }}"
+                      aria-label="{{ _('Прослухати') }}: {{ entry.w }}" title="{{ _('Прослухати') }}">🔊</button>
+            </span>
             {{ save_button(entry.k, entry.pos) }}
           </div>
           {% if about.level or about.topics or about.dialects %}{{ meta([], about.level, about.topics, about.dialects) }}{% endif %}

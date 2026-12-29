@@ -9,6 +9,8 @@
     </div>
   </div>
 
+  {% with suggest_kind = 'book', suggest_prompt = _('Бракує книги? Запропонуйте її тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
+
   <div class="reading-shelf">
     {% for work in works %}
       <a class="content-section reading-card" href="{{ url_for('langsites.work_page', slug=lang_site.slug, work_slug=work.slug) }}">

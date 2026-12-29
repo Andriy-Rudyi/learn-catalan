@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% from "partials/forms.html" import field with context %}
+{% from "partials/suggestion.html" import suggestion_text with context %}
+{% block content %}
+<h1>{{ _('Запропонувати матеріал') }}</h1>
+<p class="text-muted">{{ _('Знаєте книгу, відео чи тему для уроку, яких тут бракує? Напишіть нам. Пропозицію побачать лише редактори сайту.') }}</p>
+
+<form class="content-section" method="POST" novalidate>
+  {{ form.hidden_tag() }}
+  <fieldset class="lc-field">
+    <legend class="form-label fs-6">{{ form.kind.label.text }}</legend>
+    <div class="pick-one d-flex flex-wrap gap-2">
+      {% for option in form.kind %}
+        {{ option(class="btn-check") }}
+        <label class="btn btn-outline-secondary" for="{{ option.id }}">{{ option.label.text }}</label>
+      {% endfor %}
+    </div>
+    {% for error in form.kind.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+  </fieldset>
+  <div class="lc-field">
+    {{ form.lang.label(class="form-label") }}
+    {{ form.lang(class="form-select" ~ (" is-invalid" if form.lang.errors else "")) }}
+    {% for error in form.lang.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+  </div>
+  {{ field(form.title) }}
+  {{ field(form.link, inputmode="url", placeholder="https://") }}
+  {{ field(form.details, hint=_('Автор, рівень, чому це буде корисно: усе, що допоможе.'), rows=4) }}
+  {{ form.submit(class="btn btn-outline-info") }}
+</form>
+
+{% if own %}
+<section class="content-section">
+  <h2 class="h5">{{ _('Мої пропозиції') }}</h2>
+  <ul class="list-unstyled mb-0">
+    {% for item in own %}
+    <li class="py-2{% if not loop.last %} border-bottom{% endif %}">
+      {{ suggestion_text(item, kinds, languages) }}
+      <div class="small">{{ statuses[item.status] }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock content %}

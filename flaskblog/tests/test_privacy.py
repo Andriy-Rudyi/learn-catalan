@@ -19,7 +19,7 @@ class PrivacyPageTests(AppTestCase):
             self.assertIn('aepd.es', page, lang)
             self.assertIn('mailto:support@learn-catalan.com', page, lang)
             self.assertIn('/my-dictionary/export.csv', page, lang)
-            if lang in ('en', 'fr', 'ca', 'es'):
+            if lang in ('en', 'fr', 'ca', 'es', 'de'):
                 body = page.split('<main', 1)[-1]
                 self.assertIsNone(re.search('[а-яіїєґ]', body, re.I), lang)
         self.assertEqual([key for key, _t, _b in privacy.UK], [key for key, _t, _b in privacy.EN])

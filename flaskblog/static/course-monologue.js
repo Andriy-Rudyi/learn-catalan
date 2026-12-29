@@ -3,7 +3,7 @@
  * Pick a topic card, take a few minutes to prepare, then speak against the
  * clock: the timer says when to move from the introduction to the body and
  * when to wrap up. With the microphone on, the talk is recorded in the
- * browser (MediaRecorder) so it can be played back or saved; the recording
+ * browser (recorder.js) so it can be played back or saved; the recording
  * never leaves the device.
  */
 (function () {
@@ -30,8 +30,6 @@
   };
   var timer = null;
   var recorder = null;
-  var chunks = [];
-  var stream = null;
   var spokenSeconds = 0;
 
   function el(tag, className, text) {
@@ -80,26 +78,16 @@
   }
 
   function startRecording() {
-    if (!els.record.checked || !navigator.mediaDevices || !window.MediaRecorder) {
-      if (els.record.checked) { els.result.appendChild(el('p', 'small text-muted', S.noMic)); }
-      return Promise.resolve();
-    }
-    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (media) {
-      stream = media;
-      chunks = [];
-      recorder = new MediaRecorder(media);
-      recorder.ondataavailable = function (event) { if (event.data.size) { chunks.push(event.data); } };
-      recorder.onstop = showRecording;
-      recorder.start();
+    if (!els.record.checked) { return Promise.resolve(); }
+    return window.voiceRecorder.start(showRecording).then(function (started) {
+      recorder = started;
     }, function () {
       els.result.appendChild(el('p', 'small text-muted', S.noMic));
     });
   }
 
-  function showRecording() {
-    if (stream) { stream.getTracks().forEach(function (track) { track.stop(); }); stream = null; }
-    if (!chunks.length) { return; }
-    var blob = new Blob(chunks, { type: chunks[0].type || 'audio/webm' });
+  function showRecording(blob) {
+    if (!blob) { return; }
     var url = URL.createObjectURL(blob);
     var box = el('div', 'course-recording');
     box.appendChild(el('p', 'small mb-1', S.listen));

@@ -34,6 +34,7 @@ INDEXABLE = {
     'main.faq',
     'main.privacy',
     'main.terms',
+    'main.updates',
     'main.conjugator',
     'grammar.index',
     'grammar.unit',
@@ -54,6 +55,9 @@ INDEXABLE = {
     'reader.scene',
     'reader.chapter',
     'translator.index',
+    'teachers.index',
+    'teachers.join',
+    'teachers.profile',
 }
 
 # Query parameters that make a different page rather than a different view.
@@ -65,7 +69,7 @@ CANONICAL_ARGS = {
 # Dictionary filters: a filtered list is a search result, not a page to index.
 DICTIONARY_FILTERS = ('q', 'topic', 'level', 'part_of_speech', 'variety')
 
-OG_LOCALES = {'uk': 'uk_UA', 'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'ca': 'ca_ES'}
+OG_LOCALES = {'uk': 'uk_UA', 'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'ca': 'ca_ES', 'de': 'de_DE'}
 
 SITEMAP_TTL = 3600  # seconds
 _sitemap_cache = {}
@@ -106,6 +110,8 @@ def is_indexable(endpoint):
         return False
     if endpoint == 'vocabulary.dictionary':
         return not any(request.args.get(name) for name in DICTIONARY_FILTERS)
+    if endpoint == 'teachers.index':
+        return not any(name != 'lang' for name in request.args)
     return True
 
 
@@ -167,6 +173,9 @@ def robots_txt():
         'Disallow: /dictionary/export.csv',
         'Disallow: /dictionary/import',
         'Disallow: /translate/',
+        'Disallow: /teachers/me',
+        'Disallow: /teachers/requests',
+        'Disallow: /teachers/review',
         '',
         'Sitemap: ' + site_url() + url_for('seo.sitemap_xml'),
         '',
@@ -187,6 +196,8 @@ def _sitemap_paths():
     yield url_for('phonetics.index'), []
     if features.enabled('phonetics_trainer'):
         yield url_for('phonetics.trainer_page'), []
+    if features.enabled('tongue_twisters'):
+        yield url_for('phonetics.tongue_twisters'), []
     if features.enabled('course_c1'):
         for endpoint in ('course.index', 'course.phrases_page', 'course.article', 'course.monologue'):
             yield url_for(endpoint), []
@@ -209,7 +220,15 @@ def _sitemap_paths():
         yield url_for('main.faq'), []
     yield url_for('main.privacy'), []
     yield url_for('main.terms'), []
+    yield url_for('main.updates'), []
     yield url_for('api_docs.developers'), []
+    if features.enabled('teachers'):
+        from flaskblog.models import TeacherProfile
+        yield url_for('teachers.index'), []
+        yield url_for('teachers.join'), []
+        for (number,) in (TeacherProfile.query.filter_by(status=TeacherProfile.APPROVED)
+                          .with_entities(TeacherProfile.id).order_by(TeacherProfile.id)):
+            yield url_for('teachers.profile', number=number), []
     if features.enabled('translator'):
         yield url_for('translator.index'), []
     if features.enabled('reader'):

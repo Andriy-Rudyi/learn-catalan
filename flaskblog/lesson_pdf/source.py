@@ -19,9 +19,10 @@ def from_unit(unit):
             'subtitle': unit.l_section, 'blocks': blocks, 'exercises': unit.l_exercises()}
 
 
-def from_section_lesson(item, number, page_name):
+def from_section_lesson(item, number, page_name, hand='joined'):
     """One lesson of a section's content.json, as langsites.content.load
-    gives it (already in the visitor's language where it has one)."""
+    gives it (already in the visitor's language where it has one); *hand*:
+    the model of its handwriting (langsites/hands.py)."""
     blocks = [('paragraphs', item.get('paragraphs') or [])]
     if item.get('table'):
         blocks.append(('table', item['table']))
@@ -39,7 +40,10 @@ def from_section_lesson(item, number, page_name):
             blocks.append(('table', part['table']))
         if part.get('examples'):
             blocks.append(('examples', [tuple(pair) for pair in part['examples']]))
-    if item.get('examples'):
+    if item.get('sheet'):  # letters to trace, each with its word: the words are not listed again
+        blocks.append(('sheet', dict(item['sheet'], words=dict(item.get('examples') or ()),
+                                     hand=hand if item['sheet']['style'] == 'hand' else None)))
+    elif item.get('examples'):
         blocks += [('examples_heading', None), ('examples', [tuple(pair) for pair in item['examples']])]
     if item.get('mistakes'):
         blocks.append(('mistakes', [tuple(three) for three in item['mistakes']]))
@@ -58,6 +62,7 @@ def labels(site_name, unit_word):
         'contents': _('Зміст'),
         'examples': _('Приклади'),
         'mistakes': _('Типові помилки'),
+        'lines': _('Порожні рядки для вправ'),
         'footer': _('© {year} {site}, {host}. Можна друкувати й роздавати для навчання і занять у класі, '
                     'але не продавати.', year=date.today().year, site=site_name, host=host),
     }

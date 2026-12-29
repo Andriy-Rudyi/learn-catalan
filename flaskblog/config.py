@@ -162,14 +162,27 @@ class Config:
     # and its links away.
     PHONETICS_TRAINER = os.getenv('PHONETICS_TRAINER', 'True') == 'True'
 
+    # /tongue-twisters: Catalan tongue twisters, one sound each
+    # (flaskblog/phonetics/twisters.py). TONGUE_TWISTERS=False takes the page,
+    # its menu item and the links from the pronunciation lessons away.
+    TONGUE_TWISTERS = os.getenv('TONGUE_TWISTERS', BETA_DEFAULT) == 'True'
+
     # Cards for the words of "My dictionary" (flaskblog/vocabulary/review.py).
     # WORD_REVIEW=False takes the pages and the button away.
     WORD_REVIEW = os.getenv('WORD_REVIEW', BETA_DEFAULT) == 'True'
+
+    # /teachers: teachers sign up, an editor approves them, learners write to
+    # them (flaskblog/teachers). TEACHERS=False takes all of it away.
+    TEACHERS = os.getenv('TEACHERS', BETA_DEFAULT) == 'True'
 
     # /c1: the C1/C2 course (flaskblog/course): its programme mapped to the
     # site, frases fetes, opinion article and monologue trainers.
     # COURSE_C1=False takes the pages and the menu item away.
     COURSE_C1 = os.getenv('COURSE_C1', BETA_DEFAULT) == 'True'
+
+    # /assistant: a tutor to talk to, on the visitor's own AI key
+    # (flaskblog/assistant). ASSISTANT=False takes the pages and the menu item away.
+    ASSISTANT = os.getenv('ASSISTANT', BETA_DEFAULT) == 'True'
 
     # Dictionary pages show the word's entries from the open DACCO dictionary
     # (flaskblog/vocabulary/dacco.py). DACCO=False hides them; the words
@@ -195,6 +208,7 @@ class Config:
     MAIL_SERVER = os.getenv('MAIL_SERVER', 'smtp-mail.outlook.com')
     MAIL_PORT = int(os.getenv('MAIL_PORT', '587'))
     MAIL_USE_TLS = True
+    MAIL_TIMEOUT = 10  # seconds for a mail server that does not answer (flaskblog/mailer.py)
     MAIL_USERNAME = os.environ.get('EMAIL_USER')
     MAIL_PASSWORD = os.environ.get('EMAIL_PASS')
     # The From address: MAIL_SENDER, else the mailbox itself.
@@ -234,9 +248,12 @@ class TestConfig(Config):
     READING = True
     TRANSLATOR = True
     PHONETICS_TRAINER = True
+    TONGUE_TWISTERS = True
     WORD_REVIEW = True
+    TEACHERS = True
     ADMIN_PANEL = True
     COURSE_C1 = True
+    ASSISTANT = True
     DACCO = True
     APERTIUM_WORDS = True
     TRANSCRIPTION = True

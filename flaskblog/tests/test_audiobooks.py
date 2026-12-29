@@ -363,6 +363,9 @@ class AzureScriptTests(unittest.TestCase):
         self.assertEqual('uk-martin-eden-azure-01.mp3', module.file_name('uk', 'martin-eden', 1))
         settings = module.config()
         self.assertEqual(set(settings['order']), set(settings['voices']))
+        self.assertEqual('uk-martin-eden-azure2-01.mp3', module.file_name('uk', 'martin-eden', 1, 'azure2'))
+        for part in module.VOICES.values():  # each voice reads every language
+            self.assertEqual(set(settings['order']), set(settings[part]))
         # A work to its end before the next one: a voice is offered for whole works.
         order = [(lang, slug, number) for lang, slug, number, _title, _pieces in module.queue(settings)]
         # The shortest work of a language first.

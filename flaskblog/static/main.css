@@ -581,7 +581,8 @@ a.article-title:hover {
 }
 
 /* The round button of a word, stretched for its label. */
-.btn-speak.btn-speak-text {
+.btn-speak.btn-speak-text,
+.btn-record.btn-speak-text {
   gap: .35rem;
   width: auto;
   height: auto;
@@ -595,6 +596,53 @@ a.article-title:hover {
 
 .grammar-unit .lesson-listen details p {
   margin-bottom: .35rem;
+}
+
+.lesson-video {
+  margin-bottom: .6rem;
+  max-width: 44rem;
+}
+
+.lesson-video-open {
+  display: flex;
+  align-items: center;
+  padding: .6rem .8rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .6rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.lesson-video-open:hover {
+  background: var(--surface-muted);
+}
+
+.lesson-video-play {
+  margin-right: .8rem;
+  color: var(--accent-text);
+}
+
+.lesson-video-title {
+  display: block;
+  font-weight: 600;
+}
+
+/* 16:9 without aspect-ratio, which older browsers lack. */
+.lesson-video-frame {
+  position: relative;
+  height: 0;
+  margin-bottom: .4rem;
+  padding-bottom: 56.25%;
+}
+
+.lesson-video-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .lesson-picture {
@@ -879,7 +927,8 @@ a.article-title:hover {
 }
 
 /* ---------- Listen buttons ---------- */
-.btn-speak {
+.btn-speak,
+.btn-record {
   border: 1px solid var(--border-soft);
   background: var(--surface);
   color: var(--brand-strong);
@@ -895,11 +944,42 @@ a.article-title:hover {
   flex-shrink: 0;
 }
 
+.btn-speak[hidden] {
+  display: none;
+}
+
 .btn-speak:hover,
-.btn-speak.speaking {
+.btn-speak.speaking,
+.btn-record:hover {
   border-color: var(--brand);
   background: var(--brand);
   color: var(--brand-contrast);
+}
+
+/* Record yourself and compare (record-compare.js). */
+.btn-record.recording {
+  border-color: #dc3545;
+  background: #dc3545;
+  color: #fff;
+}
+
+.record-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+
+.record-result:empty,
+.no-record .btn-record,
+.no-record .record-hint {
+  display: none;
+}
+
+.record-result audio {
+  max-width: 100%;
+  height: 2.2rem;
 }
 
 .btn-speak-sm {
@@ -1232,6 +1312,16 @@ a.article-title:hover {
   border-radius: 999px;
   padding: .4rem 1rem;
   font-size: 1rem;
+}
+
+/* Tongue twisters: a link to one stops below the pinned header. */
+.twister {
+  scroll-margin-top: 5rem;
+}
+
+.twister-text {
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .trainer-cta {
@@ -1999,6 +2089,11 @@ button.course-chip:hover {
   display: inline-block;
   flex-shrink: 0;
   vertical-align: middle;
+}
+
+.suggest-box > summary {
+  color: var(--muted-text);
+  cursor: pointer;
 }
 
 .lc-field {
@@ -3868,6 +3963,7 @@ a.translator-gloss:hover {
 .lesson-pdf[aria-expanded="true"] {
   background: var(--menu-hover);
   color: var(--accent-text);
+}
 
 /* Messages and reminders: cards in the bottom right corner (popups.js), under
    the reader's word panel (1040) and the dialogs. */
@@ -3950,4 +4046,507 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
 
 @media print {
   .popups { display: none; }
+}
+
+/* The book menu: a small card, the whole book first, the levels as chips. */
+.pdf-menu {
+  width: 264px;
+  padding: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(15, 30, 50, .14), 0 2px 6px rgba(15, 30, 50, .06);
+}
+
+.pdf-menu-title {
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.pdf-menu-note {
+  margin: 2px 0 12px;
+  color: var(--muted-text);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+.pdf-menu-whole {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: inherit;
+  text-decoration: none;
+}
+
+.pdf-menu-whole svg {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.pdf-menu-whole:hover,
+.pdf-menu-whole:focus-visible,
+.pdf-menu-level:hover,
+.pdf-menu-level:focus-visible {
+  background: var(--menu-hover);
+  color: inherit;
+}
+
+.pdf-menu-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.pdf-menu-count {
+  color: var(--muted-text);
+  font-size: .78rem;
+  white-space: nowrap;
+}
+
+.pdf-menu-label {
+  margin: 14px 0 8px;
+  color: var(--muted-text);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.pdf-menu-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+}
+
+.pdf-menu-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: inherit;
+  font-weight: 600;
+  font-size: .85rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.pdf-menu-level small {
+  color: var(--muted-text);
+  font-size: .65rem;
+  font-weight: 500;
+}
+
+/* Letters to trace in a writing lesson (partials/lesson_sheet.html); the two
+   models of handwriting are made by scripts/handwriting_fonts.py. */
+@font-face {
+  font-family: "Propys Joined";
+  src: url("vendor/propys/PropysJoined.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Propys Plain";
+  src: url("vendor/propys/PropysPlain.ttf") format("truetype");
+  font-display: swap;
+}
+
+.hand-joined { --hand: "Propys Joined"; }
+.hand-plain { --hand: "Propys Plain"; }
+
+.sheet-hands { display: flex; align-items: center; margin: 0 0 .9rem; }
+.sheet-hands > span { margin-right: .75rem; }
+
+.sheet-hands-choice {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(127, 140, 155, .18);
+}
+
+.sheet-hands-choice a {
+  padding: .3rem .9rem;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sheet-hands-choice a[aria-current] {
+  background: #2f7fe0;
+  color: #fff;
+}
+
+.sheet-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-download .btn { margin: .35rem 0; }
+
+.lesson-sheet {
+  --sheet-paper: #ffffff;
+  --sheet-edge: #7d8b9a;
+  --sheet-line: #c3d3e6;
+  --sheet-dash: #9aa9b8;
+}
+
+[data-bs-theme="dark"] .lesson-sheet {
+  --sheet-paper: #17212b;
+  --sheet-edge: #8fa3b8;
+  --sheet-line: #33465a;
+  --sheet-dash: #6f8399;
+}
+
+.sheet-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: 14px;
+}
+
+.sheet-letters-wide { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+@media (max-width: 575.98px) {
+  .sheet-letters-wide { grid-template-columns: 1fr 1fr; }
+}
+
+.sheet-letter { margin: 0; text-align: center; }
+
+.sheet-letter svg {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--sheet-paper);
+}
+
+.sheet-letter figcaption { padding-top: .3rem; font-size: .95rem; }
+.sheet-line { stroke: var(--sheet-line); stroke-width: 1.2; }
+.sheet-line-middle { stroke-dasharray: 4 5; }
+
+.sheet-edge,
+.sheet-road,
+.sheet-dash { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sheet-edge { stroke: var(--sheet-edge); stroke-width: 17; }
+.sheet-road { stroke: var(--sheet-paper); stroke-width: 14.4; }
+.sheet-dash { stroke: var(--sheet-dash); stroke-width: 1.5; stroke-dasharray: 4 4.4; }
+.sheet-mark { fill: #2f7fe0; }
+.sheet-number { fill: #fff; font: 700 7.6px Inter, sans-serif; text-anchor: middle; }
+
+.sheet-hand {
+  font-family: var(--hand), cursive;
+  stroke-linejoin: round;
+}
+
+.sheet-hand-edge { fill: none; stroke: var(--sheet-edge); }
+.sheet-hand-road { fill: none; stroke: var(--sheet-paper); }
+.sheet-hand-pale { fill: var(--sheet-dash); }
+
+.sheet-phrase {
+  margin: 0;
+  padding: .3rem 0 .3rem .6em;
+  border-bottom: 1px solid var(--sheet-line);
+  font: 2rem/1.7 var(--hand), cursive;
+}
+
+/* ---------- The assistant (/assistant) ---------- */
+.assistant-bar,
+.assistant-starters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.assistant-bar .form-select { width: auto; max-width: 100%; }
+.assistant-starters .btn { text-align: start; }
+
+.assistant-message {
+  width: fit-content;
+  max-width: 90%;
+  margin-bottom: .75rem;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+}
+
+.assistant-mine { margin-left: auto; background: var(--menu-hover); }
+.assistant-name { color: var(--muted-text); font-size: .8rem; }
+.assistant-plain { white-space: pre-wrap; }
+.assistant-message p,
+.assistant-message ul,
+.assistant-message ol { margin-bottom: .5rem; }
+.assistant-message div > :last-child { margin-bottom: 0; }
+
+/* The same chat over any page: a button in the corner and a panel. */
+.assistant-open {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1025;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(15, 30, 50, .25);
+}
+
+.assistant-open[hidden],
+.assistant-panel[hidden] { display: none; }
+.assistant-open span { margin-left: .5rem; }
+.assistant-open ~ .popups { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+.assistant-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1028;
+  display: flex;
+  flex-direction: column;
+  width: 25rem;
+  max-width: calc(100vw - 2rem);
+  height: 38rem;
+  max-height: calc(100vh - 6rem);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(15, 30, 50, .3);
+  overflow: hidden;
+}
+
+.assistant-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.assistant-panel-body {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: .75rem 1rem;
+}
+
+.lc-page ~ .assistant-panel .content-section {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.assistant-panel .assistant-chat { display: flex; flex-direction: column; }
+.assistant-panel .assistant-bar { margin-bottom: .6rem; }
+.assistant-panel .assistant-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-bottom: .6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 575.98px) {
+  .assistant-open span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .assistant-open { padding: .75rem; }
+
+  .assistant-panel {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: 80vh;
+    height: 80dvh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media print {
+  .assistant-open,
+  .assistant-panel { display: none; }
+}
+
+/* ---------- Teachers (/teachers) ---------- */
+.teacher-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: .75rem;
+  align-items: end;
+}
+
+.teacher-filter .form-label { margin-bottom: .2rem; }
+
+.teacher-card {
+  display: flex;
+  align-items: flex-start;
+}
+
+.teacher-card .lc-avatar { margin-right: 1rem; }
+
+.teacher-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.teacher-card-side {
+  flex: 0 0 auto;
+  margin-left: 1rem;
+  text-align: right;
+}
+
+.lc-main .teacher-name {
+  margin: 0 0 .25rem;
+  font-size: 1.25rem;
+}
+
+.teacher-price strong { font-size: 1.35rem; }
+
+.teacher-kind {
+  font-size: .72rem;
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--surface-muted);
+  color: var(--muted-text);
+}
+
+.teacher-kind-professional {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.teacher-facts {
+  margin: .4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .92rem;
+}
+
+/* What people wrote, with their own line breaks. */
+.teacher-prose {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.teacher-legend { font-size: 1rem; }
+
+.teacher-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.teacher-state-new { background: var(--surface-muted); color: var(--muted-text); }
+.teacher-state-accepted { background: #1b7f48; color: #fff; }
+.teacher-state-declined { background: #6c757d; color: #fff; }
+
+@media (max-width: 575.98px) {
+  .teacher-card { flex-wrap: wrap; }
+  .teacher-card .lc-avatar { --size: 56px !important; }
+  .teacher-card-main { flex-basis: calc(100% - 80px); flex-grow: 0; }
+  .teacher-card-side { width: 100%; margin: .75rem 0 0; text-align: left; }
+}
+
+/* ---------- News (/updates): a feed of messages, a date above each day ---------- */
+
+.news {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.news-head {
+  margin-bottom: 1rem;
+}
+
+.news-views a {
+  display: inline-block;
+  margin: 0 .75rem .25rem 0;
+  padding: .25rem 0;
+  color: var(--muted-text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.news-views a.active {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-text);
+}
+
+.lc-main .news .news-date {
+  position: sticky;
+  top: calc(var(--header-height, 56px) + .5rem);
+  z-index: 1;
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 1.25rem auto .75rem;
+  padding: .15rem .75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted-text);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+.news-item {
+  margin-bottom: .5rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.news-item p {
+  margin: 0;
+}
+
+.news-item-minor {
+  padding: .4rem 1rem;
+  font-size: .875rem;
+}
+
+.news-title {
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.news-open {
+  display: inline-block;
+  margin-top: .35rem;
+}
+
+.news-pages {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.news-pages span {
+  margin: 0 .75rem;
+  color: var(--muted-text);
 }

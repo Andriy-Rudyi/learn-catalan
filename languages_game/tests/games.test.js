@@ -84,7 +84,7 @@ test('games are called by their name in every language', () => {
   assert.equal(gameTitle('uk', 'de', 'gender'), 'Der, die чи das?');
   assert.equal(gameTitle('es', 'ca', 'gender'), '¿El o la?');
   for (const language of Object.keys(STRINGS)) assert.ok(gameTitle(language, 'en', 'verbs') && gameTitle(language, 'uk', 'order'));
-  assert.deepEqual(['ru', 'ca-ES', 'de', undefined].map(pageLanguage), ['uk', 'ca', 'en', 'en']);
+  assert.deepEqual(['ru', 'ca-ES', 'de-AT', 'pl', undefined].map(pageLanguage), ['uk', 'ca', 'de', 'en', 'en']);
 });
 
 test('a duel goes to a friend in a link', () => {
@@ -223,5 +223,5 @@ test('the bot has its texts within Telegram’s limits', () => {
   assert.match(textsFor('ca').about, /castellà/);
   assert.equal(textsFor('pt-br'), TEXTS['']);
   assert.equal(textsFor(undefined), TEXTS['']);
-  assert.deepEqual(CODES, ['', 'uk', 'es', 'fr', 'ca', 'ru']);
+  assert.deepEqual(CODES, ['', 'uk', 'es', 'fr', 'ca', 'de', 'ru']);
 });

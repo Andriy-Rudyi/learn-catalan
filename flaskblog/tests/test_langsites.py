@@ -188,9 +188,9 @@ class SectionTests(AppTestCase):
         from flaskblog.langsites import content
         count = 0
         for site in sites.SECTIONS:
-            for part in ('grammar', 'vocabulary', 'phonetics', 'course'):
+            for part in ('grammar', 'vocabulary', 'phonetics', 'writing', 'course'):
                 for lesson in content_of(site.code).get(part, ()):
-                    for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'uk')
+                    for item in [lesson] + [lesson[code] for code in ('ca', 'es', 'en', 'fr', 'de', 'uk')
                                             if isinstance(lesson.get(code), dict)]:
                         name = (site.code, part, item.get('title'))
                         self.check_parts(item, name)
@@ -198,6 +198,102 @@ class SectionTests(AppTestCase):
                             count += 1
                             self.check_picture(item['picture'], content, name)
         self.assertGreater(count, 50)
+
+    def test_ukrainian_alphabet(self):
+        """The whole alphabet, in its order, in every language of the site;
+        each letter also in a word with a voice."""
+        alphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
+        lesson = content_of('uk')['phonetics'][0]
+        versions = {'en': lesson}
+        versions.update({code: lesson[code] for code in ('es', 'ca', 'fr', 'de', 'uk')})
+        for code, item in versions.items():
+            rows = item['table']['rows']
+            self.assertEqual(alphabet, ''.join(row[0].split()[1] for row in rows), code)
+            self.assertEqual([row[:3] for row in lesson['table']['rows']], [row[:3] for row in rows], code)
+            if code != 'uk':
+                spoken = [[pair[0] for pair in part.get('examples', ())] for part in item['more']]
+                self.assertEqual([[pair[0] for pair in part.get('examples', ())] for part in lesson['more']], spoken, code)
+                self.assertFalse(set(alphabet) - set(''.join(sum(spoken, [])).lower()), code)
+        for lang, title in (('en', 'The Ukrainian alphabet'), ('es', 'El alfabeto ucraniano'), ('fr', 'L’alphabet ukrainien'),
+                            ('ca', 'L’alfabet ucraïnès'), ('de', 'Das ukrainische Alphabet'), ('uk', 'Українська абетка')):
+            page = self.client.get('/ukrainian/phonetics/1?lang=' + lang).get_data(as_text=True)
+            self.assertIn(title, html.unescape(page), lang)
+            self.assertIn("м&#39;який знак", page, lang)
+            self.assertIn(title, html.unescape(self.client.get('/ukrainian/phonetics?lang=' + lang).get_data(as_text=True)), lang)
+
+    def test_writing_lessons(self):
+        """Every letter of the alphabet once printed and once handwritten,
+        with a word that has it; the strokes of all of them; the page in
+        every language; a part only the sections that have it show."""
+        from flaskblog.langsites import strokes
+        alphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
+        lessons = content_of('uk')['writing']
+        for style in ('print', 'hand'):
+            rows = [row for lesson in lessons if lesson['sheet']['style'] == style for row in lesson['sheet'].get('letters', ())]
+            self.assertEqual(sorted(alphabet), sorted(small for _capital, small, _word in rows), style)
+            for capital, small, word in rows:
+                # No word begins with ь: by hand only the small one is written.
+                self.assertEqual('' if (style, small) == ('hand', 'ь') else small, capital.lower())
+                self.assertIn(small, word.lower(), word)
+        for char in alphabet + alphabet.upper():
+            width, lines = strokes.letter(char)
+            self.assertGreater(width, 5, char)
+            spots = [mark[:2] for mark in strokes.marks(lines)]
+            for index, one in enumerate(spots):  # no number covers another
+                for other in spots[index + 1:]:
+                    self.assertGreater(abs(one[0] - other[0]) + abs(one[1] - other[1]), 12, char)
+        for lesson in lessons:
+            sheet = lesson['sheet']
+            words = sheet.get('lines') or [row[2] for row in sheet['letters']]
+            for item in [lesson] + [lesson[code] for code in ('es', 'ca', 'fr', 'de', 'uk')]:
+                self.assertEqual(words, [pair[0] for pair in item['examples']], item['title'])
+        for lang, name in (('en', 'Writing'), ('es', 'Escritura'), ('fr', 'Écriture'), ('ca', 'Escriptura'), ('de', 'Schreiben'), ('uk', 'Письмо')):
+            self.assertIn(name, self.client.get('/ukrainian/?lang=' + lang).get_data(as_text=True), lang)
+            page = self.client.get('/ukrainian/writing/1?lang=' + lang).get_data(as_text=True)
+            self.assertEqual(7, page.count('class="sheet-letter"'), lang)
+            self.assertIn('/ukrainian/writing/1/pdf', page)
+        self.assertIn('Мене звати Олена.', self.client.get('/ukrainian/writing/10').get_data(as_text=True))
+        self.assertEqual(404, self.client.get('/english/writing').status_code)
+        self.assertNotIn('/english/writing', self.client.get('/english/').get_data(as_text=True))
+
+    def test_models_of_handwriting(self):
+        """Two of them, each with every sign the lessons write and every pair
+        inside its card; the one chosen stays for the next lessons and
+        for the PDF."""
+        from reportlab.pdfbase.ttfonts import TTFontFile
+        from flaskblog.langsites import hands
+        sheets = [lesson['sheet'] for lesson in content_of('uk')['writing'] if lesson['sheet']['style'] == 'hand']
+        pairs = [row for sheet in sheets for row in sheet.get('letters', ())]
+        text = ''.join(''.join(row) for row in pairs) + ''.join(line for sheet in sheets for line in sheet.get('lines', ()))
+        for hand, path in hands.FILES.items():
+            signs = TTFontFile(path).charToGlyph
+            self.assertEqual([], [char for char in text if char != '\u0301' and ord(char) not in signs], hand)
+            for capital, small, _word in pairs:
+                _placed, width = hands.place(hand, [char for char in (capital, small) if char])
+                self.assertLess(width + hands.OUTLINE[hand], hands.PAPER[hand], capital)
+        for char in 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя':  # its last line reaches the next letter
+            _left, right, advance = hands._MEASURES['joined']['letters'][char]
+            self.assertGreater(right, advance + 40, char)
+        page = self.client.get('/ukrainian/writing/6').get_data(as_text=True)
+        self.assertIn('hand-joined', page)
+        self.assertIn('/ukrainian/writing/6/pdf?hand=joined', page)
+        self.assertIn('hand-plain', self.client.get('/ukrainian/writing/6?hand=plain').get_data(as_text=True))
+        self.assertIn('/ukrainian/writing/7/pdf?hand=plain', self.client.get('/ukrainian/writing/7').get_data(as_text=True))
+        self.assertIn('/ukrainian/writing/pdf?hand=plain', self.client.get('/ukrainian/writing').get_data(as_text=True))
+        self.assertNotIn('sheet-hands', self.client.get('/ukrainian/writing/1').get_data(as_text=True))
+        self.assertEqual(200, self.client.get('/ukrainian/writing/6?hand=other').status_code)
+
+    def test_alphabet_opens_the_menu(self):
+        """A beginner need not know that it is a lesson of the phonetics."""
+        for lang, name in (('uk', 'Абетка'), ('en', 'Alphabet'), ('es', 'Alfabeto'), ('ca', 'Alfabet')):
+            page = self.client.get('/ukrainian/?lang=' + lang).get_data(as_text=True)
+            self.assertRegex(page, r'(?s)href="/ukrainian/phonetics/1">(?:(?!</a>).)*<span>' + name + '</span>', lang)
+        page = self.client.get('/ukrainian/phonetics/1').get_data(as_text=True)
+        self.assertRegex(page, r'lc-menu-link active"\s+href="/ukrainian/phonetics/1"')
+        self.assertNotRegex(page, r'lc-menu-link active"\s+href="/ukrainian/phonetics"')
+        self.assertRegex(self.client.get('/ukrainian/phonetics/2').get_data(as_text=True),
+                         r'lc-menu-link active"\s+href="/ukrainian/phonetics"')
+        self.assertNotIn('<span>Alphabet</span>', self.client.get('/german/?lang=en').get_data(as_text=True))
 
     def test_english_lessons_in_detail(self):
         """The English grammar, phonetics and vocabulary are explained in
@@ -517,7 +613,7 @@ class SectionTests(AppTestCase):
             for item in content_of('fr')[part]:
                 name = item['ca']['title']
                 self.assertTrue(item.get('title'), name)
-                self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+                self.assertEqual(set(item['ca']), set(item) - {'level', 'sound', 'ca', 'es'}, name)
                 self.assertEqual(len(item['ca'].get('paragraphs', ())), len(item.get('paragraphs', ())), name)
                 texts = [item.get('summary', '') + ' '.join(item['paragraphs'])] if item.get('paragraphs') else []
                 texts += [pair[1] for pair in item.get('examples', ())]
@@ -725,7 +821,7 @@ class SectionTests(AppTestCase):
 
         def compare(ours, theirs, name):
             if isinstance(ours, dict):
-                keys = set(ours) - {'level', 'en', 'lang_columns'}
+                keys = set(ours) - {'level', 'sound', 'en', 'lang_columns'}
                 self.assertEqual(keys, set(theirs) - {'lang_columns'}, name)
                 for key in keys:
                     compare(ours[key], theirs[key], name)
@@ -833,6 +929,52 @@ class SectionTests(AppTestCase):
     def test_catalan_pages_still_work(self):
         self.assertEqual(200, self.client.get('/grammar').status_code)
         self.assertEqual(200, self.client.get('/dictionary').status_code)
+
+
+class LessonVideoTests(AppTestCase):
+    """The YouTube videos of the lessons (data/<code>/videos.json)."""
+
+    def test_file(self):
+        from flaskblog.langsites import content
+        found = content.videos('en')
+        self.assertEqual({'grammar', 'vocabulary', 'phonetics', 'course'}, set(found))
+        for part, lessons in found.items():
+            titles = [item['title'] for item in content_of('en')[part]]
+            for title, clips in lessons.items():
+                self.assertEqual(1, titles.count(title), title)
+                self.assertTrue(1 <= len(clips) <= 3, title)
+                self.assertEqual(len(clips), len({clip['id'] for clip in clips}), title)
+                for clip in clips:
+                    self.assertRegex(clip['id'], r'^[\w-]{11}$')
+                    self.assertTrue(clip['title'] and clip['channel'], title)
+                    self.assertNotRegex(clip['title'] + clip['channel'], '[а-яіїєґА-ЯІЇЄҐ]')
+
+    def test_shown_in_the_lesson_without_loading_youtube(self):
+        from flaskblog.langsites import content
+        for lang, heading in (('uk', 'Відео до теми'), ('en', 'Videos on the topic'), ('de', 'Videos zum Thema')):
+            for part, lessons in content.videos('en').items():
+                title = next(iter(lessons))
+                number = [item['title'] for item in content_of('en')[part]].index(title) + 1
+                body = self.client.get('/english/{}/{}?lang={}'.format(part, number, lang)).get_data(as_text=True)
+                self.assertIn(heading, body)
+                for clip in lessons[title]:
+                    self.assertIn('data-video="{}"'.format(clip['id']), body)
+                    self.assertIn('https://www.youtube.com/watch?v=' + clip['id'], body)
+                    self.assertIn(html.escape(clip['title'], quote=False).split('&')[0].split("'")[0].split('"')[0], body)
+                self.assertIn('lesson-video.js', body)
+                self.assertNotIn('<iframe', body)
+                self.assertNotIn('ytimg.com', body)
+
+    def test_a_lesson_without_videos_has_no_block(self):
+        from flaskblog.langsites import content
+        lessons = content.videos('en')['grammar']
+        number = next(n for n, item in enumerate(content_of('en')['grammar'], 1) if item['title'] not in lessons)
+        for address in ('/english/grammar/{}'.format(number), '/german/grammar/1'):
+            response = self.client.get(address)
+            self.assertEqual(200, response.status_code)
+            body = response.get_data(as_text=True)
+            self.assertNotIn('Відео до теми', body)
+            self.assertNotIn('lesson-video.js', body)
 
 
 class SectionDictionaryListTests(AppTestCase):

@@ -2,11 +2,11 @@ from datetime import datetime
 from itsdangerous.url_safe import URLSafeTimedSerializer as Serializer
 from flask import current_app
 from flaskblog import db, login_manager
+from flaskblog.admin.panel import PanelView
 from flaskblog.i18n import content_language, get_locale, gettext
-from flaskblog.languages import CODES as LANGUAGE_CODES, fallback_chain
+from flaskblog.languages import CODES as LANGUAGE_CODES, SOURCE, fallback_chain
 from flaskblog.permissions import is_admin
 from flask_login import UserMixin
-from flask_admin.contrib.sqla import ModelView
 from flask_admin import AdminIndexView
 from slugify import slugify
 from sqlalchemy import event
@@ -76,7 +76,7 @@ class User(db.Model, UserMixin):
     def __str__(self):
         return f"{self.id}. {self.username}"
     
-class UserView(ModelView):
+class UserView(PanelView):
     def is_accessible(self):
         return is_admin()
     
@@ -107,7 +107,7 @@ class Post(db.Model):
         return f"User('{self.title}', '{self.date_posted}')"
 
 
-class PostView(ModelView):
+class PostView(PanelView):
     form_columns = ['title', 'content', 'user_id', 'video_links']
     column_list = ['title', 'author']
 
@@ -122,7 +122,7 @@ class Comment(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete="CASCADE"), nullable=False)
     post_id = db.Column(db.Integer, db.ForeignKey('post.id', ondelete="CASCADE"), nullable=False)
 
-class CommentView(ModelView):
+class CommentView(PanelView):
     form_columns = ['text', 'date_posted', 'user_id', 'post_id']
     column_list = ['id', 'text', 'date_posted', 'user_id', 'post_id']
 
@@ -136,7 +136,7 @@ class Update(db.Model):
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     content = db.Column(db.Text, nullable=False)
 
-class UpdateView(ModelView):
+class UpdateView(PanelView):
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -151,7 +151,7 @@ class Announcement(db.Model):
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     content = db.Column(db.Text, nullable=False)
 
-class AnnouncementView(ModelView):
+class AnnouncementView(PanelView):
     form_columns = ['title', 'content']
     column_list = ['title', 'date_posted']
 
@@ -619,6 +619,94 @@ class UserWord(db.Model):
         return f"UserWord('{self.display_term}', '{self.status}')"
 
 
+class TeacherProfile(db.Model):
+    """A teacher's page in the catalogue (/teachers, flaskblog/teachers).
+    Written by the teacher; everyone sees it once an editor approves it, and
+    again after a change of what an editor reads (``REVIEWED``).
+    ``teaches``, ``speaks`` and ``lesson_types`` are codes: ",ca,uk,"."""
+
+    __tablename__ = 'teacher_profile'
+
+    PENDING, APPROVED, REJECTED = 'pending', 'approved', 'rejected'
+    REVIEWED = ('name', 'kind', 'headline', 'about', 'experience', 'availability', 'video_id')
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False,
+                        unique=True)
+    name = db.Column(db.String(60), nullable=False)
+    # 'professional' (a teacher by training) or 'tutor' (a fluent speaker).
+    kind = db.Column(db.String(15), nullable=False)
+    headline = db.Column(db.String(120), nullable=False)
+    about = db.Column(db.Text, nullable=False)
+    experience = db.Column(db.Text, nullable=True)
+    availability = db.Column(db.String(200), nullable=True)
+    teaches = db.Column(db.String(60), nullable=False)
+    speaks = db.Column(db.String(60), nullable=False)
+    lesson_types = db.Column(db.String(120), nullable=False, default='')
+    # Whole euros for 60 minutes; the trial lesson's price, 0 when it is
+    # free, None when there is none.
+    price = db.Column(db.Integer, nullable=False)
+    trial_price = db.Column(db.Integer, nullable=True)
+    video_id = db.Column(db.String(11), nullable=True)
+    accepting = db.Column(db.Boolean, nullable=False, default=True)
+    status = db.Column(db.String(10), nullable=False, default=PENDING, index=True)
+    # Why an editor refused it, for the teacher.
+    review_note = db.Column(db.String(500), nullable=True)
+    # The language of the letters to the teacher.
+    locale = db.Column(db.String(5), nullable=False, default='uk')
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    user = db.relationship('User', backref=db.backref(
+        'teacher_profile', uselist=False, cascade='all, delete-orphan'))
+    requests = db.relationship('LessonRequest', back_populates='teacher',
+                               cascade='all, delete-orphan')
+
+    @staticmethod
+    def pack(codes):
+        return ',{},'.format(','.join(codes)) if codes else ''
+
+    @staticmethod
+    def unpack(value):
+        return [code for code in (value or '').split(',') if code]
+
+    @property
+    def approved(self):
+        return self.status == self.APPROVED
+
+    def __str__(self):
+        return self.name
+
+
+class LessonRequest(db.Model):
+    """A learner's request for a lesson with a teacher, and the answer. Only
+    the two of them see it."""
+
+    __tablename__ = 'lesson_request'
+
+    NEW, ACCEPTED, DECLINED = 'new', 'accepted', 'declined'
+
+    id = db.Column(db.Integer, primary_key=True)
+    teacher_id = db.Column(db.Integer, db.ForeignKey('teacher_profile.id', ondelete='CASCADE'),
+                           nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'),
+                           nullable=False, index=True)
+    lang = db.Column(db.String(5), nullable=False)
+    trial = db.Column(db.Boolean, nullable=False, default=False)
+    message = db.Column(db.Text, nullable=False)
+    contact = db.Column(db.String(120), nullable=False)
+    status = db.Column(db.String(10), nullable=False, default=NEW)
+    reply = db.Column(db.Text, nullable=True)
+    # The language of the letter to the learner.
+    locale = db.Column(db.String(5), nullable=False, default='uk')
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    date_answered = db.Column(db.DateTime, nullable=True)
+
+    teacher = db.relationship('TeacherProfile', back_populates='requests')
+    student = db.relationship('User', backref=db.backref(
+        'lesson_requests', cascade='all, delete-orphan'))
+
+
 class UserNote(db.Model):
     """A note in someone's own notebook ("My notes"): Catalan, or the
     language of a section (``lang``: "en", "es"...). ``body_html``: the note
@@ -641,15 +729,25 @@ class UserNote(db.Model):
     # vocabulary found in it: JSON [{"word", "lang", "translation", ...}].
     source = db.Column(db.String(10), nullable=True)
     words_json = db.Column(db.Text, nullable=True)
+    # What the model that read the photo takes for mistakes, until the person
+    # accepts or dismisses it: JSON [{"written", "suggested", "why"}];
+    # "corrected": the model seems to have put it right itself, and
+    # "suggested" is what the page may say.
+    mistakes_json = db.Column(db.Text, nullable=True)
 
-    def words(self):
-        if not self.words_json:
-            return []
+    @staticmethod
+    def _list(value):
         try:
-            found = json.loads(self.words_json)
+            found = json.loads(value or '[]')
         except ValueError:
             return []
         return found if isinstance(found, list) else []
+
+    def words(self):
+        return self._list(self.words_json)
+
+    def mistakes(self):
+        return self._list(self.mistakes_json)
 
     def __repr__(self):
         return f"UserNote('{self.title}', '{self.lang}')"
@@ -713,7 +811,36 @@ class WordSuggestion(db.Model):
         return f"WordSuggestion('{self.lang}', '{self.term}', {self.count})"
 
 
-class WordSuggestionView(ModelView):
+class SiteSuggestion(db.Model):
+    """A book, a video, a lesson or anything else someone proposes for the
+    site (flaskblog/suggestions). Seen by its author and the editors only,
+    and deleted with the author's account."""
+
+    OPEN, ACCEPTED, REJECTED = 'open', 'accepted', 'rejected'
+    TITLE_LENGTH = 500
+    PAGE_LENGTH = 300
+    LINK_LENGTH = 500
+    DETAILS_LENGTH = 2000
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False,
+                        index=True)
+    kind = db.Column(db.String(10), nullable=False)  # suggestions.forms.KINDS
+    lang = db.Column(db.String(5), nullable=True)  # None: the whole site
+    title = db.Column(db.String(TITLE_LENGTH), nullable=False)
+    link = db.Column(db.String(LINK_LENGTH), nullable=True)
+    # The address on the site they wrote it from (partials/suggest_box.html).
+    page = db.Column(db.String(PAGE_LENGTH), nullable=True)
+    details = db.Column(db.Text, nullable=True)
+    status = db.Column(db.String(10), nullable=False, default=OPEN, index=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    user = db.relationship('User')
+
+    def __repr__(self):
+        return f"SiteSuggestion('{self.kind}', '{self.title}', '{self.status}')"
+
+
+class WordSuggestionView(PanelView):
     column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
     column_filters = ['lang']
     column_searchable_list = ['term', 'translation']
@@ -724,7 +851,7 @@ class WordSuggestionView(ModelView):
         return is_admin()
 
 
-class WordView(ModelView):
+class WordView(PanelView):
     form_columns = [
         'term', 'part_of_speech', 'gender', 'pronunciation',
         'topic', 'level', 'example_ca', 'variety', 'variety_source',
@@ -742,7 +869,7 @@ class WordView(ModelView):
             model.slug = slugify(model.term)
 
 
-class WordTranslationView(ModelView):
+class WordTranslationView(PanelView):
     """Translations of dictionary words, one row per language: add French,
     Polish... here (or in bulk with a CSV file)."""
 
@@ -782,20 +909,20 @@ class WordTranslationView(ModelView):
             db.session.commit()
 
 
-class TranslatorView(ModelView):
+class TranslatorView(PanelView):
     """Who may translate and review which language on /translate
     ('*' for every language)."""
 
     column_list = ['user', 'lang']
     form_columns = ['user', 'lang']
     form_ajax_refs = {'user': {'fields': ['username'], 'page_size': 20}}
-    form_choices = {'lang': [('*', '*')] + [(code, code) for code in LANGUAGE_CODES]}
+    form_choices = {'lang': [('*', '*')] + [(code, code) for code in LANGUAGE_CODES + (SOURCE,)]}
 
     def is_accessible(self):
         return is_admin()
 
 
-class UserWordView(ModelView):
+class UserWordView(PanelView):
     column_list = ['id', 'user_id', 'word_id', 'term', 'translation', 'status']
     column_filters = ['status']
 
@@ -907,7 +1034,7 @@ class GrammarUnit(db.Model):
         return f"{self.number}. {self.title}"
 
 
-class GrammarUnitView(ModelView):
+class GrammarUnitView(PanelView):
     form_columns = [
         'number', 'title', 'section', 'level', 'summary', 'explanation',
         'examples', 'exercises', 'translations',

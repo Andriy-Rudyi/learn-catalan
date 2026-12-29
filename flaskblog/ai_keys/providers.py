@@ -1,7 +1,7 @@
 """Calling an AI model with someone's own API key.
 
-Photos of notes (notes/scan.py) and passages selected while reading
-(reader/ai.py) are sent to a model only with a key the person has added, for
+Photos of notes (notes/scan.py), passages selected while reading
+(reader/ai.py) and questions to the assistant (assistant/chat.py) are sent to a model only with a key the person has added, for
 one of PROVIDERS: the site has none of its own for them. Only the
 providers listed here, at their own addresses: a user cannot point
 the server at an address of their choosing.
@@ -235,6 +235,35 @@ def ask_json(provider, api_key, model, prompt, image, schema, timeout, max_token
     if not isinstance(found, dict):
         raise ProviderError('busy', 'not a JSON object')
     return found
+
+
+def _chat_request(provider, api_key, model, system, messages, max_tokens):
+    """(url, headers, body) of the next turn of a conversation. No
+    temperature: some models refuse any but their own."""
+    kind = PROVIDERS[provider]['kind']
+    url, headers, body = _request(provider, api_key, model, '', max_tokens=max_tokens)
+    if kind == GEMINI:
+        body = {'systemInstruction': {'parts': [{'text': system}]},
+                'contents': [{'role': 'model' if item['role'] == 'assistant' else 'user',
+                              'parts': [{'text': item['text']}]} for item in messages],
+                'generationConfig': {'maxOutputTokens': max_tokens}}
+        return url, headers, body
+    turns = [{'role': item['role'], 'content': item['text']} for item in messages]
+    if kind == ANTHROPIC:
+        return url, headers, {'model': model, 'max_tokens': max_tokens, 'system': system, 'messages': turns}
+    return url, headers, {'model': model, 'messages': [{'role': 'system', 'content': system}] + turns}
+
+
+def ask_chat(provider, api_key, model, system, messages, timeout, max_tokens=8000):
+    """What a model answers to a conversation, [{'role': 'user' or
+    'assistant', 'text'}] ending with the person's turn. An answer cut at the
+    length limit ends with "…". Raises ProviderError."""
+    url, headers, body = _chat_request(provider, api_key, model, system, messages, max_tokens)
+    answer = _post(url, headers, body, timeout)
+    text = _text(provider, answer)
+    if not isinstance(text, str) or not text.strip():
+        raise ProviderError('busy', 'no text in the answer')
+    return text.strip() + (' …' if _cut(provider, answer) else '')
 
 
 def check(provider, api_key, model, timeout=20):

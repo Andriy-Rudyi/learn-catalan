@@ -1,0 +1,839 @@
+[
+ {
+  "date": "2024-07-21",
+  "path": "/",
+  "title": {
+   "uk": "Сайт відкрито",
+   "en": "The site is open",
+   "es": "El sitio está abierto",
+   "fr": "Le site est ouvert",
+   "ca": "El lloc és obert",
+   "de": "Die Website ist online"
+  },
+  "text": {
+   "uk": "Перша версія Learn Catalan: уроки каталонської українською.",
+   "en": "The first version of Learn Catalan: Catalan lessons in Ukrainian.",
+   "es": "La primera versión de Learn Catalan: lecciones de catalán en ucraniano.",
+   "fr": "La première version de Learn Catalan : des leçons de catalan en ukrainien.",
+   "ca": "La primera versió de Learn Catalan: lliçons de català en ucraïnès.",
+   "de": "Die erste Version von Learn Catalan: Katalanisch-Lektionen auf Ukrainisch."
+  }
+ },
+ {
+  "date": "2024-09-03",
+  "path": "/conjugator",
+  "title": {
+   "uk": "Дієвідміна",
+   "en": "Conjugator",
+   "es": "Conjugador",
+   "fr": "Conjugueur",
+   "ca": "Conjugador",
+   "de": "Konjugator"
+  },
+  "text": {
+   "uk": "Введіть каталонське дієслово й побачите всі його форми.",
+   "en": "Type a Catalan verb and see all its forms.",
+   "es": "Escriba un verbo catalán y verá todas sus formas.",
+   "fr": "Saisissez un verbe catalan et voyez toutes ses formes.",
+   "ca": "Escriviu un verb català i en veureu totes les formes.",
+   "de": "Geben Sie ein katalanisches Verb ein und sehen Sie alle seine Formen."
+  }
+ },
+ {
+  "date": "2026-10-11",
+  "path": "/dictionary",
+  "title": {
+   "uk": "Словник",
+   "en": "Dictionary",
+   "es": "Diccionario",
+   "fr": "Dictionnaire",
+   "ca": "Diccionari",
+   "de": "Wörterbuch"
+  },
+  "text": {
+   "uk": "Каталонські слова з перекладом, прикладами й пошуком. Потрібні слова можна зберегти у «Мій словник».",
+   "en": "Catalan words with translations, examples and search. Save the ones you need in My dictionary.",
+   "es": "Palabras catalanas con traducción, ejemplos y búsqueda. Guarde las que necesite en su diccionario.",
+   "fr": "Des mots catalans avec traduction, exemples et recherche. Enregistrez ceux qu’il vous faut dans votre dictionnaire.",
+   "ca": "Paraules catalanes amb traducció, exemples i cerca. Deseu les que necessiteu al vostre diccionari.",
+   "de": "Katalanische Wörter mit Übersetzung, Beispielen und Suche. Speichern Sie die wichtigen in Ihrem Wörterbuch."
+  }
+ },
+ {
+  "date": "2026-10-11",
+  "path": "/grammar",
+  "title": {
+   "uk": "Курс граматики",
+   "en": "Grammar course",
+   "es": "Curso de gramática",
+   "fr": "Cours de grammaire",
+   "ca": "Curs de gramàtica",
+   "de": "Grammatikkurs"
+  },
+  "text": {
+   "uk": "70 юнітів від A1 до C1: коротке пояснення, приклади і вправи з відповідями.",
+   "en": "70 units from A1 to C1: a short explanation, examples and exercises with answers.",
+   "es": "70 unidades de A1 a C1: una explicación breve, ejemplos y ejercicios con respuestas.",
+   "fr": "70 unités de A1 à C1 : une courte explication, des exemples et des exercices corrigés.",
+   "ca": "70 unitats d’A1 a C1: una explicació breu, exemples i exercicis amb respostes.",
+   "de": "70 Einheiten von A1 bis C1: kurze Erklärung, Beispiele und Übungen mit Lösungen."
+  }
+ },
+ {
+  "date": "2026-10-11",
+  "path": "/phonetics",
+  "title": {
+   "uk": "Фонетика",
+   "en": "Phonetics",
+   "es": "Fonética",
+   "fr": "Phonétique",
+   "ca": "Fonètica",
+   "de": "Phonetik"
+  },
+  "text": {
+   "uk": "Уроки вимови з прикладами, які можна послухати.",
+   "en": "Pronunciation lessons with examples you can listen to.",
+   "es": "Lecciones de pronunciación con ejemplos que se pueden escuchar.",
+   "fr": "Des leçons de prononciation avec des exemples à écouter.",
+   "ca": "Lliçons de pronúncia amb exemples que es poden escoltar.",
+   "de": "Ausspracheübungen mit Beispielen zum Anhören."
+  }
+ },
+ {
+  "date": "2026-10-11",
+  "title": {
+   "uk": "Англійський інтерфейс і темна тема",
+   "en": "English interface and dark theme",
+   "es": "Interfaz en inglés y tema oscuro",
+   "fr": "Interface en anglais et thème sombre",
+   "ca": "Interfície en anglès i tema fosc",
+   "de": "Englische Oberfläche und dunkles Design"
+  },
+  "text": {
+   "uk": "Сайтом можна користуватися англійською, а ввечері — в темній темі. Сторінки зручні й на телефоні.",
+   "en": "You can use the site in English, and in a dark theme in the evening. The pages also fit a phone.",
+   "es": "El sitio se puede usar en inglés y con un tema oscuro. Las páginas también se adaptan al móvil.",
+   "fr": "Le site existe en anglais et avec un thème sombre. Les pages s’adaptent aussi au téléphone.",
+   "ca": "El lloc es pot fer servir en anglès i amb un tema fosc. Les pàgines també s’adapten al mòbil.",
+   "de": "Die Website gibt es auf Englisch und in einem dunklen Design. Die Seiten passen auch aufs Handy."
+  }
+ },
+ {
+  "date": "2026-10-17",
+  "title": {
+   "uk": "Новий дизайн",
+   "en": "A new design",
+   "es": "Nuevo diseño",
+   "fr": "Nouveau design",
+   "ca": "Disseny nou",
+   "de": "Neues Design"
+  },
+  "text": {
+   "uk": "Меню завжди ліворуч, пошук слів угорі кожної сторінки.",
+   "en": "The menu is always on the left, and word search is at the top of every page.",
+   "es": "El menú está siempre a la izquierda y la búsqueda de palabras, arriba en cada página.",
+   "fr": "Le menu est toujours à gauche et la recherche de mots en haut de chaque page.",
+   "ca": "El menú és sempre a l’esquerra i la cerca de paraules, a dalt de cada pàgina.",
+   "de": "Das Menü ist immer links, die Wortsuche oben auf jeder Seite."
+  }
+ },
+ {
+  "date": "2026-10-17",
+  "feature": "faq",
+  "path": "/faq",
+  "title": {
+   "uk": "Часті запитання",
+   "en": "Frequently asked questions",
+   "es": "Preguntas frecuentes",
+   "fr": "Questions fréquentes",
+   "ca": "Preguntes freqüents",
+   "de": "Häufige Fragen"
+  },
+  "text": {
+   "uk": "Відповіді з пошуком та інструкція, як увімкнути звук на телефоні й комп’ютері.",
+   "en": "Answers with a search, and instructions for turning on audio on phones and computers.",
+   "es": "Respuestas con búsqueda e instrucciones para activar el sonido en el móvil y el ordenador.",
+   "fr": "Des réponses avec recherche et la marche à suivre pour activer le son sur téléphone et ordinateur.",
+   "ca": "Respostes amb cerca i instruccions per activar el so al mòbil i a l’ordinador.",
+   "de": "Antworten mit Suche und eine Anleitung, wie man den Ton auf Handy und Computer einschaltet."
+  }
+ },
+ {
+  "date": "2026-10-17",
+  "title": {
+   "uk": "Французький інтерфейс",
+   "en": "French interface",
+   "es": "Interfaz en francés",
+   "fr": "Interface en français",
+   "ca": "Interfície en francès",
+   "de": "Französische Oberfläche"
+  },
+  "text": {
+   "uk": "Сайт тепер і французькою.",
+   "en": "The site is now in French too.",
+   "es": "El sitio ahora también está en francés.",
+   "fr": "Le site est maintenant aussi en français.",
+   "ca": "El lloc ara també és en francès.",
+   "de": "Die Website gibt es jetzt auch auf Französisch."
+  }
+ },
+ {
+  "date": "2026-10-17",
+  "feature": "reader",
+  "path": "/text",
+  "title": {
+   "uk": "Сторінка «Текст»",
+   "en": "Text page",
+   "es": "Página «Texto»",
+   "fr": "Page « Texte »",
+   "ca": "Pàgina «Text»",
+   "de": "Seite „Text“"
+  },
+  "text": {
+   "uk": "Вставте каталонський текст і натисніть будь-яке слово: побачите його форму, переклад і синоніми.",
+   "en": "Paste a Catalan text and click any word to see its form, translation and synonyms.",
+   "es": "Pegue un texto en catalán y pulse cualquier palabra: verá su forma, traducción y sinónimos.",
+   "fr": "Collez un texte catalan et cliquez sur un mot : sa forme, sa traduction et ses synonymes s’affichent.",
+   "ca": "Enganxeu un text en català i premeu qualsevol paraula: en veureu la forma, la traducció i els sinònims.",
+   "de": "Fügen Sie einen katalanischen Text ein und klicken Sie auf ein Wort: Form, Übersetzung und Synonyme erscheinen."
+  }
+ },
+ {
+  "date": "2026-10-17",
+  "feature": "transcription",
+  "path": "/dictionary",
+  "title": {
+   "uk": "Транскрипція",
+   "en": "Transcription",
+   "es": "Transcripción",
+   "fr": "Transcription",
+   "ca": "Transcripció",
+   "de": "Lautschrift"
+  },
+  "text": {
+   "uk": "У словнику видно, як вимовляється слово.",
+   "en": "The dictionary shows how a word is pronounced.",
+   "es": "El diccionario muestra cómo se pronuncia cada palabra.",
+   "fr": "Le dictionnaire montre comment un mot se prononce.",
+   "ca": "El diccionari mostra com es pronuncia cada paraula.",
+   "de": "Das Wörterbuch zeigt, wie ein Wort ausgesprochen wird."
+  }
+ },
+ {
+  "date": "2026-10-18",
+  "feature": "reading",
+  "path": "/reading",
+  "title": {
+   "uk": "Читання: «Отелло»",
+   "en": "Reading: Othello",
+   "es": "Lectura: Otelo",
+   "fr": "Lecture : Othello",
+   "ca": "Lectura: Otel·lo",
+   "de": "Lesen: Othello"
+  },
+  "text": {
+   "uk": "Уся п’єса Шекспіра каталонською. Кожне слово можна натиснути й побачити переклад.",
+   "en": "Shakespeare’s whole play in Catalan. Click any word to see its translation.",
+   "es": "Toda la obra de Shakespeare en catalán. Pulse cualquier palabra para ver la traducción.",
+   "fr": "Toute la pièce de Shakespeare en catalan. Cliquez sur un mot pour voir sa traduction.",
+   "ca": "Tota l’obra de Shakespeare en català. Premeu qualsevol paraula per veure’n la traducció.",
+   "de": "Shakespeares ganzes Stück auf Katalanisch. Ein Klick auf ein Wort zeigt die Übersetzung."
+  }
+ },
+ {
+  "date": "2026-10-19",
+  "feature": "translator",
+  "path": "/translator",
+  "title": {
+   "uk": "Перекладач",
+   "en": "Translator",
+   "es": "Traductor",
+   "fr": "Traducteur",
+   "ca": "Traductor",
+   "de": "Übersetzer"
+  },
+  "text": {
+   "uk": "Власний перекладач сайту, який стає кращим із кожним вашим виправленням.",
+   "en": "The site’s own translator, which gets better with every correction you make.",
+   "es": "El traductor propio del sitio, que mejora con cada corrección suya.",
+   "fr": "Le traducteur du site, qui s’améliore à chacune de vos corrections.",
+   "ca": "El traductor propi del lloc, que millora amb cada correcció vostra.",
+   "de": "Der eigene Übersetzer der Website, der mit jeder Ihrer Korrekturen besser wird."
+  }
+ },
+ {
+  "date": "2026-10-22",
+  "feature": "reading",
+  "path": "/reading",
+  "title": {
+   "uk": "Читання: «Мартін Іден»",
+   "en": "Reading: Martin Eden",
+   "es": "Lectura: Martin Eden",
+   "fr": "Lecture : Martin Eden",
+   "ca": "Lectura: Martin Eden",
+   "de": "Lesen: Martin Eden"
+  },
+  "text": {
+   "uk": "Роман Джека Лондона каталонською, повністю, за розділами.",
+   "en": "Jack London’s novel in full in Catalan, chapter by chapter.",
+   "es": "La novela completa de Jack London en catalán, por capítulos.",
+   "fr": "Le roman complet de Jack London en catalan, chapitre par chapitre.",
+   "ca": "La novel·la completa de Jack London en català, per capítols.",
+   "de": "Der ganze Roman von Jack London auf Katalanisch, Kapitel für Kapitel."
+  }
+ },
+ {
+  "date": "2026-10-30",
+  "feature": "phonetics_trainer",
+  "path": "/phonetics/trainer",
+  "title": {
+   "uk": "Тренажер вимови",
+   "en": "Pronunciation trainer",
+   "es": "Entrenador de pronunciación",
+   "fr": "Entraîneur de prononciation",
+   "ca": "Entrenador de pronúncia",
+   "de": "Aussprachetrainer"
+  },
+  "text": {
+   "uk": "Вправи із самоперевіркою до кожного уроку фонетики.",
+   "en": "Self-checking exercises for every phonetics lesson.",
+   "es": "Ejercicios con autocorrección para cada lección de fonética.",
+   "fr": "Des exercices autocorrigés pour chaque leçon de phonétique.",
+   "ca": "Exercicis amb autocorrecció per a cada lliçó de fonètica.",
+   "de": "Übungen mit Selbstkontrolle zu jeder Phonetik-Lektion."
+  }
+ },
+ {
+  "date": "2026-11-05",
+  "feature": "course_c1",
+  "path": "/c1",
+  "title": {
+   "uk": "Курс C1/C2",
+   "en": "C1/C2 course",
+   "es": "Curso C1/C2",
+   "fr": "Cours C1/C2",
+   "ca": "Curs C1/C2",
+   "de": "Kurs C1/C2"
+  },
+  "text": {
+   "uk": "Сталі вислови каталонської і тренажери статті та монологу для підготовки до іспиту.",
+   "en": "Catalan set phrases, with article and monologue trainers for exam preparation.",
+   "es": "Frases hechas del catalán y entrenadores de artículo y monólogo para preparar el examen.",
+   "fr": "Des expressions figées catalanes et des entraîneurs d’article et de monologue pour préparer l’examen.",
+   "ca": "Frases fetes i entrenadors d’article i de monòleg per preparar l’examen.",
+   "de": "Katalanische Redewendungen sowie Trainer für Artikel und Monolog zur Prüfungsvorbereitung."
+  }
+ },
+ {
+  "date": "2026-11-10",
+  "title": {
+   "uk": "Іспанський інтерфейс",
+   "en": "Spanish interface",
+   "es": "Interfaz en español",
+   "fr": "Interface en espagnol",
+   "ca": "Interfície en castellà",
+   "de": "Spanische Oberfläche"
+  },
+  "text": {
+   "uk": "Сайт тепер і іспанською, а в словнику з’явилися іспанські переклади.",
+   "en": "The site is now in Spanish too, and the dictionary has Spanish translations.",
+   "es": "El sitio ahora también está en español, y el diccionario tiene traducciones al español.",
+   "fr": "Le site est maintenant aussi en espagnol, et le dictionnaire a des traductions espagnoles.",
+   "ca": "El lloc ara també és en castellà, i el diccionari té traduccions al castellà.",
+   "de": "Die Website gibt es jetzt auch auf Spanisch, und das Wörterbuch enthält spanische Übersetzungen."
+  }
+ },
+ {
+  "date": "2026-11-26",
+  "feature": "sections",
+  "path": "/english/",
+  "title": {
+   "uk": "Не лише каталонська",
+   "en": "Not only Catalan",
+   "es": "No solo catalán",
+   "fr": "Pas seulement le catalan",
+   "ca": "No només català",
+   "de": "Nicht nur Katalanisch"
+  },
+  "text": {
+   "uk": "Відкрито розділи англійської, іспанської, французької, німецької та української: словник, граматика, читання.",
+   "en": "Sections for English, Spanish, French, German and Ukrainian are open: dictionary, grammar, reading.",
+   "es": "Ya hay secciones de inglés, español, francés, alemán y ucraniano: diccionario, gramática, lectura.",
+   "fr": "Les sections anglais, espagnol, français, allemand et ukrainien sont ouvertes : dictionnaire, grammaire, lecture.",
+   "ca": "Ja hi ha seccions d’anglès, castellà, francès, alemany i ucraïnès: diccionari, gramàtica, lectura.",
+   "de": "Die Bereiche Englisch, Spanisch, Französisch, Deutsch und Ukrainisch sind offen: Wörterbuch, Grammatik, Lesen."
+  }
+ },
+ {
+  "date": "2026-11-26",
+  "feature": "reading",
+  "path": "/reading",
+  "title": {
+   "uk": "Аудіокниги",
+   "en": "Audiobooks",
+   "es": "Audiolibros",
+   "fr": "Livres audio",
+   "ca": "Audiollibres",
+   "de": "Hörbücher"
+  },
+  "text": {
+   "uk": "Твори з розділу «Читання» можна слухати, навіть із заблокованим екраном.",
+   "en": "You can listen to the works in Reading, even with the screen locked.",
+   "es": "Las obras de «Lectura» se pueden escuchar, incluso con la pantalla bloqueada.",
+   "fr": "Les œuvres de la rubrique Lecture s’écoutent, même écran verrouillé.",
+   "ca": "Les obres de «Lectura» es poden escoltar, fins i tot amb la pantalla bloquejada.",
+   "de": "Die Werke unter „Lesen“ kann man anhören, auch bei gesperrtem Bildschirm."
+  }
+ },
+ {
+  "date": "2026-12-03",
+  "path": "/my-notes",
+  "title": {
+   "uk": "Мої конспекти",
+   "en": "My notes",
+   "es": "Mis apuntes",
+   "fr": "Mes notes",
+   "ca": "Els meus apunts",
+   "de": "Meine Notizen"
+  },
+  "text": {
+   "uk": "Приватний зошит для ваших нотаток, окремий для кожної мови.",
+   "en": "A private notebook for your notes, a separate one for each language.",
+   "es": "Un cuaderno privado para sus apuntes, uno para cada idioma.",
+   "fr": "Un cahier privé pour vos notes, un pour chaque langue.",
+   "ca": "Una llibreta privada per als vostres apunts, una per a cada llengua.",
+   "de": "Ein privates Heft für Ihre Notizen, eines für jede Sprache."
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "feature": "reading",
+  "path": "/reading",
+  "title": {
+   "uk": "Оповідання для початківців",
+   "en": "Stories for beginners",
+   "es": "Historias para principiantes",
+   "fr": "Histoires pour débutants",
+   "ca": "Històries per a principiants",
+   "de": "Geschichten für Anfänger"
+  },
+  "text": {
+   "uk": "Короткі історії рівнів A1–A2 у розділі «Читання».",
+   "en": "Short A1–A2 stories in Reading.",
+   "es": "Relatos cortos de nivel A1–A2 en «Lectura».",
+   "fr": "De courts récits de niveau A1–A2 dans la rubrique Lecture.",
+   "ca": "Relats curts de nivell A1–A2 a «Lectura».",
+   "de": "Kurze Geschichten auf dem Niveau A1–A2 unter „Lesen“."
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "title": {
+   "uk": "Каталонський інтерфейс",
+   "en": "Catalan interface",
+   "es": "Interfaz en catalán",
+   "fr": "Interface en catalan",
+   "ca": "Interfície en català",
+   "de": "Katalanische Oberfläche"
+  },
+  "text": {
+   "uk": "Увесь сайт можна перемкнути каталонською.",
+   "en": "The whole site can be switched to Catalan.",
+   "es": "Todo el sitio se puede ver en catalán.",
+   "fr": "Tout le site peut s’afficher en catalan.",
+   "ca": "Tot el lloc es pot veure en català.",
+   "de": "Die ganze Website lässt sich auf Katalanisch umstellen."
+  }
+ },
+ {
+  "date": "2026-12-21",
+  "feature": "word_review",
+  "path": "/my-dictionary/review",
+  "title": {
+   "uk": "Картки",
+   "en": "Flashcards",
+   "es": "Tarjetas",
+   "fr": "Cartes",
+   "ca": "Targetes",
+   "de": "Karteikarten"
+  },
+  "text": {
+   "uk": "Слова з «Мого словника» повертаються на повторення саме тоді, коли час їх пригадати.",
+   "en": "Words from My dictionary come back for review just when it is time to recall them.",
+   "es": "Las palabras de su diccionario vuelven para repasarlas justo cuando toca recordarlas.",
+   "fr": "Les mots de votre dictionnaire reviennent au moment où il faut les réviser.",
+   "ca": "Les paraules del vostre diccionari tornen just quan toca repassar-les.",
+   "de": "Wörter aus Ihrem Wörterbuch kommen genau dann wieder, wenn es Zeit ist, sie zu wiederholen."
+  }
+ },
+ {
+  "date": "2026-12-22",
+  "path": "/dictionary",
+  "title": {
+   "uk": "Розумніший пошук",
+   "en": "Smarter search",
+   "es": "Búsqueda más inteligente",
+   "fr": "Une recherche plus fine",
+   "ca": "Una cerca més intel·ligent",
+   "de": "Klügere Suche"
+  },
+  "text": {
+   "uk": "Можна писати без наголосів: cafe знайде cafè. А якщо в слові помилка, словник підкаже схожі.",
+   "en": "You can type without accents: cafe finds cafè. If a word is misspelt, the dictionary suggests similar ones.",
+   "es": "Se puede escribir sin acentos: cafe encuentra cafè. Si hay una errata, el diccionario sugiere palabras parecidas.",
+   "fr": "On peut écrire sans accents : cafe trouve cafè. En cas de faute, le dictionnaire propose des mots proches.",
+   "ca": "Es pot escriure sense accents: cafe troba cafè. Si hi ha un error, el diccionari suggereix paraules semblants.",
+   "de": "Akzente sind nicht nötig: cafe findet cafè. Bei Tippfehlern schlägt das Wörterbuch ähnliche Wörter vor."
+  }
+ },
+ {
+  "date": "2026-12-22",
+  "path": "/login",
+  "title": {
+   "uk": "Вхід через Google",
+   "en": "Log in with Google",
+   "es": "Entrar con Google",
+   "fr": "Connexion avec Google",
+   "ca": "Entrar amb Google",
+   "de": "Anmelden mit Google"
+  },
+  "text": {
+   "uk": "Увійти можна одним натисканням, без окремого пароля.",
+   "en": "Log in with one click, without a separate password.",
+   "es": "Entre con un clic, sin otra contraseña.",
+   "fr": "Connectez-vous en un clic, sans mot de passe séparé.",
+   "ca": "Entreu amb un clic, sense cap altra contrasenya.",
+   "de": "Melden Sie sich mit einem Klick an, ohne eigenes Passwort."
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "feature": "sections",
+  "path": "/spanish/grammar",
+  "title": {
+   "uk": "Іспанська: уся граматика",
+   "en": "Spanish: the whole grammar",
+   "es": "Español: toda la gramática",
+   "fr": "Espagnol : toute la grammaire",
+   "ca": "Castellà: tota la gramàtica",
+   "de": "Spanisch: die ganze Grammatik"
+  },
+  "text": {
+   "uk": "492 уроки від A1 до C2 з вправами, а також лексика за темами.",
+   "en": "492 lessons from A1 to C2 with exercises, and vocabulary by topic.",
+   "es": "492 lecciones de A1 a C2 con ejercicios, y vocabulario por temas.",
+   "fr": "492 leçons de A1 à C2 avec exercices, et du vocabulaire par thèmes.",
+   "ca": "492 lliçons d’A1 a C2 amb exercicis, i vocabulari per temes.",
+   "de": "492 Lektionen von A1 bis C2 mit Übungen, dazu Wortschatz nach Themen."
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "feature": "sections",
+  "path": "/french/grammar",
+  "title": {
+   "uk": "Французька: понад 400 уроків",
+   "en": "French: more than 400 lessons",
+   "es": "Francés: más de 400 lecciones",
+   "fr": "Français : plus de 400 leçons",
+   "ca": "Francès: més de 400 lliçons",
+   "de": "Französisch: über 400 Lektionen"
+  },
+  "text": {
+   "uk": "Граматика від A1 до B2, повторення, тести і життєві ситуації.",
+   "en": "Grammar from A1 to B2, reviews, tests and everyday situations.",
+   "es": "Gramática de A1 a B2, repasos, pruebas y situaciones cotidianas.",
+   "fr": "Grammaire de A1 à B2, révisions, tests et situations de tous les jours.",
+   "ca": "Gramàtica d’A1 a B2, repassos, proves i situacions quotidianes.",
+   "de": "Grammatik von A1 bis B2, Wiederholungen, Tests und Alltagssituationen."
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "feature": "sections",
+  "path": "/english/grammar",
+  "title": {
+   "uk": "Англійська: граматика, лексика й вимова",
+   "en": "English: grammar, vocabulary and pronunciation",
+   "es": "Inglés: gramática, vocabulario y pronunciación",
+   "fr": "Anglais : grammaire, vocabulaire et prononciation",
+   "ca": "Anglès: gramàtica, vocabulari i pronúncia",
+   "de": "Englisch: Grammatik, Wortschatz und Aussprache"
+  },
+  "text": {
+   "uk": "Рівні від A1 до C1: докладні пояснення, приклади і вправи.",
+   "en": "Levels A1 to C1: detailed explanations, examples and exercises.",
+   "es": "Niveles de A1 a C1: explicaciones detalladas, ejemplos y ejercicios.",
+   "fr": "Niveaux A1 à C1 : explications détaillées, exemples et exercices.",
+   "ca": "Nivells d’A1 a C1: explicacions detallades, exemples i exercicis.",
+   "de": "Niveaus A1 bis C1: ausführliche Erklärungen, Beispiele und Übungen."
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "feature": "translator",
+  "path": "/translator",
+  "title": {
+   "uk": "Перекладач перекладає цілі речення",
+   "en": "The translator handles whole sentences",
+   "es": "El traductor traduce frases enteras",
+   "fr": "Le traducteur traduit des phrases entières",
+   "ca": "El traductor tradueix frases senceres",
+   "de": "Der Übersetzer übersetzt ganze Sätze"
+  },
+  "text": {
+   "uk": "Переклад відбувається просто у вашому браузері.",
+   "en": "The translation is done right in your browser.",
+   "es": "La traducción se hace en su propio navegador.",
+   "fr": "La traduction se fait directement dans votre navigateur.",
+   "ca": "La traducció es fa al vostre mateix navegador.",
+   "de": "Die Übersetzung läuft direkt in Ihrem Browser."
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "path": "/privacy",
+  "title": {
+   "uk": "Ваші дані",
+   "en": "Your data",
+   "es": "Sus datos",
+   "fr": "Vos données",
+   "ca": "Les vostres dades",
+   "de": "Ihre Daten"
+  },
+  "text": {
+   "uk": "Політика приватності, умови користування і можливість самостійно видалити свій акаунт.",
+   "en": "A privacy policy, terms of use, and a way to delete your account yourself.",
+   "es": "Política de privacidad, condiciones de uso y la posibilidad de eliminar su cuenta usted mismo.",
+   "fr": "Une politique de confidentialité, des conditions d’utilisation et la possibilité de supprimer vous-même votre compte.",
+   "ca": "Política de privacitat, condicions d’ús i la possibilitat d’eliminar el vostre compte.",
+   "de": "Datenschutzerklärung, Nutzungsbedingungen und die Möglichkeit, das eigene Konto selbst zu löschen."
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "feature": "sections",
+  "path": "/german/",
+  "title": {
+   "uk": "Німецька: підготовка до іспиту A2",
+   "en": "German: A2 exam preparation",
+   "es": "Alemán: preparación del examen A2",
+   "fr": "Allemand : préparation à l’examen A2",
+   "ca": "Alemany: preparació de l’examen A2",
+   "de": "Deutsch: Vorbereitung auf die A2-Prüfung"
+  },
+  "text": {
+   "uk": "Урок на кожну частину іспиту і п’ять пробних іспитів.",
+   "en": "A lesson for each part of the exam and five mock exams.",
+   "es": "Una lección para cada parte del examen y cinco simulacros.",
+   "fr": "Une leçon pour chaque partie de l’examen et cinq examens blancs.",
+   "ca": "Una lliçó per a cada part de l’examen i cinc simulacres.",
+   "de": "Eine Lektion zu jedem Prüfungsteil und fünf Probeprüfungen."
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "feature": "tongue_twisters",
+  "path": "/tongue-twisters",
+  "title": {
+   "uk": "Скоромовки",
+   "en": "Tongue twisters",
+   "es": "Trabalenguas",
+   "fr": "Virelangues",
+   "ca": "Embarbussaments",
+   "de": "Zungenbrecher"
+  },
+  "text": {
+   "uk": "У кожній тренується один звук. Послухайте, запишіть себе і порівняйте.",
+   "en": "Each one trains a single sound. Listen, record yourself and compare.",
+   "es": "Cada uno entrena un solo sonido. Escuche, grábese y compare.",
+   "fr": "Chacun travaille un seul son. Écoutez, enregistrez-vous et comparez.",
+   "ca": "Cadascun entrena un sol so. Escolteu, enregistreu-vos i compareu.",
+   "de": "Jeder übt einen einzigen Laut. Hören Sie zu, nehmen Sie sich auf und vergleichen Sie."
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "title": {
+   "uk": "Німецький інтерфейс",
+   "en": "German interface",
+   "es": "Interfaz en alemán",
+   "fr": "Interface en allemand",
+   "ca": "Interfície en alemany",
+   "de": "Deutsche Oberfläche"
+  },
+  "text": {
+   "uk": "Сайт тепер і німецькою: це вже шоста мова.",
+   "en": "The site is now in German too, its sixth language.",
+   "es": "El sitio ahora también está en alemán, su sexto idioma.",
+   "fr": "Le site est maintenant aussi en allemand, sa sixième langue.",
+   "ca": "El lloc ara també és en alemany, la sisena llengua.",
+   "de": "Die Website gibt es jetzt auch auf Deutsch, der sechsten Sprache."
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "feature": "lesson_pdf",
+  "path": "/grammar",
+  "title": {
+   "uk": "Уроки у PDF",
+   "en": "Lessons as PDF",
+   "es": "Lecciones en PDF",
+   "fr": "Leçons en PDF",
+   "ca": "Lliçons en PDF",
+   "de": "Lektionen als PDF"
+  },
+  "text": {
+   "uk": "Урок або цілу книгу можна завантажити й надрукувати.",
+   "en": "Download and print one lesson or the whole book.",
+   "es": "Descargue e imprima una lección o el libro entero.",
+   "fr": "Téléchargez et imprimez une leçon ou le livre entier.",
+   "ca": "Baixeu i imprimiu una lliçó o tot el llibre.",
+   "de": "Eine Lektion oder das ganze Buch herunterladen und ausdrucken."
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "feature": "sections",
+  "path": "/english/",
+  "title": {
+   "uk": "Відео в уроках англійської",
+   "en": "Videos in the English lessons",
+   "es": "Vídeos en las lecciones de inglés",
+   "fr": "Des vidéos dans les leçons d’anglais",
+   "ca": "Vídeos a les lliçons d’anglès",
+   "de": "Videos in den Englischlektionen"
+  },
+  "text": {
+   "uk": "До багатьох тем додано добірки відео.",
+   "en": "Many topics now have a selection of videos.",
+   "es": "Muchos temas tienen ahora una selección de vídeos.",
+   "fr": "De nombreux thèmes ont maintenant une sélection de vidéos.",
+   "ca": "Molts temes tenen ara una selecció de vídeos.",
+   "de": "Zu vielen Themen gibt es jetzt eine Auswahl an Videos."
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "feature": "sections",
+  "path": "/ukrainian/",
+  "title": {
+   "uk": "Українська: абетка й письмо",
+   "en": "Ukrainian: alphabet and handwriting",
+   "es": "Ucraniano: alfabeto y escritura",
+   "fr": "Ukrainien : alphabet et écriture",
+   "ca": "Ucraïnès: alfabet i escriptura",
+   "de": "Ukrainisch: Alphabet und Schreiben"
+  },
+  "text": {
+   "uk": "Урок про всі літери та прописи, які можна надрукувати.",
+   "en": "A lesson on every letter, and practice sheets to print.",
+   "es": "Una lección sobre todas las letras y hojas de caligrafía para imprimir.",
+   "fr": "Une leçon sur toutes les lettres et des fiches d’écriture à imprimer.",
+   "ca": "Una lliçó sobre totes les lletres i fulls de cal·ligrafia per imprimir.",
+   "de": "Eine Lektion über alle Buchstaben und Schreibblätter zum Ausdrucken."
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "path": "/updates",
+  "title": {
+   "uk": "Новини сайту",
+   "en": "Site news",
+   "es": "Novedades del sitio",
+   "fr": "Nouveautés du site",
+   "ca": "Novetats del lloc",
+   "de": "Neues auf der Website"
+  },
+  "text": {
+   "uk": "Тепер усе важливе, що з’являється на сайті, видно на одній сторінці.",
+   "en": "Everything important that appears on the site is now on one page.",
+   "es": "Todo lo importante que aparece en el sitio está ahora en una página.",
+   "fr": "Tout ce qui compte sur le site est désormais réuni sur une page.",
+   "ca": "Tot el que és important i apareix al lloc és ara en una sola pàgina.",
+   "de": "Alles Wichtige, was auf der Website erscheint, steht jetzt auf einer Seite."
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "feature": "assistant",
+  "path": "/assistant",
+  "title": {
+   "uk": "ШІ-помічник",
+   "en": "AI assistant",
+   "es": "Asistente de IA",
+   "fr": "Assistant IA",
+   "ca": "Assistent d’IA",
+   "de": "KI-Assistent"
+  },
+  "text": {
+   "uk": "Пояснить правило, перевірить текст і поговорить з вами на будь-якій сторінці. Працює на вашому власному ключі ШІ.",
+   "en": "It explains rules, checks your writing and talks with you over any page. It works with your own AI key.",
+   "es": "Explica reglas, corrige tus textos y conversa contigo en cualquier página. Funciona con tu propia clave de IA.",
+   "fr": "Il explique les règles, corrige vos textes et converse avec vous sur n’importe quelle page. Il fonctionne avec votre propre clé d’IA.",
+   "ca": "Explica regles, corregeix els teus textos i conversa amb tu des de qualsevol pàgina. Funciona amb la teva pròpia clau d’IA.",
+   "de": "Er erklärt Regeln, korrigiert Ihre Texte und unterhält sich mit Ihnen auf jeder Seite. Er arbeitet mit Ihrem eigenen KI-Schlüssel."
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "path": "/teachers",
+  "feature": "teachers",
+  "title": {
+   "uk": "Викладачі",
+   "en": "Teachers",
+   "es": "Profesores",
+   "fr": "Professeurs",
+   "ca": "Professors",
+   "de": "Lehrkräfte"
+  },
+  "text": {
+   "uk": "Можна знайти викладача мови й надіслати йому запит на урок або самому стати викладачем.",
+   "en": "Find a language teacher and request a lesson, or become a teacher yourself.",
+   "es": "Ya es posible encontrar un profesor de idiomas y solicitarle una clase, o hacerse profesor.",
+   "fr": "Il est désormais possible de trouver un professeur de langues et de lui demander un cours, ou de devenir professeur.",
+   "ca": "Ja és possible trobar un professor d’idiomes i sol·licitar-li una classe, o fer-se professor.",
+   "de": "Jetzt kann man eine Sprachlehrkraft finden und Unterricht anfragen oder selbst Lehrkraft werden."
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "path": "/grammar",
+  "title": {
+   "uk": "Запропонуйте книгу, відео чи урок",
+   "en": "Suggest a book, a video or a lesson",
+   "es": "Proponga un libro, un vídeo o una lección",
+   "fr": "Proposez un livre, une vidéo ou une leçon",
+   "ca": "Proposeu un llibre, un vídeo o una lliçó",
+   "de": "Schlagen Sie ein Buch, ein Video oder eine Lektion vor"
+  },
+  "text": {
+   "uk": "Чогось бракує? Напишіть про це просто в кінці уроку або на сторінці зі списком уроків чи книжок.",
+   "en": "Is something missing? Tell us right at the end of a lesson or on the page that lists the lessons or books.",
+   "es": "¿Falta algo? Escríbalo al final de la lección o en la página con la lista de lecciones o libros.",
+   "fr": "Il manque quelque chose ? Dites-le à la fin de la leçon ou sur la page qui liste les leçons ou les livres.",
+   "ca": "Hi falta alguna cosa? Escriviu-ho al final de la lliçó o a la pàgina amb la llista de lliçons o llibres.",
+   "de": "Fehlt etwas? Schreiben Sie es am Ende der Lektion oder auf der Seite mit der Liste der Lektionen oder Bücher."
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "path": "/tongue-twisters",
+  "title": {
+   "uk": "Кнопки 🔊 говорять записаними голосами",
+   "en": "The 🔊 buttons now play recordings",
+   "es": "Los botones 🔊 ahora reproducen grabaciones",
+   "fr": "Les boutons 🔊 lisent désormais des enregistrements",
+   "ca": "Els botons 🔊 ara reprodueixen enregistraments",
+   "de": "Die 🔊-Tasten spielen jetzt Aufnahmen ab"
+  },
+  "text": {
+   "uk": "Слова й приклади шістьма мовами звучать на будь-якому телефоні, нічого встановлювати не треба. Каталанські читають два голоси: натисніть 🔊 ще раз.",
+   "en": "Words and examples in six languages sound on any phone, with nothing to install. The Catalan ones have two voices: press 🔊 again.",
+   "es": "Las palabras y los ejemplos en seis idiomas suenan en cualquier teléfono, sin instalar nada. Las catalanas tienen dos voces: pulse 🔊 otra vez.",
+   "fr": "Les mots et les exemples en six langues s’écoutent sur n’importe quel téléphone, sans rien installer. En catalan, il y a deux voix : appuyez encore sur 🔊.",
+   "ca": "Les paraules i els exemples en sis llengües sonen en qualsevol telèfon, sense instal·lar res. Les catalanes tenen dues veus: torneu a prémer 🔊.",
+   "de": "Wörter und Beispiele in sechs Sprachen sind auf jedem Telefon zu hören, ohne etwas zu installieren. Katalanisch lesen zwei Stimmen: Drücken Sie 🔊 noch einmal."
+  }
+ }
+]

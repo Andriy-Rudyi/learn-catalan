@@ -17,9 +17,8 @@ A Flask-based blog platform for learning and teaching the Catalan language.
 - **Grammar course** of numbered units, each with an explanation, examples and
   exercises with answers (see [Grammar course](#grammar-course))
 - **Phonetics** lessons (`/phonetics`): sounds with IPA, Ukrainian
-  approximations, practice words and exercises; 🔊 buttons read Catalan aloud
-  with the device's own Catalan voice (also on dictionary, conjugator and
-  grammar pages). Lessons live in `flaskblog/phonetics/data/lessons.json`,
+  approximations, practice words and exercises; 🔊 buttons play recorded words
+  (also on dictionary, conjugator and grammar pages; see "Voice clips"). Lessons live in `flaskblog/phonetics/data/lessons.json`,
   so no database step is needed.
 - **C1/C2 course** at `/c1`: the Superior course programme mapped to the
   site, frases fetes, opinion article and monologue trainers. See
@@ -27,9 +26,12 @@ A Flask-based blog platform for learning and teaching the Catalan language.
 - **Pronunciation trainer** at `/phonetics/trainer`: self-checking rounds for
   every lesson, with an on-screen IPA keyboard. See
   [Pronunciation trainer](#pronunciation-trainer)
+- **Tongue twisters** at `/tongue-twisters`: one sound each, read aloud slowly
+  and at normal speed. See [Tongue twisters](#tongue-twisters)
 - Database-driven content management
 - Chronological and category-based post navigation
-- **Three interface languages: English (the default), Ukrainian and French**
+- **Six interface languages: English (the default), Ukrainian, Spanish, French,
+  Catalan and German**
   (language menu in the header; first visit follows the browser language).
   English learners get an adapted course, not a word-for-word translation:
   grammar units and pronunciation lessons are rewritten around English (false
@@ -53,11 +55,16 @@ A Flask-based blog platform for learning and teaching the Catalan language.
   translations of the dictionary and of the interface, translators of a
   language accept them and check machine translations, every change can be
   undone. See [Translation platform](#translation-platform)
+- **Suggesting material** at `/suggest`: anyone logged in proposes a book, a
+  video, a lesson or anything else. See
+  [Suggesting material](#suggesting-material)
 - **Text page** at `/text`: paste a Catalan text and click any word for its
   base form (convingueren → convenir, simple past, 3rd person plural), its
   translation and synonyms already put into the same form; a synonym can
   replace the word, with a history to go back through. See
   [Text page](#text-page)
+- **AI assistant** at `/assistant` (and `/<section>/assistant`): a tutor to
+  talk to, on the visitor's own AI key and model. See [AI assistant](#ai-assistant)
 - Responsive interface that works on phones, with a light/dark theme switch
 - Two looks: a modern design (default; the menu is pinned to
   the left edge) and the earlier classic one. There is no button for it:
@@ -155,7 +162,11 @@ learn-catalan/
 │   │   ├── cli.py         # flask vocabulary ...
 │   │   └── data/words.csv, data/translations/<lang>.csv
 │   ├── translate/         # Translation platform /translate, flask translations ...
+│   ├── suggestions/       # /suggest and the editors' list /suggestions
+│   ├── teachers/          # Teachers' pages, their review, lesson requests
 │   ├── reader/            # Text page /text: word forms and synonyms (data/ has its own licences)
+│   ├── ai_keys/           # People's own AI keys and calling the models with them
+│   ├── assistant/         # AI assistant /assistant, on those keys
 │   ├── api/               # Open API /api/v1 and the /developers page
 │   ├── languages.py       # Languages the dictionary is translated into
 │   ├── tests/             # Test suite
@@ -302,7 +313,7 @@ language (translation, example in that language, notes). Adding a language
 therefore needs no database change:
 
 1. Add it to `flaskblog/languages.py` if it is not there (French, Italian,
-   Spanish, Polish, German, Arabic and Chinese already are).
+   Spanish, Portuguese, Polish, Czech, German, Arabic and Chinese already are).
 2. Put its translations in `flaskblog/vocabulary/data/translations/<code>.csv`
    with the columns `term, translation, example, notes` and optionally
    `reviewed` (rows matched to `data/words.csv` by `term`), or import a CSV with `translation_<code>`
@@ -468,7 +479,10 @@ its imperfective partner.
   that have no Ukrainian translation (the ones imported from DACCO) the
   proposals, meaning by meaning, as drafts: about 6,850 words. Their pages
   say the translation is automatic and unchecked, and they wait on the
-  translation platform. `pivot-import --remove` takes back the ones nobody
+  translation platform. Where the two routes find nothing it takes the draft
+  in `vocabulary/data/derived/uk-drafts.jsonl` (about 12,900 words, made with
+  a neural translator and checks; see the README there).
+  `pivot-import --remove` takes back the ones nobody
   has checked.
 * `flask vocabulary pivot-export` writes the derived Ukrainian-Catalan
   dictionary, `vocabulary/data/derived/uk-ca.jsonl` (14,865 Ukrainian
@@ -535,7 +549,8 @@ The limit is counted per server process. Errors are
 `/translate` (linked at the bottom of the menu as “Help translate”) is the
 site's own translation tool, in the same database. For every language in
 `flaskblog/languages.py` it shows how much of the dictionary and of the
-interface is translated and checked, and has three pages:
+interface is translated and checked (Catalan, the language of the dictionary,
+has the interface only), and has three pages:
 
 - **Dictionary**: each word as a card, every meaning with its English and
   Ukrainian, plus the example and notes; filters for what needs work, no
@@ -567,6 +582,26 @@ the dictionary into `vocabulary/data/translations/<code>.csv`, the interface
 into `flaskblog/i18n/<code>.py`. A new interface language also has to be
 added to `LANGUAGES` in `flaskblog/i18n/__init__.py` to appear in the
 language menu.
+
+## Suggesting material
+
+`/suggest` (“Suggest material” in the menu, `flaskblog/suggestions`) takes a
+book, a video, a lesson or anything else from anyone logged in: a title, and
+if they like a link, a comment and the language it is for (inside a section,
+that section's). At most 20 a day from one person. Under the form they see
+their own proposals and whether each is under review, accepted or rejected.
+
+Lessons (at the end) and the lists of lessons and books (at the top) carry a
+small folded form, `partials/suggest_box.html`: it is sent without leaving the
+page (`static/suggest-box.js`), so the answers typed into the exercises stay,
+and the editors see which page it was written on. A visitor who is not logged
+in gets a link that logs them in and brings them back to it.
+
+The editors find them at `/suggestions`, with the number of those waiting in
+the menu. It is a page of the site, not of the admin panel, so it works on the
+main site too. Accepting only marks the proposal: the material itself is added
+as always (books: public domain only). Proposals (`site_suggestion`) are seen
+by their author and the editors only and go with the author's account.
 
 ## Text page
 
@@ -631,6 +666,30 @@ Spanish equivalent. The approach, the plural rule and the list of
 singular candidates come from [ReeeWriter](https://github.com/neuronids/reeewriter)
 (MIT); the data is in `flaskblog/reader/data/` (see its `SOURCES.md`).
 `READER=False` removes the page and its menu item.
+
+## AI assistant
+
+`/assistant` (Catalan) and `/<section>/assistant` (the section's language),
+`flaskblog/assistant/`: a chat with a tutor that explains rules, checks
+texts, talks and gives exercises, in the interface language. It works only
+on the visitor's own AI key (`/account/ai-keys`) with the model chosen
+there; the site has no key for it. Someone with several keys picks one, and
+only that one is asked, or leaves them to be tried in turn. Without a login
+or a key the page says where to get one.
+
+A button in the corner of every other page (but the account's) opens the same
+chat in a panel (`/assistant/panel`, fetched when first opened): the
+conversation goes on from page to page, the page's title is sent with the
+question, and words selected on the page are put into the question.
+
+The conversation is not kept on the server: it lives in the browser tab
+(`sessionStorage`), and every question goes out with its latest messages (at
+most 20, 24,000 characters), because each is paid for again. Limits: 4,000
+characters a message, 10 questions a minute a person. The model's answer is
+cleaned of HTML, code blocks, tables and links (`chat.readable`) and put on
+the page as text, never as HTML (`static/assistant.js`). The tutor's
+instructions are `SYSTEM` in `assistant/chat.py`. `ASSISTANT=False` removes
+the pages and the menu item.
 
 ## Reading
 
@@ -834,8 +893,7 @@ of them:
   stress mark;
 - write the word of a transcription;
 - how is the highlighted letter pronounced, which syllable is stressed,
-  how is [kəˈfɛ] written, which word did the device say (only with a
-  Catalan voice on the device).
+  how is [kəˈfɛ] written, which word was said.
 
 The word tasks come from the lessons' practice words; the others from
 `flaskblog/phonetics/data/trainer.json`, which holds only Catalan and IPA, so
@@ -861,6 +919,61 @@ vowels that make a syllable and the notations counted as the same ([eɪ] =
 tasks of each phonetics lesson with a `slug`, with the transcriptions and
 the meanings in every interface language (`flaskblog/langsites/trainer.py`).
 The page and its links follow `PHONETICS_TRAINER` too.
+
+## Tongue twisters
+
+`/tongue-twisters` has Catalan tongue twisters (embarbussaments), each for
+one sound, with a translation in the interface language (none in Catalan), a
+level and two 🔊 buttons: slow and normal speed, the device's own Catalan
+voice as everywhere (`data-rate` in `static/speak.js`). Each links to the
+pronunciation lesson of its sound, and the lesson lists its twisters at the
+bottom.
+
+"Запиши себе й порівняй" (`static/record-compare.js`) records the learner and
+shows the recording next to the sample. It is on this page and beside every
+example of the phonetics lessons of the language sections (`/english/phonetics/2`
+and so on). The recorder (`static/recorder.js`) is the one of the C1 monologue
+trainer; recordings stay in the browser. A button is hidden where the browser
+cannot record.
+
+The twisters live in `flaskblog/phonetics/data/tongue_twisters.json` (fields in
+`flaskblog/phonetics/twisters.py`). `"origin"` is `folk` for traditional ones,
+shown as such, or `site` for those written for this site; nothing is copied
+from books or other sites. `TONGUE_TWISTERS=False`, or the switch
+`tongue_twisters`, removes the page, its menu item, the links and the
+sitemap entry; by default it is on only on the test site.
+
+Each language section has its own at `/<section>/tongue-twisters`
+(`flaskblog/langsites/data/<code>/tongue_twisters.json`, the same fields),
+under the same switch. They link to the section's phonetics lessons by the
+lesson's `sound` (or `slug`) in `content.json`; a sound no lesson explains yet has no link.
+
+## Teachers
+
+`/teachers` (`flaskblog/teachers`, switch `teachers`, setting `TEACHERS`;
+beta: on by default only on the test site). People who teach sign up,
+learners find them and ask for a lesson.
+
+- **Signing up** (`/teachers/join`, then `/teachers/me`): an ordinary account
+  plus a teacher's page: professional teacher or tutor, languages taught and
+  spoken, kinds of lessons, price for 60 minutes and for a trial lesson (0 is
+  free), free hours, a YouTube video. The visitor comes back to the form after
+  registering, the confirmation letter and logging in (`?next=`).
+- **Review** (`/teachers/review`, editors only; on the site itself, because
+  the main site has no admin panel): a page is public only once an editor
+  publishes it; one sent back carries the reason. A change of the texts,
+  photo or video is reviewed again; the price, languages and "taking new
+  students" change at once (`TeacherProfile.REVIEWED`).
+- **Catalogue**: filters by language, language of explanation, kind, lessons
+  and price. In the menu of a language section it opens on that language.
+- **Requests** (`/teachers/requests`): a learner with an account writes a
+  message and a contact, which only that teacher sees; the teacher accepts
+  or declines with an answer. One open request per teacher, ten a day. Both
+  get a letter that something is waiting (`letters.py`), in their own
+  language and without the text itself.
+
+The site takes no payments, keeps no calendar and has no ratings: time and
+money are agreed between the two, and `/terms` says so.
 
 ## Grammar course
 
@@ -892,18 +1005,33 @@ its exercises facing it, and the answer key at the end, like a grammar
 workbook. A book holds at most `BOOK_SIZE` (100) lessons, so a long level
 comes in volumes, and a part longer than that only a level at a time. Made
 with ReportLab (pure Python, nothing to install on the server) in the
-interface language, with the fonts in `lesson_pdf/fonts` (Noto Sans, OFL;
-DejaVu Sans for the arrows and signs Noto lacks), and kept in a cache folder
+interface language, with the fonts in `lesson_pdf/fonts` (Inter, the site's font, OFL;
+DejaVu Sans for the rare signs Inter lacks), and kept in a cache folder
 under the lessons' hash. The terms of use allow printing and handing them out
 for learning and in class, not selling them; the footer of every page says so.
+
+**Writing lessons** (the part `writing` of a section, so far the Ukrainian
+one: `/ukrainian/writing`). A lesson with a `sheet` shows its letters with an
+outline to trace, and its PDF is practice sheets: the letter large, a row of
+outlines, a row of dashes, a word with it, an empty row, and a page of empty
+lines at the end. Printed letters are drawn from their strokes
+(`langsites/strokes.py`), so that each stroke has its number and its way;
+handwritten ones come from two fonts, a joined and a plain model, between which
+the visitor chooses (`langsites/hands.py`, `?hand=plain`). They are Great Vibes
+and Marck Script (OFL) with І, Ґ, ґ, д, т, ш redrawn the way they are written in
+Ukraine; `scripts/handwriting_fonts.py` makes them.
+The lesson marked `"alphabet": true` opens the section's menu (Абетка).
+Another language needs its letters in `strokes.py` and its `writing` lessons
+in `content.json`.
 
 ## Languages
 
 Interface strings are written in Ukrainian and wrapped in `_()` (templates and
-Python); English, Spanish, French and Catalan text live in `flaskblog/i18n/en.py`,
-`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py` and `flaskblog/i18n/ca.py`, keyed
+Python); English, Spanish, French, Catalan and German text live in `flaskblog/i18n/en.py`,
+`flaskblog/i18n/es.py`, `flaskblog/i18n/fr.py`, `flaskblog/i18n/ca.py` and
+`flaskblog/i18n/de.py`, keyed
 by the Ukrainian original. A string missing from a catalogue falls back to
-English. The language comes from `?lang=en|uk|es|fr|ca`
+English. The language comes from `?lang=en|uk|es|fr|ca|de`
 (stored in a cookie), then the cookie, then the browser's `Accept-Language`,
 and otherwise `DEFAULT_LANGUAGE` (environment variable, `en` by default).
 Catalan is never picked from the browser: on a site that teaches Catalan, a
@@ -922,9 +1050,10 @@ Course content has separate English versions:
 | Phonetics | `flaskblog/phonetics/data/lessons.json` | `flaskblog/phonetics/data/lessons_en.json` |
 | Dictionary | `flaskblog/vocabulary/data/translations/uk.csv` | `flaskblog/vocabulary/data/translations/en.csv` (one file per language, see [Many languages](#many-languages)) |
 
-French, Spanish and Catalan have no versions of the Catalan course yet (it is
-shown in English); the German and French sections are explained in Catalan
+French, Spanish, Catalan and German have no versions of the Catalan course yet
+(it is shown in English); the German and French sections are explained in Catalan
 when the site is in Catalan (see [Sections of the other languages](#sections-of-the-other-languages)).
+German has no dictionary file yet: the English translations are shown.
 The French dictionary file `data/translations/fr.csv` is a machine translation marked `reviewed=0`; the
 Spanish translations come from Apertium (see [Spanish (Apertium)](#spanish-apertium)),
 and where a word has no Spanish example or note the English one is shown.
@@ -960,6 +1089,24 @@ To go live on Render: add `langwave.app`, `www.langwave.app` and
 Domains), create the DNS records the registrar is told to, then set
 `BASE_DOMAIN=langwave.app` in the environment. Everyone is logged out once,
 since the cookies move to the new domain.
+
+### Map of the languages (admin)
+
+`/admin/map/` is a map of the world with every place where one of the site's
+languages is spoken, coloured by what is ready for the variety spoken there: the
+one the site teaches, or both local words and lessons about it; only one of the
+two; only the general course; nothing. Choosing a language leaves its places
+only; pressing a place lists its local words and lessons and the parts of the
+language with their sizes. The same is in a table under the map.
+
+Everything is counted when the page opens (`flaskblog/admin/map_view.py`). The
+places, their varieties and which lessons are about a variety (by title) are in
+`flaskblog/admin/language_regions.json`: when you write a lesson about a variety,
+or rename one listed there, change it there too (a test checks the titles).
+Dialects follow the borders of provinces, so they are approximate. The outlines,
+`static/language-map.json`, are made from Natural Earth (public domain) by
+`scripts/make_language_map.py`; run it again after adding a place. Crimea is
+drawn as Ukraine, unlike in Natural Earth's own files.
 
 ### Sections of the other languages
 
@@ -1059,6 +1206,18 @@ and the page says so. On the server only arrays of about
 `lang` (and `part_of_speech`) set; the Catalan pages only show the rows
 without it.
 
+**Videos in lessons.** A lesson can list up to three YouTube videos on its
+very topic ("Videos on the topic", before the exercises). They are in
+`data/<code>/videos.json`: part, the lesson's top-level title, then each
+video's YouTube id, title and channel. For now only the English section has
+them. Nothing is stored on the site and nothing loads from YouTube until the
+reader presses a video (`static/lesson-video.js`, youtube-nocookie.com); the
+link stays under the player for a video that does not play inside the site.
+A lesson no video fits has none: do not fill it with a video on something
+else. If a lesson's title changes, change it in videos.json too (a test
+fails otherwise). Videos disappear from YouTube: `scripts/check_videos.py`
+lists those that no longer open or may not be embedded.
+
 **My notes.** Every user has a private notebook (`flaskblog/notes/`,
 table `user_note`): `/my-notes` for Catalan and `/<section>/my-notes` for
 each language, in the user menu under "My dictionary". A note is a title
@@ -1069,9 +1228,22 @@ A note is written in Jodit 4.22.3 (`static/vendor/jodit-4.22.3/`, MIT; set
 up in `static/notes-editor.js` and `notes-editor.css`): bold, italic,
 underline, crossed out, a text colour and a highlight, headings, lists,
 alignment and tables (rows and columns added or removed, cells merged or
-split, a header row). Its buttons speak the interface's language: the words
-are in `notes/routes.py` (`EDITOR_STRINGS`, Jodit's English keys) with the
-other strings of the catalogues. The editor's dark theme follows the site's.
+split, a header row). The bar with the tools and "Save" stays under the
+site's header; on a phone it is one row to slide along. While the caret is in
+a table, a second row has the table's own tools (ours, in `note_edit.html`,
+running Jodit's commands: its popup over the cells is off). Every cell has a
+line around it, whatever a pasted table says. The buttons speak the
+interface's language: the words are in `notes/routes.py` (`EDITOR_STRINGS`,
+Jodit's English keys, and `PAGE_STRINGS`) with the other strings of the
+catalogues.
+
+A note saves itself a moment after a change, and on "Save" or Ctrl+S,
+without leaving the page (`X-Requested-With: fetch`, answered with JSON); a
+new one gets its own address then, and one without a title is called by its
+first line. A page that saves by itself says which version it had: if the
+note was changed on another device since, it is not written over until the
+person presses "Save". Without JavaScript the form is sent as any other.
+ The editor's dark theme follows the site's.
 The note is kept as HTML in `user_note.body_html` and its plain text in
 `body` (a line a paragraph or a table row, cells separated by " | ") for the
 search and the list. The server never trusts that HTML:
@@ -1082,8 +1254,8 @@ vertical alignment of cells; every colour moves to the nearest of six text
 colours and five highlights that read well on both themes, and black or
 white ink becomes no colour (the theme's own). Notes written before have
 only `body`: they open with their "a | b" rows as a table. Text pasted
-from Word or a web page is kept as it is in the editor and cleaned the same
-way when the note is saved, so its colours move to the palette then. The
+from Word or a web page is brought to the same rules in the editor at once
+(`tidy` in `notes-editor.js`), and cleaned again when the note is saved. The
 colour popups offer only the palette (no colour of one's own, no border
 colour), and list styles (a, i, circles) are not offered: the server would
 drop them.
@@ -1105,7 +1277,14 @@ vocabulary items in it (word, language, every translation the notes give;
 "gaitero, -a" is one word,
 "gaitero", with "-a" as a note), and keeps neither the
 photo nor anything else from the service but that answer. The text becomes the
-note; the words are listed under it, each marked as known to the site's
+note. The model copies, it never corrects: the notes keep their mistakes, and
+what looks like one to it is listed apart ("Можливі помилки":
+`user_note.mistakes_json`, what is written, what it suggests and why), only if
+those words are in the text. When the text has the corrected words instead, the
+model has changed them itself: the place is shown the other way round, to
+compare with the page. The person sees the place, corrects it with a
+button or leaves it as it is, and saves; AI is wrong now and then, so nothing
+is changed without them. The words are listed under the note, each marked as known to the site's
 dictionary of its language or new ("el cuello" is looked up as "cuello", and
 an unknown word is suggested without its article), and the ticked ones go into "My
 dictionary" of their language (Catalan or a section's). Words no dictionary
@@ -1117,8 +1296,8 @@ free tier the service may use what is sent.
 
 **Own AI keys** (`/account/ai-keys`, `flaskblog/ai_keys/`, table
 `user_ai_key`). Everything that asks an AI model for a visitor uses a key of
-their own, never one of the site: photos of notes and passages selected
-while reading (see “Text page”). The key is one of Google Gemini,
+their own, never one of the site: photos of notes, passages selected
+while reading (see “Text page”) and the [AI assistant](#ai-assistant). The key is one of Google Gemini,
 OpenRouter, Groq, Mistral (all with free tiers), OpenAI or Anthropic, with
 the model of one's choice (the default of each reads images). A key is tried with a tiny request before it is kept (a
 refused key or an unknown model is not kept; at most 10 tries an hour a
@@ -1347,6 +1526,7 @@ DATABASE_PUBLIC_URL=postgresql://user:password@localhost/learn_catalan
 EMAIL_USER=your-smtp-user
 EMAIL_PASS=your-smtp-password
 MAIL_SERVER=smtp.gmail.com     # the mailbox's SMTP server (default smtp-mail.outlook.com), MAIL_PORT=587
+                               # (Render's free plan lets no mail out: see "Email confirmation")
 MAIL_SENDER=                   # the From address, if not the mailbox itself
 EMAIL_CONFIRMATION=True        # new accounts open after the link in a letter (default: on when EMAIL_USER is set)
 LEGAL_NAME=                    # who runs the site, for the privacy policy (empty: "the Learn Catalan team")
@@ -1364,7 +1544,10 @@ LESSON_PDF=True              # lessons and books as PDF (default: on only on the
 READING=True                 # set to False to take away the /reading section (it does not need READER)
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)
 PHONETICS_TRAINER=True       # set to False to take away /phonetics/trainer
+TONGUE_TWISTERS=True         # set to False to take away /tongue-twisters (default: on only on the test site)
+TEACHERS=True                # set to False to take away /teachers (default: on only on the test site)
 COURSE_C1=True               # set to False to take away the /c1 course pages (default: on only on the test site)
+ASSISTANT=True               # set to False to take away the AI assistant, /assistant (default: on only on the test site)
 LANGUAGE_SECTIONS=True       # set to False to leave only the Catalan site (default: on only on the test site)
 DACCO=True                   # set to False to hide the DACCO entries and the words imported from it
 APERTIUM_WORDS=True          # set to False to hide the words added from Apertium
@@ -1387,6 +1570,17 @@ does not exist, because everything behind it rested on one password. The
 editors' other pages there (new lessons, word editing, suggestions) stay. A
 developer's machine sets `ADMIN_PANEL=True` (or `TEST_SITE=True`) to use it.
 
+**The panel's languages.** The panel follows the language of the site; the
+links in its bar (EN, UA, CA…) change it. Its strings are in the interface
+catalogues like all others. Flask-Admin's own words ("List", "Save and Add
+Another") and the names of the columns are matched to ours in
+`flaskblog/admin/panel.py`: a new table's view extends `PanelView`, and its new
+columns get a name in `LABELS`. The names in the panel's data files (places on
+the map, books, topics of the shelf's textbooks) are written in Ukrainian and
+translated into English and Catalan in `flaskblog/admin/names.tsv`; the other
+languages show the English. A test reports a name without a line there. What
+is in the database (words, posts, codes such as `noun`) is shown as it is.
+
 **The private shelf** (`/admin/shelf/`, `flaskblog/admin/shelf_view.py`).
 Textbooks and recordings under copyright never go into this public repository
 or onto the main site. The editors upload their own copies (PDF, audio,
@@ -1403,7 +1597,7 @@ the pages as pictures (pypdfium2), one when it is asked for, and keeps them in
 the hidden folder `.pages` of the shelf until the book is deleted. The reader
 remembers the page, shows one page or two, turns them by keys and swipes,
 keeps notes in the browser and opens "<Book> Corrigés.pdf" beside "<Book>.pdf".
-For the books named in `shelf_books.json` it also has the topics in Ukrainian,
+For the books named in `shelf_books.json` it also has the topics,
 our own lessons for each, the recordings of the page and the page of the
 answers. That file holds page numbers and titles in our own words only; never
 put anything copied from a book into it. Its lesson numbers are the places of
@@ -1420,8 +1614,8 @@ authors who died before 7 December 1987, 95 after publication in the United
 States), so it goes by itself when the book becomes free. Russian literature
 is not added.
 
-**Beta parts.** The translator, the /text page, the C1/C2 course and the
-sections of the other languages are still being tried out: without their
+**Beta parts.** The translator, the /text page, the C1/C2 course, the
+tongue twisters, the AI assistant, the teachers and the sections of the other languages are still being tried out: without their
 variable they are on only where `TEST_SITE=True` (the test site), so the
 main site shows the Catalan site alone, with its reading section, in every
 interface language. Setting the variable, or a switch below, opens them
@@ -1430,7 +1624,7 @@ there too.
 **Switches without a deploy** (`/admin/features/`, `flaskblog/features.py`,
 table `feature_flag`). The editor can switch each part named by the settings
 above (`SHOW_FAQ`, `SEO`, `SENSES`, `READER`, `READING`, `TRANSLATOR`,
-`PHONETICS_TRAINER`, `COURSE_C1`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
+`PHONETICS_TRAINER`, `TONGUE_TWISTERS`, `TEACHERS`, `COURSE_C1`, `ASSISTANT`, `DACCO`, `APERTIUM_WORDS`, `TRANSCRIPTION`,
 `LANGUAGE_SECTIONS`)
 on or off for everyone, or back to its setting. A switch is a row of the
 table; without one the environment variable applies. Every place that shows a
@@ -1474,6 +1668,26 @@ To reset the database:
 flask db downgrade base
 flask db upgrade
 ```
+
+## News
+
+`/updates` («Новини» in the menu) is a feed of what changed on the site,
+newest first. Visitors see the important news; the editors see every change
+since the first commit of July 2024, and «Те, що бачать відвідувачі»
+(`?view=news`) shows them the visitors' feed. The code is in
+`flaskblog/updates/`:
+
+- `data/news.json`: the important news, a title and a sentence in all six
+  interface languages. `path` is the page it opens; `feature` (a key of
+  `flaskblog/features.py`) hides the news while that part is switched off,
+  so the main site does not announce what only the test site has.
+- `data/log.tsv`: every change, one line in Ukrainian: date, commit, text,
+  separated by tabs. New lines go at the end with the commit left empty (a
+  commit cannot name itself). Only the editors see it.
+- A commit without a line of its own still reaches the editors: the site
+  reads its git history and shows the commit's subject. A server without git
+  or without the history shows only the two files.
+- News posted in the admin panel (`Update`) is shown to everyone.
 
 ## Audiobooks
 
@@ -1569,7 +1783,24 @@ workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
 free tier's 500,000 characters a month cover only part of the ~2 million,
 so it stops when they are used up (nothing is charged on F0) and the
 monthly run (2nd of each month) goes on. GitHub Pages keeps only the
-works' own voices (its 1 GB); R2 has them all.
+works' own voices (its 1 GB); R2 has them all. A second Azure
+voice, a man's (`second` in `azure_voices.json`, files `-azure2-`), is read by a
+manual run with *voice* `azure2`.
+
+**Voice clips.** `scripts/voice_clips.py` recorded what the 🔊 buttons say (the
+words and examples of the dictionary and the lessons, then the sections'
+dictionaries) with the same Azure voices, one MP3 a text, named after the text
+(`name_of`). The workflow "Voice clips", run by hand, keeps them in packs in
+the release `voice-clips`; what is there is not made again. Its job `r2`
+(`scripts/voice_clips_upload.py`) copies each clip to Cloudflare R2, to
+`clips/<lang>/<name>.mp3` next to `audio/`; to only copy, run it with "say"
+off. `static/speak.js` makes the same name from the button's text and plays
+that file; pressed again, a Catalan button answers in the other voice (`ca2`).
+A text without a clip, one that does not load within 5 seconds, a dialogue and
+what a visitor typed in the translator are read by the device's own voice. So a
+new word works at once, and gets a clip when the workflow is run again (it
+needs a working Azure key). The address comes from the audiobooks' manifest
+(`audiobooks.clips_base`); when they play from GitHub there are no clips.
 
 **Old devices.** If a browser cannot load the sound from where it is
 published (an old Android tablet), the player switches to `/audio/<file>`,
@@ -1777,6 +2008,11 @@ password reset link and Google confirm the address too. Without a mailbox
 the site cannot send any letter, the password reset included: a failed
 letter is said on the page, not an error.
 
+Render's free plan blocks the mail ports (25, 465, 587): there leave
+`EMAIL_USER` unset or set `EMAIL_CONFIRMATION=False`, or nobody can open a new
+account. A mail server that does not answer is given up after `MAIL_TIMEOUT`
+seconds (`flaskblog/mailer.py`).
+
 **Log in with Google** (`flaskblog/users/google_login.py`, `POST
 /login/google`). Google's own Sign-In button (Google Identity Services,
 `accounts.google.com/gsi/client`) gives the page an ID token; the site checks
@@ -1801,7 +2037,7 @@ not sign in from an app's built-in browser. Both logins share
 A second bot, @languages_game, is a Mini App of short language games
 (`languages_game/`): the languages of the site to learn (Catalan, Spanish,
 French, German, English and Ukrainian), the page in Ukrainian, English,
-Spanish, French or Catalan (by the player's Telegram, as in the Mini App
+Spanish, French, Catalan or German (by the player's Telegram, as in the Mini App
 above). It does not run on this site: its pages, its small server part and the
 players' progress live on [Telegram
 Serverless](https://core.telegram.org/bots/serverless), so it works whatever
@@ -1861,7 +2097,7 @@ cannot tell our server who plays.
 - Catalan, French and English sentences are the dictionary's examples, chosen
   by rules that leave out words that could stand elsewhere. The dictionary has
   no Spanish or German examples: `data/sentences.tsv` has 130, written for the
-  game, so a player whose page is in Spanish gets only these sentences. Now and
+  game, so a player whose page is in Spanish or German gets only these sentences. Now and
   then another order may still be right, so the game says that its example
   differs, not that the player is wrong.
 - `data/en/verbs.tsv` has the irregular verbs with their translations and a
@@ -1869,6 +2105,9 @@ cannot tell our server who plays.
   right forms (learnt, learned) are left out, or a right answer would be wrong.
 - `data/es/examples.tsv` has examples for the Spanish words of the day: the
   dictionary's Catalan ones in Spanish, so that their translations fit.
+- `data/de/translations.tsv` has the German of the Catalan entries the games
+  ask, for a page in German; an entry that is not there is told by its own
+  words in the German `nouns.tsv` and `daily.tsv`.
 - Ukrainian sentences are the dictionary's translations, chosen by hand
   (`data/uk/sentences.txt`), as Ukrainian words move about freely.
 - Spanish words come from Apertium (GPL-2.0) and `data/spanish_extra.csv`; the
@@ -2197,6 +2436,7 @@ them. Third-party material:
 | Verb conjugations | The verbecc library (LGPL-3.0); its Catalan data comes from Verbiste (Pierre Sarrazin) and catverbs (Neil Roberts) | GPL-2.0-or-later | `conjugation/data/ca-corrections.xml` changes that data, so it is under GPL-2.0-or-later too (see its header). A bulk export of conjugations would have to be GPL as well |
 | The editor of "My notes" (`static/vendor/jodit-4.22.3/`) | [Jodit](https://github.com/xdan/jodit) 4.22.3 | MIT | Unchanged, with its licence next to it |
 | Neural models of `/translator` (`translator/models.py`; not in the project, the browser downloads them) and their engine (`static/vendor/bergamot-0.4.9/`) | Firefox translation models by Mozilla ([mozilla/translations](https://github.com/mozilla/translations)); [Bergamot translator](https://github.com/browsermt/bergamot-translator) 0.4.9 | MPL-2.0 | The engine's files stay under the MPL, with its licence and a link to the source next to them |
+| Outlines of the admin panel's language map (`static/language-map.json`) | [Natural Earth](https://www.naturalearthdata.com), simplified by `scripts/make_language_map.py`; Crimea drawn as Ukraine | Public domain | Nothing; credited as a courtesy |
 | Icons in the pictures of lessons (`langsites/data/icons.json`) | [Tabler Icons](https://tabler.io/icons) (Paweł Kuna); a few from [Lucide](https://lucide.dev) | MIT; ISC | Keep the copyright notices |
 | Bootstrap, Bootstrap Icons (the search icon in the CSS) | CDN / inlined | MIT | — |
 

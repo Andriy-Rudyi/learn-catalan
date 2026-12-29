@@ -15,6 +15,7 @@
                   "mistakes": [["the wrong sentence", "the right one", "why"]]}],
      "vocabulary": [... the same, words by topic; not every section has it ...],
      "phonetics": [... the same ...],
+     "writing": [... the same, with letters to trace; not every section has it ...],
      "conjugator": [... the same, a table of forms per verb ...],
      "course": [... the same ...],
      "text_example": "a short text for the Text page"}
@@ -31,6 +32,20 @@ read in the language being learnt, a picture of its own and recordings to
 browser, the words hidden until asked for.
 ``"numbered": true`` in an exercise: its questions bring their own numbers. Icons are named in ``data/icons.json``
 (``flask langsites icons`` adds more).
+
+``"sheet"`` (a writing lesson, once for all its languages) is what one
+traces, on the page and on the practice sheets of its PDF: ``{"style":
+"print" or "hand", "letters": [["А", "а", "ма́ма"]]}`` (printed letters from
+strokes.py, handwritten ones from the fonts of hands.py; an empty capital: only
+the small letter) or ``"lines":
+["Добрий день!"]``; the words are in the lesson's examples, with their
+translations.
+
+``"alphabet": true`` marks the phonetics lesson with the alphabet: the section's
+menu begins with it.
+
+``"sound"`` names a phonetics lesson for the tongue twisters of its sound
+(phonetics/twisters.py).
 
 ``explained_in`` is the language the explanations are written in:
 Ukrainian for the sections learnt from Ukrainian, English for the
@@ -50,6 +65,13 @@ French visitors get a language closer to theirs than Ukrainian). The lesson
 then says which (``explained_in``) and whether that is not the visitor's
 language (``fallback``), so the page can say so; no note in the section's
 own language, whose lessons are explained in another by design.
+
+Videos about the topic of a lesson are in ``data/<code>/videos.json``, by part
+and by the lesson's top-level title (the numbers move when lessons are added)::
+
+    {"grammar": {"<title>": [{"id": "YouTube's id", "title": "...", "channel": "..."}]}}
+
+They stay on YouTube. A lesson without a video on its very topic has none.
 """
 
 import functools
@@ -78,13 +100,23 @@ PLACES = ('on', 'in', 'under', 'above', 'front', 'behind', 'beside', 'between', 
 # another language would be half a page in it.
 _OWN = ('picture', 'more', 'mistakes')
 
-_PARTS = ('grammar', 'vocabulary', 'phonetics', 'conjugator', 'course')
+_PARTS = ('grammar', 'vocabulary', 'phonetics', 'writing', 'conjugator', 'course')
 
 
 @functools.lru_cache(maxsize=8)
 def _read(code):
     try:
         with io.open(os.path.join(DATA_DIR, code, 'content.json'), encoding='utf-8') as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
+@functools.lru_cache(maxsize=8)
+def videos(code):
+    """The videos of a section's lessons: part -> title -> list."""
+    try:
+        with io.open(os.path.join(DATA_DIR, code, 'videos.json'), encoding='utf-8') as handle:
             return json.load(handle)
     except (OSError, ValueError):
         return {}
@@ -116,7 +148,9 @@ def load(code, lang=None):
     shown = dict(content)
     for part in _PARTS:
         if part in content:
-            shown[part] = [_shown(item, lang or base, base, lang == code) for item in content[part]]
+            clips = videos(code).get(part, {})
+            shown[part] = [dict(_shown(item, lang or base, base, lang == code), videos=clips.get(item.get('title'), ()))
+                           for item in content[part]]
     return shown
 
 

@@ -9,7 +9,6 @@ import click
 from flask.cli import AppGroup
 
 from flaskblog import db
-from flaskblog.languages import CODES
 from flaskblog.models import Translator, User
 from flaskblog.translate import service
 
@@ -37,8 +36,8 @@ def _user(username):
 
 
 def _lang(code):
-    if code != service.ALL_LANGUAGES and code not in CODES:
-        raise click.ClickException('Невідома мова {}. Мови: {}, або *.'.format(code, ', '.join(CODES)))
+    if code != service.ALL_LANGUAGES and not service.language_exists(code):
+        raise click.ClickException('Невідома мова {}. Мови: {}, або *.'.format(code, ', '.join(service.PLATFORM_LANGUAGES)))
     return code
 
 
@@ -73,7 +72,7 @@ def export_command(lang, dictionary, interface):
     """Write LANG's translations from the database into the project's files,
     so they are kept with the code (commit them afterwards)."""
     _lang(lang)
-    if dictionary:
+    if dictionary and lang in service.dictionary_languages():
         rows = service.export_dictionary(lang)
         path = os.path.join(DICTIONARY_DIR, lang + '.csv')
         with open(path, 'w', encoding='utf-8', newline='') as handle:
@@ -85,9 +84,8 @@ def export_command(lang, dictionary, interface):
     if interface and lang in service.interface_languages():
         entries = service.export_interface(lang)
         path = os.path.join(CATALOG_DIR, lang + '.py')
-        from flaskblog.languages import LANGUAGES
         with open(path, 'w', encoding='utf-8') as handle:
-            handle.write(_CATALOG_HEADER.format(name=LANGUAGES[lang].name, code=lang))
+            handle.write(_CATALOG_HEADER.format(name=service.PLATFORM_LANGUAGES[lang].name, code=lang))
             for source, text in entries:
                 handle.write('    {}: {},\n'.format(json.dumps(source, ensure_ascii=False),
                                                      json.dumps(text, ensure_ascii=False)))

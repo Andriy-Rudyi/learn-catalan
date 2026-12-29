@@ -1,0 +1,35 @@
+{#- The list of tongue twisters, Catalan or of a language section: lang is the
+    language's code, say_lang the voice (phonetics/twisters.py: page). -#}
+<div class="grammar phonetics">
+  <h1>{{ _('Скоромовки') }} <span class="beta-badge beta-badge-lg">Beta</span></h1>
+  <p class="text-muted">
+    {{ _('Кожна скоромовка тренує один звук. Послухайте її повільно, повторіть, а тоді пришвидшуйтеся.') }}
+    {% if say_lang == 'ca' %}{{ _('Слова записані синтезованим голосом: натисніть 🔊 ще раз, і їх прочитає інший.') }}{% endif %}
+    {% if say_lang == 'ca' and feature('faq') %}
+      <a href="{{ url_for('main.faq', _anchor='sound') }}">{{ _('Не чути звуку?') }}</a>
+    {% endif %}
+    {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}
+  </p>
+
+  {% for item in twisters %}
+    <article class="content-section twister" id="{{ item.slug }}">
+      <div class="d-flex flex-wrap align-items-center gap-2 small mb-2">
+        <strong lang="{{ lang }}">{{ item.spelling }}</strong>
+        <span class="ipa">[{{ item.ipa }}]</span>
+        <span class="badge bg-body-secondary text-body-secondary">{{ _(levels[item.level]) }}</span>
+        <span class="text-muted">{{ _('народна') if item.origin == 'folk' else _('написана для сайту') }}</span>
+      </div>
+      <p class="twister-text mb-1" lang="{{ lang }}">{{ item.text }}</p>
+      {% if item[locale] %}<p class="text-muted mb-2">{{ item[locale] }}</p>{% endif %}
+      <div class="d-flex flex-wrap align-items-center gap-2 record-row">
+        <button class="btn-speak btn-speak-text" type="button" data-say="{{ item.text }}" data-lang="{{ say_lang }}" data-rate="{{ slow }}">🐢 {{ _('Повільно') }}</button>
+        <button class="btn-speak btn-speak-text" type="button" data-say="{{ item.text }}" data-lang="{{ say_lang }}" data-rate="{{ normal }}">🔊 {{ _('Звичайний темп') }}</button>
+        <button class="btn-record btn-speak-text" type="button" data-say="{{ item.text }}" data-lang="{{ say_lang }}"
+                aria-label="{{ _('Запиши себе й порівняй') }}: {{ item.text }}"><span class="btn-record-icon">🎙</span> <span class="btn-record-label">{{ _('Запиши себе й порівняй') }}</span></button>
+        {% if item.lesson %}{% set lesson_title, lesson_url = lessons[item.lesson] %}
+        <span class="small">{{ _('Урок:') }} <a href="{{ lesson_url }}">{{ lesson_title }}</a></span>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>
