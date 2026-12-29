@@ -50,6 +50,7 @@
   var CONTEXT = 8;   // words sent on each side of a click (reader/phrases.py)
   var state = { history: [], active: -1, request: 0, selected: null };
   var cache = {};
+  var picker = null;   // the notes mode of a book (book-notes.js) takes the words clicked
 
   // -- helpers -------------------------------------------------------------------
   function el(tag, className, text) {
@@ -236,6 +237,10 @@
     list.forEach(function (span) { span.classList.remove('is-active'); });
     mark(from, to - from + 1);
     openSheet(list[from]);
+    if (picker) {
+      picker(from, to);
+      return;
+    }
     if (text.length > S.phraseMax) {
       state.request += 1;
       // Too much for the server, not for the book or the model.
@@ -549,6 +554,10 @@
     } else if (span.scrollIntoView) {
       span.scrollIntoView({ block: 'nearest' });
     }
+    if (picker) {
+      picker(index, index);
+      return;
+    }
     var previous = index > 0 ? list[index - 1].textContent : '';
     var near = context(list, index);
     ask(config.wordUrl + '?w=' + encodeURIComponent(span.textContent) + '&prev=' + encodeURIComponent(previous) +
@@ -811,6 +820,21 @@
         state.active = -1;
         wrapWords();
         showEmpty();
+      },
+      // For book-notes.js: the words, their marking, and the panel to write in.
+      words: words,
+      mark: mark,
+      open: openSheet,
+      panel: function () {
+        state.request += 1;   // a word still being looked up is not shown
+        els.empty.hidden = true;
+        els.body.textContent = '';
+        return els.body;
+      },
+      pick: function (taken) {
+        picker = taken;
+        state.request += 1;
+        showEmpty();
       }
     };
   } else {
@@ -850,7 +874,7 @@
       select(state.active < 0 ? 0 : state.active - 1);
     } else if (event.key === 'Enter' && state.active >= 0) {
       event.preventDefault();
-      var first = els.body.querySelector('.reader-chip');
+      var first = els.body.querySelector('.reader-chip, textarea');
       if (first) { first.focus(); }
     }
   });

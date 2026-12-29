@@ -140,6 +140,9 @@ html.no-flex-gap .reader-reading-links > :not(:last-child) { margin-right: .35re
 html.no-flex-gap .reader-chips > :not(:last-child) { margin-right: .35rem; }
 
 /* main.css */
+html.no-flex-gap .book-note-actions > :not(:last-child) { margin-right: .5rem; }
+
+/* main.css */
 html.no-flex-gap .translator-sentence-head > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */

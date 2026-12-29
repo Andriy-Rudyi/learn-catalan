@@ -26,6 +26,7 @@
     {% if audiobook %}
       <a class="btn btn-outline-info mt-3" href="{{ url_for('reader.listen', slug=work.slug) }}">🎧 {{ _('Слухати аудіокнигу') }}</a>
     {% endif %}
+    <a class="btn btn-outline-info mt-3" href="{{ notes_url }}">📝 {{ _('Мої нотатки до книги') }}</a>
   </div>
 
   <div class="reading-columns">
