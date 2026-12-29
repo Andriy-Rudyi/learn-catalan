@@ -960,5 +960,25 @@
    "ca": "Temes, recursos, personatges, citacions i preguntes d’assaig. Amb explicacions en català i en anglès.",
    "de": "Themen, Stilmittel, Figuren, Zitate und Essayfragen. Erklärungen auf Deutsch und Englisch."
   }
+ },
+ {
+  "date": "2026-12-29",
+  "path": "/german/grammar",
+  "title": {
+   "uk": "Німецька А2 тепер українською",
+   "en": "German A2, now in Ukrainian",
+   "es": "Alemán A2, ahora en ucraniano",
+   "fr": "Allemand A2, maintenant en ukrainien",
+   "ca": "Alemany A2, ara en ucraïnès",
+   "de": "Deutsch A2 jetzt auf Ukrainisch"
+  },
+  "text": {
+   "uk": "Усі 81 урок граматики А2 перекладено українською: правила, приклади, типові помилки й завдання. Каталанська та іспанська лишилися.",
+   "en": "All 81 A2 grammar lessons are now explained in Ukrainian too: rules, examples, usual mistakes and exercises. Catalan and Spanish are still there.",
+   "es": "Las 81 lecciones de gramática A2 se explican ahora también en ucraniano: reglas, ejemplos, errores típicos y ejercicios. Siguen también en español y en catalán.",
+   "fr": "Les 81 leçons de grammaire A2 sont désormais expliquées aussi en ukrainien : règles, exemples, erreurs typiques et exercices. Le catalan et l’espagnol restent disponibles.",
+   "ca": "Les 81 lliçons de gramàtica A2 s’expliquen ara també en ucraïnès: regles, exemples, errors típics i exercicis. Continuen també en català i castellà.",
+   "de": "Alle 81 Grammatiklektionen A2 gibt es jetzt auch auf Ukrainisch: Regeln, Beispiele, typische Fehler und Übungen. Katalanisch und Spanisch bleiben erhalten."
+  }
  }
 ]
