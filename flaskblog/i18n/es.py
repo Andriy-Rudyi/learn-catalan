@@ -1361,4 +1361,42 @@ MESSAGES = {
     'Сторінки новин': 'Páginas de novedades',
     'Новіші': 'Más recientes',
     'Старіші': 'Más antiguas',
+
+    # Notes to a book (flaskblog/notes/books.py)
+    'Натисніть слово, щоб зробити нотатку до його речення, або виділіть потрібні слова.':
+        'Pulsa una palabra para escribir una nota sobre su frase, o selecciona las palabras que quieras.',
+    'Нотатка до всього розділу': 'Nota sobre todo el capítulo',
+    'Нотатки до розділу': 'Notas de este capítulo',
+    'Усі нотатки до книги': 'Todas las notas del libro',
+    'Ваша нотатка': 'Tu nota',
+    'Вилучити цю нотатку?': '¿Quitar esta nota?',
+    'Не вдалося зберегти: перевірте зв’язок і чи ви досі в акаунті. Текст лишився тут.':
+        'No se pudo guardar: comprueba la conexión y que sigues con la sesión iniciada. El texto sigue aquí.',
+    'Не вдалося вилучити. Спробуйте ще раз.': 'No se pudo quitar. Inténtalo de nuevo.',
+    'Спершу збережіть або скасуйте цю нотатку.': 'Primero guarda o cancela esta nota.',
+    'Задовга цитата: виділіть менше.': 'La cita es demasiado larga: selecciona menos.',
+    'Напишіть текст нотатки.': 'Escribe el texto de la nota.',
+    'Мої нотатки до книги': 'Mis notas del libro',
+    'Забагато нотаток до цієї книги: вилучіть старі.':
+        'Hay demasiadas notas de este libro: quita algunas antiguas.',
+    'Нотатку вилучено.': 'La nota se ha quitado.',
+    'Їх бачите лише ви.': 'Solo tú las ves.',
+    'Відкрити в тексті': 'Abrir en el texto',
+    'Нотаток поки немає. Відкрийте розділ, увімкніть «Мої нотатки» над текстом і натисніть потрібне місце.':
+        'Todavía no hay notas. Abre un capítulo, activa «Mis notas» encima del texto y pulsa el lugar que quieras.',
+    'Режим читання': 'Modo de lectura',
+    'Увійдіть, щоб робити нотатки до книги.': 'Inicia sesión para tomar notas del libro.',
+    'Роман 1811 року. Після смерті батька сестри Дешвуд лишаються майже без грошей і переїжджають до скромного будинку в Девонширі. Розважлива Елінор приховує свої почуття, палка Маріанна не хоче стримувати своїх, і кожній доводиться пережити розчарування в коханні.':
+        'Novela de 1811. Tras la muerte de su padre, las hermanas Dashwood se quedan casi sin dinero y se mudan a una casa modesta en Devonshire. La sensata Elinor oculta sus sentimientos, la apasionada Marianne no quiere contener los suyos, y cada una tendrá que superar un desengaño amoroso.',
+    'Аналіз': 'Análisis',
+    'Мої нотатки': 'Mis notas',
+    'Аналіз розділу': 'Análisis del capítulo',
+    'З аналізом': 'Con análisis',
+    'Пояснення {number}': 'Explicación {number}',
+    'Попереднє': 'Anterior',
+    'Наступне': 'Siguiente',
+    'Цифри в тексті — це пояснення до нього. Натисніть цифру, щоб прочитати, або слово, щоб побачити переклад.':
+        'Los números del texto son explicaciones (en inglés). Pulsa un número para leer la suya, o una palabra para ver su traducción.',
+    'Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.':
+        'Los números del texto explican la ironía, los personajes y las costumbres de la época. Explicaciones, en inglés: {count}.',
 }

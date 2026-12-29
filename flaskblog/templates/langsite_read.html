@@ -14,6 +14,7 @@
 
   <div class="reader-grid">
     <section class="content-section reader-main">
+      {% include "partials/reading_modes.html" %}
       <header class="play-head" lang="{{ lang_site.code }}">
         <p class="play-act">{{ work.title }}</p>
         <h1 class="play-scene">{{ part_label(part) }}</h1>
@@ -56,6 +57,18 @@
     </aside>
   </div>
 
+  {% if modes.analysis %}
+  <section class="content-section analysis-list" id="analysis">
+    <h2 class="h5">{{ _('Аналіз розділу') }}</h2>
+    <ol>
+      {% for note in modes.analysis %}
+      <li id="analysis-{{ note.number }}"><a class="book-note-quote" href="#mark-{{ note.number }}" data-mark="{{ note.number }}" lang="{{ lang_site.code }}">{{ note.quote }}</a>
+        <p lang="{{ note.lang }}">{{ note.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
   <nav class="reading-pager" aria-label="{{ _('Зміст') }}">
     {% if number > 1 %}
       <a class="btn btn-outline-secondary" rel="prev"
@@ -73,4 +86,5 @@
 {% block scripts %}
 {% if panel_config.model %}{% include 'partials/neural_model.html' %}{% endif %}
 <script src="{{ url_for('static', filename='reader.js') }}"></script>
+{% include "partials/reading_modes_script.html" %}
 {% endblock %}

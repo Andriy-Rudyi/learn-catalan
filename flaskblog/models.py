@@ -753,6 +753,35 @@ class UserNote(db.Model):
         return f"UserNote('{self.title}', '{self.lang}')"
 
 
+class BookNote(db.Model):
+    """A reader's own note to a book of /reading (``lang`` "ca") or of a
+    language section, written beside its text (flaskblog/notes/books.py).
+    ``part`` is the chapter or scene, counted from 1;
+    ``first_word`` and ``last_word`` are the places of the passage it is
+    about (words of the chapter counted from 0, as static/reader.js counts
+    them) and ``quote`` that passage: all three empty for a note to the
+    whole chapter."""
+
+    TEXT_LENGTH = 5000
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
+    lang = db.Column(db.String(5), nullable=False)
+    work = db.Column(db.String(80), nullable=False)
+    part = db.Column(db.Integer, nullable=False)
+    first_word = db.Column(db.Integer, nullable=True)
+    last_word = db.Column(db.Integer, nullable=True)
+    quote = db.Column(db.Text, nullable=True)
+    text = db.Column(db.Text, nullable=False)
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    __table_args__ = (db.Index('ix_book_note_user_work', 'user_id', 'lang', 'work'),)
+
+    def __repr__(self):
+        return f"BookNote('{self.work}', {self.part})"
+
+
 class UserAIKey(db.Model):
     """Someone's own API key for an AI provider (flaskblog/ai_keys): their
     photos of notes are read with it, and the

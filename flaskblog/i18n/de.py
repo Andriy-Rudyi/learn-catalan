@@ -1390,4 +1390,42 @@ MESSAGES = {
     'Сторінки новин': 'Seiten der Neuigkeiten',
     'Новіші': 'Neuere',
     'Старіші': 'Ältere',
+
+    # Notes to a book (flaskblog/notes/books.py)
+    'Натисніть слово, щоб зробити нотатку до його речення, або виділіть потрібні слова.':
+        'Tippen Sie auf ein Wort, um eine Notiz zu seinem Satz zu schreiben, oder markieren Sie die gewünschten Wörter.',
+    'Нотатка до всього розділу': 'Notiz zum ganzen Kapitel',
+    'Нотатки до розділу': 'Notizen zu diesem Kapitel',
+    'Усі нотатки до книги': 'Alle Notizen zum Buch',
+    'Ваша нотатка': 'Ihre Notiz',
+    'Вилучити цю нотатку?': 'Diese Notiz entfernen?',
+    'Не вдалося зберегти: перевірте зв’язок і чи ви досі в акаунті. Текст лишився тут.':
+        'Speichern nicht möglich: Prüfen Sie die Verbindung und ob Sie noch angemeldet sind. Der Text ist noch hier.',
+    'Не вдалося вилучити. Спробуйте ще раз.': 'Entfernen nicht möglich. Versuchen Sie es noch einmal.',
+    'Спершу збережіть або скасуйте цю нотатку.': 'Speichern Sie diese Notiz zuerst oder brechen Sie sie ab.',
+    'Задовга цитата: виділіть менше.': 'Das Zitat ist zu lang: Markieren Sie weniger.',
+    'Напишіть текст нотатки.': 'Schreiben Sie den Text der Notiz.',
+    'Мої нотатки до книги': 'Meine Notizen zum Buch',
+    'Забагато нотаток до цієї книги: вилучіть старі.':
+        'Zu viele Notizen zu diesem Buch: Entfernen Sie einige alte.',
+    'Нотатку вилучено.': 'Die Notiz wurde entfernt.',
+    'Їх бачите лише ви.': 'Nur Sie sehen sie.',
+    'Відкрити в тексті': 'Im Text öffnen',
+    'Нотаток поки немає. Відкрийте розділ, увімкніть «Мої нотатки» над текстом і натисніть потрібне місце.':
+        'Noch keine Notizen. Öffnen Sie ein Kapitel, schalten Sie über dem Text „Meine Notizen“ ein und tippen Sie auf die gewünschte Stelle.',
+    'Режим читання': 'Lesemodus',
+    'Увійдіть, щоб робити нотатки до книги.': 'Melden Sie sich an, um Notizen zum Buch zu machen.',
+    'Роман 1811 року. Після смерті батька сестри Дешвуд лишаються майже без грошей і переїжджають до скромного будинку в Девонширі. Розважлива Елінор приховує свої почуття, палка Маріанна не хоче стримувати своїх, і кожній доводиться пережити розчарування в коханні.':
+        'Roman von 1811. Nach dem Tod ihres Vaters bleiben die Schwestern Dashwood fast mittellos zurück und ziehen in ein bescheidenes Haus in Devonshire. Die vernünftige Elinor verbirgt ihre Gefühle, die leidenschaftliche Marianne will ihre nicht zügeln, und beide müssen eine Enttäuschung in der Liebe durchleben.',
+    'Аналіз': 'Analyse',
+    'Мої нотатки': 'Meine Notizen',
+    'Аналіз розділу': 'Analyse des Kapitels',
+    'З аналізом': 'Mit Analyse',
+    'Пояснення {number}': 'Erklärung {number}',
+    'Попереднє': 'Vorherige',
+    'Наступне': 'Nächste',
+    'Цифри в тексті — це пояснення до нього. Натисніть цифру, щоб прочитати, або слово, щоб побачити переклад.':
+        'Die Zahlen im Text sind Erklärungen (auf Englisch). Tippen Sie auf eine Zahl, um sie zu lesen, oder auf ein Wort, um die Übersetzung zu sehen.',
+    'Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.':
+        'Die Zahlen im Text erklären Ironie, Figuren und Bräuche der Zeit. Erklärungen auf Englisch: {count}.',
 }
