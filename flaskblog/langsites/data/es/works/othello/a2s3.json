@@ -1,0 +1,664 @@
+{
+ "act": 2,
+ "scene": 3,
+ "setting": "Sala del castillo.",
+ "blocks": [
+  {
+   "stage": "Salen OTELO, DESDÉMONA, CASIO y acompañamiento."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Miguel, amigo mío, quédate esta noche a guardar el castillo. No olvidemos aquel prudente precepto de la moderación en la alegría."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Ya he dado mis órdenes a Yago. Con todo eso, tendré la vigilancia necesaria."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Yago es hombre de bien. Buenas noches, Casio. Mañana temprano te hablaré. Ven, amor mío [A Desdémona]: después de comprar un objeto entra el disfrutar de él. Todavía no hemos llegado a la posesión, esposa mía. Buenas noches."
+   ]
+  },
+  {
+   "stage": "Vanse todos menos Casio y Yago."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Buenas noches, Yago. Es preciso hacer la guardia."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Aún tenemos una hora: no han dado las diez. El general nos ha despedido tan pronto, por quedarse solo con Desdémona. Y no me extraña: aún no la ha disfrutado, y por cierto que es digna del mismo Jove."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Sí que es mujer bellísima."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y tiene trazas de ser alegre y saltadora como un cabrito."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Me parece lozana y hermosa."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Tiene ojos muy provocativos. Parece que tocan a rebato."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Y a pesar de eso, su mirada es honesta."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Has oído su voz tan halagüeña que convida a amar?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Ciertamente que es perfectísima."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Benditas sean sus bodas! Ven, teniente mío: vaciemos un tonel de vino de Chipre a la salud de Otelo. Allá fuera tengo dos amigos que no dejarán de acompañarnos."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Mala noche para eso, Yago. Mi cabeza no resiste el vino. ¿Por qué no se habrá inventado otra manera de pasar el rato?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Es broma entre amigos. Nada más que una copa. Lo demás lo beberé yo por vos, si os empeñáis en decir que no."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Esta noche no he bebido más que un vaso de vino y ese aguado, y así y todo ya siento los efectos. Mi debilidad es tan grande, que no me atrevo a acrecentar el daño."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Cállate. Es noche de alegría. Darás gusto a los amigos."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Dónde están?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ahí fuera. Les diré que entren, si queréis."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Díselo, pero a fe que no lo hago de buen grado."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Con otra copa más que yo le haga beber, sobre la de esta tarde, se alborotará más que un gozquecillo ladrador. Ese Rodrigo, que es un necio, loco de amor, ha bebido esta noche largo y tendido a la salud de Desdémona. Él hace la guardia y con él tres mancebos de Chipre, nobles, pundonorosos y valientes, a quienes ya he exaltado los cascos con largas libaciones. Veremos si Casio, mezclado con esta tropa de borrachos, hace alguna locura, que le acarree enemistades en la isla. Aquí viene. Si esto me sale bien, adelantarán mucho mis proyectos."
+   ]
+  },
+  {
+   "stage": "Sale Casio con Montano y criados con ánforas de vino."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Por Dios vivo… ya siento el efecto."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Pues si no ha sido nada: apenas una botella."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Ea! ¡Traed vino! [Canta] ¡Sacudid, sacudid las copas: el soldado es mortal, y debe beber sin término! ¡Más vino, amigos!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Linda canción, a fe mía!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "En Inglaterra la oí: tierra de grandes bebedores. Nada valen en cotejo con ellos daneses, alemanes y flemáticos holandeses."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Bebe más el inglés?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Fácil le es poner debajo de la mesa al danés, y con poca fatiga al alemán, y antes de apurar la última botella, al holandés."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Brindo por el general."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Oh, dulce Inglaterra! [Canta] «Hubo un rey, noble y caballero, que se llamaba Esteban: las calzas le costaban un doblón, y se enojaba de gastar tanto dinero, y llamaba al sastre ladrón. Si esto hacía el que era tan gran monarca, ¿qué has de hacer tú, pobre pechero? ¡A cuántos perdió el subirse a mayores!» ¡Más vino!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Más me gusta esta canción que la primera."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Queréis que la repita?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "No, porque quien tales cosas canta merece perder su empleo. En fin, Dios es poderoso, y unos se salvarán y otros se condenarán."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Bien dicho, teniente Casio."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Sin agravio del gobernador, ni de ningún otro personaje, yo creo que me salvaré."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y yo también lo creo, mi teniente."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Pero permitidme que os diga que primero me he de salvar yo, porque el teniente debe ir antes que el alférez. Basta. Cada cual a su negocio… No creáis que estoy borracho, amigos míos. Ved: aquí está mi alférez: esta es mi mano derecha, esta mi mano izquierda: os aseguro que no estoy borracho. ¿No veis que hablo con sustancia y concierto?"
+   ]
+  },
+  {
+   "speaker": "TODOS",
+   "lines": [
+    "Habláis en todo seso."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Ya lo creo! En entera razón. No vayáis a creer que estoy borracho."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Vamos a la explanada a hacer la guardia."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Habéis visto a ese mancebo que acaba de irse? Digno es de mandar al lado del mismo César. ¡Lástima que tenga ese vicio, equinoccio de su virtud, porque la iguala! ¡Cuánto lo siento! ¡Pobre isla de Chipre si cuando se la confiara Otelo, acertase Casio a padecer este accidente!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Suele embriagarse?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Todas las noches antes de acostarse. Tardaría más de 24 horas en dormirse, si con la bebida no arrullara el sueño."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Bien haríamos en avisar al gobernador con tiempo. Puede que no haya reparado en ello. Tal es la estimación que profesa a Casio, cuyas buenas cualidades compensan sus defectos. ¿No es verdad?"
+   ]
+  },
+  {
+   "stage": "Sale Rodrigo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué hay de nuevo? Vete detrás de Casio: no te detengas."
+   ]
+  },
+  {
+   "stage": "Se va Rodrigo."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¡Lástima que el moro otorgue tanta amistad y confianza a un hombre dominado por tan feo vicio! Convendrá hablar a Otelo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No he de ser yo quien le hable, porque quiero muy de veras a Casio, y me alegraría de curarle. ¿Oyes el ruido?"
+   ]
+  },
+  {
+   "stage": "Voces dentro."
+  },
+  {
+   "stage": "Sale Casio persiguiendo a Rodrigo."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Infame, perverso!"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Qué sucede, mi teniente?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Tú enseñarme a mí? ¡Mil palos le he de dar, a fe de quien soy!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Tú apalearme!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Y todavía te atreves a replicar?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Manos quedas, señor teniente."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Déjame, o te señalo en la cara."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Estáis beodo."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Beodo yo?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "[A Rodrigo] Echa a correr gritando: «favor, alarma.»"
+   ]
+  },
+  {
+   "stage": "Se va Rodrigo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Paz, señores. ¡Favor, favor! ¡orden! ¡Buena guardia está la nuestra!"
+   ]
+  },
+  {
+   "stage": "Óyese el tañido de una campana."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Quién tocará la campana? ¡Qué alboroto! ¡Válgame el cielo! Deteneos, señor teniente. Camináis ciego a vuestra ruina."
+   ]
+  },
+  {
+   "stage": "Sale Otelo con sus criados."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué ha sucedido?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Yo me voy en sangre. Me han herido de muerte."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Deteneos!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Deteneos, teniente Casio! ¡Montano, amigos míos! ¿Tan olvidados estáis de vuestras obligaciones? ¿No veis que el general os está dando sus órdenes?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Qué pendencia es esta? ¿Estamos entre turcos, o nos destrozamos a nosotros mismos, ya que el cielo no permitió que ellos lo hiciesen? Si sois cristianos, contened vuestras iras, o caro le ha de costar al primero que levante el arma o dé un paso más. Haced callar esta campana que altera el sosiego de la isla. ¿Qué es esto, caballeros? Tú, mi buen Yago, ¿por qué palideces? Cuéntamelo todo. ¿Quién comenzó la pendencia? No me ocultes nada. Tu lealtad invoco."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "El motivo no lo sé. Hace poco estaban en tanta paz y armonía como dos novios antes de entrar en el lecho, pero de repente, como si alguna maligna influencia sideral los hubiese tocado, desenvainan los aceros y se atacan y pelean a muerte. Repito que no sé la causa de la rencilla. ¡Ojalá yo hubiera perdido, lidiando bizarramente en algún combate glorioso, las dos piernas que me trajeron a ser testigo de tal escena!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Por qué tal atropello, amigo Casio?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Perdonadme, señor: ahora no puedo deciros nada."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Y vos, amigo Montano, que solíais ser tan cortés, y que aun de joven teníais fama bien ganada de prudente, ¿cómo habéis venido a perderla ahora, cual si fuerais cualquier pendenciero nocturno? Respondedme."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Mis heridas apenas me lo consienten, señor. Vuestro alférez Yago os podrá responder por mí. No tengo conciencia de haber ofendido a nadie esta noche, de obra ni de palabra, a no ser que sea agravio el defender la propia existencia contra un agresor injusto."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Vive Dios! Ya la sangre y la pasión vencen en mí al juicio. Y si llego a enojarme y a levantar el brazo, juro que el más esforzado ha de caer por tierra. Decidme cómo empezó la cuestión, quién la provocó. ¡Infeliz de él, aunque fuera mi hermano gemelo! ¿Estabais locos? Cuando todavía resuenan en el castillo los gritos de guerra, cuando aún estarán llenas de terror las gentes de la isla, ¿mis propios guardas han de alterar el sosiego de la noche con disputas y rebatos? Dímelo con verdad, Yago. ¿Quién comenzó?"
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "No te juzgaré buen soldado, si por amistad con Casio faltas a la verdad."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No me obliguéis tan duramente. Antes que faltar a mi amigo Casio, me mordería la lengua. Pero hablaré, porque creo que el decir yo la verdad no le perjudica en nada. Las cosas pasaron así, señor gobernador. Estaba Montano hablando conmigo, cuando se nos acercó un mancebo pidiéndonos ayuda contra Casio que venía detrás de él, espada en mano. Este amigo se interpuso y rogó a Casio que se detuviera. Yo corrí detrás del fugitivo, para que no alarmara al pueblo con sus gritos, como al fin sucedió, porque no pude alcanzarle. Con esto volví a donde sonaba ruido de espadas, y juramentos de Casio, que nunca hasta esta noche se le habían oído. Andaba entre ellos tan recia y trabada la pelea como cuando vos los separasteis. Nada más sé ni puedo deciros. El hombre es hombre, y el más justo cae y peca. Y tengo para mí que aunque Casio golpeó a Montano, como hubiera podido golpear a su mejor amigo en un arrebato de furor, fue sin duda porque había recibido del fugitivo alguna ofensa intolerable."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "La amistad que con Casio tienes, y tu natural benévolo, amigo Yago, te mueven a disculparle. Mucho te quiero, Casio, pero ya no puedes ser mi teniente."
+   ]
+  },
+  {
+   "stage": "Sale Desdémona."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ved: con el alboroto habéis despertado a mi esposa. Voy a hacer en vosotros un ejemplar castigo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Qué ha sido esto?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ya está acabado todo, amiga mía. Vámonos a descansar. Yo haré curar vuestra herida, caballero [A Montano]. Yago, procura calmar al pueblo, si es que anda alterado con la riña. Vámonos, Desdémona. Esta es la vida del guerrero. Hasta en el seno del placer viene a despertarle ruido de armas."
+   ]
+  },
+  {
+   "stage": "Quedan solos Casio y Yago."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Estáis herido, teniente?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Sí, y no hay cirujano que pueda curarme."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡No lo quiera Dios!"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡He perdido la fama, el buen nombre, lo más espiritual y puro de mi ser, y solo me queda la parte brutal! ¡El buen nombre, el buen nombre, Yago!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Por Dios vivo, creí que habíais recibido alguna herida material, la cual debiera angustiaros más que la pérdida de la fama. La fama no es sino vano ruido y falsedad e impostura, que las más veces se gana sin mérito y se pierde sin culpa. Y si vos no dais por perdida la fama, de fijo que no la habéis perdido. ¡Valor, amigo Casio! Medios tenéis para volver a la gracia del general. Os ha quitado el empleo en un momento de ira, y más por política y buen parecer, que por mala intención. Así pega uno a veces al perro fiel, para asustar al bravo león. Suplicadle, pedidle perdón, y todo os lo concederá."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Cómo ha de atreverse a suplicar nada a un jefe tan íntegro y bueno, un oficial tan perdido, borracho, y sin seso como yo! ¡Embriagarme yo, perder el juicio, hablar por los codos, disputar, decir bravatas y reñir hasta con mi sombra! ¿Cómo te llamaré, espíritu incorpóreo del vino, que aún no tienes nombre? Sin duda que debo llamarte demonio."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Y a quién perseguíais con el acero desnudo? ¿Qué os había hecho?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Lo ignoro."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Es posible?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Muchas cosas recuerdo, pero todas confusas e incoherentes. Solo sé que hubo una pendencia, pero de la causa no puedo dar razón. ¡Dios mío! ¿No es buena locura que los hombres beban a su propio enemigo, y que se conviertan, por medio del júbilo y de la algazara, en brutos animales?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ya os vais serenando. ¿Cómo habéis recobrado el juicio tan pronto?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "El demonio de la ira venció al de la embriaguez. Un defecto provoca a otro, para que yo me avergüence más y más de mí mismo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Esa moral es severa con exceso. Por la hora, por el lugar, y por el estado intranquilo de la isla, valiera más que esto no hubiera sucedido, pero ya que pasó y no podéis remediarlo, tratad de reparar el yerro."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Cuando yo le vuelva a pedir mi empleo, me llamará borracho. Aunque yo tuviera todas las bocas de la hidra, esta respuesta bastaría para hacerlas callar. ¡Pasar yo en breve rato desde el estado de hombre juicioso al de loco frenético y luego al de bestia! ¡Qué horror! Cada copa es una maldición del infierno, cada botella un demonio."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No digáis eso, que el buen vino alegra el corazón humano, cuando no se abusa de él. No creo, teniente Casio, que dudaréis de la firmeza de mi amistad."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Tengo pruebas de ello. ¡Borracho yo!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Vos y cualquiera puede emborracharse alguna vez. Ahora oíd lo que os toca hacer. La mujer de nuestro gobernador le domina a él, porque él está encantado y absorto en la contemplación de su belleza. Decidle la verdad, ponedla por intercesora, para que os restituya vuestro empleo. Ella es tan buena, dulce y cariñosa que hará de seguro más de lo que acertéis a pedirla: ella volverá a componer esa amistad quebrada entre vos y su esposo, y apostaría toda mi dicha futura a que este disgustillo sirve para estrecharla más y más."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Me das un buen consejo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Y tan sincero y honrado como es mi amistad hacia vos."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Así lo creo. Lo primero que haré mañana será rogar a Desdémona, que interceda por mí. Si ella me abandona, ¿qué esperanza puede quedarme?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Bien decís. Buenas noches, teniente. Voy a la guardia."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Buenas noches, Yago."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Y quién dirá que soy un malvado, y que no son buenos y sanos mis consejos? Ese es el único modo de persuadir a Otelo, y muy fácil es que Desdémona interceda en favor de él, porque su causa es buena, y porque Desdémona es más benigna que un ángel del cielo. Y poco le ha de costar persuadir al moro. Aunque le exigiera que renegase de la fe de Cristo, de tal manera le tiene preso en la red de su amor, que puede llevarle a donde quiera, y le maneja a su antojo. ¿En qué está mi perfidia, si aconsejo a Casio el medio más fácil de alcanzar lo que desea? ¡Diabólico consejo el mío! ¡Arte propia del demonio engañar a un alma incauta con halagos que parecen celestiales! Así lo hago yo, procurando que este necio busque la intercesión de Desdémona, para que ella niegue al moro en favor de él. Y entre tanto yo destilaré torpe veneno en los oídos del moro, persuadiéndole que Desdémona pone tanto empeño en que no se vaya Casio, porque quiere conservar su ilícito amor. Y cuanto ella haga por favorecerle, tanto más crecerán las sospechas de Otelo. De esta manera convertiré el vicio en virtud, tejiendo con la piedad de Desdémona la red en que ambos han de caer."
+   ]
+  },
+  {
+   "stage": "Sale Rodrigo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué novedades traes, Rodrigo?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Sigo la caza, pero sin fruto. Mi dinero se acaba: esta noche me han apaleado, y creo que el mejor desenlace de todo sería volverme a Venecia, con alguna experiencia de más, harto duramente adquirida, y con algunos ducados de menos."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Pobre del que no tiene paciencia! ¿Qué herida se curó de primera intención? No procedemos por ensalmos, sino con maña y cautela, y dando tiempo al tiempo. ¿No ves en qué estado andan las cosas? Es verdad que Casio te ha apaleado, pero él en cambio pierde su oficio. La mala yerba crece sin sol, pero la flor temprana es señal de temprana fruta. Ten paciencia y sosiego. Vete a tu posada: luego sabrás lo restante: vete, vete. Dos cosas tengo que hacer. La primera, hacer que mi mujer ayude a Desdémona en su petición a favor de Casio: y cuando ella esté suplicando con más ahínco, me interpondré yo y hablaré al moro. No es ocasión de timideces ni de esperas."
+   ]
+  }
+ ]
+}

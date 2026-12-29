@@ -1,0 +1,598 @@
+{
+ "act": 2,
+ "scene": 1,
+ "setting": "Un puerto de Chipre.",
+ "blocks": [
+  {
+   "stage": "Salen MONTANO y dos CABALLEROS."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Qué se descubre en alta mar?"
+   ]
+  },
+  {
+   "speaker": "CABALLERO 1.º",
+   "lines": [
+    "Nada distingo, porque la tormenta crece, y confundidos mar y cielo no dejan ver ni una sola nave."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Paréceme que el viento anda muy desatado en tierra: nunca he visto en nuestra isla temporal tan horrendo. Si es lo mismo en alta mar, ¿qué quilla, por fuerte que sea, habrá podido resistir al empuje de esos montes de olas? ¿Qué resultará de aquí?"
+   ]
+  },
+  {
+   "speaker": "CABALLERO 2.º",
+   "lines": [
+    "Sin duda el naufragio de la armada de los turcos. Pero acerquémonos a la orilla, y ved cómo las espumosas olas quieren asaltar las nubes, y cómo arrojan su rugidora, ingente y líquida cabellera sobre la ardiente Osa, como queriendo apagar el brillo de las estrellas del polo inmóvil. Nunca he visto tal tormenta en el mar."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Es seguro que la armada turca ha perecido, a menos que se haya refugiado en algún puerto o ensenada. Imposible parece que resista a tan brava tempestad."
+   ]
+  },
+  {
+   "stage": "Sale otro caballero."
+  },
+  {
+   "speaker": "CABALLERO 3.º",
+   "lines": [
+    "Albricias, amigos míos. Acabó la guerra. La tormenta ha dispersado las naves turcas. Una de Venecia, que ahora llega, ha visto naufragar la mayor parte de los barcos, y a los restantes con graves averías."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Dices verdad?"
+   ]
+  },
+  {
+   "speaker": "CABALLERO 3.º",
+   "lines": [
+    "Ahora acaba de entrar en el puerto la nave, que es Veronesa. De ella ha desembarcado Miguel Casio, teniente de Otelo, el esforzado moro, quien arribará de un momento a otro, y trae toda potestad del gobierno de Venecia."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Mucho me complace la elección de tan buen gobernador."
+   ]
+  },
+  {
+   "speaker": "CABALLERO 3.º",
+   "lines": [
+    "Pero Casio, aunque se alegra del descalabro de los turcos, está inquieto y hace mil votos por que llegue salvo el moro, a quien una tempestad separó de él."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Ojalá se salve. Yo he peleado cerca de él, y es bravo capitán. Vamos a la playa, a ver si Otelo llega, o se descubre en el mar su nave, aunque sea en el límite donde el azul del cielo se confunde con el del mar."
+   ]
+  },
+  {
+   "speaker": "CABALLERO 3.º",
+   "lines": [
+    "No nos detengamos: puede estar ahí dentro de un instante."
+   ]
+  },
+  {
+   "stage": "Sale Casio."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Valerosos isleños, gracias por el amor que mostráis al moro. Ayúdele el cielo contra la furia de los elementos, que me separaron de él en lo más recio de la borrasca."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Es fuerte su navío?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Y bien carenado, y lleva un piloto de larga ciencia y experiencia. Por eso no pierdo aún toda esperanza."
+   ]
+  },
+  {
+   "stage": "Suenan dentro voces: «vela, vela»."
+  },
+  {
+   "stage": "Sale otro caballero."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Qué ruido es ese?"
+   ]
+  },
+  {
+   "speaker": "CABALLERO 2.º",
+   "lines": [
+    "El pueblo se agolpa a la playa, gritando «una vela»."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "El alma me está diciendo que es la de Otelo."
+   ]
+  },
+  {
+   "stage": "Se oye el disparo de un cañón."
+  },
+  {
+   "speaker": "CABALLERO 2.º",
+   "lines": [
+    "¿Oís el cañón? Es gente amiga."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Preguntad quién ha llegado."
+   ]
+  },
+  {
+   "speaker": "CABALLERO 2.º",
+   "lines": [
+    "No tardaré."
+   ]
+  },
+  {
+   "stage": "Vase."
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "Decid, señor Casio: ¿el gobernador es casado?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "E hizo una gran boda, porque su dama es de tal perfección y hermosura que ni pluma ni lengua humana pueden describirla, y vence todos los primores del arte la realidad de sus encantos."
+   ]
+  },
+  {
+   "stage": "Sale el caballero 2.º."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Quién ha llegado?"
+   ]
+  },
+  {
+   "speaker": "CABALLERO 2.º",
+   "lines": [
+    "Yago, el alférez del gobernador."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Rápido y feliz ha sido su viaje. Huracanes, mares alborotados, vientos sonoros, bancos de arena y falaces rocas, escollo del confiado navegante, han amansado un instante su natural dureza, cual si tuvieran entendimiento de hermosura, para dejar paso libre y seguro a Desdémona."
+   ]
+  },
+  {
+   "speaker": "MONTANO",
+   "lines": [
+    "¿Y quién es Desdémona?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Aquella de quien te hablé, la mujer de nuestro gobernador, que dejó a cargo de Yago el conducirla aquí. Por cierto que se ha adelantado cerca de siete días a nuestras esperanzas. ¡Dios soberano, protege a Otelo, manda a sus velas viento favorable, para que su nave toque pronto la bendecida orilla, y él torne amante a los brazos de su hermosa Desdémona, inflame el valor de nuestros pechos y asegure la tranquilidad de Chipre!"
+   ]
+  },
+  {
+   "stage": "Salen Desdémona, Emilia, Yago, Rodrigo y acompañamiento."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¡Vedla! Ahí está. La nave ha echado a tierra su tesoro. ¡Ciudadanos de Chipre, doblad la rodilla ante ella! Bien venida seáis, señora. La celeste sonrisa os acompañe y guíe por doquiera."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Gracias, amigo Casio. ¿Qué sabéis de mi marido?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Todavía no ha llegado, pero puedo deciros que está bueno y que no tardará."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mi temor es que… ¿Por qué no vinisteis juntos?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Nos separamos en la tremenda porfía del cielo y del mar."
+   ]
+  },
+  {
+   "stage": "Voces de «una vela, una vela». Cañonazos."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "¿Oís? Una vela se divisa."
+   ]
+  },
+  {
+   "speaker": "CABALLERO 2.º",
+   "lines": [
+    "Han hecho el saludo a la playa. Gente amiga son."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Veamos qué novedades hay. Salud, alférez, y vos, señora [A Emilia]."
+   ]
+  },
+  {
+   "stage": "La besa."
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "No os enojéis, señor Yago, por esta libertad, que no es más que cortesía."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Bien os portaríais si con los labios os deleitase tanto como a mí con la lengua."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Pero si nunca habla!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "A veces más de lo justo, sobre todo cuando tengo sueño. Sin duda, delante de vos se reporta, y riñe solo con el pensamiento."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y puedes quejarte de mí?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Eres tan buena como las demás mujeres. Sonajas en el estrado, gatas en la cocina, santas cuando ofendéis, demonios cuando estáis agraviadas, perezosas en todo menos en la cama."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Deslenguado!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Verdades digo. Y todavía la cama os parece estrecha."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Buen panegírico harías de mi!"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Más vale no hacerle."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Y si tuvieras que hacer el mío, ¿qué dirías?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No me desafieis, señora, porque no acierto a decir nada sin punta de sátira."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Hagamos la prueba. ¿Fue alguien al puerto?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sí, señora."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Mi aparente alegría oculta honda tristeza. ¿Qué dirías de mí, si tuvieras que alabarme?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Por más vueltas que doy al magín, con nada atino. Parece que mi ingenio se me escapa como liga de frisa. He aquí por fin el parto de mi musa. «Si es blanca y rubia, su hermosura engendrará placer de que ella sabiamente participe.»"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No dices mal. ¿Y si es morena y discreta?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Si es discreta y morena, puede estar segura de hechizar a algún blanco."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Mal, mal!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y si es necia y hermosa?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Nunca la hermosa fue necia, porque no hay ninguna tan necia que no llegue a casarse."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Chistes de mal gusto, frías agudezas de taberna. ¿Qué elogio podrás hacer de la que es necia y fea?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "«Ninguna hay tan necia ni tan fea que al cabo no logre ser amada.»"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Oh ignorante! El mayor elogio para quien menos lo merece. ¿Y qué podrás decir de la mujer virtuosa? en quien no puede clavar el diente la malicia misma."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "«La hermosa, que jamás cae en pecado de vanidad, la que no habla palabras ociosas, la que, siendo rica, no hace ostentación de lujosas galas, la que nunca pasa de la ocasión al deseo, la que no se venga del agravio, aunque la venganza sea fácil, la que nunca equivoca la cabeza del salmón con la cola, la que hace todas las cosas con maduro seso y no por ciego capricho, la que no mira atrás aunque la sigan, tal mujer como esta, si pudiera hallarse, sería muy apetecible.»"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Y para qué la querrías?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Para criar necios y hacer su labor."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Fría y mal entendida conclusión. No hagas caso de él, Emilia, aunque sea tu marido, y tú, Casio, ¿qué dices? ¿No te parece deslenguado e insolente?"
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Peca de franco, señora mía, y es mejor soldado que hombre de córte."
+   ]
+  },
+  {
+   "stage": "Hablan entre sí Casio y Desdémona."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "[Aparte] Ahora le coge de la mano: hablad, hablad quedo, aunque la red es harto pequeña para coger tan gran pez como Casio. Mírale de hito en hito: sonríete. Yo te cogeré en tus propias redes. Bien, bien: así está bien. Si de esta manera pierdes tu oficio de teniente, más te valiera no haber besado nunca esa mano. ¡Bien, admirable beso! No te lleves los dedos a la boca."
+   ]
+  },
+  {
+   "stage": "Óyese una trompeta."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "El moro llega."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Él es."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Vamos a recibirle."
+   ]
+  },
+  {
+   "speaker": "CASIO",
+   "lines": [
+    "Viene por allí."
+   ]
+  },
+  {
+   "stage": "Sale Otelo."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Mi hermosa guerrera!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Otelo!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Tan grande es mi alegría como mi admiración de verte aquí antes de lo que esperaba. Si la tempestad ha de producir luego esta calma, soplen en hora buena los vendavales, levántense las olas y alcen las naves hasta tocar las estrellas, o las sepulten luego en los abismos del infierno. ¡Qué grande sería mi dicha en morir ahora! ¡Tan rico estoy de felicidad, que dudo que mi suerte me reserve un día tan feliz como este!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Quiera Dios que crezcan nuestro amor y nuestra felicidad al paso de los años!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Quiéralo Dios! Apenas puedo resistir lo intenso de mi alegría: fáltanme palabras y el contento se desborda. ¡Oh, la menor armonía que suene entre nosotros sea la de este beso!"
+   ]
+  },
+  {
+   "stage": "La besa."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "[Aparte] Todavía estáis en buen punto, pero yo trastornaré muy pronto las llaves de esa armonía."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Vamos, amigos. Se acabó la guerra: los turcos van de vencida. ¿Qué tal, mis antiguos compañeros? Bien recibida serás en Chipre, amada mía. Grande honra me hizo el Senado en enviarme aquí. No sé lo que me digo, bien mío, porque estoy loco de placer. Vete a la playa, amigo Yago, haz que saquen mis equipajes, y conduce al castillo al piloto de la nave, que es hombre de valor y de experiencia, y merece ser recompensado. Ven, Desdémona."
+   ]
+  },
+  {
+   "stage": "Vanse."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "[A Rodrigo] Espérame en el puerto. Pero oye antes una cosa, si es que eres valiente (y dicen que el amor hace valientes hasta a los cobardes). Esta noche el teniente estará de guardia en el patio del castillo. Has de saber que Desdémona está ciegamente enamorada de él."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Pero cómo?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Déjate guiar por mí. Tú recuerda con qué ardor se enamoró del moro, solo por haber oído sus bravatas. ¿Pero crees tú que eso puede durar? Si tienes entendimiento ¿cómo has de creerlo? Sus ojos desean contemplar algo agradable, y ver a Otelo es como ver al demonio. Además la sangre, después del placer, se enfría y necesita alimento nuevo: alguna armonía de líneas y proporciones, alguna semejanza de edad o de costumbres. Nada de esto tiene el moro, y por eso Desdémona se encontrará burlada: empezará por fastidiarse y acabará por aborrecerle, y entonces la naturaleza, que es la mejor maestra, le guiará a nueva elección. Y dando por supuestas todas estas cosas llanas y naturales, ¿quién está en más favorable coyuntura que Casio? Él es listo y discreto: conciencia ninguna: todo en él es hipocresía y simulada apariencia y falsa cortesía, para lograr sus torpes antojos. Es un pícaro desalmado: no dejará perder ninguna ocasión oportuna, y hasta sabe fingir favores que no existen. Luego, es mozo y apuesto y posee cuantas cualidades pueden llevar detrás de sí los ojos de una mujer. Yo veo que ya piensa en ella."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Pues yo de ella no sospecho nada: me parece la virtud misma."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Buena virtud la de tus narices! Si poseyera esa virtud, ¿se hubiera casado con el moro? ¡No está mala la virtud! ¿no has reparado con qué cariño le estrechaba la mano?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Sería cortesía."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Sería lujuria: una especie de prólogo de sus livianos apetitos. Y luego se besaron hasta confundirse los alientos. No dudes que se aman, Rodrigo. Cuando se empieza con estas confianzas, el término está muy cercano. Calla y déjate guiar: no olvides que yo te hice salir de Venecia. Tú harás guardia esta noche, donde yo te indique. Casio no te ha visto nunca. Yo me alejaré poco. Procura tú mover a indignación a Casio con cualquier pretexto, desobedeciendo sus órdenes, verbigracia."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Así lo haré."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Tiene mal genio, y fácilmente se incomodará y te pondrá la mano en el rostro; con tal ocasión le desafías, y esto me basta para que se arme un tumulto entre los isleños, que llevan muy a mal el gobierno de Casio. No pararemos hasta quitarle su empleo. Así allanas el camino que puede conducirte a tu felicidad. Yo te ayudaré de mil modos, pero antes hay que derribar el obstáculo mayor, y sin esto no podemos hacer nada."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Haré todo lo que las circunstancias exijan."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ten confianza en lo que te digo. Esperaré en el castillo, a donde tengo que llevar los cofres del moro. Adiós."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Adiós."
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Para mí es seguro que Casio está enamorado de ella, y parece natural que ella le ame. A pesar del odio que le tengo, no dejo de conocer que es el moro hombre bueno, firme y tenaz en sus afectos, y a la vez de apacible y serena condición, y creo que será buen marido para Desdémona. Yo también la quiero, y no con torpe intención (aunque quizá sea mayor mi pecado). La quiero por instinto de venganza, porque tengo sospechas de que el antojadizo mozo merodeó en otro tiempo por mi jardín. Y de tal manera me conmueve y devora esta sospecha, que no quedaré contento hasta verme vengado. Mujer por mujer: y si esto no consigo, trastornar el seso del moro con celos matadores. Para eso, si no me sirve este gozquecillo veneciano que estoy criando para que siga la pista, me servirá Miguel Casio. Yo le acusaré ante el moro de amante de su mujer. (Y mucho me temo que ni aun la mía está segura con Casio.) Con esto lograré que Otelo me tenga por buen amigo suyo y me agradezca y premie con liberal mano, por haberle hecho hacer papel de bestia, enloqueciéndole y privándole de sosiego. Todavía mi pensamiento vive confuso y entre sombras: que los pensamientos ruines solo en la ejecución se descubren del todo."
+   ]
+  }
+ ]
+}

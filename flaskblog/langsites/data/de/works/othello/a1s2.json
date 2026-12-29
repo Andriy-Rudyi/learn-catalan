@@ -1,0 +1,304 @@
+{
+ "act": 1,
+ "scene": 2,
+ "setting": "Eine andre Straße.",
+ "blocks": [
+  {
+   "stage": "Es treten auf Othello, Jago und Gefolge."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Im Kriegeshandwerk schlug ich manchen tot;",
+    "Doch halt ichs für Gewissenssach und Sünde,",
+    "Mit Absicht morden; ja mir fehlts an Bosheit,",
+    "Und oft zu meinem Schaden. Zwanzigmal",
+    "Dacht ich, ihm mit 'nem Rippenstoß zu dienen!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "'s ist besser so."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Doch schwatzt' er solches Zeug,",
+    "Und sprach so schnöd und gegen Eure Ehre",
+    "So lästerlich,",
+    "Daß all mein bißchen Frömmigkeit mich kaum",
+    "Im Zügel hielt. Doch sagt mir, werter Herr,",
+    "Seid Ihr auch recht vermählt? Denn glaubt mir nur,",
+    "Gar sehr beliebt ist der Magnifico,",
+    "Und hat, was durchzusetzen, kräftige Stimme,",
+    "Vollwichtig wie der Fürst. Er wird Euch scheiden;",
+    "Zum mindsten häuft er Hemmung und Verdruß,",
+    "Wie nur das Recht, durch seine Macht geschärft,",
+    "Ihm Spielraum gibt."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Er mag sein Ärgstes tun;",
+    "Der Dienst, den ich geleistet dem Senat,",
+    "Schreit seine Klage nieder. Kund soll werden",
+    "– Was, wenn mir kund, daß Prahlen Ehre bringt,",
+    "Ich offenbaren will –, daß ich entsproß",
+    "Aus königlichem Stamm, und mein Gestirn",
+    "Darf ohne Scheu so stolzes Glück ansprechen,",
+    "Als dies, das ich erreicht. Denn wisse, Jago,",
+    "Liebt ich die holde Desdemona nicht,",
+    "Nie zwäng ich meinen sorglos freien Stand",
+    "In Band und Schranken ein, nicht um die Schätze",
+    "Der tiefen See. Doch sieh! Was dort für Lichter?"
+   ]
+  },
+  {
+   "stage": "Cassio kommt mit Amtsdienern."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Der zornige Vater ist es mit den Freunden;",
+    "Geht doch hinein!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich nicht, man soll mich finden.",
+    "Mein Stand und Rang und meine feste Seele,",
+    "Laut solln sie für mich zeugen! Sind sie es?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Beim Janus, nein!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Des Herzogs Diener sind es und mein Leutnant. –",
+    "Sei Euch die Nacht gedeihlich, meine Freunde!",
+    "Was gibts?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Der Herzog grüßt Euch, General,",
+    "Und fordert, daß Ihr schnell, blitzschnell erscheint",
+    "Im Augenblick."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Was, meint Ihr, ist im Werk?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Etwas aus Zypern, wenn ich recht vermute;",
+    "'s ist ein Geschäft von heißer Eil; die Flotte",
+    "Verschickt' ein Dutzend Boten nacheinander",
+    "Noch diesen Abend, die gedrängt sich folgten.",
+    "Viel Herrn vom Rat, geweckt und schon versammelt,",
+    "Sind jetzt beim Herzog; eifrig sucht man Euch,",
+    "Und da man Euch verfehlt in Eurer Wohnung,",
+    "Hat der Senat drei Haufen ausgesandt,",
+    "Euch zu erspähn."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "'s ist gut, daß Ihr mich fandet.",
+    "Ein Wort nur laß ich hier zurück im Hause",
+    "Und folg Euch nach."
+   ]
+  },
+  {
+   "stage": "Geht ab."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Fähnrich, was schafft er hier?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Nun, eine Landgaleere nahm er heut;",
+    "Er macht sein Glück, wenns gute Prise wird."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Wie meint Ihr das?"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Er ist vermählt."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Mit wem?"
+   ]
+  },
+  {
+   "stage": "Othello kommt zurück."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ei nun, mit – Kommt Ihr, General?"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Ich komme."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Hier naht ein andrer Trupp, Euch aufzusuchen."
+   ]
+  },
+  {
+   "stage": "Brabantio, Rodrigo und Bewaffnete treten auf."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Es ist Brabantio! General, nehmt Euch",
+    "In acht, er sinnt auf Böses!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Holla! Steht!"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Signor, es ist der Mohr!"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Dieb! Schlagt ihn nieder!"
+   ]
+  },
+  {
+   "stage": "Von beiden Seiten werden die Schwerter gezogen."
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Rodrigo, Ihr? Kommt, Herr, ich bin für Euch."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Die Schwerter fort, sie rosten sonst im Tau. –",
+    "Das Alter hilft Euch besser, guter Herr,",
+    "Als Euer Degen."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "O schnöder Dieb! Was ward aus meiner Tochter?",
+    "Du hast, verdammter Frevler, sie bezaubert;",
+    "Denn alles, was Vernunft hegt, will ich fragen,",
+    "Wenn nicht ein magisch Band sie hält gefangen,",
+    "Ob eine Jungfrau, zart und schön und glücklich,",
+    "So abhold der Vermählung, daß sie floh",
+    "Den reichen Jünglingsadel unsrer Stadt,",
+    "Ob sie, ein allgemein Gespött zu werden,",
+    "Häuslichem Glück entfloh an solches Unholds",
+    "Pechschwarze Brust, die Graun, nicht Lust erregt?",
+    "Die Welt soll richten, obs nicht sonnenklar,",
+    "Daß du mit Höllenkunst auf sie gewirkt,",
+    "Mit Gift und Trank verlockt ihr zartes Alter,",
+    "Den Willen ihr gelähmt. Man soll es prüfen,",
+    "Denn glaubhaft ists, handgreiflich dem Gedanken.",
+    "Drum nehm ich dich in Haft und klag dich an",
+    "Als einen Volksbetörer, einen Zaubrer,",
+    "Der unerlaubte, böse Künste treibt. –",
+    "Legt Hand an ihn, und setzt er sich zur Wehr,",
+    "Zwingt ihn, und gälts sein Leben!"
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Steht zurück,",
+    "Ihr, die für mich Partei nehmt, und ihr andern!",
+    "Wär Fechten meine Rolle, nun, die wüßt ich",
+    "Auch ohne Stichwort. – Wohin soll ich folgen,",
+    "Und Eurer Klage stehn?"
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "In Haft; bis Zeit und Form",
+    "Im Lauf des graden Rechtsverhörs dich ruft",
+    "Zur Antwort."
+   ]
+  },
+  {
+   "speaker": "OTHELLO",
+   "lines": [
+    "Wie denn nun, wenn ich gehorchte? –",
+    "Wie käme das dem Herzog wohl erwünscht,",
+    "Des Boten hier an meiner Seite stehn,",
+    "Mich wegen dringenden Geschäfts im Staat",
+    "Vor ihn zu führn?"
+   ]
+  },
+  {
+   "speaker": "ERSTER AMTSDIENER",
+   "lines": [
+    "So ists, ehrwürdger Herr;",
+    "Der Herzog sitzt zu Rat, und Euer Gnaden",
+    "Ward sicher auch bestellt."
+   ]
+  },
+  {
+   "speaker": "BRABANTIO",
+   "lines": [
+    "Im Rat der Herzog?",
+    "Jetzt um die Mitternacht? – Führt ihn dahin!",
+    "Nicht schlecht ist mein Gesuch. Der Herzog selbst",
+    "Und jeglicher von meinen Amtsgenossen",
+    "Muß fühlen meine Kränkung wie sein eigen;",
+    "Denn läßt man solche Untat straflos schalten,",
+    "Wird Heid und Sklav bei uns als Herrscher walten."
+   ]
+  },
+  {
+   "stage": "Sie gehen ab."
+  }
+ ]
+}

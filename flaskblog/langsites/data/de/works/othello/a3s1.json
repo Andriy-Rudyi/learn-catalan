@@ -1,0 +1,203 @@
+{
+ "act": 3,
+ "scene": 1,
+ "setting": "Vor dem Schlosse.",
+ "blocks": [
+  {
+   "stage": "Cassio tritt auf mit Musikanten."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ihr Herrn, spielt auf, ich zahl Euch Eure Müh,",
+    "Ein kurzes Stück als Morgengruß dem Feldherrn!"
+   ]
+  },
+  {
+   "stage": "Musik. Der Narr tritt auf."
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Nun, Ihr Herren? Sind Eure Pfeifen in Neapel gewesen, daß sie so durch die Nase schnarren?"
+   ]
+  },
+  {
+   "speaker": "MUSIKANTEN",
+   "lines": [
+    "Wie, Herr, wie?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Bitte, sind das Blasinstrumente?"
+   ]
+  },
+  {
+   "speaker": "MUSIKANTEN",
+   "lines": [
+    "Ja, gewiß, Blasinstrumente."
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Oh, da hängt was dran."
+   ]
+  },
+  {
+   "speaker": "MUSIKANTEN",
+   "lines": [
+    "Woran hängt was?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Freilich, an manchem Blasinstrument, das ich kenne. Aber hier ist Geld für Euch, Ihr Herren, und dem General gefällt Eure Musik so ausnehmend, daß er Euch um alles in der Welt bitten läßt, keinen Lärm mehr damit zu machen."
+   ]
+  },
+  {
+   "speaker": "MUSIKANTEN",
+   "lines": [
+    "'s ist gut, Herr, das wollen wir auch nicht."
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Wenn Ihr eine Musik habt, die gar nicht zu hören ist, in Gottes Namen; aber, was man sagt, Musik hören: danach fragt der General nicht viel."
+   ]
+  },
+  {
+   "speaker": "MUSIKANTEN",
+   "lines": [
+    "Solche haben wir nicht, Herr."
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Dann steckt Eure Pfeifen wieder in den Sack, denn ich will fort. Geht, verschwindet in die Lüfte! Fort!"
+   ]
+  },
+  {
+   "stage": "Die Musikanten gehn ab."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Hörst du, mein ehrliches Gemüt?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Nein, Eur ehrliches Gemüt hör ich nicht; ich höre Euch."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich bitt dich, laß deine Witze! Hier hast du ein kleines Goldstückchen; wenn die Gesellschaftsdame deiner Gebieterin schon munter ist, sag ihr, hier sei ein gewisser Cassio, der sie um die Vergünstigung eines kurzen Gesprächs bitte. Willst du das tun?"
+   ]
+  },
+  {
+   "speaker": "NARR",
+   "lines": [
+    "Munter ist sie, Herr: wenn sie sich hieher ermuntern will, so werd ichs ihr insinuieren."
+   ]
+  },
+  {
+   "stage": "Narr ab. Jago tritt auf."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Dank, lieber Freund! –",
+    "Ei, Jago, grade recht!"
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "So gingt Ihr nicht zu Bett?"
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Ich? Nein, der Morgen graute,",
+    "Eh wir uns trennten. Eben jetzt, mein Jago,",
+    "Schickt ich zu deiner Frau, um sie zu bitten,",
+    "Sie wolle bei der edlen Desdemona",
+    "Mir Zutritt schaffen."
+   ]
+  },
+  {
+   "speaker": "JAGO",
+   "lines": [
+    "Ich will gleich sie rufen;",
+    "Und auf ein Mittel sinn ich, wie der Mohr",
+    "Entfernt wird, daß ihr um so freier euch",
+    "Besprechen mögt."
+   ]
+  },
+  {
+   "stage": "Ab."
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Von Herzen dank ich dirs. –",
+    "Ich kannte nie",
+    "'nen Florentiner, der so brav und freundlich."
+   ]
+  },
+  {
+   "stage": "Emilia tritt auf."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Guten Morgen, werter Leutnant. Euer Unfall",
+    "Betrübt mich sehr, doch wird noch alles gut.",
+    "Der General und seine Frau besprechens,",
+    "Und warm vertritt sie Euch; er wendet ein,",
+    "Der, den Ihr straft, sei hochgeschätzt in Zypern,",
+    "Von großem Anhang, und nach bestem Rat",
+    "Könn er Euch nicht verteidigen. Doch er liebt Euch,",
+    "Und keines Fürworts brauchts als seine Freundschaft,",
+    "Die sicherste Gelegenheit zu nutzen,",
+    "Euch wieder einzusetzen."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Dennoch bitt ich,",
+    "Wenn Ihrs für ratsam haltet oder tunlich,",
+    "Schafft mir die Wohltat einer Unterredung",
+    "Allein mit Desdemona!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Kommt mit mir;",
+    "Ich rieht es ein, daß Ihr in günstiger Muße",
+    "Euch frei aussprechen mögt."
+   ]
+  },
+  {
+   "speaker": "CASSIO",
+   "lines": [
+    "Wie dank ich Euch!"
+   ]
+  },
+  {
+   "stage": "Sie gehn ab."
+  }
+ ]
+}

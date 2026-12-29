@@ -1,0 +1,16 @@
+{
+ "act": 2,
+ "scene": 2,
+ "setting": "Calle.",
+ "blocks": [
+  {
+   "stage": "Un PREGONERO, seguido de pueblo."
+  },
+  {
+   "speaker": "PREGONERO",
+   "lines": [
+    "Manda nuestro general y gobernador Otelo que, sabida la destrucción completa de la armada turca, todos la celebren y se regocijen, bailando y encendiendo hogueras, o con otra cualquier muestra de alegría que bien les pareciere. Además hoy celebra sus bodas. Este es el bando que me manda pregonar. Estará abierto el castillo, y puede durar libremente la fiesta desde las cinco que ahora son, hasta que suene la campana de las doce. Dios guarde a Chipre y a Otelo."
+   ]
+  }
+ ]
+}

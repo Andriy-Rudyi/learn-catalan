@@ -1,0 +1,34 @@
+{
+ "act": 3,
+ "scene": 2,
+ "setting": "Una sala del castillo.",
+ "blocks": [
+  {
+   "stage": "Salen OTELO, YAGO y varios Caballeros."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Yago, entrega tú estas cartas al piloto, para que las comunique al Senado. Entre tanto yo voy a las murallas. Allí me encontrarás."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Está bien, general."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Caballeros, ¿queréis visitar la fortificación?"
+   ]
+  },
+  {
+   "speaker": "CABALLEROS",
+   "lines": [
+    "Cómo gustéis."
+   ]
+  }
+ ]
+}

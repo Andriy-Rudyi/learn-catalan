@@ -1,0 +1,673 @@
+{
+ "act": 4,
+ "scene": 2,
+ "setting": "Sala del castillo.",
+ "blocks": [
+  {
+   "stage": "OTELO y EMILIA."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Nada has visto?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Ni oído ni sospechado."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pero a Casio y a ella los has visto juntos."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Pero nada sospechoso he advertido entre ellos, y eso que ni una sola de sus palabras se me ha escapado."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Nunca han hablado en secreto?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Jamás, señor."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Nunca te mandaron salir?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Nunca."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Nunca te han enviado a buscar los guantes o el velo o cualquier otra cosa?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Jamás."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Rara cosa."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Me atrevería a jurar que es fiel y casta. Desterrad de vuestro ánimo toda sospecha contra ella. Maldito sea el infame que os la haya infundido. Caiga sobre él el anatema de la serpiente. Si ella no es mujer de bien, imposible es que haya mujer honrada ni esposo feliz."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Llámala. Dile que venga pronto."
+   ]
+  },
+  {
+   "stage": "Vase Emilia."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ella habla claro, pero si fuera confidente de sus amores, ¿no diría lo mismo? Es moza ladina y quizá oculta mil horribles secretos. Y sin embargo, yo la he visto arrodillada y rezando."
+   ]
+  },
+  {
+   "stage": "Salen Desdémona y Emilia."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Qué mandáis, señor?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Ven, amada mía."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Qué me quieres?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Verte los ojos. Mírame a la cara."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Qué horrible sospecha?…"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "[A Emilia] Aléjate, déjanos solos, y cierra la puerta. Si alguien se acerca, haznos señal tosiendo. Mucha cautela. Vete."
+   ]
+  },
+  {
+   "stage": "Se va Emilia."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Te lo suplico de rodillas. ¿Qué pensamientos son los tuyos? No te entiendo, pero pareces loco furioso."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Y tú qué eres?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Tu fiel esposa."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Si lo juras, te condenas eternamente, aunque puede que el demonio, al ver tu rostro de ángel, dude en apoderarse de ti. Vuelve, vuelve a condenarte: júrame que eres mujer de bien."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Dios lo sabe."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Dios sabe que eres tan falsa como el infierno."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Falsa yo? ¿con quién? ¿Por qué, esposo mío? ¿Yo falsa?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Lejos, lejos de aquí, Desdémona!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Día infausto! ¿Por qué lloras, amado mío? ¿Soy yo la causa de tus lágrimas? No me eches la culpa de haber perdido tu empleo, quizá por odio de mi padre. Lo que tú pierdes, lo pierdo yo también."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¡Ojalá que el cielo agotara sobre mi fortaleza todas las calamidades! ¡Ojalá que vertiese sobre mi frente dolores y vergüenzas sin número, y me sepultara en el abismo de toda miseria, o me encerrara en cautiverio fierísimo y sin esperanza! Todavía encontraría yo en algún rincón de mi alma una gota de paciencia. ¡Pero convertirme en espantajo vil, para que el vulgo se mofe de mí y me señale con el dedo! ¡Y aún esto podría yo sufrirlo! Pero encontrar cegada y seca para siempre la que juzgué fuente inagotable de vida y de afectos, o verla convertida en sucio pantano, morada de viles renacuajos, en nido de infectos amores, ¿quién lo resistirá? ¡Ángel de labios rojos! ¿por qué me muestras ceñudo como el infierno tu rostro?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Creo que me tiene por fiel y honrada mi esposo."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Fiel como las moscas que en verano revolotean por una carnicería. ¡Ojalá nunca hubieras brotado, planta hermosísima, y envenenadora del sentido!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Pero qué delito es el mío?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿Por qué en tan bello libro, en tan blancas hojas, solo se puede leer esta palabra: «ramera»? ¿Qué delito es el tuyo, me preguntas? Infame cortesana, si yo me atreviera a contar tus lascivas hazañas, el rubor subiría a mis mejillas, y volaría en cenizas mi modestia. ¿Qué delito es el tuyo? El mismo sol, la misma luna se escandalizan de él, y hasta el viento que besa cuanto toca, se esconde en los más profundos senos de la tierra, por no oírlo. ¿Cuál es tu delito? ¡Infame meretriz!"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Por qué me ofende así?"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Pues qué, ¿no eres mujer ramera?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No: te lo juro como soy cristiana. Yo me he conservado tan pura e intacta como el vaso que solo tocan los labios del dueño."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿No eres infiel?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No: así Dios me salve."
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "¿De veras lo dices?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Piedad, Dios mío!"
+   ]
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Perdonadme, señora: os confundí con aquella astuta veneciana que fue esposa de Otelo. [Levantando la voz] Tú que enfrente de san Pedro guardas la puerta del infierno…"
+   ]
+  },
+  {
+   "stage": "Sale Emilia."
+  },
+  {
+   "speaker": "OTELO",
+   "lines": [
+    "Contigo hablaba. Ya está arreglado todo. Recoge tu dinero: cierra la puerta, y nada digas."
+   ]
+  },
+  {
+   "stage": "Se va Otelo."
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Qué sospecha atormenta a vuestro marido? ¿Qué os sucede, señora?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Me parece que estoy soñando."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Señora, ¿qué le sucede a mi señor? decídmelo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Y quién es tu señor?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "El vuestro, el moro."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Ya no lo es, Emilia, no hablemos más. No puedo llorar, ni hablar sin llorar. Esta noche ataviarás mi lecho con las galas nupciales. Di a Yago que venga."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Qué alteración es esta!"
+   ]
+  },
+  {
+   "stage": "Se va."
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Será justo lo que hace conmigo? ¿Habré andado alguna vez poco recatada, dando ocasión a sus sospechas?"
+   ]
+  },
+  {
+   "stage": "Salen Emilia y Yago."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Me llamabais? ¿Estáis sola, señora?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "No lo sé. El que reprende a un niño debe hacerlo con halago y apacible manera, y yo soy como un niño."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Pues qué ha sido, señora mía?"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Ay, Yago! El moro la ha insultado, llamándola ramera y otros vocablos groseros y viles, intolerables para todo pecho bien nacido."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¿Y yo merecía eso?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué, señora mía?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Lo que él me ha dicho."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Llamarla ramera! No dijera tal un pícaro en la taberna, hablando de su querida."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¿Y todo por qué?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Lo ignoro. Pero yo no soy lo que él ha dicho."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Serenaos, por Dios. No lloréis. ¡Día infeliz!"
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Para eso ha dejado su patria y a su padre y a tantos ventajosos casamientos! ¡Para que la llamen «ramera»! Ira me da el pensarlo."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Esa es mi desdicha."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¡Ira de Dios caiga sobre él! ¿Quién le habrá infundido tan necios recelos?"
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Dios lo sabe, Yago."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "Maldita sea yo, si no es algún malsín calumniador, algún vil lisonjero quien ha tramado esta maraña, para conseguir de él algún empleo. Ahorcada me vea yo, si no acierto."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No hay hombre tan malvado. Dices un absurdo. Cállate."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Y si le hay, Dios le perdone."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Perdónele la cuchilla del verdugo! ¡Roa Satanás sus huesos! ¡Llamarla ramera! ¿Con qué gentes ha tratado? ¿Qué sospecha, aun la más leve, ha dado? ¿Quién será el traidor bellaco que ha engañado al moro? ¡Dios mío! ¿por qué no arrancas la máscara a tanto infame? ¿Por qué no pones un látigo en la mano de cada hombre honrado, para que a pencazos batanee las desnudas espaldas de esa gavilla sin ley, y los persiga hasta los confines del orbe?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No grites tanto."
+   ]
+  },
+  {
+   "speaker": "EMILIA",
+   "lines": [
+    "¡Infames! De esa laya sería el que una vez te dio celos, fingiendo que yo tenía amores con el moro."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Estás en tu juicio? Cállate."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "Yago, amigo Yago, ¿qué haré para templar la indignación de Otelo? Dímelo tú. Te juro por el sol que nos alumbra que nunca ofendí a mi marido, ni aun de pensamiento. De rodillas te lo digo: huya de mi todo consuelo y alegría, si alguna vez le he faltado en idea, palabra u obra; si mis sentidos han encontrado placer en algo que no fuera Otelo: si no le he querido siempre como ahora le quiero, como le seguiré queriendo, aunque con ingratitud me arroje lejos de sí. Ni la pérdida de su amor aunque baste a quitarme la vida, bastará a despojarme del afecto que le tengo. Hasta la palabra «adúltera» me causa horror, y ni por todos los tesoros y grandezas del mundo cometería yo tal pecado."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Calma, señora; el moro es de carácter violento, y además está agriado por los negocios políticos, y descarga en vos el peso de sus iras."
+   ]
+  },
+  {
+   "speaker": "DESDÉMONA",
+   "lines": [
+    "¡Ojalá que así fuera! Pero mi temor es…"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Pues la causa no es otra que la que os he dicho. Podéis creerlo."
+   ]
+  },
+  {
+   "stage": "Tocan las trompetas."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Oís? Ha llegado la hora del festín. Ya estarán aguardando los enviados de Venecia. No os presentéis llorando, que todo se remediará."
+   ]
+  },
+  {
+   "stage": "Vanse Emilia y Desdémona."
+  },
+  {
+   "stage": "Sale Rodrigo."
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Qué pasa, Rodrigo?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Pienso que no procedes de buena fe conmigo."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Y por qué?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "No hay día que no me engañes, y más parece que dificultas el éxito de mis planes, que no que le allanas; y a fe mía, que ya no tengo paciencia ni sufriré más, porque fuera ser necio."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Me oyes, Rodrigo?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Demasiado te he oído, porque tienes tan buenas palabras como malas obras."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ese cargo es muy injusto."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Razón me sobra. He gastado cuanto tenía. Con las joyas que he regalado a Desdémona, bastaba para haber conquistado a una sacerdotisa de Vesta. Tú me has dicho que las ha recibido de buen talante: tú me has dado todo género de esperanzas, prometiéndome su amor muy en breve. Todo inútil."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Bien está, muy bien; prosigue."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¡Qué está muy bien, dices! Pues no quiero proseguir. Nada está bien, sino todo malditamente, y empiezo a conocer que he sido un insensato y un majadero."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Está bien."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Repito que está muy mal. Voy a ver por mí mismo a Desdémona, y con tal que me vuelva mis joyas, renunciaré a todo amor y a toda loca esperanza. Y si no me las vuelve, me vengaré en ti."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "¿Y eso es todo lo que se te ocurre?"
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Sí, y todas mis palabras las haré buenas con mis obras."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Veo que eres valiente, y desde ahora te estimo más que antes. Dame la mano, Rodrigo. Aunque no me agradan tus sospechas, algún fundamento tienen, pero yo soy inocente del todo."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Pues no lo pareces."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Así es en efecto, y lo que has pensado no deja de tener agudeza y discreción. Pero si tienes, como has dicho ahora, y ya lo voy creyendo, corazón y bríos y mano fuerte, esta noche puedes probarlo, y si mañana no logras la posesión de Desdémona, consentiré que me mates, aunque sea a traición."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Lo que me propones es fácil, o a lo menos posible?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Esta noche se han recibido órdenes del Senado, para que Otelo deje el gobierno, sustituyéndole Casio."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Entonces Otelo y Desdémona se irán juntos a Venecia."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "No: él se irá a Levante, llevando consigo a su mujer, si algún acontecimiento imprevisto no lo impide, es decir si Casio no desaparece de la escena."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Qué quieres decir con eso?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Que convendría quitarle de en medio."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "¿Y he de ser yo quien le mate?"
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Tú debes de ser, si quieres conseguir tu objeto, y satisfacer tu venganza. Casio cena esta noche con su querida y conmigo. Todavía no sabe nada de su nombramiento. Espérale a la puerta: yo haré que salga a eso de las doce de la noche, y te ayudaré a matarle. Sígueme: no te quedes embobado. Yo te probaré clarísimamente la necesidad de matarle. Ya es hora de cenar. No te descuides."
+   ]
+  },
+  {
+   "speaker": "RODRIGO",
+   "lines": [
+    "Dame alguna razón más que me convenza."
+   ]
+  },
+  {
+   "speaker": "YAGO",
+   "lines": [
+    "Ya te la daré."
+   ]
+  },
+  {
+   "stage": "Vanse."
+  }
+ ]
+}
