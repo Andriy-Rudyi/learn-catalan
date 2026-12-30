@@ -1,14 +1,19 @@
 """Tongue twisters (/tongue-twisters): the data, the page in every interface
 language, the links with the pronunciation lessons, and the switch."""
 
+import gzip
 import html
+import json
+import os
 import re
+import shutil
+import subprocess
 import unittest
 
 from flaskblog import features, sites
 from flaskblog.i18n import LANGUAGES
 from flaskblog.langsites import content
-from flaskblog.phonetics import service, twisters
+from flaskblog.phonetics import service, speech, twisters
 from flaskblog.tests.helpers import AppTestCase
 from flaskblog.tests.test_i18n import cyrillic_snippets
 
@@ -123,6 +128,86 @@ class RecordAndCompareTests(AppTestCase):
     def test_the_monologue_uses_the_same_recorder(self):
         body = self._page('/c1/monologue')
         self.assertLess(body.index('/recorder.js'), body.index('/course-monologue.js'))
+
+
+class SpeechCheckTests(AppTestCase):
+    """"What did the program hear" under a recording (phonetics/speech.py)."""
+
+    def _config(self, url):
+        body = self.client.get(url).get_data(as_text=True)
+        found = re.search(r'id="speech-config">(.*?)</script>', body, re.S)
+        self.assertEqual(bool(found), '/speech-check.js' in body, url)
+        if found:   # record-compare.js calls it
+            self.assertLess(body.index('/speech-check.js'), body.index('/record-compare.js'), url)
+        return json.loads(found.group(1)) if found else None
+
+    def test_every_section_has_its_model(self):
+        for site in sites.SECTIONS:
+            for page in ('tongue-twisters', 'phonetics/2'):
+                for lang in LANGUAGES:
+                    url = '/{}/{}?lang={}'.format(site.slug, page, lang)
+                    config = self._config(url)
+                    self.assertEqual(site.code, config['lang'], url)
+                    self.assertIn(site.code, config['files'][0]['name'].split('.')[0].split('-'), url)
+                    self.assertEqual(2, len(config['files']), url)
+                    self.assertIn('{percent}', config['strings']['loading'], url)
+                    self.assertNotIn('{size}', config['strings']['note'], url)
+                    self.assertEqual(lang == 'uk', bool(CYRILLIC.search(' '.join(config['strings'].values()))), url)
+            self.assertIsNone(self._config('/{}/grammar/1'.format(site.slug)))
+        for key in ('worker', 'wasm'):
+            with self.client.get(config[key]) as response:
+                self.assertEqual(200, response.status_code, key)
+
+    def test_not_for_catalan(self):
+        # TinyASR does not know it: another language's model would mislead.
+        self.assertIsNone(self._config('/tongue-twisters'))
+
+    def test_the_switch(self):
+        features.set_override('speech_check', False)
+        for url in ('/english/tongue-twisters', '/english/phonetics/2'):
+            self.assertIsNone(self._config(url), url)
+            self.assertIn('/record-compare.js', self.client.get(url).get_data(as_text=True), url)
+
+    def test_the_files_are_pinned(self):
+        for name, size, digest in set(speech.MODELS.values()) | {speech.PAUSES}:
+            self.assertRegex(digest, r'^[0-9a-f]{64}$', name)
+            self.assertGreater(size, 10 ** 6, name)
+        self.assertRegex(speech.MIRRORS[0], r'/[0-9a-f]{40}/')
+
+    def test_the_engine_is_whole(self):
+        folder = os.path.join(self.app.static_folder, 'vendor', 'tinyasr-10')
+        with gzip.open(os.path.join(folder, 'tinyasr.wasm.gz')) as handle:
+            self.assertEqual(b'\0asm', handle.read(4))
+        self.assertTrue(os.path.exists(os.path.join(folder, 'LICENSE')))
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node.js')
+    def test_the_words_heard(self):
+        cases = (   # the sample, what was heard, the words marked
+            ('She sells seashells.', 'She sells seashells.', []),
+            ('Can you draw a jaw?', 'Can you draw a jar?', ['jaw?']),
+            ('Nine minus four is five.', '9 minus 4 is 5.', []),
+            ('Prices are sky-high this year.', 'Prices are skyhigh this year.', []),
+            ('Don’t stop', "Don't stop.", []),
+            ('хлопець сіно косить', 'Хлопець сінокосить.', []),
+            ('та\u0301то вдома', 'Тато вдома...', []),
+            ('Weiße Wäsche', 'weisse Wasche', ['Wäsche']),
+            ('one two three', 'one three', ['two']),
+            ('one two', 'one more two', []),
+            ('Mi marido es de Lviv.', 'Mi marido es Delvit.', ['de', 'Lviv.']),
+            ('ship', 'Sheep.', ['ship']),
+        )
+        script = """
+          globalThis.window = globalThis;
+          globalThis.document = {getElementById() { return null; }};
+          (0, eval)(require('fs').readFileSync(process.argv[1], 'utf8'));
+          console.log(JSON.stringify(JSON.parse(process.argv[2]).map(([sample, heard]) =>
+            speechCheck.compare(sample, heard.split(' ')).filter(word => !word.ok).map(word => word.text))));
+        """
+        made = subprocess.run(['node', '-e', script, os.path.join(self.app.static_folder, 'speech-check.js'),
+                               json.dumps(cases)], capture_output=True, text=True, encoding='utf-8', timeout=60)
+        self.assertEqual('', made.stderr)
+        for (sample, heard, marked), found in zip(cases, json.loads(made.stdout)):
+            self.assertEqual(marked, found, (sample, heard))
 
 
 class SectionTwistersTests(AppTestCase):

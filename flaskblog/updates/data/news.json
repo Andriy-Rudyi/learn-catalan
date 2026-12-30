@@ -982,6 +982,27 @@
   }
  },
  {
+  "date": "2026-12-29",
+  "feature": "speech_check",
+  "path": "/english/tongue-twisters",
+  "title": {
+   "uk": "Що почула програма?",
+   "en": "What did the program hear?",
+   "es": "¿Qué ha oído el programa?",
+   "fr": "Qu’a entendu le programme ?",
+   "ca": "Què ha sentit el programa?",
+   "de": "Was hat das Programm gehört?"
+  },
+  "text": {
+   "uk": "Запишіть себе в скоромовках чи уроках фонетики, і браузер покаже, які слова він розпізнав. Для англійської, іспанської, французької, німецької та української; запис лишається на вашому пристрої.",
+   "en": "Record yourself in the tongue twisters or phonetics lessons and the browser shows which words it recognised. For English, Spanish, French, German and Ukrainian; the recording stays on your device.",
+   "es": "Grábate en los trabalenguas o en las lecciones de fonética y el navegador te muestra qué palabras ha reconocido. Para inglés, español, francés, alemán y ucraniano; la grabación se queda en tu dispositivo.",
+   "fr": "Enregistrez-vous dans les virelangues ou les leçons de phonétique et le navigateur montre les mots qu’il a reconnus. Pour l’anglais, l’espagnol, le français, l’allemand et l’ukrainien ; l’enregistrement reste sur votre appareil.",
+   "ca": "Enregistra’t als embarbussaments o a les lliçons de fonètica i el navegador et mostra quines paraules ha reconegut. Per a l’anglès, el castellà, el francès, l’alemany i l’ucraïnès; l’enregistrament es queda al teu dispositiu.",
+   "de": "Nehmen Sie sich bei den Zungenbrechern oder in den Aussprachelektionen auf, und der Browser zeigt, welche Wörter er erkannt hat. Für Englisch, Spanisch, Französisch, Deutsch und Ukrainisch; die Aufnahme bleibt auf Ihrem Gerät."
+  }
+ },
+ {
   "date": "2026-12-30",
   "path": "/german/grammar",
   "title": {

@@ -1,5 +1,8 @@
 {#- The scripts and strings of "record yourself and compare"
-    (static/record-compare.js), for the scripts block of a page. -#}
+    (static/record-compare.js), for the scripts block of a page. With
+    say_lang, the voice of the page, also "what did the program hear"
+    (static/speech-check.js) where the language has a model. -#}
+{%- set speech = speech_config(say_lang) if say_lang else none %}
 <script type="application/json" id="record-strings">{{ {
   'record': _('Запиши себе й порівняй'),
   'stop': _('Зупинити запис'),
@@ -8,4 +11,8 @@
   'noMic': _('Мікрофон недоступний. Дозвольте доступ до нього в налаштуваннях браузера.'),
 } | tojson }}</script>
 <script src="{{ url_for('static', filename='recorder.js') }}"></script>
+{% if speech %}
+<script type="application/json" id="speech-config">{{ speech | tojson }}</script>
+<script src="{{ url_for('static', filename='speech-check.js') }}"></script>
+{% endif %}
 <script src="{{ url_for('static', filename='record-compare.js') }}"></script>

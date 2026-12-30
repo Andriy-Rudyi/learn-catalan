@@ -6,5 +6,5 @@
 {% with lang = lang_site.code, say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}{% include "partials/tongue_twisters_body.html" %}{% endwith %}
 {% endblock content %}
 {% block scripts %}
-{% include "partials/record_compare.html" %}
+{% with say_lang = 'en-US' if lang_site.code == 'en' else lang_site.code %}{% include "partials/record_compare.html" %}{% endwith %}
 {% endblock %}

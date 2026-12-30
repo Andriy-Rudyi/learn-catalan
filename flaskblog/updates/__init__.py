@@ -1,7 +1,8 @@
 """The news feed (/updates): what changed on the site, newest first.
 
 Visitors see the important news; the editors see those and every single
-change since the project began. Three sources:
+change. The feed starts on FIRST_DAY, when the page appeared; what is older
+stays in the files but is shown to nobody. Three sources:
 
 * data/news.json: the important ones, written for visitors in every
   interface language. ``feature`` (a key of flaskblog/features.py) hides
@@ -31,6 +32,7 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 _DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 NEWS_FILE = os.path.join(_DATA, 'news.json')
 LOG_FILE = os.path.join(_DATA, 'log.tsv')
+FIRST_DAY = date(2026, 12, 28)
 PER_PAGE = 30
 _HASH = 7  # characters of a commit's hash kept in the log
 
@@ -105,4 +107,5 @@ def feed(everything=False):
     a day the important news come first."""
     entries = list(_every_change()) if everything else []
     entries += list(_news()) + list(_posted())
+    entries = [entry for entry in entries if entry.date >= FIRST_DAY]
     return sorted(reversed(entries), key=lambda entry: entry.date, reverse=True)

@@ -2,9 +2,10 @@ from flask import Blueprint, abort, render_template, request, url_for
 
 from flaskblog import features
 from flaskblog.i18n import content_language, gettext as _
-from flaskblog.phonetics import service, trainer, twisters
+from flaskblog.phonetics import service, speech, trainer, twisters
 
 phonetics = Blueprint('phonetics', __name__)
+phonetics.add_app_template_global(speech.page_config, 'speech_config')
 
 
 @phonetics.route('/phonetics')
