@@ -81,7 +81,8 @@ function load(file, mirrors, onBytes) {
         onBytes(file.size);
         return kept.arrayBuffer().then(unpacked);
       }
-      return fromMirrors(file, mirrors, onBytes).then(function (found) {
+      // The site's own model comes from the site, the others from TinyASR's repository.
+      return fromMirrors(file, file.url ? [file.url] : mirrors, onBytes).then(function (found) {
         // A full disk must not stop the recognition.
         var saved = store ? store.put(cacheKey(file), new Response(found.packed)).catch(function () {}) : null;
         return Promise.resolve(saved).then(function () { return found.bytes; });

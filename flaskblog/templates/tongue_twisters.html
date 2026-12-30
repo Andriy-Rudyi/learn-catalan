@@ -4,5 +4,5 @@
 {% with lang = 'ca', say_lang = 'ca' %}{% include "partials/tongue_twisters_body.html" %}{% endwith %}
 {% endblock content %}
 {% block scripts %}
-{% include "partials/record_compare.html" %}
+{% with say_lang = 'ca' %}{% include "partials/record_compare.html" %}{% endwith %}
 {% endblock %}

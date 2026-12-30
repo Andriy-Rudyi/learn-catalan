@@ -978,8 +978,12 @@ speech recognition for the device itself: the browser downloads the model of
 the language once (about 35 MB, `flaskblog/phonetics/speech.py`: fixed commit,
 SHA-256 checked, kept in the browser's cache) and runs it with
 `static/vendor/tinyasr-10/`; nothing is sent to the server. English,
-Ukrainian, Spanish, French and German; **TinyASR has no Catalan**, so the
-Catalan page has no such button. Measured on the site's own voice clips, it
+Ukrainian, Spanish, French and German come from TinyASR. **TinyASR has no
+Catalan**, so the Catalan model is the site's own: TinyASR's `en-es-it-pt`
+taught Catalan with TinyASR's recipe on Common Voice
+(`scripts/tinyasr_ca/README.md`), served by the site itself from
+`static/vendor/tinyasr-ca/` (sizes and results in its README.md); it errs more
+often, which its note says. Measured on the site's own voice clips, it
 gets most sentences right word for word; short words are where it errs, which
 the page says. Numbers in digits and words cut elsewhere count as right; the
 engine is not told what the learner was meant to say, or it would hear that.
