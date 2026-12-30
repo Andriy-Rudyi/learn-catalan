@@ -496,6 +496,41 @@ class SectionTests(AppTestCase):
                 self.assertEqual([[task['a'] for task in part['items']] for part in item['ca']['exercises']],
                                  [[task['a'] for task in part['items']] for part in block['exercises']], title)
 
+    def test_german_grammar_b1_is_a_whole_course(self):
+        """The B1 lessons are longer than the A2 ones: at least four blocks, a
+        text or a dialogue, six exercises and 30 questions, in three languages."""
+        b1 = [item for item in content_of('de')['grammar'] if item['level'] == 'B1']
+        self.assertGreaterEqual(len(b1), 91)
+        self.assertEqual(len(b1), len({item['title'] for item in b1}))
+        for item in b1:
+            answers = [[task['a'] for task in part['items']] for part in item['exercises']]
+            for block in (item, item['ca'], item['es']):
+                title = block['title']
+                self.assertTrue(block['summary'] and block['paragraphs'] and block['picture'], title)
+                self.assertGreaterEqual(len(block['examples']), 5, title)
+                self.assertGreaterEqual(len(block['mistakes']), 3, title)
+                letters = [part['title'][:3] for part in block['more']]
+                self.assertEqual(['A. ', 'B. ', 'C. ', 'D. ', 'E. ', 'F. '][:len(letters)], letters, title)
+                self.assertGreaterEqual(len(letters), 4, title)
+                self.assertTrue('text' in block['more'][-1] or 'listen' in block['more'][-1], title)
+                self.check_exercises(block)
+                self.assertGreaterEqual(len(block['exercises']), 6, title)
+                self.assertGreaterEqual(sum(len(part['items']) for part in block['exercises']), 30, title)
+                self.assertEqual(answers, [[task['a'] for task in part['items']] for part in block['exercises']], title)
+
+    def test_a_german_b1_lesson_is_shown_in_three_languages(self):
+        from flaskblog.tests.test_i18n import cyrillic_snippets
+        titles = [item['es']['title'] for item in content_of('de')['grammar']]
+        number = titles.index('Der Film, den ich sehe: el relativo en acusativo') + 1
+        for lang, texts in (('ca', ('A. Den o der?', 'Bloc B. Posa la segona frase al mig.')),
+                            ('es', ('A. ¿Den o der?', 'Bloque B. Pon la segunda frase en medio.')),
+                            ('uk', ('A. Den чи der?', 'Блок B. Поставте друге речення всередину.'))):
+            body = html.unescape(self.client.get('/german/grammar/{}?lang={}'.format(number, lang)).get_data(as_text=True))
+            for text in texts + ('Der Brief, den ich lesen wollte, ist weg.', 'Auf dem Flohmarkt', 'id="toggle-answers"'):
+                self.assertIn(text, body, lang)
+            if lang != 'uk':
+                self.assertEqual([], cyrillic_snippets(body), lang)
+
     def test_the_blocks_of_a_german_lesson_are_shown(self):
         titles = [item['ca']['title'] for item in content_of('de')['grammar']]
         number = titles.index('Weil: perquè (el verb va al final)') + 1
@@ -506,7 +541,7 @@ class SectionTests(AppTestCase):
         body = html.unescape(self.client.get('/german/grammar/{}?lang=es'.format(number)).get_data(as_text=True))
         self.assertIn('Bloque B. Pon los dos verbos al final.', body)
 
-    def test_german_a2_grammar_in_ukrainian(self):
+    def test_german_a2_and_b1_grammar_in_ukrainian(self):
         """The Ukrainian of a lesson is its own: nothing explained is left in
         Catalan or Spanish."""
         def left(uk, ca, es):
@@ -520,7 +555,7 @@ class SectionTests(AppTestCase):
 
         lessons = content_of('de')['grammar']
         for item in lessons:
-            if item['level'] == 'A2':
+            if item['level'] in ('A2', 'B1'):
                 self.assertEqual([], left(item, item['ca'], item['es']), item['title'])
                 for text in [item['summary']] + [part[1] for part in item['examples']]:
                     self.assertRegex(text, '[а-яіїєґ]', item['title'])

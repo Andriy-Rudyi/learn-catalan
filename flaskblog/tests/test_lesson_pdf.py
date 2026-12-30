@@ -87,7 +87,11 @@ class LessonPdfTests(AppTestCase):
     def test_a_section_lesson_and_book(self):
         text = self.get_pdf('/german/grammar/1/pdf')
         self.assertIn('der, die, das', text[0])
-        self.get_pdf('/german/grammar/pdf')
+        self.get_pdf('/german/phonetics/pdf')
+        # The German grammar is long: it comes a level at a time.
+        self.assertEqual(404, self.client.get('/german/grammar/pdf').status_code)
+        book = self.get_pdf('/german/grammar/pdf?level=B1')
+        self.assertIn('Der Film, den ich sehe', ''.join(book))
         self.assertEqual(404, self.client.get('/german/grammar/9999/pdf').status_code)
 
     def test_practice_sheets(self):

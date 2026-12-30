@@ -1022,5 +1022,25 @@
    "ca": "Als embarbussaments catalans, el botó «Què ha sentit el programa?» ara també reconeix el català. El TinyASR de Telegram no coneixia aquesta llengua, així que l’hi hem ensenyat nosaltres amb enregistraments de Common Voice; l’enregistrament continua quedant-se al teu dispositiu.",
    "de": "Bei den katalanischen Zungenbrechern erkennt die Schaltfläche „Was hat das Programm gehört?“ jetzt auch Katalanisch. Telegrams TinyASR kannte die Sprache nicht, also haben wir sie ihm selbst mit Aufnahmen von Common Voice beigebracht; die Aufnahme bleibt weiterhin auf Ihrem Gerät."
   }
+ },
+ {
+  "date": "2026-12-30",
+  "path": "/german/grammar",
+  "title": {
+   "uk": "Німецька граматика B1",
+   "en": "German grammar B1",
+   "es": "Gramática alemana B1",
+   "fr": "Grammaire allemande B1",
+   "ca": "Gramàtica alemanya B1",
+   "de": "Deutsche Grammatik B1"
+  },
+  "text": {
+   "uk": "91 урок українською, каталанською та іспанською: минулі часи, сполучники, пасив, Konjunktiv II, підрядні речення, словотвір. У кожному блоки A, B, C, D, діалог або текст, типові помилки й щонайменше 30 завдань з відповідями.",
+   "en": "91 lessons in Ukrainian, Catalan and Spanish: past tenses, connectors, the passive, Konjunktiv II, relative clauses, word formation. Each has blocks A, B, C, D, a dialogue or a text, usual mistakes and at least 30 questions with answers.",
+   "es": "91 lecciones en ucraniano, catalán y español: tiempos pasados, conectores, la pasiva, el Konjunktiv II, frases de relativo, formación de palabras. Cada una tiene bloques A, B, C, D, un diálogo o un texto, errores típicos y al menos 30 preguntas con respuestas.",
+   "fr": "91 leçons en ukrainien, en catalan et en espagnol : temps du passé, connecteurs, passif, Konjunktiv II, relatives, formation des mots. Chacune a des blocs A, B, C, D, un dialogue ou un texte, les erreurs typiques et au moins 30 questions avec réponses.",
+   "ca": "91 lliçons en ucraïnès, català i castellà: temps passats, connectors, la passiva, el Konjunktiv II, frases de relatiu, formació de paraules. Cadascuna té blocs A, B, C, D, un diàleg o un text, errors típics i almenys 30 preguntes amb respostes.",
+   "de": "91 Lektionen auf Ukrainisch, Katalanisch und Spanisch: Vergangenheit, Konnektoren, Passiv, Konjunktiv II, Relativsätze, Wortbildung. Jede hat Blöcke A, B, C, D, einen Dialog oder Text, typische Fehler und mindestens 30 Aufgaben mit Lösungen."
+  }
  }
 ]
