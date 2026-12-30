@@ -1231,6 +1231,7 @@ MESSAGES = {
     # What did the program hear
     'Що почула програма?': 'What did the program hear?',
     'Мовлення розпізнає модель TinyASR від Telegram просто у вашому браузері: запис нікуди не надсилається. Перший раз вона завантажується ({size} МБ), краще через Wi-Fi.': 'Your speech is recognised by Telegram’s TinyASR model right in your browser: the recording is not sent anywhere. The first time the model is downloaded ({size} MB), better over Wi-Fi.',
+    'Мовлення розпізнає модель TinyASR від Telegram, яку ми навчили каталанської, просто у вашому браузері: запис нікуди не надсилається. Вона ще вчиться й помиляється частіше, ніж для інших мов. Перший раз вона завантажується ({size} МБ), краще через Wi-Fi.': 'Your speech is recognised right in your browser by Telegram’s TinyASR model, which we taught Catalan: the recording is not sent anywhere. It is still learning and errs more often than for other languages. The first time the model is downloaded ({size} MB), better over Wi-Fi.',
     'Завантажую модель: {percent}%': 'Downloading the model: {percent}%',
     'Розпізнаю запис…': 'Recognising the recording…',
     'Програма почула:': 'The program heard:',
