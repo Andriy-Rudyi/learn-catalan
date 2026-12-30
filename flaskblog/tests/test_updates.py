@@ -12,6 +12,8 @@ from flaskblog.models import Update
 from flaskblog.tests.helpers import AppTestCase
 
 FIRST_CHANGE = 'Початок проєкту: перший коміт'
+LOGGED = 'Сторінка «Новини»: усі оновлення для редакторів'
+THE_PAGE = 'Новини сайту'  # the oldest of the news shown
 CYRILLIC = re.compile('[а-яіїєґ]', re.I)
 
 
@@ -61,34 +63,42 @@ class NewsPageTests(AppTestCase):
 
     def test_visitors_see_only_the_important_news(self):
         text = self._all_pages()
-        for item in updates.load_news():
-            self.assertIn(item['title']['uk'], text)
-        self.assertNotIn(FIRST_CHANGE, text)
+        self.assertIn(THE_PAGE, text)
+        self.assertNotIn(LOGGED, text)
         self.assertNotIn('Усі оновлення', text)
         self.login_as(self.create_user())
-        self.assertNotIn(FIRST_CHANGE, self._all_pages('&view=all'))
+        self.assertNotIn(LOGGED, self._all_pages('&view=all'))
 
     def test_editors_see_everything_or_the_visitors_view(self):
         self.login_as(self.create_admin())
         text = self._all_pages()
-        self.assertIn(FIRST_CHANGE, text)
-        self.assertIn('Сайт відкрито', text)
+        self.assertIn(LOGGED, text)
+        self.assertIn(THE_PAGE, text)
         text = self._all_pages('&view=news')
-        self.assertNotIn(FIRST_CHANGE, text)
-        self.assertIn('Сайт відкрито', text)
+        self.assertNotIn(LOGGED, text)
+        self.assertIn(THE_PAGE, text)
+
+    def test_nothing_older_than_the_page(self):
+        db.session.add(Update(title='Давнє', content='Давнє', date_posted=datetime(2024, 8, 22)))
+        db.session.commit()
+        self.login_as(self.create_admin())
+        for view in ('', '&view=news'):
+            text = self._all_pages(view)
+            for old in (FIRST_CHANGE, 'Сайт відкрито', 'Давнє', '27.12.2026'):
+                self.assertNotIn(old, text)
 
     def test_newest_first(self):
         days = re.findall(r'<time datetime="([\d-]+)"', self._all_pages())
         self.assertEqual(sorted(days, reverse=True), days)
-        self.assertEqual('2024-07-21', days[-1])
+        self.assertEqual('2026-12-28', days[-1])
 
     def test_no_news_of_a_part_switched_off(self):
-        self.assertIn('href="/translator">Відкрити', self._all_pages())
-        features.set_override('translator', False)
-        features.set_override('sections', False)
-        text = self._all_pages()
-        self.assertNotIn('href="/translator">Відкрити', text)
-        self.assertNotIn('Не лише каталонська', text)
+        item = {'date': '2027-01-01', 'feature': 'translator',
+                'title': {'uk': 'Новина перекладача'}, 'text': {'uk': 'Текст'}}
+        with mock.patch.object(updates, 'load_news', return_value=[item]):
+            self.assertIn('Новина перекладача', self._page())
+            features.set_override('translator', False)
+            self.assertNotIn('Новина перекладача', self._page())
 
     def test_every_language(self):
         for lang in set(LANGUAGES) - {'uk'}:
