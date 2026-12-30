@@ -167,6 +167,11 @@ class Config:
     # its menu item and the links from the pronunciation lessons away.
     TONGUE_TWISTERS = os.getenv('TONGUE_TWISTERS', BETA_DEFAULT) == 'True'
 
+    # "What did the program hear" under a recording of the learner's voice,
+    # recognised in the browser (flaskblog/phonetics/speech.py).
+    # SPEECH_CHECK=False takes the button away.
+    SPEECH_CHECK = os.getenv('SPEECH_CHECK', BETA_DEFAULT) == 'True'
+
     # Cards for the words of "My dictionary" (flaskblog/vocabulary/review.py).
     # WORD_REVIEW=False takes the pages and the button away.
     WORD_REVIEW = os.getenv('WORD_REVIEW', BETA_DEFAULT) == 'True'
@@ -249,6 +254,7 @@ class TestConfig(Config):
     TRANSLATOR = True
     PHONETICS_TRAINER = True
     TONGUE_TWISTERS = True
+    SPEECH_CHECK = True
     WORD_REVIEW = True
     TEACHERS = True
     ADMIN_PANEL = True

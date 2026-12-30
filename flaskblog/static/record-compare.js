@@ -66,6 +66,7 @@
     box.appendChild(sample);
     box.appendChild(el('span', 'small', S.yours + ':'));
     box.appendChild(audio);
+    if (window.speechCheck) { window.speechCheck.offer(box, blob, button.getAttribute('data-say')); }
   }
 
   function stop() {

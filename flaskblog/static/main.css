@@ -982,6 +982,21 @@ a.article-title:hover {
   height: 2.2rem;
 }
 
+/* What the program heard (speech-check.js). */
+.speech-check {
+  flex-basis: 100%;
+}
+
+.speech-ok {
+  color: var(--bs-success-text-emphasis);
+}
+
+.speech-other {
+  padding: 0 .15em;
+  text-decoration: underline wavy;
+  text-underline-offset: .2em;
+}
+
 .btn-speak-sm {
   width: 1.6rem;
   height: 1.6rem;
