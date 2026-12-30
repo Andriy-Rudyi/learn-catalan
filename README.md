@@ -1416,6 +1416,12 @@ look (same templates' markup and CSS classes, the same word panel,
   last of them a dialogue or a text, and has a picture, the usual mistakes and
   five or six exercises; the instruction of an exercise names the block it
   practises. The texts and exercises are our own.
+  German grammar at B1 is built the same way, in the same three languages, but
+  each lesson is longer: 91 lessons (past tenses, connectors, zu + infinitive,
+  Konjunktiv II, passive, relative clauses, genitive, adjectives, verbs with
+  prepositions, particles, word formation) with four or five blocks, three
+  usual mistakes, six to eight exercises and at least 30 questions each, 2700
+  in all.
   The German course also prepares for the A2 exam (Goethe-Zertifikat A2 Fit
   in Deutsch 2): its structure, an overview of reading and of listening and a
   lesson for each of their four parts (what is asked, a strategy in steps, a
