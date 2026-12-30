@@ -2,6 +2,7 @@
 language, the links with the pronunciation lessons, and the switch."""
 
 import gzip
+import hashlib
 import html
 import json
 import os
@@ -158,9 +159,26 @@ class SpeechCheckTests(AppTestCase):
             with self.client.get(config[key]) as response:
                 self.assertEqual(200, response.status_code, key)
 
-    def test_not_for_catalan(self):
-        # TinyASR does not know it: another language's model would mislead.
-        self.assertIsNone(self._config('/tongue-twisters'))
+    def test_catalan_has_the_sites_own_model(self):
+        for lang in LANGUAGES:
+            config = self._config('/tongue-twisters?lang=' + lang)
+            self.assertEqual('ca', config['lang'], lang)
+            self.assertIn('каталанськ' if lang == 'uk' else 'atal', config['strings']['note'], lang)
+            self.assertEqual(lang == 'uk', bool(CYRILLIC.search(' '.join(config['strings'].values()))), lang)
+        model, pauses = config['files']
+        self.assertNotIn('url', pauses)
+        with self.client.get(model['url']) as response:
+            self.assertEqual(200, response.status_code)
+            # Sent as it is: unpacked on the way, the download would pass 100 %.
+            self.assertIsNone(response.headers.get('Content-Encoding'))
+            packed = response.get_data()
+        self.assertEqual(model['size'], len(packed))
+        self.assertEqual(model['sha256'], hashlib.sha256(gzip.decompress(packed)).hexdigest())
+        self.assertIn('data-lang="ca"', self.client.get('/tongue-twisters').get_data(as_text=True))
+
+    def test_other_models_are_tinyasrs(self):
+        page = self._config('/english/tongue-twisters')
+        self.assertEqual([], [f for f in page['files'] if 'url' in f])
 
     def test_the_switch(self):
         features.set_override('speech_check', False)

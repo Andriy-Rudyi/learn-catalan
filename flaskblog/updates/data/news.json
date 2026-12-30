@@ -1004,6 +1004,27 @@
  },
  {
   "date": "2026-12-30",
+  "feature": "speech_check",
+  "path": "/tongue-twisters",
+  "title": {
+   "uk": "Програма чує й каталанську",
+   "en": "The program hears Catalan too",
+   "es": "El programa también oye el catalán",
+   "fr": "Le programme entend aussi le catalan",
+   "ca": "El programa també sent el català",
+   "de": "Das Programm hört auch Katalanisch"
+  },
+  "text": {
+   "uk": "У каталанських скоромовках кнопка «Що почула програма?» тепер розпізнає й каталанську. TinyASR від Telegram цієї мови не знала, тож ми навчили її самі на записах Common Voice; запис, як і раніше, лишається на вашому пристрої.",
+   "en": "In the Catalan tongue twisters the button “What did the program hear?” now recognises Catalan too. Telegram’s TinyASR did not know the language, so we taught it ourselves with Common Voice recordings; the recording still stays on your device.",
+   "es": "En los trabalenguas catalanes el botón «¿Qué ha oído el programa?» ahora también reconoce el catalán. TinyASR de Telegram no conocía este idioma, así que se lo hemos enseñado nosotros con grabaciones de Common Voice; la grabación sigue quedándose en tu dispositivo.",
+   "fr": "Dans les virelangues catalans, le bouton « Qu’a entendu le programme ? » reconnaît maintenant aussi le catalan. TinyASR de Telegram ne connaissait pas cette langue : nous la lui avons apprise nous-mêmes avec des enregistrements de Common Voice ; l’enregistrement reste toujours sur votre appareil.",
+   "ca": "Als embarbussaments catalans, el botó «Què ha sentit el programa?» ara també reconeix el català. El TinyASR de Telegram no coneixia aquesta llengua, així que l’hi hem ensenyat nosaltres amb enregistraments de Common Voice; l’enregistrament continua quedant-se al teu dispositiu.",
+   "de": "Bei den katalanischen Zungenbrechern erkennt die Schaltfläche „Was hat das Programm gehört?“ jetzt auch Katalanisch. Telegrams TinyASR kannte die Sprache nicht, also haben wir sie ihm selbst mit Aufnahmen von Common Voice beigebracht; die Aufnahme bleibt weiterhin auf Ihrem Gerät."
+  }
+ },
+ {
+  "date": "2026-12-30",
   "path": "/german/grammar",
   "title": {
    "uk": "Німецька граматика B1",

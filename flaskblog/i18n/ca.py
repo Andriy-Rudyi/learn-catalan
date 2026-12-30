@@ -1097,6 +1097,7 @@ MESSAGES = {
     # What did the program hear
     'Що почула програма?': 'Què ha sentit el programa?',
     'Мовлення розпізнає модель TinyASR від Telegram просто у вашому браузері: запис нікуди не надсилається. Перший раз вона завантажується ({size} МБ), краще через Wi-Fi.': 'La teva veu la reconeix el model TinyASR de Telegram al teu mateix navegador: l’enregistrament no s’envia enlloc. La primera vegada es descarrega el model ({size} MB), millor amb wifi.',
+    'Мовлення розпізнає модель TinyASR від Telegram, яку ми навчили каталанської, просто у вашому браузері: запис нікуди не надсилається. Вона ще вчиться й помиляється частіше, ніж для інших мов. Перший раз вона завантажується ({size} МБ), краще через Wi-Fi.': 'La teva veu la reconeix al teu mateix navegador el model TinyASR de Telegram, al qual hem ensenyat el català: l’enregistrament no s’envia enlloc. Encara està aprenent i s’equivoca més que en altres llengües. La primera vegada es baixa ({size} MB), millor amb wifi.',
     'Завантажую модель: {percent}%': 'S’està descarregant el model: {percent} %',
     'Розпізнаю запис…': 'S’està reconeixent l’enregistrament…',
     'Програма почула:': 'El programa ha sentit:',
