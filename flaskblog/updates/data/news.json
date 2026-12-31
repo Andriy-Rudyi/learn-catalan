@@ -1042,5 +1042,25 @@
    "ca": "91 lliçons en ucraïnès, català i castellà: temps passats, connectors, la passiva, el Konjunktiv II, frases de relatiu, formació de paraules. Cadascuna té blocs A, B, C, D, un diàleg o un text, errors típics i almenys 30 preguntes amb respostes.",
    "de": "91 Lektionen auf Ukrainisch, Katalanisch und Spanisch: Vergangenheit, Konnektoren, Passiv, Konjunktiv II, Relativsätze, Wortbildung. Jede hat Blöcke A, B, C, D, einen Dialog oder Text, typische Fehler und mindestens 30 Aufgaben mit Lösungen."
   }
+ },
+ {
+  "date": "2026-12-31",
+  "path": "/grammar",
+  "title": {
+   "uk": "Помітили помилку? Скажіть нам",
+   "en": "Spotted a mistake? Tell us",
+   "es": "¿Has visto un error? Avísanos",
+   "fr": "Une erreur ? Dites-le-nous",
+   "ca": "Has vist un error? Avisa’ns",
+   "de": "Fehler entdeckt? Sagen Sie es uns"
+  },
+  "text": {
+   "uk": "У кінці кожного уроку є «Повідомити про помилку в уроці». Напишіть, що не так, і продовжуйте заняття: сторінка не закриється, а ваші відповіді у вправах лишаться.",
+   "en": "At the end of every lesson there is “Report a mistake in this lesson”. Write what is wrong and carry on: the page stays open and your answers in the exercises are kept.",
+   "es": "Al final de cada lección está «Avisar de un error en esta lección». Escribe qué está mal y sigue: la página no se cierra y tus respuestas en los ejercicios se conservan.",
+   "fr": "À la fin de chaque leçon, il y a « Signaler une erreur dans cette leçon ». Écrivez ce qui ne va pas et continuez : la page reste ouverte et vos réponses aux exercices sont conservées.",
+   "ca": "Al final de cada lliçó hi ha «Avisar d’un error en aquesta lliçó». Escriu què està malament i continua: la pàgina no es tanca i les teves respostes als exercicis es conserven.",
+   "de": "Am Ende jeder Lektion steht „Einen Fehler in dieser Lektion melden“. Schreiben Sie, was falsch ist, und machen Sie weiter: Die Seite bleibt offen, und Ihre Antworten in den Übungen bleiben erhalten."
+  }
  }
 ]

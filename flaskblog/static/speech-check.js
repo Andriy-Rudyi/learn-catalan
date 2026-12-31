@@ -11,6 +11,7 @@
   'use strict';
 
   var RATE = 16000;
+  var SILENCE = 0.003;   // of 1; even a quiet room is louder
   // A tiny module with one SIMD instruction: the engine needs them.
   var SIMD = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0,
                              65, 0, 253, 15, 253, 98, 11]);
@@ -151,8 +152,17 @@
     if (wrong) { place.appendChild(el('p', 'text-muted mb-0', S.mistakes)); }
   }
 
-  function check(place, blob, sample) {
+  // Nothing but silence: the microphone did not work, the model is not to blame.
+  function silent(sound) {
+    for (var n = 0; n < sound.length; n++) {
+      if (Math.abs(sound[n]) > SILENCE) { return false; }
+    }
+    return true;
+  }
+
+  function check(place, blob, sample, again) {
     var S = config.strings;
+    var quiet = false;
     used = true;
     place.textContent = S.wait;
     call('load', { files: config.files, mirrors: config.mirrors, wasm: config.wasm }, function (progress) {
@@ -162,8 +172,17 @@
         place.textContent = S.wait;
       }
     }).then(function () { return samples(blob); }).then(function (sound) {
-      return call('hear', { lang: config.lang, samples: sound });
+      quiet = silent(sound);
+      return quiet ? [] : call('hear', { lang: config.lang, samples: sound });
     }).then(function (heard) {
+      if (quiet) { place.textContent = S.silence; return; }
+      // Nothing heard in a voice: once more with the engine started afresh
+      // (on an iPhone it heard only the first recording of a page).
+      if (!heard.length && !again) {
+        fail('restart');
+        check(place, blob, sample, true);
+        return;
+      }
       show(place, sample, heard);
     }).catch(function () {
       used = false;    // the button again, to try once more

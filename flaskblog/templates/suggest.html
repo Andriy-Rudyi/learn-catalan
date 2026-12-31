@@ -35,7 +35,7 @@
     {% for item in own %}
     <li class="py-2{% if not loop.last %} border-bottom{% endif %}">
       {{ suggestion_text(item, kinds, languages) }}
-      <div class="small">{{ statuses[item.status] }}</div>
+      <div class="small">{{ (mistake_statuses if item.kind == 'mistake' else statuses)[item.status] }}</div>
     </li>
     {% endfor %}
   </ul>

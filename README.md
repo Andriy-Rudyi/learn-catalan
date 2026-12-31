@@ -597,6 +597,15 @@ page (`static/suggest-box.js`), so the answers typed into the exercises stay,
 and the editors see which page it was written on. A visitor who is not logged
 in gets a link that logs them in and brings them back to it.
 
+**Reporting a mistake.** Above that form every lesson has another,
+`partials/report_box.html` (“Report a mistake in this lesson”): one field, what
+is wrong. It is sent the same way and kept in the same table with the kind
+`mistake`, which `/suggest` does not offer. Its page carries the language the
+lesson was read in (`?lang=`), since a mistake is often in one translation
+only; opening the link shows the editor the same text and switches their site
+to that language. The editors mark it “Corrected” or “Not a mistake”. At most
+100 a day from one person.
+
 The editors find them at `/suggestions`, with the number of those waiting in
 the menu. It is a page of the site, not of the admin panel, so it works on the
 main site too. Accepting only marks the proposal: the material itself is added
@@ -961,7 +970,10 @@ shows the recording next to the sample. It is on this page and beside every
 example of the phonetics lessons of the language sections (`/english/phonetics/2`
 and so on). The recorder (`static/recorder.js`) is the one of the C1 monologue
 trainer; recordings stay in the browser. A button is hidden where the browser
-cannot record.
+cannot record. An iPhone switches its sound between playing and recording: the
+recorder says which one is coming (`navigator.audioSession`) and waits until
+the microphone is really heard; when a recording is nothing but silence, the
+page says so instead of blaming the recogniser.
 
 The twisters live in `flaskblog/phonetics/data/tongue_twisters.json` (fields in
 `flaskblog/phonetics/twisters.py`). `"origin"` is `folk` for traditional ones,

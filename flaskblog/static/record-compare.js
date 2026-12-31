@@ -87,13 +87,15 @@
     // Otherwise the microphone would hear the sample.
     if (window.stopSpeaking) { window.stopSpeaking(); }
     document.querySelectorAll('.record-result audio').forEach(function (audio) { audio.pause(); });
+    // The earlier recording goes before the microphone is on: taking a player
+    // away while recording could silence the microphone of an iPhone.
+    boxOf(button);
     waiting = true;
     window.voiceRecorder.start(function (blob) {
       if (active && active.button === button) { stop(); }   // the microphone was unplugged
       show(button, blob);
     }).then(function (recorder) {
       waiting = false;
-      boxOf(button);
       active = { button: button, recorder: recorder, timer: window.setTimeout(stop, MAX_SECONDS * 1000) };
       mark(button, true);
     }, function () {

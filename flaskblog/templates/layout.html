@@ -325,7 +325,7 @@
               {% if is_admin() %}
               {% set waiting = open_suggestions() %}
               <li><a class="lc-menu-link lc-menu-minor{% if endpoint == 'suggestions.review' %} active{% endif %}"
-                     href="{{ url_for('suggestions.review') }}">{{ icon('suggest') }}<span>{{ _('Пропозиції матеріалів') }}</span>{% if waiting %}<span class="beta-badge">{{ waiting }}</span>{% endif %}</a></li>
+                     href="{{ url_for('suggestions.review') }}">{{ icon('suggest') }}<span>{{ _('Пропозиції та помилки') }}</span>{% if waiting %}<span class="beta-badge">{{ waiting }}</span>{% endif %}</a></li>
               <li><a class="lc-menu-link lc-menu-minor" href="{{ url_for('posts.new_post') }}">{{ icon('new') }}<span>{{ _('Новий урок') }}</span></a></li>
               {% if feature('teachers') %}
               <li><a class="lc-menu-link lc-menu-minor{% if endpoint == 'teachers.review' %} active{% endif %}" href="{{ url_for('teachers.review') }}">{{ icon('teachers') }}<span>{{ _('Перевірка анкет') }}</span></a></li>

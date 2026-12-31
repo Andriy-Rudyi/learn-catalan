@@ -15,6 +15,10 @@ KINDS = (
     ('lesson', _l('Урок')),
     ('other', _l('Інше')),
 )
+# Sent from a lesson only (templates/partials/report_box.html), so it is not
+# among the kinds to pick from.
+MISTAKE = 'mistake'
+MISTAKE_KIND = (MISTAKE, _l('Помилка в уроці'))
 
 
 def _strip(value):

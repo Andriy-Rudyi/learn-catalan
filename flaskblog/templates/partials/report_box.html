@@ -1,0 +1,24 @@
+{#- "Report a mistake" at the end of a lesson: what is wrong, sent like a
+    proposal without leaving the page (static/suggest-box.js) and read by the
+    editors at /suggestions. The page goes with the language it was read in:
+    a mistake is often in one translation only. -#}
+{% set report_section = lang_site.slug if lang_site is defined and lang_site else none %}
+<details class="content-section suggest-box d-print-none my-3" id="report">
+  <summary>{{ _('Повідомити про помилку в уроці') }}</summary>
+  {% if current_user.is_authenticated %}
+  <form class="mt-3" method="POST" action="{{ url_for('suggestions.suggest', section=report_section) }}">
+    <input type="hidden" name="csrf_token" value="{{ suggestion_token() }}">
+    <input type="hidden" name="kind" value="mistake">
+    <input type="hidden" name="page" value="{{ request.path }}?lang={{ current_lang }}">
+    <input type="hidden" name="lang" value="{{ lang_site.code if report_section else 'ca' }}">
+    <label class="form-label" for="report-text">{{ _('Що не так і як має бути?') }}</label>
+    <textarea class="form-control" id="report-text" name="title" rows="3" maxlength="500" required aria-describedby="report-hint"></textarea>
+    <p class="small text-muted mb-2" id="report-hint">{{ _('Скопіюйте слово чи речення з помилкою, так ми знайдемо її швидше.') }}</p>
+    <button class="btn btn-sm btn-outline-info" type="submit">{{ _('Надіслати') }}</button>
+    <p class="small mb-0 mt-2" role="status" data-failed="{{ _('Не вдалося надіслати. Спробуйте ще раз.') }}"></p>
+  </form>
+  {% else %}
+  <p class="mb-0 mt-2"><a href="{{ url_for('users.login', next=request.path ~ '#report') }}">{{ _('Увійдіть') }}</a>{{ _(', щоб повідомити про помилку. Потім ви повернетеся на цю сторінку.') }}</p>
+  {% endif %}
+</details>
+<script src="{{ url_for('static', filename='suggest-box.js') }}" defer></script>

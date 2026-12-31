@@ -16,7 +16,7 @@ from flask import current_app, url_for
 
 from flaskblog.i18n import get_locale
 
-UPDATED = '2026-12-28'
+UPDATED = '2026-12-31'
 
 UK = [
     ('who', 'Хто відповідає за ваші дані',
@@ -33,7 +33,7 @@ UK = [
      '<li><strong>Ваші ключі ШІ:</strong> якщо ви додали власний ключ до сервісу ШІ, ми зберігаємо його '
      'зашифрованим і показуємо лише останні символи.</li>'
      '<li><strong>Те, що ви надсилаєте на сайт:</strong> пропозиції слів і перекладів, коментарі. Вони '
-     'можуть бути видимі іншим. Запропоновані книги, відео, уроки та інше бачите лише ви й редактори сайту.</li>'
+     'можуть бути видимі іншим. Запропоновані книги, відео, уроки та інше й повідомлення про помилки бачите лише ви й редактори сайту.</li>'
      '<li><strong>Анкета викладача й запити на уроки:</strong> анкету (ім’я, фото, досвід, ціна) після '
      'перевірки бачать усі; запит із вашим повідомленням і контактом бачить лише викладач, якому ви його '
      'надіслали.</li>'
@@ -108,7 +108,7 @@ EN = [
      '<li><strong>Your AI keys:</strong> if you added a key of your own for an AI service, we keep it '
      'encrypted and show only its last characters.</li>'
      '<li><strong>What you send to the site:</strong> suggested words and translations, comments. Others '
-     'may see them. The books, videos, lessons and other things you propose are seen only by you and the site’s editors.</li>'
+     'may see them. The books, videos, lessons and other things you propose and the mistakes you report are seen only by you and the site’s editors.</li>'
      '<li><strong>Teacher pages and lesson requests:</strong> once reviewed, a teacher’s page (name, '
      'photo, experience, price) is visible to everyone; a request with your message and contact is seen '
      'only by the teacher you sent it to.</li>'
