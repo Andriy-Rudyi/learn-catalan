@@ -2556,6 +2556,15 @@ button.course-chip:hover {
   color: var(--muted-text);
 }
 
+.my-word-example,
+.review-example {
+  margin-top: .2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .95rem;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
 .my-word.is-known .my-word-term a,
 .my-word.is-known .my-word-term {
   color: var(--muted-text);

@@ -644,7 +644,8 @@ listed below. Word by word is marked as approximate: verbs stay in the
 infinitive. The selection, or a word no dictionary has, can be added to “My
 dictionary” (a sentence of up to 300 characters too): the button opens a
 small form with the text and the translation shown, both of which the reader
-can correct. The panel posts to the addresses of “My dictionary” itself and is
+can correct. The sentence of the text goes with the word (`UserWord.example`)
+and is shown in “My dictionary” and on the card's answer. The panel posts to the addresses of “My dictionary” itself and is
 answered in JSON (`flaskblog/vocabulary/saving.py`). None of this is sent to an outside service. The reading section, the
 translator and the `/text` and reading pages of the other languages do the
 same; those languages use their section's dictionary

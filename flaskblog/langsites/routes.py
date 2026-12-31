@@ -395,7 +395,8 @@ def save_word(slug):
     if existing is None:
         db.session.add(UserWord(user_id=current_user.id, lang=site.code, term=term,
                                 part_of_speech=entry['pos'],
-                                translation=_translation_snapshot(site, [entry]) or None))
+                                translation=_translation_snapshot(site, [entry]) or None,
+                                example=saving.example()))
         db.session.commit()
     return saving.answer(term, existing is None,
                          request.referrer or url_for('langsites.dictionary_page', slug=site.slug))
@@ -462,7 +463,8 @@ def add_my_word(slug):
     if not known:
         db.session.add(UserWord(user_id=current_user.id, lang=site.code, term=term,
                                 part_of_speech=entries[0]['pos'] if entries else None,
-                                translation=form.translation.data.strip(), note=form.note.data or None))
+                                translation=form.translation.data.strip(), example=saving.example(),
+                                note=form.note.data or None))
         db.session.commit()
     return saving.answer(term, not known, back)
 

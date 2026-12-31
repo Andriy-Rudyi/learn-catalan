@@ -306,7 +306,7 @@ def save_word(slug):
         user_id=current_user.id, word_id=word.id
     ).first()
     if existing is None:
-        db.session.add(UserWord(user_id=current_user.id, word_id=word.id))
+        db.session.add(UserWord(user_id=current_user.id, word_id=word.id, example=saving.example()))
         db.session.commit()
     return saving.answer(word.term, existing is None,
                          request.referrer or url_for('vocabulary.word', slug=slug))
@@ -332,6 +332,7 @@ def add_my_word():
                 word_id=shared.id if shared is not None else None,
                 term=term,
                 translation=form.translation.data.strip(),
+                example=saving.example(),
                 note=form.note.data or None,
             )
         )
