@@ -1821,12 +1821,17 @@ button.course-chip:hover {
   .lc-side.offcanvas-lg {
     width: 260px;
     background: var(--surface);
-    /* As tall as the visible screen: Safari on iPhone lays its toolbar over
-       whatever reaches the very bottom (bottom: 0). */
-    bottom: auto;
-    height: 100vh;
-    height: 100dvh;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* As tall as the visible screen: Safari on iPhone lays its toolbar over
+     whatever reaches the very bottom (bottom: 0). Browsers without dvh keep
+     bottom: 0: their 100vh counts the address bar too, and an old Android
+     tablet cut off the end of the menu. */
+  @supports (height: 100dvh) {
+    .lc-side.offcanvas-lg {
+      bottom: auto;
+      height: 100dvh;
+    }
   }
   .lc-side .offcanvas-body {
     padding: 4px 10px 16px;
