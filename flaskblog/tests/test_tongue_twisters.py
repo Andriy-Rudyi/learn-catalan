@@ -228,6 +228,48 @@ class SpeechCheckTests(AppTestCase):
             self.assertEqual(marked, found, (sample, heard))
 
 
+    @unittest.skipUnless(shutil.which('node'), 'needs Node.js')
+    def test_the_recorder_on_an_iphone(self):
+        """Waits for a microphone still "muted"; the sound goes back to normal
+        after the last recording only, not when the next one has begun."""
+        script = """
+          globalThis.window = globalThis;
+          const types = [], tracks = [];
+          Object.defineProperty(globalThis, 'navigator', {value: {
+            audioSession: {set type(value) { types.push(value); }},
+            mediaDevices: {getUserMedia: async () => {
+              const track = {muted: true, stop() {}, addEventListener(name, heard) { this.heard = heard; }};
+              tracks.push(track);
+              return {getTracks: () => [track], getAudioTracks: () => [track]};
+            }}}});
+          globalThis.MediaRecorder = class {
+            start() { types.push('start'); }
+            stop() { setTimeout(() => { this.ondataavailable({data: new Blob(['x'])}); this.onstop(); }, 20); }
+          };
+          (0, eval)(require('fs').readFileSync(process.argv[1], 'utf8'));
+          const pause = ms => new Promise(done => setTimeout(done, ms));
+          (async () => {
+            const first = voiceRecorder.start(() => types.push('done'));
+            await pause(10);
+            types.push('heard');
+            tracks[0].heard();
+            const recorder = await first;
+            recorder.stop();
+            const second = voiceRecorder.start(() => types.push('done'));   // before the first is put away
+            await pause(40);
+            tracks[1].heard();
+            (await second).stop();
+            await pause(40);
+            console.log(types.join(' '));
+            process.exit(0);
+          })();
+        """
+        made = subprocess.run(['node', '-e', script, os.path.join(self.app.static_folder, 'recorder.js')],
+                              capture_output=True, text=True, encoding='utf-8', timeout=60)
+        self.assertEqual('', made.stderr)
+        self.assertEqual('play-and-record heard start play-and-record done start auto done', made.stdout.strip())
+
+
 class SectionTwistersTests(AppTestCase):
     """/<section>/tongue-twisters of every other language."""
 

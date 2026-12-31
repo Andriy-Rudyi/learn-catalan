@@ -19,7 +19,7 @@ def _waiting():
         return db.session.query(db.func.count(model.id)).filter(model.status == status).scalar()
 
     found = [
-        {'name': _('Пропозиції матеріалів'), 'url': url_for('suggestions.review'),
+        {'name': _('Пропозиції та помилки'), 'url': url_for('suggestions.review'),
          'count': count(SiteSuggestion, SiteSuggestion.OPEN)},
         {'name': _('Пропозиції перекладів'), 'url': url_for('translate.index'),
          'count': count(TranslationSuggestion, TranslationSuggestion.OPEN)},

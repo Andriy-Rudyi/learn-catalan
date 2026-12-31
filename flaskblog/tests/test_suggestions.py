@@ -5,7 +5,7 @@ import re
 
 from flaskblog import db
 from flaskblog.grammar import service as grammar_service
-from flaskblog.models import GrammarUnit, SiteSuggestion, User
+from flaskblog.models import GrammarUnit, Post, SiteSuggestion, User
 from flaskblog.phonetics import service as phonetics_service
 from flaskblog.suggestions import routes
 from flaskblog.tests.helpers import AppTestCase
@@ -173,6 +173,75 @@ class BoxTests(AppTestCase):
             self.login_as(self.user)
 
 
+class ReportTests(AppTestCase):
+    """"Report a mistake" at the end of every lesson."""
+
+    def setUp(self):
+        super().setUp()
+        grammar_service.seed()
+        self.user = self.create_user()
+        db.session.add(Post(title='Old', content='x', slug='old', user_id=self.user.id))
+        db.session.commit()
+        self.lessons = (url_for_first(GrammarUnit, '/grammar/'),
+                        '/phonetics/' + phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]['slug'],
+                        '/lesson/old', '/ukrainian/grammar/1', '/english/phonetics/1', '/german/grammar/1')
+
+    def form(self, url):
+        return self.client.get(url).get_data(as_text=True).split('id="report"')[1].split('</details>')[0]
+
+    def send(self, url='/suggest', **data):
+        data = dict({'kind': 'mistake', 'lang': 'ca', 'title': 'casa, no caza', 'page': '/grammar/x?lang=es'}, **data)
+        return self.client.post(url, data=data, headers={'Accept': 'application/json'})
+
+    def test_in_every_lesson_for_everyone(self):
+        for url in self.lessons:
+            self.assertEqual(1, self.client.get(url).get_data(as_text=True).count('id="report"'), url)
+            self.assertIn('href="/login?next={}%23report"'.format(url), self.form(url))
+        self.login_as(self.user)
+        for url in self.lessons:
+            self.assertIn('name="page" value="{}?lang=es"'.format(url), self.form(url + '?lang=es'))
+
+    def test_no_cyrillic_in_other_languages(self):
+        for _turn in range(2):  # a visitor, then someone logged in
+            for lang in ('en', 'es', 'fr', 'ca', 'de'):
+                self.assertIsNone(re.search('[а-яіїєґ]', self.form(self.lessons[0] + '?lang=' + lang), re.I), lang)
+            self.login_as(self.user)
+
+    def test_sent_and_answered(self):
+        self.login_as(self.user)
+        answer = self.send('/suggest?section=german', lang='de', page='/german/grammar/1?lang=es').get_json()
+        self.assertEqual((True, 'Дякуємо! Ми перевіримо й виправимо.'), (answer['ok'], answer['message']))
+        item = SiteSuggestion.query.one()
+        self.assertEqual(('mistake', 'de', '/german/grammar/1?lang=es'), (item.kind, item.lang, item.page))
+        self.client.get('/logout')
+        self.login_as(self.create_admin())
+        page = self.client.get('/suggestions').get_data(as_text=True)
+        for text in ('Помилка в уроці', 'casa, no caza', 'href="/german/grammar/1?lang=es"', '>Виправлено</button>',
+                     '>Не помилка</button>'):
+            self.assertIn(text, page)
+        self.assertNotIn('>Прийняти</button>', page)
+        self.client.post('/suggestions/{}/accept'.format(item.id))
+        self.client.get('/logout')
+        self.login_as(self.user)
+        self.assertIn('Виправлено', self.client.get('/suggest').get_data(as_text=True))
+
+    def test_not_a_kind_to_propose(self):
+        self.login_as(self.user)
+        self.assertNotIn('value="mistake"', self.client.get('/suggest').get_data(as_text=True))
+        self.assertEqual(400, self.send(title=' ').status_code)
+
+    def test_a_limit_of_its_own(self):
+        self.login_as(self.user)
+        for number in range(routes.PER_DAY):
+            db.session.add(SiteSuggestion(user_id=self.user.id, kind='book', title=str(number)))
+        db.session.commit()
+        self.assertTrue(self.send().get_json()['ok'])
+        for number in range(routes.MISTAKES_PER_DAY):
+            db.session.add(SiteSuggestion(user_id=self.user.id, kind='mistake', title=str(number)))
+        db.session.commit()
+        self.assertIn('завтра', self.send().get_json()['message'])
+
+
 def url_for_first(model, prefix):
     return prefix + model.query.order_by(model.number).first().slug
 
@@ -238,6 +307,10 @@ class CsrfTests(AppTestCase):
                                   headers={'Accept': 'application/json'})
         self.assertTrue(answer.get_json()['ok'])
         item = SiteSuggestion.query.one()
+        report = {'kind': 'mistake', 'lang': 'ca', 'title': 'x'}
+        self.assertEqual(400, self.client.post('/suggest', data=report, headers={'Accept': 'application/json'}).status_code)
+        report['csrf_token'] = self.token('/german/grammar/1')
+        self.assertTrue(self.client.post('/suggest', data=report, headers={'Accept': 'application/json'}).get_json()['ok'])
         address = '/suggestions/{}/accept'.format(item.id)
         self.client.post(address)
         self.assertEqual('open', item.status)

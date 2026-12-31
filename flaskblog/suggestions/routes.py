@@ -1,6 +1,7 @@
 """/suggest: anyone logged in proposes a book, a video, a lesson or anything
 else for the site and sees what became of their proposals; /suggestions: the
-editors accept or reject them.
+editors accept or reject them. Lessons also take reports of a mistake
+(templates/partials/report_box.html): the same thing of another kind.
 
 The editors' list is a page of the site, not of the admin panel, because the
 main site has no panel. Lessons and lists carry a small form of their own
@@ -18,12 +19,13 @@ from flaskblog import db, sites
 from flaskblog.i18n import gettext as _
 from flaskblog.models import SiteSuggestion
 from flaskblog.permissions import is_admin
-from flaskblog.suggestions.forms import KINDS, SuggestionForm
+from flaskblog.suggestions.forms import KINDS, MISTAKE, MISTAKE_KIND, SuggestionForm
 from flaskblog.vocabulary.forms import ActionForm
 
 suggestions = Blueprint('suggestions', __name__)
 
 PER_DAY = 20  # of one person: enough for anyone, too few for spam
+MISTAKES_PER_DAY = 100  # a careful reader finds many in a day, and that is good
 PER_PAGE = 50
 ACTIONS = {'accept': SiteSuggestion.ACCEPTED, 'reject': SiteSuggestion.REJECTED,
            'reopen': SiteSuggestion.OPEN}
@@ -39,10 +41,13 @@ def inject_suggestions():
 
 def _labels():
     return {
-        'kinds': dict(KINDS),
+        'kinds': dict(KINDS + (MISTAKE_KIND,)),
         'languages': {site.code: site.name for site in sites.SITES},
         'statuses': {SiteSuggestion.OPEN: _('На розгляді'), SiteSuggestion.ACCEPTED: _('Прийнято'),
                      SiteSuggestion.REJECTED: _('Відхилено')},
+        # What became of a reported mistake is said in other words.
+        'mistake_statuses': {SiteSuggestion.OPEN: _('На розгляді'), SiteSuggestion.ACCEPTED: _('Виправлено'),
+                             SiteSuggestion.REJECTED: _('Не помилка')},
     }
 
 
@@ -70,6 +75,9 @@ def _box_answer(form, message=None, saved=False):
 def suggest():
     section = _section()
     form = SuggestionForm()
+    mistake = request.form.get('kind') == MISTAKE
+    if mistake:
+        form.kind.choices = [MISTAKE_KIND]
     in_box = request.method == 'POST' and request.accept_mimetypes.best == 'application/json'
     form.lang.choices = [('', _('Для всього сайту'))] + [
         (site.code, site.name) for site in sites.SITES if sites.shown(site) or site is section]
@@ -78,9 +86,11 @@ def suggest():
     if form.validate_on_submit():
         since = datetime.utcnow() - timedelta(days=1)
         sent = SiteSuggestion.query.filter(SiteSuggestion.user_id == current_user.id,
+                                           (SiteSuggestion.kind == MISTAKE) == mistake,
                                            SiteSuggestion.created_at > since).count()
-        if sent >= PER_DAY:
-            message = _('Забагато пропозицій за день. Спробуйте завтра.')
+        if sent >= (MISTAKES_PER_DAY if mistake else PER_DAY):
+            message = (_('Забагато повідомлень за день. Спробуйте завтра.') if mistake
+                       else _('Забагато пропозицій за день. Спробуйте завтра.'))
             if in_box:
                 return _box_answer(form, message)
             flash(message, 'warning')
@@ -90,7 +100,8 @@ def suggest():
                 title=form.title.data, link=form.link.data or None, page=form.page.data,
                 details=form.details.data or None))
             db.session.commit()
-            message = _('Дякуємо! Ми розглянемо вашу пропозицію.')
+            message = (_('Дякуємо! Ми перевіримо й виправимо.') if mistake
+                       else _('Дякуємо! Ми розглянемо вашу пропозицію.'))
             if in_box:
                 return _box_answer(form, message, saved=True)
             flash(message, 'success')
@@ -120,7 +131,7 @@ def review():
         status = SiteSuggestion.OPEN
     page = (SiteSuggestion.query.filter_by(status=status).order_by(SiteSuggestion.id.desc())
             .paginate(page=request.args.get('page', 1, type=int), per_page=PER_PAGE, error_out=False))
-    return render_template('suggestions.html', title=_('Пропозиції матеріалів'), page=page, status=status,
+    return render_template('suggestions.html', title=_('Пропозиції та помилки'), page=page, status=status,
                            form=ActionForm(), **labels)
 
 

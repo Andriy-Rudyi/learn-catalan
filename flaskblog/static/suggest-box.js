@@ -1,11 +1,11 @@
-/* The small "suggest" form in lessons and lists (partials/suggest_box.html):
-   sent without leaving the page, so that the answers typed into the
-   exercises stay. */
-(function () {
+/* The small forms in lessons and lists, "suggest" and "report a mistake"
+   (partials/suggest_box.html, partials/report_box.html): sent without leaving
+   the page, so that the answers typed into the exercises stay. */
+document.querySelectorAll('.suggest-box').forEach(function (box) {
   'use strict';
-  var box = document.getElementById('suggest');
-  if (!box) { return; }
-  if (window.location.hash === '#suggest') {  // back from logging in
+  if (box.hasAttribute('data-ready')) { return; }  // each form brings this script
+  box.setAttribute('data-ready', '');
+  if (window.location.hash === '#' + box.id) {  // back from logging in
     box.open = true;
     box.scrollIntoView();
   }
@@ -32,7 +32,7 @@
       say(answer.message, answer.ok);
       if (answer.ok) {
         form.elements.title.value = '';
-        form.elements.link.value = '';
+        if (form.elements.link) { form.elements.link.value = ''; }
       }
     });
   }
@@ -44,4 +44,4 @@
     send(false).catch(function () { say(status.getAttribute('data-failed'), false); })
       .then(function () { button.disabled = false; });
   });
-})();
+});

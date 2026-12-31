@@ -160,6 +160,7 @@
 
   {% if twisters %}{% with lang = lang_site.code, twisters_url = url_for('langsites.tongue_twisters', slug=lang_site.slug) %}{% include "partials/lesson_twisters.html" %}{% endwith %}{% endif %}
 
+  {% include "partials/report_box.html" %}
   {% with suggest_kind = 'lesson', suggest_prompt = _('Хочете щось додати до цього уроку?') %}{% include "partials/suggest_box.html" %}{% endwith %}
 
   <nav class="d-flex justify-content-between gap-2 mt-4" lang="{{ explained_in }}">
