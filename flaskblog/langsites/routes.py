@@ -16,7 +16,7 @@ from flaskblog.langsites import (catalog, content as sections_content, conjugato
                                  hands, phrases, reading, strokes)
 from flaskblog.models import UserWord
 from flaskblog.reader.phrases import around
-from flaskblog.vocabulary import review as vocabulary_review, service as vocabulary_service
+from flaskblog.vocabulary import review as vocabulary_review, saving, service as vocabulary_service
 from flaskblog.vocabulary.constants import part_of_speech_label, topic_label
 from flaskblog.vocabulary.forms import ActionForm, UserWordForm, UserWordNoteForm
 from flaskblog.vocabulary.routes import render_cards
@@ -377,13 +377,12 @@ def _translation_snapshot(site, entries):
 
 
 @langsites.route(_PREFIX + '/my-dictionary/save', methods=['POST'])
-@login_required
+@saving.needs_login
 def save_word(slug):
     """Add a word of the section's dictionary to "My dictionary"."""
     site = _section(slug)
-    form = ActionForm()
-    if not form.validate_on_submit():
-        abort(400)
+    if not ActionForm().validate_on_submit():
+        return saving.expired()
     word_key = dictionary.key(request.form.get('word', ''))
     entries = dictionary.lookup(site.code, word_key)
     if not entries:
@@ -398,10 +397,8 @@ def save_word(slug):
                                 part_of_speech=entry['pos'],
                                 translation=_translation_snapshot(site, [entry]) or None))
         db.session.commit()
-        flash(_('«{term}» додано до вашого словника.', term=term), 'success')
-    else:
-        flash(_('«{term}» вже є у вашому словнику.', term=term), 'info')
-    return redirect(request.referrer or url_for('langsites.dictionary_page', slug=site.slug))
+    return saving.answer(term, existing is None,
+                         request.referrer or url_for('langsites.dictionary_page', slug=site.slug))
 
 
 @langsites.route(_PREFIX + '/my-dictionary')
@@ -450,31 +447,24 @@ def review(slug):
 
 
 @langsites.route(_PREFIX + '/my-dictionary/add', methods=['POST'])
-@login_required
+@saving.needs_login
 def add_my_word(slug):
-    """Add a word of your own in this language."""
+    """Add a word or a sentence of your own in this language; also from the
+    word panel of a text."""
     site = _section(slug)
+    back = url_for('langsites.my_dictionary', slug=site.slug)
     form = UserWordForm()
-    if form.validate_on_submit():
-        term = form.term.data.strip()
-        entries = dictionary.lookup(site.code, term)
-        pos = entries[0]['pos'] if entries else None
-        duplicate = UserWord.query.filter(
-            UserWord.user_id == current_user.id, UserWord.lang == site.code,
-            db.func.lower(UserWord.term) == term.lower()).first()
-        if duplicate is None:
-            db.session.add(UserWord(user_id=current_user.id, lang=site.code, term=term[:100],
-                                    part_of_speech=pos, translation=form.translation.data.strip(),
-                                    note=form.note.data or None))
-            db.session.commit()
-            flash(_('«{term}» додано до вашого словника.', term=term), 'success')
-        else:
-            flash(_('«{term}» вже є у вашому словнику.', term=term), 'info')
-    else:
-        for errors in form.errors.values():
-            for error in errors:
-                flash(error, 'warning')
-    return redirect(url_for('langsites.my_dictionary', slug=site.slug))
+    if not form.validate_on_submit():
+        return saving.form_refused(form, back)
+    term = ' '.join(form.term.data.split())
+    entries = dictionary.lookup(site.code, term)
+    known = saving.has(term, site.code)
+    if not known:
+        db.session.add(UserWord(user_id=current_user.id, lang=site.code, term=term,
+                                part_of_speech=entries[0]['pos'] if entries else None,
+                                translation=form.translation.data.strip(), note=form.note.data or None))
+        db.session.commit()
+    return saving.answer(term, not known, back)
 
 
 @langsites.route(_PREFIX + '/my-dictionary/export.csv')
@@ -506,8 +496,9 @@ def _names():
             'ca': _('Каталанська'), 'fr': _('Французька'), 'de': _('Німецька')}
 
 
-def _panel_card(site, entry):
-    """An entry in the word panel: its translations into every language."""
+def _panel_card(site, entry, saved=()):
+    """An entry in the word panel: its translations into every language.
+    *saved*: the reader's own words (_saved_terms)."""
     names, parts = _names(), []
     for lang in _languages(site):
         texts = dictionary.translations(entry, lang)
@@ -515,7 +506,11 @@ def _panel_card(site, entry):
             parts.append('{}: {}'.format(names[lang], '; '.join(texts[:5])))
     return {'lemma': entry['w'], 'form': '', 'part_of_speech': part_of_speech_label(entry['pos']),
             'translation': ' · '.join(parts),
-            'url': url_for('langsites.word', slug=site.slug, word=entry['k'])}
+            'url': url_for('langsites.word', slug=site.slug, word=entry['k']),
+            'save_url': (url_for('langsites.save_word', slug=site.slug)
+                         if current_user.is_authenticated else None),
+            'save_data': {'word': entry['k'], 'pos': entry['pos']},
+            'saved': dictionary.key(entry['w']) in saved}
 
 
 def _phrase_cards(site, found):
@@ -529,7 +524,8 @@ def _phrase_cards(site, found):
                     return item
         return entries[0]
 
-    return [dict(_panel_card(site, entry(key)), start=start, length=end - start) for start, end, key in found]
+    saved = _saved_terms(site) if found else ()
+    return [dict(_panel_card(site, entry(key), saved), start=start, length=end - start) for start, end, key in found]
 
 
 @langsites.route(_PREFIX + '/word')
@@ -542,8 +538,9 @@ def word_panel(slug):
     clean = clean.group() if clean else ''
     entries, form = dictionary.find(site.code, clean)
     readings = []
+    saved = _saved_terms(site)
     for entry in entries:
-        readings.append(dict(_panel_card(site, entry), form=_('від «{lemma}»', lemma=entry['w'])
+        readings.append(dict(_panel_card(site, entry, saved), form=_('від «{lemma}»', lemma=entry['w'])
                              if form and form != clean.lower() and form != clean else ''))
     chunks, focus = around(request.args)
     return jsonify({'word': clean, 'transcription': None, 'readings': readings, 'groups': [],
@@ -574,7 +571,8 @@ def _panel_config(site, mode=None):
     strings['nothing'] = _('Цього слова в словнику поки немає.')
     config = {'wordUrl': url_for('langsites.word_panel', slug=site.slug),
               'phraseUrl': url_for('langsites.phrase_panel', slug=site.slug),
-              'ai': ai_translation(site.code), 'model': reader_config(site.code), 'loggedIn': False,
+              'ai': ai_translation(site.code), 'model': reader_config(site.code),
+              'saving': saving.panel(url_for('langsites.add_my_word', slug=site.slug)),
               'strings': strings, 'synonyms': False, 'speechLang': site.code,
               'store': 'langwave:{}:text:v1'.format(site.code)}
     if mode:

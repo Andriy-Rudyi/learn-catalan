@@ -11,7 +11,7 @@ from flaskblog.i18n import get_locale, gettext as _, plural
 from flaskblog.conjugation import get_service as get_conjugation_service
 from flaskblog.models import UserWord, Word
 from flaskblog.permissions import is_admin
-from flaskblog.vocabulary import dacco, review, senses, service, transcription, varieties
+from flaskblog.vocabulary import dacco, review, saving, senses, service, transcription, varieties
 from flaskblog.vocabulary.constants import (
     gender_label,
     level_label,
@@ -295,13 +295,12 @@ def my_dictionary():
 
 
 @vocabulary.route('/dictionary/<string:slug>/save', methods=['POST'])
-@login_required
+@saving.needs_login
 def save_word(slug):
     """Add a shared dictionary word to the current user's list."""
     word = Word.query.filter_by(slug=slug).first_or_404()
-    form = ActionForm()
-    if not form.validate_on_submit():
-        abort(400)
+    if not ActionForm().validate_on_submit():
+        return saving.expired()
 
     existing = UserWord.query.filter_by(
         user_id=current_user.id, word_id=word.id
@@ -309,45 +308,35 @@ def save_word(slug):
     if existing is None:
         db.session.add(UserWord(user_id=current_user.id, word_id=word.id))
         db.session.commit()
-        flash(_('«{term}» додано до вашого словника.', term=word.term), 'success')
-    else:
-        flash(_('«{term}» вже є у вашому словнику.', term=word.term), 'info')
-
-    return redirect(request.referrer or url_for('vocabulary.word', slug=slug))
+    return saving.answer(word.term, existing is None,
+                         request.referrer or url_for('vocabulary.word', slug=slug))
 
 
 @vocabulary.route('/my-dictionary/add', methods=['POST'])
-@login_required
+@saving.needs_login
 def add_my_word():
-    """Add a word of your own, which need not be in the shared dictionary."""
+    """Add a word or a sentence of your own, which need not be in the shared
+    dictionary; also from the word panel of a text."""
+    back = url_for('vocabulary.my_dictionary')
     form = UserWordForm()
-    if form.validate_on_submit():
-        term = form.term.data.strip()
-        shared = Word.query.filter(db.func.lower(Word.term) == term.lower()).first()
-        duplicate = None
-        if shared is not None:
-            duplicate = UserWord.query.filter_by(
-                user_id=current_user.id, word_id=shared.id
-            ).first()
-        if duplicate is None:
-            db.session.add(
-                UserWord(
-                    user_id=current_user.id,
-                    word_id=shared.id if shared is not None else None,
-                    term=term,
-                    translation=form.translation.data.strip(),
-                    note=form.note.data or None,
-                )
+    if not form.validate_on_submit():
+        return saving.form_refused(form, back)
+    term = ' '.join(form.term.data.split())
+    shared = Word.query.filter(db.func.lower(Word.term) == term.lower()).first()
+    known = saving.has(term) or (shared is not None and UserWord.query.filter_by(
+        user_id=current_user.id, word_id=shared.id).first() is not None)
+    if not known:
+        db.session.add(
+            UserWord(
+                user_id=current_user.id,
+                word_id=shared.id if shared is not None else None,
+                term=term,
+                translation=form.translation.data.strip(),
+                note=form.note.data or None,
             )
-            db.session.commit()
-            flash(_('«{term}» додано до вашого словника.', term=term), 'success')
-        else:
-            flash(_('«{term}» вже є у вашому словнику.', term=term), 'info')
-    else:
-        for errors in form.errors.values():
-            for error in errors:
-                flash(error, 'warning')
-    return redirect(url_for('vocabulary.my_dictionary'))
+        )
+        db.session.commit()
+    return saving.answer(term, not known, back)
 
 
 def _my_dictionary_of(item):

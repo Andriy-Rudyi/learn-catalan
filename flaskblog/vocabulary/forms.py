@@ -4,6 +4,7 @@ from wtforms import SelectField, StringField, SubmitField, TextAreaField
 from wtforms.validators import AnyOf, DataRequired, Length, Optional
 
 from flaskblog.i18n import lazy_gettext as _l
+from flaskblog.models import UserWord
 from flaskblog.vocabulary.constants import (
     GENDERS,
     LEVELS,
@@ -86,10 +87,10 @@ class WordSearchForm(FlaskForm):
 class UserWordForm(FlaskForm):
     """Add a word to your own dictionary."""
 
-    term = StringField(_l('Каталонською'), validators=[DataRequired(), Length(max=100)])
-    translation = StringField(
-        _l('Переклад'), validators=[DataRequired(), Length(max=255)]
-    )
+    term = StringField(_l('Каталонською'), validators=[
+        DataRequired(), Length(max=UserWord.TERM_LENGTH)])
+    translation = StringField(_l('Переклад'), validators=[
+        DataRequired(), Length(max=UserWord.TRANSLATION_LENGTH)])
     note = StringField(_l('Нотатка'), validators=[Optional(), Length(max=255)])
     submit = SubmitField(_l('Додати'))
 

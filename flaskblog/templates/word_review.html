@@ -13,7 +13,7 @@
   {% if card %}
     <p class="review-count text-muted small">{{ _('До повторення: {count}', count=words(due)) }}</p>
     <div class="content-section review-card">
-      <div class="review-term">
+      <div class="review-term{% if card.display_term|length > 40 %} is-long{% endif %}">
         <span{% if lang_site is defined %} lang="{{ lang_site.code }}"{% else %} lang="ca"{% endif %}>{{ card.display_term }}</span>
         <button class="btn-speak" type="button" data-say="{{ card.display_term }}"{% if speak_lang != 'ca' %} data-lang="{{ speak_lang }}"{% endif %}
                 aria-label="{{ _('Прослухати') }}: {{ card.display_term }}" title="{{ _('Прослухати') }}">🔊</button>

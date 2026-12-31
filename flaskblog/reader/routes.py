@@ -14,7 +14,7 @@ from flaskblog.i18n import get_locale, gettext as _
 from flaskblog.models import TranslationMemory, UserWord, Word
 from flaskblog.reader import ai, morphology, parallel, phrases, works
 from flaskblog.translator import engine, models
-from flaskblog.vocabulary import apertium, service as vocabulary, transcription
+from flaskblog.vocabulary import apertium, saving, service as vocabulary, transcription
 from flaskblog.vocabulary.constants import part_of_speech_label
 from flaskblog.vocabulary.forms import ActionForm
 
@@ -425,6 +425,11 @@ def phrase():
 
 
 reader.add_app_template_global(models.reader_config, 'neural_model')
+
+
+@reader.app_template_global('word_saving')
+def word_saving():
+    return saving.panel(url_for('vocabulary.add_my_word'))
 
 
 @reader.app_template_global('ai_translation')

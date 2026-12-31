@@ -2,7 +2,8 @@
  * synonyms in that same form (flaskblog/reader). A synonym can replace the
  * word; every replacement is kept in a history you can go back through.
  * An expression of the dictionary the word belongs to is shown before it,
- * and a few words selected together are translated as a whole.
+ * and a few words selected together are translated as a whole. All of them
+ * can be added to "My dictionary" from the panel.
  *
  * The reading pages (/reading/...) use the same panel in "read" mode: the
  * text is already on the page, its words are clickable, nothing is replaced.
@@ -267,12 +268,20 @@
                     data.method === 'memory' ? S.memory : data.translation ? S.words : data.tooLong ? '' : S.phraseNothing);
       els.body.appendChild(line);
       els.body.appendChild(made);
+      if (saving) {
+        els.body.appendChild(data.text.length > saving.maxTerm
+          ? el('p', 'small text-muted mt-2 mb-0', saving.strings.tooLong)
+          : ownBox(data, tidy(data.text), function () { return data.ai ? data.ai.translation : line.textContent; }));
+      } else {
+        loginLink();
+      }
       if (data.method === 'words') { translateWell(data, line, made, from, to); }
     }
     if (config.ai && (config.ai.url || !neural) && data.method === 'words' && !data.tooLong) { els.body.appendChild(aiBox(data, near)); }
     if (!data.phrases.length) { return; }
     if (data.method !== 'dictionary') { els.body.appendChild(heading(S.phrases)); }
     data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase)); });
+    if (data.method === 'dictionary') { loginLink(); }
   }
 
   // The reader has just seen the words: two lines of them, all at a touch.
@@ -314,13 +323,14 @@
   // for the model), else the model.
   function translateWell(data, line, made, from, to) {
     var box = el('div', 'reader-neural');
-    made.parentNode.insertBefore(box, made.nextSibling);
+    els.body.appendChild(box);
     var around = el('div');
-    box.parentNode.insertBefore(around, box.nextSibling);
+    els.body.appendChild(around);
     function better(text, label) {
       line.textContent = text;
       made.textContent = label;
       box.textContent = '';
+      offerTranslation(data, text);
       if (!data.translation) { return; }
       var plain = el('details', 'small text-muted');
       plain.appendChild(el('summary', null, S.wordByWord));
@@ -475,6 +485,7 @@
           if (found.translation) {
             data.ai = found;
             done(found);
+            offerTranslation(data, found.translation);
             return;
           }
           failed(found.error);
@@ -638,10 +649,13 @@
 
     if (!data.readings.length && !data.groups.length) {
       els.body.appendChild(el('p', 'text-muted mb-0', S.nothing));
+      if (saving && data.word) { els.body.appendChild(ownBox(data, data.word)); }
+      loginLink();
       return;
     }
 
     data.readings.forEach(function (reading) { els.body.appendChild(readingCard(reading)); });
+    loginLink();
     if (!SYNONYMS) { return; }
 
     els.body.appendChild(heading(S.synonyms));
@@ -677,6 +691,9 @@
     if (reading.conjugation_url) { links.appendChild(link(reading.conjugation_url, S.conjugation)); }
     if (reading.save_url) { links.appendChild(saveButton(reading)); }
     if (links.childNodes.length) { card.appendChild(links); }
+    if (saving && !reading.save_url) {
+      card.appendChild(ownBox(reading, reading.lemma, function () { return reading.translation; }));
+    }
     return card;
   }
 
@@ -686,24 +703,152 @@
     return a;
   }
 
-  function saveButton(reading) {
-    var button = el('button', 'btn btn-sm btn-outline-info', reading.saved ? S.saved : S.save);
+  // -- "My dictionary" -----------------------------------------------------------------------
+  // What a word of the reader's own is saved with; null for a guest, who is
+  // offered to log in (loginLink).
+  var saving = config.saving && config.saving.url ? config.saving : null;
+  var offered = null;      // the open form's translation: {item, field, text}
+
+  function loginLink() {
+    if (config.saving && config.saving.link) {
+      var row = el('p', 'small mt-2 mb-0');
+      var a = el('a', null, config.saving.linkText);
+      a.href = config.saving.link;
+      row.appendChild(a);
+      els.body.appendChild(row);
+    }
+  }
+
+  // Sends a form; an expired token is changed for the new one once.
+  function send(url, values, again) {
+    var body = new URLSearchParams();
+    Object.keys(values).forEach(function (key) { body.append(key, values[key]); });
+    body.append('csrf_token', saving ? saving.token : '');
+    return fetch(url, { method: 'POST', body: body, credentials: 'same-origin',
+                        headers: { 'X-Requested-With': 'fetch', Accept: 'application/json' } })
+      .then(function (response) { return response.json(); })
+      .then(function (answer) {
+        if (answer.token && !again && saving) {
+          saving.token = answer.token;
+          return send(url, values, true);
+        }
+        return answer;
+      });
+  }
+
+  function addButton(saved, pressed) {
+    var button = el('button', 'btn btn-sm btn-outline-info', saved ? S.saved : S.save);
     button.type = 'button';
-    button.disabled = !!reading.saved;
-    button.addEventListener('click', function () {
-      var token = document.getElementById('csrf_token');
-      var body = new URLSearchParams();
-      if (token) { body.append('csrf_token', token.value); }
+    button.disabled = !!saved;
+    button.addEventListener('click', pressed);
+    return button;
+  }
+
+  // A word of the dictionary, with its translation there.
+  function saveButton(reading) {
+    var button = addButton(reading.saved, function () {
       button.disabled = true;
-      fetch(reading.save_url, { method: 'POST', body: body, credentials: 'same-origin' })
-        .then(function (response) {
-          if (!response.ok) { throw new Error(String(response.status)); }
+      send(reading.save_url, reading.save_data || {})
+        .then(function (answer) {
+          if (!answer.ok) { throw new Error('not saved'); }
           button.textContent = S.saved;
           reading.saved = true;
         })
-        .catch(function () { button.disabled = false; });
+        .catch(function () {
+          button.disabled = false;
+          button.textContent = saving ? saving.strings.failed : S.error;
+        });
     });
     return button;
+  }
+
+  // A passage without the quotation marks and commas at its edges.
+  function tidy(text) {
+    return text.replace(/^[\s"'«“„‘(\[—–-]+/, '').replace(/[\s"»”)\],;:—–-]+$/, '') || text;
+  }
+
+  // Anything else, with the reader's own translation: a button that opens a
+  // form filled in with what the panel shows. *item* remembers it was saved.
+  function ownBox(item, term, translation) {
+    var T = saving.strings;
+    var box = el('div', 'reader-own');
+    function closed() {
+      box.textContent = '';
+      offered = null;
+      box.appendChild(addButton(item.saved, open));
+    }
+    function field(name, label, value, max) {
+      var row = el('label', 'reader-own-field', label);
+      var area = el('textarea', 'form-control');
+      area.name = name;
+      area.required = true;
+      area.maxLength = max;
+      area.rows = Math.max(1, Math.min(4, Math.ceil(value.length / 32)));
+      area.value = value.slice(0, max);
+      area.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          submit.click();
+        }
+      });
+      row.appendChild(area);
+      form.appendChild(row);
+      return area;
+    }
+    var form;
+    var submit;
+    function open() {
+      box.textContent = '';
+      form = el('form', 'reader-own-form');
+      submit = el('button', 'btn btn-sm btn-info', T.add);
+      submit.type = 'submit';
+      var words = field('term', T.term, term, saving.maxTerm);
+      if (config.speechLang) { words.lang = config.speechLang; }
+      var meaning = field('translation', T.translation, (translation && translation()) || '', saving.maxTranslation);
+      offered = { item: item, field: meaning, text: meaning.value };
+      var status = el('p', 'small text-danger mb-0 mt-2');
+      status.setAttribute('role', 'status');
+      form.appendChild(status);
+      var row = el('div', 'reader-reading-links');
+      row.appendChild(submit);
+      var cancel = el('button', 'btn btn-sm btn-outline-secondary', T.cancel);
+      cancel.type = 'button';
+      cancel.addEventListener('click', closed);
+      row.appendChild(cancel);
+      form.appendChild(row);
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        submit.disabled = true;
+        status.textContent = '';
+        send(saving.url, { term: words.value, translation: meaning.value })
+          .then(function (answer) {
+            if (answer.ok && answer.added) {
+              item.saved = true;
+              closed();
+              return;
+            }
+            // Already there: what was written now is not saved, and stays here.
+            submit.disabled = false;
+            status.textContent = answer.error || T.failed;
+          })
+          .catch(function () {
+            submit.disabled = false;
+            status.textContent = T.failed;
+          });
+      });
+      box.appendChild(form);
+      (meaning.value ? submit : meaning).focus();     // no keyboard over a form already filled in
+    }
+    closed();
+    return box;
+  }
+
+  // A better translation of *item* has come: into its open form too, unless
+  // the reader has already written there.
+  function offerTranslation(item, text) {
+    if (offered && offered.item === item && offered.field.value === offered.text) {
+      offered.field.value = offered.text = text.slice(0, saving.maxTranslation);
+    }
   }
 
   function chip(item, core, index) {
