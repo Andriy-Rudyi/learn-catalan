@@ -37,6 +37,24 @@ class WithoutDomainTests(AppTestCase):
         self.client.get('/french/grammar')
         self.assertRegex(self.client.get('/').get_data(as_text=True), r'href="/french/">Продовжити')
 
+    def test_pages_of_no_language_do_not_choose_catalan(self):
+        shared = ('/teachers', '/suggest', '/developers', '/translate/', '/privacy', '/login', '/updates')
+        user = self.create_user()
+        for url in shared:
+            page = self.client.get(url, follow_redirects=True)
+            self.assertEqual(200, page.status_code, url)
+            self.assertIn('lc-logo-alone', page.get_data(as_text=True), url)
+        self.assertIn('lc-logo-alone', self.client.get('/no-such-page').get_data(as_text=True))
+        self.assertNotIn('Продовжити', self.client.get('/').get_data(as_text=True))
+        landed = self.client.post('/login', data={'email': user.email, 'password': 'secret'})
+        self.assertTrue(landed.headers['Location'].endswith('/home'), landed.headers['Location'])
+        self.client.get('/logout')
+        self.client.get('/german/')
+        for url in shared:
+            page = self.client.get(url, follow_redirects=True).get_data(as_text=True)
+            self.assertIn('href="/german/grammar"', page, url)
+        self.assertRegex(self.client.get('/').get_data(as_text=True), r'href="/german/">Продовжити')
+
     def test_with_catalan_only_it_stays_the_catalan_page(self):
         self.app.config['LANGUAGE_SECTIONS'] = False
         body = self.client.get('/').get_data(as_text=True)

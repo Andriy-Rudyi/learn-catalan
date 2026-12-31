@@ -201,7 +201,7 @@
     {% set in_section = lang_site is defined and lang_site %}
     {#- The first page, and logging in or the news before any language was
         opened (langsites.routes): the menu then lists the languages. -#}
-    {% set neutral = no_language is defined and no_language %}
+    {% set neutral = not in_section and no_language is defined and no_language %}
     <header class="lc-header">
       <div class="lc-container lc-header-inner">
         <button class="lc-burger d-lg-none" type="button" data-bs-toggle="offcanvas"
