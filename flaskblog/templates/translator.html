@@ -74,7 +74,7 @@
   'wordUrl': url_for('reader.word'),
   'phraseUrl': url_for('reader.phrase'),
   'ai': ai_translation(),
-  'loggedIn': current_user.is_authenticated,
+  'saving': word_saving(),
   'strings': panel_strings,
 } | tojson }}</script>
 <script type="application/json" id="translator-config">{{ {

@@ -58,7 +58,7 @@
   'ai': ai_translation(),
   'model': neural_model(),
   'book': book,
-  'loggedIn': current_user.is_authenticated,
+  'saving': word_saving(),
   'strings': panel_strings,
 } | tojson }}</script>
 {% endblock content %}

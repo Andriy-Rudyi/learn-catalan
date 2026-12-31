@@ -592,6 +592,9 @@ class UserWord(db.Model):
 
     STATUS_LEARNING = 'learning'
     STATUS_KNOWN = 'known'
+    # A whole sentence can be added from a text.
+    TERM_LENGTH = 300
+    TRANSLATION_LENGTH = 600
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(
@@ -600,8 +603,8 @@ class UserWord(db.Model):
     word_id = db.Column(
         db.Integer, db.ForeignKey('word.id'), nullable=True, index=True
     )
-    term = db.Column(db.String(100), nullable=True)
-    translation = db.Column(db.String(255), nullable=True)
+    term = db.Column(db.String(TERM_LENGTH), nullable=True)
+    translation = db.Column(db.String(TRANSLATION_LENGTH), nullable=True)
     note = db.Column(db.String(255), nullable=True)
     status = db.Column(db.String(10), nullable=False, default=STATUS_LEARNING)
     date_added = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)

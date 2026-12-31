@@ -2407,6 +2407,10 @@ button.course-chip:hover {
   overflow-wrap: anywhere;
 }
 
+.review-term.is-long {
+  font-size: 1.35rem;
+}
+
 .review-answer > summary {
   list-style: none;
 }
@@ -2539,6 +2543,7 @@ button.course-chip:hover {
 }
 
 .my-word-term {
+  overflow-wrap: anywhere;
   font-weight: 700;
   font-size: 1.02rem;
 }
@@ -3389,6 +3394,22 @@ button.course-chip:hover {
   flex-wrap: wrap;
   gap: .35rem;
   margin-top: .4rem;
+}
+
+.reader-own {
+  margin-top: .5rem;
+}
+
+.reader-own-field {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--muted-text);
+  font-size: .85rem;
+}
+
+.reader-own-field .form-control {
+  margin-top: .15rem;
+  resize: vertical;
 }
 
 .reader-panel-title {
