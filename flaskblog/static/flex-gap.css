@@ -3,6 +3,7 @@
    Do not edit by hand. */
 /* main.css */
 html.no-flex-gap .record-result > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .record-result > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .phonetics .practice-word > :not(:last-child) { margin-right: .6rem; }
@@ -12,36 +13,44 @@ html.no-flex-gap .trainer-units .list-group-item > :not(:last-child) { margin-ri
 
 /* main.css */
 html.no-flex-gap .trainer-target > :not(:last-child) { margin-right: .6rem; }
+html.no-flex-gap .trainer-target > * { margin-bottom: .6rem; }
 
 /* main.css */
 html.no-flex-gap .trainer-input-row > :not(:last-child) { margin-right: .4rem; }
 
 /* main.css */
 html.no-flex-gap .trainer-answer > :not(:last-child) { margin-right: .4rem; }
+html.no-flex-gap .trainer-answer > * { margin-bottom: .4rem; }
 
 /* main.css */
 html.no-flex-gap .trainer-legend > :not(:last-child) { margin-right: .9rem; }
+html.no-flex-gap .trainer-legend > * { margin-bottom: .4rem; }
 
 /* main.css */
 html.no-flex-gap .trainer-cta > :not(:last-child) { margin-right: .75rem; }
+html.no-flex-gap .trainer-cta > * { margin-bottom: .75rem; }
 
 /* main.css */
 html.no-flex-gap .course-card > :not(:last-child) { margin-bottom: .35rem; }
 
 /* main.css */
 html.no-flex-gap .course-links > :not(:last-child) { margin-right: .9rem; }
+html.no-flex-gap .course-links > * { margin-bottom: .25rem; }
 
 /* main.css */
 html.no-flex-gap .course-chips > :not(:last-child) { margin-right: .3rem; }
+html.no-flex-gap .course-chips > * { margin-bottom: .3rem; }
 
 /* main.css */
 html.no-flex-gap .course-checklist label > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */
 html.no-flex-gap .course-phrase-tools > :not(:last-child) { margin-right: .6rem; }
+html.no-flex-gap .course-phrase-tools > * { margin-bottom: .6rem; }
 
 /* main.css */
 html.no-flex-gap .course-phrase-head > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .course-phrase-head > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .lc-header-inner > :not(:last-child) { margin-right: 10px; }
@@ -54,6 +63,7 @@ html.no-flex-gap .lc-burger > :not(:last-child) { margin-bottom: 3px; }
 
 /* main.css */
 html.no-flex-gap .auth-row > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .auth-row > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .profile-card > :not(:last-child) { margin-right: 1.25rem; }
@@ -66,15 +76,18 @@ html.no-flex-gap .file-picker > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */
 html.no-flex-gap .page-head-actions > :not(:last-child) { margin-right: .4rem; }
+html.no-flex-gap .page-head-actions > * { margin-bottom: .4rem; }
 
 /* main.css */
 html.no-flex-gap .review-term > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */
 html.no-flex-gap .page-head > :not(:last-child) { margin-right: .75rem; }
+html.no-flex-gap .page-head > * { margin-bottom: .75rem; }
 
 /* main.css */
 html.no-flex-gap .segmented > :not(:last-child) { margin-right: 2px; }
+html.no-flex-gap .segmented > * { margin-bottom: 2px; }
 
 /* main.css */
 html.no-flex-gap .segmented-item > :not(:last-child) { margin-right: .4rem; }
@@ -87,15 +100,18 @@ html.no-flex-gap .my-word-actions > :not(:last-child) { margin-right: .35rem; }
 
 /* main.css */
 html.no-flex-gap .translate-language-head > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .translate-language-head > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .translate-progress-label > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */
 html.no-flex-gap .translate-toolbar > :not(:last-child) { margin-right: 1rem; }
+html.no-flex-gap .translate-toolbar > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .translate-card-head > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .translate-card-head > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .translate-ref > :not(:last-child) { margin-bottom: .15rem; }
@@ -108,9 +124,11 @@ html.no-flex-gap .translate-form > :not(:last-child) { margin-right: .4rem; }
 
 /* main.css */
 html.no-flex-gap .translate-suggestions li > :not(:last-child) { margin-right: .6rem; }
+html.no-flex-gap .translate-suggestions li > * { margin-bottom: .4rem; }
 
 /* main.css */
 html.no-flex-gap .translate-diff > :not(:last-child) { margin-right: .75rem; }
+html.no-flex-gap .translate-diff > * { margin-bottom: .4rem; }
 
 /* main.css */
 html.no-flex-gap .translate-pages > :not(:last-child) { margin-right: .75rem; }
@@ -120,30 +138,37 @@ html.no-flex-gap .reading-card > :not(:last-child) { margin-bottom: .35rem; }
 
 /* main.css */
 html.no-flex-gap .reading-toc li > :not(:last-child) { margin-right: .75rem; }
+html.no-flex-gap .reading-toc li > * { margin-bottom: .25rem; }
 
 /* main.css */
 html.no-flex-gap .reading-pager > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */
 html.no-flex-gap .reader-actions > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .reader-actions > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .reader-panel-head > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */
 html.no-flex-gap .reader-reading-title > :not(:last-child) { margin-right: .4rem; }
+html.no-flex-gap .reader-reading-title > * { margin-bottom: .4rem; }
 
 /* main.css */
 html.no-flex-gap .reader-reading-links > :not(:last-child) { margin-right: .35rem; }
+html.no-flex-gap .reader-reading-links > * { margin-bottom: .35rem; }
 
 /* main.css */
 html.no-flex-gap .reader-chips > :not(:last-child) { margin-right: .35rem; }
+html.no-flex-gap .reader-chips > * { margin-bottom: .35rem; }
 
 /* main.css */
 html.no-flex-gap .book-note-actions > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .book-note-actions > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .translator-sentence-head > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .translator-sentence-head > * { margin-bottom: .5rem; }
 
 /* main.css */
 html.no-flex-gap .lc-header .lang-pick-toggle > :not(:last-child) { margin-bottom: 1px; }
@@ -160,6 +185,8 @@ html.no-flex-gap .pdf-menu-whole > :not(:last-child) { margin-right: 10px; }
 /* main.css */
 html.no-flex-gap .assistant-bar > :not(:last-child),
 html.no-flex-gap .assistant-starters > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .assistant-bar > *,
+html.no-flex-gap .assistant-starters > * { margin-bottom: .5rem; }
 
 /* modern.css */
 html.no-flex-gap[data-design="modern"] .lc-logo > :not(:last-child),
@@ -172,6 +199,12 @@ html.no-flex-gap[data-design="modern"] .lc-menu-link > :not(:last-child) { margi
 html.no-flex-gap[data-design="modern"] .lc-logo::before { margin-right: 10px; }
 
 /* by hand, see EXTRA */
+html.no-flex-gap[data-design="modern"] .lc-logo-lang { margin-left: 10px; }
+
+/* by hand, see EXTRA */
+html.no-flex-gap .segmented-count { margin-left: .4rem; }
+
+/* by hand, see EXTRA */
 html.no-flex-gap .d-flex.gap-1 > :not(:last-child) { margin-right: .25rem; }
 
 /* by hand, see EXTRA */
@@ -179,3 +212,12 @@ html.no-flex-gap .d-flex.gap-2 > :not(:last-child) { margin-right: .5rem; }
 
 /* by hand, see EXTRA */
 html.no-flex-gap .d-flex.gap-3 > :not(:last-child) { margin-right: 1rem; }
+
+/* by hand, see EXTRA */
+html.no-flex-gap .d-flex.flex-wrap.gap-1 > * { margin-bottom: .25rem; }
+
+/* by hand, see EXTRA */
+html.no-flex-gap .d-flex.flex-wrap.gap-2 > * { margin-bottom: .5rem; }
+
+/* by hand, see EXTRA */
+html.no-flex-gap .d-flex.flex-wrap.gap-3 > * { margin-bottom: 1rem; }

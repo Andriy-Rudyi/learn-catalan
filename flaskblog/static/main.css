@@ -1176,6 +1176,7 @@ a.article-title:hover {
 .trainer-options,
 .trainer-syllables {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));  /* before Chrome 79: no min() */
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
   gap: .5rem;
 }
@@ -1360,6 +1361,7 @@ a.article-title:hover {
 /* ---------- C1/C2 course (/c1) ---------- */
 .course-cards {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));  /* before Chrome 79 */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
   margin: 1rem 0;
@@ -1778,6 +1780,7 @@ button.course-chip:hover {
 
 .lc-burger span {
   display: block;
+  width: 18px;  /* said outright: before Chrome 83 a line in a flex button is 0 wide */
   height: 2px;
   background: #fff;
   border-radius: 1px;
@@ -4281,6 +4284,7 @@ a.translator-gloss:hover {
 .popups {
   position: fixed;
   right: 1rem;
+  bottom: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 1030;
   width: 21rem;
@@ -4345,6 +4349,7 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   .popups {
     left: .75rem;
     right: .75rem;
+    bottom: .75rem;
     bottom: calc(.75rem + env(safe-area-inset-bottom));
     width: auto;
     max-width: none;
@@ -4603,6 +4608,7 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
 .assistant-open {
   position: fixed;
   right: 1rem;
+  bottom: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 1025;
   display: flex;
@@ -4614,11 +4620,12 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
 .assistant-open[hidden],
 .assistant-panel[hidden] { display: none; }
 .assistant-open span { margin-left: .5rem; }
-.assistant-open ~ .popups { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+.assistant-open ~ .popups { bottom: 4.5rem; bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 
 .assistant-panel {
   position: fixed;
   right: 1rem;
+  bottom: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 1028;
   display: flex;

@@ -647,6 +647,14 @@ html[data-design="modern"] .site-footer {
   background: transparent;
 }
 
+/* ---------- Small tablets and phones ---------- */
+@media (max-width: 719.98px) {
+  /* The search box gets the room; the name is in the side menu. */
+  html[data-design="modern"] .lc-logo {
+    display: none;
+  }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 575.98px) {
   html[data-design="modern"] {
@@ -654,10 +662,6 @@ html[data-design="modern"] .site-footer {
   }
   html[data-design="modern"] .lc-header .lc-container {
     padding: 0 8px;
-  }
-  /* The search box gets the room; the name is in the side menu. */
-  html[data-design="modern"] .lc-logo {
-    display: none;
   }
   html[data-design="modern"] .lc-header-inner {
     gap: 6px;

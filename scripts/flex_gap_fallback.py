@@ -5,7 +5,9 @@ ignore ``gap`` on flex boxes, so icons stick to their text and buttons to
 each other. layout.html marks such a browser with the class
 ``no-flex-gap`` on <html>; this script finds every rule of main.css and
 modern.css that lays out a flex box with a gap and writes the same space
-as margins between the children (after each one but the last), only under that class.
+as margins between the children (after each one but the last), only under that
+class. In a box that wraps, every child also gets the space below it, or the
+lines would touch.
 
 Run it after changing a flex gap in those files:
 
@@ -23,12 +25,17 @@ SOURCES = ('main.css', 'modern.css')
 OUTPUT = os.path.join(ROOT, 'flex-gap.css')
 # The page itself: in the modern design the menu is fixed, out of the flow.
 SKIP = ('.lc-page',)
-# Gaps next to pseudo-elements, which "> :not(:last-child)" does not reach.
+# Gaps next to pseudo-elements and bare text, which "> :not(:last-child)" does not reach.
 EXTRA = ('html.no-flex-gap[data-design="modern"] .lc-logo::before { margin-right: 10px; }',
+         'html.no-flex-gap[data-design="modern"] .lc-logo-lang { margin-left: 10px; }',
+         'html.no-flex-gap .segmented-count { margin-left: .4rem; }',
          # Bootstrap's gap utilities on flex rows (the audiobook player's buttons).
          'html.no-flex-gap .d-flex.gap-1 > :not(:last-child) { margin-right: .25rem; }',
          'html.no-flex-gap .d-flex.gap-2 > :not(:last-child) { margin-right: .5rem; }',
-         'html.no-flex-gap .d-flex.gap-3 > :not(:last-child) { margin-right: 1rem; }')
+         'html.no-flex-gap .d-flex.gap-3 > :not(:last-child) { margin-right: 1rem; }',
+         'html.no-flex-gap .d-flex.flex-wrap.gap-1 > * { margin-bottom: .25rem; }',
+         'html.no-flex-gap .d-flex.flex-wrap.gap-2 > * { margin-bottom: .5rem; }',
+         'html.no-flex-gap .d-flex.flex-wrap.gap-3 > * { margin-bottom: 1rem; }')
 
 _COMMENT = re.compile(r'/\*.*?\*/', re.S)
 
@@ -99,6 +106,8 @@ def fallback_css():
             if not children:
                 continue
             rule = '{} {{ {}; }}'.format(children, space)
+            if props.get('flex-wrap') == 'wrap' and not column:
+                rule += '\n{} {{ margin-bottom: {}; }}'.format(children.replace(':not(:last-child)', '*'), row_gap)
             if media:
                 rule = '{} {{\n{}\n}}'.format(media, rule)
             blocks.append('/* {} */\n{}'.format(name, rule))
