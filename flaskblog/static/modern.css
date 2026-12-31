@@ -130,7 +130,7 @@ html[data-design="modern"] .lc-logo-lang {
 }
 
 html[data-design="modern"] .lc-logo::before {
-  content: "LC";
+  content: attr(data-mark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -650,7 +650,7 @@ html[data-design="modern"] .site-footer {
 /* ---------- Small tablets and phones ---------- */
 @media (max-width: 719.98px) {
   /* The search box gets the room; the name is in the side menu. */
-  html[data-design="modern"] .lc-logo {
+  html[data-design="modern"] .lc-logo:not(.lc-logo-alone) {
     display: none;
   }
 }

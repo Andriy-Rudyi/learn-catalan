@@ -58,6 +58,9 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Under an open menu or window (layout.html). */
+html.page-locked { overflow: hidden; }
+
 body {
   background: var(--bs-body-bg);
   color: var(--bs-body-color);
@@ -1821,12 +1824,17 @@ button.course-chip:hover {
   .lc-side.offcanvas-lg {
     width: 260px;
     background: var(--surface);
-    /* As tall as the visible screen: Safari on iPhone lays its toolbar over
-       whatever reaches the very bottom (bottom: 0). */
-    bottom: auto;
-    height: 100vh;
-    height: 100dvh;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* As tall as the visible screen: Safari on iPhone lays its toolbar over
+     whatever reaches the very bottom (bottom: 0). Browsers without dvh keep
+     bottom: 0: their 100vh counts the address bar too, and an old Android
+     tablet cut off the end of the menu. */
+  @supports (height: 100dvh) {
+    .lc-side.offcanvas-lg {
+      bottom: auto;
+      height: 100dvh;
+    }
   }
   .lc-side .offcanvas-body {
     padding: 4px 10px 16px;
@@ -1984,7 +1992,7 @@ button.course-chip:hover {
 
 @media (max-width: 575.98px) {
   /* On phones the search box gets the room; the name is in the side menu. */
-  .lc-logo {
+  .lc-logo:not(.lc-logo-alone) {
     display: none;
   }
 }
@@ -4140,6 +4148,25 @@ a.translator-gloss:hover {
   color: var(--heading-color);
 }
 
+/* A language in the menu of the first page, where the others have an icon. */
+.lc-menu-code {
+  flex-shrink: 0;
+  width: 22px;
+  color: var(--muted-text);
+  font-size: .72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The cards of the first page (start.html). */
+.start-language { height: 100%; }
+.start-language .feature-icon {
+  color: var(--accent-text, var(--brand));
+  font-size: 1rem !important;
+  font-weight: 700;
+}
+.start-language h2 { margin: .75rem 0 .15rem; overflow-wrap: anywhere; }
+
 .lc-menu-heading-name {
   font-size: .78rem;
   font-weight: 500;
@@ -4248,6 +4275,28 @@ a.translator-gloss:hover {
 }
 
 .google-login-button iframe { color-scheme: light; }
+
+/* Google's button has corners of its own; here it gets those of the buttons
+   around it (its frame is wider than the button, hence the box of our own). */
+.google-login-frame {
+  position: relative;
+  overflow: hidden;
+  height: 40px;
+  border-radius: 12px;
+}
+
+/* Before Chrome 88 Google's logo came out as a coloured square: ours lies over
+   it, and presses go through to the button. */
+.google-login-mark {
+  position: absolute;
+  top: 9px;
+  left: 11px;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  background: #fff;
+  pointer-events: none;
+}
 
 .auth-gap { height: 10px; }
 

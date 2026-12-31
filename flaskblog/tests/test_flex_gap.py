@@ -36,10 +36,17 @@ class FlexGapFallbackTests(unittest.TestCase):
         """Before Chrome 83 they were 0 wide, and an old tablet showed no menu."""
         self.assertRegex(self._css('main.css'), r'\.lc-burger span \{[^}]*\bwidth: 18px')
 
+    def test_the_menu_ends_with_the_screen(self):
+        """100vh counts the address bar too, and an old tablet cut the end of
+        the menu off: only dvh, where there is one, may set its height."""
+        rules = re.findall(r'\.lc-side\.offcanvas-lg \{([^}]*)\}', self._css('main.css'))
+        self.assertIn('height: 100dvh', ' '.join(rules))
+        self.assertNotIn('100vh', ' '.join(rules))
+
     def test_every_block_is_closed(self):
         for name in ('main.css', 'modern.css', 'flex-gap.css', 'admin.css'):
             depth = 0
             for letter in re.sub(r'/\*.*?\*/', '', self._css(name), flags=re.S):
                 depth += {'{': 1, '}': -1}.get(letter, 0)
-                self.assertIn(depth, (0, 1, 2), name)   # a rule, or a rule inside @media
+                self.assertIn(depth, (0, 1, 2, 3), name)   # a rule inside @supports inside @media
             self.assertEqual(0, depth, name)

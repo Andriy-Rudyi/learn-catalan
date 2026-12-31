@@ -240,7 +240,7 @@ class PageTests(TranslatorTestCase):
 
     def test_page_and_menu(self):
         self.assertIn('id="translator-form"', self.client.get('/translator').data.decode())
-        self.assertIn('href="/translator"', self.client.get('/').data.decode())
+        self.assertIn('href="/translator"', self.client.get('/catalan/').data.decode())
         self.assertIn('/translator', self.client.get('/sitemap.xml').data.decode())
 
     def test_run(self):
@@ -298,4 +298,4 @@ class PageTests(TranslatorTestCase):
     def test_switched_off(self):
         self.app.config['TRANSLATOR'] = False
         self.assertEqual(404, self.client.get('/translator').status_code)
-        self.assertNotIn('href="/translator"', self.client.get('/').data.decode())
+        self.assertNotIn('href="/translator"', self.client.get('/catalan/').data.decode())

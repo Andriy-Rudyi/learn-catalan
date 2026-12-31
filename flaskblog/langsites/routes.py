@@ -74,7 +74,7 @@ def inject_sections():
         for site in sorted(every, key=lambda site: site.native.casefold()):
             if not (sites.shown(site) or editor):
                 continue
-            url = (url_for('main.home') if site.slug == sites.DEFAULT.slug
+            url = (sites.catalan_home() if site.slug == sites.DEFAULT.slug
                    else url_for('langsites.home', slug=site.slug))
             items.append({'site': site, 'url': url, 'active': site.slug == current,
                           'hidden': not sites.shown(site)})
@@ -82,38 +82,50 @@ def inject_sections():
     return {'language_sections': visible, 'learning_languages': learning}
 
 
-# Pages that belong to no language (the account, its AI keys, logging in):
-# they wear the header of the section the visitor was last in.
-_NEUTRAL = ('users.', 'ai_keys.')
+# Pages that belong to no language (the account, its AI keys, logging in,
+# the teachers, the news...): they wear the header of the section the visitor
+# was last in, or that of the first page when they have not opened any
+# language yet, and do not change which one it was.
+_NEUTRAL = ('users.', 'ai_keys.', 'suggestions.', 'teachers.', 'translate.', 'api_docs.')
+_NEUTRAL_PAGES = ('main.home', 'main.privacy', 'main.terms', 'main.updates')
+# The pages of Catalan, which have no section in their address. Listed, so that
+# a new page of no language does not turn the visitor into a learner of Catalan.
+_CATALAN = ('grammar.', 'phonetics.', 'vocabulary.', 'course.', 'reader.', 'translator.', 'assistant.',
+            'notes.', 'book_notes.', 'posts.', 'main.catalan', 'main.conjugator', 'main.faq',
+            'main.lessons', 'main.announcements')
 _SECTION_SLUGS = {site.slug for site in sites.SECTIONS}
 
 
 @langsites.after_app_request
 def remember_section(response):
-    """Note the section of every page seen (none on the main site's), so
-    that the account pages can follow it. Only whole pages count: the
-    requests a page's own scripts make leave it as it is."""
+    """Note the section of every page seen ("catalan" for the Catalan ones), so
+    that the pages of no language, logging in and the first page can follow
+    it. Only whole pages count: the requests a page's own scripts make leave
+    it as it is."""
     endpoint = request.endpoint or ''
-    if (request.method != 'GET' or response.status_code != 200 or response.mimetype != 'text/html'
-            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'main.updates', 'static')):
+    if request.method != 'GET' or response.status_code != 200 or response.mimetype != 'text/html':
         return response
     slug = (request.view_args or {}).get('slug')
-    if slug in _SECTION_SLUGS:
-        if session.get('section') != slug:
-            session['section'] = slug
-    elif 'section' in session:
-        session.pop('section')
+    if slug not in _SECTION_SLUGS:
+        if not endpoint.startswith(_CATALAN) and (endpoint != 'main.home' or sites.many_languages()):
+            return response
+        slug = sites.DEFAULT.slug
+    if session.get('section') != slug:
+        session['section'] = slug
     return response
 
 
 @langsites.app_context_processor
 def account_pages_in_section():
     """The header of the visitor's section on the pages of no language."""
-    if not (request.endpoint or '').startswith(_NEUTRAL):
-        return {}
+    endpoint = request.endpoint or ''
+    if sites.many_languages() and endpoint == 'main.home':
+        return {'no_language': True}
+    if endpoint and not endpoint.startswith(_NEUTRAL) and endpoint not in _NEUTRAL_PAGES:
+        return {}  # (no endpoint: a page not found)
     slug = session.get('section')
     if slug not in _SECTION_SLUGS:
-        return {}
+        return {'no_language': slug is None and sites.many_languages()}
     site = sites.BY_SLUG[slug]
     if not sites.shown(site) and not is_admin():
         return {}

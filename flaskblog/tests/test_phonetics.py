@@ -77,7 +77,7 @@ class PhoneticsPageTests(AppTestCase):
         self.assertEqual(404, self.client.get('/phonetics/nope').status_code)
 
     def test_menu_links_to_phonetics(self):
-        body = self.client.get('/').data.decode()
+        body = self.client.get('/catalan/').data.decode()
         navbar = body[body.index('<nav'):body.index('</nav>')]
         self.assertIn('Фонетика', navbar)
         self.assertLess(navbar.index('Дієвідміна'), navbar.index('Фонетика'))

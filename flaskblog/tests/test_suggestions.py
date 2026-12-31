@@ -23,7 +23,7 @@ class SuggestTests(AppTestCase):
         return self.client.post(url, data=data, follow_redirects=True).get_data(as_text=True)
 
     def test_a_visitor_logs_in_first(self):
-        self.assertIn('href="/suggest"', self.client.get('/').get_data(as_text=True))
+        self.assertIn('href="/suggest"', self.client.get('/catalan/').get_data(as_text=True))
         response = self.client.get('/suggest')
         self.assertEqual(302, response.status_code)
         self.assertIn('/login?next=%2Fsuggest', response.headers['Location'])
@@ -68,7 +68,7 @@ class SuggestTests(AppTestCase):
         self.login_as(self.user)
         page = self.client.get('/suggest?section=ukrainian').get_data(as_text=True)
         self.assertIn('<option selected value="uk">', page)
-        self.assertIn('class="lc-logo" href="/ukrainian/"', page)
+        self.assertRegex(page, r'class="lc-logo"[^>]* href="/ukrainian/"')
         self.assertEqual(200, self.client.get('/suggest?section=nowhere').status_code)
         self.send('/suggest?section=ukrainian', lang='uk')
         self.assertEqual('uk', SiteSuggestion.query.one().lang)
@@ -261,11 +261,11 @@ class ReviewTests(AppTestCase):
         self.assertEqual(403, self.client.get('/suggestions').status_code)
         self.assertEqual(403, self.client.post('/suggestions/{}/accept'.format(self.item.id)).status_code)
         self.assertEqual('open', self.item.status)
-        self.assertNotIn('href="/suggestions"', self.client.get('/').get_data(as_text=True))
+        self.assertNotIn('href="/suggestions"', self.client.get('/catalan/').get_data(as_text=True))
 
     def test_decisions(self):
         self.login_as(self.create_admin())
-        self.assertIn('<span class="beta-badge">1</span>', self.client.get('/').get_data(as_text=True))
+        self.assertIn('<span class="beta-badge">1</span>', self.client.get('/catalan/').get_data(as_text=True))
         page = self.client.get('/suggestions').get_data(as_text=True)
         self.assertIn('Un vídeo', page)
         self.assertIn(self.user.username, page)

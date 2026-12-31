@@ -1141,7 +1141,11 @@ session, "remember me" and interface language cookies are set for the whole
 domain. A site is switched on by setting `enabled=True` in `SITES` once it has
 its material.
 
-Without `BASE_DOMAIN` nothing changes: every host is the Catalan site.
+Without `BASE_DOMAIN` every language is on the one host. While more than one
+is switched on, `/` belongs to all of them (`templates/start.html`: choose a
+language, or go on with the last one) and the Catalan home is `/catalan/`;
+logging in leads to the home of the last language. With the sections switched
+off (the main site for now) `/` is the Catalan home, as before.
 
 To go live on Render: add `langwave.app`, `www.langwave.app` and
 `catalan.langwave.app` as custom domains of the service (Settings → Custom
@@ -1928,7 +1932,9 @@ The header has two pickers: **Learning** (the language being learnt: every
 site, sorted by the language's own name, so no language comes first) and
 **I know** (the interface language). On phones they sit at the top of the
 side menu. The side menu starts with the language being learnt and shows
-that language's parts only.
+that language's parts only; on the first page it lists the languages. While
+the menu or a dialog is open, `html.page-locked` keeps the page under it still
+(Bootstrap locks `<body>`, but here `<html>` scrolls).
 
 Bootstrap 5.3.3 is served by the site itself (`flaskblog/static/vendor/`,
 MIT licence), not from a CDN: an old Android tablet (Chrome 71) showed the
@@ -2397,7 +2403,9 @@ opened and the laptop's own files stay untouched.
     minutes) checks the site on the laptop, the main site on Render
     (`/healthz` every time, the home page, which needs the database, once
     an hour), the disk, the memory and failed services, and sends a message only when
-    something goes wrong or right again. It needs `TELEGRAM_BOT_TOKEN` (a bot
+    something goes wrong or right again. Once the other languages are on
+    there, point the hourly check at `/grammar`: the first page then reads
+    nothing from the database. It needs `TELEGRAM_BOT_TOKEN` (a bot
     made with @BotFather) and `TELEGRAM_CHAT_ID` in `/etc/langsite/env`;
     `sudo langsite-watch --test` sends a test message. The laptop cannot
     report its own death: each run also pings `HEARTBEAT_URL` (a check of

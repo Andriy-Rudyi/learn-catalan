@@ -1013,17 +1013,17 @@ class SectionTests(AppTestCase):
         self.assertIn('action="/french/dictionary"', body)
         self.assertIn('href="/french/phonetics"', body)
         self.assertNotIn('href="/grammar"', body)  # the Catalan menu is not shown
-        self.assertIn('href="/home"', body)  # back to the Catalan site
+        self.assertIn('href="/catalan/"', body)  # back to the Catalan site
         self.assertNotIn('/api/words', body)  # no Catalan suggestions in the search box
         catalan = self.client.get('/grammar').get_data(as_text=True)
-        self.assertIn('Learn Catalan', catalan)
+        self.assertIn('lc-logo-lang" lang="ca">Català<', catalan)
         self.assertNotIn('href="/french/phonetics"', catalan)
 
     def test_learning_and_known_language_pickers(self):
         body = self.client.get('/grammar').get_data(as_text=True)
         self.assertIn('Вивчаю', body)
         self.assertIn('Знаю', body)
-        for url in ('/home', '/ukrainian/', '/english/', '/spanish/', '/french/', '/german/'):
+        for url in ('/catalan/', '/ukrainian/', '/english/', '/spanish/', '/french/', '/german/'):
             self.assertIn('href="{}"'.format(url), body)
         # Sorted by the language's own name: Catalan is not put first.
         self.assertLess(body.index('>Català<'), body.index('>Deutsch<'))
@@ -1301,9 +1301,11 @@ class AccountInSectionTests(AppTestCase):
         self.assertEqual('Deutsch', self.header_language('/account'))
         self.client.get('/english/')
         self.assertEqual('English', self.header_language('/account'))
-        # Back on the main site: the main site's header.
-        self.client.get('/')
-        self.assertIsNone(self.header_language('/account'))
+        # The first page belongs to no language and changes nothing.
+        self.assertIsNone(self.header_language('/'))
+        self.assertEqual('English', self.header_language('/account'))
+        self.client.get('/catalan/')
+        self.assertEqual('Català', self.header_language('/account'))
 
     def test_logging_in_in_the_section(self):
         self.client.get('/logout')

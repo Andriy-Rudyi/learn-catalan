@@ -94,7 +94,7 @@ class AssistantTests(AppTestCase):
     def test_a_section_teaches_its_language(self):
         self.login_as(self.user)
         self.key()
-        self.client.get('/?lang=ca')
+        self.client.get('/catalan/?lang=ca')
         system = self.ask(url='/german/assistant')[1].call_args[0][3]
         self.assertIn('learning German and reads the site in Catalan', system)
         page = self.client.get('/german/assistant').get_data(as_text=True)
@@ -194,7 +194,7 @@ class AssistantTests(AppTestCase):
         self.assertEqual(502, self.ask(['<think>never finished'])[0].status_code)
 
     def test_the_panel_over_other_pages(self):
-        for url, panel in (('/', '/assistant/panel?next=/'), ('/grammar', '/assistant/panel?next=/grammar'),
+        for url, panel in (('/catalan/', '/assistant/panel?next=/catalan/'), ('/grammar', '/assistant/panel?next=/grammar'),
                            ('/english/', '/english/assistant/panel?next=/english/')):
             self.assertIn('data-panel="' + panel + '"',
                           self.client.get(url).get_data(as_text=True).replace('%2F', '/'), url)
@@ -214,7 +214,7 @@ class AssistantTests(AppTestCase):
             self.assertNotIn('id="assistant-open"', self.client.get(url).get_data(as_text=True), url)
         self.app.config['ASSISTANT'] = False
         self.assertEqual(404, self.client.get('/assistant/panel').status_code)
-        self.assertNotIn('assistant-open', self.client.get('/').get_data(as_text=True))
+        self.assertNotIn('assistant-open', self.client.get('/catalan/').get_data(as_text=True))
 
     def test_the_title_of_the_open_page(self):
         self.login_as(self.user)
@@ -249,13 +249,13 @@ class AssistantTests(AppTestCase):
     def test_switched_off(self):
         self.login_as(self.user)
         self.key()
-        self.assertIn('href="/assistant"', self.client.get('/').get_data(as_text=True))
+        self.assertIn('href="/assistant"', self.client.get('/catalan/').get_data(as_text=True))
         self.assertIn('href="/english/assistant"', self.client.get('/english/').get_data(as_text=True))
         self.app.config['ASSISTANT'] = False
         self.assertEqual(404, self.client.get('/assistant').status_code)
         response, asked = self.ask()
         self.assertEqual((404, 0), (response.status_code, asked.call_count))
-        for url in ('/', '/english/', '/account/ai-keys'):
+        for url in ('/', '/catalan/', '/english/', '/account/ai-keys'):
             self.assertNotIn('/assistant"', self.client.get(url).get_data(as_text=True), url)
 
     def test_with_csrf_on(self):

@@ -42,7 +42,7 @@ class CoursePagesTests(AppTestCase):
         self.assertIn('href="/c1/article"', body)
         self.assertIn('href="/c1/monologue"', body)
         self.assertIn('Морфологія', body)
-        self.assertIn('href="/c1"', self.client.get('/').data.decode())    # menu
+        self.assertIn('href="/c1"', self.client.get('/catalan/').data.decode())    # menu
 
     def test_hub_links_existing_units(self):
         from flaskblog import db
@@ -74,7 +74,7 @@ class CoursePagesTests(AppTestCase):
         self.assertIn('/c1/frases-fetes', self.client.get('/sitemap.xml').data.decode())
         self.app.config['COURSE_C1'] = False
         self.assertEqual(404, self.client.get('/c1').status_code)
-        self.assertNotIn('href="/c1"', self.client.get('/').data.decode())
+        self.assertNotIn('href="/c1"', self.client.get('/catalan/').data.decode())
 
 
 if __name__ == '__main__':

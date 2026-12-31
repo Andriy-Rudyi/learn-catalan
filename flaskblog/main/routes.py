@@ -1,9 +1,9 @@
-from flask import (Blueprint, abort, jsonify, render_template,
-                   request)
+from flask import (Blueprint, abort, jsonify, redirect, render_template,
+                   request, session, url_for)
 from flask_login import current_user
 from flask_sqlalchemy.pagination import Pagination
 
-from flaskblog import db, features
+from flaskblog import db, features, sites
 from flaskblog import updates as news
 from flaskblog.i18n import gettext as _
 from flaskblog.conjugation import get_service
@@ -34,6 +34,23 @@ SUGGESTED_VERBS = ('ser', 'tenir', 'fer', 'anar', 'parlar', 'saber', 'viure', 'v
 @main.route("/")
 @main.route("/home")
 def home():
+    """The page for every language; the Catalan home where there is only Catalan."""
+    if sites.many_languages():
+        languages = sorted(sites.enabled_sites(), key=lambda site: site.native.casefold())
+        return render_template('start.html', languages=languages,
+                               last=next((site for site in languages if site.slug == session.get('section')), None),
+                               seo_title='LangWave – ' + _('Оберіть мову, яку хочете вивчати'))
+    return _catalan_home()
+
+
+@main.route("/catalan/")
+def catalan():
+    if not sites.many_languages():
+        return redirect(url_for('main.home'))
+    return _catalan_home()
+
+
+def _catalan_home():
     return render_template(
         'home.html',
         ProjectName=PROJECT_NAME,

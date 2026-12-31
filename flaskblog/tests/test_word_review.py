@@ -233,18 +233,18 @@ class ReminderTests(AppTestCase):
 
     def test_where_the_page_asks(self):
         asks = 'data-reminder="{}"'.format(self.URL)
-        self.assertIn(asks, self.client.get('/').get_data(as_text=True))
+        self.assertIn(asks, self.client.get('/catalan/').get_data(as_text=True))
         self.assertIn('Час повторити слова', self.client.get('/my-dictionary').get_data(as_text=True))
         # Not over the cards themselves, nor with the cards off, nor for a visitor.
         self.assertNotIn(asks, self.client.get('/my-dictionary/review').get_data(as_text=True))
         self.assertNotIn(asks, self.client.get('/english/my-dictionary/review').get_data(as_text=True))
         self.add(due_at=self.now - timedelta(hours=1))
         features.set_override('word_review', False)
-        self.assertNotIn(asks, self.client.get('/').get_data(as_text=True))
+        self.assertNotIn(asks, self.client.get('/catalan/').get_data(as_text=True))
         self.assertEqual([], self.ask()['items'])
         features.set_override('word_review', True)
         self.client.get('/logout')
-        self.assertNotIn(asks, self.client.get('/').get_data(as_text=True))
+        self.assertNotIn(asks, self.client.get('/catalan/').get_data(as_text=True))
         self.assertEqual([], self.ask()['items'])
 
     def test_messages_are_cards_too(self):

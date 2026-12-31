@@ -32,7 +32,7 @@ class FeatureSwitchTests(AppTestCase):
         # The page, its menu item and its sitemap entry go together.
         self.assertEqual(404, self.client.get('/translator').status_code)
         self.assertEqual(404, self.client.post('/translator/run', json={'text': 'hola'}).status_code)
-        home = self.client.get('/').get_data(as_text=True)
+        home = self.client.get('/catalan/').get_data(as_text=True)
         self.assertNotIn('href="/translator"', home)
         sitemap = self.client.get('/sitemap.xml', headers={'Accept-Encoding': ''}).get_data(as_text=True)
         self.assertNotIn('/translator<', sitemap)
@@ -40,7 +40,7 @@ class FeatureSwitchTests(AppTestCase):
         self._switch('translator', 'setting')
         self.assertEqual(0, FeatureFlag.query.count())
         self.assertEqual(200, self.client.get('/translator').status_code)
-        self.assertIn('href="/translator"', self.client.get('/').get_data(as_text=True))
+        self.assertIn('href="/translator"', self.client.get('/catalan/').get_data(as_text=True))
 
     def test_a_switch_beats_the_setting(self):
         self.app.config['COURSE_C1'] = False
@@ -82,7 +82,7 @@ class FeatureSwitchTests(AppTestCase):
         FeatureFlag.__table__.drop(db.engine)
         try:
             self.assertEqual(200, self.client.get('/translator').status_code)
-            self.assertEqual(200, self.client.get('/').status_code)
+            self.assertEqual(200, self.client.get('/catalan/').status_code)
         finally:
             FeatureFlag.__table__.create(db.engine)
 
@@ -215,7 +215,7 @@ class MainSiteDefaultsTests(AppTestCase):
             db.create_all()
             editor = self.create_admin()
             client.post('/login', data={'email': editor.email, 'password': 'secret'})
-            self.assertIn('Вийти', client.get('/').get_data(as_text=True))  # logged in as the editor
+            self.assertIn('Вийти', client.get('/catalan/').get_data(as_text=True))  # logged in as the editor
             for url in ('/admin/', '/admin/features/', '/admin/user/'):
                 self.assertEqual(404, client.get(url).status_code, url)
             db.session.remove()
