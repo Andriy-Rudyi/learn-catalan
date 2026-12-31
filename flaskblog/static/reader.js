@@ -229,6 +229,50 @@
              after: side(last === undefined ? index : last, 1).join(' ') };
   }
 
+  // "Mr." and an initial do not end a sentence.
+  var END = /[.!?…]["'»”’)\]]*$/;
+  var SHORT = /^["'(]*(?:Mrs?|Dr|St|[A-Z])\.$/;
+
+  // The places of the first and last words of the sentence word *index* is in.
+  function sentence(index) {
+    var list = words();
+    // Whether the text goes on from word i to the next one: the same
+    // paragraph (a pasted text has them on lines of their own), no full stop.
+    function goesOn(i) {
+      var span = list[i];
+      var next = list[i + 1];
+      if (!span || !next || next.parentNode !== span.parentNode) { return false; }
+      if (span.nextSibling && span.nextSibling.nodeType === 3 && !READ_ONLY &&
+          span.nextSibling.nodeValue.indexOf('\n') >= 0) { return false; }
+      return !END.test(span.textContent) || SHORT.test(span.textContent);
+    }
+    var first = index;
+    var last = index;
+    while (first > 0 && goesOn(first - 1)) { first -= 1; }
+    while (goesOn(last)) { last += 1; }
+    return { first: first, last: last };
+  }
+
+  // What stands around words from..to in their sentence, for "My dictionary":
+  // the sentence, or as much of a long one as fits; empty when they are all of it.
+  function example(from, to) {
+    var list = words();
+    if (!list[from] || !list[to]) { return ''; }
+    var first = sentence(from).first;
+    var last = sentence(to).last;
+    if (first === from && last === to) { return ''; }
+    function text(start, end) {
+      return (start > first ? '… ' : '') + Array.prototype.slice.call(list, start, end + 1)
+        .map(function (span) { return span.textContent; }).join(' ') + (end < last ? ' …' : '');
+    }
+    var start = first;
+    var end = last;
+    while (text(start, end).length > saving.maxExample && (start < from || end > to)) {
+      if (from - start > end - to) { start += 1; } else { end -= 1; }
+    }
+    return text(start, end).length > saving.maxExample ? '' : text(start, end);
+  }
+
   // Words from..to (both included), by mouse, touch or Shift and the arrows.
   function selectPhrase(from, to) {
     var list = words();
@@ -271,7 +315,8 @@
       if (saving) {
         els.body.appendChild(data.text.length > saving.maxTerm
           ? el('p', 'small text-muted mt-2 mb-0', saving.strings.tooLong)
-          : ownBox(data, tidy(data.text), function () { return data.ai ? data.ai.translation : line.textContent; }));
+          : ownBox(data, tidy(data.text), { from: from, to: to },
+                   function () { return data.ai ? data.ai.translation : line.textContent; }));
       } else {
         loginLink();
       }
@@ -280,7 +325,7 @@
     if (config.ai && (config.ai.url || !neural) && data.method === 'words' && !data.tooLong) { els.body.appendChild(aiBox(data, near)); }
     if (!data.phrases.length) { return; }
     if (data.method !== 'dictionary') { els.body.appendChild(heading(S.phrases)); }
-    data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase)); });
+    data.phrases.forEach(function (phrase) { els.body.appendChild(readingCard(phrase, phrasePlace(phrase, from))); });
     if (data.method === 'dictionary') { loginLink(); }
   }
 
@@ -627,15 +672,23 @@
     return box;
   }
 
+  // Where an expression stands, when the words it was found in begin at *start*.
+  function phrasePlace(phrase, start) {
+    return { from: start + phrase.start, to: start + phrase.start + phrase.length - 1 };
+  }
+
   function show(data, index) {
     var phrases = data.phrases || [];
+    var here = { from: index, to: index };
     els.body.textContent = '';
     if (phrases.length) {
       // The expression first: it often means something its words do not.
       mark(index - data.focus + phrases[0].start, phrases[0].length);
       var box = el('div', 'reader-phrases');
       box.appendChild(heading(S.phrase));
-      phrases.forEach(function (phrase) { box.appendChild(readingCard(phrase)); });
+      phrases.forEach(function (phrase) {
+        box.appendChild(readingCard(phrase, phrasePlace(phrase, index - data.focus)));
+      });
       els.body.appendChild(box);
     }
     els.body.appendChild(head(data.word, 'reader-panel-word'));
@@ -649,12 +702,12 @@
 
     if (!data.readings.length && !data.groups.length) {
       els.body.appendChild(el('p', 'text-muted mb-0', S.nothing));
-      if (saving && data.word) { els.body.appendChild(ownBox(data, data.word)); }
+      if (saving && data.word) { els.body.appendChild(ownBox(data, data.word, here)); }
       loginLink();
       return;
     }
 
-    data.readings.forEach(function (reading) { els.body.appendChild(readingCard(reading)); });
+    data.readings.forEach(function (reading) { els.body.appendChild(readingCard(reading, here)); });
     loginLink();
     if (!SYNONYMS) { return; }
 
@@ -678,7 +731,8 @@
     });
   }
 
-  function readingCard(reading) {
+  // *place*: the words {from, to} of the text the card is about.
+  function readingCard(reading, place) {
     var card = el('div', 'reader-reading');
     var title = el('div', 'reader-reading-title');
     title.appendChild(el('strong', null, reading.lemma));
@@ -689,10 +743,10 @@
     var links = el('div', 'reader-reading-links');
     if (reading.url) { links.appendChild(link(reading.url, S.dictionary)); }
     if (reading.conjugation_url) { links.appendChild(link(reading.conjugation_url, S.conjugation)); }
-    if (reading.save_url) { links.appendChild(saveButton(reading)); }
+    if (reading.save_url) { links.appendChild(saveButton(reading, place)); }
     if (links.childNodes.length) { card.appendChild(links); }
     if (saving && !reading.save_url) {
-      card.appendChild(ownBox(reading, reading.lemma, function () { return reading.translation; }));
+      card.appendChild(ownBox(reading, reading.lemma, place, function () { return reading.translation; }));
     }
     return card;
   }
@@ -745,10 +799,11 @@
   }
 
   // A word of the dictionary, with its translation there.
-  function saveButton(reading) {
+  function saveButton(reading, place) {
     var button = addButton(reading.saved, function () {
       button.disabled = true;
-      send(reading.save_url, reading.save_data || {})
+      var values = { example: saving ? example(place.from, place.to) : '' };
+      send(reading.save_url, Object.assign(values, reading.save_data))
         .then(function (answer) {
           if (!answer.ok) { throw new Error('not saved'); }
           button.textContent = S.saved;
@@ -768,8 +823,9 @@
   }
 
   // Anything else, with the reader's own translation: a button that opens a
-  // form filled in with what the panel shows. *item* remembers it was saved.
-  function ownBox(item, term, translation) {
+  // form filled in with what the panel shows. *item* remembers it was saved;
+  // *place* is where it stands in the text.
+  function ownBox(item, term, place, translation) {
     var T = saving.strings;
     var box = el('div', 'reader-own');
     function closed() {
@@ -820,7 +876,8 @@
         event.preventDefault();
         submit.disabled = true;
         status.textContent = '';
-        send(saving.url, { term: words.value, translation: meaning.value })
+        send(saving.url, { term: words.value, translation: meaning.value,
+                           example: example(place.from, place.to) })
           .then(function (answer) {
             if (answer.ok && answer.added) {
               item.saved = true;
@@ -969,6 +1026,7 @@
       // For book-notes.js: the words, their marking, and the panel to write in.
       words: words,
       mark: mark,
+      sentence: sentence,
       open: openSheet,
       panel: function () {
         state.request += 1;   // a word still being looked up is not shown

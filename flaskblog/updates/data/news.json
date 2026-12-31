@@ -1095,12 +1095,12 @@
    "de": "Aus dem Buch direkt ins Wörterbuch"
   },
   "text": {
-   "uk": "Натисніть слово під час читання або виділіть вислів чи ціле речення, і додайте його до «Мого словника». Переклад уже підставлено, його можна поправити.",
-   "en": "Click a word while reading, or select a phrase or a whole sentence, and add it to “My dictionary”. The translation is already filled in, and you can correct it.",
-   "es": "Toca una palabra mientras lees, o selecciona una expresión o una frase entera, y añádela a «Mi diccionario». La traducción ya está puesta y puedes corregirla.",
-   "fr": "Cliquez sur un mot pendant la lecture, ou sélectionnez une expression ou une phrase entière, et ajoutez-le à « Mon dictionnaire ». La traduction est déjà remplie et vous pouvez la corriger.",
-   "ca": "Toca una paraula mentre llegeixes, o selecciona una expressió o una frase sencera, i afegeix-la a «El meu diccionari». La traducció ja hi és i la pots corregir.",
-   "de": "Klicken Sie beim Lesen auf ein Wort oder markieren Sie einen Ausdruck oder einen ganzen Satz und fügen Sie ihn zu „Mein Wörterbuch“ hinzu. Die Übersetzung ist schon eingetragen, Sie können sie korrigieren."
+   "uk": "Натисніть слово під час читання або виділіть вислів чи ціле речення, і додайте його до «Мого словника». Переклад уже підставлено, його можна поправити. Поруч збережеться речення з тексту.",
+   "en": "Click a word while reading, or select a phrase or a whole sentence, and add it to “My dictionary”. The translation is already filled in, and you can correct it. The sentence it came from is kept beside it.",
+   "es": "Toca una palabra mientras lees, o selecciona una expresión o una frase entera, y añádela a «Mi diccionario». La traducción ya está puesta y puedes corregirla. La frase del texto se guarda al lado.",
+   "fr": "Cliquez sur un mot pendant la lecture, ou sélectionnez une expression ou une phrase entière, et ajoutez-le à « Mon dictionnaire ». La traduction est déjà remplie et vous pouvez la corriger. La phrase du texte est conservée à côté.",
+   "ca": "Toca una paraula mentre llegeixes, o selecciona una expressió o una frase sencera, i afegeix-la a «El meu diccionari». La traducció ja hi és i la pots corregir. La frase del text es desa al costat.",
+   "de": "Klicken Sie beim Lesen auf ein Wort oder markieren Sie einen Ausdruck oder einen ganzen Satz und fügen Sie ihn zu „Mein Wörterbuch“ hinzu. Die Übersetzung ist schon eingetragen, Sie können sie korrigieren. Der Satz aus dem Text wird mitgespeichert."
   }
  }
 ]

@@ -554,7 +554,7 @@ def export_user_words_csv(user_words):
     """Serialise someone's personal dictionary as CSV text."""
     buffer = io.StringIO()
     writer = csv.writer(buffer)
-    writer.writerow(['term', 'translation', 'note', 'status', 'date_added'])
+    writer.writerow(['term', 'translation', 'note', 'status', 'date_added', 'example'])
     for item in user_words:
         writer.writerow(
             [
@@ -563,6 +563,7 @@ def export_user_words_csv(user_words):
                 item.note or '',
                 item.status,
                 item.date_added.strftime('%Y-%m-%d') if item.date_added else '',
+                item.example or '',
             ]
         )
     return buffer.getvalue()

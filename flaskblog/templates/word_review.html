@@ -21,6 +21,7 @@
       <details class="review-answer" id="review-answer">
         <summary class="btn btn-info">{{ _('Показати переклад') }}</summary>
         <div class="review-translation">{{ card.display_translation }}</div>
+        {% if card.example %}<div class="review-example" lang="{{ lang_site.code if lang_site is defined else 'ca' }}">{{ card.example }}</div>{% endif %}
         {% if card.note %}<div class="review-note">{{ card.note }}</div>{% endif %}
         {% if item_url(card) %}<p class="small mb-0"><a href="{{ item_url(card) }}">{{ _('Сторінка слова') }}</a></p>{% endif %}
         <form class="review-grades" method="POST" action="{{ url_for('vocabulary.review_my_word', item_id=card.id) }}">

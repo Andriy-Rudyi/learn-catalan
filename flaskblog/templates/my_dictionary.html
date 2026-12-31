@@ -78,6 +78,7 @@
               {% if item.is_known %}<span class="badge my-word-badge">{{ _('знаю') }}</span>{% endif %}
             </div>
             <div class="my-word-translation">{{ item.display_translation }}</div>
+            {% if item.example %}<div class="my-word-example" lang="{{ lang_site.code if lang_site is defined else 'ca' }}">{{ item.example }}</div>{% endif %}
           </div>
           <form class="my-word-note" method="POST" action="{{ url_for('vocabulary.edit_my_note', item_id=item.id) }}">
             {{ note_form.hidden_tag() }}

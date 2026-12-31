@@ -48,24 +48,6 @@
   }
 
   // -- the passage -----------------------------------------------------------------
-  // "Mr." and an initial do not end a sentence.
-  var END = /[.!?…]["')\]]*$/;
-  var SHORT = /^["'(]*(?:Mrs?|Dr|St|[A-Z])\.$/;
-
-  function ends(span) {
-    return END.test(span.textContent) && !SHORT.test(span.textContent);
-  }
-
-  function sentence(index) {
-    var list = reader.words();
-    var place = list[index].parentNode;
-    var first = index;
-    var last = index;
-    while (first > 0 && list[first - 1].parentNode === place && !ends(list[first - 1])) { first -= 1; }
-    while (list[last + 1] && list[last + 1].parentNode === place && !ends(list[last])) { last += 1; }
-    return { first: first, last: last };
-  }
-
   function quoteOf(first, last) {
     return Array.prototype.slice.call(reader.words(), first, last + 1)
       .map(function (span) { return span.textContent; }).join(' ');
@@ -106,7 +88,7 @@
       edit(found);
       return;
     }
-    var place = from === to ? sentence(from) : { first: from, last: to };
+    var place = from === to ? reader.sentence(from) : { first: from, last: to };
     // What is already written stays: only the passage changes.
     draft = { note: null, first: place.first, last: place.last, text: draft && !draft.note ? draft.text : '' };
     show(place.last - place.first >= config.maxWords ? S.tooLong : '');

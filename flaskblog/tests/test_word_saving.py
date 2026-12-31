@@ -58,6 +58,25 @@ class WordSavingTests(AppTestCase):
         self.assertNotIn(' · ', item.translation)     # one language, not the card's list of them
         self.assertTrue(self.client.get('/english/word?w=house').json['readings'][0]['saved'])
 
+    def test_the_sentence_goes_with_the_word(self):
+        db.session.add(Word(term='casa', slug='casa', part_of_speech='noun', translation='дім'))
+        db.session.commit()
+        self.login_as(self.user)
+        example = 'She <b>ran</b>  home.'
+        for url, data in (('/english/my-dictionary/save', {'word': 'house', 'pos': 'noun'}),
+                          ('/english/my-dictionary/add', {'term': 'ran home', 'translation': 'побігла'}),
+                          ('/dictionary/casa/save', {}),
+                          ('/my-dictionary/add', {'term': 'a casa', 'translation': 'додому'})):
+            self.assertTrue(self.send(url, example=example, **data).json['added'], url)
+        self.assertEqual({'She <b>ran</b> home.'}, {item.example for item in UserWord.query})
+        for url in ('/english/my-dictionary', '/my-dictionary', '/english/my-dictionary/review', '/my-dictionary/review'):
+            self.assertIn('>She &lt;b&gt;ran&lt;/b&gt; home.</div>', self.client.get(url).get_data(as_text=True), url)
+        self.assertIn('She <b>ran</b> home.', self.client.get('/my-dictionary/export.csv').get_data(as_text=True))
+        # None sent, or too long a one.
+        self.send('/my-dictionary/add', term='x', translation='x')
+        self.send('/my-dictionary/add', term='y', translation='y', example='a' * 900)
+        self.assertEqual([None, 'a' * 500], [UserWord.query.filter_by(term=term).one().example for term in 'xy'])
+
     def test_a_catalan_word_and_passage(self):
         word = Word(term='casa', slug='casa', part_of_speech='noun', translation='дім')
         db.session.add(word)

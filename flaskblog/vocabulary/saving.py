@@ -65,6 +65,11 @@ def form_refused(form, back):
     return redirect(back)
 
 
+def example():
+    """The sentence of the text the word was in, which the word panel sends."""
+    return ' '.join(request.form.get('example', '').split())[:UserWord.EXAMPLE_LENGTH].strip() or None
+
+
 def has(term, lang=None):
     """Whether *term* is among the user's own words of *lang* (None: Catalan)."""
     return db.session.query(UserWord.query.filter(
@@ -81,6 +86,7 @@ def panel(url):
     return {
         'url': url, 'token': generate_csrf(),
         'maxTerm': UserWord.TERM_LENGTH, 'maxTranslation': UserWord.TRANSLATION_LENGTH,
+        'maxExample': UserWord.EXAMPLE_LENGTH,
         'strings': {
             'term': _('Слово чи вислів'), 'translation': _('Переклад'),
             'add': _('Додати'), 'cancel': _('Скасувати'),

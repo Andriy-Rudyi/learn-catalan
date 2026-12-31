@@ -595,6 +595,7 @@ class UserWord(db.Model):
     # A whole sentence can be added from a text.
     TERM_LENGTH = 300
     TRANSLATION_LENGTH = 600
+    EXAMPLE_LENGTH = 500
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(
@@ -605,6 +606,8 @@ class UserWord(db.Model):
     )
     term = db.Column(db.String(TERM_LENGTH), nullable=True)
     translation = db.Column(db.String(TRANSLATION_LENGTH), nullable=True)
+    # The sentence of the text it was added from (static/reader.js).
+    example = db.Column(db.String(EXAMPLE_LENGTH), nullable=True)
     note = db.Column(db.String(255), nullable=True)
     status = db.Column(db.String(10), nullable=False, default=STATUS_LEARNING)
     date_added = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
@@ -980,7 +983,7 @@ class UserWordView(PanelView):
     column_list = ['display_term', 'display_translation', 'owner', 'lang', 'status', 'date_added']
     column_filters = ['status']
     column_default_sort = ('date_added', True)
-    form_columns = ['owner', 'word', 'term', 'translation', 'note', 'lang', 'part_of_speech', 'status',
+    form_columns = ['owner', 'word', 'term', 'translation', 'example', 'note', 'lang', 'part_of_speech', 'status',
                     'box', 'due_at']
     form_ajax_refs = {'owner': {'fields': ['username'], 'page_size': 20},
                       'word': {'fields': ['term'], 'page_size': 20}}
