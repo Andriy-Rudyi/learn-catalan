@@ -239,12 +239,12 @@ class TranslatePlatformTests(AppTestCase):
         self.login_as(self.translator)
         self.post_ui(MENU_STRING, 'Mon lexique')
         self.assertEqual('Mon lexique', UiTranslation.query.one().text)
-        body = self.client.get('/?lang=fr').data.decode()
+        body = self.client.get('/catalan/?lang=fr').data.decode()
         self.assertIn('Mon lexique', body)
         # Emptying it brings back the catalogue's text.
         self.post_ui(MENU_STRING, '', base='Mon lexique')
         self.assertEqual(0, UiTranslation.query.count())
-        self.assertIn(FR[MENU_STRING], self.client.get('/?lang=fr').data.decode())
+        self.assertIn(FR[MENU_STRING], self.client.get('/catalan/?lang=fr').data.decode())
 
     def test_interface_checks_placeholders_and_tags(self):
         self.login_as(self.translator)

@@ -88,11 +88,11 @@ class TwistersPageTests(AppTestCase):
         self.assertNotIn('id="tongue-twisters"', self._page('/phonetics/alfabet'))
 
     def test_the_switch(self):
-        self.assertIn('href="/tongue-twisters"', self._page('/'))
+        self.assertIn('href="/tongue-twisters"', self._page('/catalan/'))
         self.assertIn('/tongue-twisters?', self._page('/sitemap.xml'))
         features.set_override('tongue_twisters', False)
         self.assertEqual(404, self.client.get('/tongue-twisters').status_code)
-        for url in ('/', '/phonetics', '/phonetics/r-rr', '/sitemap.xml'):
+        for url in ('/catalan/', '/phonetics', '/phonetics/r-rr', '/sitemap.xml'):
             self.assertNotIn('/tongue-twisters', self._page(url), url)
 
 

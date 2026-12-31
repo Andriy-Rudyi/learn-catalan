@@ -102,7 +102,7 @@ class NewsPageTests(AppTestCase):
 
     def test_every_language(self):
         for lang in set(LANGUAGES) - {'uk'}:
-            self.client.get('/?lang=' + lang)
+            self.client.get('/catalan/?lang=' + lang)
             main = self._all_pages().replace('Українська', '')
             for body in re.findall(r'<main.*?</main>', main, re.S):
                 self.assertIsNone(CYRILLIC.search(body), lang)

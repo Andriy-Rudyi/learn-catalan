@@ -214,7 +214,7 @@ class KeySettingsTests(AppTestCase):
 
     def test_english_page(self):
         from flaskblog.tests.test_i18n import cyrillic_snippets
-        self.client.get('/?lang=en')
+        self.client.get('/catalan/?lang=en')
         self._add()
         self.client.get('/account/ai-keys')  # the message about the added key
         body = self.client.get('/account/ai-keys?lang=en').get_data(as_text=True)

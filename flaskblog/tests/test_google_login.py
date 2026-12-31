@@ -135,6 +135,7 @@ class GoogleLoginTests(AppTestCase):
     def test_the_button(self):
         page = self.client.get('/login').get_data(as_text=True)
         self.assertIn('data-google-login', page)
+        self.assertIn('google-login-mark', page)  # Google's logo for old browsers
         self.assertIn('data-client-id="{}"'.format(CLIENT), page)
         self.assertIn('accounts.google.com/gsi/client', page)
         # Inside Telegram the account page says where Google is connected.

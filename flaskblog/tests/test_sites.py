@@ -1,5 +1,6 @@
 # flaskblog/tests/test_sites.py
 
+import re
 import unittest
 
 from flaskblog import create_app, db
@@ -20,7 +21,31 @@ class WithoutDomainTests(AppTestCase):
         for base_url in ('http://localhost', 'http://learn-catalan.onrender.com', 'http://' + BASE):
             response = self.client.get('/grammar', base_url=base_url)
             self.assertEqual(200, response.status_code, base_url)
-        self.assertNotIn('LangWave', self.client.get('/', base_url='http://' + BASE).get_data(as_text=True))
+
+    def test_the_first_page_is_for_every_language(self):
+        body = self.client.get('/').get_data(as_text=True)
+        self.assertIn('Оберіть мову, яку хочете вивчати', body)
+        homes = ['/catalan/', '/german/', '/english/', '/spanish/', '/french/', '/ukrainian/']
+        cards = re.findall(r'start-language" href="([^"]+)"', body)
+        self.assertEqual(homes, cards)  # by their own names: none comes first
+        self.assertNotIn('Learn Catalan', body)
+        self.assertNotIn('href="/grammar"', body)
+        self.assertNotIn('id="headerSearch"', body)
+        self.assertNotIn('Продовжити', body)
+        self.assertIn('Вивчайте каталонську', self.client.get('/catalan/').get_data(as_text=True))
+        self.assertIn('>Català</span></a>', self.client.get('/').get_data(as_text=True).split('<section class="hero"')[1])
+        self.client.get('/french/grammar')
+        self.assertRegex(self.client.get('/').get_data(as_text=True), r'href="/french/">Продовжити')
+
+    def test_with_catalan_only_it_stays_the_catalan_page(self):
+        self.app.config['LANGUAGE_SECTIONS'] = False
+        body = self.client.get('/').get_data(as_text=True)
+        self.assertIn('Вивчайте каталонську', body)
+        self.assertIn('data-mark="LC"', body)
+        self.assertNotIn('LangWave', body)
+        self.assertNotIn('/catalan/', self.client.get('/grammar').get_data(as_text=True))
+        moved = self.client.get('/catalan/')
+        self.assertEqual((302, '/home'), (moved.status_code, moved.headers['Location']))
 
 
 class DomainTests(AppTestCase):

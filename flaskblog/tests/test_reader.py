@@ -127,7 +127,7 @@ class TextPageTests(AppTestCase):
     def test_page_and_menu(self):
         body = self.client.get('/text').data.decode()
         self.assertIn('id="reader-text"', body)
-        self.assertIn('href="/text"', self.client.get('/').data.decode())
+        self.assertIn('href="/text"', self.client.get('/catalan/').data.decode())
         self.assertIn('/text', self.client.get('/sitemap.xml').data.decode())
 
     def test_word_lookup(self):
@@ -182,7 +182,7 @@ class TextPageTests(AppTestCase):
     def test_switched_off(self):
         self.app.config['READER'] = False
         self.assertEqual(404, self.client.get('/text').status_code)
-        self.assertNotIn('href="/text"', self.client.get('/').data.decode())
+        self.assertNotIn('href="/text"', self.client.get('/catalan/').data.decode())
         # The word panel still serves the reading section and the translator...
         self.assertEqual(200, self.client.get('/text/word?w=casa').status_code)
         # ...and goes with the last of them.

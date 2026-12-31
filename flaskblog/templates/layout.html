@@ -117,7 +117,7 @@
 
     {% if feature('seo') %}
     {% set seo = seo_head(canonical_path=canonical_path, noindex=seo_noindex) %}
-    {% set page_title = ((seo_title or title) ~ ' – Learn Catalan') if (seo_title or title) else ('Learn Catalan – ' ~ _('каталонська мова українською')) %}
+    {% set page_title = seo_title if seo_title and seo_title.startswith(brand) else ((seo_title or title) ~ ' – ' ~ brand) if (seo_title or title) else (brand ~ ' – ' ~ _('каталонська мова українською')) %}
     {% set description = self.meta_description() | trim %}
     <title>{{ page_title }}</title>
     <meta name="description" content="{{ description }}">
@@ -128,7 +128,7 @@
     {% endfor %}
     <link rel="alternate" hreflang="x-default" href="{{ seo.x_default }}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Learn Catalan">
+    <meta property="og:site_name" content="{{ brand }}">
     <meta property="og:title" content="{{ seo_title or title or page_title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ seo.canonical }}">
@@ -148,9 +148,9 @@
     {% endfor %}
     {% else %}
     {% if title %}
-    <title>Learn Catalan - {{ title }}</title>
+    <title>{{ brand }} - {{ title }}</title>
     {% else %}
-    <title>Learn Catalan</title>
+    <title>{{ brand }}</title>
     {% endif %}
     {% endif %}
 </head>
@@ -165,7 +165,7 @@
                     title="{{ _('Мова, яку ви вивчаєте') }}"
                     aria-label="{{ _('Мова, яку ви вивчаєте') }}: {{ learnt.site.native if learnt else '' }}">
               <span class="lang-pick-label">{{ _('Вивчаю') }}</span>
-              <span class="lang-pick-value" lang="{{ learnt.site.code if learnt else '' }}"><span class="lang-pick-long">{{ learnt.site.native if learnt else '' }}</span><span class="lang-pick-short">{{ learnt.site.code | upper if learnt else '' }}</span></span>
+              <span class="lang-pick-value" lang="{{ learnt.site.code if learnt else current_lang }}"><span class="lang-pick-long">{{ learnt.site.native if learnt else _('Оберіть мову') }}</span><span class="lang-pick-short">{{ learnt.site.code | upper if learnt else '…' }}</span></span>
             </button>
             <ul class="dropdown-menu{% if not extra_class %} dropdown-menu-end{% endif %}">
               <li><h6 class="dropdown-header">{{ _('Мова, яку ви вивчаєте') }}</h6></li>
@@ -199,6 +199,9 @@
     {#- Inside the section of another language (flaskblog/langsites) the
         menu, logo and search belong to that section. -#}
     {% set in_section = lang_site is defined and lang_site %}
+    {#- The first page, and logging in or the news before any language was
+        opened (langsites.routes): the menu then lists the languages. -#}
+    {% set neutral = no_language is defined and no_language %}
     <header class="lc-header">
       <div class="lc-container lc-header-inner">
         <button class="lc-burger d-lg-none" type="button" data-bs-toggle="offcanvas"
@@ -206,12 +209,15 @@
           <span></span><span></span><span></span>
         </button>
         {% if in_section %}
-        <a class="lc-logo" href="{{ url_for('langsites.home', slug=lang_site.slug) }}">LangWave <span class="lc-logo-lang" lang="{{ lang_site.code }}">{{ lang_site.native }}</span></a>
+        <a class="lc-logo" data-mark="{{ 'LC' if brand == 'Learn Catalan' and not in_section else 'LW' }}" href="{{ url_for('langsites.home', slug=lang_site.slug) }}">LangWave <span class="lc-logo-lang" lang="{{ lang_site.code }}">{{ lang_site.native }}</span></a>
         <form class="lc-search" method="get" action="{{ url_for('langsites.dictionary_page', slug=lang_site.slug) }}" role="search">
+        {% elif neutral %}
+        <a class="lc-logo lc-logo-alone" data-mark="{{ 'LC' if brand == 'Learn Catalan' and not in_section else 'LW' }}" href="{{ url_for('main.home') }}">{{ brand }}</a>
         {% else %}
-        <a class="lc-logo" href="{{ url_for('main.home') }}">Learn Catalan</a>
+        <a class="lc-logo" data-mark="{{ 'LC' if brand == 'Learn Catalan' and not in_section else 'LW' }}" href="{{ catalan_home() }}">{{ brand }}{% if many_languages %} <span class="lc-logo-lang" lang="ca">Català</span>{% endif %}</a>
         <form class="lc-search" method="get" action="{{ url_for('vocabulary.dictionary') }}" role="search">
         {% endif %}
+        {% if not neutral %}
           <input class="lc-search-input" type="search" name="q" id="headerSearch"
                  value="{{ request.args.get('q', '') if endpoint == 'vocabulary.dictionary' else '' }}"
                  placeholder="{{ _('Пошук слова') }}" aria-label="{{ _('Пошук слова') }}"
@@ -219,8 +225,9 @@
                  enterkeyhint="search">
           <datalist id="headerSearchSuggestions"></datalist>
         </form>
+        {% endif %}
         <div class="lc-header-right">
-          {% set learning = learning_languages(lang_site.slug if in_section else none) %}
+          {% set learning = learning_languages(lang_site.slug if in_section else 'none' if neutral else none) %}
           {% set learnt = (learning | selectattr('active') | first) %}
           <div class="lang-picks lang-picks-header">
 {{ lang_pickers(learning, learnt) }}          </div>
@@ -248,7 +255,7 @@
       <nav class="lc-side offcanvas-lg offcanvas-start" id="sideMenu" tabindex="-1"
            aria-label="{{ _('Меню') }}">
         <div class="offcanvas-header d-lg-none">
-          <span class="lc-side-title">{% if in_section %}LangWave{% else %}Learn Catalan{% endif %}</span>
+          <span class="lc-side-title">{% if in_section %}LangWave{% else %}{{ brand }}{% endif %}</span>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sideMenu"
                   aria-label="{{ _('Закрити') }}"></button>
         </div>
@@ -258,14 +265,22 @@
           <ul class="lc-menu">
             {% if learnt %}
               <li class="lc-menu-heading"><span lang="{{ learnt.site.code }}">{{ learnt.site.native }}</span>{% if learnt.site.native != learnt.site.name | string %}<span class="lc-menu-heading-name">{{ learnt.site.name }}</span>{% endif %}</li>
+            {% elif neutral %}
+              <li class="lc-menu-heading"><span>{{ _('Мови') }}</span></li>
+              {% for item in learning %}
+              <li><a class="lc-menu-link" href="{{ item.url }}"><span class="lc-menu-code" aria-hidden="true">{{ item.site.code | upper }}</span><span lang="{{ item.site.code }}">{{ item.site.native }}</span></a></li>
+              {% endfor %}
+              <li class="lc-menu-sep" role="separator"></li>
             {% endif %}
             {% if current_user.is_authenticated %}
               <li><a class="lc-menu-link{% if endpoint == 'users.account' %} active{% endif %}"
                      href="{{ url_for('users.account') }}">{{ icon('account') }}<span>{{ _('Моя сторінка') }}</span></a></li>
+              {% if not neutral %}
               <li><a class="lc-menu-link{% if endpoint in ('vocabulary.my_dictionary', 'langsites.my_dictionary') %} active{% endif %}"
                      href="{{ url_for('langsites.my_dictionary', slug=lang_site.slug) if in_section else url_for('vocabulary.my_dictionary') }}">{{ icon('my-dictionary') }}<span>{{ _('Мій словник') }}</span></a></li>
               <li><a class="lc-menu-link{% if endpoint and endpoint.startswith('notes.') %} active{% endif %}"
                      href="{{ url_for('notes.section_my_notes', slug=lang_site.slug) if in_section else url_for('notes.my_notes') }}">{{ icon('notes') }}<span>{{ _('Мої конспекти') }}</span></a></li>
+              {% endif %}
               <li class="lc-menu-sep" role="separator"></li>
             {% endif %}
             {% if in_section %}
@@ -273,7 +288,7 @@
             <li><a class="lc-menu-link{% if (page_key == part.key and not (item is mapping and item.alphabet)) or (part.key == 'alphabet' and item is mapping and item.alphabet) or (part.key == 'dictionary' and endpoint in ('langsites.dictionary_page', 'langsites.word')) %} active{% endif %}"
                    href="{{ part.url }}">{{ icon(part.icon) }}<span>{{ part.name }}</span>{% if not part.ready %}<span class="beta-badge">{{ _('Готується') }}</span>{% endif %}</a></li>
             {% endfor %}
-            {% else %}
+            {% elif not neutral %}
             <li><a class="lc-menu-link{% if section == 'grammar' %} active{% endif %}"
                    {% if section == 'grammar' %}aria-current="page"{% endif %}
                    href="{{ url_for('grammar.index') }}">{{ icon('grammar') }}<span>{{ _('Граматика') }}</span></a></li>
@@ -308,7 +323,7 @@
                    href="{{ url_for('main.faq') }}">{{ icon('faq') }}<span>FAQ</span></a></li>
             {% endif %}
             {% endif %}
-            {% if feature('assistant') %}
+            {% if feature('assistant') and not neutral %}
             <li><a class="lc-menu-link{% if section == 'assistant' %} active{% endif %}"
                    href="{{ url_for('assistant.page', slug=lang_site.slug if in_section else none) }}">{{ icon('assistant') }}<span>{{ _('ШІ-помічник') }}</span><span class="beta-badge">Beta</span></a></li>
             {% endif %}
@@ -344,7 +359,7 @@
             <a href="{{ url_for('translate.index') }}">{{ _('Допомогти з перекладом') }}</a><br>
             <a href="{{ url_for('main.privacy') }}">{{ _('Політика приватності') }}</a><br>
             <a href="{{ url_for('main.terms') }}">{{ _('Умови користування') }}</a><br>
-            &copy; 2024-2026 Learn Catalan.<br>All rights reserved.
+            &copy; 2024-2026 {{ brand }}.<br>All rights reserved.
           </p>
         </div>
       </nav>
@@ -361,7 +376,7 @@
 
     {#- The assistant over any page (static/assistant.js), but its own and
         those of the account. #}
-    {%- set assistant_here = feature('assistant') and not endpoint.startswith(('users.', 'ai_keys.')) %}
+    {%- set assistant_here = feature('assistant') and not neutral and not endpoint.startswith(('users.', 'ai_keys.')) %}
     {%- if assistant_here and section != 'assistant' %}
     <button class="btn btn-info assistant-open" type="button" id="assistant-open" aria-expanded="false" aria-controls="assistant-panel"
             data-panel="{{ url_for('assistant.panel', slug=lang_site.slug if in_section else none, next=request.path) }}"
@@ -400,6 +415,14 @@
     {%- endif %}
 
       <script src="{{ url_for('static', filename='vendor/bootstrap-5.3.3/bootstrap.bundle.min.js') }}"></script>
+      <script>
+        // The page stays still under an open menu or window. Bootstrap locks
+        // <body>, but here <html> scrolls (main.css).
+        ['offcanvas', 'modal'].forEach(function (kind) {
+          document.addEventListener('show.bs.' + kind, function () { document.documentElement.classList.add('page-locked'); });
+          document.addEventListener('hidden.bs.' + kind, function () { document.documentElement.classList.remove('page-locked'); });
+        });
+      </script>
       <script src="{{ url_for('static', filename='popups.js') }}"></script>
       <script>
         (function () {
@@ -426,7 +449,7 @@
       </script>
       {% set sound_help = (' <a href="' ~ url_for('main.faq', _anchor='sound') ~ '">' ~ _('Докладна інструкція') ~ '</a>') if feature('faq') else '' %}
       <script>window.SPEAK_HINT = {{ (speak_hint ~ sound_help) | tojson }}; window.CLIPS = {{ voice_clips | tojson }};</script>
-      {% if not in_section %}
+      {% if not in_section and not neutral %}
       <script>
         // Word suggestions for the search box in the header.
         (function () {

@@ -21,6 +21,7 @@ GRAMMAR_DIR = os.path.join(os.path.dirname(grammar_service.__file__), 'data')
 def cyrillic_snippets(html):
     """Bits of an English page that are still in Ukrainian."""
     html = LANGUAGE_LINK.sub('', html)  # the language menus name Українська
+    html = html.replace(' lang="uk">Українська<', '><')  # so do the first page and its menu
     return [html[max(m.start() - 40, 0):m.end() + 40] for m in CYRILLIC.finditer(html)][:5]
 
 
@@ -30,11 +31,11 @@ class LanguageChoiceTests(AppTestCase):
         return self.client.get(url, **kwargs).data.decode()
 
     def test_ukrainian_is_the_default(self):
-        self.assertIn('Граматика', self._nav('/'))
-        self.assertIn('<html lang="uk"', self._nav('/'))
+        self.assertIn('Граматика', self._nav('/catalan/'))
+        self.assertIn('<html lang="uk"', self._nav('/catalan/'))
 
     def test_english_by_query_parameter_is_remembered(self):
-        response = self.client.get('/?lang=en')
+        response = self.client.get('/catalan/?lang=en')
         body = response.data.decode()
         self.assertIn('<html lang="en"', body)
         self.assertIn('Grammar', body)
@@ -43,21 +44,21 @@ class LanguageChoiceTests(AppTestCase):
         self.assertIn('Grammar', self._nav('/grammar'))
 
     def test_switching_back_to_ukrainian(self):
-        self.client.get('/?lang=en')
-        self.assertIn('Граматика', self._nav('/?lang=uk'))
+        self.client.get('/catalan/?lang=en')
+        self.assertIn('Граматика', self._nav('/catalan/?lang=uk'))
         self.assertIn('Граматика', self._nav('/grammar'))
 
     def test_browser_language(self):
         english = {'Accept-Language': 'en-GB,en;q=0.9'}
-        self.assertIn('Grammar', self._nav('/', headers=english))
+        self.assertIn('Grammar', self._nav('/catalan/', headers=english))
         russian = {'Accept-Language': 'ru-RU,ru;q=0.9'}
-        self.assertIn('Граматика', self._nav('/', headers=russian))
+        self.assertIn('Граматика', self._nav('/catalan/', headers=russian))
         # Someone who reads neither gets English rather than Ukrainian.
         polish = {'Accept-Language': 'pl-PL,pl;q=0.9'}
-        self.assertIn('Grammar', self._nav('/', headers=polish))
+        self.assertIn('Grammar', self._nav('/catalan/', headers=polish))
 
     def test_unknown_language_is_ignored(self):
-        self.assertIn('Граматика', self._nav('/?lang=xx'))
+        self.assertIn('Граматика', self._nav('/catalan/?lang=xx'))
 
     def test_switch_link_keeps_the_page_and_its_filters(self):
         body = self._nav('/dictionary?level=A1')
@@ -92,7 +93,7 @@ class EnglishPagesTests(AppTestCase):
         grammar_service.seed()
         vocabulary_service.import_seed()
         db.session.commit()
-        self.client.get('/?lang=en')
+        self.client.get('/catalan/?lang=en')
 
     def assertEnglish(self, url):
         response = self.client.get(url)
@@ -212,12 +213,12 @@ class FrenchPagesTests(AppTestCase):
         grammar_service.seed()
         vocabulary_service.import_seed()
         db.session.commit()
-        self.client.get('/?lang=fr')
+        self.client.get('/catalan/?lang=fr')
 
     def test_pages_have_no_ukrainian(self):
         unit = GrammarUnit.query.filter_by(number=17).first()
         lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
-        for url in ('/', '/grammar', '/grammar/' + unit.slug, '/phonetics',
+        for url in ('/', '/catalan/', '/grammar', '/grammar/' + unit.slug, '/phonetics',
                     '/phonetics/' + lesson['slug'], '/dictionary', '/dictionary/anar',
                     '/conjugator?verb=anar', '/faq', '/developers', '/text', '/login', '/register'):
             body = self.client.get(url).data.decode()
@@ -225,7 +226,7 @@ class FrenchPagesTests(AppTestCase):
             self.assertIn('<html lang="fr"', body, url)
 
     def test_interface_is_french_and_courses_english(self):
-        home = self.client.get('/').data.decode()
+        home = self.client.get('/catalan/').data.decode()
         self.assertIn('Grammaire', home)
         self.assertIn('71 unités', home)
         unit = self.client.get('/grammar/unit/1').data.decode()
@@ -248,7 +249,7 @@ class FrenchPagesTests(AppTestCase):
 
     def test_browser_asking_for_french(self):
         self.client.delete_cookie('lang')
-        body = self.client.get('/', headers={'Accept-Language': 'fr-FR,fr;q=0.9'}).data.decode()
+        body = self.client.get('/catalan/', headers={'Accept-Language': 'fr-FR,fr;q=0.9'}).data.decode()
         self.assertIn('<html lang="fr"', body)
 
     def test_catalogue_matches_english(self):
@@ -266,13 +267,13 @@ class CatalanPagesTests(AppTestCase):
         grammar_service.seed()
         vocabulary_service.import_seed()
         db.session.commit()
-        self.client.get('/?lang=ca')
+        self.client.get('/catalan/?lang=ca')
 
     def test_pages_have_no_ukrainian(self):
         unit = GrammarUnit.query.filter_by(number=17).first()
         lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
         word = Word.query.filter_by(term='anar').first()
-        for url in ('/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/grammar/unit/70',
+        for url in ('/', '/catalan/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/grammar/unit/70',
                     '/phonetics', '/phonetics/' + lesson['slug'], '/phonetics/trainer',
                     '/dictionary', '/dictionary?q=house', '/dictionary?topic=food&level=A1',
                     '/dictionary/' + word.slug, '/dictionary/eixir', '/dictionary?variety=regional',
@@ -296,7 +297,7 @@ class CatalanPagesTests(AppTestCase):
             self.assertEqual([], cyrillic_snippets(body), url)
 
     def test_interface_is_catalan_and_courses_english(self):
-        home = self.client.get('/').data.decode()
+        home = self.client.get('/catalan/').data.decode()
         self.assertIn('Gramàtica', home)
         self.assertIn('71 unitats', home)
         self.assertIn('Català', home)  # the language menu
@@ -315,9 +316,9 @@ class CatalanPagesTests(AppTestCase):
         """A Ukrainian in Catalonia whose browser lists Catalan first keeps
         the Ukrainian interface and course."""
         self.client.delete_cookie('lang')
-        body = self.client.get('/', headers={'Accept-Language': 'ca-ES,ca;q=0.9,uk;q=0.8'}).data.decode()
+        body = self.client.get('/catalan/', headers={'Accept-Language': 'ca-ES,ca;q=0.9,uk;q=0.8'}).data.decode()
         self.assertIn('<html lang="uk"', body)
-        body = self.client.get('/', headers={'Accept-Language': 'ca-ES,ca;q=0.9'}).data.decode()
+        body = self.client.get('/catalan/', headers={'Accept-Language': 'ca-ES,ca;q=0.9'}).data.decode()
         self.assertIn('<html lang="en"', body)
 
     def test_catalogue_matches_english(self):
@@ -339,12 +340,12 @@ class SpanishPagesTests(AppTestCase):
         grammar_service.seed()
         vocabulary_service.import_seed()
         db.session.commit()
-        self.client.get('/?lang=es')
+        self.client.get('/catalan/?lang=es')
 
     def test_pages_have_no_ukrainian(self):
         unit = GrammarUnit.query.filter_by(number=17).first()
         lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
-        for url in ('/', '/grammar', '/grammar/' + unit.slug, '/phonetics',
+        for url in ('/', '/catalan/', '/grammar', '/grammar/' + unit.slug, '/phonetics',
                     '/phonetics/' + lesson['slug'], '/phonetics/trainer', '/dictionary',
                     '/dictionary/anar', '/conjugator?verb=anar', '/faq', '/developers', '/text',
                     '/reading', '/translator', '/c1', '/c1/frases-fetes', '/c1/article',
@@ -355,7 +356,7 @@ class SpanishPagesTests(AppTestCase):
             self.assertIn('<html lang="es"', body, url)
 
     def test_interface_is_spanish(self):
-        home = self.client.get('/').data.decode()
+        home = self.client.get('/catalan/').data.decode()
         self.assertIn('Gramática', home)
         self.assertIn('71 unidades', home)
         self.assertIn('Español', home)
@@ -370,7 +371,7 @@ class SpanishPagesTests(AppTestCase):
 
     def test_browser_asking_for_spanish(self):
         self.client.delete_cookie('lang')
-        body = self.client.get('/', headers={'Accept-Language': 'es-ES,es;q=0.9'}).data.decode()
+        body = self.client.get('/catalan/', headers={'Accept-Language': 'es-ES,es;q=0.9'}).data.decode()
         self.assertIn('<html lang="es"', body)
 
     def test_catalogue_matches_english(self):
@@ -388,12 +389,12 @@ class GermanPagesTests(AppTestCase):
         grammar_service.seed()
         vocabulary_service.import_seed()
         db.session.commit()
-        self.client.get('/?lang=de')
+        self.client.get('/catalan/?lang=de')
 
     def test_pages_have_no_ukrainian(self):
         unit = GrammarUnit.query.filter_by(number=17).first()
         lesson = phonetics_service.load_lessons(phonetics_service.DATA_FILE)[0]
-        for url in ('/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/phonetics',
+        for url in ('/', '/catalan/', '/grammar', '/grammar?sort=topic', '/grammar/' + unit.slug, '/phonetics',
                     '/phonetics/' + lesson['slug'], '/phonetics/trainer', '/dictionary', '/dictionary?q=house',
                     '/dictionary/anar', '/dictionary/eixir', '/dictionary?variety=regional',
                     '/conjugator?verb=anar', '/conjugator?verb=xyzzy', '/faq', '/developers', '/text',
@@ -416,7 +417,7 @@ class GermanPagesTests(AppTestCase):
             self.assertEqual([], cyrillic_snippets(body), url)
 
     def test_interface_is_german_and_courses_english(self):
-        home = self.client.get('/').data.decode()
+        home = self.client.get('/catalan/').data.decode()
         self.assertIn('Grammatik', home)
         self.assertIn('71 Einheiten', home)
         self.assertIn('Deutsch', home)  # the language menu
@@ -434,7 +435,7 @@ class GermanPagesTests(AppTestCase):
 
     def test_browser_asking_for_german(self):
         self.client.delete_cookie('lang')
-        body = self.client.get('/', headers={'Accept-Language': 'de-AT,de;q=0.9,en;q=0.8'}).data.decode()
+        body = self.client.get('/catalan/', headers={'Accept-Language': 'de-AT,de;q=0.9,en;q=0.8'}).data.decode()
         self.assertIn('<html lang="de"', body)
 
     def test_catalogue_matches_english(self):
@@ -451,9 +452,9 @@ class DefaultLanguageTests(AppTestCase):
 
     def test_english_is_the_default(self):
         self.app.config['DEFAULT_LANGUAGE'] = 'en'
-        self.assertIn('<html lang="en"', self.client.get('/').data.decode())
+        self.assertIn('<html lang="en"', self.client.get('/catalan/').data.decode())
         polish = {'Accept-Language': 'pl-PL,pl;q=0.9'}
-        self.assertIn('<html lang="en"', self.client.get('/', headers=polish).data.decode())
+        self.assertIn('<html lang="en"', self.client.get('/catalan/', headers=polish).data.decode())
 
 
 if __name__ == '__main__':

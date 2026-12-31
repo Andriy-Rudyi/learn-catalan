@@ -6,7 +6,7 @@ from flask import (Blueprint, abort, current_app, flash, jsonify, redirect,
 from flask_login import current_user, login_required, login_user, logout_user
 from wtforms.validators import Email, Optional
 
-from flaskblog import bcrypt, db, security
+from flaskblog import bcrypt, db, security, sites
 from flaskblog.i18n import gettext as _
 from flaskblog.models import EMAIL_ACCEPTED, Post, User
 from flaskblog.users.forms import (LoginForm, RegistrationForm,
@@ -40,7 +40,7 @@ def _telegram():
 @users.route("/register", methods=['GET', 'POST'])
 def register():
     if current_user.is_authenticated:
-        return redirect(url_for('main.home'))
+        return redirect(sites.last_home())
     form = RegistrationForm()
     if form.validate_on_submit():
         # An account that registered this address and never confirmed it
@@ -76,7 +76,7 @@ def register():
 @users.route("/login", methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('main.home'))
+        return redirect(sites.last_home())
     form = LoginForm()
     if form.validate_on_submit():
         address, email = request.remote_addr, form.email.data
@@ -95,7 +95,7 @@ def login():
                                        google=_google(), unconfirmed=user.email, resend_form=ActionForm())
             login_user(user, remember=form.remember.data)
             next_page = security.safe_next(request.args.get('next'))
-            return redirect(next_page) if next_page else redirect(url_for('main.home'))
+            return redirect(next_page or sites.last_home())
         else:
             security.login_failed(current_app, address, email)
             flash(_('Не вдалося увійти. Перевірте email і пароль.'), 'danger')
@@ -158,7 +158,7 @@ def telegram():
     if oidc.editor(user):
         return jsonify(ok=False, known=False, error=_('Акаунт редактора входить лише паролем.')), 403
     login_user(user, remember=True)
-    return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
+    return jsonify(ok=True, next=security.safe_next(data.get('next')) or sites.last_home())
 
 
 @users.route('/login/google', methods=['POST'])
@@ -201,7 +201,7 @@ def google():
     if oidc.editor(user):
         return jsonify(ok=False, error=_('Акаунт редактора входить лише паролем.')), 403
     login_user(user, remember=True)
-    return jsonify(ok=True, next=security.safe_next(data.get('next')) or url_for('main.home'))
+    return jsonify(ok=True, next=security.safe_next(data.get('next')) or sites.last_home())
 
 
 @users.route('/account/delete', methods=['POST'])
@@ -351,7 +351,7 @@ def user_posts(username):
 @users.route("/reset_password", methods=['GET', 'POST'])
 def reset_request():
     if current_user.is_authenticated:
-        return redirect(url_for('main.home'))
+        return redirect(sites.last_home())
     form = RequestResetForm()
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
@@ -366,7 +366,7 @@ def reset_request():
 @users.route("/reset_password/<token>", methods=['GET', 'POST'])
 def reset_token(token):
     if current_user.is_authenticated:
-        return redirect(url_for('main.home'))
+        return redirect(sites.last_home())
     user = User.verify_reset_token(token)
     if user is None:
         flash(_('Посилання недійсне або застаріло.'), 'warning')

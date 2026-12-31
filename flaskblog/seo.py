@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 from flask import Blueprint, Response, abort, current_app, request, url_for
 from markupsafe import escape
 
-from flaskblog import features
+from flaskblog import features, sites
 from flaskblog.i18n import LANGUAGES, get_locale
 
 seo = Blueprint('seo', __name__)
@@ -31,6 +31,7 @@ seo = Blueprint('seo', __name__)
 # forms, search results with filters, errors) gets "noindex".
 INDEXABLE = {
     'main.home',
+    'main.catalan',
     'main.faq',
     'main.privacy',
     'main.terms',
@@ -81,7 +82,6 @@ def enabled():
 
 def site_url():
     """Scheme and host of the public site, without a trailing slash."""
-    from flaskblog import sites
     if sites.active():
         return sites.site_url()
     configured = current_app.config.get('SITE_URL')
@@ -144,7 +144,7 @@ def website_data():
     return {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        'name': 'Learn Catalan',
+        'name': sites.brand(),
         'url': root + '/',
         'inLanguage': list(LANGUAGES),
         'potentialAction': {
@@ -190,6 +190,8 @@ def _sitemap_paths():
     from flaskblog.phonetics.service import load_lessons
 
     yield url_for('main.home'), []
+    if sites.many_languages():
+        yield url_for('main.catalan'), []
     yield url_for('grammar.index'), []
     for (slug,) in GrammarUnit.query.with_entities(GrammarUnit.slug).order_by(GrammarUnit.number):
         yield url_for('grammar.unit', slug=slug), []

@@ -74,7 +74,7 @@ def inject_sections():
         for site in sorted(every, key=lambda site: site.native.casefold()):
             if not (sites.shown(site) or editor):
                 continue
-            url = (url_for('main.home') if site.slug == sites.DEFAULT.slug
+            url = (sites.catalan_home() if site.slug == sites.DEFAULT.slug
                    else url_for('langsites.home', slug=site.slug))
             items.append({'site': site, 'url': url, 'active': site.slug == current,
                           'hidden': not sites.shown(site)})
@@ -82,23 +82,28 @@ def inject_sections():
     return {'language_sections': visible, 'learning_languages': learning}
 
 
-# Pages that belong to no language (the account, its AI keys, logging in):
-# they wear the header of the section the visitor was last in.
+# Pages that belong to no language (the account, its AI keys, logging in,
+# the news...): they wear the header of the section the visitor was last in,
+# or that of the first page when they have not opened any language yet.
 _NEUTRAL = ('users.', 'ai_keys.')
+_NEUTRAL_PAGES = ('main.home', 'main.privacy', 'main.terms', 'main.updates')
 _SECTION_SLUGS = {site.slug for site in sites.SECTIONS}
 
 
 @langsites.after_app_request
 def remember_section(response):
-    """Note the section of every page seen (none on the main site's), so
+    """Note the section of every page seen ("catalan" for the main site's), so
     that the account pages can follow it. Only whole pages count: the
     requests a page's own scripts make leave it as it is."""
     endpoint = request.endpoint or ''
     if (request.method != 'GET' or response.status_code != 200 or response.mimetype != 'text/html'
-            or endpoint.startswith(_NEUTRAL) or endpoint in ('main.privacy', 'main.terms', 'main.updates', 'static')):
+            or endpoint.startswith(_NEUTRAL) or endpoint == 'static'
+            or (endpoint in _NEUTRAL_PAGES and (sites.many_languages() or endpoint != 'main.home'))):
         return response
     slug = (request.view_args or {}).get('slug')
-    if slug in _SECTION_SLUGS:
+    if slug not in _SECTION_SLUGS:
+        slug = sites.DEFAULT.slug
+    if slug != sites.DEFAULT.slug or sites.many_languages():
         if session.get('section') != slug:
             session['section'] = slug
     elif 'section' in session:
@@ -109,11 +114,14 @@ def remember_section(response):
 @langsites.app_context_processor
 def account_pages_in_section():
     """The header of the visitor's section on the pages of no language."""
-    if not (request.endpoint or '').startswith(_NEUTRAL):
+    endpoint = request.endpoint or ''
+    if sites.many_languages() and endpoint == 'main.home':
+        return {'no_language': True}
+    if not endpoint.startswith(_NEUTRAL) and endpoint not in _NEUTRAL_PAGES:
         return {}
     slug = session.get('section')
     if slug not in _SECTION_SLUGS:
-        return {}
+        return {'no_language': slug is None and sites.many_languages()}
     site = sites.BY_SLUG[slug]
     if not sites.shown(site) and not is_admin():
         return {}

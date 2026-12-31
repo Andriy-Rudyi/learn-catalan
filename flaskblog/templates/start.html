@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{#- The first page: which language to learn. None of them comes first
+    (sorted by their own names); /catalan/ and /<language>/ are their homes. -#}
+{% block meta_description %}{{ _('Словники, граматика, читання і вимова для тих, хто вивчає мови.') }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ _('Оберіть мову, яку хочете вивчати') }}</h1>
+  <p class="lead mx-auto" style="max-width: 38rem;">{{ _('Словники, граматика, читання і вимова для тих, хто вивчає мови.') }}</p>
+  {% if last %}
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+    <a class="btn btn-outline-info btn-lg px-4" href="{{ last_home() }}">{{ _('Продовжити') }}: <span lang="{{ last.code }}">{{ last.native }}</span></a>
+  </div>
+  {% endif %}
+</section>
+
+<div class="row g-3 mb-4">
+  {% for site in languages %}
+  <div class="col-6 col-lg-4">
+    <a class="feature-card start-language" href="{{ catalan_home() if site.code == 'ca' else url_for('langsites.home', slug=site.slug) }}">
+      <span class="feature-icon" aria-hidden="true">{{ site.code | upper }}</span>
+      <h2 class="h4" lang="{{ site.code }}">{{ site.native }}</h2>
+      <p>{{ site.name }}</p>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+<p class="text-muted text-center">{{ _('Незабаром буде більше мов.') }}</p>
+
+{% if not current_user.is_authenticated %}
+<div class="content-section text-center py-3">
+  <p class="mb-2">{{ _('Зареєструйтеся, щоб зберігати слова у «Мій словник» і стежити за прогресом.') }}</p>
+  <a class="btn btn-sm btn-outline-info" href="{{ url_for('users.register') }}">{{ _('Створити акаунт') }}</a>
+  <a class="btn btn-sm btn-link" href="{{ url_for('users.login') }}">{{ _('Увійти') }}</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -31,7 +31,7 @@ not mixed up with the language of the interface (``?lang=en``).
 
 from collections import namedtuple
 
-from flask import abort, current_app, g, redirect, render_template, request, Response
+from flask import abort, current_app, g, redirect, render_template, request, Response, session, url_for
 from flask.sessions import SecureCookieSessionInterface
 
 from flaskblog.i18n import lazy_gettext
@@ -77,6 +77,31 @@ def shown(site):
 
 def enabled_sites():
     return [site for site in SITES if shown(site)]
+
+
+def many_languages():
+    """Whether the first page is for every language: the Catalan site then
+    has its own home, /catalan/, like any section. Not under BASE_DOMAIN
+    (each site has its own host there) nor with the sections switched off
+    (the site is then Catalan only)."""
+    return not active() and len(enabled_sites()) > 1
+
+
+def catalan_home():
+    return url_for('main.catalan' if many_languages() else 'main.home')
+
+
+def last_home():
+    """The home of the language the visitor was last in (langsites.routes
+    notes it), where logging in leads; the first page if there is none."""
+    site = BY_SLUG.get(session.get('section'))
+    if site is None or not shown(site):
+        return url_for('main.home')
+    return catalan_home() if site == DEFAULT else url_for('langsites.home', slug=site.slug)
+
+
+def brand():
+    return 'LangWave' if many_languages() else 'Learn Catalan'
 
 
 def _host():
@@ -219,4 +244,6 @@ def init_app(app):
     @app.context_processor
     def inject_site():
         return {'current_site': current(), 'language_sites': enabled_sites(),
-                'site_url': site_url, 'root_url': root_url}
+                'site_url': site_url, 'root_url': root_url, 'brand': brand(),
+                'many_languages': many_languages(), 'catalan_home': catalan_home,
+                'last_home': last_home}

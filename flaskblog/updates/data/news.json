@@ -1062,5 +1062,25 @@
    "ca": "Al final de cada lliçó hi ha «Avisar d’un error en aquesta lliçó». Escriu què està malament i continua: la pàgina no es tanca i les teves respostes als exercicis es conserven.",
    "de": "Am Ende jeder Lektion steht „Einen Fehler in dieser Lektion melden“. Schreiben Sie, was falsch ist, und machen Sie weiter: Die Seite bleibt offen, und Ihre Antworten in den Übungen bleiben erhalten."
   }
+ },
+ {
+  "date": "2026-12-31",
+  "path": "/",
+  "title": {
+   "uk": "Головна сторінка для всіх мов",
+   "en": "A home page for every language",
+   "es": "Una página de inicio para todos los idiomas",
+   "fr": "Une page d’accueil pour toutes les langues",
+   "ca": "Una pàgina d’inici per a totes les llengües",
+   "de": "Eine Startseite für alle Sprachen"
+  },
+  "text": {
+   "uk": "Оберіть мову на головній сторінці й починайте. Сайт запам’ятає її й запропонує продовжити.",
+   "en": "Choose a language on the home page and start. The site remembers it and offers to continue.",
+   "es": "Elija un idioma en la página de inicio y empiece. El sitio lo recuerda y le propone continuar.",
+   "fr": "Choisissez une langue sur la page d’accueil et commencez. Le site s’en souvient et vous propose de continuer.",
+   "ca": "Trieu una llengua a la pàgina d’inici i comenceu. El lloc la recorda i us proposa continuar.",
+   "de": "Wählen Sie auf der Startseite eine Sprache und legen Sie los. Die Website merkt sie sich und bietet an, weiterzumachen."
+  }
  }
 ]

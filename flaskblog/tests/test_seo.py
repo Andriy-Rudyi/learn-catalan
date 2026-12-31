@@ -25,11 +25,11 @@ class SeoTests(AppTestCase):
 
     def test_title_description_and_previews(self):
         head = self._head('/grammar')
-        self.assertIn('<title>Граматика – Learn Catalan</title>', head)
+        self.assertIn('<title>Граматика – LangWave</title>', head)
         self.assertRegex(head, r'<meta name="description" content="[^"]{40,}">')
         self.assertIn('property="og:title"', head)
         self.assertIn('og-image.png', head)
-        self.assertIn('<title>anar: дієвідміна дієслова – Learn Catalan</title>', self._head('/conjugator?verb=anar'))
+        self.assertIn('<title>anar: дієвідміна дієслова – LangWave</title>', self._head('/conjugator?verb=anar'))
 
     def test_canonical_and_language_versions(self):
         head = self._head('/grammar?sort=topic')
@@ -45,7 +45,7 @@ class SeoTests(AppTestCase):
     def test_private_pages_and_search_results_are_not_indexed(self):
         for url in ('/login', '/register', '/dictionary?q=casa', '/no-such-page'):
             self.assertIn('name="robots" content="noindex', self._head(url), url)
-        for url in ('/', '/grammar', '/dictionary', '/faq', '/conjugator?verb=anar'):
+        for url in ('/', '/catalan/', '/grammar', '/dictionary', '/faq', '/conjugator?verb=anar'):
             self.assertNotIn('name="robots"', self._head(url), url)
         self.assertIn('noindex', self._head('/conjugator?verb=xyzzyq'))
 
@@ -74,12 +74,13 @@ class SeoTests(AppTestCase):
         self.assertIn('<loc>http://localhost/dictionary/{}?lang=uk</loc>'.format(word.slug), sitemap)
         self.assertIn('<loc>http://localhost/conjugator?verb=anar&amp;lang=en</loc>', sitemap)
         self.assertIn('hreflang="x-default"', sitemap)
+        self.assertIn('<loc>http://localhost/catalan/?lang=uk</loc>', sitemap)
         self.assertNotIn('/login', sitemap)
 
     def test_everything_can_be_switched_off(self):
         self.app.config['SEO'] = False
         head = self._head('/grammar')
-        self.assertIn('<title>Learn Catalan - Граматика</title>', head)
+        self.assertIn('<title>LangWave - Граматика</title>', head)
         for absent in ('rel="canonical"', 'og:title', 'name="description"', 'hreflang'):
             self.assertNotIn(absent, head)
         self.assertEqual(404, self.client.get('/robots.txt').status_code)
