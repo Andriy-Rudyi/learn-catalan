@@ -237,12 +237,12 @@
           {% if current_user.is_authenticated and feature('word_review')
               and endpoint not in ('vocabulary.review_page', 'langsites.review') %}
           <div class="dropdown lc-bell" id="word-bell" data-reminder="{{ url_for('vocabulary.review_reminder') }}" hidden>
-            <button class="btn theme-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            <button class="btn theme-toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"
                     aria-label="{{ _('Час повторити слова') }}" title="{{ _('Час повторити слова') }}">
               {{ icon('bell', cls='lc-icon') }}<span class="lc-bell-count" id="word-bell-count"></span>
             </button>
             <div class="dropdown-menu dropdown-menu-end" id="word-bell-list">
-              <h6 class="dropdown-header">{{ _('Час повторити слова') }}</h6>
+              <h6 class="lc-bell-title">{{ _('Час повторити слова') }}</h6>
             </div>
           </div>
           {% endif %}

@@ -42,14 +42,27 @@
   var list = document.getElementById('word-bell-list');
   var timer = null;
 
+  function part(parent, className, text) {
+    var span = document.createElement('span');
+    span.className = className;
+    span.textContent = text;
+    parent.appendChild(span);
+    return span;
+  }
+
   function show(items) {
     var total = 0;
     Array.prototype.forEach.call(list.querySelectorAll('a'), function (link) { link.remove(); });
     items.forEach(function (item) {
       var link = document.createElement('a');
-      link.className = 'dropdown-item';
+      link.className = 'dropdown-item lc-bell-item';
       link.href = item.url;
-      link.textContent = item.language + ': ' + item.words;
+      part(link, 'lc-bell-code', item.code.toUpperCase()).setAttribute('aria-hidden', 'true');
+      var text = part(link, 'lc-bell-text', '');
+      part(text, 'lc-bell-language', item.language);
+      text.appendChild(document.createTextNode(' '));
+      part(text, 'lc-bell-words', item.words);
+      part(link, 'lc-bell-go', '').setAttribute('aria-hidden', 'true');
       list.appendChild(link);
       total += item.count;
     });

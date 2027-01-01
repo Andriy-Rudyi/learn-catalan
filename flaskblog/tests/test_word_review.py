@@ -214,8 +214,8 @@ class ReminderTests(AppTestCase):
         self.add('de', due_at=self.now - hour, user=self.create_user('other'))
         answer = self.ask()
         self.assertEqual([
-            {'language': 'Каталанська', 'count': 2, 'words': '2 слова', 'url': '/my-dictionary/review'},
-            {'language': 'Англійська', 'count': 1, 'words': '1 слово', 'url': '/english/my-dictionary/review'},
+            {'language': 'Каталанська', 'code': 'ca', 'count': 2, 'words': '2 слова', 'url': '/my-dictionary/review'},
+            {'language': 'Англійська', 'code': 'en', 'count': 1, 'words': '1 слово', 'url': '/english/my-dictionary/review'},
         ], answer['items'])
         self.assertAlmostEqual(7200, answer['ask_in'], delta=60)
         self.assertEqual('2 words', self.ask(self.URL + '?lang=en')['items'][0]['words'])
