@@ -601,12 +601,11 @@ def _panel_config(site, mode=None):
 
 @langsites.route(_PREFIX + '/reading')
 def library(slug):
-    from flaskblog.reader import progress
+    from flaskblog.reader import library as books
 
     site = _section(slug)
-    shown = reading.shown_works(site.code)
     return render_template('langsite_library.html', title=_('Читання'), page_key='reading',
-                           works=shown, progress=progress.of_works(site.code, shown), **_common(site))
+                           library=books.page(site), **_common(site))
 
 
 @langsites.route(_PREFIX + '/reading/<work_slug>')

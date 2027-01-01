@@ -149,6 +149,13 @@ html.no-flex-gap .translate-pages > :not(:last-child) { margin-right: .75rem; }
 html.no-flex-gap .reading-card > :not(:last-child) { margin-bottom: .35rem; }
 
 /* main.css */
+html.no-flex-gap .reading-card-meta > :not(:last-child) { margin-right: .9rem; }
+html.no-flex-gap .reading-card-meta > * { margin-bottom: .15rem; }
+
+/* main.css */
+html.no-flex-gap .library-search > :not(:last-child) { margin-right: .5rem; }
+
+/* main.css */
 html.no-flex-gap .reading-progress > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */

@@ -1,0 +1,109 @@
+{#- The books of a language: in steps, as a list or found (flaskblog/reader/library.py). -#}
+{% from "partials/reading_progress.html" import progress_bar with context %}
+{% macro book_card(card) -%}
+{% set work = card.work %}
+<a class="content-section reading-card" href="{{ card.url }}">
+  <span class="reading-card-author">{{ work.author }}</span>
+  <span class="reading-card-title" lang="{{ card.lang }}">{{ work.title }}</span>{% if not work_published(work) %} <span class="beta-badge">{{ _('для відвідувачів з {date}', date=work.available_from) }}</span>{% endif %}
+  <span class="reading-card-meta">
+    {% if work.level %}<span>{{ _('Рівень {level}', level=work.level) }}</span>{% endif %}
+    <span>{% if work.kind == 'novel' %}{{ _('Розділів: {count}', count=work.parts|length) }}{% else %}{{ _('Сцен: {count}', count=work.parts|length) }}{% endif %}</span>
+    <span title="{{ _('Слів: {count}', count='{:,}'.format(work.words).replace(',', ' ')) }}">{% if card.hours %}{{ _('≈ {hours} год читання', hours=card.hours) }}{% else %}{{ _('≈ {minutes} хв читання', minutes=card.minutes) }}{% endif %}</span>
+  </span>
+  {% if card.state %}{{ progress_bar(card.state.percent, card.state.done) }}{% endif %}
+</a>
+{%- endmacro %}
+{% macro choice(name, chosen, url) -%}
+<a class="btn {% if chosen %}btn-info text-white{% else %}btn-outline-secondary{% endif %}" href="{{ url }}"{% if chosen %} aria-current="true"{% endif %}>{{ name }}</a>
+{%- endmacro %}
+
+{% if library.count or library.query %}
+<form class="library-search" action="{{ library.url() }}" method="get" role="search">
+  <input class="form-control" type="search" name="q" value="{{ library.query }}" maxlength="80" required
+         placeholder="{{ _('Назва або автор') }}" aria-label="{{ _('Пошук книжки') }}">
+  <button class="btn btn-info" type="submit">{{ _('Знайти') }}</button>
+</form>
+{% endif %}
+
+{% if library.view == 'search' %}
+  <p class="mt-3"><a href="{{ library.url() }}">← {{ _('Усі книжки') }}</a></p>
+  {% if library.cards %}
+  <div class="reading-shelf">{% for card in library.cards %}{{ book_card(card) }}{% endfor %}</div>
+  {% else %}
+  <p>{{ _('За запитом «{query}» тут нічого немає.', query=library.query) }}{% if library.elsewhere %} {{ _('Є іншими мовами:') }}{% endif %}</p>
+  {% if library.elsewhere %}
+  <div class="reading-shelf">
+    {% for site, card in library.elsewhere %}<div><p class="small text-muted mb-1" lang="{{ site.code }}">{{ site.native }}</p>{{ book_card(card) }}</div>{% endfor %}
+  </div>
+  {% endif %}
+  {% endif %}
+
+{% elif library.count %}
+  <div class="lesson-choice">
+    <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Як показати книжки') }}">
+      {{ choice(_('Порядок читання'), library.view == 'steps', library.url()) }}
+      {{ choice(_('Усі книжки'), library.view == 'all', library.url(view='all')) }}
+    </div>
+  </div>
+
+  {% if library.view == 'all' %}
+  <div class="lesson-choice">
+    {% if library.levels | length > 1 %}
+    <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Рівень') }}">
+      <span class="small text-muted">{{ _('Рівень') }}:</span>
+      {{ choice(_('Усі'), not library.level, library.url(view='all', sort=library.sort)) }}
+      {% for level in library.levels %}{{ choice(level, library.level == level, library.url(view='all', level=level, sort=library.sort)) }} {% endfor %}
+    </div>
+    {% endif %}
+    <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Сортувати:') }}">
+      <span class="small text-muted">{{ _('Сортувати:') }}</span>
+      {% for sort, name in (('level', _('за рівнем')), ('length', _('за довжиною')), ('title', _('за назвою'))) %}{{ choice(name, library.sort == sort, library.url(view='all', level=library.level, sort=sort)) }} {% endfor %}
+    </div>
+  </div>
+  <div class="reading-shelf">{% for card in library.cards %}{{ book_card(card) }}{% endfor %}</div>
+
+  {% else %}
+  <p class="text-muted">{{ _('Не знаєте, з чого почати? Ідіть крок за кроком, від найпростішого. Це лише порада: відкривайте будь-яку книжку, яка вам цікава.') }}</p>
+  {% if library.levels | length > 1 %}
+  <div class="lesson-choice">
+    <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Мій рівень') }}">
+      <span class="small text-muted">{{ _('Мій рівень') }}:</span>
+      {{ choice(_('Не знаю'), not library.level, library.url()) }}
+      {% for level in library.levels %}{{ choice(level, library.level == level, library.url(level=level)) }} {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <section class="library-next">
+    {% if library.next %}
+    {% set card, why = library.next %}
+    <h2 class="h5">{% if why == 'go_on' %}{{ _('Продовжуйте читати') }}{% elif why == 'next' %}{{ _('Далі радимо') }}{% else %}{{ _('Почніть із цієї книжки') }}{% endif %}</h2>
+    {{ book_card(card) }}
+    {% else %}
+    <p class="alert alert-success mb-0">{{ _('Ви прочитали всі книжки цією мовою. Вітаємо!') }}</p>
+    {% endif %}
+  </section>
+
+  <details class="library-tips">
+    <summary>{{ _('Як читати, щоб мова запам’ятовувалася') }}</summary>
+    <ul>
+      <li>{{ _('Читайте потроху, але часто: десять хвилин щодня корисніші за дві години раз на тиждень.') }} <a href="{{ url_for('reminders.page') }}">{{ _('Поставити нагадування') }}</a></li>
+      <li>{{ _('Спершу дочитайте речення до кінця й лише тоді натискайте незнайомі слова. Якщо зміст зрозумілий, читайте далі.') }}</li>
+      <li>{{ _('Слова, які трапляються знову й знову, додавайте до свого словника: сайт нагадає їх повторити.') }}</li>
+      <li>{{ _('Якщо незнайоме майже кожне друге слово, книжка поки що заскладна: поверніться на крок назад.') }}</li>
+    </ul>
+  </details>
+
+  <ol class="library-steps">
+    {% for step in library.steps %}
+    <li class="library-step{% if step.done %} is-done{% endif %}{% if step.easier %} is-easier{% endif %}">
+      <h2 class="h5 mb-1">{{ step.name }}{% if step.done %} <span class="reading-mark is-done">{{ _('Прочитано') }}</span>{% endif %}</h2>
+      <p class="small text-muted">{{ step.why }}{% if step.easier and not step.done %} <strong>{{ _('Для вас це легко, крок можна пропустити.') }}</strong>{% endif %}</p>
+      <div class="reading-shelf">{% for card in step.cards %}{{ book_card(card) }}{% endfor %}</div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+{% else %}
+  <p class="text-muted">{{ _('Матеріали для цієї частини ще готуються.') }}</p>
+{% endif %}

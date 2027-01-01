@@ -3095,8 +3095,91 @@ button.course-chip:hover {
 }
 
 .reading-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .9rem;
   font-size: .85rem;
   color: var(--muted-text);
+}
+
+/* The library (partials/library.html). */
+.reading-shelf .reading-card,
+.library-next .reading-card {
+  margin-bottom: 0;
+}
+
+.reading-shelf + .suggest-box {
+  margin-top: 1.5rem;
+}
+
+.library-search {
+  display: flex;
+  gap: .5rem;
+  max-width: 32rem;
+  margin-top: 1rem;
+}
+
+.library-next {
+  max-width: 32rem;
+  margin-bottom: 1rem;
+}
+
+.library-tips {
+  margin-bottom: 1.5rem;
+}
+
+.library-tips summary {
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.library-tips ul {
+  margin: .5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.library-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.library-step {
+  position: relative;
+  padding: 0 0 1.75rem 3rem;
+  border-left: 2px solid var(--border-soft);
+  margin-left: 1rem;
+  counter-increment: step;
+}
+
+.library-step:last-child {
+  border-left-color: transparent;
+}
+
+.library-step::before {
+  content: counter(step);
+  position: absolute;
+  top: -.25rem;
+  left: calc(-1rem - 1px);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  font-weight: 600;
+  line-height: 2rem;
+  text-align: center;
+}
+
+.library-step.is-easier::before {
+  background: var(--muted-text);
+}
+
+@media (max-width: 575.98px) {
+  .library-step {
+    padding-left: 1.6rem;
+  }
 }
 
 /* How much of a book is read (partials/reading_progress.html). */
