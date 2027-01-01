@@ -813,12 +813,14 @@ here: the text is the author's).
   owner's choice); other works waiting for their day are not recorded,
   since the recordings go to a public release.
 - **The library** (`flaskblog/reader/library.py`, `partials/library.html`, the
-  same for every language) opens as an order to read in: steps from the first
-  stories to the classics, what to read now, and advice on how. The step of a
-  book follows from its `level` and length, so a new book needs nothing more.
-  It is only advice: `?level=B1` says where to begin, `?view=all` is the plain
-  list by level, length or title, and `?q=` finds a book by its title or author
+  same for every language) opens as the list of all books, by level, length or
+  title; `?q=` finds a book by its title or author
   in any language of the site (and says when it is there only in another one).
+  The button "Порядок читання" (`?view=order`) opens an order to read in, for
+  those who want one: steps from the first stories to the classics, what to
+  read now, and advice on how; `level=B1` there says where to begin. The step
+  of a book follows from its `level` and length, so a new book needs nothing
+  more.
   Reading times are counted at 100 words a minute.
 - **Progress.** The site remembers how far each logged-in reader has got in
   every chapter and scene (`flaskblog/reader/progress.py`,
