@@ -238,6 +238,7 @@ class ReminderTests(AppTestCase):
         self.assertIn('Час повторити слова', page)
         # A bell in the header, hidden until words wait; nothing over the page.
         self.assertRegex(page.split('</header>')[0], r'id="word-bell"[^>]* hidden>')
+        self.assertLess(page.index('id="themeToggle"'), page.index('id="word-bell"'))  # the bell nearer the edge
         # Not over the cards themselves, nor with the cards off, nor for a visitor.
         self.assertNotIn(asks, self.client.get('/my-dictionary/review').get_data(as_text=True))
         self.assertNotIn(asks, self.client.get('/english/my-dictionary/review').get_data(as_text=True))
