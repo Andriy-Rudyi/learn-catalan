@@ -1831,4 +1831,9 @@ MESSAGES = {
     'Або додайте нагадування у свій календар: тоді нагадуватиме він, навіть без інтернету. Якщо зміните розклад тут, змініть його й у календарі.': 'O añade el recordatorio a tu calendario: entonces te avisará él, incluso sin internet. Si cambias el horario aquí, cámbialo también en el calendario.',
     'Календар телефона чи комп’ютера': 'Calendario del teléfono o del ordenador',
     'Google Календар': 'Google Calendar',
+    'Почати розділ заново': 'Empezar el capítulo de nuevo',
+    'Стерти прогрес цього розділу? Решта книги залишиться, як була.': '¿Borrar el progreso de este capítulo? El resto del libro queda como estaba.',
+    'Запам’ятати це місце': 'Recordar este punto',
+    'Місце збережено. Прочитано {percent}%.': 'Punto guardado. Leído: {percent}%.',
+    'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': '¿Se contó un punto equivocado? Pulsa la palabra donde lo dejaste y luego «Recordar este punto».',
 }

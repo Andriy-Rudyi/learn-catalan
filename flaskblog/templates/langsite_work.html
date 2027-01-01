@@ -30,6 +30,7 @@
     {% endif %}
     <a class="btn btn-outline-info mt-3" href="{{ notes_url }}">📝 {{ _('Мої нотатки до книги') }}</a>
     <a class="btn btn-outline-info mt-3" href="{{ remind_url }}">⏰ {{ _('Нагадувати читати') }}</a>
+    {{ reset_form(progress, reset_url, csrf) }}
   </div>
 
   <div class="reading-columns">
@@ -60,7 +61,6 @@
           </ol>
         {% endfor %}
       {% endif %}
-      {{ reset_form(progress, reset_url, csrf) }}
     </section>
   </div>
   {% with suggest_kind = 'book', suggest_prompt = _('Знаєте ще щось варте читання?') %}{% include "partials/suggest_box.html" %}{% endwith %}

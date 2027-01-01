@@ -26,13 +26,13 @@
 {% endif %}
 {%- endmacro %}
 
-{#- Under the contents: forget it all. -#}
+{#- Beside the other buttons of a book: forget it all. -#}
 {% macro reset_form(state, url, token) -%}
 {% if state %}
 <form class="reading-reset" method="POST" action="{{ url }}"
       onsubmit='return confirm({{ _('Скинути прогрес цієї книги? Позначки розділів зникнуть.') | tojson }});'>
   <input type="hidden" name="csrf_token" value="{{ token }}">
-  <button class="btn btn-link btn-sm p-0" type="submit">{{ _('Скинути прогрес') }}</button>
+  <button class="btn btn-outline-secondary mt-3" type="submit">{{ _('Скинути прогрес') }}</button>
 </form>
 {% endif %}
 {%- endmacro %}

@@ -1860,4 +1860,9 @@ MESSAGES = {
     'Або додайте нагадування у свій календар: тоді нагадуватиме він, навіть без інтернету. Якщо зміните розклад тут, змініть його й у календарі.': 'Oder fügen Sie die Erinnerung Ihrem Kalender hinzu: Dann erinnert er Sie, auch ohne Internet. Wenn Sie den Zeitplan hier ändern, ändern Sie ihn auch im Kalender.',
     'Календар телефона чи комп’ютера': 'Kalender des Telefons oder Computers',
     'Google Календар': 'Google Kalender',
+    'Почати розділ заново': 'Kapitel neu beginnen',
+    'Стерти прогрес цього розділу? Решта книги залишиться, як була.': 'Fortschritt dieses Kapitels löschen? Der Rest des Buches bleibt, wie er war.',
+    'Запам’ятати це місце': 'Diese Stelle merken',
+    'Місце збережено. Прочитано {percent}%.': 'Stelle gespeichert. {percent} % gelesen.',
+    'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'Falsche Stelle gezählt? Tippen Sie auf das Wort, bei dem Sie aufgehört haben, und dann auf „Diese Stelle merken“.',
 }

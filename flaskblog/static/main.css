@@ -3143,7 +3143,29 @@ button.course-chip:hover {
 }
 
 .reading-reset {
-  margin-top: .75rem;
+  display: inline-block;
+}
+
+.reading-place-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.reading-resume .reading-again {
+  margin-left: .5rem;
+  font-size: inherit;
+  vertical-align: baseline;
+}
+
+.reading-place-hint {
+  flex-basis: 100%;
+}
+
+.reading-stop {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border-soft);
 }
 
 .reading-resume {

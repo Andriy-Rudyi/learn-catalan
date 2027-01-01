@@ -168,7 +168,8 @@ def setup(book, number):
 @login_required
 def save(slug, work_slug):
     """``word``: how many words of the ``part`` have been read, never fewer
-    than before; ``finished`` 1 or 0: marked by hand."""
+    than before; ``finished`` 1 or 0: marked by hand; ``place``: the word to go
+    on after, set by hand, back too (0: the part is not begun)."""
     book = books.find(slug, work_slug)
     if not books.token_ok():
         return books.expired()
@@ -177,10 +178,16 @@ def save(slug, work_slug):
         abort(404)
     words, word = len(books.words_of(book, number)), request.form.get('word', type=int)
     finished = request.form.get('finished')
-    if finished not in (None, '0', '1') or (finished is None and not (word and 1 <= word <= words)):
+    if 'place' in request.form:
+        place = request.form.get('place', type=int)
+        if place is None or not 0 <= place <= words:
+            abort(400)
+    elif finished not in (None, '0', '1') or (finished is None and not (word and 1 <= word <= words)):
         abort(400)
+    else:
+        place = None
     for _attempt in range(2):
-        _write(book, number, words, word, finished)
+        _write(book, number, words, word, finished, place)
         try:
             db.session.commit()
             break
@@ -190,8 +197,12 @@ def save(slug, work_slug):
     return jsonify(ok=True, percent=now['percent'], finished=now['finished'], book=now['book'])
 
 
-def _write(book, number, words, word, finished):
+def _write(book, number, words, word, finished, place):
     row = _rows(lang=book.lang, work=book.slug, part=number).first()
+    if place == 0:
+        if row:
+            db.session.delete(row)
+        return
     if row is None:
         if finished == '0':
             return
@@ -199,7 +210,9 @@ def _write(book, number, words, word, finished):
                               finished=False)
         db.session.add(row)
     row.words = words
-    if finished == '1':
+    if place:
+        row.word, row.finished = place, place >= words
+    elif finished == '1':
         row.finished = True
     elif finished == '0':
         # Back to the place reached by reading, if it was not the end itself.

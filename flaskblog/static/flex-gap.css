@@ -152,6 +152,10 @@ html.no-flex-gap .reading-card > :not(:last-child) { margin-bottom: .35rem; }
 html.no-flex-gap .reading-progress > :not(:last-child) { margin-right: .6rem; }
 
 /* main.css */
+html.no-flex-gap .reading-place-buttons > :not(:last-child) { margin-right: .5rem; }
+html.no-flex-gap .reading-place-buttons > * { margin-bottom: .5rem; }
+
+/* main.css */
 html.no-flex-gap .reading-place > :not(:last-child) { margin-right: 1rem; }
 html.no-flex-gap .reading-place > * { margin-bottom: .5rem; }
 

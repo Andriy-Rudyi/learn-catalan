@@ -1831,4 +1831,9 @@ MESSAGES = {
     'Або додайте нагадування у свій календар: тоді нагадуватиме він, навіть без інтернету. Якщо зміните розклад тут, змініть його й у календарі.': 'O afegeix el recordatori al teu calendari: llavors t’avisarà ell, fins i tot sense internet. Si canvies l’horari aquí, canvia’l també al calendari.',
     'Календар телефона чи комп’ютера': 'Calendari del telèfon o de l’ordinador',
     'Google Календар': 'Google Calendar',
+    'Почати розділ заново': 'Torna a començar el capítol',
+    'Стерти прогрес цього розділу? Решта книги залишиться, як була.': 'Vols esborrar el progrés d’aquest capítol? La resta del llibre queda com estava.',
+    'Запам’ятати це місце': 'Recorda aquest lloc',
+    'Місце збережено. Прочитано {percent}%.': 'Lloc desat. Llegit: {percent}%.',
+    'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'S’ha comptat un lloc equivocat? Prem la paraula on ho vas deixar i després «Recorda aquest lloc».',
 }

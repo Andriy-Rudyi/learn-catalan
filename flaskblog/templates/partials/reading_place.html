@@ -4,8 +4,12 @@
 <div class="reading-place" id="reading-place">
   {% if place %}
   <p class="mb-0"><span id="reading-place-part"></span> <span class="text-muted">{{ _('Уся книга') }}: <span id="reading-place-book"></span></span></p>
-  <button class="btn btn-sm btn-outline-info" type="button" id="reading-place-mark" hidden></button>
+  <span class="reading-place-buttons">
+    <button class="btn btn-sm btn-outline-info" type="button" id="reading-place-mark" hidden></button>
+    <button class="btn btn-sm btn-outline-secondary reading-again" type="button" id="reading-again" hidden>{{ _('Почати розділ заново') }}</button>
+  </span>
   <p class="small text-danger mb-0" id="reading-place-error" role="alert" hidden></p>
+  <p class="small text-muted mb-0 reading-place-hint">{{ _('Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».') }}</p>
   {% else %}
   <p class="small text-muted mb-0"><a href="{{ url_for('users.login', next=request.path) }}">{{ _('Увійдіть') }}</a>, {{ _('щоб сайт пам’ятав, де ви зупинилися, і показував, скільки прочитано.') }}</p>
   {% endif %}
