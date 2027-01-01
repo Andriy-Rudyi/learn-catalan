@@ -244,6 +244,14 @@ function start(root, pageTitle) {
   }
 
   button.addEventListener('click', function () { open(true); });
+  // On a small screen (main.css) it is out of the way while the page is read on.
+  var last = window.pageYOffset;
+  window.addEventListener('scroll', function () {
+    var now = Math.max(0, window.pageYOffset);
+    if (Math.abs(now - last) < 12 && now > 0) { return; }
+    button.classList.toggle('is-away', now > last && now > 80);
+    last = now;
+  }, { passive: true });
   document.getElementById('assistant-close').addEventListener('click', close);
   panel.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') { close(); }

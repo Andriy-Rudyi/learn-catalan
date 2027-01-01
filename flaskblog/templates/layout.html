@@ -232,6 +232,20 @@
           {% set learnt = (learning | selectattr('active') | first) %}
           <div class="lang-picks lang-picks-header">
 {{ lang_pickers(learning, learnt) }}          </div>
+          {#- Words of "My dictionary" wait to be repeated: shown by static/popups.js
+              when there are any. #}
+          {% if current_user.is_authenticated and feature('word_review')
+              and endpoint not in ('vocabulary.review_page', 'langsites.review') %}
+          <div class="dropdown lc-bell" id="word-bell" data-reminder="{{ url_for('vocabulary.review_reminder') }}" hidden>
+            <button class="btn theme-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                    aria-label="{{ _('Час повторити слова') }}" title="{{ _('Час повторити слова') }}">
+              {{ icon('bell', cls='lc-icon') }}<span class="lc-bell-count" id="word-bell-count"></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" id="word-bell-list">
+              <h6 class="dropdown-header">{{ _('Час повторити слова') }}</h6>
+            </div>
+          </div>
+          {% endif %}
           <button class="btn theme-toggle" type="button" id="themeToggle"
                   aria-label="{{ _('Перемкнути тему') }}" title="{{ _('Перемкнути світлу / темну тему') }}">
             <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -391,12 +405,8 @@
     </div>
     {%- endif %}
 
-    {#- Messages and reminders: small cards in the bottom right corner
-        (static/popups.js closes them, and fetches the reminder to repeat words). #}
-    {%- set reminds = current_user.is_authenticated and feature('word_review')
-        and request.endpoint not in ('vocabulary.review_page', 'langsites.review') %}
-    <div class="popups" id="popups"
-         {%- if reminds %} data-reminder="{{ url_for('vocabulary.review_reminder') }}" data-user="{{ current_user.id }}"{% endif %}>
+    {#- Messages: small cards in the bottom right corner (static/popups.js closes them). #}
+    <div class="popups" id="popups">
       {%- for category, message in get_flashed_messages(with_categories=true) %}
       <div class="popup popup-{{ category }}" role="{{ 'alert' if category in ('danger', 'error', 'warning') else 'status' }}">
         <div class="popup-body">{{ message }}</div>
@@ -404,16 +414,6 @@
       </div>
       {%- endfor %}
     </div>
-    {%- if reminds %}
-    <template id="popup-reminder">
-      <div class="popup popup-reminder" role="status">
-        <div class="popup-body">
-          <div class="popup-title">{{ _('Час повторити слова') }}</div>
-        </div>
-        <button type="button" class="btn-close" data-popup-close aria-label="{{ _('Закрити') }}"></button>
-      </div>
-    </template>
-    {%- endif %}
 
       <script src="{{ url_for('static', filename='vendor/bootstrap-5.3.3/bootstrap.bundle.min.js') }}"></script>
       <script>

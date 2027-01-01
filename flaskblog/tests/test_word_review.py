@@ -214,8 +214,8 @@ class ReminderTests(AppTestCase):
         self.add('de', due_at=self.now - hour, user=self.create_user('other'))
         answer = self.ask()
         self.assertEqual([
-            {'language': 'Каталанська', 'words': '2 слова', 'url': '/my-dictionary/review'},
-            {'language': 'Англійська', 'words': '1 слово', 'url': '/english/my-dictionary/review'},
+            {'language': 'Каталанська', 'count': 2, 'words': '2 слова', 'url': '/my-dictionary/review'},
+            {'language': 'Англійська', 'count': 1, 'words': '1 слово', 'url': '/english/my-dictionary/review'},
         ], answer['items'])
         self.assertAlmostEqual(7200, answer['ask_in'], delta=60)
         self.assertEqual('2 words', self.ask(self.URL + '?lang=en')['items'][0]['words'])
@@ -234,7 +234,10 @@ class ReminderTests(AppTestCase):
     def test_where_the_page_asks(self):
         asks = 'data-reminder="{}"'.format(self.URL)
         self.assertIn(asks, self.client.get('/catalan/').get_data(as_text=True))
-        self.assertIn('Час повторити слова', self.client.get('/my-dictionary').get_data(as_text=True))
+        page = self.client.get('/my-dictionary').get_data(as_text=True)
+        self.assertIn('Час повторити слова', page)
+        # A bell in the header, hidden until words wait; nothing over the page.
+        self.assertRegex(page.split('</header>')[0], r'id="word-bell"[^>]* hidden>')
         # Not over the cards themselves, nor with the cards off, nor for a visitor.
         self.assertNotIn(asks, self.client.get('/my-dictionary/review').get_data(as_text=True))
         self.assertNotIn(asks, self.client.get('/english/my-dictionary/review').get_data(as_text=True))

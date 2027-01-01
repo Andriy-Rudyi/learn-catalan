@@ -4644,7 +4644,26 @@ a.translator-gloss:hover {
   color: var(--accent-text);
 }
 
-/* Messages and reminders: cards in the bottom right corner (popups.js), under
+/* The bell in the header: words wait to be repeated (popups.js). */
+.lc-bell[hidden] { display: none; }
+.lc-bell .theme-toggle { position: relative; }
+
+.lc-bell-count {
+  position: absolute;
+  top: -.1rem;
+  right: -.1rem;
+  min-width: 1.05rem;
+  padding: 0 .25rem;
+  border-radius: 999px;
+  background: #d64545;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.05rem;
+  text-align: center;
+}
+
+/* Messages: cards in the bottom right corner (popups.js), under
    the reader's word panel (1040) and the dialogs. */
 .popups {
   position: fixed;
@@ -4685,13 +4704,6 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
   flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.popup-title { font-weight: 600; }
-
-.popup-link {
-  display: block;
-  padding: .3rem 0;
 }
 
 .popup .btn-close {
@@ -5049,7 +5061,7 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
     clip-path: inset(50%);
   }
 
-  .assistant-open { padding: .75rem; }
+  .assistant-open { padding: .65rem; }
 
   .assistant-panel {
     right: 0;
@@ -5060,6 +5072,22 @@ html[data-bs-theme="dark"] .popup { background: var(--menu-hover); }
     height: 80dvh;
     border-radius: 16px 16px 0 0;
   }
+}
+
+/* On a phone or a tablet the button would lie over the text: it leaves while
+   the page is scrolled down and is back on the way up (assistant.js). */
+@media (max-width: 991.98px) {
+  .assistant-open { transition: transform .25s ease, opacity .25s ease; }
+
+  .assistant-open.is-away:not(:focus-visible) {
+    opacity: 0;
+    transform: translateY(5rem);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-open { transition: none; }
 }
 
 @media print {

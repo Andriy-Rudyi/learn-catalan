@@ -461,7 +461,7 @@ def _review_page(lang):
 
 @vocabulary.route('/my-dictionary/reminder')
 def review_reminder():
-    """What the reminder in the corner of the page says (static/popups.js):
+    """What the bell in the header says (static/popups.js):
     the languages with words to repeat, and in how many seconds to ask again.
     Empty for a visitor whose session is over: no redirect, the page asks by itself."""
     from flaskblog import sites
@@ -474,6 +474,7 @@ def review_reminder():
             if count and (sites.shown(site) or is_admin()):
                 items.append({
                     'language': str(site.name),
+                    'count': count,
                     'words': plural(count, ('слово', 'слова', 'слів'), ('word', 'words')),
                     'url': _review_page(None if site.code == 'ca' else site.code),
                 })

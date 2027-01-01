@@ -274,16 +274,16 @@ after 20 answers in a row the page offers a break ("Ще слова" goes on). E
 `last_reviewed`; marking a word "learning" again starts it over. The keys:
 Space shows the translation, 1, 2, 3 answer.
 
-Messages and reminders are small cards in the bottom right corner of the page
+Messages are small cards in the bottom right corner of the page
 (`#popups` in `layout.html`, `static/popups.js`; along the bottom on a phone).
 What `flash()` says is there: a "success" goes by itself after a few seconds
 (later when it is long, and never under the pointer), the rest wait to be
-closed. With `word_review` on, a signed-in person is also reminded that words
-wait to be repeated, with a link to the cards of each language: the page asks
+closed. With `word_review` on, a signed-in person is also told that words wait
+to be repeated: a bell with their number in the header, which lies over nothing
+and opens the links to the cards of each language. The page asks
 `/my-dictionary/reminder` when it opens and again when the next word comes
-back, if it is still open (10 minutes later at the earliest). The reminder
-stays from page to page until it is closed or followed; then it is quiet for
-4 hours in that browser. A new word counts from the day after it was saved.
+back, if it is still open (10 minutes later at the earliest). Without such
+words there is no bell. A new word counts from the day after it was saved.
 
 The dictionary is filled by the site editor, in the admin panel, through
 `/dictionary/new`, by uploading a CSV at `/dictionary/import`, or from the
