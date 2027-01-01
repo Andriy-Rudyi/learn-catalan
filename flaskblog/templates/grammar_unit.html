@@ -12,7 +12,7 @@
     {% if unit.level %}<span class="badge bg-body-secondary text-body-secondary">{{ unit.level }}</span>{% endif %}
     {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.grammar_unit', slug=unit.slug)) }}</span>{{ pdf_script() }}{% endif %}
   </div>
-  <p class="text-muted small">{{ unit.l_section }}{% if unit.l_summary %} · {{ unit.l_summary }}{% endif %}</p>
+  {% with subtitle = (_('Граматика'), 'Català', 'ca', unit.section), summary = unit.l_summary %}{% include "partials/lesson_subtitle.html" %}{% endwith %}
 
   <div class="content-section explanation">
     {{ unit.l_explanation | safe }}

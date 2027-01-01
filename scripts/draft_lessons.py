@@ -14,7 +14,8 @@ Spanish with the examples and the words of the language left as they are,
 and comes as {"level": ..., "ca": {...}, "es": {...}}, the form of content.json.
 
 Nothing goes on the site from here: the drafts are read and corrected first,
-then moved into flaskblog/langsites/data/<code>/content.json by hand. Run by
+then moved into flaskblog/langsites/data/<code>/content.json by hand, each with
+its topic ("section") beside the level. Run by
 .github/workflows/lesson-drafts.yml (manually), or locally:
 
     GEMINI_API_KEY=... python scripts/draft_lessons.py --codes es fr --limit 4 --out drafts

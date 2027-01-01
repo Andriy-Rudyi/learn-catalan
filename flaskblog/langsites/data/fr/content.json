@@ -153,6 +153,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Els pronoms subjecte: je, tu, il, elle",
     "summary": "Aprendràs per què en francès el pronom no es pot ometre.",
@@ -942,6 +943,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "On: nosaltres, la gent",
     "summary": "Aprendràs a usar on, el pronom més freqüent de la llengua parlada.",
@@ -1704,6 +1706,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb être en present",
     "summary": "Aprendràs a dir qui ets, com estàs i on ets amb un sol verb.",
@@ -2557,6 +2560,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Je suis de Lyon: l'origen amb de",
     "summary": "Aprendràs a dir de quina ciutat ets i a preguntar-ho.",
@@ -3406,6 +3410,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Je suis espagnol, elle est française: les nacionalitats",
     "summary": "Aprendràs a dir la teva nacionalitat i la dels altres.",
@@ -4331,6 +4336,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Étudiant, étudiante: el femení dels noms de persona",
     "summary": "Aprendràs a formar el femení d'oficis i parentius.",
@@ -5190,6 +5196,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Le père, la mère: la família",
     "summary": "Aprendràs els noms dels parents.",
@@ -6258,6 +6265,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Le ou la? El gènere de les coses",
     "summary": "Aprendràs les terminacions que ajuden a endevinar el gènere d'un nom.",
@@ -7155,6 +7163,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "L'article indefinit: un, une, des",
     "summary": "Aprendràs a parlar d'una cosa qualsevol o que s'esmenta per primer cop.",
@@ -7980,6 +7989,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "L'article definit: le, la, l', les",
     "summary": "Aprendràs a parlar d'una cosa concreta o d'una categoria sencera.",
@@ -8851,6 +8861,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Un o le? Comparació dels articles",
     "summary": "Aprendràs a triar entre l'article indefinit i el definit.",
@@ -9440,6 +9451,7 @@
     }
    ],
    "level": "A1",
+   "section": "Орфографія",
    "ca": {
     "title": "L'apòstrof: j'aime, l'ami, qu'il",
     "summary": "Aprendràs quines paraules curtes perden la vocal davant d'una altra vocal.",
@@ -10429,6 +10441,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "El plural dels noms",
     "summary": "Aprendràs a formar el plural i les excepcions més corrents.",
@@ -11289,6 +11302,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "El femení dels adjectius",
     "summary": "Aprendràs a fer concordar l'adjectiu amb un nom femení.",
@@ -12183,6 +12197,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Beau, belle; blanc, blanche: femenins irregulars",
     "summary": "Aprendràs els adjectius que canvien més en femení.",
@@ -13107,6 +13122,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "El plural dels adjectius",
     "summary": "Aprendràs a posar l'adjectiu en plural.",
@@ -13998,6 +14014,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "El lloc de l'adjectiu",
     "summary": "Aprendràs quins adjectius van davant del nom i quins darrere.",
@@ -14932,6 +14949,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Il est médecin: la professió sense article",
     "summary": "Aprendràs a dir la professió amb être i amb c'est.",
@@ -15600,6 +15618,7 @@
     }
    ],
    "level": "A1",
+   "section": "Будова речення",
    "ca": {
     "title": "Qui est-ce? C'est Paul: presentar algú",
     "summary": "Aprendràs a preguntar qui és algú i a presentar-lo.",
@@ -16238,6 +16257,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Qu'est-ce que c'est? Preguntar per una cosa",
     "summary": "Aprendràs a preguntar què és un objecte.",
@@ -16895,6 +16915,7 @@
     }
    ],
    "level": "A1",
+   "section": "Будова речення",
    "ca": {
     "title": "C'est beau, c'est bon, c'est bien",
     "summary": "Aprendràs a fer un comentari general sobre el que veus, tastes o sents.",
@@ -17611,6 +17632,7 @@
     }
    ],
    "level": "A1",
+   "section": "Будова речення",
    "ca": {
     "title": "C'est o il est?",
     "summary": "Aprendràs a triar entre identificar i descriure.",
@@ -18392,6 +18414,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Moi, toi, lui: els pronoms tònics",
     "summary": "Aprendràs les formes que es fan servir soles o després d'una preposició.",
@@ -19152,6 +19175,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "La negació ne … pas",
     "summary": "Aprendràs a dir que no amb dues paraules al voltant del verb.",
@@ -20051,6 +20075,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb avoir en present",
     "summary": "Aprendràs a dir què tens.",
@@ -20771,6 +20796,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "J'ai vingt ans: l'edat",
     "summary": "Aprendràs a preguntar i dir l'edat.",
@@ -21403,6 +21429,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Il a les yeux verts: descriure una persona",
     "summary": "Aprendràs a descriure els ulls i els cabells.",
@@ -22137,6 +22164,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Avoir faim, avoir froid: expressions amb avoir",
     "summary": "Aprendràs a dir que tens gana, fred, son o por.",
@@ -22782,6 +22810,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "J'ai mal à la tête: el cos i el dolor",
     "summary": "Aprendràs a dir què et fa mal.",
@@ -23623,6 +23652,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Verbs del primer grup en -er",
     "summary": "Aprendràs a conjugar la majoria dels verbs francesos.",
@@ -24493,6 +24523,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "J'habite, nous écoutons: verbs que comencen per vocal",
     "summary": "Aprendràs l'elisió i l'enllaç amb verbs com habiter, aimer, écouter.",
@@ -25271,6 +25302,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Manger, commencer, acheter, appeler: canvis d'ortografia",
     "summary": "Aprendràs els verbs en -er que canvien una lletra per conservar el so.",
@@ -26041,6 +26073,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Aimer, adorer, détester: els gustos",
     "summary": "Aprendràs a dir què t'agrada i què no.",
@@ -26668,6 +26701,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Tu viens? Oui, non, si: preguntar amb l'entonació",
     "summary": "Aprendràs la pregunta més senzilla i les tres respostes possibles.",
@@ -27242,6 +27276,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "La pregunta amb est-ce que",
     "summary": "Aprendràs a fer preguntes amb una fórmula fixa al davant.",
@@ -27983,6 +28018,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Parlez-vous français? La inversió",
     "summary": "Aprendràs la pregunta formal, en què el pronom va darrere del verb.",
@@ -28706,6 +28742,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Qui, que, qu'est-ce que: qui i què",
     "summary": "Aprendràs a preguntar per persones i per coses.",
@@ -29348,6 +29385,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Où, quand, comment, pourquoi, combien",
     "summary": "Aprendràs a preguntar on, quan, com, per què i quant.",
@@ -30055,6 +30093,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Quel, quelle, quels, quelles",
     "summary": "Aprendràs a preguntar «quin» i a triar la forma correcta.",
@@ -30710,6 +30749,7 @@
     }
    ],
    "level": "A1",
+   "section": "Будова речення",
    "ca": {
     "title": "Il y a: hi ha",
     "summary": "Aprendràs a dir què hi ha en un lloc.",
@@ -31323,6 +31363,7 @@
     }
    ],
    "level": "A1",
+   "section": "Будова речення",
    "ca": {
     "title": "Il y a o c'est?",
     "summary": "Aprendràs a distingir entre existir i identificar.",
@@ -31920,6 +31961,7 @@
     }
    ],
    "level": "A1",
+   "section": "Прийменники",
    "ca": {
     "title": "Dans, sur, sous, devant, derrière",
     "summary": "Aprendràs a situar un objecte amb una sola paraula.",
@@ -32650,6 +32692,7 @@
     }
    ],
    "level": "A1",
+   "section": "Прийменники",
    "ca": {
     "title": "Près de, à côté de, en face de",
     "summary": "Aprendràs a situar un lloc respecte d'un altre.",
@@ -33403,6 +33446,7 @@
     }
    ],
    "level": "A1",
+   "section": "Прийменники",
    "ca": {
     "title": "Au, du, aux, des: les contraccions",
     "summary": "Aprendràs quan à i de es fonen amb l'article.",
@@ -34435,6 +34479,7 @@
     }
    ],
    "level": "A1",
+   "section": "Прийменники",
    "ca": {
     "title": "En France, au Portugal, aux Pays-Bas: els països",
     "summary": "Aprendràs la preposició correcta per a cada país.",
@@ -35167,6 +35212,7 @@
     }
    ],
    "level": "A1",
+   "section": "Прийменники",
    "ca": {
     "title": "À la banque, chez le médecin",
     "summary": "Aprendràs a dir que vas a un lloc o a casa d'algú.",
@@ -35798,6 +35844,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb aller en present",
     "summary": "Aprendràs a dir on vas i com estàs.",
@@ -36491,6 +36538,7 @@
     }
    ],
    "level": "A1",
+   "section": "Прийменники",
    "ca": {
     "title": "À pied, en train, à vélo: els transports",
     "summary": "Aprendràs a dir com et desplaces.",
@@ -37126,6 +37174,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb faire en present",
     "summary": "Aprendràs a parlar de les teves activitats amb faire.",
@@ -37832,6 +37881,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Faire du vélo, jouer au tennis, jouer du piano",
     "summary": "Aprendràs a parlar d'esports i d'instruments.",
@@ -38455,6 +38505,7 @@
     }
    ],
    "level": "A1",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Il fait beau, il pleut: el temps",
     "summary": "Aprendràs a parlar del temps que fa.",
@@ -39092,6 +39143,7 @@
     }
    ],
    "level": "A1",
+   "section": "Числа й час",
    "ca": {
     "title": "En été, au printemps: mesos i estacions",
     "summary": "Aprendràs a dir en quin mes i en quina estació passa una cosa.",
@@ -39700,6 +39752,7 @@
     }
    ],
    "level": "A1",
+   "section": "Числа й час",
    "ca": {
     "title": "Lundi, le lundi, le 3 mai: dies i dates",
     "summary": "Aprendràs a dir el dia i la data.",
@@ -40363,6 +40416,7 @@
     }
    ],
    "level": "A1",
+   "section": "Числа й час",
    "ca": {
     "title": "Quelle heure est-il? L'hora",
     "summary": "Aprendràs a preguntar i dir l'hora.",
@@ -41094,6 +41148,7 @@
     }
    ],
    "level": "A1",
+   "section": "Числа й час",
    "ca": {
     "title": "Els nombres del 0 al 100",
     "summary": "Aprendràs a comptar fins a cent, també els famosos 70, 80 i 90.",
@@ -41967,6 +42022,7 @@
     }
    ],
    "level": "A1",
+   "section": "Числа й час",
    "ca": {
     "title": "Cent, mille, un million: els nombres grans",
     "summary": "Aprendràs a dir preus, anys i poblacions.",
@@ -42640,6 +42696,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Mon, ma, mes: els possessius en singular",
     "summary": "Aprendràs a dir de qui és una cosa: meu, teu, seu.",
@@ -43466,6 +43523,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Notre, votre, leur: els possessius en plural",
     "summary": "Aprendràs a dir nostre, vostre i seu (d'ells).",
@@ -44205,6 +44263,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Ce, cet, cette, ces: els demostratius",
     "summary": "Aprendràs a assenyalar una persona o una cosa.",
@@ -44991,6 +45050,7 @@
     }
    ],
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Du pain, de la confiture: l'article partitiu",
     "summary": "Aprendràs a parlar d'una quantitat indeterminada de menjar, beguda o altres coses.",
@@ -45667,6 +45727,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Pas de: negar una quantitat",
     "summary": "Aprendràs què passa amb un, des i du en una frase negativa.",
@@ -46316,6 +46377,7 @@
     }
    ],
    "level": "A1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Un kilo de, beaucoup de: les quantitats",
     "summary": "Aprendràs a demanar i comptar quantitats.",
@@ -47040,6 +47102,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb venir en present",
     "summary": "Aprendràs a dir d'on vens i qui ve amb tu.",
@@ -47886,6 +47949,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb prendre en present",
     "summary": "Aprendràs prendre i els seus compostos apprendre i comprendre.",
@@ -48628,6 +48692,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Finir, choisir: el segon grup en -ir",
     "summary": "Aprendràs a conjugar els verbs regulars en -ir.",
@@ -49344,6 +49409,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Partir, dormir, sortir",
     "summary": "Aprendràs uns verbs en -ir que perden una consonant en singular.",
@@ -50235,6 +50301,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Attendre, entendre, répondre: verbs en -dre",
     "summary": "Aprendràs a conjugar els verbs regulars en -dre.",
@@ -50947,6 +51014,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb vouloir: voler",
     "summary": "Aprendràs a dir què vols i a demanar amb cortesia.",
@@ -51662,6 +51730,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb pouvoir: poder",
     "summary": "Aprendràs a parlar del que és possible i a demanar permís.",
@@ -52356,6 +52425,7 @@
     }
    ],
    "level": "A1",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "El verb devoir: haver de",
     "summary": "Aprendràs a parlar d'obligacions i deutes.",
@@ -53062,6 +53132,7 @@
     }
    ],
    "level": "A1",
+   "section": "Зворотні дієслова",
    "ca": {
     "title": "Se lever, s'appeler: els verbs pronominals",
     "summary": "Aprendràs a explicar la teva rutina.",
@@ -53795,6 +53866,7 @@
     }
    ],
    "level": "A1",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Je vais partir: el futur proper",
     "summary": "Aprendràs a parlar del que faràs aviat.",
@@ -54522,6 +54594,7 @@
     }
    ],
    "level": "A1",
+   "section": "Минулі часи",
    "ca": {
     "title": "Je viens d'arriver: el passat recent",
     "summary": "Aprendràs a dir que una cosa acaba de passar.",
@@ -55160,6 +55233,7 @@
     }
    ],
    "level": "A1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Et, ou, mais, donc, parce que",
     "summary": "Aprendràs a unir dues idees senzilles.",
@@ -55818,6 +55892,7 @@
     }
    ],
    "level": "A1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Moi aussi, moi non plus",
     "summary": "Aprendràs a dir que estàs d'acord o que no.",
@@ -56589,6 +56664,7 @@
     }
    ],
    "level": "A2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Un bel homme, un nouvel ami, un vieil arbre",
     "summary": "Aprendràs la forma especial de tres adjectius davant de vocal.",
@@ -57498,6 +57574,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Neuf o nouveau?",
     "summary": "Aprendràs a triar entre les dues paraules que volen dir «nou».",
@@ -58314,6 +58391,7 @@
     }
    ],
    "level": "A2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Vert foncé, orange, marron: els colors",
     "summary": "Aprendràs quins colors concorden i quins no canvien.",
@@ -59212,6 +59290,7 @@
     }
    ],
    "level": "A2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Un chat, une chatte: els noms d'animals",
     "summary": "Aprendràs com es diuen el mascle i la femella.",
@@ -60181,6 +60260,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "An o année, jour o journée",
     "summary": "Aprendràs a triar entre la unitat i la durada.",
@@ -61133,6 +61213,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Avoir le temps de, avoir l'habitude de",
     "summary": "Aprendràs a dir que tens temps, costum o ocasió de fer una cosa.",
@@ -62188,6 +62269,7 @@
     }
    ],
    "level": "A2",
+   "section": "Числа й час",
    "ca": {
     "title": "Le premier, le deuxième: els ordinals",
     "summary": "Aprendràs a posar les coses en ordre.",
@@ -63069,6 +63151,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Nombre, numéro o chiffre?",
     "summary": "Aprendràs a no confondre tres paraules que en català són «número» o «nombre».",
@@ -63933,6 +64016,7 @@
     }
    ],
    "level": "A2",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Savoir: saber",
     "summary": "Aprendràs a dir que saps una cosa o que la saps fer.",
@@ -65004,6 +65088,7 @@
     }
    ],
    "level": "A2",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Connaître: conèixer",
     "summary": "Aprendràs a parlar de les persones i els llocs que coneixes.",
@@ -65922,6 +66007,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Savoir o connaître?",
     "summary": "Aprendràs a triar entre els dos verbs.",
@@ -66806,6 +66892,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Lire, dire, écrire",
     "summary": "Aprendràs a conjugar tres verbs molt freqüents en -ire.",
@@ -67938,6 +68025,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Voir i croire",
     "summary": "Aprendràs a dir què veus i què creus.",
@@ -69132,6 +69220,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Mettre: posar",
     "summary": "Aprendràs mettre i els verbs que en deriven.",
@@ -70119,6 +70208,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Boire: beure",
     "summary": "Aprendràs a conjugar boire, que té tres arrels.",
@@ -71190,6 +71280,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Recevoir: rebre",
     "summary": "Aprendràs un verb amb tres arrels.",
@@ -72254,6 +72345,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Vivre: viure",
     "summary": "Aprendràs el present i el participi de vivre.",
@@ -73191,6 +73283,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Suivre: seguir",
     "summary": "Aprendràs a conjugar suivre i a dir que fas un curs.",
@@ -74130,6 +74223,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Courir: córrer",
     "summary": "Aprendràs a conjugar courir.",
@@ -75061,6 +75155,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Mourir: morir",
     "summary": "Aprendràs a conjugar mourir.",
@@ -76136,6 +76231,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Conduire: conduir",
     "summary": "Aprendràs els verbs acabats en -uire.",
@@ -77090,6 +77186,7 @@
     }
    ],
    "level": "A2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Ouvrir, offrir: verbs en -ir com parler",
     "summary": "Aprendràs quatre verbs en -ir amb terminacions de -er.",
@@ -78138,6 +78235,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Quitter, partir, laisser",
     "summary": "Aprendràs a dir que marxes, que deixes un lloc o que deixes una cosa.",
@@ -78993,6 +79091,7 @@
     }
    ],
    "level": "A2",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Il faut: cal",
     "summary": "Aprendràs a dir què cal i què fa falta.",
@@ -79816,6 +79915,7 @@
     }
    ],
    "level": "A2",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Être en train de: ara mateix",
     "summary": "Aprendràs a dir que una acció està passant ara.",
@@ -80717,6 +80817,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "El passé composé amb avoir",
     "summary": "Aprendràs a explicar què has fet.",
@@ -81829,6 +81930,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Fait, pris, vu, eu: participis irregulars",
     "summary": "Aprendràs els participis irregulars més freqüents.",
@@ -82901,6 +83003,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "El passé composé amb être",
     "summary": "Aprendràs quins verbs fan el passat amb être i com concorda el participi.",
@@ -83892,6 +83995,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Je me suis levé: el passé composé dels pronominals",
     "summary": "Aprendràs a explicar la teva rutina en passat.",
@@ -84934,6 +85038,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Je n'ai pas compris: la negació en passat",
     "summary": "Aprendràs on van ne i pas amb un temps compost.",
@@ -86031,6 +86136,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "As-tu mangé? Preguntar en passé composé",
     "summary": "Aprendràs a fer preguntes sobre el passat.",
@@ -86884,6 +86990,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Déjà, bien, beaucoup: l'adverbi amb el passé composé",
     "summary": "Aprendràs a posar els adverbis curts al seu lloc.",
@@ -87900,6 +88007,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "L'imparfait: les formes",
     "summary": "Aprendràs a formar l'imperfet de qualsevol verb.",
@@ -89104,6 +89212,7 @@
     }
    ],
    "level": "A2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Avant, j'habitais à Nice: costums i descripcions",
     "summary": "Aprendràs a usar l'imparfait per parlar de com era tot abans.",
@@ -89970,6 +90079,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "El futur simple: les formes regulars",
     "summary": "Aprendràs a formar el futur amb l'infinitiu.",
@@ -91225,6 +91335,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Je serai, j'irai, je ferai: futurs irregulars",
     "summary": "Aprendràs les arrels irregulars del futur.",
@@ -92226,6 +92337,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Je vais voir o je verrai: dos futurs",
     "summary": "Aprendràs quan és més natural cada futur.",
@@ -93064,6 +93176,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Je vais bien dormir: l'adverbi amb el futur proper",
     "summary": "Aprendràs on va l'adverbi quan hi ha un infinitiu.",
@@ -94012,6 +94125,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Vas-tu partir? Preguntar en futur proper",
     "summary": "Aprendràs a preguntar pels plans.",
@@ -94848,6 +94962,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Regarde! Écoutez! L'imperatiu",
     "summary": "Aprendràs a donar ordres, consells i instruccions.",
@@ -95772,6 +95887,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Sois, aie, sache, veuillez: imperatius irregulars",
     "summary": "Aprendràs quatre imperatius que no surten del present.",
@@ -96660,6 +96776,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Lève-toi! L'imperatiu dels pronominals",
     "summary": "Aprendràs a dir lleva't, afanya't, no us preocupeu.",
@@ -97516,6 +97633,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Le, la, les: el complement directe",
     "summary": "Aprendràs a no repetir el nom d'una persona o una cosa.",
@@ -98652,6 +98770,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Lui, leur: el complement indirecte",
     "summary": "Aprendràs a substituir «a algú».",
@@ -99590,6 +99709,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Me, te, nous, vous: els pronoms de conversa",
     "summary": "Aprendràs els complements de primera i segona persona.",
@@ -100593,6 +100713,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Je le vois o je lui parle? Directe o indirecte",
     "summary": "Aprendràs a triar entre le, la, les i lui, leur.",
@@ -101480,6 +101601,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Je vais le voir: el pronom amb un infinitiu",
     "summary": "Aprendràs on va el pronom quan hi ha dos verbs.",
@@ -102462,6 +102584,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Je l'ai vu: el pronom amb el passé composé",
     "summary": "Aprendràs on va el pronom en passat.",
@@ -103566,6 +103689,7 @@
     }
    ],
    "level": "A2",
+   "section": "Зворотні дієслова",
    "ca": {
     "title": "Ils se parlent: l'un a l'altre",
     "summary": "Aprendràs el sentit recíproc dels verbs pronominals.",
@@ -104385,6 +104509,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "J'en veux deux: el pronom en i la quantitat",
     "summary": "Aprendràs a parlar d'una quantitat sense repetir el nom.",
@@ -105438,6 +105563,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "J'y vais: el pronom y i els llocs",
     "summary": "Aprendràs a dir «hi» parlant d'un lloc.",
@@ -106257,6 +106383,7 @@
     }
    ],
    "level": "A2",
+   "section": "Порівняння",
    "ca": {
     "title": "Plus grand que: comparar qualitats",
     "summary": "Aprendràs a comparar amb adjectius i adverbis.",
@@ -107045,6 +107172,7 @@
     }
    ],
    "level": "A2",
+   "section": "Порівняння",
    "ca": {
     "title": "Plus de, moins de, autant de: comparar quantitats",
     "summary": "Aprendràs a comparar noms i accions.",
@@ -107904,6 +108032,7 @@
     }
    ],
    "level": "A2",
+   "section": "Порівняння",
    "ca": {
     "title": "Le plus haut, la moins chère: el superlatiu",
     "summary": "Aprendràs a dir el més i el menys de tots.",
@@ -108737,6 +108866,7 @@
     }
    ],
    "level": "A2",
+   "section": "Порівняння",
    "ca": {
     "title": "Meilleur o mieux?",
     "summary": "Aprendràs a distingir els dos «millor».",
@@ -109582,6 +109712,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Lentement, vraiment: els adverbis en -ment",
     "summary": "Aprendràs a dir com es fa una cosa.",
@@ -110635,6 +110766,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Bon o bien, mauvais o mal",
     "summary": "Aprendràs a no confondre l'adjectiu amb l'adverbi.",
@@ -111483,6 +111615,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Très, trop, beaucoup",
     "summary": "Aprendràs a triar la paraula per a la intensitat.",
@@ -112423,6 +112556,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Assez, un peu, peu",
     "summary": "Aprendràs a matisar una quantitat petita o suficient.",
@@ -113236,6 +113370,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Environ, à peu près, presque",
     "summary": "Aprendràs a donar una quantitat que no és exacta.",
@@ -114033,6 +114168,7 @@
     }
    ],
    "level": "A2",
+   "section": "Числа й час",
    "ca": {
     "title": "Depuis: des de, des de fa",
     "summary": "Aprendràs a parlar d'una situació que va començar abans i encara dura.",
@@ -114837,6 +114973,7 @@
     }
    ],
    "level": "A2",
+   "section": "Числа й час",
    "ca": {
     "title": "Il y a deux ans: fa dos anys",
     "summary": "Aprendràs a situar una acció acabada en el passat.",
@@ -115704,6 +115841,7 @@
     }
    ],
    "level": "A2",
+   "section": "Числа й час",
    "ca": {
     "title": "Pendant, pour: la durada",
     "summary": "Aprendràs a dir quant dura o quant durarà una cosa.",
@@ -116655,6 +116793,7 @@
     }
    ],
    "level": "A2",
+   "section": "Числа й час",
    "ca": {
     "title": "Dans une heure, en une heure",
     "summary": "Aprendràs a no confondre «d'aquí a» amb «en».",
@@ -117467,6 +117606,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прийменники",
    "ca": {
     "title": "De ... à, jusqu'à, à partir de, vers",
     "summary": "Aprendràs a marcar el principi i el final d'un període.",
@@ -118369,6 +118509,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Hier, aujourd'hui, demain: les paraules del temps",
     "summary": "Aprendràs a situar un fet respecte d'avui.",
@@ -119281,6 +119422,7 @@
     }
    ],
    "level": "A2",
+   "section": "Числа й час",
    "ca": {
     "title": "Ce matin, ce jour-là: situar amb ce",
     "summary": "Aprendràs a distingir el moment d'ara i un altre moment.",
@@ -120103,6 +120245,7 @@
     }
    ],
    "level": "A2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "D'abord, puis, ensuite, enfin",
     "summary": "Aprendràs a explicar una sèrie d'accions en ordre.",
@@ -120912,6 +121055,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Toujours, souvent, jamais: la freqüència",
     "summary": "Aprendràs a dir cada quan fas una cosa.",
@@ -121765,6 +121909,7 @@
     }
    ],
    "level": "A2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Ne ... jamais, ne ... plus: mai, ja no",
     "summary": "Aprendràs dues negacions que substitueixen pas.",
@@ -122594,6 +122739,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Quelqu'un, personne; quelque chose, rien",
     "summary": "Aprendràs a dir algú i ningú, alguna cosa i res.",
@@ -123452,6 +123598,7 @@
     }
    ],
    "level": "A2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Je n'ai vu personne, je n'ai rien vu",
     "summary": "Aprendràs on van personne i rien amb dos verbs.",
@@ -124412,6 +124559,7 @@
     }
    ],
    "level": "A2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Plus jamais, plus rien: dues negacions juntes",
     "summary": "Aprendràs a combinar plus, jamais, rien i personne.",
@@ -125390,6 +125538,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Déjà, encore, pas encore, toujours",
     "summary": "Aprendràs a dir ja, encara i encara no.",
@@ -126329,6 +126478,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Ne ... que: només",
     "summary": "Aprendràs una altra manera de dir «només».",
@@ -127353,6 +127503,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Tout, toute, tous, toutes",
     "summary": "Aprendràs a dir tot, tota, cada.",
@@ -128333,6 +128484,7 @@
     }
    ],
    "level": "A2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Quelques, plusieurs, certains, chaque",
     "summary": "Aprendràs a parlar d'un nombre imprecís.",
@@ -129185,6 +129337,7 @@
     }
    ],
    "level": "A2",
+   "section": "Означальні речення",
    "ca": {
     "title": "Qui: el relatiu subjecte",
     "summary": "Aprendràs a unir dues frases quan el nom és el subjecte de la segona.",
@@ -130110,6 +130263,7 @@
     }
    ],
    "level": "A2",
+   "section": "Означальні речення",
    "ca": {
     "title": "Que: el relatiu complement",
     "summary": "Aprendràs a unir dues frases quan el nom és el complement de la segona.",
@@ -131036,6 +131190,7 @@
     }
    ],
    "level": "A2",
+   "section": "Означальні речення",
    "ca": {
     "title": "Qui o que?",
     "summary": "Aprendràs a triar entre els dos relatius, que en català són tots dos «que».",
@@ -131854,6 +132009,7 @@
     }
    ],
    "level": "A2",
+   "section": "Означальні речення",
    "ca": {
     "title": "Où: el relatiu de lloc i de temps",
     "summary": "Aprendràs a dir «la ciutat on visc» i «el dia que vas venir».",
@@ -132736,6 +132892,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Aller, venir, entrer, sortir, monter, descendre",
     "summary": "Aprendràs els verbs de moviment en parelles.",
@@ -133697,6 +133854,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Visiter o aller voir?",
     "summary": "Aprendràs a dir que visites un lloc o una persona.",
@@ -134516,6 +134674,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Revenir, retourner, rentrer: tornar",
     "summary": "Aprendràs els tres verbs francesos que equivalen a «tornar».",
@@ -135337,6 +135496,7 @@
     }
    ],
    "level": "A2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Apporter, emporter, amener, emmener",
     "summary": "Aprendràs a dir portar i endur-se.",
@@ -136136,6 +136296,7 @@
     }
    ],
    "level": "A2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Je voudrais, vous pourriez: demanar amb cortesia",
     "summary": "Aprendràs les fórmules amables de cada dia.",
@@ -136940,6 +137101,7 @@
     }
    ],
    "level": "A2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "La famille, les gens, tout le monde: noms de grup",
     "summary": "Aprendràs si el verb va en singular o en plural.",
@@ -137807,6 +137969,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прийменники",
    "ca": {
     "title": "En Bretagne, dans le Nord, dans la rue",
     "summary": "Aprendràs a situar regions, departaments i carrers.",
@@ -138682,6 +138845,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Ici, là, là-bas: dir on",
     "summary": "Aprendràs els adverbis de lloc més freqüents.",
@@ -139526,6 +139690,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прийменники",
    "ca": {
     "title": "À la télé, dans le journal, sur Internet",
     "summary": "Aprendràs quina preposició porta cada mitjà de comunicació.",
@@ -140447,6 +140612,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Dedans, dehors, dessus, dessous",
     "summary": "Aprendràs a no repetir el nom darrere de dans, sur i sous.",
@@ -141268,6 +141434,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прийменники",
    "ca": {
     "title": "Entre, parmi: enmig de què",
     "summary": "Aprendràs a situar una cosa entre dues altres o dins d'un grup.",
@@ -142072,6 +142239,7 @@
     }
    ],
    "level": "A2",
+   "section": "Прийменники",
    "ca": {
     "title": "Au-dessus de, au-dessous de, autour de",
     "summary": "Aprendràs a situar una cosa sense contacte amb l'altra.",
@@ -142899,6 +143067,7 @@
     }
    ],
    "level": "A2",
+   "section": "Розмовна мова й вигуки",
    "ca": {
     "title": "Quel beau temps! Que c'est bon! Les exclamacions",
     "summary": "Aprendràs a expressar sorpresa o admiració.",
@@ -143728,6 +143897,7 @@
     }
    ],
    "level": "A2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Penser à, parler de, jouer à: verbs amb preposició",
     "summary": "Aprendràs verbs corrents que no porten la mateixa preposició que en català.",
@@ -144558,6 +144728,7 @@
     }
    ],
    "level": "A2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Attendre le bus: verbs sense preposició",
     "summary": "Aprendràs verbs que en francès porten el complement directament.",
@@ -145427,6 +145598,7 @@
     }
    ],
    "level": "A2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Quand, pendant que, si: frases amb connector",
     "summary": "Aprendràs a construir frases de temps i de condició senzilles.",
@@ -146284,6 +146456,7 @@
     }
    ],
    "level": "A2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Qu'est-ce qui, qui est-ce qui: la pregunta pel subjecte",
     "summary": "Aprendràs a preguntar quina cosa o quina persona fa l'acció.",
@@ -147286,6 +147459,7 @@
     }
    ],
    "level": "B1",
+   "section": "Минулі часи",
    "ca": {
     "title": "Passé composé o imparfait",
     "summary": "Aprendràs a combinar els dos passats en una història.",
@@ -147995,6 +148169,7 @@
     }
    ],
    "level": "B1",
+   "section": "Минулі часи",
    "ca": {
     "title": "J'avais oublié: el plus-que-parfait",
     "summary": "Aprendràs a parlar d'un fet anterior a un altre fet passat.",
@@ -148701,6 +148876,7 @@
     }
    ],
    "level": "B1",
+   "section": "Минулі часи",
    "ca": {
     "title": "Els tres passats junts en un relat",
     "summary": "Aprendràs a combinar passé composé, imparfait i plus-que-parfait.",
@@ -149337,6 +149513,7 @@
     }
    ],
    "level": "B1",
+   "section": "Минулі часи",
    "ca": {
     "title": "J'ai monté, je suis monté: verbs amb dos auxiliars",
     "summary": "Aprendràs sis verbs que canvien d'auxiliar segons el sentit.",
@@ -149973,6 +150150,7 @@
     }
    ],
    "level": "B1",
+   "section": "Минулі часи",
    "ca": {
     "title": "Les photos que j'ai prises: la concordança amb avoir",
     "summary": "Aprendràs quan concorda el participi amb avoir.",
@@ -150775,6 +150953,7 @@
     }
    ],
    "level": "B1",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Je parlerais, tu irais: les formes del condicional",
     "summary": "Aprendràs a formar el condicional present.",
@@ -151628,6 +151807,7 @@
     }
    ],
    "level": "B1",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Tu devrais, à ta place: el consell",
     "summary": "Aprendràs a donar consells i a fer suggeriments.",
@@ -152220,6 +152400,7 @@
     }
    ],
    "level": "B1",
+   "section": "Умовні речення",
    "ca": {
     "title": "Si j'ai le temps, je viendrai: la hipòtesi possible",
     "summary": "Aprendràs a parlar d'una condició que es pot complir.",
@@ -152903,6 +153084,7 @@
     }
    ],
    "level": "B1",
+   "section": "Умовні речення",
    "ca": {
     "title": "Si j'étais riche: la hipòtesi imaginària",
     "summary": "Aprendràs a imaginar una situació que no és real ara.",
@@ -153488,6 +153670,7 @@
     }
    ],
    "level": "B1",
+   "section": "Умовні речення",
    "ca": {
     "title": "Et si on sortait? Fer una proposta",
     "summary": "Aprendràs a proposar un pla amb si + imparfait.",
@@ -154065,6 +154248,7 @@
     }
    ],
    "level": "B1",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Quand j'aurai fini: el futur antérieur",
     "summary": "Aprendràs a parlar del que ja haurà passat en un moment del futur.",
@@ -154685,6 +154869,7 @@
     }
    ],
    "level": "B1",
+   "section": "Означальні речення",
    "ca": {
     "title": "Dont: el relatiu amb de",
     "summary": "Aprendràs a unir frases quan el verb o el nom demana de.",
@@ -155483,6 +155668,7 @@
     }
    ],
    "level": "B1",
+   "section": "Означальні речення",
    "ca": {
     "title": "Trois enfants, dont deux filles: dont i parmi lesquels",
     "summary": "Aprendràs a dir quina part d'un grup compleix una condició.",
@@ -156057,6 +156243,7 @@
     }
    ],
    "level": "B1",
+   "section": "Означальні речення",
    "ca": {
     "title": "D'où, par où: el relatiu où amb preposició",
     "summary": "Aprendràs a dir «d'on», «per on» i «allà on» dins d'una frase.",
@@ -156661,6 +156848,7 @@
     }
    ],
    "level": "B1",
+   "section": "Означальні речення",
    "ca": {
     "title": "Ce qui, ce que, ce dont: allò que",
     "summary": "Aprendràs a dir «el que» sense nom davant.",
@@ -157263,6 +157451,7 @@
     }
    ],
    "level": "B1",
+   "section": "Будова речення",
    "ca": {
     "title": "C'est moi qui, c'est lui que: posar èmfasi",
     "summary": "Aprendràs a destacar una part de la frase.",
@@ -157980,6 +158169,7 @@
     }
    ],
    "level": "B1",
+   "section": "Означальні речення",
    "ca": {
     "title": "Avec qui, pour qui, à qui: preposició i relatiu",
     "summary": "Aprendràs a dir «l'amic amb qui viatjo».",
@@ -158720,6 +158910,7 @@
     }
    ],
    "level": "B1",
+   "section": "Означальні речення",
    "ca": {
     "title": "Lequel, auquel, duquel: relatius compostos",
     "summary": "Aprendràs a unir frases amb una preposició i una cosa.",
@@ -159437,6 +159628,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Lequel? Celui-ci: preguntar i triar",
     "summary": "Aprendràs a preguntar «quin d'aquests».",
@@ -160034,6 +160226,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Celui, celle, ceux, celles: el de, la que",
     "summary": "Aprendràs a no repetir el nom quan compares o especifiques.",
@@ -160745,6 +160938,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Le mien, la tienne, les leurs: pronoms possessius",
     "summary": "Aprendràs a dir el meu, la teva, els seus sense repetir el nom.",
@@ -161487,6 +161681,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Je te le donne: dos pronoms junts",
     "summary": "Aprendràs l'ordre de dos pronoms davant del verb.",
@@ -162286,6 +162481,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Il m'en donne, je l'y emmène: pronoms amb en i y",
     "summary": "Aprendràs a combinar en i y amb altres pronoms.",
@@ -163020,6 +163216,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Donne-le-moi! Els pronoms amb l'imperatiu",
     "summary": "Aprendràs a donar ordres amb un o dos pronoms.",
@@ -163620,6 +163817,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "J'en parle, j'en ai besoin: en amb els verbs amb de",
     "summary": "Aprendràs a substituir «d'això».",
@@ -164245,6 +164443,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "J'en ai assez, je n'en peux plus: expressions amb en",
     "summary": "Aprendràs expressions fixes en què en no substitueix res.",
@@ -164857,6 +165056,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "J'y pense, j'y tiens: y amb els verbs amb à",
     "summary": "Aprendràs a substituir «en això, a això».",
@@ -165470,6 +165670,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Ça y est, je n'y peux rien: expressions amb y",
     "summary": "Aprendràs expressions fixes amb y.",
@@ -166090,6 +166291,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Je le sais: le neutre",
     "summary": "Aprendràs a dir «ho».",
@@ -166834,6 +167036,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Que je parle, que je finisse: el subjuntiu present",
     "summary": "Aprendràs a formar el subjuntiu dels verbs regulars.",
@@ -167741,6 +167944,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Que je sois, que j'aie: subjuntius irregulars",
     "summary": "Aprendràs els subjuntius irregulars més usats.",
@@ -168495,6 +168699,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Il faut que tu partes: la necessitat",
     "summary": "Aprendràs a dir què ha de fer cadascú.",
@@ -169094,6 +169299,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Je veux que tu viennes: la voluntat",
     "summary": "Aprendràs a expressar el que vols que facin els altres.",
@@ -169728,6 +169934,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Je suis content que, j'ai peur que: els sentiments",
     "summary": "Aprendràs a dir què sents per un fet.",
@@ -170349,6 +170556,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Je crois que, je ne crois pas que: l'opinió",
     "summary": "Aprendràs quan l'opinió demana indicatiu i quan subjuntiu.",
@@ -171047,6 +171255,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "J'espère que tu vas bien: esperar amb indicatiu",
     "summary": "Aprendràs un cas en què el francès no posa subjuntiu.",
@@ -171630,6 +171839,7 @@
     }
    ],
    "level": "B1",
+   "section": "Будова речення",
    "ca": {
     "title": "Il est utile de, je trouve ça beau: donar un judici",
     "summary": "Aprendràs a dir què et sembla una cosa.",
@@ -172229,6 +172439,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Pour que, afin que: la finalitat amb subjuntiu",
     "summary": "Aprendràs a dir per a què fas una cosa quan la farà un altre.",
@@ -172878,6 +173089,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Avant que, jusqu'à ce que, en attendant que",
     "summary": "Aprendràs les conjuncions de temps que demanen subjuntiu.",
@@ -173539,6 +173751,7 @@
     }
    ],
    "level": "B1",
+   "section": "Subjonctif",
    "ca": {
     "title": "Partir ou que tu partes: infinitiu o subjuntiu",
     "summary": "Aprendràs a decidir segons si el subjecte és el mateix.",
@@ -174118,6 +174331,7 @@
     }
    ],
    "level": "B1",
+   "section": "Непряма мова",
    "ca": {
     "title": "Il dit que: el discurs indirecte en present",
     "summary": "Aprendràs a transmetre el que diu algú.",
@@ -174891,6 +175105,7 @@
     }
    ],
    "level": "B1",
+   "section": "Непряма мова",
    "ca": {
     "title": "Je me demande si: la pregunta indirecta",
     "summary": "Aprendràs a incloure una pregunta dins d'una altra frase.",
@@ -175588,6 +175803,7 @@
     }
    ],
    "level": "B1",
+   "section": "Непряма мова",
    "ca": {
     "title": "Il a dit qu'il viendrait: el discurs indirecte en passat",
     "summary": "Aprendràs com canvien els temps quan expliques el que va dir algú.",
@@ -176246,6 +176462,7 @@
     }
    ],
    "level": "B1",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "En chantant: el gérondif",
     "summary": "Aprendràs a dir que dues accions passen alhora o com es fa una cosa.",
@@ -176979,6 +177196,7 @@
     }
    ],
    "level": "B1",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "La maison a été vendue: la veu passiva",
     "summary": "Aprendràs a formar la passiva en tots els temps.",
@@ -177681,6 +177899,7 @@
     }
    ],
    "level": "B1",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "On parle français, ça se mange froid: sense passiva",
     "summary": "Aprendràs dues maneres habituals de no dir qui fa l'acció.",
@@ -178283,6 +178502,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Parce que, comme, puisque: la causa",
     "summary": "Aprendràs a triar entre tres conjuncions causals.",
@@ -178892,6 +179112,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Grâce à, à cause de",
     "summary": "Aprendràs a dir una causa bona i una causa dolenta amb un nom.",
@@ -179510,6 +179731,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "C'est la raison pour laquelle, c'est pour ça que",
     "summary": "Aprendràs a remarcar el perquè d'una cosa.",
@@ -180061,6 +180283,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Donc, alors, c'est pourquoi: la conseqüència",
     "summary": "Aprendràs a dir el resultat d'un fet.",
@@ -180668,6 +180891,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Si fort que, tellement de monde que: tan que",
     "summary": "Aprendràs a relacionar una intensitat amb el seu resultat.",
@@ -181303,6 +181527,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Mais, par contre, alors que: l'oposició",
     "summary": "Aprendràs a contrastar dos fets.",
@@ -181909,6 +182134,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Pourtant, malgré, même si: la concessió",
     "summary": "Aprendràs a dir que una cosa passa contra el que s'esperava.",
@@ -182598,6 +182824,7 @@
     }
    ],
    "level": "B1",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Avant de partir, après avoir mangé",
     "summary": "Aprendràs a ordenar dues accions del mateix subjecte.",
@@ -183237,6 +183464,7 @@
     }
    ],
    "level": "B1",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Sans dire un mot: sans + infinitiu",
     "summary": "Aprendràs a dir què no passa durant l'acció.",
@@ -183847,6 +184075,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Dès que, depuis que, tant que",
     "summary": "Aprendràs més conjuncions de temps amb indicatiu.",
@@ -184460,6 +184689,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Au moment où, chaque fois que",
     "summary": "Aprendràs a unir dos fets simultanis o repetits.",
@@ -185097,6 +185327,7 @@
     }
    ],
    "level": "B1",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "En même temps, à la fois",
     "summary": "Aprendràs a dir que dues coses passen o són certes alhora.",
@@ -185665,6 +185896,7 @@
     }
    ],
    "level": "B1",
+   "section": "Числа й час",
    "ca": {
     "title": "Ça fait deux ans que, il y a deux ans que",
     "summary": "Aprendràs a remarcar la durada al principi de la frase.",
@@ -186290,6 +186522,7 @@
     }
    ],
    "level": "B1",
+   "section": "Числа й час",
    "ca": {
     "title": "Il me faut une heure, ça dure, ça prend: el temps necessari",
     "summary": "Aprendràs a dir quant de temps cal.",
@@ -186867,6 +187100,7 @@
     }
    ],
    "level": "B1",
+   "section": "Минулі часи",
    "ca": {
     "title": "Venir de i aller en passat: j'allais sortir",
     "summary": "Aprendràs a dir «anava a sortir» i «acabava d'arribar».",
@@ -187519,6 +187753,7 @@
     }
    ],
    "level": "B1",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Je peux, j'ai le droit de, il est interdit de: el permís",
     "summary": "Aprendràs a dir què està permès i què està prohibit.",
@@ -188108,6 +188343,7 @@
     }
    ],
    "level": "B1",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Être obligé de, s'obliger à: l'obligació",
     "summary": "Aprendràs a dir si l'obligació ve de fora o de tu mateix.",
@@ -188709,6 +188945,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Commencer à, réussir à: verbs amb à + infinitiu",
     "summary": "Aprendràs els verbs que porten à davant d'un infinitiu.",
@@ -189274,6 +189511,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Se mettre à, s'habituer à: pronominals amb à",
     "summary": "Aprendràs els verbs pronominals que porten à davant de l'infinitiu.",
@@ -189874,6 +190112,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Arrêter de, essayer de: verbs amb de + infinitiu",
     "summary": "Aprendràs els verbs que porten de davant d'un infinitiu.",
@@ -190498,6 +190737,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Se souvenir de, se moquer de: pronominals amb de",
     "summary": "Aprendràs els verbs pronominals que porten de.",
@@ -191114,6 +191354,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Demander à quelqu'un de faire",
     "summary": "Aprendràs a demanar, prohibir o permetre una cosa a algú.",
@@ -191792,6 +192033,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Aider quelqu'un à faire",
     "summary": "Aprendràs els verbs que demanen una persona i à + infinitiu.",
@@ -192522,6 +192764,7 @@
     }
    ],
    "level": "B1",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Empêcher quelqu'un de faire",
     "summary": "Aprendràs els verbs que demanen una persona i de + infinitiu.",
@@ -193115,6 +193358,7 @@
     }
    ],
    "level": "B1",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Faire réparer: fer fer una cosa",
     "summary": "Aprendràs a dir que encarregues una acció a un altre.",
@@ -193722,6 +193966,7 @@
     }
    ],
    "level": "B1",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Laisser partir, voir passer: verb + infinitiu",
     "summary": "Aprendràs a usar un infinitiu després de laisser, voir, entendre.",
@@ -194317,6 +194562,7 @@
     }
    ],
    "level": "B1",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "J'ose le dire: verbs amb infinitiu sense preposició",
     "summary": "Aprendràs els verbs que porten l'infinitiu directament.",
@@ -194903,6 +195149,7 @@
     }
    ],
    "level": "B1",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Ça me rend heureux: rendre + adjectiu",
     "summary": "Aprendràs a dir què et posa trist, content o malalt.",
@@ -195518,6 +195765,7 @@
     }
    ],
    "level": "B1",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Avoir l'air, sembler, paraître: l'aparença",
     "summary": "Aprendràs a dir quina impressió fa una persona o una cosa.",
@@ -196110,6 +196358,7 @@
     }
    ],
    "level": "B1",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Faire semblant, faire exprès, faire attention",
     "summary": "Aprendràs a dir que algú fingeix, que ho fa a posta o que va amb compte.",
@@ -196685,6 +196934,7 @@
     }
    ],
    "level": "B1",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Plaire, manquer, suffire: m'agrada, et trobo a faltar",
     "summary": "Aprendràs verbs en què la persona és el complement indirecte.",
@@ -197422,6 +197672,7 @@
     }
    ],
    "level": "B1",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Craindre, peindre, joindre: verbs en -indre",
     "summary": "Aprendràs a conjugar aquests verbs.",
@@ -198138,6 +198389,7 @@
     }
    ],
    "level": "B1",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "S'asseoir, être assis",
     "summary": "Aprendràs a distingir l'acció de seure i la posició.",
@@ -198815,6 +199067,7 @@
     }
    ],
    "level": "B1",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "Il s'agit de, il reste, il manque: verbs impersonals",
     "summary": "Aprendràs verbs que porten un il sense significat.",
@@ -199433,6 +199686,7 @@
     }
    ],
    "level": "B1",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "Il suffit de, il est temps de",
     "summary": "Aprendràs expressions impersonals amb de + infinitiu.",
@@ -200019,6 +200273,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Ni ... ni: ni l'un ni l'altre",
     "summary": "Aprendràs a negar dues coses alhora.",
@@ -200854,6 +201109,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Aucun, aucune: cap",
     "summary": "Aprendràs a dir «cap» amb un nom o tot sol.",
@@ -201455,6 +201711,7 @@
     }
    ],
    "level": "B1",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Soit ... soit, ou bien: triar entre dues coses",
     "summary": "Aprendràs a presentar dues possibilitats.",
@@ -202056,6 +202313,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "N'importe qui, n'importe quoi, n'importe où",
     "summary": "Aprendràs a dir qualsevol, a qualsevol lloc, en qualsevol moment.",
@@ -202661,6 +202919,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Autre, un autre, d'autres, l'autre",
     "summary": "Aprendràs a dir un altre, uns altres, l'altre.",
@@ -203246,6 +203505,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Quelques-uns, quelques-unes",
     "summary": "Aprendràs a substituir quelques + nom.",
@@ -203818,6 +204078,7 @@
     }
    ],
    "level": "B1",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Le même, moi-même, même lui",
     "summary": "Aprendràs els tres usos de même.",
@@ -204434,6 +204695,7 @@
     }
    ],
    "level": "B1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Ne pas entrer: negar un infinitiu",
     "summary": "Aprendràs a posar una negació davant de l'infinitiu.",
@@ -205014,6 +205276,7 @@
     }
    ],
    "level": "B1",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Bien sûr que oui, pas du tout: respostes amb matís",
     "summary": "Aprendràs a contestar alguna cosa més que oui i non.",
@@ -205626,6 +205889,7 @@
     }
    ],
    "level": "B1",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Heureusement, malheureusement: valorar tota la frase",
     "summary": "Aprendràs adverbis que donen la teva opinió sobre un fet.",
@@ -206235,6 +206499,7 @@
     }
    ],
    "level": "B1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Avec patience, sans sucre, en bois: noms sense article",
     "summary": "Aprendràs quan el francès no posa article.",
@@ -206861,6 +207126,7 @@
     }
    ],
    "level": "B1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Le café, du café, un café: triar entre tres articles",
     "summary": "Aprendràs com canvia el sentit segons l'article.",
@@ -207491,6 +207757,7 @@
     }
    ],
    "level": "B1",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Faire peur, rendre service: verb i nom sense article",
     "summary": "Aprendràs expressions fixes amb faire, rendre, prendre i donner.",
@@ -208287,6 +208554,7 @@
     }
    ],
    "level": "B1",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Un grand homme, un homme grand",
     "summary": "Aprendràs adjectius que canvien de sentit segons el lloc.",
@@ -209067,6 +209335,7 @@
     }
    ],
    "level": "B1",
+   "section": "Числа й час",
    "ca": {
     "title": "La moitié, un tiers, dix pour cent",
     "summary": "Aprendràs a parlar de fraccions i percentatges.",
@@ -209699,6 +209968,7 @@
     }
    ],
    "level": "B1",
+   "section": "Числа й час",
    "ca": {
     "title": "Double, triple, deux fois plus: multiplicar",
     "summary": "Aprendràs a dir quantes vegades és més gran una cosa.",
@@ -210303,6 +210573,7 @@
     }
    ],
    "level": "B1",
+   "section": "Порівняння",
    "ca": {
     "title": "De plus en plus, plus ... plus",
     "summary": "Aprendràs a dir «cada vegada més» i «com més, més».",
@@ -210895,6 +211166,7 @@
     }
    ],
    "level": "B1",
+   "section": "Порівняння",
    "ca": {
     "title": "Beaucoup plus grand, bien meilleur: matisar la comparació",
     "summary": "Aprendràs a dir si la diferència és gran o petita.",
@@ -211499,6 +211771,7 @@
     }
    ],
    "level": "B1",
+   "section": "Порівняння",
    "ca": {
     "title": "Comme un roi: comparar amb comme",
     "summary": "Aprendràs a fer una comparació amb una imatge.",
@@ -212122,6 +212395,7 @@
     }
    ],
    "level": "B1",
+   "section": "Порівняння",
    "ca": {
     "title": "Têtu comme une mule: comparacions fixes",
     "summary": "Aprendràs les comparacions que tothom fa servir en francès.",
@@ -212852,6 +213126,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Que j'aie fini: el subjuntiu passat",
     "summary": "Aprendràs a parlar d'un fet ja acabat dins d'una frase amb subjuntiu.",
@@ -213524,6 +213799,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Qu'il fût, qu'il parlât: el subjuntiu imperfet",
     "summary": "Aprendràs a reconèixer una forma que només es troba en textos literaris.",
@@ -214179,6 +214455,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Qu'il entre! Le subjuntiu tot sol",
     "summary": "Aprendràs a donar una ordre a una tercera persona.",
@@ -214765,6 +215042,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Je cherche quelqu'un qui sache: relatives amb subjuntiu",
     "summary": "Aprendràs a parlar d'una persona o cosa que no saps si existeix.",
@@ -215345,6 +215623,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Le meilleur film que j'aie vu: superlatiu i subjuntiu",
     "summary": "Aprendràs a completar un superlatiu amb una relativa.",
@@ -215908,6 +216187,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Bien que, quoique: encara que",
     "summary": "Aprendràs a expressar una concessió amb subjuntiu.",
@@ -216514,6 +216794,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Sans que: sense que",
     "summary": "Aprendràs a dir que un fet passa sense un altre.",
@@ -217079,6 +217360,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Quoi que, où que, quel que soit",
     "summary": "Aprendràs a dir facis el que facis, sigui quin sigui.",
@@ -217671,6 +217953,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Avoir beau: per molt que",
     "summary": "Aprendràs una manera molt francesa d'expressar un esforç inútil.",
@@ -218268,6 +218551,7 @@
     }
    ],
    "level": "B2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "J'aurais aimé: el condicional passat",
     "summary": "Aprendràs a parlar del que hauria pogut passar.",
@@ -218921,6 +219205,7 @@
     }
    ],
    "level": "B2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "J'ai failli tomber: per poc",
     "summary": "Aprendràs a dir que una cosa ha estat a punt de passar.",
@@ -219483,6 +219768,7 @@
     }
    ],
    "level": "B2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Tu aurais dû: retrets i penediments",
     "summary": "Aprendràs a lamentar el que es va fer o no es va fer.",
@@ -220051,6 +220337,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Si j'avais su: la hipòtesi en el passat",
     "summary": "Aprendràs a imaginar un passat diferent.",
@@ -220604,6 +220891,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Si j'avais étudié, je serais médecin: hipòtesis mixtes",
     "summary": "Aprendràs a barrejar passat i present en una hipòtesi.",
@@ -221244,6 +221532,7 @@
     }
    ],
    "level": "B2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Il serait parti: el condicional de la premsa",
     "summary": "Aprendràs a donar una informació no confirmada.",
@@ -221810,6 +222099,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "À condition que, pourvu que, à moins que",
     "summary": "Aprendràs a posar una condició sense si.",
@@ -222413,6 +222703,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Sauf si, excepté si: llevat que",
     "summary": "Aprendràs a posar una excepció amb indicatiu.",
@@ -223025,6 +223316,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "En supposant que, en admettant que",
     "summary": "Aprendràs a raonar a partir d'una suposició.",
@@ -223597,6 +223889,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Avec toi, sans toi: la condició sense si",
     "summary": "Aprendràs a dir una condició amb una preposició o amb el gérondif.",
@@ -224198,6 +224491,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Si tu viens et que: no repetir la conjunció",
     "summary": "Aprendràs a fer servir que en lloc d'una segona conjunció.",
@@ -224912,6 +225206,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Que tu viennes ou non, soit que ... soit que",
     "summary": "Aprendràs a dir que el resultat és el mateix en tots dos casos.",
@@ -225488,6 +225783,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Au cas où, en cas de, sinon",
     "summary": "Aprendràs més maneres de parlar d'una possibilitat.",
@@ -226177,6 +226473,7 @@
     }
    ],
    "level": "B2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Il parla, ils furent: el passé simple",
     "summary": "Aprendràs a reconèixer el passat dels contes i de les novel·les.",
@@ -226920,6 +227217,7 @@
     }
    ],
    "level": "B2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Il parla o il a parlé? Dos passats, dos registres",
     "summary": "Aprendràs quan un text fa servir passé simple i quan passé composé.",
@@ -227491,6 +227789,7 @@
     }
    ],
    "level": "B2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Quand il eut fini: el passé antérieur",
     "summary": "Aprendràs a reconèixer un temps literari de l'anterioritat.",
@@ -228032,6 +228331,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслово: основи",
    "ca": {
     "title": "Els valors del present",
     "summary": "Aprendràs usos del present que no parlen d'ara.",
@@ -228683,6 +228983,7 @@
     }
    ],
    "level": "B2",
+   "section": "Минулі часи",
    "ca": {
     "title": "Els valors de l'imparfait: un peu plus, il tombait",
     "summary": "Aprendràs usos de l'imparfait que no descriuen el passat.",
@@ -229273,6 +229574,7 @@
     }
    ],
    "level": "B2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Vous fermerez la porte: els valors del futur",
     "summary": "Aprendràs que el futur pot ser una ordre, una promesa o un fet històric.",
@@ -229850,6 +230152,7 @@
     }
    ],
    "level": "B2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Il allait devenir célèbre: el futur dins el passat",
     "summary": "Aprendràs a dir què vindria després d'un moment passat.",
@@ -230458,6 +230761,7 @@
     }
    ],
    "level": "B2",
+   "section": "Майбутнє, умовний, наказовий",
    "ca": {
     "title": "Il aura raté son train: suposicions amb futur",
     "summary": "Aprendràs els usos del futur que no parlen de demà.",
@@ -231068,6 +231372,7 @@
     }
    ],
    "level": "B2",
+   "section": "Непряма мова",
    "ca": {
     "title": "La concordança dels temps",
     "summary": "Aprendràs quin temps va a la frase subordinada.",
@@ -231730,6 +232035,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Quand, dès que, avant que: la concordança en les frases de temps",
     "summary": "Aprendràs quins temps van junts en una frase amb quand, dès que o avant que.",
@@ -232368,6 +232674,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "La concordança en les frases de causa i de conseqüència",
     "summary": "Aprendràs quin mode i quin temps porten parce que, si bien que i si ... que.",
@@ -232922,6 +233229,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Pour que, bien que: la concordança amb subjuntiu",
     "summary": "Aprendràs a triar entre el subjuntiu present i el passat.",
@@ -233537,6 +233845,7 @@
     }
    ],
    "level": "B2",
+   "section": "Умовні речення",
    "ca": {
     "title": "Totes les frases amb si: quadre de temps",
     "summary": "Repassaràs quin temps va amb si en cada tipus de condició.",
@@ -234341,6 +234650,7 @@
     }
    ],
    "level": "B2",
+   "section": "Числа й час",
    "ca": {
     "title": "La veille, le lendemain: el temps en el relat",
     "summary": "Aprendràs a canviar hier i demain quan expliques un fet passat.",
@@ -235240,6 +235550,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Autrefois, désormais, dorénavant",
     "summary": "Aprendràs adverbis que separen el passat i el futur.",
@@ -235853,6 +236164,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "Au cours de, durant, lors de",
     "summary": "Aprendràs a situar un fet dins un període.",
@@ -236466,6 +236778,7 @@
     }
    ],
    "level": "B2",
+   "section": "Числа й час",
    "ca": {
     "title": "D'ici lundi, sous huitaine: els terminis",
     "summary": "Aprendràs a dir en quin termini passarà una cosa.",
@@ -237103,6 +237416,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Au fur et à mesure que: a mesura que",
     "summary": "Aprendràs a dir que dues coses avancen juntes.",
@@ -237657,6 +237971,7 @@
     }
    ],
    "level": "B2",
+   "section": "Непряма мова",
    "ca": {
     "title": "Affirmer, nier, avouer: els verbs per citar",
     "summary": "Aprendràs a precisar com es va dir una cosa.",
@@ -238278,6 +238593,7 @@
     }
    ],
    "level": "B2",
+   "section": "Непряма мова",
    "ca": {
     "title": "Prétendre, insinuer, suggérer: dir amb matisos",
     "summary": "Aprendràs verbs que diuen com parla algú i si te'l creus.",
@@ -238855,6 +239171,7 @@
     }
    ],
    "level": "B2",
+   "section": "Непряма мова",
    "ca": {
     "title": "Se taire, cacher, passer sous silence: no dir",
     "summary": "Aprendràs diverses maneres de dir que algú no parla o no ho diu tot.",
@@ -239482,6 +239799,7 @@
     }
    ],
    "level": "B2",
+   "section": "Непряма мова",
    "ca": {
     "title": "Que faire? Il réfléchit: el discurs indirecte lliure",
     "summary": "Aprendràs a reconèixer la veu d'un personatge dins del relat.",
@@ -240129,6 +240447,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Les gens habitant ici: el participe présent",
     "summary": "Aprendràs a condensar una frase en llengua escrita.",
@@ -240758,6 +241077,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Fatigant o fatiguant: adjectiu i participi",
     "summary": "Aprendràs a distingir l'adjectiu verbal del participi.",
@@ -241838,6 +242158,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Le repas terminé: frases de participi",
     "summary": "Aprendràs a resumir una frase de temps o de causa.",
@@ -242392,6 +242713,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Tout en marchant: matisos del gérondif",
     "summary": "Aprendràs a expressar condició i oposició amb el gérondif.",
@@ -242984,6 +243306,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Merci d'être venu: l'infinitif passé",
     "summary": "Aprendràs a parlar d'una acció anterior amb un infinitiu.",
@@ -243591,6 +243914,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "Fumer tue; ralentir: usos de l'infinitiu",
     "summary": "Aprendràs a usar l'infinitiu com a nom, ordre o pregunta.",
@@ -244200,6 +244524,7 @@
     }
    ],
    "level": "B2",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "Aimé de tous, blessé par une balle: par o de",
     "summary": "Aprendràs a introduir qui fa l'acció en una passiva.",
@@ -244774,6 +245099,7 @@
     }
    ],
    "level": "B2",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "Il a été décidé que: la passiva impersonal",
     "summary": "Aprendràs a entendre l'estil administratiu i de la premsa.",
@@ -245339,6 +245665,7 @@
     }
    ],
    "level": "B2",
+   "section": "Зворотні дієслова",
    "ca": {
     "title": "Il s'est fait voler son sac: se faire + infinitiu",
     "summary": "Aprendràs a explicar el que li passa a algú sense voler-ho.",
@@ -245916,6 +246243,7 @@
     }
    ],
    "level": "B2",
+   "section": "Зворотні дієслова",
    "ca": {
     "title": "Se laisser + infinitiu: deixar-se fer",
     "summary": "Aprendràs a dir que algú no s'hi oposa.",
@@ -246543,6 +246871,7 @@
     }
    ],
    "level": "B2",
+   "section": "Зворотні дієслова",
    "ca": {
     "title": "Apercevoir, s'apercevoir de: el pronom canvia el sentit",
     "summary": "Aprendràs verbs que volen dir una altra cosa quan són pronominals.",
@@ -247328,6 +247657,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Penser à, penser de, penser faire",
     "summary": "Aprendràs tres construccions de penser.",
@@ -247917,6 +248247,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Tenir, tenir à, tenir de",
     "summary": "Aprendràs com canvia el sentit de tenir amb cada preposició.",
@@ -248479,6 +248810,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Servir, servir à, servir de, se servir de",
     "summary": "Aprendràs quatre construccions de servir.",
@@ -249068,6 +249400,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Manquer, manquer de, manquer à",
     "summary": "Aprendràs a distingir perdre un tren, faltar una cosa i trobar algú a faltar.",
@@ -249645,6 +249978,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Croire, croire à, croire en",
     "summary": "Aprendràs a dir que et creus algú, que creus en una cosa o que hi confies.",
@@ -250255,6 +250589,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Décider de, se décider à, être décidé à",
     "summary": "Aprendràs les construccions de décider.",
@@ -250832,6 +251167,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Changer, changer de, échanger",
     "summary": "Aprendràs a dir que modifiques, que substitueixes o que intercanvies.",
@@ -251413,6 +251749,7 @@
     }
    ],
    "level": "B2",
+   "section": "Зворотні дієслова",
    "ca": {
     "title": "Elles se sont parlé: la concordança dels pronominals",
     "summary": "Aprendràs quan no concorda el participi amb un verb pronominal.",
@@ -252016,6 +252353,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Peut-être, sans doute, sûrement: el grau de certesa",
     "summary": "Aprendràs a dir fins a quin punt estàs segur.",
@@ -252604,6 +252942,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Au moins, du moins, au plus",
     "summary": "Aprendràs a posar un límit o a corregir el que has dit.",
@@ -253176,6 +253515,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Il a mal compris: el lloc de l'adverbi",
     "summary": "Aprendràs on va cada tipus d'adverbi.",
@@ -253924,6 +254264,7 @@
     }
    ],
    "level": "B2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Quelque part, nulle part, partout où",
     "summary": "Aprendràs a parlar de llocs sense precisar-los.",
@@ -254498,6 +254839,7 @@
     }
    ],
    "level": "B2",
+   "section": "Будова речення",
    "ca": {
     "title": "À peine, ainsi, aussi: inversió després d'un adverbi",
     "summary": "Aprendràs una construcció elegant de la llengua escrita.",
@@ -255202,6 +255544,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Tout étonnée, tout seul: tout com a adverbi",
     "summary": "Aprendràs l'ús de tout que vol dir «ben, del tot».",
@@ -255782,6 +256125,7 @@
     }
    ],
    "level": "B2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Plutôt, plus tôt; aussitôt, aussi tôt",
     "summary": "Aprendràs adverbis que sonen igual i s'escriuen diferent.",
@@ -256374,6 +256718,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "La preposició à",
     "summary": "Aprendràs els valors de à més enllà del lloc.",
@@ -257108,6 +257453,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "La preposició de",
     "summary": "Aprendràs els valors de de: contingut, causa, manera, mesura.",
@@ -257824,6 +258170,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "Rouge de honte, fier de toi: adjectiu + preposició",
     "summary": "Aprendràs quina preposició demana cada adjectiu.",
@@ -258537,6 +258884,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "L'occasion de, le courage de: noms amb de + infinitiu",
     "summary": "Aprendràs a completar un nom abstracte amb un infinitiu.",
@@ -259141,6 +259489,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "La preposició en",
     "summary": "Aprendràs quan s'usa en, gairebé sempre sense article.",
@@ -259769,6 +260118,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "En tranches, en cercle, en colère: la manera amb en",
     "summary": "Aprendràs a dir en quina forma, disposició o estat és una cosa.",
@@ -260381,6 +260731,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "La preposició par",
     "summary": "Aprendràs els valors de par: lloc, mitjà, causa i repartiment.",
@@ -260990,6 +261341,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "La preposició pour",
     "summary": "Aprendràs els valors de pour: destí, opinió, preu, causa.",
@@ -261604,6 +261956,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Compter sur, réfléchir sur: verbs amb sur",
     "summary": "Aprendràs els verbs que es construeixen amb sur.",
@@ -262181,6 +262534,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Protester contre, se fâcher contre: verbs amb contre",
     "summary": "Aprendràs els verbs que es construeixen amb contre.",
@@ -262759,6 +263113,7 @@
     }
    ],
    "level": "B2",
+   "section": "Означальні речення",
    "ca": {
     "title": "Ce à quoi je pense: quoi com a relatiu",
     "summary": "Aprendràs a posar una preposició davant de «el que».",
@@ -263366,6 +263721,7 @@
     }
    ],
    "level": "B2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Quiconque, quelconque, chacun",
     "summary": "Aprendràs indefinits de la llengua acurada.",
@@ -263969,6 +264325,7 @@
     }
    ],
    "level": "B2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Nul, pas un, pas un seul: ni un",
     "summary": "Aprendràs a negar una quantitat amb més força.",
@@ -264532,6 +264889,7 @@
     }
    ],
    "level": "B2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Tel, telle, tel que",
     "summary": "Aprendràs a dir tal, com ara i tal com.",
@@ -265111,6 +265469,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Quant à, en ce qui concerne",
     "summary": "Aprendràs a anunciar de què parlaràs ara.",
@@ -265712,6 +266071,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Étant donné que, vu que: una causa coneguda",
     "summary": "Aprendràs a partir d'un fet que tothom accepta.",
@@ -266294,6 +266654,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Du fait que, en raison de, par suite de: causes formals",
     "summary": "Aprendràs a explicar una causa en un text administratiu o de premsa.",
@@ -266941,6 +267302,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Sous prétexte que: una causa falsa",
     "summary": "Aprendràs a dir que no et creus una excusa.",
@@ -267517,6 +267879,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Ce n'est pas que, non que: una causa descartada",
     "summary": "Aprendràs a rebutjar una causa i donar la bona.",
@@ -268081,6 +268444,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Car, en effet: explicar el que s'ha dit",
     "summary": "Aprendràs a justificar una afirmació, sobretot per escrit.",
@@ -268672,6 +269036,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Tant, tellement: la causa al darrere",
     "summary": "Aprendràs a explicar una cosa per la seva intensitat.",
@@ -269249,6 +269614,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Faute de: per falta de",
     "summary": "Aprendràs a dir que la causa és una cosa que falta.",
@@ -269853,6 +270219,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "À force de: tant fer una cosa",
     "summary": "Aprendràs a dir que la repetició porta a un resultat.",
@@ -270406,6 +270773,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Si bien que, de sorte que: el resultat",
     "summary": "Aprendràs a unir un fet i la seva conseqüència en una sola frase.",
@@ -270983,6 +271351,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "D'où, ainsi, par conséquent",
     "summary": "Aprendràs connectors de conseqüència de la llengua escrita.",
@@ -271559,6 +271928,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "De plus, en outre, d'ailleurs: afegir un argument",
     "summary": "Aprendràs a enllaçar arguments en un text.",
@@ -272134,6 +272504,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Trop tard pour, assez grand pour",
     "summary": "Aprendràs a dir que una cosa és massa o prou per a un resultat.",
@@ -272696,6 +273067,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "De peur que, de crainte que",
     "summary": "Aprendràs a dir què es vol evitar.",
@@ -273286,6 +273658,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "De façon à, de manière à",
     "summary": "Aprendràs a parlar d'una acció feta expressament per a un resultat.",
@@ -273877,6 +274250,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Quand même, tout de même",
     "summary": "Aprendràs l'expressió més freqüent per dir «tot i així».",
@@ -274466,6 +274840,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "En dépit de, cependant, néanmoins",
     "summary": "Aprendràs a expressar la concessió en registre formal.",
@@ -275130,6 +275505,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Contrairement à, au lieu de",
     "summary": "Aprendràs a contrastar persones i accions.",
@@ -275707,6 +276083,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "En revanche: en canvi",
     "summary": "Aprendràs a contraposar dos fets en registre cuidat.",
@@ -276284,6 +276661,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Or: un fet que ho canvia tot",
     "summary": "Aprendràs un connector molt freqüent en els raonaments.",
@@ -276849,6 +277227,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Comme si: com si",
     "summary": "Aprendràs a fer una comparació imaginària.",
@@ -277456,6 +277835,7 @@
     }
    ],
    "level": "B2",
+   "section": "Означальні речення",
    "ca": {
     "title": "Qui vivra verra: els proverbis",
     "summary": "Aprendràs els proverbis més coneguts i la seva gramàtica especial.",
@@ -278186,6 +278566,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Ainsi que, de même que",
     "summary": "Aprendràs a comparar i a afegir en registre cuidat.",
@@ -278763,6 +279144,7 @@
     }
    ],
    "level": "B2",
+   "section": "Сполучники й зв'язок речень",
    "ca": {
     "title": "Autant ... autant: dos fets oposats",
     "summary": "Aprendràs una estructura per contrastar.",
@@ -279351,6 +279733,7 @@
     }
    ],
    "level": "B2",
+   "section": "Порівняння",
    "ca": {
     "title": "Par rapport à, en comparaison de",
     "summary": "Aprendràs a comparar amb un punt de referència.",
@@ -279923,6 +280306,7 @@
     }
    ],
    "level": "B2",
+   "section": "Порівняння",
    "ca": {
     "title": "Ressembler à, pareil à, différent de: comparar amb paraules",
     "summary": "Aprendràs verbs i adjectius que expressen semblança o diferència.",
@@ -280536,6 +280920,7 @@
     }
    ],
    "level": "B2",
+   "section": "Порівняння",
    "ca": {
     "title": "D'autant plus que: sobretot perquè",
     "summary": "Aprendràs a reforçar una causa.",
@@ -281101,6 +281486,7 @@
     }
    ],
    "level": "B2",
+   "section": "Порівняння",
    "ca": {
     "title": "Davantage: més, en registre cuidat",
     "summary": "Aprendràs quan davantage pot substituir plus.",
@@ -281696,6 +282082,7 @@
     }
    ],
    "level": "B2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Le chat est un animal: parlar en general",
     "summary": "Aprendràs a triar l'article quan parles d'una categoria sencera.",
@@ -282342,6 +282729,7 @@
     }
    ],
    "level": "B2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Paris, le vieux Paris: l'article amb noms propis",
     "summary": "Aprendràs quan un nom propi porta article.",
@@ -282932,6 +283320,7 @@
     }
    ],
    "level": "B2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Écouter du Mozart: l'article partitiu amb un nom propi",
     "summary": "Aprendràs a dir que escoltes, toques o llegeixes una part de l'obra d'algú.",
@@ -283517,6 +283906,7 @@
     }
    ],
    "level": "B2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "De belles fleurs: des que es torna de",
     "summary": "Aprendràs la forma cuidada davant d'un adjectiu plural.",
@@ -284124,6 +284514,7 @@
     }
    ],
    "level": "B2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Avant qu'il ne parte: un ne que no nega",
     "summary": "Aprendràs a reconèixer el ne explétif de la llengua cuidada.",
@@ -284701,6 +285092,7 @@
     }
    ],
    "level": "B2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Je ne sais, je n'ose: ne sense pas",
     "summary": "Aprendràs quan ne nega tot sol.",
@@ -285299,6 +285691,7 @@
     }
    ],
    "level": "B2",
+   "section": "Будова речення",
    "ca": {
     "title": "Ce que je veux, c'est: destacar una idea",
     "summary": "Aprendràs a anunciar una idea abans de dir-la.",
@@ -286017,6 +286410,7 @@
     }
    ],
    "level": "B2",
+   "section": "Будова речення",
    "ca": {
     "title": "Paul, je le connais: avançar una paraula",
     "summary": "Aprendràs l'ordre de paraules típic de la conversa.",
@@ -286826,6 +287220,7 @@
     }
    ],
    "level": "B2",
+   "section": "Словотвір",
    "ca": {
     "title": "L'arrivée du train: del verb al nom",
     "summary": "Aprendràs a transformar una frase en un nom, com als titulars.",
@@ -287684,6 +288079,7 @@
     }
    ],
    "level": "B2",
+   "section": "Словотвір",
    "ca": {
     "title": "La beauté, la richesse: de l'adjectiu al nom",
     "summary": "Aprendràs a formar noms de qualitat.",
@@ -288529,6 +288925,7 @@
     }
    ],
    "level": "B2",
+   "section": "Словотвір",
    "ca": {
     "title": "La joie, la colère, le dégoût: els noms dels sentiments",
     "summary": "Aprendràs a parlar de sentiments amb un nom i el verb adequat.",
@@ -289271,6 +289668,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовна мова й вигуки",
    "ca": {
     "title": "T'es où? Où es-tu? Els registres",
     "summary": "Aprendràs a distingir la llengua familiar, la corrent i la cuidada.",
@@ -290092,6 +290490,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовна мова й вигуки",
    "ca": {
     "title": "Bagnole, boulot: el vocabulari familiar",
     "summary": "Aprendràs paraules col·loquials que se senten cada dia.",
@@ -290964,6 +291363,7 @@
     }
    ],
    "level": "B2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "La plupart des gens: la concordança del verb",
     "summary": "Aprendràs a dir «la majoria» i a triar el verb.",
@@ -291568,6 +291968,7 @@
     }
    ],
    "level": "B2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Certains, d'autres: parts d'un grup",
     "summary": "Aprendràs a repartir un grup en parts.",
@@ -292145,6 +292546,7 @@
     }
    ],
    "level": "B2",
+   "section": "Числа й час",
    "ca": {
     "title": "Une dizaine, une centaine: nombres aproximats",
     "summary": "Aprendràs a dir una quantitat sense precisar-la.",
@@ -292734,6 +293136,7 @@
     }
    ],
    "level": "B2",
+   "section": "Іменник, артикль, прикметник",
    "ca": {
     "title": "Tout le monde est là: noms col·lectius i verb",
     "summary": "Aprendràs si el verb va en singular o en plural.",
@@ -293326,6 +293729,7 @@
     }
    ],
    "level": "B2",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Il doit être malade: devoir de probabilitat",
     "summary": "Aprendràs a fer una suposició amb devoir.",
@@ -293945,6 +294349,7 @@
     }
    ],
    "level": "B2",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Être capable de, avoir du mal à",
     "summary": "Aprendràs a dir si una cosa es pot fer i si costa.",
@@ -294534,6 +294939,7 @@
     }
    ],
    "level": "B2",
+   "section": "Модальні дієслова",
    "ca": {
     "title": "Avoir l'intention de, souhaiter, exiger: graus de voluntat",
     "summary": "Aprendràs a dir un desig més suau o més fort que vouloir.",
@@ -295138,6 +295544,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Il se peut que, il est probable que",
     "summary": "Aprendràs a triar indicatiu o subjuntiu segons la probabilitat.",
@@ -295727,6 +296134,7 @@
     }
    ],
    "level": "B2",
+   "section": "Слова, які плутають",
    "ca": {
     "title": "Apercevoir, distinguer, entrevoir: veure amb matisos",
     "summary": "Aprendràs verbs més precisos que voir.",
@@ -296457,6 +296865,7 @@
     }
    ],
    "level": "B2",
+   "section": "Пасив і безособові речення",
    "ca": {
     "title": "Il paraît que, il semble que, il me semble que",
     "summary": "Aprendràs tres expressions que s'assemblen i no volen dir el mateix.",
@@ -297058,6 +297467,7 @@
     }
    ],
    "level": "B2",
+   "section": "Будова речення",
    "ca": {
     "title": "C'est juste, c'est scandaleux: jutjar un fet",
     "summary": "Aprendràs a donar una valoració moral amb l'adjectiu i el mode correctes.",
@@ -297674,6 +298084,7 @@
     }
    ],
    "level": "B2",
+   "section": "Subjonctif",
    "ca": {
     "title": "Je doute que, je ne suis pas sûr que",
     "summary": "Aprendràs a expressar un dubte.",
@@ -298282,6 +298693,7 @@
     }
    ],
    "level": "B2",
+   "section": "Запитання й заперечення",
    "ca": {
     "title": "Ne ... guère: gairebé no",
     "summary": "Aprendràs una negació culta, més suau que pas.",
@@ -298966,6 +299378,7 @@
     }
    ],
    "level": "B2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Accueillir, cueillir: verbs en -ir com parler",
     "summary": "Aprendràs a dir com es reben convidats i es cullen fruits.",
@@ -299669,6 +300082,7 @@
     }
    ],
    "level": "B2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Résoudre: resoldre",
     "summary": "Aprendràs a conjugar résoudre, que té dues arrels.",
@@ -300381,6 +300795,7 @@
     }
    ],
    "level": "B2",
+   "section": "Займенники та означники",
    "ca": {
     "title": "Chacun pour soi: el pronom soi",
     "summary": "Aprendràs a dir «un mateix» quan es parla de qualsevol.",
@@ -301078,6 +301493,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Parvenir à, tarder à, persister à: més verbs amb à",
     "summary": "Aprendràs verbs cultes i formals que demanen à davant de l'infinitiu.",
@@ -301835,6 +302251,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "S'apprêter à, s'attendre à, se résigner à: verbs pronominals amb à",
     "summary": "Aprendràs a dir per a què es prepara algú, què s'espera i a què es resigna.",
@@ -302601,6 +303018,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Cesser de, négliger de, mériter de: més verbs amb de",
     "summary": "Aprendràs més verbs que demanen de davant de l'infinitiu.",
@@ -303361,6 +303779,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "S'efforcer de, se contenter de, se vanter de: verbs pronominals amb de",
     "summary": "Aprendràs verbs pronominals amb de sobre l'esforç, la contenció i la presumpció.",
@@ -304115,6 +304534,7 @@
     }
    ],
    "level": "B2",
+   "section": "Інфінітив, герундій, дієприкметник",
    "ca": {
     "title": "J'affirme l'avoir vu: affirmer, prétendre, avouer + infinitiu",
     "summary": "Aprendràs a dir «afirma haver-ho vist» sense que, només amb l'infinitiu.",
@@ -304857,6 +305277,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Encourager, contraindre, condamner quelqu'un à faire",
     "summary": "Aprendràs a dir qui anima, empeny o obliga algú a fer una cosa.",
@@ -305599,6 +306020,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Accuser, soupçonner, dispenser quelqu'un de faire",
     "summary": "Aprendràs a acusar, sospitar, avisar i eximir d'una obligació.",
@@ -306317,6 +306739,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Avoir l'audace de, avoir la prudence de: qualitat i acció",
     "summary": "Aprendràs a dir «va tenir el coratge de fer-ho» i «va cometre la imprudència de dir-ho».",
@@ -307039,6 +307462,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "L'espoir de, la certitude de, l'occasion de: nom + de + infinitiu",
     "summary": "Aprendràs a afegir una acció a un nom: l'esperança de guanyar, la manera de saber-ho.",
@@ -307753,6 +308177,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Assister à, assister quelqu'un",
     "summary": "Aprendràs a distingir entre ser present i ajudar.",
@@ -308330,6 +308755,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Convenir à, convenir de",
     "summary": "Aprendràs a dir «em va bé» i «hem quedat que».",
@@ -308907,6 +309333,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Échapper à, s'échapper de",
     "summary": "Aprendràs a distingir entre lliurar-se d'una cosa i escapar-se.",
@@ -309481,6 +309908,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Traiter, traiter de",
     "summary": "Aprendràs els sentits de traiter: tractar, processar, parlar de i insultar.",
@@ -310070,6 +310498,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "User, user de",
     "summary": "Aprendràs a distingir entre gastar per l'ús i fer ús de.",
@@ -310671,6 +311100,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Abuser de, abuser quelqu'un",
     "summary": "Aprendràs a parlar d'excessos, d'abusos i d'enganys.",
@@ -311272,6 +311702,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "Céder, céder à",
     "summary": "Aprendràs a dir «cedir el lloc» i «cedir a».",
@@ -311966,6 +312397,7 @@
     }
    ],
    "level": "B2",
+   "section": "Дієслова з прийменниками",
    "ca": {
     "title": "S'appuyer sur, protester contre, compter sur: verbs amb sur i contre",
     "summary": "Aprendràs verbs que demanen sur o contre.",
@@ -312591,6 +313023,7 @@
     }
    ],
    "level": "B2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Rire, sourire: riure, somriure",
     "summary": "Aprendràs a conjugar rire i sourire i a dir de què es riu.",
@@ -313294,6 +313727,7 @@
     }
    ],
    "level": "B2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Battre, se battre",
     "summary": "Aprendràs a parlar de victòries, de baralles i d'ous batuts.",
@@ -314012,6 +314446,7 @@
     }
    ],
    "level": "B2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Valoir: valer",
     "summary": "Aprendràs a dir quant val una cosa i si val la pena.",
@@ -314730,6 +315165,7 @@
     }
    ],
    "level": "B2",
+   "section": "Форми окремих дієслів",
    "ca": {
     "title": "Naître: néixer",
     "summary": "Aprendràs a dir quan va néixer algú i a conjugar naître.",
@@ -315433,6 +315869,7 @@
     }
    ],
    "level": "B2",
+   "section": "Числа й час",
    "ca": {
     "title": "Deux et deux font quatre: fer comptes en veu alta",
     "summary": "Aprendràs a sumar, restar, multiplicar i dividir en francès.",
@@ -316151,6 +316588,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прислівники й частки",
    "ca": {
     "title": "Récemment, prochainement, simultanément: adverbis de temps en -ment",
     "summary": "Aprendràs a precisar quan i cada quant passa una cosa.",
@@ -316869,6 +317307,7 @@
     }
    ],
    "level": "B2",
+   "section": "Прийменники",
    "ca": {
     "title": "Il vient de Bretagne, du Limousin: de quina regió",
     "summary": "Aprendràs a dir de quina regió és algú o alguna cosa.",
@@ -317491,6 +317930,7 @@
   {
    "title": "Зовнішність: який він на вигляд",
    "level": "A2",
+   "section": "Люди та характер",
    "summary": "Ви навчитеся описувати зріст, волосся, обличчя і впізнавати людину за описом.",
    "paragraphs": [
     "Для опису потрібні два дієслова. Être: il est grand, elle est mince. Avoir: il a les yeux bleus, elle a une barbe. Очі й волосся стоять з les: il a les cheveux courts.",
@@ -318848,6 +319288,7 @@
   {
    "title": "Характер",
    "level": "A2",
+   "section": "Люди та характер",
    "summary": "Ви навчитеся казати, яка людина за вдачею, і м'яко говорити про вади.",
    "paragraphs": [
     "Характер описують з être: Il est timide. Питають Il est comment? або Quel est son caractère? Риса це une qualité, якщо добра, і un défaut, якщо погана.",
@@ -320223,6 +320664,7 @@
   {
    "title": "Етапи життя",
    "level": "A2",
+   "section": "Люди та характер",
    "summary": "Ви навчитеся розповідати про життя людини від народження до пенсії.",
    "paragraphs": [
     "Про життя розповідають у passé composé. Народитися й померти беруть être: il est né, elle est morte. Зворотні дієслова теж: ils se sont mariés.",
@@ -321601,6 +322043,7 @@
   {
    "title": "Почуття й настрій",
    "level": "A2",
+   "section": "Почуття, думки й стосунки",
    "summary": "Ви навчитеся казати, що відчуваєте, чому, і підтримувати інших.",
    "paragraphs": [
     "Стан описують з être (je suis content) або avoir (j'ai peur, j'ai honte). Причину додають через de: je suis content de te voir, j'ai peur du noir.",
@@ -322955,6 +323398,7 @@
   {
    "title": "Шукати квартиру",
    "level": "A2",
+   "section": "Дім і побут",
    "summary": "Ви навчитеся читати оголошення, телефонувати власникові й питати про ціну.",
    "paragraphs": [
     "Louer має два значення: «здавати» і «винаймати». Хто здає, це le propriétaire, хто винаймає, le locataire.",
@@ -324357,6 +324801,7 @@
   {
    "title": "Кімнати, меблі й побутова техніка",
    "level": "A2",
+   "section": "Дім і побут",
    "summary": "Ви навчитеся описувати дім: що де стоїть і що чим роблять.",
    "paragraphs": [
     "Une chambre це тільки спальня. Кімната взагалі це une pièce. Les toilettes часто окремо від ванної і завжди у множині.",
@@ -325888,6 +326333,7 @@
   {
    "title": "Хатні справи",
    "level": "A2",
+   "section": "Дім і побут",
    "summary": "Ви навчитеся говорити про прибирання й домовлятися, хто що робить.",
    "paragraphs": [
     "Більшість хатніх справ французи «роблять»: faire + le, la, les. Faire la cuisine «готувати», faire le ménage «прибирати», faire les courses «ходити по продукти».",
@@ -327389,6 +327835,7 @@
   {
    "title": "Купувати продукти",
    "level": "A2",
+   "section": "Їжа й напої",
    "summary": "Ви навчитеся купувати на ринку й у крамницях: де що продають, скільки взяти, як запитати ціну.",
    "paragraphs": [
     "До крамниці йдуть з à (à la boulangerie), до людини з chez (chez le boulanger). Після слова кількості стоїть тільки de: un kilo de tomates, une bouteille d'eau.",
@@ -328932,6 +329379,7 @@
   {
    "title": "Готуємо: рецепт",
    "level": "A2",
+   "section": "Їжа й напої",
    "summary": "Ви навчитеся читати рецепт, пояснювати, як готувати, і говорити про смак.",
    "paragraphs": [
     "У рецептах вживають інфінітив (Couper les oignons) або наказовий спосіб (Coupez les oignons). Обидва означають те саме.",
@@ -330334,6 +330782,7 @@
   {
    "title": "У ресторані",
    "level": "A2",
+   "section": "Їжа й напої",
    "summary": "Ви навчитеся замовити столик і страви, запитати про склад і попросити рахунок.",
    "paragraphs": [
     "Замовляють словами Je voudrais… або Je vais prendre… Офіціанта кличуть Monsieur, s'il vous plaît! або Madame, s'il vous plaît! Слово «garçon» звучить неввічливо.",
@@ -331739,6 +332188,7 @@
   {
    "title": "Одяг і мода",
    "level": "A2",
+   "section": "Одяг і краса",
    "summary": "Ви навчитеся купувати одяг: розмір, колір, матеріал, примірка й обмін.",
    "paragraphs": [
     "Розмір одягу це la taille, а взуття la pointure. Продавець питає: Vous faites quelle taille? Відповідають: Je fais du 40.",
@@ -333267,6 +333717,7 @@
   {
    "title": "Тіло, здоров'я, лікар",
    "level": "A2",
+   "section": "Здоров'я й тіло",
    "summary": "Ви навчитеся пояснювати лікареві, що болить, і розуміти його поради.",
    "paragraphs": [
     "Болить: avoir mal à + частина тіла з артиклем (J'ai mal au ventre). Симптоми беруть avoir: j'ai de la fièvre, j'ai un rhume.",
@@ -334873,6 +335324,7 @@
   {
    "title": "У місті: як пройти",
    "level": "A2",
+   "section": "Місто, дорога й подорожі",
    "summary": "Ви навчитеся питати дорогу, розуміти пояснення й самі показувати шлях.",
    "paragraphs": [
     "Питають ввічливо: Excusez-moi, je cherche la poste. Або Pour aller à la gare, s'il vous plaît? У відповідь чуємо теперішній час (Vous prenez la première rue) чи наказ (Prenez la première rue).",
@@ -336371,6 +336823,7 @@
   {
    "title": "Транспорт і поїзд",
    "level": "A2",
+   "section": "Місто, дорога й подорожі",
    "summary": "Ви навчитеся купувати квиток, розуміти оголошення на вокзалі й говорити про запізнення.",
    "paragraphs": [
     "Сісти в транспорт: monter dans le train. Вийти: descendre du train. Поїхати ним: prendre le train. Пересадка: changer à Lyon або une correspondance.",
@@ -337776,6 +338229,7 @@
   {
    "title": "Подорож і готель",
    "level": "A2",
+   "section": "Місто, дорога й подорожі",
    "summary": "Ви навчитеся планувати відпустку, замовляти номер і розв'язувати проблеми в готелі.",
    "paragraphs": [
     "Відпустка й канікули у французькій завжди в множині: les vacances, en vacances. Їхати у відпустку: partir en vacances.",
@@ -339169,6 +339623,7 @@
   {
    "title": "Природа й погода",
    "level": "A2",
+   "section": "Природа й довкілля",
    "summary": "Ви навчитеся описувати краєвид, розуміти прогноз погоди й розповідати про прогулянку.",
    "paragraphs": [
     "Про погоду кажуть безособово: il fait (il fait doux), il y a (il y a du vent) або окремим дієсловом (il neige). У минулому тло описує imparfait: Il faisait froid.",
@@ -340520,6 +340975,7 @@
   {
    "title": "Навчання",
    "level": "A2",
+   "section": "Навчання й наука",
    "summary": "Ви навчитеся говорити про школу, університет, іспити й оцінки.",
    "paragraphs": [
     "Passer un examen означає «складати», а не «скласти»! Успішно скласти: réussir. Не скласти: rater.",
@@ -341910,6 +342366,7 @@
   {
    "title": "Професії й робота",
    "level": "A2",
+   "section": "Робота, покупки й гроші",
    "summary": "Ви навчитеся розповідати, ким і де ви працюєте, про графік, колег і зарплату.",
    "paragraphs": [
     "Професія після être без артикля: Elle est avocate. З c'est артикль потрібен: C'est une bonne avocate. Ким працюєте: Je travaille comme serveur.",
@@ -343363,6 +343820,7 @@
   {
    "title": "Шукати роботу",
    "level": "A2",
+   "section": "Робота, покупки й гроші",
    "summary": "Ви навчитеся читати вакансії, писати коротке резюме й відповідати на співбесіді.",
    "paragraphs": [
     "Кандидат надсилає un CV і une lettre de motivation. Роботодавець запрошує його на un entretien. Слово offre жіночого роду: une offre d'emploi.",
@@ -344609,6 +345067,7 @@
   {
    "title": "Спорт",
    "level": "A2",
+   "section": "Дозвілля, спорт і мистецтво",
    "summary": "Ви навчитеся говорити про тренування, матчі, перемоги й поразки.",
    "paragraphs": [
     "Заняття загалом: faire de (faire du judo, de la natation, de l'escalade). Ігри з м'ячем: jouer à (jouer au volley). З faire можна сказати про будь-який спорт.",
@@ -346029,6 +346488,7 @@
   {
    "title": "Кіно, книжки, музика",
    "level": "A2",
+   "section": "Дозвілля, спорт і мистецтво",
    "summary": "Ви навчитеся говорити про фільми, книжки й концерти, радити й відмовляти.",
    "paragraphs": [
     "Про що фільм: Ça parle de… або C'est l'histoire de… Сподобалося: Ça m'a plu. Не сподобалося: Ça ne m'a pas plu.",
@@ -347509,6 +347969,7 @@
   {
    "title": "Свята й запрошення",
    "level": "A2",
+   "section": "Дозвілля, спорт і мистецтво",
    "summary": "Ви навчитеся запрошувати, погоджуватися, відмовлятися й вітати зі святом.",
    "paragraphs": [
     "Запрошують так: Tu veux venir chez moi samedi? Ça te dit de dîner ensemble? Відмова потребує причини: C'est gentil, mais je ne peux pas, je travaille.",
@@ -348908,6 +349369,7 @@
   {
    "title": "Розмова по телефону",
    "level": "A2",
+   "section": "Спілкування",
    "summary": "Ви навчитеся телефонувати, просити покликати когось і залишати повідомлення.",
    "paragraphs": [
     "Французи відповідають Allô? і представляються словами C'est… або… à l'appareil: Bonjour, Paul Simon à l'appareil. Телефонувати комусь: téléphoner à, але appeler без прийменника.",
@@ -350316,6 +350778,7 @@
   {
    "title": "Комп'ютер та інтернет",
    "level": "A2",
+   "section": "Техніка й зв'язок",
    "summary": "Ви навчитеся говорити про сайти, пошту, соцмережі й розв'язувати прості технічні проблеми.",
    "paragraphs": [
     "Internet у французькій без артикля: chercher sur Internet, acheter sur Internet. На сайті: sur un site. В електронній пошті: par mail або par courriel.",
@@ -351673,6 +352136,7 @@
   {
    "title": "Гроші й банк",
    "level": "A2",
+   "section": "Робота, покупки й гроші",
    "summary": "Ви навчитеся платити, знімати гроші, відкривати рахунок і говорити про витрати.",
    "paragraphs": [
     "Гроші взагалі це l'argent (тільки однина). Готівка: en espèces або en liquide. Дрібні й решта: la monnaie. Монета: une pièce, банкнота: un billet.",
@@ -353054,6 +353518,7 @@
   {
    "title": "Тварини й домашні улюбленці",
    "level": "A2",
+   "section": "Природа й довкілля",
    "summary": "Ви навчитеся описувати тварин, розповідати про свого улюбленця й говорити з ветеринаром.",
    "paragraphs": [
     "Домашній улюбленець: un animal de compagnie або un animal domestique. Un animal у множині: des animaux. Так само un cheval, des chevaux; un oiseau, des oiseaux.",
@@ -354603,6 +355068,7 @@
   {
    "title": "Довкілля",
    "level": "A2",
+   "section": "Природа й довкілля",
    "summary": "Ви навчитеся говорити про сміття, енергію й щоденні звички, корисні для природи.",
    "paragraphs": [
     "Поради для всіх дають з il faut, on peut, on doit + інфінітив: On doit trier les déchets. Наслідок у майбутньому: Si on ne fait rien, il y aura moins de forêts.",
@@ -356116,6 +356582,7 @@
   {
    "title": "Документи й установи",
    "level": "A2",
+   "section": "Суспільство, країни й новини",
    "summary": "Ви навчитеся заповнювати бланки, записуватися на прийом і питати, які потрібні документи.",
    "paragraphs": [
     "У бланку nom означає прізвище, а prénom ім'я. Дату народження пишуть цифрами: день, місяць, рік.",
@@ -357539,6 +358006,7 @@
   {
    "title": "Крадіжка, пропажа, аварія",
    "level": "A2",
+   "section": "Суспільство, країни й новини",
    "summary": "Ви навчитеся розповідати, що сталося, викликати допомогу й подавати заяву в поліцію.",
    "paragraphs": [
     "Що сталося (подія): passé composé. Що було навколо (тло): imparfait. J'attendais le bus quand un homme a pris mon sac.",
@@ -358917,6 +359385,7 @@
   {
    "title": "Висловити думку",
    "level": "A2",
+   "section": "Спілкування",
    "summary": "Ви навчитеся казати, що думаєте, погоджуватися, заперечувати й пояснювати чому.",
    "paragraphs": [
     "Думку починають словами À mon avis, Pour moi, Je pense que, Je trouve que. Після que стоїть звичайне речення: Je pense que tu as raison. У французькій que не пропускають.",
@@ -360310,6 +360779,7 @@
    "sound": "nasales",
    "title": "Носові голосні",
    "level": "A1",
+   "section": "Голосні",
    "paragraphs": [
     "У французькій є носові голосні: повітря виходить і через рот, і через ніс, а [n] чи [m] після голосного не вимовляється.",
     "an / en – [ɑ̃] (enfant), on – [ɔ̃] (bon), in / ain / ein – [ɛ̃] (vin, pain)."
@@ -361025,6 +361495,7 @@
   {
    "title": "Німі кінцеві літери і зв'язування (liaison)",
    "level": "A1",
+   "section": "Приголосні",
    "paragraphs": [
     "Кінцеві приголосні здебільшого не вимовляються: petit [pəti], vous [vu], ils parlent [il paʁl]. Кінцеве e без наголосу теж німе.",
     "Якщо наступне слово починається з голосного, німа приголосна часто вимовляється й зливається з ним: vous avez [vuzave], les amis [lezami]."
@@ -361814,6 +362285,7 @@
     ]
    ],
    "level": "A1",
+   "section": "Голосні",
    "ca": {
     "title": "Les vocals e, é, è",
     "summary": "Aprendràs a pronunciar la e francesa segons l'accent i la posició.",
@@ -362553,6 +363025,7 @@
     ]
    ],
    "level": "A1",
+   "section": "Голосні",
    "ca": {
     "title": "Les vocals eu: [ø] i [œ]",
     "summary": "Aprendràs a pronunciar eu i œu, dues vocals que el català no té.",
@@ -363258,6 +363731,7 @@
     }
    ],
    "level": "A1",
+   "section": "Приголосні",
    "ca": {
     "title": "Le poisson, le jambon: ch, j, gn",
     "summary": "Aprendràs a pronunciar ch, j, g suau i gn.",
@@ -363967,6 +364441,7 @@
     }
    ],
    "level": "A1",
+   "section": "Приголосні",
    "ca": {
     "title": "L'homme, le héros: la h muda i la h aspirada",
     "summary": "Aprendràs per què es diu l'hôtel però le haricot.",
@@ -364714,6 +365189,7 @@
     }
    ],
    "level": "A1",
+   "section": "Вимова у мовленні",
    "ca": {
     "title": "Six, dix, huit: com sonen els nombres",
     "summary": "Aprendràs que alguns nombres es pronuncien de tres maneres.",
@@ -365554,6 +366030,7 @@
     }
    ],
    "level": "A1",
+   "section": "Голосні",
    "ca": {
     "title": "Les vocals o: beau i porte",
     "summary": "Aprendràs a distingir la o tancada i la o oberta.",
@@ -366132,6 +366609,7 @@
    "sound": "u-r",
    "title": "Звук [y] і літера r",
    "level": "A2",
+   "section": "Голосні",
    "paragraphs": [
     "Літера u звучить як [y]: губи округлені, як для «у», а язик – як для «і»: tu, rue. Сполучення ou звучить як [u]: tout, rue ≠ roue.",
     "Французьке r вимовляється задньою частиною язика біля м'якого піднебіння, гаркаво: [ʁ]."
@@ -366734,6 +367212,7 @@
     ]
    ],
    "level": "A2",
+   "section": "Наголос і склад",
    "ca": {
     "title": "L'accent i l'encadenament",
     "summary": "Aprendràs on cau l'accent en francès i com s'enllacen les paraules.",
@@ -367497,6 +367976,7 @@
     }
    ],
    "level": "A2",
+   "section": "Голосні",
    "ca": {
     "title": "Fille, oui, nuit: les semivocals",
     "summary": "Aprendràs tres sons ràpids que van enganxats a una vocal.",
@@ -368187,6 +368667,7 @@
     }
    ],
    "level": "A2",
+   "section": "Приголосні",
    "ca": {
     "title": "C, ç, g, gu: dues lletres, dos sons",
     "summary": "Aprendràs quan sonen suaus o durs la c i la g.",
@@ -376878,6 +377359,7 @@
     ]
    ],
    "level": "A1",
+   "section": "Спілкування",
    "ca": {
     "title": "Tu o vostè: tu i vous",
     "summary": "Aprendràs quan es tracta la gent de tu i quan de vous, i com es passa de l'un a l'altre.",
@@ -377133,6 +377615,7 @@
     }
    ],
    "level": "A1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A1 (1): être, avoir i la frase bàsica",
     "summary": "Comprova si recordes els primers verbs, els articles i les nacionalitats.",
@@ -377452,6 +377935,7 @@
     }
    ],
    "level": "A1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A1 (2): el present, les preguntes i els llocs",
     "summary": "Comprova els verbs en -er, les preguntes i les preposicions de lloc.",
@@ -377775,6 +378259,7 @@
     }
    ],
    "level": "A1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A1 (3): possessius, quantitats i verbs irregulars",
     "summary": "Comprova la família de mon, ce, du i els verbs vouloir, pouvoir, prendre.",
@@ -378118,6 +378603,7 @@
     }
    ],
    "level": "A1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Prova final A1",
     "summary": "Vint preguntes de tot el nivell A1.",
@@ -378435,6 +378921,7 @@
     }
    ],
    "level": "A1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: demanar al restaurant",
     "summary": "Un diàleg al restaurant per practicar un, le i du.",
@@ -378644,6 +379131,7 @@
     }
    ],
    "level": "A1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: conèixer algú a classe",
     "summary": "Un diàleg de primer dia per practicar les preguntes bàsiques.",
@@ -378854,6 +379342,7 @@
     }
    ],
    "level": "A2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A2 (1): el passé composé",
     "summary": "Comprova l'auxiliar, el participi i la negació en passat.",
@@ -379098,6 +379587,7 @@
     }
    ],
    "level": "A2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A2 (2): els pronoms",
     "summary": "Comprova le, lui, en, y i el seu lloc a la frase.",
@@ -379351,6 +379841,7 @@
     }
    ],
    "level": "A2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A2 (3): imparfait, futur i imperatiu",
     "summary": "Comprova les formes que serveixen per descriure, planejar i ordenar.",
@@ -379626,6 +380117,7 @@
     }
    ],
    "level": "A2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs A2 (4): comparar, mesurar el temps i enllaçar",
     "summary": "Comprova plus que, depuis, il y a i els relatius qui, que, où.",
@@ -379937,6 +380429,7 @@
     }
    ],
    "level": "A2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Prova final A2",
     "summary": "Vint preguntes de tot el nivell A2.",
@@ -380263,6 +380756,7 @@
     }
    ],
    "level": "A2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: una recepta a quatre mans",
     "summary": "Un diàleg a la cuina per practicar les quantitats i en.",
@@ -380494,6 +380988,7 @@
     }
    ],
    "level": "A2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: un cap de setmana a Lió",
     "summary": "Un relat en passat per practicar el passé composé.",
@@ -380705,6 +381200,7 @@
     ]
    ],
    "level": "B1",
+   "section": "Спілкування",
    "ca": {
     "title": "Connectors per escriure: d'abord, donc, pourtant",
     "summary": "Aprendràs a ordenar i lligar les idees d'un text o d'una exposició oral.",
@@ -380935,6 +381431,7 @@
     }
    ],
    "level": "B1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B1 (1): els temps del passat",
     "summary": "Comprova passé composé, imparfait i plus-que-parfait junts.",
@@ -381175,6 +381672,7 @@
     }
    ],
    "level": "B1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B1 (2): el condicional i la hipòtesi",
     "summary": "Comprova si + present, si + imparfait i els consells.",
@@ -381411,6 +381909,7 @@
     }
    ],
    "level": "B1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B1 (3): el subjuntiu",
     "summary": "Comprova les formes i la tria entre subjuntiu, indicatiu i infinitiu.",
@@ -381668,6 +382167,7 @@
     }
    ],
    "level": "B1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B1 (4): relatius, estil indirecte i passiva",
     "summary": "Comprova les maneres de construir frases llargues.",
@@ -381979,6 +382479,7 @@
     }
    ],
    "level": "B1",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Prova final B1",
     "summary": "Vint preguntes de tot el nivell B1.",
@@ -382288,6 +382789,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: una nit sense llum",
     "summary": "Un petit succés explicat per una veïna, amb passé composé i imparfait.",
@@ -382477,6 +382979,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: un dia de distraccions",
     "summary": "Una història per practicar el plus-que-parfait.",
@@ -382658,6 +383161,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: visitar un pis de lloguer",
     "summary": "Un diàleg amb la propietària per practicar qui, que, où i dont.",
@@ -382843,6 +383347,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: i si ens n'anéssim a viure al camp?",
     "summary": "Una parella somia desperta, amb si + imparfait i condicional.",
@@ -383036,6 +383541,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: la llista abans de marxar",
     "summary": "Preparatius de viatge per practicar il faut que i je veux que.",
@@ -383217,6 +383723,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: cartes a l'alcaldessa",
     "summary": "Els alumnes demanen canvis al poble amb je voudrais que.",
@@ -383390,6 +383897,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: per què has fet tard?",
     "summary": "Excuses a la feina per practicar la causa i la finalitat.",
@@ -383587,6 +384095,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: Nord o Sud?",
     "summary": "Dos amics comparen on viuen, amb alors que, par contre, même si i pourtant.",
@@ -383772,6 +384281,7 @@
     }
    ],
    "level": "B1",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: un sopar que dura",
     "summary": "Preparar un sopar per practicar depuis, pendant, dans i en.",
@@ -383982,6 +384492,7 @@
     }
    ],
    "level": "B2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B2 (1): subjuntiu passat, dubte i concessió",
     "summary": "Comprova el subjuntiu en construccions avançades.",
@@ -384222,6 +384733,7 @@
     }
    ],
    "level": "B2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B2 (2): hipòtesis i penediments",
     "summary": "Comprova el condicional passat i les hipòtesis sobre el passat.",
@@ -384471,6 +384983,7 @@
     }
    ],
    "level": "B2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B2 (3): infinitius, participis i passiva",
     "summary": "Comprova les formes no personals del verb.",
@@ -384737,6 +385250,7 @@
     }
    ],
    "level": "B2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Repàs B2 (4): connectors i matisos",
     "summary": "Comprova les paraules que ordenen un text formal.",
@@ -385014,6 +385528,7 @@
     }
    ],
    "level": "B2",
+   "section": "Повторення й тести",
    "ca": {
     "title": "Prova final B2",
     "summary": "Vint preguntes de tot el nivell B2.",
@@ -385327,6 +385842,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: el testimoni que no ha vist res",
     "summary": "Un interrogatori per practicar totes les negacions.",
@@ -385520,6 +386036,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: qui fa què abans de la festa",
     "summary": "Repartir tasques per practicar avant de, après avoir i quand + futur antérieur.",
@@ -385697,6 +386214,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: una discussió de parella",
     "summary": "Retrets i desitjos per practicar el subjuntiu amb sentiments.",
@@ -385890,6 +386408,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: què faries sense l'examen?",
     "summary": "Dues amigues parlen del futur i practiquen tots els usos del condicional.",
@@ -386083,6 +386602,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: el temps lliure",
     "summary": "Una enquesta sobre les aficions per practicar l'infinitiu amb à, de o res.",
@@ -386268,6 +386788,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: la classe de ioga",
     "summary": "Les instruccions de la professora per practicar el gérondif.",
@@ -386454,6 +386975,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: el butlletí de notícies",
     "summary": "Notícies de ràdio per practicar la passiva i el condicional de premsa.",
@@ -386661,6 +387183,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: fer d'intèrpret",
     "summary": "Transmetre un missatge per practicar l'estil indirecte.",
@@ -386842,6 +387365,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: el joc de les endevinalles",
     "summary": "Endevinalles per practicar els relatius compostos.",
@@ -387027,6 +387551,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: carretera tallada",
     "summary": "Una entrevista a la ràdio local per practicar causes i conseqüències formals.",
@@ -387224,6 +387749,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: després del partit",
     "summary": "Dos aficionats comparen equips per practicar totes les comparacions.",
@@ -387421,6 +387947,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: París o un poble?",
     "summary": "Un debat per practicar l'oposició i la concessió formals.",
@@ -387606,6 +388133,7 @@
     }
    ],
    "level": "B2",
+   "section": "Розмовні ситуації",
    "ca": {
     "title": "Situació: la casa dels avis",
     "summary": "Un record d'infantesa per practicar els noms sense article.",
@@ -387737,6 +388265,7 @@
   },
   {
    "title": "Іспити рівнів C1 і C2",
+   "section": "Іспити",
    "paragraphs": [
     "Офіційні дипломи DALF C1 і DALF C2 (Diplôme approfondi de langue française) видає Міністерство освіти Франції; іспити організовує France Éducation international. Дипломи безстрокові.",
     "TCF і TEF – тести, які часто вимагають для навчання, імміграції чи громадянства; їхні результати дійсні обмежений час.",

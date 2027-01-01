@@ -1,44 +1,27 @@
 """The grammar course: an index of units and one page per unit."""
 
-from flask import Blueprint, abort, render_template, request
+from flask import Blueprint, abort, render_template, request, url_for
 
-from flaskblog import features
+from flaskblog import lesson_list
 from flaskblog.grammar import service
 from flaskblog.i18n import gettext as _
 from flaskblog.models import GrammarUnit
 
 grammar = Blueprint('grammar', __name__)
 
-SORT_BY_NUMBER = 'number'
-SORT_BY_TOPIC = 'topic'
-SORT_ORDERS = (SORT_BY_NUMBER, SORT_BY_TOPIC)
-
-
 @grammar.route('/grammar')
 def index():
-    """All units, either in course order or grouped by topic (?sort=topic)."""
-    sort = request.args.get('sort', SORT_BY_NUMBER)
-    if sort not in SORT_ORDERS:
-        sort = SORT_BY_NUMBER
-
+    """The units, all or of a level, by number or by topic (flaskblog/lesson_list.py)."""
     units = GrammarUnit.query.order_by(GrammarUnit.number).all()
+    rows = [lesson_list.row(unit.number, url_for('grammar.unit', slug=unit.slug), unit.l_title,
+                            unit.l_summary, unit.section, unit.level) for unit in units]
     return render_template(
         'grammar_index.html',
         title=_('Граматика'),
-        sort=sort,
-        units=units,
-        sections=service.sections() if sort == SORT_BY_TOPIC else None,
+        lessons=lesson_list.arrange(rows),
         total=len(units),
-        pdf_choices=_pdf_choices([unit.level for unit in units]),
+        pdf_choices=lesson_list.pdf_choices([unit.level for unit in units]),
     )
-
-
-def _pdf_choices(levels):
-    """The book buttons of the course (flaskblog/lesson_pdf), when switched on."""
-    if not levels or not features.enabled('lesson_pdf'):
-        return []
-    from flaskblog.lesson_pdf import book_choices
-    return book_choices(levels)
 
 
 @grammar.route('/grammar/<string:slug>')

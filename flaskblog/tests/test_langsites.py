@@ -1449,6 +1449,39 @@ class OtherDictionariesTests(unittest.TestCase):
 
 class ConjugatorTests(AppTestCase):
 
+    def test_suggestions(self):
+        """Infinitives while one types, and when the verb is not found."""
+        for slug, query, verb in (('spanish', 'habl', 'hablar'), ('french', 'parl', 'parler'),
+                                  ('german', 'geh', 'gehen'), ('ukrainian', 'чита', 'читати')):
+            verbs = self.client.get('/{}/conjugator/verbs'.format(slug), query_string={'q': query}).get_json()['verbs']
+            self.assertIn(verb, [word.replace('\u0301', '') for word in verbs], slug)
+            self.assertLessEqual(len(verbs), 8)
+        self.assertEqual([], self.client.get('/spanish/conjugator/verbs?q=').get_json()['verbs'])
+        self.assertEqual([], self.client.get('/english/conjugator/verbs?q=go').get_json()['verbs'])  # no conjugator yet
+        body = self.client.get('/spanish/conjugator?verb=hablaar').get_data(as_text=True)
+        self.assertIn('Можливо, ви мали на увазі', body)
+        self.assertIn('href="/spanish/conjugator?verb=hablar"', body)
+        self.assertIn('data-verbs="/spanish/conjugator/verbs"', body)
+
+    def test_from_the_word_and_to_my_dictionary(self):
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        word = self.client.get('/spanish/dictionary/hablar').get_data(as_text=True)
+        self.assertIn('href="/spanish/conjugator?verb=hablar"', word)
+        self.assertNotIn('/conjugator?verb=', self.client.get('/spanish/dictionary/casa').get_data(as_text=True))
+        self.assertNotIn('/my-dictionary/save', self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True))
+        self.app.config['WTF_CSRF_ENABLED'] = False
+        user = self.create_user()
+        self.login_as(user)
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        import re
+        body = self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True)
+        form = re.search(r'(?s)action="/spanish/my-dictionary/save">.*?</form>', body).group()
+        fields = dict(re.findall(r'name="([^"]+)"[^>]*value="([^"]*)"', form))
+        self.client.post('/spanish/my-dictionary/save', data=fields)
+        from flaskblog.models import UserWord
+        self.assertEqual(['hablar'], [item.term for item in UserWord.query.filter_by(user_id=user.id)])
+        self.assertIn('у вашому словнику', self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True))
+
     def test_tables_from_wiktionary(self):
         from flaskblog.langsites import conjugator
         gehen = conjugator.conjugate('de', 'ging')

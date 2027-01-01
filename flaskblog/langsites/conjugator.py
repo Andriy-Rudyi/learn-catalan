@@ -199,6 +199,24 @@ def _is_verb(code, word):
     return any(entry['pos'] == 'verb' for entry in dictionary.lookup(code, word))
 
 
+def suggestions(code, prefix, limit=8):
+    """Infinitives that start with *prefix*."""
+    prefix = dictionary.key(prefix)
+    if not prefix or not available(code):
+        return []
+    if code not in VERBECC:
+        return [entry['w'] for entry in dictionary.suggestions(code, prefix, limit, FILE_NAME)]
+    idx = dictionary.index(code)
+    found = []
+    for position in idx.prefixed(prefix, 400):  # most words are not verbs
+        entry = idx.read(position)
+        if entry['pos'] == 'verb' and ' ' not in entry['w'] and entry['w'] not in found:
+            found.append(entry['w'])
+            if len(found) == limit:
+                break
+    return found
+
+
 def conjugate(code, query):
     """The tables for a verb given as its infinitive or any of its forms."""
     query = (query or '').strip()[:60]

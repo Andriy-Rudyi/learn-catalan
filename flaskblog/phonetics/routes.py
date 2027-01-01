@@ -1,6 +1,6 @@
 from flask import Blueprint, abort, render_template, request, url_for
 
-from flaskblog import features
+from flaskblog import features, lesson_list
 from flaskblog.i18n import content_language, gettext as _
 from flaskblog.phonetics import service, speech, trainer, twisters
 
@@ -11,11 +11,14 @@ phonetics.add_app_template_global(speech.page_config, 'speech_config')
 @phonetics.route('/phonetics')
 def index():
     lessons = service.load_lessons()
+    rows = [lesson_list.row(lesson['number'], url_for('phonetics.lesson', slug=lesson['slug']), lesson['title'],
+                            lesson.get('summary'), lesson['section'], lesson['level']) for lesson in lessons]
     return render_template(
         'phonetics_index.html',
         title=_('Фонетика'),
-        sections=service.sections(),
+        lessons=lesson_list.arrange(rows, service.SECTION_ORDER),
         total=len(lessons),
+        pdf_choices=lesson_list.pdf_choices([lesson['level'] for lesson in lessons]),
     )
 
 

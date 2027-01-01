@@ -1,0 +1,4 @@
+{#- The line under a lesson's title, the same in every language. Takes
+    subtitle: (part, language, its code, topic) and summary. -#}
+{% set part, native, code, topic = subtitle %}
+<p class="text-muted small lesson-subtitle">{{ part }}, <span lang="{{ code }}">{{ native }}</span>{% if topic %}: {{ _(topic) }}{% endif %}{% if summary %}<br>{{ summary }}{% endif %}</p>

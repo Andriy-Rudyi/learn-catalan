@@ -1,12 +1,12 @@
 """The lessons in the neutral shape that render.py prints (see its docstring):
-a Catalan grammar unit, or a lesson of a language section, in the language
+a Catalan grammar unit or phonetics lesson, or a lesson of a language section, in the language
 the visitor reads, the way their pages show it."""
 
 from datetime import date
 
 from flask import request
 
-from flaskblog.i18n import gettext as _
+from flaskblog.i18n import content_language, gettext as _
 
 
 def from_unit(unit):
@@ -17,6 +17,28 @@ def from_unit(unit):
         blocks += [('examples_heading', None), ('examples', examples)]
     return {'number': unit.number, 'title': unit.l_title, 'level': unit.level or '',
             'subtitle': unit.l_section, 'blocks': blocks, 'exercises': unit.l_exercises()}
+
+
+def from_phonetics(lesson):
+    """A Catalan phonetics lesson: its explanation, the table of sounds and
+    the words to practise, as on its page."""
+    lang = content_language()
+    blocks = [('html', lesson['explanation'])]
+    if lesson.get('sounds'):
+        rows = []
+        for sound in lesson['sounds']:
+            example = sound['example'] + (' [{}]'.format(sound['example_ipa']) if sound.get('example_ipa') else '')
+            how = sound.get(lang) or sound['uk']
+            rows.append([sound['spelling'], '[{}]'.format(sound['ipa']), example,
+                         how + (' ({})'.format(sound['note']) if sound.get('note') else '')])
+        blocks += [('heading', _('Звуки')),
+                   ('table', {'head': [_('Літери'), _('Звук'), _('Приклад'), _('Вимова')], 'rows': rows})]
+    if lesson.get('words'):
+        blocks += [('heading', _('Слова для тренування')),
+                   ('examples', [('{} [{}]'.format(word['ca'], word['ipa']), word.get(lang) or word['uk'])
+                                 for word in lesson['words']])]
+    return {'number': lesson['number'], 'title': lesson['title'], 'level': lesson['level'],
+            'subtitle': _(lesson['section']), 'blocks': blocks, 'exercises': lesson.get('exercises') or []}
 
 
 def from_section_lesson(item, number, page_name, hand='joined'):

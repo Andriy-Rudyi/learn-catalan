@@ -3,7 +3,7 @@
 ``langsites/data/<code>/content.json``::
 
     {"explained_in": "uk",
-     "grammar": [{"title": "...", "level": "A1", "paragraphs": ["..."],
+     "grammar": [{"title": "...", "level": "A1", "section": "Минулі часи", "paragraphs": ["..."],
                   "examples": [["text in the language", "translation"]],
                   "table": {"head": ["...", "..."], "rows": [["...", "..."]]},
                   "exercises": [{"instruction": "...",
@@ -19,6 +19,9 @@
      "conjugator": [... the same, a table of forms per verb ...],
      "course": [... the same ...],
      "text_example": "a short text for the Text page"}
+
+``section`` is the topic of the lesson in the list, always in Ukrainian and
+translated with the interface (flaskblog/lesson_list.py).
 
 ``picture``, ``more`` (the explanation in detail, in parts) and ``mistakes``
 are optional. A picture is described, not drawn: the site draws it in its own

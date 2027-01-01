@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{#- The home of a language, Catalan or a section (flaskblog/language_home.py). -#}
+{% from "partials/icons.html" import icon %}
+{% block content %}
+{% include "partials/langsite_header.html" %}
+<section class="hero">
+  <p class="hero-language" lang="{{ home_code }}">{{ home_native }}</p>
+  <h1>{{ home_title }}</h1>
+  <p class="lead mx-auto" style="max-width: 38rem;">
+    {{ _('Граматика, словник, дієвідміна дієслів, вимова й книжки в одному місці.') }}
+  </p>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+    {% if start_url %}<a class="btn btn-outline-info btn-lg px-4" href="{{ start_url }}" role="button">{{ _('Розпочати навчання') }}</a>{% endif %}
+    {% if sounds_url %}<a class="btn btn-outline-secondary btn-lg px-4" href="{{ sounds_url }}" role="button">{{ _('Почати з вимови') }}</a>{% endif %}
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  {% for part in cards %}
+  <div class="col-md-6 col-lg-4">
+    <a class="feature-card" href="{{ part.url }}">
+      <div class="feature-icon">{{ icon(part.icon, 'lc-icon') }}</div>
+      <h3>{{ part.name }}</h3>
+      <p>{{ part.about }}</p>
+      {% if not part.ready %}<span class="feature-count">{{ _('Готується') }}</span>
+      {% elif part.count %}<span class="feature-count">{{ part.count }}</span>{% endif %}
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+{% if not current_user.is_authenticated %}
+<div class="content-section text-center py-3">
+  <p class="mb-2">{{ _('Зареєструйтеся, щоб зберігати слова у «Мій словник» і стежити за прогресом.') }}</p>
+  <a class="btn btn-sm btn-outline-info" href="{{ url_for('users.register') }}">{{ _('Створити акаунт') }}</a>
+  <a class="btn btn-sm btn-link" href="{{ url_for('users.login') }}">{{ _('Увійти') }}</a>
+</div>
+{% endif %}
+{% endblock %}

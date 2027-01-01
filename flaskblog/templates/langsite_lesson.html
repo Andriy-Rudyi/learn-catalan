@@ -73,7 +73,7 @@
     {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
     {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.section_lesson', slug=lang_site.slug, page=page_key, number=number, hand=hand)) }}</span>{{ pdf_script() }}{% endif %}
   </div>
-  <p class="text-muted small">{{ page_name }} · <span lang="{{ lang_site.code }}">{{ lang_site.native }}</span></p>
+  {% with subtitle = (page_name, lang_site.native, lang_site.code, item.section), summary = none %}{% include "partials/lesson_subtitle.html" %}{% endwith %}
   {% if page_key == 'phonetics' %}<p class="small text-muted record-hint">🎙 {{ _('Запиши себе й порівняй') }}. {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}</p>{% endif %}
   {% if item.fallback %}<p class="small text-muted">{{ _('Цього уроку ще немає вашою мовою.') }}</p>{% endif %}
 

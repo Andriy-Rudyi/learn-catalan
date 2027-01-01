@@ -3,6 +3,7 @@ book of them (render.py lays it out like a grammar workbook).
 
 /grammar/<slug>/pdf             a Catalan grammar unit
 /grammar/pdf?level=A1           the Catalan grammar as a book (all of it without level)
+/phonetics/<slug>/pdf, /phonetics/pdf   the same of the Catalan phonetics
 /<section>/<page>/<n>/pdf       a lesson of a language section
 /<section>/<page>/pdf?level=B2&volume=2   a section's part as a book, a level at a time
 ?hand=plain                     the other model of handwriting (writing lessons, langsites/hands.py)
@@ -25,6 +26,7 @@ from flaskblog import features, sites
 from flaskblog.i18n import get_locale
 from flaskblog.i18n import gettext as _
 from flaskblog.lesson_pdf import render, source
+from flaskblog.phonetics import service as phonetics_service
 
 lesson_pdf = Blueprint('lesson_pdf', __name__)
 
@@ -151,6 +153,31 @@ def grammar_book():
     data = _cached(['ca-book', get_locale(), title, subtitle, lessons, labels],
                    lambda: render.book_pdf(title, subtitle, lessons, labels))
     return _send(data, 'catala-gramatica' + ('-' + suffix if suffix else ''))
+
+
+@lesson_pdf.route('/phonetics/<string:slug>/pdf')
+def phonetics_lesson(slug):
+    _on()
+    found = phonetics_service.get_lesson(slug)
+    if found is None:
+        abort(404)
+    lesson = source.from_phonetics(found)
+    labels = source.labels('Learn Catalan', _('Урок'))
+    data = _cached(['ca-phonetics', get_locale(), lesson, labels], lambda: render.lesson_pdf(lesson, labels))
+    return _send(data, 'catala-fonetica-{}-{}'.format(lesson['number'], slug))
+
+
+@lesson_pdf.route('/phonetics/pdf')
+def phonetics_book():
+    _on()
+    lessons, level, volume, total, suffix = _chosen(
+        [(lesson['level'], source.from_phonetics(lesson)) for lesson in phonetics_service.load_lessons()])
+    labels = source.labels('Learn Catalan', _('Урок'))
+    title = '{}: {}'.format(sites.DEFAULT.native, _('Фонетика'))
+    subtitle = _book_subtitle(lessons, level, volume, total)
+    data = _cached(['ca-phonetics-book', get_locale(), title, subtitle, lessons, labels],
+                   lambda: render.book_pdf(title, subtitle, lessons, labels))
+    return _send(data, 'catala-fonetica' + ('-' + suffix if suffix else ''))
 
 
 def _book_subtitle(lessons, level, volume, total):

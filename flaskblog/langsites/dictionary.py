@@ -122,9 +122,9 @@ def lookup(code, term):
     return [idx.read(position) for position in idx.positions(key(term))]
 
 
-def suggestions(code, prefix, limit=10):
+def suggestions(code, prefix, limit=10, name=FILE_NAME):
     """Headwords that start with *prefix*, each once."""
-    idx = index(code)
+    idx = index(code, name)
     words, seen = [], set()
     for position in idx.prefixed(key(prefix), limit * 3):
         entry = idx.read(position)

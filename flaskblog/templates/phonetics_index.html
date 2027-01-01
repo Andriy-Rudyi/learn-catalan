@@ -1,8 +1,12 @@
 {% extends "layout.html" %}
+{% from "partials/pdf.html" import pdf_books, pdf_script with context %}
 {% block meta_description %}{{ _('Каталонська вимова для українців: звуки, наголос і вимова у мовленні з транскрипцією, озвученими прикладами та вправами.') }}{% endblock %}
 {% block content %}
 <div class="grammar phonetics">
-  <h1>{{ _('Фонетика') }}</h1>
+  <div class="d-flex align-items-center gap-2">
+    <h1>{{ _('Фонетика') }}</h1>
+    {% if pdf_choices %}<div class="ms-auto">{{ pdf_books(pdf_choices, 'lesson_pdf.phonetics_book', (('урок', 'уроки', 'уроків'), ('lesson', 'lessons'))) }}</div>{{ pdf_script() }}{% endif %}
+  </div>
   <p class="text-muted">
     {{ _('Як звучить каталанська:') }} {{ plural(total, ('урок', 'уроки', 'уроків'), ('lesson', 'lessons')) }}
     {{ _('про звуки, наголос і вимову у мовленні. У кожному уроці є таблиця звуків із транскрипцією, слова для тренування з кнопкою 🔊 і вправи. За основу взято центральну (барселонську) вимову.') }}
@@ -21,29 +25,6 @@
     </div>
   {% endif %}
 
-  {% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
-
-  {% for section, lessons in sections %}
-    <div class="grammar-section">
-      <h3>{{ _(section) }} <span class="small text-muted">· {{ lessons|length }}</span></h3>
-      <div class="list-group">
-        {% for lesson in lessons %}
-          <a class="list-group-item list-group-item-action"
-             href="{{ url_for('phonetics.lesson', slug=lesson.slug) }}">
-            <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <span class="unit-number">{{ lesson.number }}</span>
-                <strong>{{ lesson.title }}</strong>
-                {% if lesson.summary %}
-                  <div class="small text-muted">{{ lesson.summary }}</div>
-                {% endif %}
-              </div>
-              <span class="badge bg-body-secondary text-body-secondary">{{ lesson.level }}</span>
-            </div>
-          </a>
-        {% endfor %}
-      </div>
-    </div>
-  {% endfor %}
+  {% include "partials/lesson_list.html" %}
 </div>
 {% endblock content %}

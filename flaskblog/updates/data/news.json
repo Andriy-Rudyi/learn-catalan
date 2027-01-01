@@ -1102,5 +1102,25 @@
    "ca": "Toca una paraula mentre llegeixes, o selecciona una expressió o una frase sencera, i afegeix-la a «El meu diccionari». La traducció ja hi és i la pots corregir. La frase del text es desa al costat.",
    "de": "Klicken Sie beim Lesen auf ein Wort oder markieren Sie einen Ausdruck oder einen ganzen Satz und fügen Sie ihn zu „Mein Wörterbuch“ hinzu. Die Übersetzung ist schon eingetragen, Sie können sie korrigieren. Der Satz aus dem Text wird mitgespeichert."
   }
+ },
+ {
+  "date": "2027-01-01",
+  "path": "/",
+  "title": {
+   "uk": "Уроки за рівнем і за темою в кожній мові",
+   "en": "Lessons by level and by topic in every language",
+   "es": "Lecciones por nivel y por tema en todos los idiomas",
+   "fr": "Des leçons par niveau et par thème dans chaque langue",
+   "ca": "Lliçons per nivell i per tema en totes les llengües",
+   "de": "Lektionen nach Niveau und Thema in jeder Sprache"
+  },
+  "text": {
+   "uk": "Тепер усі списки уроків працюють однаково: виберіть рівень і впорядкуйте уроки за номером або за темою.",
+   "en": "Every list of lessons now works the same way: pick a level, and put the lessons in order by number or by topic.",
+   "es": "Ahora todas las listas de lecciones funcionan igual: elige un nivel y ordena las lecciones por número o por tema.",
+   "fr": "Toutes les listes de leçons fonctionnent désormais de la même façon : choisissez un niveau et classez les leçons par numéro ou par thème.",
+   "ca": "Ara totes les llistes de lliçons funcionen igual: tria un nivell i ordena les lliçons per número o per tema.",
+   "de": "Alle Lektionslisten funktionieren jetzt gleich: Wählen Sie ein Niveau und ordnen Sie die Lektionen nach Nummer oder Thema."
+  }
  }
 ]

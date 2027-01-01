@@ -1,7 +1,8 @@
 {% extends "layout.html" %}
 {% block content %}
 {% include "partials/langsite_header.html" %}
-{% include "partials/langsite_search.html" %}
+<p class="small"><a href="{{ url_for('langsites.dictionary_page', slug=lang_site.slug) }}">← {{ _('До словника') }}</a></p>
+{% with search_url = url_for('langsites.dictionary_page', slug=lang_site.slug) %}{% include "partials/langsite_search.html" %}{% endwith %}
 {% macro listen(entry) -%}
 <button class="btn-speak" type="button" data-say="{{ entry.w }}" data-lang="{{ lang_site.code }}"
         aria-label="{{ _('Прослухати') }}: {{ entry.w }}" title="{{ _('Прослухати') }}">🔊</button>
@@ -12,7 +13,7 @@
 </div>
 {% for entry in entries %}
 {% set about = info(entry._n) if info else {'level': '', 'topics': [], 'dialects': []} %}
-<section class="mb-4">
+<section class="content-section mb-4">
   <div class="d-flex justify-content-between align-items-start gap-2">
     {% if entries | length > 1 %}<h2 class="h5" lang="{{ lang_site.code }}">{{ entry.w }}{% if entry.w != entries[0].w %} {{ listen(entry) }}{% endif %}</h2>{% else %}<span></span>{% endif %}
     {% if current_user.is_authenticated %}
@@ -29,6 +30,9 @@
     {% endif %}
   </div>
   {% include "partials/langsite_entry.html" %}
+  {% if conjugable and entry.pos == 'verb' %}
+  <p class="my-2"><a class="btn btn-sm btn-outline-info" href="{{ url_for('langsites.conjugator_page', slug=lang_site.slug, verb=entry.k) }}">{{ _('Дієвідміна дієслова «{term}»', term=entry.w) }}</a></p>
+  {% endif %}
   {% if about.level or about.topics or about.dialects %}
   <div class="small text-muted">
     {% for topic in about.topics %}{{ topic_label(topic) }} · {% endfor %}

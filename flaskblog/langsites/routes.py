@@ -9,8 +9,8 @@ from flask import (Blueprint, Response, abort, flash, jsonify, redirect, render_
 from flask_login import current_user, login_required
 from flask_sqlalchemy.pagination import Pagination
 
-from flaskblog import audiobooks, db, features, sites
-from flaskblog.i18n import get_locale, gettext as _
+from flaskblog import audiobooks, db, features, language_home, lesson_list, sites
+from flaskblog.i18n import get_locale, gettext as _, plural
 from flaskblog.langsites import trainer as section_trainer
 from flaskblog.langsites import (catalog, content as sections_content, conjugator, dictionary,
                                  hands, phrases, reading, strokes)
@@ -22,6 +22,7 @@ from flaskblog.vocabulary.forms import ActionForm, UserWordForm, UserWordNoteFor
 from flaskblog.vocabulary.routes import render_cards
 from flaskblog.permissions import is_admin
 from flaskblog.phonetics import twisters
+from flaskblog.phonetics.service import SECTION_ORDER
 
 langsites = Blueprint('langsites', __name__)
 
@@ -222,9 +223,23 @@ def _common(site):
 @langsites.route(_PREFIX + '/')
 def home(slug):
     site = _section(slug)
-    return render_template('langsite_home.html', title=site.native,
-                           words=dictionary.size(site.code) if dictionary.available(site.code) else 0,
-                           **_common(site))
+    common, content = _common(site), sections_content.load(site.code, get_locale())
+    cards = []
+    for part in common['section_pages']:
+        count, lessons = '', content.get(part['key'], ())
+        if part['key'] == 'dictionary' and part['ready']:
+            count = plural(dictionary.size(site.code), ('слово', 'слова', 'слів'), ('word', 'words'))
+        elif part['key'] in _LESSON_PAGES.split(',') and lessons:
+            count = plural(len(lessons), ('урок', 'уроки', 'уроків'), ('lesson', 'lessons'))
+        about = None
+        if part['key'] == 'grammar':
+            about = language_home.about_grammar({item.get('level') for item in lessons})
+        elif part['key'] == 'conjugator' and not conjugator.available(site.code):
+            about = _('Основні дієслова')  # tables of the commonest ones only
+        cards.append(language_home.card(part['key'], part['name'], part['icon'], part['url'], count,
+                                        about=about, ready=part['ready']))
+    return render_template('language_home.html', title=site.native,
+                           **language_home.page(site.code, site.native, cards), **common)
 
 
 @langsites.route(_PREFIX + '/<any({}):page>'.format(','.join(_EMPTY)))
@@ -490,6 +505,8 @@ def word(slug, word):
     return render_template('langsite_word.html', title=entries[0]['w'].replace('́', ''),
                            entries=entries, languages=_languages(site), saved=_saved_terms(site),
                            action_form=ActionForm(), info=listing.info if listing is not None else None,
+                           conjugable=(conjugator.available(site.code)
+                                       and any(entry['pos'] == 'verb' for entry in entries)),
                            dialect_label=dialect_label, topic_label=topic_label, **_common(site))
 
 
@@ -699,6 +716,22 @@ _EXAMPLE_VERBS = {
 }
 
 
+def _similar_verbs(site, query):
+    """Verbs that begin like a word that is not one: with all its letters, or
+    with the most of them."""
+    for length in range(len(query), 1, -1):
+        found = conjugator.suggestions(site.code, query[:length], 5)
+        if found:
+            return found
+    return []
+
+
+@langsites.route(_PREFIX + '/conjugator/verbs')
+def conjugator_verbs(slug):
+    """Infinitives starting with ``?q=``, like main.api_verbs."""
+    return jsonify(verbs=conjugator.suggestions(_section(slug).code, (request.args.get('q') or '')[:60]))
+
+
 @langsites.route(_PREFIX + '/conjugator')
 def conjugator_page(slug):
     site = _section(slug)
@@ -719,11 +752,15 @@ def conjugator_page(slug):
                            query=query, result=result, moods=moods, languages=_languages(site),
                            entries=[entry for entry in entries if entry['pos'] == 'verb'][:1],
                            examples=_EXAMPLE_VERBS.get(site.code, ()), available=conjugator.available(site.code),
+                           suggestions=_similar_verbs(site, query) if query and not result else (),
+                           saved=_saved_terms(site), action_form=ActionForm(),
                            items=content.get('conjugator', ()), explained_in=content.get('explained_in', 'uk'),
                            **_common(site))
 
 
 _LESSON_PAGES = 'grammar,vocabulary,phonetics,writing,course'
+# Topics with an order of their own; the others come in the order of the course.
+_TOPICS = {'phonetics': SECTION_ORDER}
 
 
 def _summary(item):
@@ -783,14 +820,16 @@ def content_page(slug, page):
         abort(404)
     content = sections_content.load(site.code, get_locale())
     name = next(_(label) for key, label, _icon in PAGES if key == page)
-    items = [dict(item, summary=_summary(item)) for item in content.get(page, ())]
-    pdf_choices = []
-    if items and features.enabled('lesson_pdf'):
-        from flaskblog.lesson_pdf import book_choices
-        pdf_choices = book_choices([item.get('level') for item in items])
+    items = content.get(page, ())
+    explained_in = content.get('explained_in', 'uk')
+    rows = [lesson_list.row(number, url_for('langsites.lesson', slug=site.slug, page=page, number=number),
+                            item['title'], _summary(item), item.get('section'), item.get('level'),
+                            item.get('explained_in') or explained_in)
+            for number, item in enumerate(items, 1)]
     return render_template('langsite_content.html', title=name, page_key=page, page_name=name,
-                           items=items, explained_in=content.get('explained_in', 'uk'),
-                           trainer_url=_trainer_url(site, page), pdf_choices=pdf_choices,
+                           total=len(items), lessons=lesson_list.arrange(rows, _TOPICS.get(page, ())),
+                           trainer_url=_trainer_url(site, page), 
+                           pdf_choices=lesson_list.pdf_choices([item.get('level') for item in items]),
                            hand=_hand() if page == 'writing' else None, **_common(site))
 
 

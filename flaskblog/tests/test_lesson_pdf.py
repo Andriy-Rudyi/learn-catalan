@@ -94,6 +94,16 @@ class LessonPdfTests(AppTestCase):
         self.assertIn('Der Film, den ich sehe', ''.join(book))
         self.assertEqual(404, self.client.get('/german/grammar/9999/pdf').status_code)
 
+    def test_catalan_phonetics(self):
+        text = ' '.join(self.get_pdf('/phonetics/naholos/pdf'))
+        for words in ('Наголос і знак наголосу', 'Слова для тренування', 'cantar', 'kənˈta', 'співати', 'Відповіді'):
+            self.assertIn(words, text)
+        self.assertIn('Голосні', ' '.join(self.get_pdf('/phonetics/pdf?level=A2')))
+        self.assertEqual(404, self.client.get('/phonetics/nothing-here/pdf').status_code)
+        self.app.config['LESSON_PDF'] = False
+        self.assertEqual(404, self.client.get('/phonetics/naholos/pdf').status_code)
+        self.assertNotIn('/phonetics/naholos/pdf', self.client.get('/phonetics/naholos').get_data(as_text=True))
+
     def test_practice_sheets(self):
         """A writing lesson: its letters with their words, then a page of empty lines."""
         for number, word in ((1, 'та́то'), (6, 'па́спорт'), (10, 'Щасливої дороги!')):
