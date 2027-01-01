@@ -1,0 +1,38 @@
+{#- How far the reader is in a book (flaskblog/reader/progress.py): a bar with
+    its percentage, on the cards of a library, the page of a book and "My page". -#}
+{% macro progress_bar(percent, done) -%}
+<span class="reading-progress{% if done %} is-done{% endif %}">
+  <span class="reading-progress-track" aria-hidden="true"><span class="reading-progress-fill" style="width: {{ percent }}%"></span></span>
+  <span class="reading-progress-text">{% if done %}{{ _('Прочитано') }}{% else %}{{ _('Прочитано {percent}%', percent=percent) }}{% endif %}</span>
+</span>
+{%- endmacro %}
+
+{#- Beside a chapter or scene in the contents. -#}
+{% macro part_mark(state, number) -%}
+{% set percent = state.parts.get(number, 0) if state else 0 %}
+{% if percent == 100 %}<span class="reading-mark is-done" title="{{ _('Прочитано') }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg><span class="visually-hidden">{{ _('Прочитано') }}</span></span>
+{% elif percent %}<span class="reading-mark" title="{{ _('Прочитано {percent}%', percent=percent) }}">{{ percent }}%</span>{% endif %}
+{%- endmacro %}
+
+{#- On the page of a book: the bar and the button to go on; `start_url` is its beginning. -#}
+{% macro book_progress(state, continue_url, continue_label, start_url, lang) -%}
+{% if state %}
+<div class="reading-cover-progress">{{ progress_bar(state.percent, state.done) }}</div>
+{% endif %}
+{% if state and not state.done %}
+<a class="btn btn-info mt-3" href="{{ continue_url }}">{{ _('Продовжити') }}: <span lang="{{ lang }}">{{ continue_label }}</span></a>
+{% else %}
+<a class="btn btn-info mt-3" href="{{ start_url }}">{% if state %}{{ _('Читати ще раз') }}{% else %}{{ _('Почати читати') }}{% endif %}</a>
+{% endif %}
+{%- endmacro %}
+
+{#- Under the contents: forget it all. -#}
+{% macro reset_form(state, url, token) -%}
+{% if state %}
+<form class="reading-reset" method="POST" action="{{ url }}"
+      onsubmit='return confirm({{ _('Скинути прогрес цієї книги? Позначки розділів зникнуть.') | tojson }});'>
+  <input type="hidden" name="csrf_token" value="{{ token }}">
+  <button class="btn btn-link btn-sm p-0" type="submit">{{ _('Скинути прогрес') }}</button>
+</form>
+{% endif %}
+{%- endmacro %}

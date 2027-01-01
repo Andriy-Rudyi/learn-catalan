@@ -298,6 +298,7 @@ def logout():
 @users.route("/account", methods=['GET', 'POST'])
 @login_required
 def account():
+    from flaskblog.reader import progress
     form = UpdateAccountForm()
     if not current_user.has_email:
         # An account made with Telegram may stay without an email.
@@ -331,7 +332,8 @@ def account():
         'static', filename='profile_pics/' + current_user.image_file)
     return render_template('account.html', title=_('Моя сторінка'),
                            image_file=image_file, form=form,
-                           counts=user_word_counts(current_user.id),
+                           counts=user_word_counts(current_user.id), my_books=progress.of_reader(),
+                           continue_url=progress.continue_url,
                            telegram=_telegram(), google=_google(), disconnect_form=ActionForm(),
                            resend_form=ActionForm())
 

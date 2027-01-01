@@ -812,6 +812,30 @@ here: the text is the author's).
   `"record_now": true` lets the audiobook workflow record them already (the
   owner's choice); other works waiting for their day are not recorded,
   since the recordings go to a public release.
+- **Progress.** The site remembers how far each logged-in reader has got in
+  every chapter and scene (`flaskblog/reader/progress.py`,
+  `static/reading-progress.js`, table `reading_progress`). A place counts once
+  it has been on the screen for 5 to 20 seconds, by the number of words there,
+  so leafing through is not reading; the furthest word is sent every 15 seconds
+  at most and when the page is left. At the end of a chapter it can be marked
+  as read, or not read, by hand. The percentage is of words: on the cards of
+  the library, on the book's page (with a mark by each chapter, "Continue" and
+  "Reset progress") and for all books under "My reading" on `/account`.
+  `#continue` after a chapter's address opens the place reached. The audiobook
+  keeps its own place, in the browser.
+- **Reminders** (`/reading-reminder`, `flaskblog/reminders/`): every day, on
+  chosen days of the week, every two weeks or once a month, at the reader's own
+  hour and time zone, for a chosen book or the one being read; on a day already
+  read on, none comes. They go out as notifications of the browser (Web Push:
+  an empty message signed with a key made from `SECRET_KEY`, so there is
+  nothing to set up; after `SECRET_KEY` changes readers save the reminder
+  again) and, with `LANGS_BOT_TOKEN` (the token of @langs_app) in the site's
+  environment, in Telegram. The same schedule can be added to the reader's
+  calendar. There is no cron job: each process of the site looks every two
+  minutes for what is due (`send.py`), so on a host that puts the site to sleep
+  something must keep it awake (`/healthz`); a reminder more than three hours
+  late is left out. Not by email: Render's free plan blocks the mail ports.
+  iPhones show notifications only of a site added to the home screen.
 - `READING=False` removes the section and its menu item; it does not
   depend on `READER` (the main site has reading without the /text page).
 - The dictionary covers the play: its words that were missing (1,313:
@@ -2287,6 +2311,9 @@ go to `/healthz`: it answers `ok` before anything else and never opens the
 database. Pinging a page every few minutes kept Neon's free database awake
 day and night, and in December 2026 its free hours ran out and the main
 site stopped.
+The reading reminders do ask the database every two minutes while the site
+is awake (`flaskblog/reminders/send.py`): fine on Supabase, which does not
+count hours, but not on a plan like Neon's.
 
 ### Oracle Cloud (Always Free)
 

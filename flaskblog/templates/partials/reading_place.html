@@ -1,0 +1,12 @@
+{#- At the end of a chapter or scene: how much of it is read and the mark by
+    hand (static/reading-progress.js, flaskblog/reader/progress.py). `place` is
+    None when nobody is logged in. -#}
+<div class="reading-place" id="reading-place">
+  {% if place %}
+  <p class="mb-0"><span id="reading-place-part"></span> <span class="text-muted">{{ _('Уся книга') }}: <span id="reading-place-book"></span></span></p>
+  <button class="btn btn-sm btn-outline-info" type="button" id="reading-place-mark" hidden></button>
+  <p class="small text-danger mb-0" id="reading-place-error" role="alert" hidden></p>
+  {% else %}
+  <p class="small text-muted mb-0"><a href="{{ url_for('users.login', next=request.path) }}">{{ _('Увійдіть') }}</a>, {{ _('щоб сайт пам’ятав, де ви зупинилися, і показував, скільки прочитано.') }}</p>
+  {% endif %}
+</div>

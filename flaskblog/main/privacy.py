@@ -3,7 +3,8 @@
 What it says must stay true to the code: what is kept (models.py), where it
 goes (Render and Supabase in Frankfurt, audio on Cloudflare R2, encrypted
 backups as GitHub artifacts, the AI provider of the person's own key, Google
-and Telegram when they log in with them), the cookies (security.py, i18n)
+and Telegram when they log in with them, the browser's push service and
+Telegram for the reading reminders), the cookies (security.py, i18n)
 and the account's deletion (users.routes.delete_account). Change it with
 them, and the date: UPDATED.
 
@@ -16,7 +17,7 @@ from flask import current_app, url_for
 
 from flaskblog.i18n import get_locale
 
-UPDATED = '2026-12-31'
+UPDATED = '2027-01-01'
 
 UK = [
     ('who', 'Хто відповідає за ваші дані',
@@ -30,6 +31,9 @@ UK = [
      'username, які вони передають, і email від Google. Лише щоб упізнати вас під час входу.</li>'
      '<li><strong>Навчання:</strong> слова в «Моєму словнику», розклад їх повторення, ваші конспекти '
      '(текст і слова з них) і нотатки до книг. Це ваші матеріали: їх бачите тільки ви.</li>'
+     '<li><strong>Читання й нагадування:</strong> які книги ви читаєте і скільки прочитали, щоб продовжити з '
+     'того самого місця. Якщо ви поставили нагадування: його розклад, ваш часовий пояс і адреса сповіщень '
+     'вашого браузера. Це теж бачите тільки ви.</li>'
      '<li><strong>Ваші ключі ШІ:</strong> якщо ви додали власний ключ до сервісу ШІ, ми зберігаємо його '
      'зашифрованим і показуємо лише останні символи.</li>'
      '<li><strong>Те, що ви надсилаєте на сайт:</strong> пропозиції слів і перекладів, коментарі. Вони '
@@ -58,6 +62,9 @@ UK = [
      'відкриваєте сайт у Telegram.</li>'
      '<li><strong>YouTube</strong> (Google): лише якщо ви запускаєте відео в уроці чи анкеті викладача; до натискання нічого '
      'звідти не завантажується.</li>'
+     '<li><strong>Сервіс сповіщень вашого браузера</strong> (Google, Mozilla, Apple або Microsoft): лише якщо '
+     'ви ввімкнули нагадування; він отримує порожній сигнал без тексту. Якщо ви вибрали Telegram, текст '
+     'нагадування з назвою книги надсилає він.</li>'
      '<li><strong>Сервіс ШІ, ключ якого ви додали</strong> (наприклад, Google Gemini, OpenAI, Anthropic): '
      'отримує фото конспекту, виділений текст або вашу розмову з ШІ-помічником (і назву '
      'сторінки, на якій ви його відкрили), тільки коли ви натискаєте '
@@ -105,6 +112,9 @@ EN = [
      'name and username they pass on, and the email from Google. Only to recognise you when you log in.</li>'
      '<li><strong>Learning:</strong> the words in “My dictionary”, their review schedule, your notes (their '
      'text and words) and your notes on the books you read. These are your materials: only you see them.</li>'
+     '<li><strong>Reading and reminders:</strong> which books you read and how far you have got, so that you '
+     'can go on from the same place. If you set a reminder: its schedule, your time zone and the '
+     'notification address of your browser. Only you see this too.</li>'
      '<li><strong>Your AI keys:</strong> if you added a key of your own for an AI service, we keep it '
      'encrypted and show only its last characters.</li>'
      '<li><strong>What you send to the site:</strong> suggested words and translations, comments. Others '
@@ -135,6 +145,9 @@ EN = [
      'site in Telegram.</li>'
      '<li><strong>YouTube</strong> (Google): only if you play a video in a lesson or on a teacher’s page; nothing loads from there '
      'before you press it.</li>'
+     '<li><strong>Your browser’s notification service</strong> (Google, Mozilla, Apple or Microsoft): only if '
+     'you turned reminders on; it gets an empty signal without text. If you chose Telegram, it delivers '
+     'the text of the reminder with the title of the book.</li>'
      '<li><strong>The AI service whose key you added</strong> (for example Google Gemini, OpenAI, '
      'Anthropic): receives a photo of notes, the text you selected or your conversation with the AI assistant '
      '(and the title of the page you opened it on), '
@@ -183,6 +196,9 @@ ES = [
      'nombre y el usuario que transmiten, y el email de Google. Solo para reconocerte al entrar.</li>'
      '<li><strong>Aprendizaje:</strong> las palabras de «Mi diccionario», su calendario de repaso, tus '
      'apuntes (su texto y sus palabras) y tus notas de los libros. Son tus materiales: solo los ves tú.</li>'
+     '<li><strong>Lectura y recordatorios:</strong> qué libros lees y cuánto has leído, para seguir desde el '
+     'mismo punto. Si creaste un recordatorio: su horario, tu zona horaria y la dirección de '
+     'notificaciones de tu navegador. Esto también lo ves solo tú.</li>'
      '<li><strong>Tus claves de IA:</strong> si añadiste una clave propia de un servicio de IA, la guardamos '
      'cifrada y mostramos solo sus últimos caracteres.</li>'
      '<li><strong>Lo que envías al sitio:</strong> propuestas de palabras y traducciones, comentarios. Otras '
@@ -214,6 +230,9 @@ ES = [
      'Telegram.</li>'
      '<li><strong>YouTube</strong> (Google): solo si reproduces un vídeo de una lección o de un profesor; antes de pulsarlo no '
      'se carga nada de allí.</li>'
+     '<li><strong>El servicio de notificaciones de tu navegador</strong> (Google, Mozilla, Apple o Microsoft): '
+     'solo si activaste los recordatorios; recibe una señal vacía, sin texto. Si elegiste Telegram, este '
+     'entrega el texto del recordatorio con el título del libro.</li>'
      '<li><strong>El servicio de IA cuya clave añadiste</strong> (por ejemplo Google Gemini, OpenAI, '
      'Anthropic): recibe la foto de los apuntes, el texto seleccionado o tu conversación con el asistente de '
      'IA (y el título de la página donde lo abriste), solo cuando pulsas el botón, y los '
@@ -267,6 +286,9 @@ FR = [
      'connexion.</li>'
      '<li><strong>Apprentissage :</strong> les mots de « Mon dictionnaire », leur calendrier de révision, '
      'vos notes (leur texte et leurs mots) et vos notes sur les livres. Ce sont vos documents : vous seul les voyez.</li>'
+     '<li><strong>Lecture et rappels :</strong> les livres que vous lisez et où vous en êtes, pour reprendre '
+     'au même endroit. Si vous avez créé un rappel : son horaire, votre fuseau horaire et l’adresse de '
+     'notification de votre navigateur. Cela aussi, vous seul le voyez.</li>'
      '<li><strong>Vos clés d’IA :</strong> si vous avez ajouté votre propre clé d’un service d’IA, nous la '
      'conservons chiffrée et n’en montrons que les derniers caractères.</li>'
      '<li><strong>Ce que vous envoyez au site :</strong> propositions de mots et de traductions, '
@@ -300,6 +322,9 @@ FR = [
      'ouvrez le site dans Telegram.</li>'
      '<li><strong>YouTube</strong> (Google) : seulement si vous lancez une vidéo dans une leçon ou une fiche de professeur ; rien n’en est '
      'chargé avant que vous appuyiez dessus.</li>'
+     '<li><strong>Le service de notifications de votre navigateur</strong> (Google, Mozilla, Apple ou '
+     'Microsoft) : seulement si vous avez activé les rappels ; il reçoit un signal vide, sans texte. Si '
+     'vous avez choisi Telegram, c’est lui qui remet le texte du rappel avec le titre du livre.</li>'
      '<li><strong>Le service d’IA dont vous avez ajouté la clé</strong> (par exemple Google Gemini, OpenAI, '
      'Anthropic) : reçoit la photo de vos notes, le texte sélectionné ou votre conversation avec l’assistant '
      'IA (et le titre de la page où vous l’avez ouvert), seulement quand vous appuyez sur le '
@@ -351,6 +376,9 @@ CA = [
      'nom i l’usuari que transmeten, i el correu de Google. Només per reconèixer-te quan entres.</li>'
      '<li><strong>Aprenentatge:</strong> les paraules de «El meu diccionari», el calendari de repàs, els '
      'teus apunts (el text i les paraules) i les teves notes dels llibres. Són els teus materials: només els veus tu.</li>'
+     '<li><strong>Lectura i recordatoris:</strong> quins llibres llegeixes i quant n’has llegit, per continuar '
+     'des del mateix lloc. Si has creat un recordatori: l’horari, la teva zona horària i l’adreça de '
+     'notificacions del teu navegador. Això també només ho veus tu.</li>'
      '<li><strong>Les teves claus d’IA:</strong> si has afegit una clau pròpia d’un servei d’IA, la guardem '
      'xifrada i només en mostrem els últims caràcters.</li>'
      '<li><strong>El que envies al lloc:</strong> propostes de paraules i traduccions, comentaris. Altres '
@@ -381,6 +409,9 @@ CA = [
      'Telegram.</li>'
      '<li><strong>YouTube</strong> (Google): només si reprodueixes un vídeo d’una lliçó o d’un professor; abans de prémer-lo no '
      'se’n carrega res.</li>'
+     '<li><strong>El servei de notificacions del teu navegador</strong> (Google, Mozilla, Apple o Microsoft): '
+     'només si has activat els recordatoris; rep un senyal buit, sense text. Si has triat Telegram, és ell '
+     'qui lliura el text del recordatori amb el títol del llibre.</li>'
      '<li><strong>El servei d’IA la clau del qual has afegit</strong> (per exemple Google Gemini, OpenAI, '
      'Anthropic): rep la foto dels apunts, el text seleccionat o la teva conversa amb l’assistent d’IA (i el '
      'títol de la pàgina on l’has obert), només '
@@ -435,6 +466,9 @@ DE = [
      'bei der Anmeldung wiederzuerkennen.</li>'
      '<li><strong>Lernen:</strong> die Wörter in „Mein Wörterbuch“, ihr Wiederholungsplan, Ihre Notizen (Text '
      'und Wörter) und Ihre Notizen zu Büchern. Das sind Ihre Materialien: Nur Sie sehen sie.</li>'
+     '<li><strong>Lesen und Erinnerungen:</strong> welche Bücher Sie lesen und wie weit Sie gekommen sind, '
+     'damit Sie an derselben Stelle weiterlesen können. Wenn Sie eine Erinnerung eingerichtet haben: ihr '
+     'Zeitplan, Ihre Zeitzone und die Benachrichtigungsadresse Ihres Browsers. Auch das sehen nur Sie.</li>'
      '<li><strong>Ihre KI-Schlüssel:</strong> Wenn Sie einen eigenen Schlüssel für einen KI-Dienst hinzugefügt '
      'haben, speichern wir ihn verschlüsselt und zeigen nur seine letzten Zeichen an.</li>'
      '<li><strong>Was Sie an die Website senden:</strong> vorgeschlagene Wörter und Übersetzungen, Kommentare. '
@@ -467,6 +501,9 @@ DE = [
      'Website in Telegram öffnen.</li>'
      '<li><strong>YouTube</strong> (Google): nur, wenn Sie in einer Lektion oder einem Lehrprofil ein Video abspielen; vorher wird von '
      'dort nichts geladen.</li>'
+     '<li><strong>Der Benachrichtigungsdienst Ihres Browsers</strong> (Google, Mozilla, Apple oder Microsoft): '
+     'nur, wenn Sie Erinnerungen eingeschaltet haben; er erhält ein leeres Signal ohne Text. Wenn Sie '
+     'Telegram gewählt haben, stellt es den Text der Erinnerung mit dem Buchtitel zu.</li>'
      '<li><strong>Der KI-Dienst, dessen Schlüssel Sie hinzugefügt haben</strong> (zum Beispiel Google Gemini, '
      'OpenAI, Anthropic): erhält ein Foto der Notizen, den markierten Text oder Ihr Gespräch mit dem '
      'KI-Assistenten (und den Titel der Seite, auf der Sie ihn geöffnet haben), nur wenn Sie die Schaltfläche '

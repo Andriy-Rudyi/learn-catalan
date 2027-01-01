@@ -9,6 +9,7 @@
     {% if listen_part %} <span class="nav-divider" aria-hidden="true"></span><a href="{{ listen_part }}">🎧 {{ _('Слухати') }}</a>{% endif %}
   </p>
 
+  {% include "partials/reading_resume.html" %}
   <div class="reader-grid has-modes">
     <section class="content-section reader-main">
       <header class="play-head" lang="ca">
@@ -34,6 +35,7 @@
       </div>
       <p class="small text-muted mt-3 mb-0">{{ _('Натисніть слово. З клавіатури: стрілки ← → і Enter.') }}
         {{ _('Виділіть кілька слів, щоб перекласти їх разом (з клавіатури: Shift і стрілки).') }}</p>
+      {% include "partials/reading_place.html" %}
     </section>
 
     <div class="reader-side">

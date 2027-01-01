@@ -1123,5 +1123,26 @@
    "ca": "Ara totes les llistes de lliçons funcionen igual: tria un nivell i ordena les lliçons per número o per tema.",
    "de": "Alle Lektionslisten funktionieren jetzt gleich: Wählen Sie ein Niveau und ordnen Sie die Lektionen nach Nummer oder Thema."
   }
+ },
+ {
+  "date": "2027-01-01",
+  "path": "/reading",
+  "feature": "reading",
+  "title": {
+   "uk": "Сайт пам’ятає, де ви зупинилися в книзі",
+   "en": "The site remembers where you stopped in a book",
+   "es": "El sitio recuerda dónde dejaste el libro",
+   "fr": "Le site retient où vous en êtes dans un livre",
+   "ca": "El lloc recorda on vas deixar el llibre",
+   "de": "Die Website merkt sich, wo Sie im Buch aufgehört haben"
+  },
+  "text": {
+   "uk": "Видно, скільки прочитано в кожному розділі й у всій книзі, а «Продовжити» відкриває те саме місце. Можна поставити нагадування: щодня, щотижня чи як вам зручно.",
+   "en": "You see how much of each chapter and of the whole book you have read, and “Continue” opens the same place. You can also set a reminder: every day, every week or as it suits you.",
+   "es": "Ves cuánto has leído de cada capítulo y de todo el libro, y «Continuar» abre el mismo punto. También puedes crear un recordatorio: cada día, cada semana o como te convenga.",
+   "fr": "Vous voyez ce que vous avez lu de chaque chapitre et de tout le livre, et « Continuer » ouvre le même endroit. Vous pouvez aussi créer un rappel : chaque jour, chaque semaine ou à votre rythme.",
+   "ca": "Veus quant has llegit de cada capítol i de tot el llibre, i «Continua» obre el mateix lloc. També pots crear un recordatori: cada dia, cada setmana o com et vagi bé.",
+   "de": "Sie sehen, wie viel Sie von jedem Kapitel und vom ganzen Buch gelesen haben, und „Weiter“ öffnet dieselbe Stelle. Sie können auch eine Erinnerung einrichten: täglich, wöchentlich oder wie es Ihnen passt."
+  }
  }
 ]

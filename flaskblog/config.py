@@ -98,6 +98,10 @@ class Config:
     # the bot's name; TELEGRAM_BOT_ID= (empty) takes the buttons away.
     TELEGRAM_BOT_ID = os.getenv('TELEGRAM_BOT_ID', '9262856540')
 
+    # The same bot's token (from @BotFather): with it reading reminders can also
+    # come in Telegram (flaskblog/reminders/send.py).
+    LANGS_BOT_TOKEN = os.getenv('LANGS_BOT_TOKEN')
+
     # Log in with Google (flaskblog/users/google_login.py): the OAuth client id
     # of the Google Cloud project "langsite" (public: it is in the page);
     # GOOGLE_CLIENT_ID= (empty) takes the buttons away.
@@ -241,6 +245,7 @@ class TestConfig(Config):
     SECRET_KEY = 'test-secret-key'
     SQLALCHEMY_DATABASE_URI = os.getenv('TEST_DATABASE_URI', 'sqlite:///:memory:')
     WTF_CSRF_ENABLED = False
+    LANGS_BOT_TOKEN = None
     MAIL_SUPPRESS_SEND = True
     MAIL_DEFAULT_SENDER = 'site@example.com'
     EMAIL_CONFIRMATION = False  # its own tests switch it on

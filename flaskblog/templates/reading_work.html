@@ -1,6 +1,7 @@
 {% extends "layout.html" %}
 {% set seo_title = _('{title} каталанською', title=work.short_title) %}
 {% block meta_description %}{{ work.author }}, «{{ work.title }}»: {{ _('повний текст каталанською, кожне слово з перекладом і формою.') }}{% endblock %}
+{% from "partials/reading_progress.html" import book_progress, part_mark, reset_form with context %}
 {% block content %}
 <div class="reading">
   <p class="small"><a href="{{ url_for('reader.library') }}">← {{ _('Читання') }}</a></p>
@@ -18,15 +19,12 @@
       <p>{{ _('Роман 1909 року. Моряк Мартін Іден закохується в Рут Морс, дівчину з освіченої заможної родини, і заради неї береться за самоосвіту, щоб стати письменником. Успіх приходить, але не приносить того, на що він чекав.') }}</p>
     {% endif %}
     <p class="small text-muted mb-0">{{ _('Новий переклад каталанською, зроблений для цього сайту з англійського оригіналу (суспільне надбання). Текст повний, без скорочень.') }}</p>
-    {% if work.kind == 'novel' %}
-      <a class="btn btn-info mt-3" href="{{ url_for('reader.chapter', slug=work.slug, number=work.chapters[0].number) }}">{{ _('Почати читати') }}</a>
-    {% else %}
-      <a class="btn btn-info mt-3" href="{{ url_for('reader.scene', slug=work.slug, act=work.scenes[0].act, scene=work.scenes[0].scene) }}">{{ _('Почати читати') }}</a>
-    {% endif %}
+    {{ book_progress(progress, **going_on) }}
     {% if audiobook %}
       <a class="btn btn-outline-info mt-3" href="{{ url_for('reader.listen', slug=work.slug) }}">🎧 {{ _('Слухати аудіокнигу') }}</a>
     {% endif %}
     <a class="btn btn-outline-info mt-3" href="{{ notes_url }}">📝 {{ _('Мої нотатки до книги') }}</a>
+    <a class="btn btn-outline-info mt-3" href="{{ remind_url }}">⏰ {{ _('Нагадувати читати') }}</a>
   </div>
 
   <div class="reading-columns">
@@ -37,6 +35,7 @@
           {% for chapter in work.chapters %}
             <li>
               <a href="{{ url_for('reader.chapter', slug=work.slug, number=chapter.number) }}" lang="ca">{{ chapter_label(chapter) }}</a>
+              {{ part_mark(progress, loop.index) }}
               <span class="reading-toc-words">{{ _('Слів: {count}', count=chapter.words) }}</span>
             </li>
           {% endfor %}
@@ -48,12 +47,14 @@
           {% for scene in work.scenes if scene.act == act %}
             <li>
               <a href="{{ url_for('reader.scene', slug=work.slug, act=scene.act, scene=scene.scene) }}" lang="ca">{{ _('Сцена {number}', number=scene.scene) }}</a>
+              {{ part_mark(progress, work.scenes.index(scene) + 1) }}
               <span class="reading-toc-setting" lang="ca">{{ scene.setting }}</span>
               <span class="reading-toc-words">{{ _('Слів: {count}', count=scene.words) }}</span>
             </li>
           {% endfor %}
         </ol>
       {% endfor %}
+      {{ reset_form(progress, reset_url, csrf) }}
     </section>
 
     {% if work.characters %}

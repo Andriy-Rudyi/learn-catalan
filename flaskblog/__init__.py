@@ -61,12 +61,14 @@ def create_app(config_class=Config):
     ckeditor.init_app(app)
     migrate.init_app(app, db)
 
+    from flaskblog.reminders import send as reminders_send
+
     @app.before_request
     def healthz():
         """/healthz for keep-alive pings: it answers before anything else and
-        never opens the database, so Neon can sleep between visitors (its
-        free plan counts every hour the database is awake)."""
+        never opens the database itself."""
         if request.path == '/healthz':
+            reminders_send.start(app)
             return Response('ok\n', mimetype='text/plain')
 
     versions = {}
@@ -123,7 +125,9 @@ def create_app(config_class=Config):
     from flaskblog.phonetics.routes import phonetics
     from flaskblog.vocabulary.routes import vocabulary
     from flaskblog.translate.routes import translate
+    from flaskblog.reader.progress import reading_progress
     from flaskblog.reader.routes import reader
+    from flaskblog.reminders.routes import reminders
     from flaskblog.translator.routes import translator
     from flaskblog.course.routes import course
     from flaskblog.langsites.routes import langsites
@@ -146,6 +150,8 @@ def create_app(config_class=Config):
     app.register_blueprint(phonetics)
     app.register_blueprint(translate)
     app.register_blueprint(reader)
+    app.register_blueprint(reading_progress)
+    app.register_blueprint(reminders)
     app.register_blueprint(translator)
     app.register_blueprint(course)
     app.register_blueprint(langsites)

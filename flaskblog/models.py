@@ -810,6 +810,73 @@ class BookNote(db.Model):
         return f"BookNote('{self.work}', {self.part})"
 
 
+class ReadingProgress(db.Model):
+    """How far a reader has got in a chapter or scene (``part``, counted from
+    1) of a work of /reading (``lang`` "ca") or of a language section
+    (flaskblog/reader/progress.py). ``word`` is how many of its ``words`` have
+    been read, at the furthest; ``finished`` is kept apart, so that a chapter
+    read stays read when its text is corrected later."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
+    lang = db.Column(db.String(5), nullable=False)
+    work = db.Column(db.String(80), nullable=False)
+    part = db.Column(db.Integer, nullable=False)
+    word = db.Column(db.Integer, nullable=False, default=0)
+    words = db.Column(db.Integer, nullable=False, default=0)
+    finished = db.Column(db.Boolean, nullable=False, default=False)
+    date_updated = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint('user_id', 'lang', 'work', 'part', name='uq_reading_progress_part'),)
+
+    def __repr__(self):
+        return f"ReadingProgress('{self.lang}', '{self.work}', {self.part}, {self.word}/{self.words})"
+
+
+class ReadingReminder(db.Model):
+    """When to remind someone to read (flaskblog/reminders/): one a person.
+    ``days``: the days of the week as digits, Monday 0; ``started``: the day
+    "every other week" is counted from; ``time`` is that of ``timezone``,
+    ``next_at`` UTC. ``book_lang`` and ``book_work`` are empty for the book read
+    last. ``site`` is the key of the site it was set on (push.public_key):
+    a copy of the database on another server reminds nobody."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False, unique=True)
+    frequency = db.Column(db.String(10), nullable=False)
+    days = db.Column(db.String(7), nullable=True)
+    month_day = db.Column(db.Integer, nullable=False, default=1)
+    started = db.Column(db.Date, nullable=False)
+    time = db.Column(db.String(5), nullable=False)
+    timezone = db.Column(db.String(64), nullable=False)
+    book_lang = db.Column(db.String(5), nullable=True)
+    book_work = db.Column(db.String(80), nullable=True)
+    telegram = db.Column(db.Boolean, nullable=False, default=False)
+    lang = db.Column(db.String(5), nullable=False)
+    site = db.Column(db.String(100), nullable=False)
+    base_url = db.Column(db.String(200), nullable=False)
+    next_at = db.Column(db.DateTime, nullable=False, index=True)
+    failed = db.Column(db.Boolean, nullable=False, default=False)
+
+    def weekdays(self):
+        return [int(day) for day in self.days or '']
+
+    def __repr__(self):
+        return f"ReadingReminder('{self.frequency}', '{self.time}')"
+
+
+class PushDevice(db.Model):
+    """A browser that takes the site's notifications (flaskblog/reminders/push.py)."""
+
+    ENDPOINT_LENGTH = 1000
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False, index=True)
+    endpoint = db.Column(db.String(ENDPOINT_LENGTH), nullable=False, unique=True)
+    site = db.Column(db.String(100), nullable=False)
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+
 class UserAIKey(db.Model):
     """Someone's own API key for an AI provider (flaskblog/ai_keys): their
     photos of notes are read with it, and the

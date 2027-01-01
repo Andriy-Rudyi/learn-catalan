@@ -1,2 +1,10 @@
 <script type="application/json" id="book-notes-config">{{ modes | tojson }}</script>
 <script src="{{ url_for('static', filename='book-notes.js') }}"></script>
+{% if place %}
+<script type="application/json" id="reading-progress-config">{{ dict(place, strings={
+  'part': _('Прочитано {percent}%.'), 'done': _('Прочитано.'),
+  'mark': _('Позначити прочитаним'), 'unmark': _('Ще не прочитано'),
+  'failed': _('Не вдалося зберегти: перевірте зв’язок і чи ви досі в акаунті.'),
+}) | tojson }}</script>
+<script src="{{ url_for('static', filename='reading-progress.js') }}"></script>
+{% endif %}

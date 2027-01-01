@@ -149,6 +149,23 @@ html.no-flex-gap .translate-pages > :not(:last-child) { margin-right: .75rem; }
 html.no-flex-gap .reading-card > :not(:last-child) { margin-bottom: .35rem; }
 
 /* main.css */
+html.no-flex-gap .reading-progress > :not(:last-child) { margin-right: .6rem; }
+
+/* main.css */
+html.no-flex-gap .reading-place > :not(:last-child) { margin-right: 1rem; }
+html.no-flex-gap .reading-place > * { margin-bottom: .5rem; }
+
+/* main.css */
+html.no-flex-gap .reminder-days > :not(:last-child),
+html.no-flex-gap .reminder-calendars > :not(:last-child) { margin-right: .4rem; }
+html.no-flex-gap .reminder-days > *,
+html.no-flex-gap .reminder-calendars > * { margin-bottom: .4rem; }
+
+/* main.css */
+html.no-flex-gap .my-reading li > :not(:last-child) { margin-right: 1rem; }
+html.no-flex-gap .my-reading li > * { margin-bottom: .25rem; }
+
+/* main.css */
 html.no-flex-gap .reading-toc li > :not(:last-child) { margin-right: .75rem; }
 html.no-flex-gap .reading-toc li > * { margin-bottom: .25rem; }
 
