@@ -4668,7 +4668,9 @@ a.translator-gloss:hover {
   top: calc(100% + .6rem);
   right: 0;
   width: 18rem;
+  max-height: calc(100vh - 5rem);
   padding: .6rem;
+  overflow-y: auto;
   border: 1px solid var(--border-soft);
   border-radius: 18px;
   background: var(--surface);
