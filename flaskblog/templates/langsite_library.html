@@ -1,5 +1,4 @@
 {% extends "layout.html" %}
-{% from "partials/reading_progress.html" import progress_bar with context %}
 {% block content %}
 {% include "partials/langsite_header.html" %}
 <div class="reading">
@@ -10,23 +9,8 @@
     </div>
   </div>
 
-  {% with suggest_kind = 'book', suggest_prompt = _('Бракує книги? Запропонуйте її тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
+  {% include "partials/library.html" %}
 
-  <div class="reading-shelf">
-    {% for work in works %}
-      <a class="content-section reading-card" href="{{ url_for('langsites.work_page', slug=lang_site.slug, work_slug=work.slug) }}">
-        <span class="reading-card-author">{{ work.author }}</span>
-        <span class="reading-card-title" lang="{{ lang_site.code }}">{{ work.title }}</span>{% if not work_published(work) %} <span class="beta-badge">{{ _('для відвідувачів з {date}', date=work.available_from) }}</span>{% endif %}
-        <span class="reading-card-meta">
-          {% if work.level %}{{ _('Рівень {level}', level=work.level) }} ·{% endif %}
-          {{ _('Слів: {count}', count='{:,}'.format(work.words).replace(',', ' ')) }} ·
-          {% if work.kind == 'novel' %}{{ _('Розділів: {count}', count=work.parts|length) }}{% else %}{{ _('Сцен: {count}', count=work.parts|length) }}{% endif %}
-        </span>
-        {% if progress.get(work.slug) %}{{ progress_bar(progress[work.slug].percent, progress[work.slug].done) }}{% endif %}
-      </a>
-    {% else %}
-      <p class="text-muted">{{ _('Матеріали для цієї частини ще готуються.') }}</p>
-    {% endfor %}
-  </div>
+  {% with suggest_kind = 'book', suggest_prompt = _('Бракує книги? Запропонуйте її тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
 </div>
 {% endblock content %}

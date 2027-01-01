@@ -1144,5 +1144,26 @@
    "ca": "Veus quant has llegit de cada capítol i de tot el llibre, i «Continua» obre el mateix lloc. També pots crear un recordatori: cada dia, cada setmana o com et vagi bé.",
    "de": "Sie sehen, wie viel Sie von jedem Kapitel und vom ganzen Buch gelesen haben, und „Weiter“ öffnet dieselbe Stelle. Sie können auch eine Erinnerung einrichten: täglich, wöchentlich oder wie es Ihnen passt."
   }
+ },
+ {
+  "date": "2027-01-01",
+  "path": "/reading",
+  "feature": "reading",
+  "title": {
+   "uk": "З якої книжки почати: порядок читання",
+   "en": "Which book to start with: a reading order",
+   "es": "Por qué libro empezar: un orden de lectura",
+   "fr": "Par quel livre commencer : un ordre de lecture",
+   "ca": "Per quin llibre començar: un ordre de lectura",
+   "de": "Mit welchem Buch anfangen: eine Lesereihenfolge"
+  },
+  "text": {
+   "uk": "«Читання» тепер веде крок за кроком, від найпростіших історій до класики, і радить, що читати далі. Це лише порада: можна відкрити список усіх книжок або знайти потрібну за назвою чи автором.",
+   "en": "“Reading” now leads step by step from the easiest stories to the classics and suggests what to read next. It is only advice: you can open the list of all books or find one by title or author.",
+   "es": "«Lectura» ahora te guía paso a paso, de las historias más fáciles a los clásicos, y te recomienda qué leer después. Es solo un consejo: puedes ver todos los libros o buscar uno por título o autor.",
+   "fr": "« Lecture » vous guide maintenant étape par étape, des histoires les plus faciles aux classiques, et conseille la suite. Ce n’est qu’un conseil : vous pouvez voir tous les livres ou en chercher un par titre ou auteur.",
+   "ca": "«Lectura» ara et guia pas a pas, de les històries més fàcils als clàssics, i et recomana què llegir després. Només és un consell: pots veure tots els llibres o cercar-ne un per títol o autor.",
+   "de": "„Lesen“ führt jetzt Schritt für Schritt von den leichtesten Geschichten zu den Klassikern und empfiehlt, was als Nächstes kommt. Das ist nur ein Rat: Sie können alle Bücher ansehen oder eines nach Titel oder Autor suchen."
+  }
  }
 ]

@@ -210,10 +210,9 @@ def _reading_on():
 @reader.route('/reading')
 def library():
     _reading_on()
-    from flaskblog.reader import progress
-    shown = works.shown_works()
-    return render_template('reading_index.html', title=_('Читання'), works=shown,
-                           progress=progress.of_works('ca', shown))
+    from flaskblog import sites
+    from flaskblog.reader import library as books
+    return render_template('reading_index.html', title=_('Читання'), library=books.page(sites.DEFAULT))
 
 
 @reader.route('/reading/<slug>')

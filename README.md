@@ -812,6 +812,14 @@ here: the text is the author's).
   `"record_now": true` lets the audiobook workflow record them already (the
   owner's choice); other works waiting for their day are not recorded,
   since the recordings go to a public release.
+- **The library** (`flaskblog/reader/library.py`, `partials/library.html`, the
+  same for every language) opens as an order to read in: steps from the first
+  stories to the classics, what to read now, and advice on how. The step of a
+  book follows from its `level` and length, so a new book needs nothing more.
+  It is only advice: `?level=B1` says where to begin, `?view=all` is the plain
+  list by level, length or title, and `?q=` finds a book by its title or author
+  in any language of the site (and says when it is there only in another one).
+  Reading times are counted at 100 words a minute.
 - **Progress.** The site remembers how far each logged-in reader has got in
   every chapter and scene (`flaskblog/reader/progress.py`,
   `static/reading-progress.js`, table `reading_progress`). A place counts once
