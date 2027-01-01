@@ -55,6 +55,17 @@
     {% else %}
     <p class="mb-0 text-muted">{{ _('Відкрийте будь-яку книжку в «Читанні»: тут буде видно, скільки ви прочитали, і можна буде продовжити з того самого місця.') }}</p>
     {% endif %}
+    {% if together %}
+    <h3 class="h6 mt-3 mb-0">{{ _('Читаємо разом') }}</h3>
+    <ul class="list-unstyled mb-0">
+      {% for book, one in together %}
+      <li>
+        <span class="my-reading-book">{{ avatar(one.user, 28) }} {{ one.name }}: <a href="{{ book.url }}#together" lang="{{ book.lang }}">{{ book.title }}</a></span>
+        {{ progress_bar(one.percent, one.done) }}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     <p class="small mt-2 mb-0"><a href="{{ url_for('reminders.page') }}">{{ _('Нагадування про читання') }}</a></p>
   </section>
 

@@ -4,7 +4,8 @@ sections ("lang" "ca", "en"...).
 static/reading-progress.js counts a place of the text as read once it has
 stayed on the screen for a while, and sends the furthest word; "Прочитано"
 at the end of a chapter does it by hand, both ways. What is kept (table
-reading_progress) has one row a chapter or scene, and only its reader sees it.
+reading_progress) has one row a chapter or scene. Only its reader sees it, and
+whoever they have agreed to read that book with (reader/pairs.py).
 
 The address is that of the book's notes with "progress" at the end, and the
 books are found the same way (notes/books.py).
@@ -60,15 +61,16 @@ def _state(rows, sizes):
                  after[0] if after else None, done, last.date_updated)
 
 
-def _rows(**only):
-    return ReadingProgress.query.filter_by(user_id=current_user.id, **only)
+def _rows(user_id=None, **only):
+    return ReadingProgress.query.filter_by(user_id=user_id or current_user.id, **only)
 
 
-def of_book(book):
-    """The reader's State of a book (notes.books.Book), or None."""
+def of_book(book, user_id=None):
+    """The reader's State of a book (notes.books.Book), or None; *user_id*:
+    of someone they read it with."""
     if not current_user.is_authenticated:
         return None
-    return _state(_rows(lang=book.lang, work=book.slug).all(), [part.words for part in book.parts])
+    return _state(_rows(user_id, lang=book.lang, work=book.slug).all(), [part.words for part in book.parts])
 
 
 def of_works(lang, works):
@@ -94,13 +96,14 @@ def continue_url(book, state):
 
 def page(book):
     """What the page of a book needs (templates/reading_work.html, langsite_work.html)."""
+    from flaskblog.reader import pairs
     state = of_book(book)
     going_on = {'start_url': book.parts[0].url, 'continue_url': None, 'continue_label': None, 'lang': None}
     if state and not state.done:
         part = book.parts[state.next - 1]
         going_on.update(continue_url=continue_url(book, state), continue_label=part.label, lang=part.lang or get_locale())
     return {'progress': state, 'going_on': going_on, 'reset_url': books.url('reading_progress.reset', book),
-            'csrf': generate_csrf() if state else None,
+            'csrf': generate_csrf() if state else None, 'together': pairs.panel(book),
             'remind_url': url_for('reminders.page', book='{}/{}'.format(book.lang, book.slug))}
 
 

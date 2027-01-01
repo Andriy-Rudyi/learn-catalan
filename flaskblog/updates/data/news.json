@@ -1165,5 +1165,26 @@
    "ca": "«Lectura» té ara un «Ordre de lectura»: passos de les històries més fàcils als clàssics i un consell sobre què llegir després. La llista de tots els llibres es pot ordenar per nivell o extensió, i s’hi pot cercar per títol o autor.",
    "de": "„Lesen“ hat jetzt eine „Lesereihenfolge“: Schritte von den leichtesten Geschichten zu den Klassikern und ein Rat, was als Nächstes kommt. Die Liste aller Bücher lässt sich nach Niveau oder Länge ordnen und nach Titel oder Autor durchsuchen."
   }
+ },
+ {
+  "date": "2027-01-01",
+  "path": "/reading",
+  "feature": "reading",
+  "title": {
+   "uk": "Читайте книжку разом із другом",
+   "en": "Read a book together with a friend",
+   "es": "Lee un libro junto con alguien",
+   "fr": "Lisez un livre à deux",
+   "ca": "Llegeix un llibre amb algú",
+   "de": "Lesen Sie ein Buch zu zweit"
+  },
+  "text": {
+   "uk": "На сторінці кожної книжки тепер є «Читати разом»: надішліть другові посилання, і ви обоє бачитимете, хто де зупинився. Кожен читає, коли йому зручно, а припинити можна будь-коли.",
+   "en": "The page of every book now has “Read together”: send a friend the link, and you will both see where each of you has got to. Each reads whenever it suits, and you can stop at any time.",
+   "es": "En la página de cada libro está ahora «Leer juntos»: envía el enlace a otra persona y ambos veréis por dónde va cada uno. Cada uno lee cuando le viene bien y podéis dejarlo cuando queráis.",
+   "fr": "La page de chaque livre propose maintenant « Lire ensemble » : envoyez le lien à quelqu’un et vous verrez tous les deux où chacun en est. Chacun lit quand il veut, et on peut arrêter à tout moment.",
+   "ca": "A la pàgina de cada llibre ara hi ha «Llegir junts»: envia l’enllaç a algú i tots dos veureu per on va cadascú. Cadascú llegeix quan li va bé, i ho podeu deixar quan vulgueu.",
+   "de": "Auf der Seite jedes Buches gibt es jetzt „Gemeinsam lesen“: Schicken Sie jemandem den Link, und Sie sehen beide, wie weit jeder ist. Jeder liest, wann es ihm passt, und Sie können jederzeit aufhören."
+  }
  }
 ]

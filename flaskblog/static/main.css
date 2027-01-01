@@ -3336,6 +3336,72 @@ button.course-chip:hover {
   flex: 1 1 10rem;
 }
 
+/* Reading a book together (partials/reading_together.html). */
+.together {
+  margin-bottom: 1rem;
+  scroll-margin-top: 60px;
+}
+
+.together-readers {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.together-reader {
+  display: flex;
+  align-items: center;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.together-reader:last-child { border-bottom: 0; }
+.together-reader .lc-avatar { flex: none; }
+
+.together-about {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 .85rem;
+}
+
+.together-name { overflow-wrap: anywhere; }
+
+@media (max-width: 575.98px) {
+  .together-reader { flex-wrap: wrap; }
+  .together-about { width: calc(100% - 3.5rem); flex: none; margin-right: 0; }
+  .together-reader form { margin: .5rem 0 0 calc(40px + .85rem); }
+}
+
+.together-link {
+  display: flex;
+  gap: .5rem;
+  max-width: 36rem;
+}
+
+.together-link .btn { flex: none; }
+
+.together-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .6rem;
+}
+
+.together-invitation {
+  max-width: 34rem;
+  margin: 1rem auto;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.together-invitation .lc-avatar { margin-bottom: .75rem; }
+.together-invitation .together-buttons { justify-content: center; }
+
+.together-book {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+}
+
 .reading-cover {
   text-align: center;
 }
