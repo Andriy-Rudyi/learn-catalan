@@ -3099,6 +3099,109 @@ button.course-chip:hover {
   color: var(--muted-text);
 }
 
+/* How much of a book is read (partials/reading_progress.html). */
+.reading-progress {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .8rem;
+  color: var(--muted-text);
+}
+
+.reading-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-soft);
+  overflow: hidden;
+}
+
+.reading-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--brand);
+}
+
+.reading-progress.is-done .reading-progress-fill {
+  background: #2e9e5b;
+}
+
+.reading-cover-progress {
+  max-width: 22rem;
+  margin: 1rem auto 0;
+}
+
+.reading-mark {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.reading-mark.is-done {
+  color: #2e9e5b;
+}
+
+.reading-reset {
+  margin-top: .75rem;
+}
+
+.reading-resume {
+  margin-bottom: .75rem;
+  font-size: .9rem;
+}
+
+.reading-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: .9rem;
+}
+
+/* /reading-reminder */
+#reminder-days legend {
+  font-size: 1rem;
+}
+
+.reminder-days,
+.reminder-calendars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.reminder-days .btn-check:checked + .btn {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+/* The books on "My page". */
+.my-reading li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.my-reading li:last-child {
+  border-bottom: 0;
+}
+
+.my-reading-book {
+  flex: 1 1 12rem;
+}
+
+.my-reading .reading-progress {
+  flex: 1 1 10rem;
+}
+
 .reading-cover {
   text-align: center;
 }

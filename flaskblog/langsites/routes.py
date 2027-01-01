@@ -87,7 +87,7 @@ def inject_sections():
 # the teachers, the news...): they wear the header of the section the visitor
 # was last in, or that of the first page when they have not opened any
 # language yet, and do not change which one it was.
-_NEUTRAL = ('users.', 'ai_keys.', 'suggestions.', 'teachers.', 'translate.', 'api_docs.')
+_NEUTRAL = ('users.', 'reminders.', 'ai_keys.', 'suggestions.', 'teachers.', 'translate.', 'api_docs.')
 _NEUTRAL_PAGES = ('main.home', 'main.privacy', 'main.terms', 'main.updates')
 # The pages of Catalan, which have no section in their address. Listed, so that
 # a new page of no language does not turn the visitor into a learner of Catalan.
@@ -601,26 +601,30 @@ def _panel_config(site, mode=None):
 
 @langsites.route(_PREFIX + '/reading')
 def library(slug):
+    from flaskblog.reader import progress
+
     site = _section(slug)
+    shown = reading.shown_works(site.code)
     return render_template('langsite_library.html', title=_('Читання'), page_key='reading',
-                           works=reading.shown_works(site.code), **_common(site))
+                           works=shown, progress=progress.of_works(site.code, shown), **_common(site))
 
 
 @langsites.route(_PREFIX + '/reading/<work_slug>')
 def work_page(slug, work_slug):
     from flaskblog.notes import books
-    from flaskblog.reader import analysis
+    from flaskblog.reader import analysis, progress
 
     site = _section(slug)
     work = reading.shown_work(site.code, work_slug)
     if work is None:
         abort(404)
+    book = books.section_book(site, work)
     return render_template('langsite_work.html', title=work.get('short_title') or work['title'],
                            page_key='reading', work=work,
-                           notes_url=books.notes_url(books.section_book(site, work)),
+                           notes_url=books.notes_url(book),
                            explanations=analysis.count(os.path.dirname(work['files'][0])),
                            exam=bool(analysis.load(os.path.dirname(work['files'][0]), 'exam.json')),
-                           audiobook=audiobooks.available(site.code, work_slug), **_common(site))
+                           audiobook=audiobooks.available(site.code, work_slug), **progress.page(book), **_common(site))
 
 
 @langsites.route(_PREFIX + '/reading/<work_slug>/exam')
@@ -675,7 +679,7 @@ def listen_text(slug, work_slug, number):
 @langsites.route(_PREFIX + '/reading/<work_slug>/<int:number>')
 def read(slug, work_slug, number):
     from flaskblog.notes import books
-    from flaskblog.reader import analysis
+    from flaskblog.reader import analysis, progress
     from flaskblog.reader.routes import book_config
 
     site = _section(slug)
@@ -688,10 +692,11 @@ def read(slug, work_slug, number):
     book = book_config(site.code, work_slug, text['chapter']) if work['kind'] == 'novel' else None
     explained = analysis.chapter(os.path.dirname(work['files'][number - 1]), number, text['paragraphs'],
                                  get_locale()) if work['kind'] == 'novel' else []
+    own = books.section_book(site, work)
     return render_template('langsite_read.html', title=work.get('short_title') or work['title'],
                            page_key='reading', work=work, number=number, text=text,
                            total=len(work['files']), parts=work['parts'],
-                           modes=books.modes(books.section_book(site, work), number, explained),
+                           modes=books.modes(own, number, explained), place=progress.setup(own, number),
                            exam_url=url_for('langsites.exam_page', slug=slug, work_slug=work_slug) if explained else None,
                            audiobook=audiobooks.available(site.code, work_slug),
                            panel_config=dict(_panel_config(site, 'read'), book=book), **_common(site))

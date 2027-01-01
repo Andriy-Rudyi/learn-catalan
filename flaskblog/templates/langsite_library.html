@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "partials/reading_progress.html" import progress_bar with context %}
 {% block content %}
 {% include "partials/langsite_header.html" %}
 <div class="reading">
@@ -21,6 +22,7 @@
           {{ _('Слів: {count}', count='{:,}'.format(work.words).replace(',', ' ')) }} ·
           {% if work.kind == 'novel' %}{{ _('Розділів: {count}', count=work.parts|length) }}{% else %}{{ _('Сцен: {count}', count=work.parts|length) }}{% endif %}
         </span>
+        {% if progress.get(work.slug) %}{{ progress_bar(progress[work.slug].percent, progress[work.slug].done) }}{% endif %}
       </a>
     {% else %}
       <p class="text-muted">{{ _('Матеріали для цієї частини ще готуються.') }}</p>

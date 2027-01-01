@@ -4,6 +4,7 @@
 {% from "partials/avatar.html" import avatar %}
 {% from "partials/telegram_login.html" import telegram_login with context %}
 {% from "partials/google_login.html" import google_login with context %}
+{% from "partials/reading_progress.html" import progress_bar with context %}
 {% block content %}
 <div class="account">
   <section class="profile-card">
@@ -37,6 +38,24 @@
       <span class="stat-number">{{ counts.known }}</span>
       <span class="stat-label">{{ _('знаю') }}</span>
     </a>
+  </section>
+
+  <section class="content-section my-reading">
+    <h2 class="settings-title">{{ _('Моє читання') }}</h2>
+    {% if my_books %}
+    <ul class="list-unstyled mb-0">
+      {% for book, state in my_books %}
+      <li>
+        <span class="my-reading-book"><a href="{{ book.url }}" lang="{{ book.lang }}">{{ book.title }}</a>{% if book.author %} <span class="small text-muted">{{ book.author }}</span>{% endif %}</span>
+        {{ progress_bar(state.percent, state.done) }}
+        {% if not state.done %}<a class="btn btn-sm btn-outline-info" href="{{ continue_url(book, state) }}">{{ _('Продовжити') }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="mb-0 text-muted">{{ _('Відкрийте будь-яку книжку в «Читанні»: тут буде видно, скільки ви прочитали, і можна буде продовжити з того самого місця.') }}</p>
+    {% endif %}
+    <p class="small mt-2 mb-0"><a href="{{ url_for('reminders.page') }}">{{ _('Нагадування про читання') }}</a></p>
   </section>
 
   <p class="small"><a href="{{ url_for('ai_keys.settings') }}">{{ _('Мої ключі ШІ') }}</a>

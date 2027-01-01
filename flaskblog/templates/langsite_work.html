@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "partials/reading_progress.html" import book_progress, part_mark, reset_form with context %}
 {% block content %}
 {% include "partials/langsite_header.html" %}
 <div class="reading">
@@ -20,7 +21,7 @@
     {% endif %}
     {% if explanations %}<p><strong>{{ _('З аналізом') }}.</strong> {{ _('Цифри в тексті пояснюють іронію, характери й звичаї доби. Пояснень: {count}.', count=explanations) }}</p>{% endif %}
     {% if work.source %}<p class="small text-muted mb-0" lang="en">{{ work.source }}</p>{% endif %}
-    <a class="btn btn-info mt-3" href="{{ url_for('langsites.read', slug=lang_site.slug, work_slug=work.slug, number=1) }}">{{ _('Почати читати') }}</a>
+    {{ book_progress(progress, **going_on) }}
     {% if audiobook %}
       <a class="btn btn-outline-info mt-3" href="{{ url_for('langsites.listen', slug=lang_site.slug, work_slug=work.slug) }}">🎧 {{ _('Слухати аудіокнигу') }}</a>
     {% endif %}
@@ -28,6 +29,7 @@
       <a class="btn btn-outline-info mt-3" href="{{ url_for('langsites.exam_page', slug=lang_site.slug, work_slug=work.slug) }}">🎓 {{ _('Підготовка до іспиту') }}</a>
     {% endif %}
     <a class="btn btn-outline-info mt-3" href="{{ notes_url }}">📝 {{ _('Мої нотатки до книги') }}</a>
+    <a class="btn btn-outline-info mt-3" href="{{ remind_url }}">⏰ {{ _('Нагадувати читати') }}</a>
   </div>
 
   <div class="reading-columns">
@@ -38,6 +40,7 @@
           {% for part in work.parts %}
             <li>
               <a href="{{ url_for('langsites.read', slug=lang_site.slug, work_slug=work.slug, number=part.number) }}"{% if part.title %} lang="{{ lang_site.code }}"{% endif %}>{% if part.title %}{{ part.title }}{% else %}{{ _('Розділ') }} {{ part.chapter }}{% endif %}</a>
+              {{ part_mark(progress, part.number) }}
               <span class="reading-toc-words">{{ _('Слів: {count}', count=part.words) }}</span>
             </li>
           {% endfor %}
@@ -49,6 +52,7 @@
             {% for part in work.parts if part.act == act %}
               <li>
                 <a href="{{ url_for('langsites.read', slug=lang_site.slug, work_slug=work.slug, number=part.number) }}">{{ _('Сцена {number}', number=part.scene) }}</a>
+                {{ part_mark(progress, part.number) }}
                 <span class="reading-toc-setting" lang="{{ lang_site.code }}">{{ part.setting }}</span>
                 <span class="reading-toc-words">{{ _('Слів: {count}', count=part.words) }}</span>
               </li>
@@ -56,6 +60,7 @@
           </ol>
         {% endfor %}
       {% endif %}
+      {{ reset_form(progress, reset_url, csrf) }}
     </section>
   </div>
   {% with suggest_kind = 'book', suggest_prompt = _('Знаєте ще щось варте читання?') %}{% include "partials/suggest_box.html" %}{% endwith %}

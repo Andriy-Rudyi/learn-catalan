@@ -25,14 +25,17 @@ from flaskblog.vocabulary.forms import ActionForm
 
 book_notes = Blueprint('book_notes', __name__)
 
-_CATALAN = '/reading/<work_slug>/notes'
-_SECTION = '/<any({}):slug>/reading/<work_slug>/notes'.format(','.join(site.slug for site in sites.SECTIONS))
+# The addresses of a work; its notes, and its progress (reader/progress.py), follow.
+CATALAN_WORK = '/reading/<work_slug>'
+SECTION_WORK = '/<any({}):slug>/reading/<work_slug>'.format(','.join(site.slug for site in sites.SECTIONS))
+_CATALAN = CATALAN_WORK + '/notes'
+_SECTION = SECTION_WORK + '/notes'
 NOTES_PER_BOOK = 1000
 QUOTE_WORDS = 300  # the longest passage a note may quote
 
 # section: its slug, None for the Catalan works; parts: [Part], text(number): its lines.
 Book = namedtuple('Book', 'section lang slug title author url parts text')
-Part = namedtuple('Part', 'number label lang url')
+Part = namedtuple('Part', 'number label lang url words')
 
 
 def lines(blocks):
@@ -59,7 +62,8 @@ def section_book(site, work):
     return Book(site.slug, site.code, work['slug'], work.get('short_title') or work['title'], work.get('author'),
                 url_for('langsites.work_page', **values),
                 [Part(part['number'], label(part), site.code if part['title'] else None,
-                      url_for('langsites.read', number=part['number'], **values)) for part in work['parts']], text)
+                      url_for('langsites.read', number=part['number'], **values), part['words'])
+                 for part in work['parts']], text)
 
 
 def catalan_book(work):
@@ -68,11 +72,11 @@ def catalan_book(work):
     slug = work['slug']
     if work['chapters']:
         parts = [Part(number, works.chapter_label(item), 'ca',
-                      url_for('reader.chapter', slug=slug, number=item.number))
+                      url_for('reader.chapter', slug=slug, number=item.number), item.words)
                  for number, item in enumerate(work['chapters'], 1)]
     else:
         parts = [Part(number, works.scene_label(item), 'ca',
-                      url_for('reader.scene', slug=slug, act=item.act, scene=item.scene))
+                      url_for('reader.scene', slug=slug, act=item.act, scene=item.scene), item.words)
                  for number, item in enumerate(work['scenes'], 1)]
 
     def text(number):
@@ -83,7 +87,7 @@ def catalan_book(work):
     return Book(None, 'ca', slug, work['short_title'], work['author'], url_for('reader.work', slug=slug), parts, text)
 
 
-def _book(slug, work_slug):
+def find(slug, work_slug):
     """The book of an address, or 404."""
     if slug is None:
         from flaskblog.reader import works
@@ -102,15 +106,20 @@ def _book(slug, work_slug):
     return section_book(site, work)
 
 
+def url(endpoint, book, **values):
+    """The address of something of a book: its notes, its progress."""
+    return url_for(endpoint, slug=book.section, work_slug=book.slug, **values)
+
+
 def _url(endpoint, book, **values):
-    return url_for('book_notes.' + endpoint, slug=book.section, work_slug=book.slug, **values)
+    return url('book_notes.' + endpoint, book, **values)
 
 
 def notes_url(book):
     return _url('page', book)
 
 
-def _words(book, number):
+def words_of(book, number):
     """The words of a part as static/reader.js counts them."""
     return [word for line in book.text(number) or () for word in line.split()]
 
@@ -149,7 +158,7 @@ def modes(book, number, analysis=()):
     own notes to it ("notes": None when nobody is logged in)."""
     notes = None
     if current_user.is_authenticated:
-        words = _words(book, number)
+        words = words_of(book, number)
         notes = {'items': [_json(book, note, words) for note in _in_order(_of(book).filter_by(part=number))],
                  'url': _url('add', book), 'allUrl': notes_url(book), 'part': number, 'token': generate_csrf(),
                  'maxLength': BookNote.TEXT_LENGTH, 'maxWords': QUOTE_WORDS}
@@ -180,11 +189,11 @@ def _script():
     return request.headers.get('X-Requested-With') == 'fetch'
 
 
-def _token_ok():
+def token_ok():
     return ActionForm().validate_on_submit()
 
 
-def _expired():
+def expired():
     """The page was open for too long: the script tries again with a new token."""
     return jsonify(ok=False, token=generate_csrf()), 419
 
@@ -208,7 +217,7 @@ def _read_text():
 @login_required
 def page(slug, work_slug):
     """All the reader's notes to the book."""
-    book = _book(slug, work_slug)
+    book = find(slug, work_slug)
     context = {}
     if slug is not None:
         from flaskblog.langsites.routes import _common
@@ -226,11 +235,11 @@ def page(slug, work_slug):
 @book_notes.route(_SECTION, methods=['POST'])
 @login_required
 def add(slug, work_slug):
-    book = _book(slug, work_slug)
-    if not _token_ok():
-        return _expired()
+    book = find(slug, work_slug)
+    if not token_ok():
+        return expired()
     number = request.form.get('part', type=int) or 0
-    words = _words(book, number)
+    words = words_of(book, number)
     if not words:
         abort(404)
     text, error = _read_text()
@@ -256,10 +265,10 @@ def add(slug, work_slug):
 @book_notes.route(_SECTION + '/<int:note_id>', methods=['POST'])
 @login_required
 def change(slug, work_slug, note_id):
-    book = _book(slug, work_slug)
+    book = find(slug, work_slug)
     note = _own(book, note_id)
-    if not _token_ok():
-        return _expired()
+    if not token_ok():
+        return expired()
     text, error = _read_text()
     if error:
         return _error(error)
@@ -267,7 +276,7 @@ def change(slug, work_slug, note_id):
         note.text = text
         note.date_updated = datetime.utcnow()
         db.session.commit()
-    return jsonify(ok=True, note=_json(book, note, _words(book, note.part)))
+    return jsonify(ok=True, note=_json(book, note, words_of(book, note.part)))
 
 
 @book_notes.route(_CATALAN + '/<int:note_id>/delete', methods=['POST'], defaults={'slug': None})
@@ -275,12 +284,12 @@ def change(slug, work_slug, note_id):
 @login_required
 def delete(slug, work_slug, note_id):
     """From the chapter's page (a script) or the page of all notes (a form)."""
-    book = _book(slug, work_slug)
+    book = find(slug, work_slug)
     note = _own(book, note_id)
     back = redirect(notes_url(book))
-    if not _token_ok():
+    if not token_ok():
         if _script():
-            return _expired()
+            return expired()
         flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
         return back
     db.session.delete(note)
