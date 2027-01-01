@@ -182,6 +182,10 @@ html.no-flex-gap .my-reading li > :not(:last-child) { margin-right: 1rem; }
 html.no-flex-gap .my-reading li > * { margin-bottom: .25rem; }
 
 /* main.css */
+html.no-flex-gap .together-talks > :not(:last-child) { margin-right: 1rem; }
+html.no-flex-gap .together-talks > * { margin-bottom: .25rem; }
+
+/* main.css */
 html.no-flex-gap .together-link > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */

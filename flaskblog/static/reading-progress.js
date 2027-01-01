@@ -5,7 +5,8 @@
  * A word counts as read once it, or a later one, has been on the screen for as
  * long as it takes to skim a screen: flicking through the pages is not reading.
  * The furthest word is sent now and then and when the page is left. A page
- * opened at a note (?note=, ?explain=) was not read up to there, so nothing
+ * opened at a note (?note=, ?explain=) or at the talk under the text
+ * (#messages) was not read up to there, so nothing
  * counts on that visit but the buttons.
  *
  * The reader can also set the place by hand, back too: under the card of a word,
@@ -28,7 +29,8 @@
   var furthest = setup.word;   // words read, as counted here
   var sent = setup.word;       // ...and as the site knows
   var finished = setup.finished;
-  var counting = !finished && !/[?&](note|notes|explain)=/.test(window.location.search);
+  var counting = !finished && !/[?&](note|notes|explain)=/.test(window.location.search) &&
+    !/^#messages(&|$)/.test(window.location.hash);
   var busy = false;
   var running = Promise.resolve();   // the last request
   var hold = 0;                // the place set by hand, still on the screen
@@ -88,6 +90,7 @@
       if (data.word) { sent = Math.max(sent, data.word); }
       // Marked by hand while a place was on its way: the mark is the newer one.
       if (data.word && finished !== answer.finished && !counting) { return true; }
+      if (answer.finished && !finished) { document.dispatchEvent(new CustomEvent('reading-finished')); }
       finished = answer.finished;
       if (finished) { counting = false; }
       error.hidden = true;

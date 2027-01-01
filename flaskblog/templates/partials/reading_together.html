@@ -1,6 +1,7 @@
 {#- On the page of a book: those who read it together (flaskblog/reader/pairs.py,
     static/reading-together.js). -#}
 {% from "partials/avatar.html" import avatar %}
+{% from "partials/icons.html" import icon %}
 {% from "partials/reading_progress.html" import progress_bar with context %}
 {% macro reader_row(one, name) -%}
 <li class="together-reader">
@@ -8,10 +9,15 @@
   <div class="together-about">
     <div class="together-name"><strong>{{ name }}</strong>{% if one.part %} <span class="small text-muted"{% if one.part.lang %} lang="{{ one.part.lang }}"{% endif %}>{{ one.part.label }}</span>{% endif %}</div>
     {{ progress_bar(one.percent, one.done) }}
+    {% if one.talks %}
+    <ul class="together-talks" aria-label="{{ _('Повідомлення') }}">
+      {% for part, new, url in one.talks %}<li><a href="{{ url }}"{% if part.lang %} lang="{{ part.lang }}"{% endif %}>{{ icon('vocabulary', cls='lc-icon') }} {{ part.label }}</a>{% if new %} <span class="together-new">{{ _('нове') }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+    {% endif %}
   </div>
   {% if one.id %}
   <form method="POST" action="{{ url_for('reading_pairs.end', pair_id=one.id) }}"
-        onsubmit='return confirm({{ _('Більше не читати разом? Ви обоє перестанете бачити прогрес одне одного.') | tojson }});'>
+        onsubmit='return confirm({{ _('Більше не читати разом? Ви обоє перестанете бачити прогрес одне одного, а ваші повідомлення в цій книжці зникнуть.') | tojson }});'>
     <input type="hidden" name="csrf_token" value="{{ together.token }}">
     <button class="btn btn-sm btn-outline-secondary" type="submit">{{ _('Припинити') }}</button>
   </form>
@@ -52,6 +58,6 @@
   </form>
   {% endif %}
   {% if not together.login_url %}
-  <p class="small text-muted mt-2 mb-0">{{ _('Людина, з якою ви читаєте, бачить лише ваше ім’я, фото й скільки ви прочитали в цій книжці. Ви бачите те саме про неї.') }}</p>
+  <p class="small text-muted mt-2 mb-0">{{ _('Людина, з якою ви читаєте, бачить лише ваше ім’я, фото, скільки ви прочитали в цій книжці, і повідомлення, які ви їй пишете під розділами. Ви бачите те саме про неї.') }}</p>
   {% endif %}
 </section>

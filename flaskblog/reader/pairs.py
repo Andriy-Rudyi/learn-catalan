@@ -2,7 +2,8 @@
 
 One makes a link on the page of the book and sends it to a friend, who opens
 it, logs in and agrees. From then on each sees the other's percentage and
-chapter in that book and nothing else, until either of them stops. A reader
+chapter in that book and nothing else, until either of them stops, and they
+can write to each other under its chapters (reader/messages.py). A reader
 may have several partners for a book; they do not see one another.
 
 A row of ``reading_pair`` with a token is an invitation, with a partner a
@@ -45,6 +46,11 @@ def _other(pair):
     return db.session.get(User, pair.partner_id if pair.user_id == current_user.id else pair.user_id)
 
 
+def of_book(book):
+    """[(ReadingPair, the other User)] of those the reader reads *book* with."""
+    return [(pair, _other(pair)) for pair in _pairs(lang=book.lang, work=book.slug)]
+
+
 def _invitation(book):
     """The reader's own open invitation to the book."""
     return ReadingPair.query.filter(
@@ -64,11 +70,12 @@ def panel(book):
     """What partials/reading_together.html shows on the page of a book."""
     if not current_user.is_authenticated:
         return {'login_url': url_for('users.login', next=book.url)}
+    from flaskblog.reader import messages
     invitation = _invitation(book)
     link = invitation and seo.site_url() + url_for('reading_pairs.invited', token=invitation.token)
     return {'token': generate_csrf(), 'me': _place(book, current_user),
-            'partners': [dict(_place(book, _other(pair)), id=pair.id)
-                         for pair in _pairs(lang=book.lang, work=book.slug)],
+            'partners': [dict(_place(book, partner), id=pair.id, talks=messages.of_book(book, partner))
+                         for pair, partner in of_book(book)],
             'invite_url': books.url('reading_pairs.invite', book), 'invitation': invitation, 'link': link,
             'telegram': link and 'https://t.me/share/url?' + urlencode(
                 {'url': link, 'text': _('Читаймо разом: {title}', title=book.title)})}
@@ -116,6 +123,7 @@ def invite(slug, work_slug):
 @login_required
 def end(pair_id):
     """Cancel an invitation, or stop reading together: either of the two may."""
+    from flaskblog.reader import messages
     pair = db.session.get(ReadingPair, pair_id)
     if pair is None or current_user.id not in (pair.user_id, pair.partner_id):
         abort(404)
@@ -123,6 +131,8 @@ def end(pair_id):
     if books.token_ok():
         text = _('Запрошення скасовано: посилання більше не діє.') if pair.token else _(
             'Готово: ви більше не бачите прогрес одне одного в цій книжці.')
+        if pair.partner_id:
+            messages.forget(pair)
         db.session.delete(pair)
         db.session.commit()
         flash(text, 'success')

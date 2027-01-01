@@ -278,12 +278,12 @@ Messages are small cards in the bottom right corner of the page
 (`#popups` in `layout.html`, `static/popups.js`; along the bottom on a phone).
 What `flash()` says is there: a "success" goes by itself after a few seconds
 (later when it is long, and never under the pointer), the rest wait to be
-closed. With `word_review` on, a signed-in person is also told that words wait
-to be repeated: a bell with their number in the header, which lies over nothing
-and opens the links to the cards of each language. The page asks
-`/my-dictionary/reminder` when it opens and again when the next word comes
-back, if it is still open (10 minutes later at the earliest). Without such
-words there is no bell. A new word counts from the day after it was saved.
+closed. What waits for a signed-in person is a bell with its number in the
+header, which lies over nothing and opens the links: the words to repeat in
+each language (with `word_review` on) and the new messages of those one reads a
+book with. The page asks `/my-dictionary/reminder` when it opens and again when
+the next word comes back, if it is still open (10 minutes later at the
+earliest). When nothing waits there is no bell. A new word counts from the day after it was saved.
 
 The dictionary is filled by the site editor, in the admin panel, through
 `/dictionary/new`, by uploading a CSV at `/dictionary/import`, or from the
@@ -829,6 +829,11 @@ here: the text is the author's).
   name, photo, percentage and chapter in that book and nothing else, until
   either stops. Several partners for a book are separate pairs and do not see
   one another. The pairs are listed on "My page" too.
+  Under every chapter the two can write to each other (`reader/messages.py`,
+  `static/reading-messages.js`, table `reading_message`). A message opens to
+  the other one when they have finished that chapter; before that the page
+  only says that there is one. What is new and may be read is in the bell. The
+  talk is deleted with the pair or the account of either.
 - **Progress.** The site remembers how far each logged-in reader has got in
   every chapter and scene (`flaskblog/reader/progress.py`,
   `static/reading-progress.js`, table `reading_progress`). A place counts once

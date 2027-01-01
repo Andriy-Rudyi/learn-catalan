@@ -1,5 +1,6 @@
 /* The messages of the page, small cards in the bottom right corner, and the bell
-   in the header: words of "My dictionary" wait to be repeated (layout.html).
+   in the header: words of "My dictionary" wait to be repeated, and messages of
+   those one reads a book with (layout.html).
    Without JavaScript the messages simply stay. */
 (function () {
   'use strict';
@@ -34,12 +35,11 @@
     if (event.target.closest('[data-popup-close]')) { close(event.target.closest('.popup')); }
   });
 
-  // The bell is there while words wait, and lies over nothing.
+  // The bell is there while something waits, and lies over nothing.
   var bell = document.getElementById('word-bell');
   if (!bell || !window.fetch) { return; }
   var ASK_AGAIN = 10 * 60 * 1000;      // at the earliest
   var LONGEST_TIMER = 24 * 60 * 60 * 1000;
-  var list = document.getElementById('word-bell-list');
   var timer = null;
 
   function part(parent, className, text) {
@@ -50,7 +50,9 @@
     return span;
   }
 
-  function show(items) {
+  // One group of the list: [{code, name, text, count, url}]; how many in all.
+  function fill(id, items) {
+    var list = document.getElementById(id);
     var total = 0;
     Array.prototype.forEach.call(list.querySelectorAll('a'), function (link) { link.remove(); });
     items.forEach(function (item) {
@@ -59,13 +61,19 @@
       link.href = item.url;
       part(link, 'lc-bell-code', item.code.toUpperCase()).setAttribute('aria-hidden', 'true');
       var text = part(link, 'lc-bell-text', '');
-      part(text, 'lc-bell-language', item.language);
+      part(text, 'lc-bell-language', item.name);
       text.appendChild(document.createTextNode(' '));
-      part(text, 'lc-bell-words', item.words);
+      part(text, 'lc-bell-words', item.text);
       part(link, 'lc-bell-go', '').setAttribute('aria-hidden', 'true');
       list.appendChild(link);
       total += item.count;
     });
+    list.hidden = !total;
+    return total;
+  }
+
+  function show(data) {
+    var total = fill('word-bell-messages', data.messages || []) + fill('word-bell-words', data.items);
     document.getElementById('word-bell-count').textContent = total > 99 ? '99+' : total;
     bell.hidden = !total;
   }
@@ -79,7 +87,7 @@
     fetch(bell.getAttribute('data-reminder'), { credentials: 'same-origin' })
       .then(function (response) { return response.ok ? response.json() : { items: [] }; })
       .then(function (data) {
-        show(data.items);
+        show(data);
         if (data.ask_in !== null && data.ask_in !== undefined) {
           window.clearTimeout(timer);
           timer = window.setTimeout(ask, Math.min(Math.max(data.ask_in * 1000, ASK_AGAIN), LONGEST_TIMER));

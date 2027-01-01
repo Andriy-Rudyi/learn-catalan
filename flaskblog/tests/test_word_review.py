@@ -214,17 +214,17 @@ class ReminderTests(AppTestCase):
         self.add('de', due_at=self.now - hour, user=self.create_user('other'))
         answer = self.ask()
         self.assertEqual([
-            {'language': 'Каталанська', 'code': 'ca', 'count': 2, 'words': '2 слова', 'url': '/my-dictionary/review'},
-            {'language': 'Англійська', 'code': 'en', 'count': 1, 'words': '1 слово', 'url': '/english/my-dictionary/review'},
+            {'name': 'Каталанська', 'code': 'ca', 'count': 2, 'text': '2 слова', 'url': '/my-dictionary/review'},
+            {'name': 'Англійська', 'code': 'en', 'count': 1, 'text': '1 слово', 'url': '/english/my-dictionary/review'},
         ], answer['items'])
         self.assertAlmostEqual(7200, answer['ask_in'], delta=60)
-        self.assertEqual('2 words', self.ask(self.URL + '?lang=en')['items'][0]['words'])
+        self.assertEqual('2 words', self.ask(self.URL + '?lang=en')['items'][0]['text'])
 
     def test_a_word_just_saved_is_not_a_reminder(self):
         self.add()
-        self.assertEqual({'items': [], 'ask_in': None}, self.ask())
+        self.assertEqual({'items': [], 'ask_in': None, 'messages': []}, self.ask())
         self.add(date_added=self.now - timedelta(days=2))
-        self.assertEqual(['1 слово'], [item['words'] for item in self.ask()['items']])
+        self.assertEqual(['1 слово'], [item['text'] for item in self.ask()['items']])
 
     def test_a_hidden_section_is_left_out(self):
         self.add('en', due_at=self.now - timedelta(hours=1))
@@ -239,12 +239,11 @@ class ReminderTests(AppTestCase):
         # A bell in the header, hidden until words wait; nothing over the page.
         self.assertRegex(page.split('</header>')[0], r'id="word-bell"[^>]* hidden>')
         self.assertLess(page.index('id="themeToggle"'), page.index('id="word-bell"'))  # the bell nearer the edge
-        # Not over the cards themselves, nor with the cards off, nor for a visitor.
+        # Not over the cards themselves, nor for a visitor; with the cards off it has no words.
         self.assertNotIn(asks, self.client.get('/my-dictionary/review').get_data(as_text=True))
         self.assertNotIn(asks, self.client.get('/english/my-dictionary/review').get_data(as_text=True))
         self.add(due_at=self.now - timedelta(hours=1))
         features.set_override('word_review', False)
-        self.assertNotIn(asks, self.client.get('/catalan/').get_data(as_text=True))
         self.assertEqual([], self.ask()['items'])
         features.set_override('word_review', True)
         self.client.get('/logout')

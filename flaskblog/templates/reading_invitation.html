@@ -2,7 +2,7 @@
 {#- The page of a link to read a book together (flaskblog/reader/pairs.py). -#}
 {% from "partials/avatar.html" import avatar %}
 {#- What a messenger shows under the link. -#}
-{% block meta_description %}{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого. Припинити можна будь-коли.') }}{% endblock %}
+{% block meta_description %}{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого, і зможете писати одне одному під розділами. Припинити можна будь-коли.') }}{% endblock %}
 {% block content %}
 {% if book and book.section %}{% include "partials/langsite_header.html" %}{% endif %}
 <div class="content-section together-invitation">
@@ -18,7 +18,7 @@
   {% else %}
   <h1 class="h4">{{ _('{name} запрошує вас читати разом', name=host) }}</h1>
   <p class="together-book"><a href="{{ book.url }}" lang="{{ book.lang }}">{{ book.title }}</a>{% if book.author %}<br><span class="small text-muted">{{ book.author }}</span>{% endif %}</p>
-  <p class="text-muted">{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого. Припинити можна будь-коли.') }}</p>
+  <p class="text-muted">{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого, і зможете писати одне одному під розділами. Припинити можна будь-коли.') }}</p>
   {% if current_user.is_authenticated %}
   <form method="POST" action="{{ join_url }}">
     <input type="hidden" name="csrf_token" value="{{ token }}">

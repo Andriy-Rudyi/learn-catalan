@@ -1179,12 +1179,12 @@
    "de": "Lesen Sie ein Buch zu zweit"
   },
   "text": {
-   "uk": "На сторінці кожної книжки тепер є «Читати разом»: надішліть другові посилання, і ви обоє бачитимете, хто де зупинився. Кожен читає, коли йому зручно, а припинити можна будь-коли.",
-   "en": "The page of every book now has “Read together”: send a friend the link, and you will both see where each of you has got to. Each reads whenever it suits, and you can stop at any time.",
-   "es": "En la página de cada libro está ahora «Leer juntos»: envía el enlace a otra persona y ambos veréis por dónde va cada uno. Cada uno lee cuando le viene bien y podéis dejarlo cuando queráis.",
-   "fr": "La page de chaque livre propose maintenant « Lire ensemble » : envoyez le lien à quelqu’un et vous verrez tous les deux où chacun en est. Chacun lit quand il veut, et on peut arrêter à tout moment.",
-   "ca": "A la pàgina de cada llibre ara hi ha «Llegir junts»: envia l’enllaç a algú i tots dos veureu per on va cadascú. Cadascú llegeix quan li va bé, i ho podeu deixar quan vulgueu.",
-   "de": "Auf der Seite jedes Buches gibt es jetzt „Gemeinsam lesen“: Schicken Sie jemandem den Link, und Sie sehen beide, wie weit jeder ist. Jeder liest, wann es ihm passt, und Sie können jederzeit aufhören."
+   "uk": "На сторінці кожної книжки тепер є «Читати разом»: надішліть другові посилання, і ви обоє бачитимете, хто де зупинився. Кожен читає, коли йому зручно, а припинити можна будь-коли. Під розділами можна писати одне одному: повідомлення відкриється, коли друг дочитає розділ, тож ніхто не розкаже зайвого.",
+   "en": "The page of every book now has “Read together”: send a friend the link, and you will both see where each of you has got to. Each reads whenever it suits, and you can stop at any time. You can write to each other under the chapters: a message opens once your friend has finished the chapter, so nothing is given away.",
+   "es": "En la página de cada libro está ahora «Leer juntos»: envía el enlace a otra persona y ambos veréis por dónde va cada uno. Cada uno lee cuando le viene bien y podéis dejarlo cuando queráis. Podéis escribiros en los capítulos: el mensaje se abre cuando la otra persona termina el capítulo, así que nadie revela nada antes de tiempo.",
+   "fr": "La page de chaque livre propose maintenant « Lire ensemble » : envoyez le lien à quelqu’un et vous verrez tous les deux où chacun en est. Chacun lit quand il veut, et on peut arrêter à tout moment. Vous pouvez vous écrire sous les chapitres : le message s’ouvre quand l’autre a terminé le chapitre, pour ne rien dévoiler.",
+   "ca": "A la pàgina de cada llibre ara hi ha «Llegir junts»: envia l’enllaç a algú i tots dos veureu per on va cadascú. Cadascú llegeix quan li va bé, i ho podeu deixar quan vulgueu. Us podeu escriure als capítols: el missatge s’obre quan l’altra persona acaba el capítol, així ningú no revela res abans d’hora.",
+   "de": "Auf der Seite jedes Buches gibt es jetzt „Gemeinsam lesen“: Schicken Sie jemandem den Link, und Sie sehen beide, wie weit jeder ist. Jeder liest, wann es ihm passt, und Sie können jederzeit aufhören. Unter den Kapiteln können Sie sich schreiben: Eine Nachricht öffnet sich erst, wenn der andere das Kapitel beendet hat, so wird nichts verraten."
   }
  }
 ]

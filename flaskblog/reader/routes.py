@@ -292,7 +292,7 @@ def scene(slug, act, scene):
         panel_strings=panel_strings(), action_form=ActionForm(),
         listen_part=_listen_part(slug, part),
         modes=books.modes(book, part),
-        place=progress.setup(book, part),
+        place=progress.place(book, part),
     )
 
 
@@ -315,7 +315,7 @@ def chapter(slug, number):
         panel_strings=panel_strings(), action_form=ActionForm(),
         listen_part=_listen_part(slug, part),
         modes=books.modes(book, part),
-        place=progress.setup(book, part),
+        place=progress.place(book, part),
         book=book_config('ca', slug, number),
     )
 

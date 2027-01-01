@@ -73,6 +73,12 @@ def of_book(book, user_id=None):
     return _state(_rows(user_id, lang=book.lang, work=book.slug).all(), [part.words for part in book.parts])
 
 
+def finished(lang, slug, number, user_id=None):
+    """Whether the reader (or *user_id*) has read a part to the end."""
+    row = _rows(user_id, lang=lang, work=slug, part=number).first()
+    return bool(row) and _share(row) >= 1
+
+
 def of_works(lang, works):
     """{slug: State} of the *works* of a library the reader has begun."""
     if not current_user.is_authenticated:
@@ -179,6 +185,14 @@ def setup(book, number):
     return {'url': books.url('reading_progress.save', book), 'token': generate_csrf(), 'part': number,
             'word': row.word if row else 0, 'finished': share >= 1, 'percent': _percent(share),
             'book': state.percent if state else 0}
+
+
+def place(book, number):
+    """setup(), and who the reader may talk to under the part (reader/messages.py)."""
+    from flaskblog.reader import messages
+    if not current_user.is_authenticated:
+        return None
+    return dict(setup(book, number), messages=messages.url_of(book, number))
 
 
 @reading_progress.route(_CATALAN, methods=['POST'], defaults={'slug': None})
