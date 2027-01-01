@@ -546,7 +546,7 @@ class SectionTests(AppTestCase):
         Catalan or Spanish."""
         def left(uk, ca, es):
             if isinstance(uk, dict):
-                return [text for key in uk if key not in ('ca', 'es', 'level')
+                return [text for key in uk if key not in ('ca', 'es', 'level', 'section')
                         for text in left(uk[key], ca[key], es[key])]
             if isinstance(uk, list):
                 self.assertEqual(len(uk), len(es))
@@ -713,7 +713,7 @@ class SectionTests(AppTestCase):
             for item in content_of('fr')[part]:
                 name = item['ca']['title']
                 self.assertTrue(item.get('title'), name)
-                self.assertEqual(set(item['ca']), set(item) - {'level', 'sound', 'ca', 'es'}, name)
+                self.assertEqual(set(item['ca']), set(item) - {'level', 'section', 'sound', 'ca', 'es'}, name)
                 self.assertEqual(len(item['ca'].get('paragraphs', ())), len(item.get('paragraphs', ())), name)
                 texts = [item.get('summary', '') + ' '.join(item['paragraphs'])] if item.get('paragraphs') else []
                 texts += [pair[1] for pair in item.get('examples', ())]
@@ -923,8 +923,8 @@ class SectionTests(AppTestCase):
         self.assertIn('Лексика', home)
         listing = self.client.get('/english/vocabulary').get_data(as_text=True)
         self.assertIn('Вітання і знайомство', listing)
-        for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):  # jump to a level in the long list
-            self.assertIn('href="#{}"'.format(level), listing)
+        for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):  # one level of the long list
+            self.assertIn('href="/english/vocabulary?level={}"'.format(level), listing)
             self.assertEqual(1, listing.count(' id="{}"'.format(level)), level)
         lesson = self.client.get('/english/vocabulary/1').get_data(as_text=True)
         self.assertIn('data-say="good morning" data-lang="en-US"', lesson)
@@ -943,7 +943,7 @@ class SectionTests(AppTestCase):
 
         def compare(ours, theirs, name):
             if isinstance(ours, dict):
-                keys = set(ours) - {'level', 'sound', 'en', 'lang_columns'}
+                keys = set(ours) - {'level', 'section', 'sound', 'en', 'lang_columns'}
                 self.assertEqual(keys, set(theirs) - {'lang_columns'}, name)
                 for key in keys:
                     compare(ours[key], theirs[key], name)
