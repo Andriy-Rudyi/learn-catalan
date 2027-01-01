@@ -127,6 +127,7 @@ def create_app(config_class=Config):
     from flaskblog.translate.routes import translate
     from flaskblog.reader.progress import reading_progress
     from flaskblog.reader.routes import reader
+    from flaskblog.reader.messages import reading_messages
     from flaskblog.reader.pairs import reading_pairs
     from flaskblog.reminders.routes import reminders
     from flaskblog.translator.routes import translator
@@ -153,6 +154,7 @@ def create_app(config_class=Config):
     app.register_blueprint(reader)
     app.register_blueprint(reading_progress)
     app.register_blueprint(reading_pairs)
+    app.register_blueprint(reading_messages)
     app.register_blueprint(reminders)
     app.register_blueprint(translator)
     app.register_blueprint(course)

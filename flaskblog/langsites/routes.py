@@ -695,7 +695,7 @@ def read(slug, work_slug, number):
     return render_template('langsite_read.html', title=work.get('short_title') or work['title'],
                            page_key='reading', work=work, number=number, text=text,
                            total=len(work['files']), parts=work['parts'],
-                           modes=books.modes(own, number, explained), place=progress.setup(own, number),
+                           modes=books.modes(own, number, explained), place=progress.place(own, number),
                            exam_url=url_for('langsites.exam_page', slug=slug, work_slug=work_slug) if explained else None,
                            audiobook=audiobooks.available(site.code, work_slug),
                            panel_config=dict(_panel_config(site, 'read'), book=book), **_common(site))

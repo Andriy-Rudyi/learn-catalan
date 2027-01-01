@@ -462,9 +462,11 @@ def _review_page(lang):
 @vocabulary.route('/my-dictionary/reminder')
 def review_reminder():
     """What the bell in the header says (static/popups.js):
-    the languages with words to repeat, and in how many seconds to ask again.
+    the languages with words to repeat, and in how many seconds to ask again;
+    the new messages of those one reads a book with (reader/messages.py).
     Empty for a visitor whose session is over: no redirect, the page asks by itself."""
     from flaskblog import sites
+    from flaskblog.reader import messages
     items, ask_in = [], None
     if features.enabled('word_review') and current_user.is_authenticated:
         now = datetime.utcnow()
@@ -473,15 +475,16 @@ def review_reminder():
             count = waiting.get(None if site.code == 'ca' else site.code)
             if count and (sites.shown(site) or is_admin()):
                 items.append({
-                    'language': str(site.name),
+                    'name': str(site.name),
                     'code': site.code,
                     'count': count,
-                    'words': plural(count, ('слово', 'слова', 'слів'), ('word', 'words')),
+                    'text': plural(count, ('слово', 'слова', 'слів'), ('word', 'words')),
                     'url': _review_page(None if site.code == 'ca' else site.code),
                 })
         if following is not None:
             ask_in = int((following - now).total_seconds()) + 1
-    response = jsonify(items=items, ask_in=ask_in)
+    response = jsonify(items=items, ask_in=ask_in,
+                       messages=messages.news() if current_user.is_authenticated else [])
     response.headers['Cache-Control'] = 'no-store'
     return response
 

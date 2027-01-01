@@ -3366,6 +3366,93 @@ button.course-chip:hover {
 
 .together-name { overflow-wrap: anywhere; }
 
+.together-talks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: .35rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .85rem;
+}
+
+.together-talks .lc-icon { width: 1rem; height: 1rem; vertical-align: -.15em; }
+
+.together-new {
+  padding: .05rem .45rem;
+  border-radius: 999px;
+  background: #d64545;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+/* The talk under a chapter (partials/reading_messages.html). */
+.reading-talks {
+  min-height: 1px;
+  margin-top: 1rem;
+  scroll-margin-top: 70px;
+}
+
+.reading-talks h2 {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.talk + .talk { margin-top: 1.5rem; }
+.talk-with { margin-bottom: .5rem; }
+
+.talk-messages {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 .75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-message {
+  align-self: flex-start;
+  max-width: 85%;
+  margin-bottom: .5rem;
+  padding: .55rem .85rem;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface-muted);
+}
+
+.talk-message.is-mine {
+  align-self: flex-end;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--menu-hover);
+}
+
+.talk-text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.talk-foot {
+  color: var(--muted-text);
+  font-size: .75rem;
+}
+
+.talk-delete {
+  margin-left: .5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.talk-closed {
+  padding: .75rem 1rem;
+  border: 1px dashed var(--border-soft);
+  border-radius: 14px;
+  color: var(--muted-text);
+}
+
+.talk-form .btn { margin: .5rem .75rem 0 0; }
+
 @media (max-width: 575.98px) {
   .together-reader { flex-wrap: wrap; }
   .together-about { width: calc(100% - 3.5rem); flex: none; margin-right: 0; }

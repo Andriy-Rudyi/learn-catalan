@@ -855,6 +855,29 @@ class ReadingPair(db.Model):
         return f"ReadingPair('{self.lang}', '{self.work}', {self.user_id}, {self.partner_id})"
 
 
+class ReadingMessage(db.Model):
+    """What one of two people who read a work together (ReadingPair) wrote to
+    the other, ``partner_id``, under a ``part`` of it (flaskblog/reader/
+    messages.py). ``read_at``: when the other one saw it."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', name='fk_reading_message_user', ondelete='CASCADE'),
+                        nullable=False, index=True)
+    partner_id = db.Column(db.Integer, db.ForeignKey('user.id', name='fk_reading_message_partner', ondelete='CASCADE'),
+                           nullable=False, index=True)
+    lang = db.Column(db.String(5), nullable=False)
+    work = db.Column(db.String(80), nullable=False)
+    part = db.Column(db.Integer, nullable=False)
+    text = db.Column(db.Text, nullable=False)
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    read_at = db.Column(db.DateTime, nullable=True)
+
+    author = db.relationship('User', foreign_keys=[user_id])
+
+    def __repr__(self):
+        return f"ReadingMessage('{self.lang}', '{self.work}', {self.part}, {self.user_id}, {self.partner_id})"
+
+
 class ReadingReminder(db.Model):
     """When to remind someone to read (flaskblog/reminders/): one a person,
     or one for each language they learn (``study_lang``; empty: for all). Those

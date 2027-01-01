@@ -1,0 +1,34 @@
+{#- The talks under a chapter of those who read it together, for
+    static/reading-messages.js (flaskblog/reader/messages.py). -#}
+{% from "partials/avatar.html" import avatar %}
+<h2 class="h5">{{ _('Розмова про цей розділ') }}</h2>
+{% for talk in talks %}
+<div class="talk">
+  <p class="talk-with">{{ avatar(talk.user, 28) }} <strong>{{ talk.name }}</strong></p>
+  {% if talk.messages %}
+  <ul class="talk-messages">
+    {% for message in talk.messages %}
+    {% set mine = message.user_id == current_user.id %}
+    <li class="talk-message{% if mine %} is-mine{% endif %}">
+      <span class="visually-hidden">{{ _('Ви') if mine else talk.name }}:</span>
+      <div class="talk-text">{{ message.text }}</div>
+      <span class="talk-foot"><time datetime="{{ message.date_created.isoformat() }}Z">{{ message.date_created.strftime('%d.%m.%Y') }}</time>{% if mine %}
+        <button type="button" class="talk-delete" data-delete="{{ url_for('reading_messages.delete', message_id=message.id) }}">{{ _('Видалити') }}</button>{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if talk.closed %}
+  <p class="talk-closed">{{ _('{name} вже має що сказати про цей розділ. Повідомлення відкриється, коли ви його дочитаєте.', name=talk.name) }}</p>
+  {% endif %}
+  <form class="talk-form" method="POST" action="{{ url }}">
+    <input type="hidden" name="csrf_token" value="{{ token }}">
+    <input type="hidden" name="pair" value="{{ talk.pair.id }}">
+    <textarea class="form-control" name="text" rows="2" maxlength="{{ length }}" required
+              placeholder="{{ _('Що ви думаєте про цей розділ?') }}" aria-label="{{ _('Повідомлення для {name}', name=talk.name) }}"></textarea>
+    <button class="btn btn-sm btn-info" type="submit">{{ _('Надіслати') }}</button>
+    {% if talk.behind %}<span class="small text-muted">{{ _('{name} побачить текст, коли дочитає цей розділ.', name=talk.name) }}</span>{% endif %}
+  </form>
+</div>
+{% endfor %}
+<p class="small text-danger mb-0" role="alert" hidden></p>

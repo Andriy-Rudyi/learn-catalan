@@ -14,3 +14,9 @@
   <p class="small text-muted mb-0"><a href="{{ url_for('users.login', next=request.path) }}">{{ _('Увійдіть') }}</a>, {{ _('щоб сайт пам’ятав, де ви зупинилися, і показував, скільки прочитано.') }}</p>
   {% endif %}
 </div>
+{% if place and place.messages %}
+{#- The talk with those who read the book together: static/reading-messages.js. -#}
+<section class="reading-talks" id="messages" data-url="{{ place.messages }}" data-failed="{{ _('Не вдалося. Перевірте зв’язок і спробуйте ще раз.') }}"
+         data-sure="{{ _('Видалити це повідомлення? Воно зникне у вас обох.') }}"></section>
+<script src="{{ url_for('static', filename='reading-messages.js') }}" defer></script>
+{% endif %}

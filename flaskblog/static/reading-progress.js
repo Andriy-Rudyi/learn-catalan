@@ -88,6 +88,7 @@
       if (data.word) { sent = Math.max(sent, data.word); }
       // Marked by hand while a place was on its way: the mark is the newer one.
       if (data.word && finished !== answer.finished && !counting) { return true; }
+      if (answer.finished && !finished) { document.dispatchEvent(new CustomEvent('reading-finished')); }
       finished = answer.finished;
       if (finished) { counting = false; }
       error.hidden = true;
