@@ -7,7 +7,6 @@ memory.
 
 import json
 import os
-from collections import OrderedDict
 
 from flaskblog.i18n import content_language
 
@@ -17,13 +16,15 @@ DATA_FILE = os.path.join(DATA_DIR, 'lessons.json')
 # with the explanations of sounds and words under the key <lang> instead of "uk".
 LANGUAGE_FILES = {'en': os.path.join(DATA_DIR, 'lessons_en.json')}
 
-# Order of the sections on the index page.
+# Order of the topics in the list of lessons, Catalan and of the language sections.
 SECTION_ORDER = (
     'Основи',
+    'Літери й читання',
     'Голосні',
     'Приголосні',
     'Наголос і склад',
     'Вимова у мовленні',
+    'Інтонація',
 )
 
 _cache = {}
@@ -58,11 +59,3 @@ def neighbours(lesson):
     previous = lessons[index - 1] if index > 0 else None
     following = lessons[index + 1] if index + 1 < len(lessons) else None
     return previous, following
-
-
-def sections():
-    """Lessons grouped by section, sections in course order."""
-    grouped = OrderedDict((name, []) for name in SECTION_ORDER)
-    for lesson in load_lessons():
-        grouped.setdefault(lesson['section'], []).append(lesson)
-    return [(name, items) for name, items in grouped.items() if items]

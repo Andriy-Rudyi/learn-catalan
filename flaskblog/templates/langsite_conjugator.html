@@ -10,11 +10,13 @@
 
   <form method="GET" action="{{ url_for('langsites.conjugator_page', slug=lang_site.slug) }}" autocomplete="off">
     <div class="input-group mb-2">
-      <input class="form-control" type="text" name="verb" lang="{{ lang_site.code }}"
+      <input class="form-control" type="text" name="verb" lang="{{ lang_site.code }}" list="verb-suggestions"
+             data-verbs="{{ url_for('langsites.conjugator_verbs', slug=lang_site.slug) }}"
              placeholder="{{ _('Введіть дієслово') }}" aria-label="{{ _('Введіть дієслово') }}"
              value="{{ query }}" maxlength="60" required>
       <button class="btn btn-outline-info" type="submit">{{ _('Відміняти') }}</button>
     </div>
+    <datalist id="verb-suggestions"></datalist>
   </form>
 
   <p class="small text-muted mb-4">
@@ -27,6 +29,15 @@
   {% if query and not result %}
     <div class="alert alert-warning" role="alert">
       <p class="mb-0">{{ _('Дієслова «{verb}» не знайдено.', verb=query) }}</p>
+      {% if suggestions %}
+        <hr>
+        <p class="mb-0">
+          {{ _('Можливо, ви мали на увазі:') }}
+          {% for verb in suggestions %}
+            <a class="verb-example" lang="{{ lang_site.code }}" href="{{ url_for('langsites.conjugator_page', slug=lang_site.slug, verb=verb) }}">{{ verb }}</a>{% if not loop.last %}, {% endif %}
+          {% endfor %}
+        </p>
+      {% endif %}
     </div>
   {% endif %}
 
@@ -47,7 +58,21 @@
     {% for entry in entries %}
       <div class="verb-translation">
         {% include "partials/langsite_entry.html" %}
-        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('langsites.word', slug=lang_site.slug, word=entry.k) }}">{{ _('У словнику') }}</a>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('langsites.word', slug=lang_site.slug, word=entry.k) }}">{{ _('У словнику') }}</a>
+          {% if current_user.is_authenticated %}
+            {% if entry.k in saved %}
+              <span class="badge bg-body-secondary text-body-secondary">{{ _('у вашому словнику') }}</span>
+            {% else %}
+              <form method="POST" action="{{ url_for('langsites.save_word', slug=lang_site.slug) }}">
+                {{ action_form.hidden_tag() }}
+                <input type="hidden" name="word" value="{{ entry.k }}">
+                <input type="hidden" name="pos" value="{{ entry.pos }}">
+                <button class="btn btn-sm btn-outline-info" type="submit">{{ _('Додати до мого словника') }}</button>
+              </form>
+            {% endif %}
+          {% endif %}
+        </div>
       </div>
     {% endfor %}
 
@@ -105,4 +130,8 @@
     {% endfor %}
   {% endif %}
 </div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='verb-suggestions.js') }}"></script>
 {% endblock %}

@@ -5,6 +5,7 @@
   {
    "title": "Gender of nouns",
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "paragraphs": [
     "Ukrainian nouns have three genders, and the ending of the nominative singular usually shows which one.",
     "Masculine nouns mostly end in a consonant (стіл, брат), feminine nouns in -а / -я (мама, земля), neuter nouns in -о, -е or -я after a doubled consonant (вікно, море, життя). Some feminine nouns end in a soft consonant (ніч, сіль)."
@@ -27,6 +28,7 @@
   {
    "title": "The seven cases",
    "level": "A1",
+   "section": "Відмінки",
    "paragraphs": [
     "Nouns, adjectives and pronouns change their endings for case. Ukrainian has seven cases; the vocative is used when you call or address someone."
    ],
@@ -96,6 +98,7 @@
   {
    "title": "Personal pronouns and the verb бути",
    "level": "A1",
+   "section": "Займенники та означники",
    "summary": "You will learn Ukrainian personal pronouns and how to state identity and location in the present tense.",
    "paragraphs": [
     "Ukrainian personal pronouns replace nouns and point to people or objects. The singular forms are я for I, ти for informal you, він for he, вона for she, and воно for it. The plural forms are ми for we, ви for formal or plural you, and вони for they. Unlike English, Ukrainian has a polite you: ви is used to address strangers, elders, or professionals politely.",
@@ -189,6 +192,7 @@
   {
    "title": "Present tense: the two conjugations",
    "level": "A1",
+   "section": "Дієслово: основи",
    "summary": "You will learn how to identify and form the present tense of Ukrainian verbs using the first and second conjugations.",
    "paragraphs": [
     "In Ukrainian, present tense verbs belong to one of two main conjugations based on their endings. The first conjugation typically applies to verbs with infinitives ending in -ати, -яти or -увати. In the present tense, their endings feature the vowel -е- or -є-, such as -еш, -е, -емо, -ете, and -ють. For example, the verb читати (to read) becomes читаю, читаєш, читає, читаємо, читаєте, and читають.",
@@ -275,6 +279,7 @@
   {
    "title": "Adjectives: agreement in gender and number",
    "level": "A1",
+   "section": "Іменник, артикль, прикметник",
    "summary": "You will learn how Ukrainian adjectives change their endings to agree with nouns in gender and number.",
    "paragraphs": [
     "Ukrainian adjectives always match the noun they describe in gender, number, and grammatical case. In the basic nominative case, which is used for subjects and standard dictionary forms, adjectives take different endings depending on whether the noun is masculine, feminine, neuter, or plural.",
@@ -361,6 +366,7 @@
   {
    "title": "The accusative case",
    "level": "A1",
+   "section": "Відмінки",
    "summary": "You will learn how to use the accusative case to show the direct object of an action.",
    "paragraphs": [
     "The accusative case is used for the direct object of a sentence, which is the person or thing that receives the action. In English, this is like saying I see the cat or I read a book. In Ukrainian, inanimate masculine nouns and all neuter nouns do not change their form in the accusative case compared to the nominative case.",
@@ -430,6 +436,7 @@
   {
    "title": "Verb aspect",
    "level": "A2",
+   "section": "Дієслово: основи",
    "paragraphs": [
     "Most verbs come in pairs: an imperfective verb for a process or repeated action, and a perfective one for a single completed action. The perfective is often made with a prefix (писати → написати) or a different suffix (давати → дати).",
     "Perfective verbs have no present tense: their present-looking forms mean the future (напишу – I will write)."
@@ -452,6 +459,7 @@
   {
    "title": "The genitive case and negation",
    "level": "A2",
+   "section": "Відмінки",
    "summary": "You will learn how to use the genitive case to express negation and absence in Ukrainian.",
    "paragraphs": [
     "In Ukrainian, negation changes how direct objects behave in a sentence. When an action verb is negated with the particle не, the direct object usually switches from the accusative case to the genitive case. For example, saying you do not see something requires the object to take the genitive ending instead of the accusative ending.",
@@ -526,6 +534,7 @@
   {
    "title": "The locative case: where things are",
    "level": "A2",
+   "section": "Відмінки",
    "summary": "Learn how to express where people and objects are located using the Ukrainian locative case with prepositions.",
    "paragraphs": [
     "The locative case in Ukrainian answers the question where, written as де. It is unique because it always appears after a preposition. The most common prepositions used with this case are в or у for in or inside, and на for on or at.",
@@ -615,6 +624,7 @@
    "title": "The Ukrainian alphabet",
    "alphabet": true,
    "level": "A1",
+   "section": "Літери й читання",
    "summary": "All 33 letters: their names, their sounds and a word for each.",
    "paragraphs": [
     "Ukrainian is written in Cyrillic, with 33 letters: 10 for vowels, 22 for consonants, and the soft sign ь, which has no sound of its own.",
@@ -4233,6 +4243,7 @@
    "sound": "h-g",
    "title": "г and ґ",
    "level": "A1",
+   "section": "Приголосні",
    "paragraphs": [
     "The letter г is a voiced [ɦ], softer than the English h and pronounced from the throat: голова (head), гора (mountain).",
     "The letter ґ is a hard [g] as in English go. It appears in fewer words: ґанок (porch), ґудзик (button)."
@@ -4256,6 +4267,7 @@
    "sound": "apostrophe",
    "title": "Stress and the apostrophe",
    "level": "A2",
+   "section": "Наголос і склад",
    "paragraphs": [
     "Stress can fall on any syllable and can move between forms of a word; it can also change the meaning: за́мок (castle) and замо́к (lock). Dictionaries and learning texts mark it with an accent.",
     "The apostrophe shows that a consonant stays hard before я, ю, є, ї, which are then pronounced with [j]: м'ясо [mjasɔ] (meat), сім'я (family)."
@@ -4280,6 +4292,7 @@
   {
    "title": "Printed letters: А, Е, І, К, М, О, Т",
    "level": "A1",
+   "section": "Друковані літери",
    "summary": "The letters you already know from the Latin alphabet, stroke by stroke.",
    "paragraphs": [
     "Begin with the letters that look like Latin ones. Printed letters are what you see in books and on signs, and what forms ask you to write in.",
@@ -4555,6 +4568,7 @@
   {
    "title": "Printed letters: В, Н, Р, С, У, Х, И",
    "level": "A1",
+   "section": "Друковані літери",
    "summary": "The false friends: familiar shapes with other sounds.",
    "paragraphs": [
     "Your hand already knows most of these shapes, but say the Ukrainian sound aloud while you write: В is [ʋ], Н is [n], Р is [r].",
@@ -4830,6 +4844,7 @@
   {
    "title": "Printed letters: Б, Г, Ґ, Д, З, Л, П",
    "level": "A1",
+   "section": "Друковані літери",
    "summary": "New shapes, first part.",
    "paragraphs": [
     "Г and Ґ differ by one small stroke: Ґ has its end turned up. Without it you write another letter.",
@@ -5105,6 +5120,7 @@
   {
    "title": "Printed letters: Ж, Й, Ф, Ц, Ч, Ш, Щ",
    "level": "A1",
+   "section": "Друковані літери",
    "summary": "New shapes, second part.",
    "paragraphs": [
     "Ш and Щ, like И and Й, differ by one detail: Щ has a small tail at the bottom right, Й has a curved mark above.",
@@ -5380,6 +5396,7 @@
   {
    "title": "Printed letters: Є, Ї, Ю, Я, Ь",
    "level": "A1",
+   "section": "Друковані літери",
    "summary": "The last printed letters.",
    "paragraphs": [
     "Є is a С with a short line in the middle: it opens to the right, unlike З. Ї has two dots, І only one, and the capital І has none.",
@@ -5597,6 +5614,7 @@
   {
    "title": "Handwriting: letters that change their shape",
    "level": "A1",
+   "section": "Рукописні літери",
    "summary": "Г, Д, И, Й, П and Т look different when written by hand.",
    "paragraphs": [
     "Ukrainians write by hand in joined letters, and six small letters look quite unlike the printed ones. Learn them first, or you will not be able to read a note.",
@@ -5843,6 +5861,7 @@
   {
    "title": "Handwriting: from А to Ї",
    "level": "A1",
+   "section": "Рукописні літери",
    "summary": "Ten handwritten letters: А, Б, В, Ґ, Е, Є, Ж, З, І, Ї.",
    "paragraphs": [
     "These keep the shape of the printed ones, only rounder and leaning. The small в is a tall loop with a round belly, and in joined writing з goes below the line.",
@@ -6199,6 +6218,7 @@
   {
    "title": "Handwriting: from К to Ф",
    "level": "A1",
+   "section": "Рукописні літери",
    "summary": "Nine handwritten letters: К, Л, М, Н, О, Р, С, У, Ф.",
    "paragraphs": [
     "The small л and м begin with a little hook at the bottom left. Do not leave it out: it keeps them apart from other letters when they are joined.",
@@ -6526,6 +6546,7 @@
   {
    "title": "Handwriting: from Х to Я",
    "level": "A1",
+   "section": "Рукописні літери",
    "summary": "The last eight: Х, Ц, Ч, Ш, Щ, Ь, Ю, Я.",
    "paragraphs": [
     "ш is written like a Latin w with straight sides, and in words it easily runs into и or п. That is why some people draw a short line under ш when they write by hand.",
@@ -6830,6 +6851,7 @@
   {
    "title": "Handwriting: words and sentences",
    "level": "A1",
+   "section": "Рукописні літери",
    "summary": "Useful phrases to trace and to write by yourself.",
    "paragraphs": [
     "Now whole sentences. Keep the same lean and the same distance between words, about the width of the letter о, and write the dots of і and ї after the whole word.",
@@ -7182,6 +7204,7 @@
  "course": [
   {
    "title": "Exams in Ukrainian",
+   "section": "Іспити",
    "paragraphs": [
     "In Ukraine, the National Commission on State Language Standards (Національна комісія зі стандартів державної мови) holds the official exams on the level of proficiency in the state language, required for some posts in public service.",
     "A C1/C2 course for Ukrainian is being prepared: writing and speaking trainers will appear here, as in the Catalan section."

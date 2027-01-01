@@ -1058,6 +1058,15 @@ flask grammar stats    # units, exercises and sections
 
 The editor can also change a unit in the admin panel.
 
+**The list of lessons** is the same for every language
+(`flaskblog/lesson_list.py`, `templates/partials/lesson_list.html`): the
+Catalan grammar and phonetics, and the grammar, vocabulary, phonetics, writing
+and course of every section. «Рівень» (`?level=B1`) shows one level,
+«Сортувати» puts the lessons by number or by topic (`?sort=topic`); each
+keeps the other choice, and a lesson keeps its number. A lesson's topic is its
+`section`, the Ukrainian name, translated like any string of the interface. A
+new list takes `lesson_list.arrange`, not a copy of the buttons.
+
 **Lessons as PDF** (`flaskblog/lesson_pdf`, switch `lesson_pdf`, `LESSON_PDF`,
 on only on the test site by default). A unit of the Catalan grammar
 (`/grammar/<slug>/pdf`) or a lesson of a section (`/<section>/<page>/<n>/pdf`)
@@ -1190,7 +1199,7 @@ sees it in the menu as hidden; everybody else gets 404:
 
 | Address | What it shows |
 | --- | --- |
-| `/ukrainian/` (`/english/`, `/spanish/`, `/french/`, `/german/`) | the section's start page: its parts, as on the Catalan site |
+| `/ukrainian/` (`/english/`, `/spanish/`, `/french/`, `/german/`) | the section's start page: its parts, the same page as the Catalan one (`flaskblog/language_home.py`) |
 | `/ukrainian/grammar`, `conjugator`, `phonetics`, `course`, `text`, `reading`, `translator` | the same parts as the Catalan site (see below); the translator still says it is being prepared |
 | `/ukrainian/dictionary?q=…` | search: the word itself, a translation (English, Spanish, Catalan), or the beginning of a word |
 | `/ukrainian/dictionary/<word>` | the word: part of speech, gender or aspect, meanings in English, Spanish and Catalan equivalents |
@@ -1414,7 +1423,9 @@ look (same templates' markup and CSS classes, the same word panel,
   lesson is shown in the visitor's language if it has it, else in Spanish,
   else Catalan, else its top-level text, with a short note when that is not
   the visitor's language (so English and French visitors read Spanish).
-  New lessons go in their place by level; lesson numbers are positions.
+  New lessons go in their place by level; lesson numbers are positions. Each
+  has a `section` beside its `level`, its topic in the list (Ukrainian, one of
+  those in use or a new one with translations; the tests check it).
   A lesson may have `exercises`, in the format of the Catalan grammar units
   (blocks of an instruction and questions with their answers, hidden until
   asked for; `templates/partials/exercises.html` shows both). The Spanish

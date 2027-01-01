@@ -1,0 +1,57 @@
+{#- The list of lessons of any part of any language, with the level and the
+    order to choose. Takes ``lessons`` (flaskblog/lesson_list.py); the
+    suggestion box is under the buttons. -#}
+{%- macro lesson_row(item, show_topic) %}
+  <a class="list-group-item list-group-item-action"{% if item.number in lessons.anchors %} id="{{ lessons.anchors[item.number] }}"{% endif %} href="{{ item.url }}">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <span class="unit-number">{{ item.number }}</span>
+        <strong{% if item.lang %} lang="{{ item.lang }}"{% endif %}>{{ item.title }}</strong>
+        {% if item.summary %}<div class="small text-muted"{% if item.lang %} lang="{{ item.lang }}"{% endif %}>{{ item.summary }}</div>{% endif %}
+        {% if show_topic %}<div class="small unit-section">{{ _(item.topic) }}</div>{% endif %}
+      </div>
+      {% if item.level %}<span class="badge bg-body-secondary text-body-secondary">{{ item.level }}</span>{% endif %}
+    </div>
+  </a>
+{%- endmacro %}
+{%- macro choice(name, chosen, level, sort) -%}
+  <a class="btn {% if chosen %}btn-info text-white{% else %}btn-outline-info{% endif %}"
+     href="{{ lessons.url(level, sort) }}"
+     {%- if chosen %} aria-current="true"{% endif %}>{{ name }}</a>
+{%- endmacro %}
+<div class="lesson-choice">
+  {% if lessons.levels | length > 1 %}
+  <div class="lesson-choice-row">
+    <span class="small text-muted">{{ _('Рівень') }}:</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="{{ _('Рівень') }}">
+      {{ choice(_('Усі'), not lessons.level, none, lessons.sort) }}
+      {% for level in lessons.levels %}{{ choice(level, lessons.level == level, level, lessons.sort) }}{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  <div class="lesson-choice-row">
+    <span class="small text-muted">{{ _('Сортувати:') }}</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="{{ _('Сортування уроків') }}">
+      {{ choice(_('за номером'), lessons.sort == 'number', lessons.level, 'number') }}
+      {{ choice(_('за темою'), lessons.sort == 'topic', lessons.level, 'topic') }}
+    </div>
+  </div>
+</div>
+
+{% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
+
+{% if lessons.sort == 'topic' %}
+  {% if lessons.groups | length > 5 %}
+    <nav class="lesson-topics small" aria-label="{{ _('Теми') }}">
+      {% for topic, rows in lessons.groups %}<a href="#topic-{{ loop.index }}">{{ _(topic) }}</a>{% endfor %}
+    </nav>
+  {% endif %}
+  {% for topic, rows in lessons.groups %}
+    <div class="grammar-section" id="topic-{{ loop.index }}">
+      <h3>{{ _(topic) }} <span class="small text-muted">{{ rows | length }}</span></h3>
+      <div class="list-group">{% for item in rows %}{{ lesson_row(item, false) }}{% endfor %}</div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="list-group">{% for item in lessons.rows %}{{ lesson_row(item, true) }}{% endfor %}</div>
+{% endif %}

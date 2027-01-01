@@ -6,6 +6,7 @@
 {% block content %}
 <div class="dictionary">
   <p class="small"><a href="{{ url_for('vocabulary.dictionary') }}">← {{ _('До словника') }}</a></p>
+  {% with search_url = url_for('vocabulary.dictionary') %}{% include "partials/langsite_search.html" %}{% endwith %}
 
   <div class="content-section">
     <div class="d-flex flex-wrap justify-content-between align-items-start">

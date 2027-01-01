@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "partials/pdf.html" import pdf_button, pdf_script with context %}
 {% block meta_description %}{% if lesson.summary %}{{ lesson.summary }} {% endif %}{{ _('Урок каталонської вимови: звуки з транскрипцією, слова для тренування з озвученням і вправи.') }}{% endblock %}
 {% block content %}
 <div class="grammar-unit phonetics">
@@ -8,8 +9,10 @@
     <span class="unit-number-big">{{ lesson.number }}</span>
     <h1 class="mb-0">{{ lesson.title }}</h1>
     <span class="badge bg-body-secondary text-body-secondary">{{ lesson.level }}</span>
+    {% if feature('lesson_pdf') %}<span class="ms-auto">{{ pdf_button(url_for('lesson_pdf.phonetics_lesson', slug=lesson.slug)) }}</span>{{ pdf_script() }}{% endif %}
   </div>
-  <p class="text-muted small">{{ _(lesson.section) }}{% if lesson.summary %} · {{ lesson.summary }}{% endif %}</p>
+  {% with subtitle = (_('Фонетика'), 'Català', 'ca', lesson.section), summary = lesson.summary %}{% include "partials/lesson_subtitle.html" %}{% endwith %}
+  <p class="small text-muted record-hint">🎙 {{ _('Запиши себе й порівняй') }}. {{ _('Запис вашого голосу залишається тільки на вашому пристрої.') }}</p>
 
   <div class="content-section explanation">
     {{ lesson.explanation | safe }}
@@ -59,11 +62,15 @@
       {% for word in lesson.words %}
         <div class="col-sm-6">
           <div class="practice-word">
-            <button class="btn-speak" type="button" data-say="{{ word.ca }}"
-                    aria-label="{{ _('Прослухати') }}: {{ word.ca }}">🔊</button>
-            <div>
-              <div><span class="ca">{{ word.ca }}</span> <span class="ipa small">[{{ word.ipa }}]</span></div>
-              <div class="uk">{{ word[content_lang] or word.uk }}</div>
+            <div class="practice-word-row record-row">
+              <button class="btn-speak" type="button" data-say="{{ word.ca }}"
+                      aria-label="{{ _('Прослухати') }}: {{ word.ca }}">🔊</button>
+              <button class="btn-record btn-speak-sm" type="button" data-say="{{ word.ca }}" data-lang="ca"
+                      title="{{ _('Запиши себе й порівняй') }}" aria-label="{{ _('Запиши себе й порівняй') }}: {{ word.ca }}"><span class="btn-record-icon">🎙</span></button>
+              <div>
+                <div><span class="ca">{{ word.ca }}</span> <span class="ipa small">[{{ word.ipa }}]</span></div>
+                <div class="uk">{{ word[content_lang] or word.uk }}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -77,37 +84,7 @@
     </p>
   {% endif %}
 
-  {% if lesson.exercises %}
-    <h4 class="grammar-heading">{{ _('Вправи') }}</h4>
-    {% for block in lesson.exercises %}
-      <div class="exercise-block">
-        <p class="exercise-instruction">{{ loop.index }}. {{ block.instruction }}</p>
-        <ol class="exercise-items">
-          {% for item in block['items'] %}
-            <li>
-              <span class="exercise-question">{{ item.q }}</span>
-              <span class="exercise-answer{% if not show_answers %} d-none{% endif %}">
-                → {{ item.a }}
-              </span>
-            </li>
-          {% endfor %}
-        </ol>
-      </div>
-    {% endfor %}
-
-    <p>
-      <button class="btn btn-sm btn-outline-info" type="button" id="toggle-answers"
-              data-shown="{{ 'yes' if show_answers else 'no' }}">
-        {% if show_answers %}{{ _('Приховати відповіді') }}{% else %}{{ _('Показати відповіді') }}{% endif %}
-      </button>
-      <noscript>
-        <a class="btn btn-sm btn-outline-info"
-           href="{{ url_for('phonetics.lesson', slug=lesson.slug, answers='1') }}">
-          {{ _('Показати відповіді') }}
-        </a>
-      </noscript>
-    </p>
-  {% endif %}
+  {% with exercises = lesson.exercises %}{% include "partials/exercises.html" %}{% endwith %}
 
   {% if feature('phonetics_trainer') %}
     <div class="content-section trainer-cta mt-3">
@@ -137,19 +114,8 @@
     {% endif %}
   </nav>
 </div>
-
-<script>
-  (function () {
-    var button = document.getElementById('toggle-answers');
-    if (!button) { return; }
-    button.addEventListener('click', function () {
-      var shown = button.getAttribute('data-shown') === 'yes';
-      document.querySelectorAll('.exercise-answer').forEach(function (answer) {
-        answer.classList.toggle('d-none', shown);
-      });
-      button.setAttribute('data-shown', shown ? 'no' : 'yes');
-      button.textContent = shown ? {{ _('Показати відповіді') | tojson }} : {{ _('Приховати відповіді') | tojson }};
-    });
-  })();
-</script>
 {% endblock content %}
+{% block scripts %}
+{{ super() }}
+{% with say_lang = 'ca' %}{% include "partials/record_compare.html" %}{% endwith %}
+{% endblock %}

@@ -2,27 +2,6 @@
 {% from "partials/pdf.html" import pdf_books, pdf_script with context %}
 {% block meta_description %}{{ _('Курс каталонської граматики українською: {count} юнітів від A1 до C1 з поясненнями, прикладами та вправами з відповідями.', count=total) }}{% endblock %}
 
-{% macro unit_row(unit, show_section) %}
-  <a class="list-group-item list-group-item-action"
-     href="{{ url_for('grammar.unit', slug=unit.slug) }}">
-    <div class="d-flex justify-content-between align-items-start">
-      <div>
-        <span class="unit-number">{{ unit.number }}</span>
-        <strong>{{ unit.l_title }}</strong>
-        {% if unit.l_summary %}
-          <div class="small text-muted">{{ unit.l_summary }}</div>
-        {% endif %}
-        {% if show_section %}
-          <div class="small unit-section">{{ unit.l_section }}</div>
-        {% endif %}
-      </div>
-      {% if unit.level %}
-        <span class="badge bg-body-secondary text-body-secondary">{{ unit.level }}</span>
-      {% endif %}
-    </div>
-  </a>
-{% endmacro %}
-
 {% block content %}
 <div class="grammar">
   <div class="d-flex align-items-center gap-2">
@@ -34,35 +13,8 @@
     {{ _('Кожен юніт містить коротке пояснення з прикладами і вправи з відповідями.') }}
   </p>
 
-  {% if units %}
-    <div class="d-flex align-items-center gap-2 mb-3">
-      <span class="small text-muted">{{ _('Сортувати:') }}</span>
-      <div class="btn-group btn-group-sm" role="group" aria-label="{{ _('Сортування юнітів') }}">
-        <a class="btn {% if sort == 'number' %}btn-info text-white{% else %}btn-outline-info{% endif %}"
-           href="{{ url_for('grammar.index', sort='number') }}"
-           {% if sort == 'number' %}aria-current="true"{% endif %}>{{ _('за номером') }}</a>
-        <a class="btn {% if sort == 'topic' %}btn-info text-white{% else %}btn-outline-info{% endif %}"
-           href="{{ url_for('grammar.index', sort='topic') }}"
-           {% if sort == 'topic' %}aria-current="true"{% endif %}>{{ _('за темою') }}</a>
-      </div>
-    </div>
-
-    {% with suggest_kind = 'lesson', suggest_prompt = _('Бракує теми чи відео? Запропонуйте тут') %}{% include "partials/suggest_box.html" %}{% endwith %}
-
-    {% if sort == 'topic' %}
-      {% for section, section_units in sections.items() %}
-        <div class="grammar-section">
-          <h3>{{ _(section) }} <span class="small text-muted">· {{ section_units|length }}</span></h3>
-          <div class="list-group">
-            {% for unit in section_units %}{{ unit_row(unit, false) }}{% endfor %}
-          </div>
-        </div>
-      {% endfor %}
-    {% else %}
-      <div class="list-group">
-        {% for unit in units %}{{ unit_row(unit, true) }}{% endfor %}
-      </div>
-    {% endif %}
+  {% if total %}
+    {% include "partials/lesson_list.html" %}
   {% else %}
     <div class="alert alert-secondary">
       {{ _('Курс ще не завантажено.') }}

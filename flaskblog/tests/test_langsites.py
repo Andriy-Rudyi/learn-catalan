@@ -546,7 +546,7 @@ class SectionTests(AppTestCase):
         Catalan or Spanish."""
         def left(uk, ca, es):
             if isinstance(uk, dict):
-                return [text for key in uk if key not in ('ca', 'es', 'level')
+                return [text for key in uk if key not in ('ca', 'es', 'level', 'section')
                         for text in left(uk[key], ca[key], es[key])]
             if isinstance(uk, list):
                 self.assertEqual(len(uk), len(es))
@@ -713,7 +713,7 @@ class SectionTests(AppTestCase):
             for item in content_of('fr')[part]:
                 name = item['ca']['title']
                 self.assertTrue(item.get('title'), name)
-                self.assertEqual(set(item['ca']), set(item) - {'level', 'sound', 'ca', 'es'}, name)
+                self.assertEqual(set(item['ca']), set(item) - {'level', 'section', 'sound', 'ca', 'es'}, name)
                 self.assertEqual(len(item['ca'].get('paragraphs', ())), len(item.get('paragraphs', ())), name)
                 texts = [item.get('summary', '') + ' '.join(item['paragraphs'])] if item.get('paragraphs') else []
                 texts += [pair[1] for pair in item.get('examples', ())]
@@ -923,8 +923,8 @@ class SectionTests(AppTestCase):
         self.assertIn('Лексика', home)
         listing = self.client.get('/english/vocabulary').get_data(as_text=True)
         self.assertIn('Вітання і знайомство', listing)
-        for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):  # jump to a level in the long list
-            self.assertIn('href="#{}"'.format(level), listing)
+        for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):  # one level of the long list
+            self.assertIn('href="/english/vocabulary?level={}"'.format(level), listing)
             self.assertEqual(1, listing.count(' id="{}"'.format(level)), level)
         lesson = self.client.get('/english/vocabulary/1').get_data(as_text=True)
         self.assertIn('data-say="good morning" data-lang="en-US"', lesson)
@@ -943,7 +943,7 @@ class SectionTests(AppTestCase):
 
         def compare(ours, theirs, name):
             if isinstance(ours, dict):
-                keys = set(ours) - {'level', 'sound', 'en', 'lang_columns'}
+                keys = set(ours) - {'level', 'section', 'sound', 'en', 'lang_columns'}
                 self.assertEqual(keys, set(theirs) - {'lang_columns'}, name)
                 for key in keys:
                     compare(ours[key], theirs[key], name)
@@ -1068,7 +1068,7 @@ class FrenchA2Tests(AppTestCase):
         for number, item in enumerate(lessons, 1):
             versions = [item, item['ca'], item['es']]
             name = item['title']
-            self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+            self.assertEqual(set(item['ca']), set(item) - {'level', 'section', 'ca', 'es'}, name)
             for version in versions:
                 self.assertTrue(version['summary'] and version['paragraphs'], name)
                 rows = version['table']['rows']
@@ -1448,6 +1448,47 @@ class OtherDictionariesTests(unittest.TestCase):
 
 
 class ConjugatorTests(AppTestCase):
+
+    def test_suggestions(self):
+        """Infinitives while one types, and when the verb is not found."""
+        from flaskblog.langsites import conjugator
+        for slug, query, verb in (('spanish', 'habl', 'hablar'), ('french', 'parl', 'parler'),
+                                  ('german', 'geh', 'gehen'), ('ukrainian', 'чита', 'читати')):
+            verbs = self.client.get('/{}/conjugator/verbs'.format(slug), query_string={'q': query}).get_json()['verbs']
+            self.assertIn(verb, [word.replace('\u0301', '') for word in verbs], slug)
+            self.assertLessEqual(len(verbs), 8)
+            for word in verbs:  # everything offered can be conjugated
+                self.assertIsNotNone(conjugator.conjugate(sites.BY_SLUG[slug].code, word), (slug, word))
+        self.assertEqual([], self.client.get('/spanish/conjugator/verbs?q=').get_json()['verbs'])
+        self.assertEqual([], self.client.get('/english/conjugator/verbs?q=go').get_json()['verbs'])  # no conjugator yet
+        body = self.client.get('/spanish/conjugator?verb=hablaar').get_data(as_text=True)
+        self.assertIn('Можливо, ви мали на увазі', body)
+        self.assertIn('href="/spanish/conjugator?verb=hablar"', body)
+        self.assertIn('data-verbs="/spanish/conjugator/verbs"', body)
+
+    def test_from_the_word_and_to_my_dictionary(self):
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        word = self.client.get('/spanish/dictionary/hablar').get_data(as_text=True)
+        self.assertIn('href="/spanish/conjugator?verb=hablar"', word)
+        # No button where the conjugator has nothing: a noun, an expression, a form.
+        for url in ('/spanish/dictionary/casa', '/spanish/dictionary/hablar por boca de ganso',
+                    '/spanish/dictionary/habemus', '/english/dictionary/go'):
+            page = self.client.get(url)
+            self.assertEqual(200, page.status_code, url)
+            self.assertNotIn('/conjugator?verb=', page.get_data(as_text=True), url)
+        self.assertNotIn('/my-dictionary/save', self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True))
+        self.app.config['WTF_CSRF_ENABLED'] = False
+        user = self.create_user()
+        self.login_as(user)
+        self.app.config['WTF_CSRF_ENABLED'] = True
+        import re
+        body = self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True)
+        form = re.search(r'(?s)action="/spanish/my-dictionary/save">.*?</form>', body).group()
+        fields = dict(re.findall(r'name="([^"]+)"[^>]*value="([^"]*)"', form))
+        self.client.post('/spanish/my-dictionary/save', data=fields)
+        from flaskblog.models import UserWord
+        self.assertEqual(['hablar'], [item.term for item in UserWord.query.filter_by(user_id=user.id)])
+        self.assertIn('у вашому словнику', self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True))
 
     def test_tables_from_wiktionary(self):
         from flaskblog.langsites import conjugator

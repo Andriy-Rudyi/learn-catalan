@@ -3,9 +3,9 @@ from flask import (Blueprint, abort, jsonify, redirect, render_template,
 from flask_login import current_user
 from flask_sqlalchemy.pagination import Pagination
 
-from flaskblog import db, features, sites
+from flaskblog import db, features, language_home, sites
 from flaskblog import updates as news
-from flaskblog.i18n import gettext as _
+from flaskblog.i18n import gettext as _, plural
 from flaskblog.conjugation import get_service
 from flaskblog.conjugation.labels import (
     error_message,
@@ -24,8 +24,6 @@ from flaskblog.vocabulary.constants import part_of_speech_label
 from flaskblog.vocabulary.forms import ActionForm
 
 main = Blueprint('main', __name__)
-
-PROJECT_NAME = 'LearnCatalan'
 
 # Verbs offered as examples under the conjugator's search box.
 SUGGESTED_VERBS = ('ser', 'tenir', 'fer', 'anar', 'parlar', 'saber', 'viure', 'voler')
@@ -51,13 +49,30 @@ def catalan():
 
 
 def _catalan_home():
-    return render_template(
-        'home.html',
-        ProjectName=PROJECT_NAME,
-        unit_count=GrammarUnit.query.count(),
-        word_count=Word.query.count(),
-        lesson_count=len(load_lessons()),
-    )
+    card = language_home.card
+    units, words = GrammarUnit.query.count(), Word.query.count()
+    levels = {level for level, in db.session.query(GrammarUnit.level).distinct()}
+    cards = [
+        card('grammar', _('Граматика'), 'grammar', url_for('grammar.index'),
+             plural(units, ('юніт', 'юніти', 'юнітів'), ('unit', 'units')) if units else '',
+             about=language_home.about_grammar(levels)),
+        card('dictionary', _('Словник'), 'dictionary', url_for('vocabulary.dictionary'),
+             plural(words, ('слово', 'слова', 'слів'), ('word', 'words')) if words else ''),
+        card('conjugator', _('Дієвідміна'), 'conjugator', url_for('main.conjugator'), _('понад 8 000 дієслів')),
+        card('phonetics', _('Фонетика'), 'phonetics', url_for('phonetics.index'),
+             plural(len(load_lessons()), ('урок', 'уроки', 'уроків'), ('lesson', 'lessons'))),
+    ]
+    # The parts that can be switched off, as in the menu (layout.html).
+    for feature, key, name, icon, endpoint in (
+            ('tongue_twisters', 'tongue-twisters', _('Скоромовки'), 'tongue-twisters', 'phonetics.tongue_twisters'),
+            ('course_c1', 'course', _('Курс C1/C2'), 'course', 'course.index'),
+            ('reader', 'text', _('Текст'), 'text', 'reader.index'),
+            ('reading', 'reading', _('Читання'), 'book', 'reader.library'),
+            ('translator', 'translator', _('Перекладач'), 'translator', 'translator.index')):
+        if features.enabled(feature):
+            about = _('Рівні C1 і C2: теми програми, сталі вислови, стаття й монолог.') if key == 'course' else None
+            cards.append(card(key, name, icon, url_for(endpoint), about=about))
+    return render_template('language_home.html', **language_home.page('ca', sites.DEFAULT.native, cards))
 
 
 @main.route("/lessons")

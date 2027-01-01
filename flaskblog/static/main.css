@@ -300,6 +300,12 @@ a.article-title:hover {
   font-size: clamp(1.9rem, 5vw, 3rem);
 }
 
+.hero .hero-language {
+  font-weight: 600;
+  opacity: .85;
+  margin-bottom: .35rem;
+}
+
 .hero .lead {
   color: var(--muted-text);
 }
@@ -326,6 +332,12 @@ a.article-title:hover {
 .feature-card .feature-icon {
   font-size: 1.75rem;
   line-height: 1;
+  color: var(--accent-text);
+}
+
+.feature-card .feature-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .feature-card h3 {
@@ -541,6 +553,40 @@ a.article-title:hover {
 
 .grammar .unit-section {
   color: var(--accent-text);
+}
+
+/* The level and the order of a list of lessons (partials/lesson_list.html) */
+.lesson-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.lesson-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
+}
+
+@media (max-width: 575.98px) {
+  .lesson-choice .btn {
+    padding-left: .6rem;
+    padding-right: .6rem;
+  }
+}
+
+.lesson-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.grammar-section,
+.grammar .list-group-item {
+  scroll-margin-top: 5rem;
 }
 
 /* ---------- Lessons: the parts of an explanation, pictures, mistakes ----------
@@ -1029,10 +1075,13 @@ a.article-title:hover {
   white-space: nowrap;
 }
 
-.phonetics .practice-word {
+.phonetics .practice-word-row {
   display: flex;
   align-items: center;
   gap: .6rem;
+}
+
+.phonetics .practice-word {
   padding: .5rem .75rem;
   border: 1px solid var(--border-soft);
   border-radius: .5rem;

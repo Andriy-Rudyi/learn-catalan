@@ -12,7 +12,7 @@
 
   <form method="POST" action="{{ url_for('main.conjugator') }}" autocomplete="off">
     <div class="input-group mb-2">
-      <input class="form-control" type="text" id="verb" name="verb" list="verb-suggestions"
+      <input class="form-control" type="text" id="verb" name="verb" list="verb-suggestions" data-verbs="{{ url_for('main.api_verbs') }}"
              placeholder="{{ _('Введіть дієслово') }}" aria-label="{{ _('Введіть дієслово') }}"
              value="{{ query }}" maxlength="40" required autofocus>
       <button class="btn btn-outline-info" type="submit">{{ _('Відміняти') }}</button>
@@ -149,40 +149,8 @@
     </p>
   {% endif %}
 </div>
-
-<script>
-  // Suggest infinitives as the user types.
-  (function () {
-    var input = document.getElementById('verb');
-    var list = document.getElementById('verb-suggestions');
-    if (!input || !list) { return; }
-
-    var timer = null;
-    var controller = null;
-
-    input.addEventListener('input', function () {
-      var query = input.value.trim();
-      window.clearTimeout(timer);
-      if (query.length < 2) {
-        list.innerHTML = '';
-        return;
-      }
-      timer = window.setTimeout(function () {
-        if (controller) { controller.abort(); }
-        controller = new AbortController();
-        fetch('{{ url_for('main.api_verbs') }}?q=' + encodeURIComponent(query), { signal: controller.signal })
-          .then(function (response) { return response.ok ? response.json() : { verbs: [] }; })
-          .then(function (data) {
-            list.innerHTML = '';
-            (data.verbs || []).forEach(function (verb) {
-              var option = document.createElement('option');
-              option.value = verb;
-              list.appendChild(option);
-            });
-          })
-          .catch(function () { /* suggestions are optional */ });
-      }, 150);
-    });
-  })();
-</script>
 {% endblock content %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='verb-suggestions.js') }}"></script>
+{% endblock %}

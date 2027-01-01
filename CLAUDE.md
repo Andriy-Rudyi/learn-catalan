@@ -66,6 +66,11 @@ comparison of the two (por / para) is one more lesson, not a replacement.
 - German and French lessons (langsites/data/{de,fr}/content.json) are
   written in Catalan and Spanish first (`ca` and `es` blocks, the same
   examples and table words in both); other languages follow later.
+- Every lesson in a content.json has its topic, `"section"`, beside its level:
+  a Ukrainian name already in use (or a new one with its translations in
+  i18n). The list of lessons groups by it, and a test checks it.
+- The pages of every language are the same: a list of lessons comes from
+  `flaskblog/lesson_list.py`, a home from `flaskblog/language_home.py`.
 - Texts for /reading: public domain or written for the site. A work whose
   copyright runs out later gets `"available_from"` in its work.json (see
   Winnie-the-Pooh); published translations of protected books are not used.
