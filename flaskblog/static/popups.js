@@ -1,14 +1,10 @@
-/* Small cards in the bottom right corner (layout.html): the messages of the
-   page, and the reminder that words of "My dictionary" wait to be repeated.
+/* The messages of the page, small cards in the bottom right corner, and the bell
+   in the header: words of "My dictionary" wait to be repeated (layout.html).
    Without JavaScript the messages simply stay. */
 (function () {
   'use strict';
   var box = document.getElementById('popups');
   if (!box) { return; }
-
-  var QUIET = 4 * 60 * 60 * 1000;      // after the reminder is closed or followed
-  var ASK_AGAIN = 10 * 60 * 1000;      // at the earliest
-  var LONGEST_TIMER = 24 * 60 * 60 * 1000;
 
   function close(card) {
     if (card.classList.contains('popup-leaving')) { return; }
@@ -34,65 +30,49 @@
   }
   Array.prototype.forEach.call(box.querySelectorAll('.popup-success'), leaveLater);
 
-  // The reminder. Closed or followed, it is quiet for a while (each person's
-  // own time, for a shared computer).
-  var url = box.getAttribute('data-reminder');
-  var key = 'reminder-quiet-until-' + box.getAttribute('data-user');
+  box.addEventListener('click', function (event) {
+    if (event.target.closest('[data-popup-close]')) { close(event.target.closest('.popup')); }
+  });
 
-  function quietFor() {
-    try { return Number(localStorage.getItem(key) || 0) - Date.now(); } catch (e) { return 0; }
-  }
-  function beQuiet() {
-    try { localStorage.setItem(key, String(Date.now() + QUIET)); } catch (e) { /* until the next page */ }
-  }
+  // The bell is there while words wait, and lies over nothing.
+  var bell = document.getElementById('word-bell');
+  if (!bell || !window.fetch) { return; }
+  var ASK_AGAIN = 10 * 60 * 1000;      // at the earliest
+  var LONGEST_TIMER = 24 * 60 * 60 * 1000;
+  var list = document.getElementById('word-bell-list');
   var timer = null;
-  function askIn(time) {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(ask, Math.min(Math.max(time, ASK_AGAIN), LONGEST_TIMER));
-  }
 
   function show(items) {
-    var old = box.querySelector('.popup-reminder');
-    if (old) { old.remove(); }
-    if (!items.length) { return; }
-    var card = document.getElementById('popup-reminder').content.firstElementChild.cloneNode(true);
+    var total = 0;
+    Array.prototype.forEach.call(list.querySelectorAll('a'), function (link) { link.remove(); });
     items.forEach(function (item) {
       var link = document.createElement('a');
-      link.className = 'popup-link';
+      link.className = 'dropdown-item';
       link.href = item.url;
       link.textContent = item.language + ': ' + item.words;
-      link.addEventListener('click', beQuiet);
-      card.querySelector('.popup-body').appendChild(link);
+      list.appendChild(link);
+      total += item.count;
     });
-    box.appendChild(card);
+    document.getElementById('word-bell-count').textContent = total > 99 ? '99+' : total;
+    bell.hidden = !total;
   }
 
   function ask() {
-    var quiet = quietFor();
-    if (quiet > 0) { askIn(quiet); return; }
     // A page in the background asks when the person comes back to it.
     if (document.hidden) {
       document.addEventListener('visibilitychange', ask, { once: true });
       return;
     }
-    fetch(url, { credentials: 'same-origin' })
+    fetch(bell.getAttribute('data-reminder'), { credentials: 'same-origin' })
       .then(function (response) { return response.ok ? response.json() : { items: [] }; })
       .then(function (data) {
         show(data.items);
-        if (data.ask_in !== null && data.ask_in !== undefined) { askIn(data.ask_in * 1000); }
+        if (data.ask_in !== null && data.ask_in !== undefined) {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(ask, Math.min(Math.max(data.ask_in * 1000, ASK_AGAIN), LONGEST_TIMER));
+        }
       })
       .catch(function () { /* a reminder is not worth an error */ });
   }
-
-  box.addEventListener('click', function (event) {
-    if (!event.target.closest('[data-popup-close]')) { return; }
-    var card = event.target.closest('.popup');
-    if (card.classList.contains('popup-reminder')) {
-      beQuiet();
-      askIn(QUIET);
-    }
-    close(card);
-  });
-
-  if (url && window.fetch) { ask(); }
+  ask();
 })();
