@@ -1,10 +1,10 @@
 """The library of a language (/reading, /<section>/reading), the same for all.
 
-It opens as an order to read in: steps from the first stories to the
-classics. Which step a book belongs to follows from its level and length, so
-a new book finds its place by itself. It is only advice: every book is there
-to open, ``?level=B1`` says where to begin, ``?view=all`` is the plain list
-(with ``level`` and ``sort``), ``?q=`` a search.
+It opens as the list of all books (``?level=`` and ``?sort=``), with a search
+(``?q=``). ``?view=order`` is an order to read in, for those who want one:
+steps from the first stories to the classics. Which step a book belongs to
+follows from its level and length, so a new book finds its place by itself;
+``level`` says there where to begin.
 """
 
 import re
@@ -123,7 +123,7 @@ def page(site):
         found['elsewhere'] = [] if found['cards'] else [
             (where, _card(where, work)) for where, works in results if where != site for work in works]
         return dict(found, view='search')
-    if request.args.get('view') == 'all':
+    if request.args.get('view') != 'order':
         sort = request.args.get('sort')
         found['sort'] = sort if sort in SORTS else SORTS[0]
         kept = [card for card in cards if not level or level in _levels(card['work'])]

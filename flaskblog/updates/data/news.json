@@ -1147,7 +1147,7 @@
  },
  {
   "date": "2027-01-01",
-  "path": "/reading",
+  "path": "/reading?view=order",
   "feature": "reading",
   "title": {
    "uk": "З якої книжки почати: порядок читання",
@@ -1158,12 +1158,12 @@
    "de": "Mit welchem Buch anfangen: eine Lesereihenfolge"
   },
   "text": {
-   "uk": "«Читання» тепер веде крок за кроком, від найпростіших історій до класики, і радить, що читати далі. Це лише порада: можна відкрити список усіх книжок або знайти потрібну за назвою чи автором.",
-   "en": "“Reading” now leads step by step from the easiest stories to the classics and suggests what to read next. It is only advice: you can open the list of all books or find one by title or author.",
-   "es": "«Lectura» ahora te guía paso a paso, de las historias más fáciles a los clásicos, y te recomienda qué leer después. Es solo un consejo: puedes ver todos los libros o buscar uno por título o autor.",
-   "fr": "« Lecture » vous guide maintenant étape par étape, des histoires les plus faciles aux classiques, et conseille la suite. Ce n’est qu’un conseil : vous pouvez voir tous les livres ou en chercher un par titre ou auteur.",
-   "ca": "«Lectura» ara et guia pas a pas, de les històries més fàcils als clàssics, i et recomana què llegir després. Només és un consell: pots veure tots els llibres o cercar-ne un per títol o autor.",
-   "de": "„Lesen“ führt jetzt Schritt für Schritt von den leichtesten Geschichten zu den Klassikern und empfiehlt, was als Nächstes kommt. Das ist nur ein Rat: Sie können alle Bücher ansehen oder eines nach Titel oder Autor suchen."
+   "uk": "У «Читанні» з’явився «Порядок читання»: кроки від найпростіших історій до класики й порада, що читати далі. А список усіх книжок тепер можна впорядкувати за рівнем і довжиною чи знайти потрібну за назвою або автором.",
+   "en": "“Reading” now has a “Reading order”: steps from the easiest stories to the classics, and advice on what to read next. The list of all books can be sorted by level or length, and searched by title or author.",
+   "es": "«Lectura» tiene ahora un «Orden de lectura»: pasos de las historias más fáciles a los clásicos y un consejo sobre qué leer después. La lista de todos los libros se puede ordenar por nivel o extensión, y buscar por título o autor.",
+   "fr": "« Lecture » propose maintenant un « Ordre de lecture » : des étapes, des histoires les plus faciles aux classiques, et un conseil pour la suite. La liste de tous les livres se trie par niveau ou par longueur, et on y cherche par titre ou auteur.",
+   "ca": "«Lectura» té ara un «Ordre de lectura»: passos de les històries més fàcils als clàssics i un consell sobre què llegir després. La llista de tots els llibres es pot ordenar per nivell o extensió, i s’hi pot cercar per títol o autor.",
+   "de": "„Lesen“ hat jetzt eine „Lesereihenfolge“: Schritte von den leichtesten Geschichten zu den Klassikern und ein Rat, was als Nächstes kommt. Die Liste aller Bücher lässt sich nach Niveau oder Länge ordnen und nach Titel oder Autor durchsuchen."
   }
  }
 ]

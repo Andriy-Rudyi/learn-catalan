@@ -214,8 +214,8 @@ class ReminderTests(AppTestCase):
         self.add('de', due_at=self.now - hour, user=self.create_user('other'))
         answer = self.ask()
         self.assertEqual([
-            {'language': 'Каталанська', 'count': 2, 'words': '2 слова', 'url': '/my-dictionary/review'},
-            {'language': 'Англійська', 'count': 1, 'words': '1 слово', 'url': '/english/my-dictionary/review'},
+            {'language': 'Каталанська', 'code': 'ca', 'count': 2, 'words': '2 слова', 'url': '/my-dictionary/review'},
+            {'language': 'Англійська', 'code': 'en', 'count': 1, 'words': '1 слово', 'url': '/english/my-dictionary/review'},
         ], answer['items'])
         self.assertAlmostEqual(7200, answer['ask_in'], delta=60)
         self.assertEqual('2 words', self.ask(self.URL + '?lang=en')['items'][0]['words'])
@@ -238,6 +238,7 @@ class ReminderTests(AppTestCase):
         self.assertIn('Час повторити слова', page)
         # A bell in the header, hidden until words wait; nothing over the page.
         self.assertRegex(page.split('</header>')[0], r'id="word-bell"[^>]* hidden>')
+        self.assertLess(page.index('id="themeToggle"'), page.index('id="word-bell"'))  # the bell nearer the edge
         # Not over the cards themselves, nor with the cards off, nor for a visitor.
         self.assertNotIn(asks, self.client.get('/my-dictionary/review').get_data(as_text=True))
         self.assertNotIn(asks, self.client.get('/english/my-dictionary/review').get_data(as_text=True))

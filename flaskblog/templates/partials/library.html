@@ -1,4 +1,4 @@
-{#- The books of a language: in steps, as a list or found (flaskblog/reader/library.py). -#}
+{#- The books of a language: as a list, in steps or found (flaskblog/reader/library.py). -#}
 {% from "partials/reading_progress.html" import progress_bar with context %}
 {% macro book_card(card) -%}
 {% set work = card.work %}
@@ -41,8 +41,8 @@
 {% elif library.count %}
   <div class="lesson-choice">
     <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Як показати книжки') }}">
-      {{ choice(_('Порядок читання'), library.view == 'steps', library.url()) }}
-      {{ choice(_('Усі книжки'), library.view == 'all', library.url(view='all')) }}
+      {{ choice(_('Усі книжки'), library.view == 'all', library.url()) }}
+      {{ choice(_('Порядок читання'), library.view == 'steps', library.url(view='order')) }}
     </div>
   </div>
 
@@ -51,13 +51,13 @@
     {% if library.levels | length > 1 %}
     <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Рівень') }}">
       <span class="small text-muted">{{ _('Рівень') }}:</span>
-      {{ choice(_('Усі'), not library.level, library.url(view='all', sort=library.sort)) }}
-      {% for level in library.levels %}{{ choice(level, library.level == level, library.url(view='all', level=level, sort=library.sort)) }} {% endfor %}
+      {{ choice(_('Усі'), not library.level, library.url(sort=library.sort)) }}
+      {% for level in library.levels %}{{ choice(level, library.level == level, library.url(level=level, sort=library.sort)) }} {% endfor %}
     </div>
     {% endif %}
     <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Сортувати:') }}">
       <span class="small text-muted">{{ _('Сортувати:') }}</span>
-      {% for sort, name in (('level', _('за рівнем')), ('length', _('за довжиною')), ('title', _('за назвою'))) %}{{ choice(name, library.sort == sort, library.url(view='all', level=library.level, sort=sort)) }} {% endfor %}
+      {% for sort, name in (('level', _('за рівнем')), ('length', _('за довжиною')), ('title', _('за назвою'))) %}{{ choice(name, library.sort == sort, library.url(level=library.level, sort=sort)) }} {% endfor %}
     </div>
   </div>
   <div class="reading-shelf">{% for card in library.cards %}{{ book_card(card) }}{% endfor %}</div>
@@ -68,8 +68,8 @@
   <div class="lesson-choice">
     <div class="lesson-choice-row btn-group-sm" role="group" aria-label="{{ _('Мій рівень') }}">
       <span class="small text-muted">{{ _('Мій рівень') }}:</span>
-      {{ choice(_('Не знаю'), not library.level, library.url()) }}
-      {% for level in library.levels %}{{ choice(level, library.level == level, library.url(level=level)) }} {% endfor %}
+      {{ choice(_('Не знаю'), not library.level, library.url(view='order')) }}
+      {% for level in library.levels %}{{ choice(level, library.level == level, library.url(view='order', level=level)) }} {% endfor %}
     </div>
   </div>
   {% endif %}

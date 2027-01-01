@@ -474,6 +474,7 @@ def review_reminder():
             if count and (sites.shown(site) or is_admin()):
                 items.append({
                     'language': str(site.name),
+                    'code': site.code,
                     'count': count,
                     'words': plural(count, ('слово', 'слова', 'слів'), ('word', 'words')),
                     'url': _review_page(None if site.code == 'ca' else site.code),
