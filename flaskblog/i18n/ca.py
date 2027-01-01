@@ -1836,4 +1836,12 @@ MESSAGES = {
     'Запам’ятати це місце': 'Recorda aquest lloc',
     'Місце збережено. Прочитано {percent}%.': 'Lloc desat. Llegit: {percent}%.',
     'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'S’ha comptat un lloc equivocat? Prem la paraula on ho vas deixar i després «Recorda aquest lloc».',
+    'Час читати: {language}': 'Hora de llegir: {language}',
+    'Для яких мов': 'Per a quines llengües',
+    'Одне для всіх мов': 'Un per a totes les llengües',
+    'Окреме для кожної мови': 'Un per a cada llengua',
+    'Кожна мова має свій розклад. Читання однією мовою не скасовує нагадування про іншу.': 'Cada llengua té el seu horari. Llegir en una llengua no anul·la el recordatori d’una altra.',
+    'Рахується читання будь-якою мовою: якщо ви вже читали хоч однією, того дня нагадування не буде.': 'Compta la lectura en qualsevol llengua: si ja has llegit en alguna, aquell dia no hi haurà recordatori.',
+    'Поки що діє одне нагадування для всіх мов. Коли збережете окреме, воно зупиниться.': 'De moment està actiu el recordatori únic per a totes les llengües. S’aturarà quan en desis un de separat.',
+    'Поки що діють окремі нагадування для мов. Коли збережете одне для всіх, вони зупиняться.': 'De moment estan actius els recordatoris separats. S’aturaran quan en desis un per a totes les llengües.',
 }

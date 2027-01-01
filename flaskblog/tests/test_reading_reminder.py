@@ -226,6 +226,73 @@ class ReminderTests(AppTestCase):
         self.client.get('/logout')
         self.assertEqual({}, self.said())
 
+    def read(self, url, **ago):
+        self.client.post(url + '/progress', data={'part': 1, 'word': 30})
+        lang = 'en' if 'english' in url else 'ca'
+        ReadingProgress.query.filter_by(lang=lang).update({'date_updated': datetime.utcnow() - timedelta(**ago)})
+        db.session.commit()
+
+    def rows(self):
+        return {item.study_lang: item.paused for item in ReadingReminder.query}
+
+    def test_one_for_each_language(self):
+        self.switch_on()
+        self.save(study='ca')
+        self.save(study='en', time='09:00', book='ca/othello')  # not a book in English
+        self.assertEqual({'ca': False, 'en': False}, self.rows())
+        self.assertIsNone(ReadingReminder.query.filter_by(study_lang='en').one().book_work)
+        self.read('/reading/othello', days=0)
+        self.read('/english/reading/alice-in-wonderland', days=2)
+        self.assertEqual(1, self.due(minutes=3))  # Catalan has been read today, English not
+        said = self.said()
+        self.assertEqual(('Час читати: English', 'readingen', []), (said['title'], said['tag'], said['others']))
+        self.assertIn('/english/reading/alice-in-wonderland/1#continue', said['url'])
+        self.read('/reading/othello', days=2)
+        self.assertEqual(2, self.due(minutes=3))  # both at once: the browser shows both
+        said = self.said()
+        self.assertEqual({'readingen', 'readingca'}, {said['tag'], said['others'][0]['tag']})
+        # The page opens at the language of the book, and one is turned off alone.
+        page = self.client.get(PAGE + '?book=en/alice-in-wonderland').get_data(as_text=True)
+        self.assertIn('name="study" value="en"', page)
+        self.assertIn('value="09:00"', page)
+        self.assertNotIn('value="ca/othello"', page)
+        self.assertIn('UID:readingen-', self.client.get(PAGE + '/calendar.ics?study=en').get_data(as_text=True))
+        self.app.config['LANGUAGE_SECTIONS'] = False
+        self.assertEqual(1, self.due(minutes=3))
+        self.app.config['LANGUAGE_SECTIONS'] = True
+        self.client.post(PAGE + '/off', data={'study': 'en'})
+        self.assertEqual({'ca': False}, self.rows())
+
+    def test_without_a_book_it_leads_to_the_library(self):
+        self.save(study='en')
+        self.assertEqual('/english/reading', self.said()['url'])
+
+    def test_the_way_is_chosen_and_nothing_is_lost(self):
+        self.switch_on()
+        self.assertNotIn('id="reminder-other-way"', self.client.get(PAGE).get_data(as_text=True))
+        self.save(time='21:00')
+        # Looking at the other way changes nothing until something is saved there.
+        page = self.client.post(PAGE + '/way', data={'each': '1'}, follow_redirects=True).get_data(as_text=True)
+        self.assertIn('id="reminder-other-way"', page)
+        self.assertEqual({'': False}, self.rows())
+        self.save(study='en')
+        self.save(study='ca')
+        self.assertEqual({'': True, 'en': False, 'ca': False}, self.rows())
+        self.assertEqual(2, self.due(minutes=3))  # not the one for all
+        # And back: the old one, with its hour, at its next time.
+        page = self.client.post(PAGE + '/way', data={'each': ''}, follow_redirects=True).get_data(as_text=True)
+        self.assertIn('value="21:00"', page)
+        self.assertEqual({'': False, 'en': True, 'ca': True}, self.rows())
+        self.assertGreater(ReadingReminder.query.filter_by(study_lang='').one().next_at, datetime.utcnow())
+        self.assertEqual(1, self.due(minutes=3))
+
+    def test_no_choice_on_a_site_of_one_language(self):
+        self.app.config['LANGUAGE_SECTIONS'] = False
+        page = self.client.get(PAGE).get_data(as_text=True)
+        self.assertNotIn(PAGE + '/way', page)
+        self.assertIn('Нагадування збережено', self.save(study='en'))
+        self.assertEqual({'': False}, self.rows())
+
     def test_warns_when_there_is_nowhere_to_send(self):
         def warned():
             page = self.client.get(PAGE).get_data(as_text=True)
@@ -297,7 +364,7 @@ class ReminderTests(AppTestCase):
         token = re.search(r'name="csrf_token" value="([^"]+)"', self.client.get(PAGE).get_data(as_text=True)).group(1)
         self.save(csrf_token=token)
         self.assertEqual(1, ReadingReminder.query.count())
-        for action in ('/test', '/off'):
+        for action in ('/test', '/off', '/way'):
             self.client.post(PAGE + action)
         self.assertEqual(([], 1), (self.sent, ReadingReminder.query.count()))
 
@@ -314,7 +381,8 @@ class ReminderTests(AppTestCase):
         self.save(frequency='weekly', days=['1'])
         self.switch_on()
         for lang in ('en', 'fr', 'ca', 'de'):
-            page = self.client.get('{}?lang={}'.format(PAGE, lang)).get_data(as_text=True)
-            body = page.split('<main', 1)[-1].split('<footer')[0]
-            self.assertNotRegex(body, '[а-яіїєґ]{2}', lang)
-            self.assertNotIn('\\u04', body, lang)
+            for study in ('all', 'en'):  # the second: the other way, not set yet
+                page = self.client.get('{}?study={}&lang={}'.format(PAGE, study, lang)).get_data(as_text=True)
+                body = page.split('<main', 1)[-1].split('<footer')[0].replace('Українська', '')
+                self.assertNotRegex(body, '[а-яіїєґ]{2}', (lang, study))
+                self.assertNotIn('\\u04', body, (lang, study))

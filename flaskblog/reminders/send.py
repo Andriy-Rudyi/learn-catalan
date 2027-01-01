@@ -17,14 +17,16 @@ from datetime import datetime, timedelta
 
 from flask import current_app, url_for
 
-from flaskblog import db
+from flaskblog import db, sites
 from flaskblog.i18n import gettext as _
 from flaskblog.i18n import use_language
 from flaskblog.models import PushDevice, ReadingProgress, ReadingReminder, User
+from flaskblog.reader import progress
 from flaskblog.reminders import push, schedule
 
 EVERY = 120  # seconds between two looks
 LATE = timedelta(hours=3)
+TOGETHER = timedelta(minutes=10)
 
 _started = threading.Event()
 
@@ -55,7 +57,8 @@ def tick(now=None):
     """Send what is due; how many were sent."""
     now = now or datetime.utcnow()
     due = (db.session.query(ReadingReminder.id, ReadingReminder.next_at)
-           .filter(ReadingReminder.site == push.public_key(), ReadingReminder.next_at <= now).all())
+           .filter(ReadingReminder.site == push.public_key(), ReadingReminder.next_at <= now,
+                   ReadingReminder.paused.is_(False)).all())
     sent = 0
     for number, planned in due:
         reminder = db.session.get(ReadingReminder, number)
@@ -64,14 +67,17 @@ def tick(now=None):
         taken = (ReadingReminder.query.filter_by(id=number, next_at=planned)
                  .update({'next_at': schedule.following(reminder, now)}, synchronize_session=False))
         db.session.commit()
-        if taken and now - planned <= LATE and not _read_today(reminder, now):
+        if (taken and now - planned <= LATE and not _read_today(reminder, now)
+                # Its language may have been taken off the site since.
+                and (not reminder.study_lang or reminder.study_lang in [site.code for site in progress.languages()])):
             sent += bool(deliver(reminder))
     return sent
 
 
 def _read_today(reminder, now):
-    last = (db.session.query(db.func.max(ReadingProgress.date_updated))
-            .filter_by(user_id=reminder.user_id).scalar())
+    """Of a reminder for one language only reading in it counts."""
+    rows = db.session.query(db.func.max(ReadingProgress.date_updated)).filter_by(user_id=reminder.user_id)
+    last = (rows.filter_by(lang=reminder.study_lang) if reminder.study_lang else rows).scalar()
     return bool(last) and (schedule.local(last, reminder.timezone).date()
                            == schedule.local(now, reminder.timezone).date())
 
@@ -86,6 +92,8 @@ def reachable(reminder):
 def deliver(reminder):
     """Send *reminder* to everywhere its reader has chosen; True when it
     went to at least one place."""
+    reminder.sent_at = datetime.utcnow()
+    db.session.commit()  # before the browser asks what to say (latest)
     results = []
     for device in PushDevice.query.filter_by(user_id=reminder.user_id, site=reminder.site):
         result = push.send(device.endpoint, reminder.base_url)
@@ -103,15 +111,29 @@ def deliver(reminder):
 
 
 def message(reminder):
-    """{title, body, url} in the language the reminder was set in. Inside a
-    request."""
+    """{title, body, url, tag} in the language the reminder was set in. Inside
+    a request."""
+    return dict(_said(reminder), tag='reading' + reminder.study_lang)
+
+
+def latest(user_id):
+    """The reminders of a person sent last, those of the same moment together:
+    the signal that wakes the browser does not say which one it is for."""
+    mine = ReadingReminder.query.filter_by(user_id=user_id, paused=False).order_by(ReadingReminder.id).all()
+    last = max((reminder.sent_at for reminder in mine if reminder.sent_at), default=None)
+    if last is None:
+        return mine[:1]
+    return [reminder for reminder in mine if reminder.sent_at and last - reminder.sent_at <= TOGETHER]
+
+
+def _said(reminder):
     use_language(reminder.lang)
-    from flaskblog.reader import progress
-    title = _('Час читати')
-    found = progress.to_go_on(reminder.user_id, reminder.book_lang, reminder.book_work)
+    study = next((site for site in sites.SITES if site.code == reminder.study_lang), None)
+    title = _('Час читати: {language}', language=study.native) if study else _('Час читати')
+    found = progress.to_go_on(reminder.user_id, reminder.book_lang, reminder.book_work, study and study.code)
     if found is None:
         return {'title': title, 'body': _('Виберіть книжку: вистачить і кількох сторінок.'),
-                'url': url_for('users.account')}
+                'url': progress.library_url(study.code) if study else url_for('users.account')}
     book, state = found
     if state is None:
         return {'title': title, 'body': _('{title}: почніть з першої сторінки.', title=book.title),

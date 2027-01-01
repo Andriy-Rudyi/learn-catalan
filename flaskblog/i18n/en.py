@@ -1958,4 +1958,12 @@ MESSAGES = {
     'Запам’ятати це місце': 'Remember this place',
     'Місце збережено. Прочитано {percent}%.': 'Place saved. {percent}% read.',
     'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'Was the wrong place counted? Press the word you stopped at, then “Remember this place”.',
+    'Час читати: {language}': 'Time to read: {language}',
+    'Для яких мов': 'For which languages',
+    'Одне для всіх мов': 'One for all languages',
+    'Окреме для кожної мови': 'One for each language',
+    'Кожна мова має свій розклад. Читання однією мовою не скасовує нагадування про іншу.': 'Each language has its own schedule. Reading in one language does not cancel the reminder for another.',
+    'Рахується читання будь-якою мовою: якщо ви вже читали хоч однією, того дня нагадування не буде.': 'Reading in any language counts: if you have already read in one of them, there is no reminder that day.',
+    'Поки що діє одне нагадування для всіх мов. Коли збережете окреме, воно зупиниться.': 'For now the one reminder for all languages is on. It stops when you save a separate one.',
+    'Поки що діють окремі нагадування для мов. Коли збережете одне для всіх, вони зупиняться.': 'For now the separate reminders are on. They stop when you save one for all languages.',
 }

@@ -160,10 +160,15 @@ html.no-flex-gap .reading-place > :not(:last-child) { margin-right: 1rem; }
 html.no-flex-gap .reading-place > * { margin-bottom: .5rem; }
 
 /* main.css */
+html.no-flex-gap .reminder-row > :not(:last-child),
 html.no-flex-gap .reminder-days > :not(:last-child),
 html.no-flex-gap .reminder-calendars > :not(:last-child) { margin-right: .4rem; }
+html.no-flex-gap .reminder-row > *,
 html.no-flex-gap .reminder-days > *,
 html.no-flex-gap .reminder-calendars > * { margin-bottom: .4rem; }
+
+/* main.css */
+html.no-flex-gap .reminder-languages a > :not(:last-child) { margin-right: 1rem; }
 
 /* main.css */
 html.no-flex-gap .my-reading li > :not(:last-child) { margin-right: 1rem; }

@@ -1865,4 +1865,12 @@ MESSAGES = {
     'Запам’ятати це місце': 'Diese Stelle merken',
     'Місце збережено. Прочитано {percent}%.': 'Stelle gespeichert. {percent} % gelesen.',
     'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'Falsche Stelle gezählt? Tippen Sie auf das Wort, bei dem Sie aufgehört haben, und dann auf „Diese Stelle merken“.',
+    'Час читати: {language}': 'Zeit zum Lesen: {language}',
+    'Для яких мов': 'Für welche Sprachen',
+    'Одне для всіх мов': 'Eine für alle Sprachen',
+    'Окреме для кожної мови': 'Eine für jede Sprache',
+    'Кожна мова має свій розклад. Читання однією мовою не скасовує нагадування про іншу.': 'Jede Sprache hat ihren eigenen Zeitplan. Lesen in einer Sprache hebt die Erinnerung für eine andere nicht auf.',
+    'Рахується читання будь-якою мовою: якщо ви вже читали хоч однією, того дня нагадування не буде.': 'Lesen in jeder Sprache zählt: Wenn Sie schon in einer gelesen haben, kommt an dem Tag keine Erinnerung.',
+    'Поки що діє одне нагадування для всіх мов. Коли збережете окреме, воно зупиниться.': 'Zurzeit gilt die eine Erinnerung für alle Sprachen. Sie endet, sobald Sie eine eigene speichern.',
+    'Поки що діють окремі нагадування для мов. Коли збережете одне для всіх, вони зупиняться.': 'Zurzeit gelten die einzelnen Erinnerungen. Sie enden, sobald Sie eine für alle Sprachen speichern.',
 }

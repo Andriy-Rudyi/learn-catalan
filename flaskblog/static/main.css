@@ -3190,11 +3190,40 @@ button.course-chip:hover {
   font-size: 1rem;
 }
 
+.reminder-row,
 .reminder-days,
 .reminder-calendars {
   display: flex;
   flex-wrap: wrap;
   gap: .4rem;
+}
+
+.reminder-languages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reminder-languages li + li {
+  border-top: 1px solid var(--border-soft);
+}
+
+.reminder-languages a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem .25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.reminder-languages a:hover,
+.reminder-languages a[aria-current] {
+  color: var(--brand);
+}
+
+.reminder-languages a[aria-current] {
+  font-weight: 600;
 }
 
 .reminder-days .btn-check:checked + .btn {

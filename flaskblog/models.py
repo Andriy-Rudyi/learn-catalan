@@ -834,7 +834,9 @@ class ReadingProgress(db.Model):
 
 
 class ReadingReminder(db.Model):
-    """When to remind someone to read (flaskblog/reminders/): one a person.
+    """When to remind someone to read (flaskblog/reminders/): one a person,
+    or one for each language they learn (``study_lang``; empty: for all). Those
+    of the way not chosen now are kept ``paused``. ``sent_at``: the last time.
     ``days``: the days of the week as digits, Monday 0; ``started``: the day
     "every other week" is counted from; ``time`` is that of ``timezone``,
     ``next_at`` UTC. ``book_lang`` and ``book_work`` are empty for the book read
@@ -842,7 +844,9 @@ class ReadingReminder(db.Model):
     a copy of the database on another server reminds nobody."""
 
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False, unique=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
+    study_lang = db.Column(db.String(5), nullable=False, default='', server_default='')
+    paused = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     frequency = db.Column(db.String(10), nullable=False)
     days = db.Column(db.String(7), nullable=True)
     month_day = db.Column(db.Integer, nullable=False, default=1)
@@ -856,7 +860,10 @@ class ReadingReminder(db.Model):
     site = db.Column(db.String(100), nullable=False)
     base_url = db.Column(db.String(200), nullable=False)
     next_at = db.Column(db.DateTime, nullable=False, index=True)
+    sent_at = db.Column(db.DateTime, nullable=True)
     failed = db.Column(db.Boolean, nullable=False, default=False)
+
+    __table_args__ = (db.UniqueConstraint('user_id', 'study_lang', name='uq_reading_reminder_study'),)
 
     def weekdays(self):
         return [int(day) for day in self.days or '']

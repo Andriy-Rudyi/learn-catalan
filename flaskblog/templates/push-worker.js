@@ -14,9 +14,13 @@ self.addEventListener('push', function (event) {
       .then(function (response) { return response.json(); })
       .catch(function () { return {}; })
       .then(function (told) {
-        return self.registration.showNotification(told.title || SAID.title, {
-          body: told.body || SAID.body, icon: SAID.icon, tag: 'reading', data: { url: told.url || SAID.url }
-        });
+        // Several when reminders of different languages came together; the tag
+        // keeps the one shown twice to one.
+        return Promise.all([told].concat(told.others || []).map(function (one) {
+          return self.registration.showNotification(one.title || SAID.title, {
+            body: one.body || SAID.body, icon: SAID.icon, tag: one.tag || 'reading', data: { url: one.url || SAID.url }
+          });
+        }));
       })
   );
 });

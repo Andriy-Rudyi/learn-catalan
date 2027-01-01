@@ -117,10 +117,25 @@ def open_book(lang, slug):
     return books.catalan_book(work) if lang == 'ca' else books.section_book(site, work)
 
 
-def to_go_on(user_id, lang=None, slug=None):
+def languages():
+    """The languages (sites.Site) that have something to read."""
+    from flaskblog.langsites import reading
+    from flaskblog.reader import works as catalan
+    return [site for site in sites.enabled_sites()
+            if (features.enabled('reading') and catalan.shown_works() if site.code == 'ca'
+                else reading.shown_works(site.code))]
+
+
+def library_url(lang):
+    if lang == 'ca':
+        return url_for('reader.library')
+    return url_for('langsites.library', slug=next(site.slug for site in sites.SITES if site.code == lang))
+
+
+def to_go_on(user_id, lang=None, slug=None, only=None):
     """(book, State) to remind a reader of: the book *lang*, *slug* (its
     State None when not begun) unless it is finished, else the last one read
-    and not finished; None when there is none."""
+    and not finished (in the language *only*); None when there is none."""
     begun = of_reader(user_id)
     if slug:
         for book, state in begun:
@@ -132,7 +147,7 @@ def to_go_on(user_id, lang=None, slug=None):
             book = open_book(lang, slug)
             if book:
                 return book, None
-    return next(((book, state) for book, state in begun if not state.done), None)
+    return next(((book, state) for book, state in begun if not state.done and only in (None, book.lang)), None)
 
 
 def of_reader(user_id=None):
