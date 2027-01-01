@@ -1068,7 +1068,7 @@ class FrenchA2Tests(AppTestCase):
         for number, item in enumerate(lessons, 1):
             versions = [item, item['ca'], item['es']]
             name = item['title']
-            self.assertEqual(set(item['ca']), set(item) - {'level', 'ca', 'es'}, name)
+            self.assertEqual(set(item['ca']), set(item) - {'level', 'section', 'ca', 'es'}, name)
             for version in versions:
                 self.assertTrue(version['summary'] and version['paragraphs'], name)
                 rows = version['table']['rows']
