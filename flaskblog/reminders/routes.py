@@ -5,11 +5,11 @@ from datetime import datetime, timedelta
 from urllib.parse import urlencode
 
 from flask import (Blueprint, Response, abort, current_app, flash, jsonify, redirect, render_template, request,
-                   url_for)
+                   session, url_for)
 from flask_login import current_user, login_required
 from flask_wtf.csrf import generate_csrf
 
-from flaskblog import db, seo
+from flaskblog import db, seo, sites
 from flaskblog.api.routes import RateLimiter
 from flaskblog.i18n import get_locale
 from flaskblog.i18n import gettext as _
@@ -29,8 +29,39 @@ def keep_the_clock():
     send.start(current_app._get_current_object())
 
 
-def _mine():
-    return ReadingReminder.query.filter_by(user_id=current_user.id).first()
+# The pages of a reminder say which one with ?study=: a language, or this.
+ALL = 'all'
+
+
+def _mine(study=''):
+    return ReadingReminder.query.filter_by(user_id=current_user.id, study_lang=study).first()
+
+
+def _asked(values):
+    """The reminder a form or a link is about: the code of a language, ''
+    for the one for all of them; None when it does not say."""
+    study = values.get('study')
+    if study == ALL:
+        return ''
+    return study if study in [site.code for site in progress.languages()] else None
+
+
+def _page_url(study):
+    return url_for('reminders.page', study=study or ALL)
+
+
+def _use(each, now):
+    """Make the reminders *each* language has, or the one for all, the ones
+    that come; the others wait, paused. False when there are none to use."""
+    mine = ReadingReminder.query.filter_by(user_id=current_user.id).all()
+    if not any(bool(reminder.study_lang) == each for reminder in mine):
+        return False
+    for reminder in mine:
+        wanted = bool(reminder.study_lang) == each
+        if wanted and reminder.paused:
+            reminder.next_at = schedule.following(reminder, now)
+        reminder.paused = not wanted
+    return True
 
 
 def _form_expired():
@@ -38,11 +69,12 @@ def _form_expired():
     return redirect(url_for('reminders.page'))
 
 
-def _book_choices(chosen):
-    """[(value, title)]: the books begun and not finished, and *chosen*."""
+def _book_choices(chosen, study):
+    """[(value, title)]: the books (of the language *study*) begun and not
+    finished, and *chosen*."""
     found = {'{}/{}'.format(book.lang, book.slug): book.title
-             for book, state in progress.of_reader() if not state.done}
-    if chosen and chosen not in found:
+             for book, state in progress.of_reader() if not state.done and study in ('', book.lang)}
+    if chosen and chosen not in found and (not study or chosen.startswith(study + '/')):
         book = progress.open_book(*chosen.split('/', 1)) if '/' in chosen else None
         if book:
             found[chosen] = book.title
@@ -52,14 +84,24 @@ def _book_choices(chosen):
 @reminders.route('/reading-reminder')
 @login_required
 def page():
-    reminder = _mine()
     asked = request.args.get('book') or ''
+    languages = progress.languages()
+    running = {item.study_lang: item for item in ReadingReminder.query.filter_by(user_id=current_user.id, paused=False)}
+    study = _asked(request.args)
+    if study is None:
+        study = '' if len(languages) < 2 or not any(running) else _language(languages, running, asked)
+    reminder = _mine(study)
     chosen = asked or ('{}/{}'.format(reminder.book_lang, reminder.book_work)
                        if reminder and reminder.book_work else '')
-    choices = _book_choices(chosen)
-    active = bool(reminder) and reminder.site == push.public_key()
+    choices = _book_choices(chosen, study)
+    on = bool(reminder) and not reminder.paused
+    active = on and reminder.site == push.public_key()
     return render_template(
-        'reading_reminder.html', title=_('Нагадування про читання'), reminder=reminder, active=active,
+        'reading_reminder.html', title=_('Нагадування про читання'), reminder=reminder, on=on, active=active,
+        study=study, study_value=study or ALL, languages=languages if len(languages) > 1 or study else (),
+        running={code: schedule.local(item.next_at, item.timezone) for code, item in running.items()},
+        # The way looked at has no reminders yet, and the other one goes on.
+        other_way=bool(running) and not any(bool(code) == bool(study) for code in running),
         next_at=schedule.local(reminder.next_at, reminder.timezone) if active else None,
         books=choices, chosen=chosen if chosen in dict(choices) else '',
         weekdays=(_('Пн'), _('Вт'), _('Ср'), _('Чт'), _('Пт'), _('Сб'), _('Нд')),
@@ -79,7 +121,29 @@ def page():
                         'failed': _('Не вдалося ввімкнути сповіщення. Спробуйте ще раз або додайте нагадування в календар.')}})
 
 
-def _read_form():
+def _language(languages, running, book=''):
+    """The language to open the page at: that of *book*, else the first with a
+    reminder, else the one the reader was last in."""
+    codes = [site.code for site in languages]
+    last = sites.BY_SLUG.get(session.get('section'))
+    wanted = [book.split('/')[0]] + [code for code in codes if code in running] + [last.code if last else None]
+    return next((code for code in wanted if code in codes), codes[0])
+
+
+@reminders.route('/reading-reminder/way', methods=['POST'])
+@login_required
+def way():
+    """One reminder for all languages, or one for each (``each``)."""
+    if not books.token_ok():
+        return _form_expired()
+    each, languages = bool(request.form.get('each')), progress.languages()
+    if _use(each, datetime.utcnow()):
+        db.session.commit()
+    running = {item.study_lang for item in ReadingReminder.query.filter_by(user_id=current_user.id, paused=False)}
+    return redirect(_page_url(_language(languages, running) if each and languages else ''))
+
+
+def _read_form(study):
     """(values of the reminder, what is wrong with them)."""
     form = request.form
     frequency = form.get('frequency')
@@ -99,7 +163,7 @@ def _read_form():
     book = form.get('book') or ''
     if '/' in book:
         found = progress.open_book(*book.split('/', 1))
-        if found:
+        if found and study in ('', found.lang):
             values.update(book_lang=found.lang, book_work=found.slug)
     return values, None
 
@@ -109,14 +173,15 @@ def _read_form():
 def save():
     if not books.token_ok():
         return _form_expired()
-    values, error = _read_form()
+    study = _asked(request.form) or ''
+    values, error = _read_form(study)
     if error:
         flash(error, 'warning')
-        return redirect(url_for('reminders.page'))
+        return redirect(_page_url(study))
     now = datetime.utcnow()
-    reminder = _mine()
+    reminder = _mine(study)
     if reminder is None:
-        reminder = ReadingReminder(user_id=current_user.id)
+        reminder = ReadingReminder(user_id=current_user.id, study_lang=study)
         db.session.add(reminder)
     moved = reminder.started is None or (reminder.frequency, reminder.days) != (values['frequency'], values['days'])
     for name, value in values.items():
@@ -126,9 +191,11 @@ def save():
         reminder.started = schedule.first_day(reminder, now)
     reminder.site, reminder.base_url, reminder.failed = push.public_key(), seo.site_url(), False
     reminder.next_at = schedule.following(reminder, now)
+    db.session.flush()
+    _use(bool(study), now)
     db.session.commit()
     flash(_('Нагадування збережено.'), 'success')
-    return redirect(url_for('reminders.page'))
+    return redirect(_page_url(study))
 
 
 @reminders.route('/reading-reminder/off', methods=['POST'])
@@ -136,10 +203,11 @@ def save():
 def off():
     if not books.token_ok():
         return _form_expired()
-    ReadingReminder.query.filter_by(user_id=current_user.id).delete()
+    study = _asked(request.form) or ''
+    ReadingReminder.query.filter_by(user_id=current_user.id, study_lang=study).delete()
     db.session.commit()
     flash(_('Нагадування вимкнено.'), 'success')
-    return redirect(url_for('reminders.page'))
+    return redirect(_page_url(study))
 
 
 @reminders.route('/reading-reminder/test', methods=['POST'])
@@ -148,8 +216,9 @@ def test():
     """Send the reminder now, to see that it comes."""
     if not books.token_ok():
         return _form_expired()
-    reminder = _mine()
-    if reminder is None or reminder.site != push.public_key():
+    study = _asked(request.form) or ''
+    reminder = _mine(study)
+    if reminder is None or reminder.paused or reminder.site != push.public_key():
         flash(_('Спершу збережіть нагадування.'), 'warning')
     elif not _tests.allow(current_user.id, 5)[0]:
         flash(_('Забагато спроб. Зачекайте хвилину.'), 'warning')
@@ -159,7 +228,7 @@ def test():
         flash(_('Не вдалося надіслати. Спробуйте пізніше або ввімкніть сповіщення на пристрої ще раз.'), 'warning')
     else:
         flash(_('Поки немає куди надсилати: увімкніть сповіщення на пристрої.'), 'warning')
-    return redirect(url_for('reminders.page'))
+    return redirect(_page_url(study))
 
 
 @reminders.route('/reading-reminder/device', methods=['POST'])
@@ -193,8 +262,8 @@ def device():
 @reminders.route('/reading-reminder/message.json')
 def message():
     """What the notification says: asked by the worker when it is woken."""
-    reminder = _mine() if current_user.is_authenticated else None
-    response = jsonify(send.message(reminder) if reminder else {})
+    told = [send.message(reminder) for reminder in send.latest(current_user.id)] if current_user.is_authenticated else []
+    response = jsonify(dict(told[0], others=told[1:]) if told else {})
     response.headers['Cache-Control'] = 'no-store'
     return response
 
@@ -213,7 +282,6 @@ def worker():
 @reminders.route('/app.webmanifest')
 def manifest():
     """An iPhone shows notifications only of a site on its home screen."""
-    from flaskblog import sites
     return Response(current_app.json.dumps({
         'name': sites.brand(), 'short_name': sites.brand(), 'start_url': url_for('main.home'), 'display': 'standalone',
         'background_color': '#ffffff', 'theme_color': '#3390ec',
@@ -226,7 +294,11 @@ def manifest():
 def _event(reminder):
     """(title, text, the first time) of the event."""
     begins = schedule.local(reminder.next_at, reminder.timezone)
-    return _('Час читати'), reminder.base_url + url_for('users.account'), begins
+    study = next((site for site in sites.SITES if site.code == reminder.study_lang), None)
+    if study is None:
+        return _('Час читати'), reminder.base_url + url_for('users.account'), begins
+    return (_('Час читати: {language}', language=study.native), reminder.base_url + progress.library_url(study.code),
+            begins)
 
 
 def _google_calendar(reminder):
@@ -243,12 +315,12 @@ def _google_calendar(reminder):
 def calendar():
     """The reminder as a repeating event with an alarm. Its times have no
     zone: they are those of the phone that shows it."""
-    reminder = _mine()
+    reminder = _mine(_asked(request.args) or '')
     if reminder is None or reminder.site != push.public_key():
         return redirect(url_for('reminders.page'))
     title, text, begins = _event(reminder)
     lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Reading reminder//', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-             'UID:reading-{}@{}'.format(current_user.id, request.host.split(':')[0]),
+             'UID:reading{}-{}@{}'.format(reminder.study_lang, current_user.id, request.host.split(':')[0]),
              'DTSTAMP:' + datetime.utcnow().strftime('%Y%m%dT%H%M%SZ'),
              'DTSTART:' + begins.strftime('%Y%m%dT%H%M%S'), 'DURATION:PT15M', 'RRULE:' + schedule.rule(reminder),
              'SUMMARY:' + title, 'DESCRIPTION:' + text, 'URL:' + text,

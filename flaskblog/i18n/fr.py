@@ -1840,4 +1840,12 @@ MESSAGES = {
     'Запам’ятати це місце': 'Retenir cet endroit',
     'Місце збережено. Прочитано {percent}%.': 'Endroit enregistré. Lu : {percent} %.',
     'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'Le mauvais endroit a été compté ? Appuyez sur le mot où vous vous êtes arrêté, puis sur « Retenir cet endroit ».',
+    'Час читати: {language}': 'C’est l’heure de lire : {language}',
+    'Для яких мов': 'Pour quelles langues',
+    'Одне для всіх мов': 'Un seul pour toutes les langues',
+    'Окреме для кожної мови': 'Un par langue',
+    'Кожна мова має свій розклад. Читання однією мовою не скасовує нагадування про іншу.': 'Chaque langue a son horaire. Lire dans une langue n’annule pas le rappel d’une autre.',
+    'Рахується читання будь-якою мовою: якщо ви вже читали хоч однією, того дня нагадування не буде.': 'La lecture dans n’importe quelle langue compte : si vous avez déjà lu dans l’une d’elles, pas de rappel ce jour-là.',
+    'Поки що діє одне нагадування для всіх мов. Коли збережете окреме, воно зупиниться.': 'Pour l’instant, le rappel unique pour toutes les langues est actif. Il s’arrêtera quand vous en enregistrerez un séparé.',
+    'Поки що діють окремі нагадування для мов. Коли збережете одне для всіх, вони зупиняться.': 'Pour l’instant, les rappels séparés sont actifs. Ils s’arrêteront quand vous en enregistrerez un pour toutes les langues.',
 }

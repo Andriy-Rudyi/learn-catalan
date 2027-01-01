@@ -828,7 +828,9 @@ here: the text is the author's).
 - **Reminders** (`/reading-reminder`, `flaskblog/reminders/`): every day, on
   chosen days of the week, every two weeks or once a month, at the reader's own
   hour and time zone, for a chosen book or the one being read; on a day already
-  read on, none comes. They go out as notifications of the browser (Web Push:
+  read on, none comes. The reader chooses between one reminder for all languages
+  and one for each (then only reading in that language counts); those of the
+  way not chosen are kept, paused. They go out as notifications of the browser (Web Push:
   an empty message signed with a key made from `SECRET_KEY`, so there is
   nothing to set up; after `SECRET_KEY` changes readers save the reminder
   again) and, with `LANGS_BOT_TOKEN` (the token of @langs_app) in the site's
