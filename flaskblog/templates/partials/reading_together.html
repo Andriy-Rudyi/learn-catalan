@@ -11,7 +11,7 @@
     {{ progress_bar(one.percent, one.done) }}
     {% if one.talks %}
     <ul class="together-talks" aria-label="{{ _('Повідомлення') }}">
-      {% for part, new in one.talks %}<li><a href="{{ part.url }}#messages"{% if part.lang %} lang="{{ part.lang }}"{% endif %}>{{ icon('vocabulary', cls='lc-icon') }} {{ part.label }}</a>{% if new %} <span class="together-new">{{ _('нове') }}</span>{% endif %}</li>{% endfor %}
+      {% for part, new, url in one.talks %}<li><a href="{{ url }}"{% if part.lang %} lang="{{ part.lang }}"{% endif %}>{{ icon('vocabulary', cls='lc-icon') }} {{ part.label }}</a>{% if new %} <span class="together-new">{{ _('нове') }}</span>{% endif %}</li>{% endfor %}
     </ul>
     {% endif %}
   </div>

@@ -83,10 +83,13 @@ class ReadingMessageTests(AppTestCase):
         self.write()
         self.switch(self.bohdan)
         page = self.client.get(BOOK).get_data(as_text=True)
-        self.assertIn('{}/2#messages'.format(BOOK), page)
+        self.assertIn('{}/2#continue'.format(BOOK), page)  # to the text: after it the chapter would look read
+        self.assertNotIn('#messages', page)
         self.assertNotIn('together-new', page)
         self.finish()
-        self.assertIn('together-new', self.client.get(BOOK).get_data(as_text=True))
+        page = self.client.get(BOOK).get_data(as_text=True)
+        self.assertIn('{}/2#messages'.format(BOOK), page)
+        self.assertIn('together-new', page)
         self.assertNotIn('кролик', self.client.get(BOOK + '/2').get_data(as_text=True))  # only when asked for
         self.switch(self.create_user('third'))
         self.assertNotIn('id="messages"', self.client.get(BOOK + '/2').get_data(as_text=True))

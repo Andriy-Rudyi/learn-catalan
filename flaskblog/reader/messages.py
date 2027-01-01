@@ -65,11 +65,15 @@ def _waiting(only=None):
 
 
 def of_book(book, partner):
-    """[(Part, how many new ones)]: the parts the reader and *partner* write under."""
+    """[(Part, how many new ones, address)]: the parts the reader and *partner*
+    write under. Of a part not finished the address is its text, not the talk
+    after it, where it would look read."""
     parts = {number for number, in _between(current_user.id, partner.id, lang=book.lang, work=book.slug)
              .with_entities(ReadingMessage.part).distinct()}
     new = [message.part for message in _waiting({'lang': book.lang, 'work': book.slug, 'user_id': partner.id})]
-    return [(part, new.count(part.number)) for part in book.parts if part.number in parts]
+    return [(part, new.count(part.number),
+             part.url + ('#messages' if progress.finished(book.lang, book.slug, part.number) else '#continue'))
+            for part in book.parts if part.number in parts]
 
 
 def news():
