@@ -25,6 +25,7 @@
     {% endif %}
     <a class="btn btn-outline-info mt-3" href="{{ notes_url }}">📝 {{ _('Мої нотатки до книги') }}</a>
     <a class="btn btn-outline-info mt-3" href="{{ remind_url }}">⏰ {{ _('Нагадувати читати') }}</a>
+    {{ reset_form(progress, reset_url, csrf) }}
   </div>
 
   <div class="reading-columns">
@@ -54,7 +55,6 @@
           {% endfor %}
         </ol>
       {% endfor %}
-      {{ reset_form(progress, reset_url, csrf) }}
     </section>
 
     {% if work.characters %}

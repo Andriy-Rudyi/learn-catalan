@@ -4,6 +4,8 @@
 <script type="application/json" id="reading-progress-config">{{ dict(place, strings={
   'part': _('Прочитано {percent}%.'), 'done': _('Прочитано.'),
   'mark': _('Позначити прочитаним'), 'unmark': _('Ще не прочитано'),
+  'again': _('Стерти прогрес цього розділу? Решта книги залишиться, як була.'),
+  'stop': _('Запам’ятати це місце'), 'stopped': _('Місце збережено. Прочитано {percent}%.'),
   'failed': _('Не вдалося зберегти: перевірте зв’язок і чи ви досі в акаунті.'),
 }) | tojson }}</script>
 <script src="{{ url_for('static', filename='reading-progress.js') }}"></script>

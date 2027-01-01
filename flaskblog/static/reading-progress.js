@@ -6,7 +6,11 @@
  * long as it takes to skim a screen: flicking through the pages is not reading.
  * The furthest word is sent now and then and when the page is left. A page
  * opened at a note (?note=, ?explain=) was not read up to there, so nothing
- * counts on that visit but the button.
+ * counts on that visit but the buttons.
+ *
+ * The reader can also set the place by hand, back too: under the card of a word,
+ * or to the very beginning. Counting goes on from there once that word has left
+ * the top of the screen, or what is under it would count at once.
  */
 (function () {
   'use strict';
@@ -20,11 +24,14 @@
   var button = document.getElementById('reading-place-mark');
   var error = document.getElementById('reading-place-error');
   var resume = document.getElementById('reading-resume');
+  var again = document.getElementById('reading-again');
   var furthest = setup.word;   // words read, as counted here
   var sent = setup.word;       // ...and as the site knows
   var finished = setup.finished;
   var counting = !finished && !/[?&](note|notes|explain)=/.test(window.location.search);
   var busy = false;
+  var running = Promise.resolve();   // the last request
+  var hold = 0;                // the place set by hand, still on the screen
   var seen = [];               // the last word on the screen, once a second
   var SEND_EVERY = 15000;
   var lastSent = 0;
@@ -35,6 +42,7 @@
     document.getElementById('reading-place-book').textContent = book + '%';
     button.textContent = finished ? S.unmark : S.mark;
     button.hidden = false;
+    again.hidden = !percent;
     if (finished && resume) { resume.hidden = true; }
   }
 
@@ -57,14 +65,14 @@
     return low;
   }
 
-  function send(data, leaving, again) {
+  function send(data, leaving, retried) {
     var body = new FormData();
     body.append('csrf_token', setup.token);
     body.append('part', setup.part);
     Object.keys(data).forEach(function (key) { body.append(key, data[key]); });
     busy = true;
     lastSent = Date.now();
-    return window.fetch(setup.url, {
+    running = window.fetch(setup.url, {
       method: 'POST', body: body, credentials: 'same-origin', keepalive: !!leaving,
       headers: { 'X-Requested-With': 'fetch' }
     }).then(function (response) {
@@ -72,26 +80,76 @@
       return response.json();
     }).then(function (answer) {
       busy = false;
-      if (!answer.ok && answer.token && !again) {   // the page was open for too long
+      if (!answer.ok && answer.token && !retried) {   // the page was open for too long
         setup.token = answer.token;
         return send(data, leaving, true);
       }
       if (!answer.ok) { throw new Error('refused'); }
       if (data.word) { sent = Math.max(sent, data.word); }
       // Marked by hand while a place was on its way: the mark is the newer one.
-      if (data.word && finished !== answer.finished && !counting) { return; }
+      if (data.word && finished !== answer.finished && !counting) { return true; }
       finished = answer.finished;
       if (finished) { counting = false; }
       error.hidden = true;
       show(answer.percent, answer.book);
+      return answer;
     }).catch(function () {
       busy = false;
       if (data.finished !== undefined) {
         error.textContent = S.failed;
         error.hidden = false;
       }
+      return null;
+    });
+    return running;
+  }
+
+  // The place is after *count* words, whatever was counted before (0: not begun).
+  function setPlace(count) {
+    counting = false;
+    // After a place still on its way, which would be further than this one.
+    return running.then(function () { return send({ place: count }); }).then(function (answer) {
+      if (!answer) { return null; }
+      furthest = sent = count;
+      hold = Math.max(1, count);
+      seen = [];
+      counting = !finished;
+      if (resume) { resume.hidden = true; }
+      return answer;
     });
   }
+
+  function startAgain() {
+    if (!window.confirm(S.again)) { return; }
+    setPlace(0).then(function (answer) {
+      if (!answer) { window.alert(S.failed); return; }
+      if (words.length) { words[0].scrollIntoView({ block: 'center' }); }
+    });
+  }
+
+  reader.foot(function (index) {
+    var box = document.createElement('div');
+    box.className = 'reading-stop';
+    var stop = document.createElement('button');
+    stop.type = 'button';
+    stop.className = 'btn btn-sm btn-outline-secondary';
+    stop.textContent = S.stop;
+    stop.addEventListener('click', function () {
+      stop.disabled = true;
+      setPlace(index + 1).then(function (answer) {
+        stop.disabled = false;
+        box.lastChild.textContent = answer ? S.stopped.replace('{percent}', answer.percent) : S.failed;
+        box.lastChild.className = 'small mb-0 ' + (answer ? 'text-success' : 'text-danger');
+        stop.hidden = !!answer;
+      });
+    });
+    var said = document.createElement('p');
+    said.className = 'small mb-0';
+    said.setAttribute('role', 'status');
+    box.appendChild(stop);
+    box.appendChild(said);
+    return box;
+  });
 
   function flush(leaving) {
     if (counting && furthest > sent && (leaving || !busy)) { send({ word: furthest }, leaving); }
@@ -99,6 +157,10 @@
 
   function look() {
     if (!counting || document.hidden) { seen = []; return; }
+    if (hold) {
+      if (words[hold - 1].getBoundingClientRect().bottom > 0) { return; }
+      hold = 0;
+    }
     var last = onScreen();
     var stay = Math.min(20, Math.max(5, Math.round((last - first()) / 15)));   // seconds
     seen.push(last);
@@ -112,6 +174,10 @@
     // Marked as not read: what is on the screen must not mark it again at once.
     counting = false;
     send({ finished: finished ? 0 : 1 });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.reading-again'), function (node) {
+    node.addEventListener('click', startAgain);
   });
 
   function goOn() {

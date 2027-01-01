@@ -818,7 +818,9 @@ here: the text is the author's).
   it has been on the screen for 5 to 20 seconds, by the number of words there,
   so leafing through is not reading; the furthest word is sent every 15 seconds
   at most and when the page is left. At the end of a chapter it can be marked
-  as read, or not read, by hand. The percentage is of words: on the cards of
+  as read, or not read, by hand, or begun again; when the wrong place was
+  counted, "Remember this place" under the card of a word sets it, back too.
+  The percentage is of words: on the cards of
   the library, on the book's page (with a mark by each chapter, "Continue" and
   "Reset progress") and for all books under "My reading" on `/account`.
   `#continue` after a chapter's address opens the place reached. The audiobook

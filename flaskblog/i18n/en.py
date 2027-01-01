@@ -1953,4 +1953,9 @@ MESSAGES = {
     'Або додайте нагадування у свій календар: тоді нагадуватиме він, навіть без інтернету. Якщо зміните розклад тут, змініть його й у календарі.': 'Or add the reminder to your own calendar: then it will remind you, even offline. If you change the schedule here, change it in the calendar too.',
     'Календар телефона чи комп’ютера': 'Calendar of the phone or computer',
     'Google Календар': 'Google Calendar',
+    'Почати розділ заново': 'Start the chapter again',
+    'Стерти прогрес цього розділу? Решта книги залишиться, як була.': 'Erase the progress of this chapter? The rest of the book stays as it was.',
+    'Запам’ятати це місце': 'Remember this place',
+    'Місце збережено. Прочитано {percent}%.': 'Place saved. {percent}% read.',
+    'Зараховано не те місце? Натисніть слово, на якому ви зупинилися, а потім «Запам’ятати це місце».': 'Was the wrong place counted? Press the word you stopped at, then “Remember this place”.',
 }

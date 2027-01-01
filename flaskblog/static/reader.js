@@ -52,6 +52,7 @@
   var state = { history: [], active: -1, request: 0, selected: null };
   var cache = {};
   var picker = null;   // the notes mode of a book (book-notes.js) takes the words clicked
+  var foot = null;     // see LearnCatalanReader.foot
 
   // -- helpers -------------------------------------------------------------------
   function el(tag, className, text) {
@@ -618,7 +619,10 @@
     var near = context(list, index);
     ask(config.wordUrl + '?w=' + encodeURIComponent(span.textContent) + '&prev=' + encodeURIComponent(previous) +
         '&before=' + encodeURIComponent(near.before) + '&after=' + encodeURIComponent(near.after),
-        function (data) { show(data, index); });
+        function (data) {
+          show(data, index);
+          if (foot) { els.body.appendChild(foot(index)); }
+        });
   }
 
   function message(text, className) {
@@ -1034,6 +1038,8 @@
         els.body.textContent = '';
         return els.body;
       },
+      // For reading-progress.js: what stands under the card of a word.
+      foot: function (made) { foot = made; },
       pick: function (taken) {
         picker = taken;
         state.request += 1;

@@ -81,6 +81,24 @@ class ReadingProgressTests(AppTestCase):
         self.send(part=3, finished=0)
         self.assertEqual([1], [row.part for row in ReadingProgress.query])
 
+    def test_place_set_by_hand(self):
+        self.send(part=1, word=900)
+        self.send(part=2, finished=1)
+        answer = self.send(part=1, place=200).json
+        self.assertFalse(answer['finished'])
+        self.assertEqual(200, self.setup(NOVEL + '/1')['word'])
+        self.send(part=1, word=250)  # and reading goes on from there
+        self.assertEqual(250, self.setup(NOVEL + '/1')['word'])
+        self.assertFalse(self.send(part=2, place=5).json['finished'])  # a chapter read to the end too
+        self.assertEqual(0, self.send(part=1, place=0).json['percent'])  # this chapter only
+        self.assertEqual([2], [row.part for row in ReadingProgress.query])
+        self.send(part=3, place=0)
+        for bad in ('-1', 'x', '', 10 ** 9):
+            self.assertEqual(400, self.send(part=1, place=bad).status_code, bad)
+        self.send(part=2, place=0)
+        self.assertEqual(0, ReadingProgress.query.count())
+        self.assertIn('Почати читати', self.page(NOVEL))
+
     def test_what_is_refused(self):
         for data in ({'part': 1}, {'part': 1, 'word': 0}, {'part': 1, 'word': 'x'}, {'part': 1, 'finished': 2},
                      {'part': 1, 'word': 10 ** 9}):

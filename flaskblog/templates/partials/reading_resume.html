@@ -1,5 +1,6 @@
 {#- Over the text, when the reader has been further in it: back to that place. -#}
 {% if place and place.word and not place.finished %}
 <p class="reading-resume" id="reading-resume">{{ _('Минулого разу ви дочитали до {percent}%.', percent=place.percent) }}
-  <a href="#continue" id="reading-resume-go">{{ _('Продовжити з того місця') }}</a></p>
+  <a href="#continue" id="reading-resume-go">{{ _('Продовжити з того місця') }}</a>
+  <button class="btn btn-link btn-sm p-0 reading-again" type="button">{{ _('Почати розділ заново') }}</button></p>
 {% endif %}
