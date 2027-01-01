@@ -822,6 +822,13 @@ here: the text is the author's).
   of a book follows from its `level` and length, so a new book needs nothing
   more.
   Reading times are counted at 100 words a minute.
+- **Reading together** (`flaskblog/reader/pairs.py`,
+  `partials/reading_together.html`, table `reading_pair`). On the page of a
+  book a reader makes a link for a friend: one person, 14 days. The page of the
+  link only asks; the friend logs in and agrees. Then each sees the other's
+  name, photo, percentage and chapter in that book and nothing else, until
+  either stops. Several partners for a book are separate pairs and do not see
+  one another. The pairs are listed on "My page" too.
 - **Progress.** The site remembers how far each logged-in reader has got in
   every chapter and scene (`flaskblog/reader/progress.py`,
   `static/reading-progress.js`, table `reading_progress`). A place counts once

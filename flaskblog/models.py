@@ -833,6 +833,28 @@ class ReadingProgress(db.Model):
         return f"ReadingProgress('{self.lang}', '{self.work}', {self.part}, {self.word}/{self.words})"
 
 
+class ReadingPair(db.Model):
+    """Two people who read a work together (flaskblog/reader/pairs.py), or
+    the invitation of ``user_id`` to do so: then it has the ``token`` of its
+    link and no partner yet."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', name='fk_reading_pair_user', ondelete='CASCADE'),
+                        nullable=False, index=True)
+    partner_id = db.Column(db.Integer, db.ForeignKey('user.id', name='fk_reading_pair_partner', ondelete='CASCADE'),
+                           nullable=True, index=True)
+    lang = db.Column(db.String(5), nullable=False)
+    work = db.Column(db.String(80), nullable=False)
+    token = db.Column(db.String(43), nullable=True)
+    date_created = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    date_joined = db.Column(db.DateTime, nullable=True)
+
+    __table_args__ = (db.UniqueConstraint('token', name='uq_reading_pair_token'),)
+
+    def __repr__(self):
+        return f"ReadingPair('{self.lang}', '{self.work}', {self.user_id}, {self.partner_id})"
+
+
 class ReadingReminder(db.Model):
     """When to remind someone to read (flaskblog/reminders/): one a person,
     or one for each language they learn (``study_lang``; empty: for all). Those

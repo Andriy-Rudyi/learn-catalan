@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{#- The page of a link to read a book together (flaskblog/reader/pairs.py). -#}
+{% from "partials/avatar.html" import avatar %}
+{#- What a messenger shows under the link. -#}
+{% block meta_description %}{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого. Припинити можна будь-коли.') }}{% endblock %}
+{% block content %}
+{% if book and book.section %}{% include "partials/langsite_header.html" %}{% endif %}
+<div class="content-section together-invitation">
+  {% if not book %}
+  <h1 class="h4">{{ _('Це запрошення вже не діє') }}</h1>
+  <p class="mb-0">{{ _('Його скасували, ним уже скористалися або минуло 14 днів. Попросіть друга надіслати нове.') }}</p>
+  {% else %}
+  {{ avatar(host_user, 64) }}
+  {% if own %}
+  <h1 class="h4">{{ _('Це ваше запрошення') }}</h1>
+  <p>{{ _('Це посилання для друга: надішліть його, а самі повертайтеся до книжки.') }}</p>
+  <a class="btn btn-info" href="{{ book.url }}#together">{{ _('До книжки') }}</a>
+  {% else %}
+  <h1 class="h4">{{ _('{name} запрошує вас читати разом', name=host) }}</h1>
+  <p class="together-book"><a href="{{ book.url }}" lang="{{ book.lang }}">{{ book.title }}</a>{% if book.author %}<br><span class="small text-muted">{{ book.author }}</span>{% endif %}</p>
+  <p class="text-muted">{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого. Припинити можна будь-коли.') }}</p>
+  {% if current_user.is_authenticated %}
+  <form method="POST" action="{{ join_url }}">
+    <input type="hidden" name="csrf_token" value="{{ token }}">
+    <button class="btn btn-info" type="submit">{{ _('Читати разом') }}</button>
+  </form>
+  {% else %}
+  <p class="together-buttons"><a class="btn btn-info" href="{{ login_url }}">{{ _('Увійти') }}</a>
+    <a class="btn btn-outline-info" href="{{ register_url }}">{{ _('Зареєструватися') }}</a></p>
+  <p class="small text-muted mb-0">{{ _('Якщо після реєстрації ви не повернетеся сюди самі, відкрийте посилання з запрошення ще раз.') }}</p>
+  {% endif %}
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock content %}

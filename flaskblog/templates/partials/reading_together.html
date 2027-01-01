@@ -1,0 +1,57 @@
+{#- On the page of a book: those who read it together (flaskblog/reader/pairs.py,
+    static/reading-together.js). -#}
+{% from "partials/avatar.html" import avatar %}
+{% from "partials/reading_progress.html" import progress_bar with context %}
+{% macro reader_row(one, name) -%}
+<li class="together-reader">
+  {{ avatar(one.user, 40) }}
+  <div class="together-about">
+    <div class="together-name"><strong>{{ name }}</strong>{% if one.part %} <span class="small text-muted"{% if one.part.lang %} lang="{{ one.part.lang }}"{% endif %}>{{ one.part.label }}</span>{% endif %}</div>
+    {{ progress_bar(one.percent, one.done) }}
+  </div>
+  {% if one.id %}
+  <form method="POST" action="{{ url_for('reading_pairs.end', pair_id=one.id) }}"
+        onsubmit='return confirm({{ _('Більше не читати разом? Ви обоє перестанете бачити прогрес одне одного.') | tojson }});'>
+    <input type="hidden" name="csrf_token" value="{{ together.token }}">
+    <button class="btn btn-sm btn-outline-secondary" type="submit">{{ _('Припинити') }}</button>
+  </form>
+  {% endif %}
+</li>
+{%- endmacro %}
+<section class="content-section together" id="together">
+  <h2 class="h5">{{ _('Читати разом') }}</h2>
+  {% if together.partners %}
+  <ul class="together-readers">
+    {{ reader_row(together.me, _('Ви')) }}
+    {% for one in together.partners %}{{ reader_row(one, one.name) }}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-muted">{{ _('Запросіть друга читати цю книжку з вами. Ви бачитимете, хто де зупинився, а двом легше не кинути.') }}</p>
+  {% endif %}
+  {% if together.login_url %}
+  <p class="mb-0"><a href="{{ together.login_url }}">{{ _('Увійдіть') }}</a>, {{ _('щоб запросити друга.') }}</p>
+  {% elif together.invitation %}
+  <label class="form-label small" for="together-link">{{ _('Надішліть другові це посилання. Воно для однієї людини й діє 14 днів.') }}</label>
+  <div class="together-link">
+    <input class="form-control" id="together-link" type="text" value="{{ together.link }}" readonly>
+    <button class="btn btn-info" type="button" id="together-copy" data-done="{{ _('Скопійовано') }}" hidden>{{ _('Скопіювати') }}</button>
+  </div>
+  <div class="together-buttons">
+    <button class="btn btn-sm btn-outline-info" type="button" id="together-share" hidden>{{ _('Поділитися') }}</button>
+    <a class="btn btn-sm btn-outline-info" href="{{ together.telegram }}" target="_blank" rel="noopener">{{ _('Надіслати в Telegram') }}</a>
+    <form method="POST" action="{{ url_for('reading_pairs.end', pair_id=together.invitation.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ together.token }}">
+      <button class="btn btn-sm btn-outline-secondary" type="submit">{{ _('Скасувати запрошення') }}</button>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='reading-together.js') }}" defer></script>
+  {% else %}
+  <form method="POST" action="{{ together.invite_url }}">
+    <input type="hidden" name="csrf_token" value="{{ together.token }}">
+    <button class="btn {% if together.partners %}btn-sm btn-outline-info{% else %}btn-info{% endif %}" type="submit">{% if together.partners %}{{ _('Запросити ще когось') }}{% else %}{{ _('Запросити друга') }}{% endif %}</button>
+  </form>
+  {% endif %}
+  {% if not together.login_url %}
+  <p class="small text-muted mt-2 mb-0">{{ _('Людина, з якою ви читаєте, бачить лише ваше ім’я, фото й скільки ви прочитали в цій книжці. Ви бачите те саме про неї.') }}</p>
+  {% endif %}
+</section>
