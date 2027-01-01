@@ -61,14 +61,16 @@
     <div class="row g-2 mb-3">
       {% for word in lesson.words %}
         <div class="col-sm-6">
-          <div class="practice-word record-row">
-            <button class="btn-speak" type="button" data-say="{{ word.ca }}"
-                    aria-label="{{ _('Прослухати') }}: {{ word.ca }}">🔊</button>
-            <button class="btn-record btn-speak-sm" type="button" data-say="{{ word.ca }}" data-lang="ca"
-                    title="{{ _('Запиши себе й порівняй') }}" aria-label="{{ _('Запиши себе й порівняй') }}: {{ word.ca }}"><span class="btn-record-icon">🎙</span></button>
-            <div>
-              <div><span class="ca">{{ word.ca }}</span> <span class="ipa small">[{{ word.ipa }}]</span></div>
-              <div class="uk">{{ word[content_lang] or word.uk }}</div>
+          <div class="practice-word">
+            <div class="practice-word-row record-row">
+              <button class="btn-speak" type="button" data-say="{{ word.ca }}"
+                      aria-label="{{ _('Прослухати') }}: {{ word.ca }}">🔊</button>
+              <button class="btn-record btn-speak-sm" type="button" data-say="{{ word.ca }}" data-lang="ca"
+                      title="{{ _('Запиши себе й порівняй') }}" aria-label="{{ _('Запиши себе й порівняй') }}: {{ word.ca }}"><span class="btn-record-icon">🎙</span></button>
+              <div>
+                <div><span class="ca">{{ word.ca }}</span> <span class="ipa small">[{{ word.ipa }}]</span></div>
+                <div class="uk">{{ word[content_lang] or word.uk }}</div>
+              </div>
             </div>
           </div>
         </div>

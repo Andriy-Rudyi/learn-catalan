@@ -70,7 +70,8 @@ def _catalan_home():
             ('reading', 'reading', _('Читання'), 'book', 'reader.library'),
             ('translator', 'translator', _('Перекладач'), 'translator', 'translator.index')):
         if features.enabled(feature):
-            cards.append(card(key, name, icon, url_for(endpoint)))
+            about = _('Рівні C1 і C2: теми програми, сталі вислови, стаття й монолог.') if key == 'course' else None
+            cards.append(card(key, name, icon, url_for(endpoint), about=about))
     return render_template('language_home.html', **language_home.page('ca', sites.DEFAULT.native, cards))
 
 

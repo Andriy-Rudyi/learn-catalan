@@ -5,7 +5,7 @@ from flaskblog.i18n import gettext as _
 from flaskblog.lesson_list import LEVELS
 
 _TITLES = {
-    'ca': 'Вивчайте каталонську українською',
+    'ca': 'Вивчайте каталонську',
     'uk': 'Вивчайте українську',
     'en': 'Вивчайте англійську',
     'es': 'Вивчайте іспанську',

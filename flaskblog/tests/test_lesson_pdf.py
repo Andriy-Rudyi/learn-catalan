@@ -99,6 +99,11 @@ class LessonPdfTests(AppTestCase):
         for words in ('Наголос і знак наголосу', 'Слова для тренування', 'cantar', 'kənˈta', 'співати', 'Відповіді'):
             self.assertIn(words, text)
         self.assertIn('Голосні', ' '.join(self.get_pdf('/phonetics/pdf?level=A2')))
+        for lang, words in (('en', 'to sing'), ('es', 'cantar'), ('ca', 'cantar'), ('de', 'cantar'), ('fr', 'cantar')):
+            text = ' '.join(self.get_pdf('/phonetics/naholos/pdf?lang=' + lang))
+            self.assertIn(words, text, lang)
+            self.assertNotRegex(text, '[а-яіїєґ]', lang)
+        self.client.get('/phonetics?lang=uk')
         self.assertEqual(404, self.client.get('/phonetics/nothing-here/pdf').status_code)
         self.app.config['LESSON_PDF'] = False
         self.assertEqual(404, self.client.get('/phonetics/naholos/pdf').status_code)

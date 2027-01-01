@@ -27,7 +27,7 @@ MESSAGES = {
     'Увійдіть, щоб відкрити цю сторінку.': 'Bitte melden Sie sich an, um diese Seite zu öffnen.',
     'На цьому пристрої немає каталонського голосу для озвучення. Додайте його в налаштуваннях: <strong>Android</strong>: «Синтез мовлення» Google → мова «Català»; <strong>iPhone</strong>: Універсальний доступ → Озвучений вміст → Голоси → Català; <strong>Windows</strong>: Час і мова → Мовлення → додати каталонську, або відкрийте сайт у браузері Edge.': 'Auf diesem Gerät ist keine katalanische Stimme zum Vorlesen installiert. Sie können in den Einstellungen eine hinzufügen: <strong>Android</strong>: Google Sprachausgabe → Sprache „Català“; <strong>iPhone</strong>: Bedienungshilfen → Gesprochene Inhalte → Stimmen → Català; <strong>Windows</strong>: Zeit und Sprache → Spracheingabe → Katalanisch hinzufügen, oder öffnen Sie die Website in Microsoft Edge.',
     # -- home page ---------------------------------------------------------
-    'Вивчайте каталонську українською': 'Katalanisch lernen',
+    'Вивчайте каталонську': 'Katalanisch lernen',
     'Розпочати навчання': 'Jetzt lernen',
     'Почати з вимови': 'Mit der Aussprache beginnen',
     'Слова з перекладом, прикладами та рівнем. Збирайте власний словник і позначайте вивчене.': 'Wörter mit Übersetzung, Beispielen und Niveau. Legen Sie Ihr eigenes Wörterbuch an und markieren Sie, was Sie schon können.',
@@ -1786,4 +1786,5 @@ MESSAGES = {
     'Іспити': 'Prüfungen',
     'Друковані літери': 'Druckbuchstaben',
     'Рукописні літери': 'Schreibschrift',
+    'Рівні C1 і C2: теми програми, сталі вислови, стаття й монолог.': 'Niveaus C1 und C2: die Themen des Programms, feste Wendungen, ein Artikel und ein Monolog.',
 }

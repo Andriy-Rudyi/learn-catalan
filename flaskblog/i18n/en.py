@@ -33,7 +33,7 @@ MESSAGES = {
     ),
 
     # -- home page ---------------------------------------------------------
-    'Вивчайте каталонську українською': 'Learn Catalan in English',
+    'Вивчайте каталонську': 'Learn Catalan',
     'Розпочати навчання': 'Start learning',
     'Почати з вимови': 'Start with pronunciation',
     'Слова з перекладом, прикладами та рівнем. Збирайте власний словник і позначайте вивчене.': (
@@ -1879,4 +1879,5 @@ MESSAGES = {
     'Іспити': 'Exams',
     'Друковані літери': 'Printed letters',
     'Рукописні літери': 'Handwritten letters',
+    'Рівні C1 і C2: теми програми, сталі вислови, стаття й монолог.': 'Levels C1 and C2: the topics of the programme, set phrases, an article and a monologue.',
 }

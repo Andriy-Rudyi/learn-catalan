@@ -28,14 +28,14 @@ def from_phonetics(lesson):
         rows = []
         for sound in lesson['sounds']:
             example = sound['example'] + (' [{}]'.format(sound['example_ipa']) if sound.get('example_ipa') else '')
-            how = sound.get(lang) or sound['uk']
+            how = sound.get(lang) or sound.get('uk', '')
             rows.append([sound['spelling'], '[{}]'.format(sound['ipa']), example,
                          how + (' ({})'.format(sound['note']) if sound.get('note') else '')])
         blocks += [('heading', _('Звуки')),
                    ('table', {'head': [_('Літери'), _('Звук'), _('Приклад'), _('Вимова')], 'rows': rows})]
     if lesson.get('words'):
         blocks += [('heading', _('Слова для тренування')),
-                   ('examples', [('{} [{}]'.format(word['ca'], word['ipa']), word.get(lang) or word['uk'])
+                   ('examples', [('{} [{}]'.format(word['ca'], word['ipa']), word.get(lang) or word.get('uk', ''))
                                  for word in lesson['words']])]
     return {'number': lesson['number'], 'title': lesson['title'], 'level': lesson['level'],
             'subtitle': _(lesson['section']), 'blocks': blocks, 'exercises': lesson.get('exercises') or []}

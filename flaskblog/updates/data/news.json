@@ -1106,6 +1106,7 @@
  {
   "date": "2027-01-01",
   "path": "/",
+  "feature": "sections",
   "title": {
    "uk": "Уроки за рівнем і за темою в кожній мові",
    "en": "Lessons by level and by topic in every language",

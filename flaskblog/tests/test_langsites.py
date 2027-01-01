@@ -1451,11 +1451,14 @@ class ConjugatorTests(AppTestCase):
 
     def test_suggestions(self):
         """Infinitives while one types, and when the verb is not found."""
+        from flaskblog.langsites import conjugator
         for slug, query, verb in (('spanish', 'habl', 'hablar'), ('french', 'parl', 'parler'),
                                   ('german', 'geh', 'gehen'), ('ukrainian', 'чита', 'читати')):
             verbs = self.client.get('/{}/conjugator/verbs'.format(slug), query_string={'q': query}).get_json()['verbs']
             self.assertIn(verb, [word.replace('\u0301', '') for word in verbs], slug)
             self.assertLessEqual(len(verbs), 8)
+            for word in verbs:  # everything offered can be conjugated
+                self.assertIsNotNone(conjugator.conjugate(sites.BY_SLUG[slug].code, word), (slug, word))
         self.assertEqual([], self.client.get('/spanish/conjugator/verbs?q=').get_json()['verbs'])
         self.assertEqual([], self.client.get('/english/conjugator/verbs?q=go').get_json()['verbs'])  # no conjugator yet
         body = self.client.get('/spanish/conjugator?verb=hablaar').get_data(as_text=True)
@@ -1467,7 +1470,12 @@ class ConjugatorTests(AppTestCase):
         self.app.config['WTF_CSRF_ENABLED'] = True
         word = self.client.get('/spanish/dictionary/hablar').get_data(as_text=True)
         self.assertIn('href="/spanish/conjugator?verb=hablar"', word)
-        self.assertNotIn('/conjugator?verb=', self.client.get('/spanish/dictionary/casa').get_data(as_text=True))
+        # No button where the conjugator has nothing: a noun, an expression, a form.
+        for url in ('/spanish/dictionary/casa', '/spanish/dictionary/hablar por boca de ganso',
+                    '/spanish/dictionary/habemus', '/english/dictionary/go'):
+            page = self.client.get(url)
+            self.assertEqual(200, page.status_code, url)
+            self.assertNotIn('/conjugator?verb=', page.get_data(as_text=True), url)
         self.assertNotIn('/my-dictionary/save', self.client.get('/spanish/conjugator?verb=hablar').get_data(as_text=True))
         self.app.config['WTF_CSRF_ENABLED'] = False
         user = self.create_user()

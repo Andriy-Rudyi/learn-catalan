@@ -505,8 +505,8 @@ def word(slug, word):
     return render_template('langsite_word.html', title=entries[0]['w'].replace('́', ''),
                            entries=entries, languages=_languages(site), saved=_saved_terms(site),
                            action_form=ActionForm(), info=listing.info if listing is not None else None,
-                           conjugable=(conjugator.available(site.code)
-                                       and any(entry['pos'] == 'verb' for entry in entries)),
+                           conjugable=(any(entry['pos'] == 'verb' for entry in entries)
+                                       and conjugator.knows(site.code, entries[0]['k'])),
                            dialect_label=dialect_label, topic_label=topic_label, **_common(site))
 
 

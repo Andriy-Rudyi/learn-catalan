@@ -16,10 +16,13 @@
 ("ging", "hablo") and returns ``{"verb", "tables", "source"}`` or None.
 """
 
+import bisect
 import functools
+import importlib.util
 import io
 import json
 import os
+import re
 import threading
 
 from flaskblog.langsites import dictionary, kaikki
@@ -199,6 +202,27 @@ def _is_verb(code, word):
     return any(entry['pos'] == 'verb' for entry in dictionary.lookup(code, word))
 
 
+@functools.lru_cache(maxsize=2)
+def _verbecc_verbs(code):
+    """The infinitives verbecc knows (sorted keys), read from its list
+    without loading its engine, far heavier."""
+    spec = importlib.util.find_spec('verbecc')
+    path = os.path.join(os.path.dirname(spec.origin), 'data', 'verbs-{}.xml'.format(code))
+    with io.open(path, encoding='utf-8') as handle:
+        return sorted({dictionary.key(verb) for verb in re.findall(r'<i>([^<]+)</i>', handle.read())})
+
+
+def knows(code, word_key):
+    """Whether there are tables for the verb *word_key*, an infinitive."""
+    if not available(code):
+        return False
+    if code not in VERBECC:
+        return bool(dictionary.index(code, FILE_NAME).positions(word_key))
+    verbs = _verbecc_verbs(code)
+    place = bisect.bisect_left(verbs, word_key)
+    return verbs[place:place + 1] == [word_key] and _is_verb(code, word_key)
+
+
 def suggestions(code, prefix, limit=8):
     """Infinitives that start with *prefix*."""
     prefix = dictionary.key(prefix)
@@ -206,14 +230,13 @@ def suggestions(code, prefix, limit=8):
         return []
     if code not in VERBECC:
         return [entry['w'] for entry in dictionary.suggestions(code, prefix, limit, FILE_NAME)]
-    idx = dictionary.index(code)
-    found = []
-    for position in idx.prefixed(prefix, 400):  # most words are not verbs
-        entry = idx.read(position)
-        if entry['pos'] == 'verb' and ' ' not in entry['w'] and entry['w'] not in found:
+    verbs, found = _verbecc_verbs(code), []
+    for word_key in verbs[bisect.bisect_left(verbs, prefix):]:
+        if not word_key.startswith(prefix) or len(found) == limit:
+            break
+        entry = next((entry for entry in dictionary.lookup(code, word_key) if entry['pos'] == 'verb'), None)
+        if entry:
             found.append(entry['w'])
-            if len(found) == limit:
-                break
     return found
 
 

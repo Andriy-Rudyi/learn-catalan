@@ -1075,10 +1075,13 @@ a.article-title:hover {
   white-space: nowrap;
 }
 
-.phonetics .practice-word {
+.phonetics .practice-word-row {
   display: flex;
   align-items: center;
   gap: .6rem;
+}
+
+.phonetics .practice-word {
   padding: .5rem .75rem;
   border: 1px solid var(--border-soft);
   border-radius: .5rem;

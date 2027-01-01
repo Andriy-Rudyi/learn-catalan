@@ -26,7 +26,7 @@ MESSAGES = {
     'Прослухати': 'Escolta',
     'Увійдіть, щоб відкрити цю сторінку.': 'Inicia la sessió per obrir aquesta pàgina.',
     'На цьому пристрої немає каталонського голосу для озвучення. Додайте його в налаштуваннях: <strong>Android</strong>: «Синтез мовлення» Google → мова «Català»; <strong>iPhone</strong>: Універсальний доступ → Озвучений вміст → Голоси → Català; <strong>Windows</strong>: Час і мова → Мовлення → додати каталонську, або відкрийте сайт у браузері Edge.': 'Aquest dispositiu no té cap veu catalana per llegir en veu alta. Pots afegir-ne una a la configuració: <strong>Android</strong>: Síntesi de veu de Google → idioma «Català»; <strong>iPhone</strong>: Accessibilitat → Contingut llegit → Veus → Català; <strong>Windows</strong>: Hora i idioma → Veu → afegeix el català, o obre el lloc al Microsoft Edge.',
-    'Вивчайте каталонську українською': 'Aprèn català',
+    'Вивчайте каталонську': 'Aprèn català',
     'Розпочати навчання': 'Comença a aprendre',
     'Почати з вимови': 'Comença per la pronunciació',
     'Слова з перекладом, прикладами та рівнем. Збирайте власний словник і позначайте вивчене.': 'Paraules amb traduccions, exemples i nivells. Crea la teva pròpia llista de paraules i marca les que ja saps.',
@@ -1757,4 +1757,5 @@ MESSAGES = {
     'Іспити': 'Exàmens',
     'Друковані літери': 'Lletres d’impremta',
     'Рукописні літери': 'Lletres manuscrites',
+    'Рівні C1 і C2: теми програми, сталі вислови, стаття й монолог.': 'Nivells C1 i C2: els temes del programa, frases fetes, un article i un monòleg.',
 }
