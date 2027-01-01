@@ -26,7 +26,7 @@
     {% endif %}
   </div>
   <p class="auth-switch">
-    {{ _('Вже є обліковий запис?') }} <a href="{{ url_for('users.login') }}">{{ _('Увійти') }}</a>
+    {{ _('Вже є обліковий запис?') }} <a href="{{ url_for('users.login', next=request.args.get('next')) }}">{{ _('Увійти') }}</a>
   </p>
 </div>
 {% endblock content %}

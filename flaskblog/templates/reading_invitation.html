@@ -1,6 +1,8 @@
 {% extends "layout.html" %}
 {#- The page of a link to read a book together (flaskblog/reader/pairs.py). -#}
 {% from "partials/avatar.html" import avatar %}
+{#- What a messenger shows under the link. -#}
+{% block meta_description %}{{ _('Кожен читає, коли йому зручно. Ви обоє бачитимете ім’я, фото й скільки прочитано в цій книжці, більше нічого. Припинити можна будь-коли.') }}{% endblock %}
 {% block content %}
 {% if book and book.section %}{% include "partials/langsite_header.html" %}{% endif %}
 <div class="content-section together-invitation">

@@ -84,6 +84,10 @@ class ReadingPairTests(AppTestCase):
         self.switch(None)
         text = self.page(link)
         self.assertIn('anna запрошує вас', text)
+        # What a messenger shows under the link.
+        preview = ' '.join(re.findall(r'<meta property="og:(?:title|description)" content="([^"]*)"', text))
+        self.assertIn('Читаймо разом: Alice', preview)
+        self.assertNotIn('атал', preview)
         self.assertIn('/login?next=' + link, text)
         self.assertIn('/register?next=' + link, text)
         self.assertIn('/login', self.client.post(link).headers['Location'])
@@ -95,6 +99,7 @@ class ReadingPairTests(AppTestCase):
         link = self.invite()
         self.switch(None)
         self.assertIn('/register?next=' + link, self.page('/login?next=' + link).replace('%2F', '/'))
+        self.assertIn('/login?next=' + link, self.page('/register?next=' + link).replace('%2F', '/'))
         response = self.client.post('/login?next=' + link, data={'email': 'bohdan@example.com', 'password': 'secret'})
         self.assertEqual(link, response.headers['Location'])
 
