@@ -8,10 +8,15 @@
 # IP or domain: an IP is served as <ip with dashes>.sslip.io, a free name
 # that points at it, so Caddy can get an HTTPS certificate; "-" for no web
 # server in front (the laptop, deploy/laptop/update.sh).
+#
+# The new version is prepared in a folder beside the site's, while the old
+# one goes on working: the files of the running site change only right before
+# it is restarted, and not at all when the preparation fails.
 set -euo pipefail
 commit="$1"
 host="$2"
 site=/srv/app/site
+next=/srv/app/next
 venv=/srv/app/venv
 env_file=/etc/langsite/env
 # Commands run as the user "app" from here: from the caller's home (sudo
@@ -25,12 +30,28 @@ mv "$env_file.new" "$env_file"
 umask 022
 
 sudo -u app git -C "$site" fetch -q origin dev
-sudo -u app git -C "$site" checkout -q --force "$commit"
+commit=$(sudo -u app git -C "$site" rev-parse "$commit^{commit}")
+
+# A second working tree of the same repository (300 MB). Where there is no
+# room for one, the site's own folder is used, as before.
+prepare() {
+  if [ -e "$next/.git" ] && sudo -u app git -C "$next" checkout -q --force "$commit"; then return 0; fi
+  rm -rf "$next"
+  sudo -u app git -C "$site" worktree prune
+  [ "$(df --output=avail -BM /srv/app | tail -1 | tr -dc 0-9)" -ge 1500 ] || return 1
+  install -d -o app -g app "$next" && sudo -u app git -C "$site" worktree add -q --force --detach "$next" "$commit"
+}
+if ! prepare; then
+  echo "No folder for the new version: preparing it in the site's own." >&2
+  rm -rf "$next"
+  next="$site"
+  sudo -u app git -C "$site" checkout -q --force "$commit"
+fi
 
 if [ ! -x "$venv/bin/python" ]; then
   sudo -u app uv venv --python 3.11 "$venv"
 fi
-sudo -u app env VIRTUAL_ENV="$venv" uv pip install -q -r "$site/requirements.txt"
+sudo -u app env VIRTUAL_ENV="$venv" uv pip install -q -r "$next/requirements.txt"
 
 # Migrations and the idempotent seeds, as on Render.
 # The settings are read line by line (KEY=value, as systemd reads them),
@@ -42,7 +63,7 @@ run_flask() {
       [[ "$line" =~ ^[A-Za-z_][A-Za-z0-9_]*= ]] && export "$line"
     done
     cd "$0" && FLASK_APP=run.py "$1/bin/flask" "${@:2}"
-  ' "$site" "$venv" "$@" < "$env_file"
+  ' "$next" "$venv" "$@" < "$env_file"
 }
 run_flask db upgrade
 run_flask vocabulary seed --update
@@ -86,6 +107,8 @@ WantedBy=multi-user.target
 UNIT
 
 systemctl daemon-reload
+# Everything is ready: the new files, and at once the new process.
+sudo -u app git -C "$site" checkout -q --force "$commit"
 systemctl enable --now langsite
 systemctl restart langsite
 

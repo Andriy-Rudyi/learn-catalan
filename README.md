@@ -2366,6 +2366,10 @@ opened and the laptop's own files stay untouched.
    whose DNS is on Cloudflare.
 4. `langsite-update.timer` looks at `dev` every 5 minutes and deploys a new
    commit (`deploy/laptop/update.sh`); nothing has to reach the laptop.
+   The new version is prepared in `/srv/app/next` while the old one goes on
+   working; the files in `/srv/app/site` change right before the restart,
+   and stay as they are when the preparation fails. With less than 1.5 GB
+   free it is prepared in `/srv/app/site` itself.
 5. So that it comes back by itself: `deploy/laptop/windows-setup.bat`, run
    once as administrator, sets Windows never to sleep on mains power (and
    nothing on closing the lid) and starts the virtual machine without a

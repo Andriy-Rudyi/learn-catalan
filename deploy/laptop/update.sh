@@ -17,10 +17,13 @@ printf '%s %s\n' "$latest" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$state/checked"
 if [ "${1:-}" != --force ] && [ -f "$mark" ] && [ "$(cat "$mark")" = "$latest" ]; then
   exit 0
 fi
-# The deploy script of the commit itself, so that changes to it apply at once.
-sudo -u app git -C "$site" checkout -q --force "$latest"
+# The deploy script of the commit itself, so that changes to it apply at once;
+# the site's folder is left alone until the script has everything ready.
+script=$(mktemp)
+trap 'rm -f "$script"' EXIT
+sudo -u app git -C "$site" show "$latest:deploy/oracle/deploy.sh" > "$script"
 # "-": no web server in front (the tunnel goes straight to the site).
-bash "$site/deploy/oracle/deploy.sh" "$latest" - < "$env_file"
+bash "$script" "$latest" - < "$env_file"
 echo "$latest" > "$mark"
 printf '%s %s\n' "$latest" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$state/deployed"
 chmod 644 "$state/checked" "$state/deployed"
