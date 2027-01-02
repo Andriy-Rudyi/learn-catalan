@@ -150,14 +150,17 @@ def voice_label(lang, voice_id):
         return None
 
 
-def write_manifest(out, base=RELEASE):
+def write_manifest(out, base=RELEASE, there=None):
     """flaskblog/audiobooks.json from the .json files next to the MP3s.
 
     Parts without a "voice" (Piper, LibriVox) are the work's own audio
     ("works"); parts with one (scripts/azure_audiobooks.py: "azure") are
-    other voices of the same work ("editions"), offered in the player."""
+    other voices of the same work ("editions"), offered in the player. With
+    *there*, only the MP3s named in it."""
     works, credits, editions = {}, {}, {}
     for path in sorted(glob.glob(os.path.join(out, '*.mp3.json'))):
+        if there is not None and os.path.basename(path)[:-5] not in there:
+            continue
         with io.open(path, encoding='utf-8') as handle:
             info = json.load(handle)
         item = (info['number'], {'file': os.path.basename(path)[:-5], 'seconds': info['seconds'],
@@ -212,9 +215,14 @@ def main():
                         help='only write flaskblog/audiobooks.json from the files in --out')
     parser.add_argument('--base', default=RELEASE,
                         help='address the MP3s are played from (with --manifest)')
+    parser.add_argument('--there', help='a file with the names of the MP3s at that address (with --manifest)')
     args = parser.parse_args()
     if args.manifest:
-        print('parts:', write_manifest(args.out, args.base))
+        there = None
+        if args.there:
+            with io.open(args.there, encoding='utf-8') as handle:
+                there = set(handle.read().split())
+        print('parts:', write_manifest(args.out, args.base, there))
         return
     from piper import PiperVoice
 

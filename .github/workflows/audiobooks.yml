@@ -114,7 +114,7 @@ jobs:
           OMP_NUM_THREADS: '4'
         run: >-
           python scripts/make_audiobooks.py --voices voices --out out --langs ${{ matrix.lang }}
-          ${{ matrix.works }} --minutes 320
+          ${{ matrix.works }} --minutes 270
           --publish "bash scripts/audiobook_publish.sh audiobooks-${{ matrix.lang }}"
 
   # Works read by people: LibriVox recordings (public domain), matched word
@@ -262,13 +262,17 @@ jobs:
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$R2_BUCKET" ] || [ -z "$R2_PUBLIC_URL" ]; then
             echo "R2 is not set up: nothing to do."; exit 0
           fi
-          pip install -q awscli
+          pip install -q boto3
           bash scripts/audiobook_files.sh audio "*.mp3"
-          # Only what changed (size or new); the content type lets every browser play it.
-          aws s3 sync audio "s3://$R2_BUCKET/audio" --size-only --content-type audio/mpeg \
-            --cache-control "public, max-age=86400" \
-            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          # Under the free 10 GB: with a card on the Cloudflare account it can be more.
+          python scripts/audiobook_r2.py --audio audio --list there.txt --limit 9800
           echo "synced=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.sync.outputs.synced == 'yes'
+        uses: actions/upload-artifact@v7
+        with:
+          name: there
+          path: there.txt
+          retention-days: 3
 
   # The MP3s again on GitHub Pages, which serves them as audio/mpeg (the
   # release serves downloads, which iPhones and older Android refuse to
@@ -319,15 +323,19 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+      - if: needs.r2.outputs.synced == 'yes'
+        uses: actions/download-artifact@v4
+        with:
+          name: there
       - name: List the published parts
         env:
           R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
         run: |
           # From R2 when it is set up, else GitHub Pages. When neither has the
           # new files, the list stays as it is: it would lead to nothing.
-          base=
+          base= there=
           if [ "${{ needs.r2.outputs.synced }}" = yes ]; then
-            base="${R2_PUBLIC_URL%/}/audio/"
+            base="${R2_PUBLIC_URL%/}/audio/" there="--there there.txt"
           elif [ "${{ needs.pages.result }}" = success ]; then
             base="${{ needs.pages.outputs.url }}audio/"
           else
@@ -335,7 +343,7 @@ jobs:
           fi
           bash scripts/audiobook_files.sh out "*.mp3.json" "*.timing.json"
           echo "Playing from $base"
-          python scripts/make_audiobooks.py --out out --manifest --base "$base"
+          python scripts/make_audiobooks.py --out out --manifest --base "$base" $there
       - name: Commit flaskblog/audiobooks.json and the timings
         run: |
           # status, not diff: new files are untracked.

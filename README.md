@@ -1888,8 +1888,12 @@ files in a release and a part has three: every language has its own,
 `audiobooks-<lang>`, and one for each Azure voice, `audiobooks-azure-<lang>`;
 the first two, `audiobooks` (full) and `audiobooks-azure`, keep what they have.
 `scripts/audiobook_files.sh` downloads from all of them, the newer recording
-winning. The job `r2` copies the MP3s to Cloudflare R2, where the site plays
-them from (10 GB free), and the last job commits
+winning. The workflows of a repository have 1,000 API requests an hour: the
+downloads take none, and publishing waits for the next hour when few are left.
+The job `r2` (`scripts/audiobook_r2.py`) copies the MP3s to Cloudflare R2, where
+the site plays them from. 10 GB are free there, recorded words included, and
+the account has no card: what would pass `--limit` (9,800 MB) is not copied, the
+run says so in a warning, and the list leaves it out. The last job commits
 `flaskblog/audiobooks.json`, the list of parts with their length
 (`flaskblog/audiobooks.py`). Without that file the pages and links are not
 shown. Parts already in a release are made again only when their text
