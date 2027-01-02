@@ -298,7 +298,7 @@ jobs:
           touch site/.nojekyll
           echo '<!doctype html><meta charset="utf-8"><title>Audiobooks</title><p>Audio of the reading works of the site (one MP3 per chapter or scene).</p>' > site/index.html
           du -sh site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       # A large artifact (600 MB) is not always listed right after its
