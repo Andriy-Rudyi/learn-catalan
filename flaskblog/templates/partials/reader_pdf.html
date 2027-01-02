@@ -1,0 +1,36 @@
+{# A PDF of the visitor's own on the text pages (flaskblog/reader/pdf.py); *pdf*: reader.routes.pdf_config. #}
+{% macro pdf_upload(pdf) %}
+{% if pdf %}
+<div class="reader-pdf-upload">
+  {% if pdf.url %}
+  <label class="btn btn-outline-info mb-0" for="reader-pdf">{{ _('Завантажити свій PDF') }}</label>
+  <input class="visually-hidden" type="file" id="reader-pdf" accept="application/pdf,.pdf">
+  {% else %}
+  <a class="btn btn-outline-info" href="{{ pdf.link }}">{{ _('Увійдіть, щоб завантажити свій PDF') }}</a>
+  {% endif %}
+  <p class="small text-muted mb-0">{{ _('Покажемо весь текст по сторінках і підкреслимо слова, яких ще немає в нашому словнику. До 15 МБ; сам файл і текст ми не зберігаємо.') }}</p>
+  <p class="mb-0" id="reader-pdf-status" role="status"></p>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro pdf_found() %}
+<div id="reader-pdf-box" class="reader-pdf-box" hidden>
+  <strong class="text-break" id="reader-pdf-name"></strong>
+  <div id="reader-pdf-notes" class="small"></div>
+  <details id="reader-pdf-missing" open>
+    <summary>{{ _('Слова, яких немає в словнику') }}: <span id="reader-pdf-count"></span></summary>
+    <div class="reader-chips reader-pdf-words" id="reader-pdf-words"></div>
+  </details>
+</div>
+{% endmacro %}
+
+{% macro pdf_pages() %}
+<form class="reader-actions reader-pages" id="reader-pages" hidden>
+  <button class="btn btn-sm btn-outline-secondary" type="button" id="reader-page-back" aria-label="{{ _('Попередня сторінка') }}">←</button>
+  <label class="mb-0">{{ _('Сторінка') }}
+    <input class="form-control form-control-sm" type="number" id="reader-page" min="1" inputmode="numeric"></label>
+  <span>/ <span id="reader-page-total"></span></span>
+  <button class="btn btn-sm btn-outline-secondary" type="button" id="reader-page-next" aria-label="{{ _('Наступна сторінка') }}">→</button>
+</form>
+{% endmacro %}

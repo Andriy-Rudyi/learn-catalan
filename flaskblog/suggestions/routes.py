@@ -17,7 +17,7 @@ from flask_wtf.csrf import generate_csrf
 
 from flaskblog import db, sites
 from flaskblog.i18n import gettext as _
-from flaskblog.models import SiteSuggestion
+from flaskblog.models import SiteSuggestion, WordSuggestion
 from flaskblog.permissions import is_admin
 from flaskblog.suggestions.forms import KINDS, MISTAKE, MISTAKE_KIND, SuggestionForm
 from flaskblog.vocabulary.forms import ActionForm
@@ -36,7 +36,10 @@ def inject_suggestions():
     def open_suggestions():
         """How many wait for an editor (the number in their menu)."""
         return SiteSuggestion.query.filter_by(status=SiteSuggestion.OPEN).count()
-    return {'open_suggestions': open_suggestions, 'suggestion_kinds': KINDS, 'suggestion_token': generate_csrf}
+
+    def open_words():
+        return WordSuggestion.query.filter_by(status=WordSuggestion.OPEN).count()
+    return {'open_suggestions': open_suggestions, 'open_words': open_words, 'suggestion_kinds': KINDS, 'suggestion_token': generate_csrf}
 
 
 def _labels():
@@ -150,3 +153,6 @@ def decide(suggestion_id, action):
     else:
         flash(_('Сторінка була відкрита задовго, і форма застаріла. Спробуйте ще раз.'), 'warning')
     return redirect(url_for('suggestions.review', status=back))
+
+
+from flaskblog.suggestions import words  # noqa: E402,F401  (its pages are of this blueprint)

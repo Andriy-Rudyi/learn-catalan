@@ -8,6 +8,9 @@
  * The reading pages (/reading/...) use the same panel in "read" mode: the
  * text is already on the page, its words are clickable, nothing is replaced.
  *
+ * A PDF of the reader's own (flaskblog/reader/pdf.py) is such a text page by
+ * page, with the words the dictionary lacks underlined and listed.
+ *
  * Everything the server sends is put on the page with textContent, never as
  * HTML. The text and its history stay in this browser (localStorage) so a
  * reload does not lose them.
@@ -54,6 +57,10 @@
   var picker = null;   // the notes mode of a book (book-notes.js) takes the words clicked
   var foot = null;     // see LearnCatalanReader.foot
 
+  // A PDF: {name, notes, missing: [[word, times]], pages: [text], at: the page shown}.
+  var pdf = null;
+  var missing = {};    // its words the dictionary lacks
+
   // -- helpers -------------------------------------------------------------------
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -68,8 +75,9 @@
   }
 
   function save() {
+    if (pdf) { pdf.pages[pdf.at] = current(); }
     try {
-      window.localStorage.setItem(STORE, JSON.stringify({ history: state.history }));
+      window.localStorage.setItem(STORE, JSON.stringify({ history: state.history, pdf: pdf || undefined }));
     } catch (e) { /* private window or storage off: the page still works */ }
   }
 
@@ -79,7 +87,7 @@
       var data = raw ? JSON.parse(raw) : null;
       if (data && Array.isArray(data.history) && data.history.length &&
           typeof data.history[0].text === 'string') {
-        return data.history;
+        return data;
       }
     } catch (e) { /* ignore */ }
     return null;
@@ -110,6 +118,7 @@
       var span = el('span', 'reader-word', chunk);
       span.setAttribute('data-i', String(index));
       if (index === state.active) { span.classList.add('is-active'); }
+      if (pdf && missing[wordKey(chunk)]) { span.classList.add('is-missing'); }
       els.text.appendChild(span);
       index += 1;
     });
@@ -160,14 +169,164 @@
       window.alert(S.tooLong);
       return;
     }
+    usePdf(null);
+    showText(text);
+    els.input.hidden = true;
+    els.view.hidden = false;
+    els.text.focus();
+  }
+
+  // A text, or a page of a PDF, from its beginning.
+  function showText(text) {
     state.history = [{ text: text }];
     state.active = -1;
     save();
-    els.input.hidden = true;
-    els.view.hidden = false;
     render();
     showEmpty();
-    els.text.focus();
+  }
+
+  // -- a PDF of the reader's own ---------------------------------------------------
+  // What stands around a word: as EDGES in flaskblog/reader/pdf.py.
+  var EDGES = '[\\s!-/:-@\\[-`{-~\\u00a0-\\u00b6\\u00b8-\\u00bf\\u2000-\\u206f\\u3000-\\u303f0-9]+';
+  var EDGE = new RegExp('^' + EDGES + '|' + EDGES + '$', 'g');
+
+  function wordKey(chunk) {
+    return chunk.replace(EDGE, '').replace(/’/g, "'").toLowerCase();
+  }
+
+  function byId(id) { return document.getElementById(id); }
+
+  // The file is shown over the text, and its pages are turned under it.
+  function usePdf(data) {
+    pdf = data;
+    missing = Object.create(null);
+    if (!byId('reader-pdf-box')) { return; }
+    byId('reader-pdf-box').hidden = !pdf;
+    byId('reader-pages').hidden = !pdf || pdf.pages.length < 2;
+    if (!pdf) { return; }
+    byId('reader-pdf-name').textContent = pdf.name;
+    var notes = byId('reader-pdf-notes');
+    notes.textContent = '';
+    pdf.notes.forEach(function (note) { notes.appendChild(el('p', 'mb-1', note)); });
+    byId('reader-pdf-missing').hidden = !pdf.missing.length;
+    byId('reader-pdf-count').textContent = pdf.missing.length;
+    byId('reader-page').max = pdf.pages.length;
+    byId('reader-page').value = pdf.at + 1;
+    byId('reader-page-total').textContent = pdf.pages.length;
+    var list = byId('reader-pdf-words');
+    list.textContent = '';
+    pdf.missing.forEach(function (found) {
+      missing[found[0]] = true;
+      var button = el('button', 'reader-chip');
+      button.type = 'button';
+      button.appendChild(el('span', 'reader-chip-text', found[0]));
+      if (found[1] > 1) { button.appendChild(el('span', 'reader-chip-register', '×' + found[1])); }
+      if (config.pdf && config.pdf.strings) { button.title = config.pdf.strings.goTo.replace('{word}', found[0]); }
+      button.addEventListener('click', function () { goTo(found[0]); });
+      list.appendChild(button);
+    });
+  }
+
+  function turnTo(at) {
+    if (!pdf || isNaN(at)) { return; }
+    at = Math.max(0, Math.min(pdf.pages.length - 1, at));
+    if (at !== pdf.at) {
+      pdf.at = at;
+      showText(pdf.pages[at]);
+    }
+    byId('reader-page').value = at + 1;
+    byId('reader-page-back').disabled = at === 0;
+    byId('reader-page-next').disabled = at === pdf.pages.length - 1;
+  }
+
+  // The next place of a word, from the one shown on; round to the first one.
+  function goTo(word) {
+    function places(text) {
+      var found = [];
+      text.split(/\s+/).filter(Boolean).forEach(function (chunk, index) {
+        if (wordKey(chunk) === word) { found.push(index); }
+      });
+      return found;
+    }
+    var here = places(pdf.pages[pdf.at]).filter(function (index) { return index > state.active; });
+    for (var step = 1; !here.length && step <= pdf.pages.length; step += 1) {
+      var at = (pdf.at + step) % pdf.pages.length;
+      here = places(pdf.pages[at]);
+      if (here.length) { turnTo(at); }
+    }
+    if (!here.length) { return; }
+    var span = words()[here[0]];
+    if (!isSheet() && span.scrollIntoView) { span.scrollIntoView({ block: 'center' }); }
+    select(here[0]);
+  }
+
+  function openPdf(data) {
+    data.at = 0;
+    pdf = null;                // the page of the file before is not written over this one's
+    usePdf(data);
+    showText(data.pages[0]);
+    turnTo(0);
+    els.input.hidden = true;
+    els.view.hidden = false;
+  }
+
+  function wirePdf() {
+    var P = config.pdf && config.pdf.strings;
+    var input = byId('reader-pdf');
+    var status = byId('reader-pdf-status');
+    if (byId('reader-pages')) {
+      byId('reader-page-back').addEventListener('click', function () { turnTo(pdf.at - 1); });
+      byId('reader-page-next').addEventListener('click', function () { turnTo(pdf.at + 1); });
+      byId('reader-page').addEventListener('change', function () { turnTo(parseInt(this.value, 10) - 1); });
+      byId('reader-pages').addEventListener('submit', function (event) {
+        event.preventDefault();
+        turnTo(parseInt(byId('reader-page').value, 10) - 1);
+      });
+    }
+    if (!P || !input) { return; }
+
+    function say(text, wrong) {
+      status.textContent = text;
+      status.className = wrong ? 'text-danger mb-0' : 'mb-0';
+    }
+    function post(file, again) {
+      var form = new FormData();
+      form.append('csrf_token', config.pdf.token);
+      form.append('pdf', file);
+      return fetch(config.pdf.url, { method: 'POST', body: form, credentials: 'same-origin',
+                                     headers: { 'X-Requested-With': 'fetch', Accept: 'application/json' } })
+        .then(function (response) { return response.json(); })
+        .then(function (answer) {
+          if (answer.token && !again) {          // the page was open for too long
+            config.pdf.token = answer.token;
+            return post(file, true);
+          }
+          return answer;
+        });
+    }
+    input.addEventListener('change', function () {
+      var file = input.files && input.files[0];
+      if (!file) { return; }
+      if (file.size > config.pdf.maxBytes) {
+        say(P.tooBig, true);
+        input.value = '';
+        return;
+      }
+      say(P.reading);
+      input.disabled = true;
+      post(file).then(function (answer) {
+        if (!answer.pages) {
+          say(answer.error || P.failed, true);
+          return;
+        }
+        say('');
+        openPdf(answer);
+      }).catch(function () { say(P.failed, true); })
+        .then(function () {
+          input.disabled = false;
+          input.value = '';
+        });
+    });
   }
 
   function showEmpty() {
@@ -992,7 +1151,7 @@
     start(config.example);
   });
   els.edit.addEventListener('click', function () {
-    els.source.value = current();
+    els.source.value = current().slice(0, MAX);
     els.view.hidden = true;
     els.input.hidden = false;
     showEmpty();
@@ -1048,6 +1207,7 @@
     };
   } else {
     wireTextControls();
+    wirePdf();
   }
 
   if (config.phraseUrl) { watchSelection(); }
@@ -1106,7 +1266,11 @@
   // A text from an earlier visit comes back where it was left.
   var saved = READ_ONLY ? null : load();
   if (saved) {
-    state.history = saved;
+    state.history = saved.history;
+    if (saved.pdf) {
+      usePdf(saved.pdf);
+      turnTo(pdf.at);
+    }
     els.input.hidden = true;
     els.view.hidden = false;
     render();

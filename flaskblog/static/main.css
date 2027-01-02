@@ -3707,6 +3707,64 @@ button.course-chip:hover {
   color: var(--brand-contrast);
 }
 
+/* A word of the reader's PDF that the dictionary lacks. */
+.reader-word.is-missing {
+  text-decoration: underline wavy #d64545 1.5px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 4px;
+}
+
+.reader-pdf-upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.reader-pdf-upload p { flex: 1 1 16rem; }
+.reader-pdf-upload [role="status"]:empty { display: none; }
+.reader-pdf-upload [role="status"] { flex-basis: 100%; }
+
+.reader-pdf-upload input:focus-visible,
+.reader-pdf-upload label:focus-within { outline: 2px solid var(--brand); }
+
+.reader-pdf-box {
+  margin-bottom: 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.reader-pdf-words {
+  max-height: 9.5rem;
+  margin-top: .5rem;
+  overflow-y: auto;
+}
+
+.reader-pages { margin: 0 0 .75rem; }
+.reader-pages[hidden] { display: none; }
+
+.reader-pages label {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.reader-pages input { width: 5rem; }
+
+/* The words the editors decide on (suggested_words.html). */
+.suggested-words li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .4rem 0;
+  border-top: 1px solid var(--border-soft);
+}
+
 /* An expression of the dictionary in the text, or the words selected. */
 .reader-word.is-phrase:not(.is-active) {
   background: rgba(224, 165, 38, .25);

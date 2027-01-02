@@ -31,6 +31,7 @@ Feature = namedtuple('Feature', 'key setting label description')
 FEATURES = (
     Feature('translator', 'TRANSLATOR', 'Перекладач', 'Сторінка /translator і пункт меню.'),
     Feature('reader', 'READER', 'Текст', 'Сторінка /text: будь-який текст, кожне слово клікабельне.'),
+    Feature('text_pdf', 'TEXT_PDF', 'Свій PDF', 'Завантаження PDF на сторінках «Текст» (/text і /<розділ>/text): увесь текст і слова, яких немає в словнику.'),
     Feature('reading', 'READING', 'Читання', 'Книжки й сцени (/reading) і пункт меню.'),
     Feature('course_c1', 'COURSE_C1', 'Курс C1/C2', 'Сторінки курсу (/c1) і пункт меню.'),
     Feature('phonetics_trainer', 'PHONETICS_TRAINER', 'Тренажер вимови', 'Сторінки /phonetics/trainer і /<розділ>/phonetics/trainer (англійська) і посилання на них.'),

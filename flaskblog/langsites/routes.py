@@ -701,13 +701,24 @@ def read(slug, work_slug, number):
                            panel_config=dict(_panel_config(site, 'read'), book=book), **_common(site))
 
 
+@langsites.route(_PREFIX + '/text/pdf', methods=['POST'])
+@saving.needs_login
+def own_pdf(slug):
+    from flaskblog.reader.routes import read_pdf
+
+    return read_pdf(_section(slug).code)
+
+
 @langsites.route(_PREFIX + '/text')
 def text_page(slug):
+    from flaskblog.reader.routes import pdf_config
+
     site = _section(slug)
     content = sections_content.load(site.code, get_locale())
+    pdf = pdf_config(url_for('langsites.own_pdf', slug=site.slug))
     return render_template('langsite_text.html', title=_('Робота з текстом'), page_key='text',
-                           example=content.get('text_example', ''),
-                           panel_config=dict(_panel_config(site), example=content.get('text_example', '')),
+                           example=content.get('text_example', ''), pdf=pdf,
+                           panel_config=dict(_panel_config(site), example=content.get('text_example', ''), pdf=pdf),
                            **_common(site))
 
 

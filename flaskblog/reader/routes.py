@@ -6,13 +6,14 @@ import time
 
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, url_for
 from flask_login import current_user
+from flask_wtf.csrf import generate_csrf
 
 from flaskblog import db, features
 from flaskblog.api.routes import RateLimiter, client_ip
 from flaskblog.conjugation.labels import mood_label, person_labels, tense_label
-from flaskblog.i18n import get_locale, gettext as _
+from flaskblog.i18n import get_locale, gettext as _, plural
 from flaskblog.models import TranslationMemory, UserWord, Word
-from flaskblog.reader import ai, morphology, parallel, phrases, works
+from flaskblog.reader import ai, morphology, parallel, pdf, phrases, works
 from flaskblog.translator import engine, models
 from flaskblog.vocabulary import apertium, saving, service as vocabulary, transcription
 from flaskblog.vocabulary.constants import part_of_speech_label
@@ -24,11 +25,13 @@ MAX_TEXT = 20000      # characters the page accepts
 MAX_PHRASE = 300      # characters of a selection to translate
 PHRASES_PER_MINUTE = 60
 AI_PER_MINUTE = 10
+PDFS_PER_MINUTE = 4
 _AI_SOURCES = ('ca', 'uk', 'en', 'es', 'fr', 'de')
 TERMS_SECONDS = 300   # how long the list of dictionary words is reused
 
 _limiter = RateLimiter()
 _ai_limiter = RateLimiter()
+_pdf_limiter = RateLimiter()
 
 
 @reader.app_template_global('work_published')
@@ -46,7 +49,7 @@ def switched_on():
     """/text with READER, the reading section with READING (on its own: the
     main site has reading without the /text page), the word panel with any
     page that shows it."""
-    if request.endpoint == 'reader.index':
+    if request.endpoint in ('reader.index', 'reader.own_pdf'):
         on = features.enabled('reader')
     elif request.endpoint in _PANEL_ENDPOINTS:
         on = (features.enabled('reader') or features.enabled('reading')
@@ -162,7 +165,76 @@ def index():
         max_text=MAX_TEXT,
         panel_strings=panel_strings(),
         action_form=ActionForm(),
+        pdf=pdf_config(url_for('reader.own_pdf')),
     )
+
+
+def pdf_config(url):
+    """What the page needs to take a PDF of the visitor's own (sent to *url*),
+    or None when that is switched off."""
+    if not features.enabled('text_pdf'):
+        return None
+    if not current_user.is_authenticated:
+        return {'link': url_for('users.login', next=request.path)}
+    return {'url': url, 'token': generate_csrf(), 'maxBytes': pdf.MAX_BYTES, 'strings': {
+        'reading': _('Читаю PDF і шукаю слова в словнику… Велика книжка може зайняти до хвилини.'),
+        'tooBig': _('Файл завеликий: до {count} МБ.', count=pdf.MAX_BYTES // 1024 // 1024),
+        'failed': _('Не вдалося завантажити файл. Перевірте зв’язок і спробуйте ще раз.'),
+        'goTo': _('Показати «{word}» у тексті'),
+    }}
+
+
+@reader.route('/text/pdf', methods=['POST'])
+@saving.needs_login
+def own_pdf():
+    return read_pdf('ca')
+
+
+def read_pdf(code):
+    """The visitor's PDF in the language *code*: its pages and the words the
+    dictionary lacks (reader/pdf.py), in JSON; also for the language sections."""
+    if not features.enabled('text_pdf'):
+        abort(404)
+    if not ActionForm().validate_on_submit():
+        return jsonify(token=generate_csrf()), 419
+    allowed, _wait = _pdf_limiter.allow(current_user.id, PDFS_PER_MINUTE)
+    if not allowed:
+        return jsonify(error=_('Забагато запитів. Зачекайте хвилину.')), 429
+    upload = request.files.get('pdf')
+    data = upload.read(pdf.MAX_BYTES + 1) if upload else b''
+    if not data:
+        return jsonify(error=_('Виберіть файл PDF.')), 400
+    if len(data) > pdf.MAX_BYTES:
+        return jsonify(error=_('Файл завеликий: до {count} МБ.', count=pdf.MAX_BYTES // 1024 // 1024)), 400
+    try:
+        pages, total = pdf.read(data)
+    except pdf.PdfError as error:
+        return jsonify(error=str(error)), 400
+    has = pdf.of_language(code).has
+    pages = [pdf.flow(page, has) for page in pages]
+    found, lemmas = pdf.analyse(pages, code)
+    pdf.suggest(lemmas, code)
+    return jsonify(name=(upload.filename or '')[:120], pages=pages, missing=found['missing'],
+                   notes=_pdf_notes(found, len(pages), total))
+
+
+def _pdf_notes(found, read, total):
+    """What the page says about the whole file, a sentence each."""
+    notes = ['{}, {} ({}).'.format(
+        plural(read, ('сторінка', 'сторінки', 'сторінок'), ('page', 'pages')),
+        plural(found['words'], ('слово', 'слова', 'слів'), ('word', 'words')),
+        _('різних: {count}', count=found['different']))]
+    if read < total:
+        notes.append(_('Файл дуже довгий: показано перші сторінки, {read} з {total}.', read=read, total=total))
+    if not found['own']:
+        notes.append(_('Схоже, цей текст іншою мовою: надто багатьох його слів немає в словнику цього розділу, '
+                       'тому вони не підкреслені. Відкрийте «Текст» у розділі потрібної мови.'))
+    elif found['missing']:
+        notes.append(_('Підкреслені слова, яких ще немає в нашому словнику. Ми вже передали їх редакторам '
+                       'сайту: лише самі слова, без вашого імені й тексту.'))
+    else:
+        notes.append(_('Усі слова цього тексту є в нашому словнику.'))
+    return notes
 
 
 def panel_strings():

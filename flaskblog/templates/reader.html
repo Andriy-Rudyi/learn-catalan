@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "partials/reader_pdf.html" import pdf_upload, pdf_found, pdf_pages with context %}
 {% block meta_description %}{{ _('Вставте каталонський текст і натисніть будь-яке слово: початкова форма, переклад і синоніми в тій самій формі.') }}{% endblock %}
 {% block content %}
 <div class="reader">
@@ -19,14 +20,17 @@
           <button class="btn btn-info" type="button" id="reader-start">{{ _('Розібрати') }}</button>
           <button class="btn btn-sm btn-outline-secondary" type="button" id="reader-example">{{ _('Приклад') }}</button>
         </div>
+        {{ pdf_upload(pdf) }}
       </div>
 
       <div id="reader-view" hidden>
+        {{ pdf_found() }}
         <div class="reader-actions reader-toolbar">
           <button class="btn btn-sm btn-outline-secondary" type="button" id="reader-edit">{{ _('Змінити текст') }}</button>
           <button class="btn btn-sm btn-outline-secondary" type="button" id="reader-undo" disabled>{{ _('Скасувати') }}</button>
           <button class="btn btn-sm btn-outline-secondary" type="button" id="reader-copy">{{ _('Копіювати текст') }}</button>
         </div>
+        {{ pdf_pages() }}
         <div id="reader-text" class="reader-text" lang="ca" tabindex="0"
              aria-label="{{ _('Текст: натисніть слово або виберіть його стрілками й натисніть Enter') }}"></div>
         <p class="small text-muted mt-2 mb-0">{{ _('Натисніть слово. З клавіатури: стрілки ← → і Enter.') }}
@@ -61,6 +65,7 @@
   'example': 'Ahir els meus amics decidiren anar a la platja. Les cases del poble eren boniques i el mar estava tranquil. Vam menjar pa amb tomàquet i vam parlar fins tard.',
   'saving': word_saving(),
   'strings': panel_strings,
+  'pdf': pdf,
 } | tojson }}</script>
 {% endblock content %}
 {% block scripts %}
