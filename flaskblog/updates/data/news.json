@@ -1186,5 +1186,26 @@
    "ca": "A la pàgina de cada llibre ara hi ha «Llegir junts»: envia l’enllaç a algú i tots dos veureu per on va cadascú. Cadascú llegeix quan li va bé, i ho podeu deixar quan vulgueu. Us podeu escriure als capítols: el missatge s’obre quan l’altra persona acaba el capítol, així ningú no revela res abans d’hora.",
    "de": "Auf der Seite jedes Buches gibt es jetzt „Gemeinsam lesen“: Schicken Sie jemandem den Link, und Sie sehen beide, wie weit jeder ist. Jeder liest, wann es ihm passt, und Sie können jederzeit aufhören. Unter den Kapiteln können Sie sich schreiben: Eine Nachricht öffnet sich erst, wenn der andere das Kapitel beendet hat, so wird nichts verraten."
   }
+ },
+ {
+  "date": "2027-01-02",
+  "path": "/text",
+  "feature": "text_pdf",
+  "title": {
+   "uk": "Читайте свій PDF із підказками",
+   "en": "Read your own PDF with word help",
+   "es": "Lee tu propio PDF con ayuda",
+   "fr": "Lisez votre propre PDF avec de l’aide",
+   "ca": "Llegeix el teu PDF amb ajuda",
+   "de": "Lesen Sie Ihre eigene PDF-Datei mit Hilfe"
+  },
+  "text": {
+   "uk": "На сторінці «Текст» тепер можна завантажити свій PDF: увесь текст відкриється по сторінках, а кожне слово можна натиснути й побачити переклад. Слова, яких у нашому словнику ще немає, підкреслені, і ми вже знаємо, що їх треба додати. Сам файл ми не зберігаємо.",
+   "en": "On the “Text” page you can now upload your own PDF: the whole text opens page by page, and a click on any word shows its translation. Words our dictionary does not have yet are underlined, and we already know they should be added. We do not keep the file.",
+   "es": "En la página «Texto» ahora puedes subir tu propio PDF: todo el texto se abre página a página y, al pulsar cualquier palabra, ves su traducción. Las palabras que aún faltan en nuestro diccionario aparecen subrayadas, y ya sabemos que hay que añadirlas. No guardamos el archivo.",
+   "fr": "Sur la page « Texte », vous pouvez maintenant importer votre propre PDF : tout le texte s’ouvre page par page, et un clic sur un mot montre sa traduction. Les mots qui manquent encore à notre dictionnaire sont soulignés, et nous savons déjà qu’il faut les ajouter. Nous ne conservons pas le fichier.",
+   "ca": "A la pàgina «Text» ara pots pujar el teu PDF: tot el text s’obre pàgina a pàgina i, si cliques qualsevol paraula, en veus la traducció. Les paraules que encara falten al nostre diccionari surten subratllades, i ja sabem que cal afegir-les. No desem el fitxer.",
+   "de": "Auf der Seite „Text“ können Sie jetzt eine eigene PDF-Datei hochladen: Der ganze Text öffnet sich Seite für Seite, und ein Klick auf ein Wort zeigt die Übersetzung. Wörter, die in unserem Wörterbuch noch fehlen, sind unterstrichen, und wir wissen schon, dass sie hinzukommen sollen. Die Datei speichern wir nicht."
+  }
  }
 ]

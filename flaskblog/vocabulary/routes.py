@@ -463,10 +463,12 @@ def _review_page(lang):
 def review_reminder():
     """What the bell in the header says (static/popups.js):
     the languages with words to repeat, and in how many seconds to ask again;
-    the new messages of those one reads a book with (reader/messages.py).
+    the new messages of those one reads a book with (reader/messages.py); for
+    the editors, the new words people's texts have and the dictionaries do not.
     Empty for a visitor whose session is over: no redirect, the page asks by itself."""
     from flaskblog import sites
     from flaskblog.reader import messages
+    from flaskblog.suggestions.words import news
     items, ask_in = [], None
     if features.enabled('word_review') and current_user.is_authenticated:
         now = datetime.utcnow()
@@ -484,7 +486,8 @@ def review_reminder():
         if following is not None:
             ask_in = int((following - now).total_seconds()) + 1
     response = jsonify(items=items, ask_in=ask_in,
-                       messages=messages.news() if current_user.is_authenticated else [])
+                       messages=messages.news() if current_user.is_authenticated else [],
+                       **({'suggested': news()} if is_admin() else {}))
     response.headers['Cache-Control'] = 'no-store'
     return response
 

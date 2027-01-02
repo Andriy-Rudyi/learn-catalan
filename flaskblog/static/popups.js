@@ -1,6 +1,6 @@
 /* The messages of the page, small cards in the bottom right corner, and the bell
    in the header: words of "My dictionary" wait to be repeated, and messages of
-   those one reads a book with (layout.html).
+   those one reads a book with; for the editors, words the dictionaries lack (layout.html).
    Without JavaScript the messages simply stay. */
 (function () {
   'use strict';
@@ -53,6 +53,7 @@
   // One group of the list: [{code, name, text, count, url}]; how many in all.
   function fill(id, items) {
     var list = document.getElementById(id);
+    if (!list) { return 0; }             // the editors' group, for anyone else
     var total = 0;
     Array.prototype.forEach.call(list.querySelectorAll('a'), function (link) { link.remove(); });
     items.forEach(function (item) {
@@ -73,7 +74,8 @@
   }
 
   function show(data) {
-    var total = fill('word-bell-messages', data.messages || []) + fill('word-bell-words', data.items);
+    var total = fill('word-bell-messages', data.messages || []) + fill('word-bell-suggested', data.suggested || []) +
+      fill('word-bell-words', data.items);
     document.getElementById('word-bell-count').textContent = total > 99 ? '99+' : total;
     bell.hidden = !total;
   }

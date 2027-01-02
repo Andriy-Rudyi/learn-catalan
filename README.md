@@ -681,6 +681,34 @@ singular candidates come from [ReeeWriter](https://github.com/neuronids/reeewrit
 (MIT); the data is in `flaskblog/reader/data/` (see its `SOURCES.md`).
 `READER=False` removes the page and its menu item.
 
+### A PDF of one's own
+
+Anyone logged in can upload a PDF there and on `/<section>/text`
+(`flaskblog/reader/pdf.py`; up to 15 MB, 600 pages, a million characters).
+Its text is shown page by page with the same word panel. The words the
+dictionary lacks are underlined and listed; a press on one of the list goes to
+its next place in the text. Neither the file nor the text is kept on the
+server; the browser keeps the text (`localStorage`).
+
+- The file is read by a separate process (`pdf_text.py`, PDFium) with limits on
+  memory and time and without the site's settings: it comes from a stranger. A
+  scan has no text, and the page says so.
+- A word counts as missing when neither it nor what it is a form of is in the
+  dictionary. Names (a capital inside a sentence), Roman numerals and words
+  under three letters are left out; in German, where every noun has a capital,
+  names stay in.
+- When more than a quarter of the running words are unknown, the text is taken
+  for one in another language: nothing is underlined or suggested.
+- The missing words (at most 500 of a file, without who sent them) go to the
+  editors: `/suggestions/words`, the table `word_suggestion`, which the photos
+  of notes fill too. The bell in the header tells an editor of new ones. A
+  Catalan word accepted there is added to the dictionary with Wiktionary's
+  draft translations (`vocabulary/extra.py`); the dictionaries of the other
+  languages are files, so their accepted words wait to be added by hand. A
+  refused word is not asked about again.
+
+`TEXT_PDF=False`, or the switch `text_pdf`, takes the button away.
+
 ## AI assistant
 
 `/assistant` (Catalan) and `/<section>/assistant` (the section's language),
@@ -1692,6 +1720,7 @@ BASE_DOMAIN=langwave.app     # one domain for all language sites, see Language s
 API_RATE_LIMIT=120           # open API requests a minute per client address; 0 = no limit
 SENSES=True                  # set to False to show one translation line per language instead of meanings
 READER=True                  # set to False to take away the /text page (default: on only on the test site)
+TEXT_PDF=True                # set to False to take away uploading a PDF on the text pages (default: on only on the test site)
 LESSON_PDF=True              # lessons and books as PDF (default: on only on the test site)
 READING=True                 # set to False to take away the /reading section (it does not need READER)
 TRANSLATOR=True              # set to False to take away the /translator page (default: on only on the test site)

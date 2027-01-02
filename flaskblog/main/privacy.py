@@ -17,7 +17,7 @@ from flask import current_app, url_for
 
 from flaskblog.i18n import get_locale
 
-UPDATED = '2027-01-01'
+UPDATED = '2027-01-02'
 
 UK = [
     ('who', 'Хто відповідає за ваші дані',
@@ -48,7 +48,9 @@ UK = [
      'спроб входу (у пам’яті сервера, кілька хвилин). Потрібні для безпеки й пошуку помилок.</li>'
      '</ul>'
      '<p>Фото конспектів ми не зберігаємо: їх надсилають сервісу ШІ, отримують текст, і фото зникає. '
-     'Розмов із ШІ-помічником сайт теж не зберігає: вони лишаються у вкладці вашого браузера.</p>'),
+     'Розмов із ШІ-помічником сайт теж не зберігає: вони лишаються у вкладці вашого браузера. PDF, який ви '
+     'відкриваєте на сторінці «Текст», і його текст ми не зберігаємо: лише список слів, яких немає в нашому '
+     'словнику, без вашого імені.</p>'),
     ('basis', 'На якій підставі',
      '<p>Акаунт і навчальні функції: це послуга, яку ви просите (виконання договору, ст. 6(1)(b) GDPR). '
      'Безпека й журнали сервера: наш законний інтерес захищати сайт (ст. 6(1)(f)). Вхід через Telegram '
@@ -133,7 +135,9 @@ EN = [
      'finding faults.</li>'
      '</ul>'
      '<p>We do not keep photos of notes: they are sent to the AI service, the text comes back, and the photo '
-     'is gone. Nor does the site keep conversations with the AI assistant: they stay in your browser tab.</p>'),
+     'is gone. Nor does the site keep conversations with the AI assistant: they stay in your browser tab. We do '
+     'not keep a PDF you open on the “Text” page or its text either: only a list of the words our dictionary '
+     'lacks, without your name.</p>'),
     ('basis', 'On what basis',
      '<p>The account and the learning features: a service you ask for (performance of a contract, Art. '
      '6(1)(b) GDPR). Security and server logs: our legitimate interest in protecting the site (Art. 6(1)(f)). '
@@ -221,7 +225,8 @@ ES = [
      '</ul>'
      '<p>No guardamos las fotos de los apuntes: se envían al servicio de IA, vuelve el texto y la foto '
      'desaparece. El sitio tampoco guarda las conversaciones con el asistente de IA: se quedan en la pestaña '
-     'de tu navegador.</p>'),
+     'de tu navegador. Tampoco guardamos el PDF que abres en la página «Texto» ni su texto: solo una lista de '
+     'las palabras que faltan en nuestro diccionario, sin tu nombre.</p>'),
     ('basis', 'Con qué base legal',
      '<p>La cuenta y las funciones de aprendizaje: un servicio que tú pides (ejecución de un contrato, art. '
      '6.1.b RGPD). La seguridad y los registros del servidor: nuestro interés legítimo en proteger el sitio '
@@ -315,7 +320,9 @@ FR = [
      '</ul>'
      '<p>Nous ne conservons pas les photos de notes : elles sont envoyées au service d’IA, le texte revient '
      'et la photo disparaît. Le site ne conserve pas non plus les conversations avec l’assistant IA : elles '
-     'restent dans l’onglet de votre navigateur.</p>'),
+     'restent dans l’onglet de votre navigateur. Nous ne conservons pas non plus le PDF que vous ouvrez sur la '
+     'page « Texte », ni son texte : seulement une liste des mots absents de notre dictionnaire, sans votre '
+     'nom.</p>'),
     ('basis', 'Sur quelle base',
      '<p>Le compte et les fonctions d’apprentissage : un service que vous demandez (exécution d’un contrat, '
      'art. 6, par. 1, b) du RGPD). La sécurité et les journaux du serveur : notre intérêt légitime à protéger '
@@ -406,7 +413,9 @@ CA = [
      'seguretat i per trobar errors.</li>'
      '</ul>'
      '<p>No guardem les fotos dels apunts: s’envien al servei d’IA, torna el text i la foto desapareix. '
-     'El lloc tampoc no desa les converses amb l’assistent d’IA: es queden a la pestanya del teu navegador.</p>'),
+     'El lloc tampoc no desa les converses amb l’assistent d’IA: es queden a la pestanya del teu navegador. '
+     'Tampoc no desem el PDF que obres a la pàgina «Text» ni el seu text: només una llista de les paraules que '
+     'falten al nostre diccionari, sense el teu nom.</p>'),
     ('basis', 'Amb quina base legal',
      '<p>El compte i les funcions d’aprenentatge: un servei que tu demanes (execució d’un contracte, art. '
      '6.1.b RGPD). La seguretat i els registres del servidor: el nostre interès legítim a protegir el lloc '
@@ -502,7 +511,8 @@ DE = [
      '</ul>'
      '<p>Fotos von Notizen speichern wir nicht: Sie werden an den KI-Dienst gesendet, der Text kommt zurück, '
      'und das Foto ist weg. Auch Gespräche mit dem KI-Assistenten speichert die Website nicht: Sie bleiben im '
-     'Tab Ihres Browsers.</p>'),
+     'Tab Ihres Browsers. Auch eine PDF-Datei, die Sie auf der Seite „Text“ öffnen, und ihren Text speichern '
+     'wir nicht: nur eine Liste der Wörter, die in unserem Wörterbuch fehlen, ohne Ihren Namen.</p>'),
     ('basis', 'Auf welcher Grundlage',
      '<p>Konto und Lernfunktionen: ein Dienst, den Sie anfordern (Erfüllung eines Vertrags, Art. 6 Abs. 1 '
      'Buchst. b DSGVO). Sicherheit und Serverprotokolle: unser berechtigtes Interesse am Schutz der Website '

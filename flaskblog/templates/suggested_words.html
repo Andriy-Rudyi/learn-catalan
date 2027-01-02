@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{#- The editors' list of words the dictionaries lack (flaskblog/suggestions/words.py). -#}
+{% block content %}
+<h1>{{ _('Слова для словників') }}</h1>
+<p class="text-muted">{{ _('Ці слова трапилися людям у їхніх PDF і конспектах, а в наших словниках їх немає. Прийняте каталонське слово одразу з’являється в словнику з чернеткою перекладу, якщо вона є. Слова інших мов чекають у «Прийнято», доки їх додадуть до файлів словника.') }}</p>
+<div class="pick-one d-flex flex-wrap gap-2 mb-2">
+  {% for key, name in statuses.items() %}
+  <a class="btn btn-sm btn-outline-secondary{% if key == status %} active{% endif %}"
+     {% if key == status %}aria-current="page"{% endif %} href="{{ url_for('suggestions.words', status=key, language=lang) }}">{{ name }}</a>
+  {% endfor %}
+</div>
+<div class="pick-one d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-sm btn-outline-secondary{% if not lang %} active{% endif %}"
+     {% if not lang %}aria-current="page"{% endif %} href="{{ url_for('suggestions.words', status=status) }}">{{ _('Усі мови') }}</a>
+  {% for code, name in languages.items() %}
+  <a class="btn btn-sm btn-outline-secondary{% if code == lang %} active{% endif %}"
+     {% if code == lang %}aria-current="page"{% endif %} href="{{ url_for('suggestions.words', status=status, language=code) }}">{{ name }}{% if status == 'open' and counts.get(code) %} · {{ counts[code] }}{% endif %}</a>
+  {% endfor %}
+</div>
+
+<form class="content-section" method="POST" action="{{ url_for('suggestions.decide_words', action='accept' if status == 'open' else 'reopen') }}">
+  {{ form.csrf_token }}
+  <input type="hidden" name="status" value="{{ status }}">
+  <input type="hidden" name="language" value="{{ lang or '' }}">
+  {% if not page.items %}<p class="text-muted mb-0">{{ _('Тут поки нічого немає.') }}</p>{% else %}
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <label class="form-check mb-0 me-2"><input class="form-check-input" type="checkbox" id="words-all">
+      <span class="form-check-label">{{ _('Позначити всі') }}</span></label>
+    {% if status == 'open' %}
+    <button class="btn btn-sm btn-outline-info" type="submit">{{ _('Прийняти') }}</button>
+    <button class="btn btn-sm btn-outline-secondary" type="submit" formaction="{{ url_for('suggestions.decide_words', action='reject') }}">{{ _('Відхилити') }}</button>
+    {% else %}
+    <button class="btn btn-sm btn-outline-secondary" type="submit">{{ _('Повернути на розгляд') }}</button>
+    {% endif %}
+  </div>
+  <ul class="list-unstyled mb-0 suggested-words">
+    {% for item in page.items %}
+    <li>
+      <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="word" value="{{ item.id }}">
+        <span class="form-check-label text-break"><strong lang="{{ item.lang }}">{{ item.term }}</strong>{% if item.translation %} – {{ item.translation }}{% endif %}</span></label>
+      <span class="small text-muted">{% if not lang %}{{ languages.get(item.lang, item.lang) }} · {% endif %}{{ _('траплялося: {count}', count=item.count) }}{% if item.term in slugs and item.lang == 'ca' %} · <a href="{{ url_for('vocabulary.word', slug=slugs[item.term]) }}">{{ _('У словнику') }}</a>{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</form>
+{% if page.pages > 1 %}
+<div class="d-flex gap-2">
+  {% if page.has_prev %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('suggestions.words', status=status, language=lang, page=page.prev_num) }}">←</a>{% endif %}
+  {% if page.has_next %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('suggestions.words', status=status, language=lang, page=page.next_num) }}">→</a>{% endif %}
+</div>
+{% endif %}
+{% endblock content %}
+{% block scripts %}
+<script>
+(function () {
+  var all = document.getElementById('words-all');
+  if (!all) { return; }
+  all.addEventListener('change', function () {
+    all.form.querySelectorAll('input[name="word"]').forEach(function (box) { box.checked = all.checked; });
+  });
+})();
+</script>
+{% endblock %}

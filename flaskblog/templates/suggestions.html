@@ -3,6 +3,7 @@
 {% from "partials/suggestion.html" import suggestion_text with context %}
 {% block content %}
 <h1>{{ _('Пропозиції та помилки') }}</h1>
+<p><a href="{{ url_for('suggestions.words') }}">{{ _('Слова для словників') }}</a>{% if open_words() %} <span class="beta-badge">{{ open_words() }}</span>{% endif %}</p>
 <div class="pick-one d-flex flex-wrap gap-2 mb-3">
   {% for key, name in statuses.items() %}
   <a class="btn btn-sm btn-outline-secondary{% if key == status %} active{% endif %}"

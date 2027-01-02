@@ -204,6 +204,17 @@ html.no-flex-gap .reader-actions > :not(:last-child) { margin-right: .5rem; }
 html.no-flex-gap .reader-actions > * { margin-bottom: .5rem; }
 
 /* main.css */
+html.no-flex-gap .reader-pdf-upload > :not(:last-child) { margin-right: 1rem; }
+html.no-flex-gap .reader-pdf-upload > * { margin-bottom: .5rem; }
+
+/* main.css */
+html.no-flex-gap .reader-pages label > :not(:last-child) { margin-right: .5rem; }
+
+/* main.css */
+html.no-flex-gap .suggested-words li > :not(:last-child) { margin-right: 1rem; }
+html.no-flex-gap .suggested-words li > * { margin-bottom: 0; }
+
+/* main.css */
 html.no-flex-gap .reader-panel-head > :not(:last-child) { margin-right: .5rem; }
 
 /* main.css */

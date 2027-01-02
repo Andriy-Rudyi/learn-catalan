@@ -252,6 +252,7 @@
             </button>
             <div class="dropdown-menu dropdown-menu-end" id="word-bell-list">
               <div id="word-bell-messages" hidden><h6 class="lc-bell-title">{{ _('Нові повідомлення') }}</h6></div>
+              {% if is_admin() %}<div id="word-bell-suggested" hidden><h6 class="lc-bell-title">{{ _('Нові слова для словників') }}</h6></div>{% endif %}
               <div id="word-bell-words" hidden><h6 class="lc-bell-title">{{ _('Час повторити слова') }}</h6></div>
             </div>
           </div>

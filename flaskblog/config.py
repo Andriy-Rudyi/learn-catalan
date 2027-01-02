@@ -141,6 +141,9 @@ class Config:
     # /text: paste a Catalan text, click a word for its form, translation and
     # synonyms in that form. READER=False takes the page and its menu item away.
     READER = os.getenv('READER', BETA_DEFAULT) == 'True'
+    # A PDF of the visitor's own on /text and /<section>/text
+    # (flaskblog/reader/pdf.py). TEXT_PDF=False takes the button away.
+    TEXT_PDF = os.getenv('TEXT_PDF', BETA_DEFAULT) == 'True'
     # Lessons and books as PDF (flaskblog/lesson_pdf).
     LESSON_PDF = os.getenv('LESSON_PDF', BETA_DEFAULT) == 'True'
 
@@ -254,6 +257,7 @@ class TestConfig(Config):
     SEO = True
     SENSES = True
     READER = True
+    TEXT_PDF = True
     LESSON_PDF = True
     READING = True
     TRANSLATOR = True

@@ -13,7 +13,7 @@ from flaskblog.permissions import is_admin
 def _waiting():
     """What people sent and an editor has to look at; the pages themselves
     are on the site, not in the panel."""
-    from flaskblog.models import SiteSuggestion, TeacherProfile, TranslationSuggestion
+    from flaskblog.models import SiteSuggestion, TeacherProfile, TranslationSuggestion, WordSuggestion
 
     def count(model, status):
         return db.session.query(db.func.count(model.id)).filter(model.status == status).scalar()
@@ -21,6 +21,8 @@ def _waiting():
     found = [
         {'name': _('Пропозиції та помилки'), 'url': url_for('suggestions.review'),
          'count': count(SiteSuggestion, SiteSuggestion.OPEN)},
+        {'name': _('Слова для словників'), 'url': url_for('suggestions.words'),
+         'count': count(WordSuggestion, WordSuggestion.OPEN)},
         {'name': _('Пропозиції перекладів'), 'url': url_for('translate.index'),
          'count': count(TranslationSuggestion, TranslationSuggestion.OPEN)},
     ]

@@ -969,9 +969,11 @@ class FeatureFlag(db.Model):
 
 
 class WordSuggestion(db.Model):
-    """A word that people's notes hold and the site's dictionaries do not:
-    the candidates for adding to them, the commonest first (an editor checks
-    them in the admin panel)."""
+    """A word that people's notes and PDFs hold and the site's dictionaries do
+    not: the candidates for adding to them, the commonest first. The editors
+    decide at /suggestions/words."""
+
+    OPEN, ACCEPTED, REJECTED = 'open', 'accepted', 'rejected'
 
     id = db.Column(db.Integer, primary_key=True)
     lang = db.Column(db.String(5), nullable=False)
@@ -980,6 +982,7 @@ class WordSuggestion(db.Model):
     count = db.Column(db.Integer, nullable=False, default=1)
     first_seen = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     last_seen = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    status = db.Column(db.String(10), nullable=False, default=OPEN, server_default=OPEN, index=True)
 
     __table_args__ = (db.UniqueConstraint('lang', 'term', name='uq_word_suggestion'),)
 
@@ -1017,8 +1020,8 @@ class SiteSuggestion(db.Model):
 
 
 class WordSuggestionView(PanelView):
-    column_list = ['lang', 'term', 'translation', 'count', 'last_seen']
-    column_filters = ['lang']
+    column_list = ['lang', 'term', 'translation', 'count', 'status', 'last_seen']
+    column_filters = ['lang', 'status']
     column_searchable_list = ['term', 'translation']
     column_default_sort = ('count', True)
     can_create = False
