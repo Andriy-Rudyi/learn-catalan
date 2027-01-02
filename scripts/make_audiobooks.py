@@ -3,7 +3,7 @@
 Piper (https://github.com/OHF-Voice/piper1-gpl) is an open text-to-speech
 engine that runs on a CPU; its voices are on Hugging Face
 (rhasspy/piper-voices). The site does not need either: the MP3s are made
-once, here, and published as assets of the GitHub release ``audiobooks``;
+once, here, and published as assets of the GitHub releases ``audiobooks-<lang>``;
 ``flaskblog/audiobooks.json`` lists them (``--manifest``), and
 ``flaskblog/audiobook_timings/`` keeps when each sentence is read, for the
 text shown while listening.
@@ -13,8 +13,9 @@ text shown while listening.
     python scripts/make_audiobooks.py --out <folder> --manifest
 
 .github/workflows/audiobooks.yml does all of it on GitHub: it downloads the
-voices, makes the parts the release does not have yet and those whose text
-has changed since, uploads them and commits the new flaskblog/audiobooks.json to dev.
+voices, makes the parts the releases do not have yet and those whose text
+has changed since, uploads each (``--publish``, a command given the part's
+MP3) and commits the new flaskblog/audiobooks.json to dev.
 
 The texts are the site's own, as flaskblog/audiobook_text.py lays them
 out (the same text the listening page shows). They are read sentence by
@@ -27,6 +28,8 @@ import glob
 import io
 import json
 import os
+import shlex
+import subprocess
 import sys
 import time
 
@@ -201,6 +204,10 @@ def main():
     parser.add_argument('--voices')
     parser.add_argument('--out', required=True)
     parser.add_argument('--langs', default=','.join(VOICES))
+    parser.add_argument('--only', help='only this work (its slug)')
+    parser.add_argument('--skip', help='every work but this one')
+    parser.add_argument('--publish', help='a command given the MP3 of each part as soon as it is made')
+    parser.add_argument('--minutes', type=float, help='start no new part after so many; the next run goes on')
     parser.add_argument('--manifest', action='store_true',
                         help='only write flaskblog/audiobooks.json from the files in --out')
     parser.add_argument('--base', default=RELEASE,
@@ -214,13 +221,15 @@ def main():
     import librivox_audiobooks
     from flaskblog import audiobook_text
     os.makedirs(args.out, exist_ok=True)
+    begun = time.time()
     for lang in args.langs.split(','):
         name, _credit = VOICES[lang]
         voice = PiperVoice.load(os.path.join(args.voices, name + '.onnx'))
-        listing = {}
         for slug, number, title, pieces in parts(lang):
             if librivox_audiobooks.handled(lang, slug):
                 continue  # read by a person: scripts/librivox_audiobooks.py
+            if slug == args.skip or args.only not in (None, slug):
+                continue
             path = os.path.join(args.out, file_name(lang, slug, number))
             started = time.time()
             if os.path.exists(path + '.json'):
@@ -228,8 +237,10 @@ def main():
                     made = json.load(handle)
                 if made.get('version') == VERSION and audiobook_text.recorded_as_now(
                         made, file_name(lang, slug, number), pieces):
-                    listing[file_name(lang, slug, number)] = made
                     continue
+            if args.minutes and time.time() - begun > args.minutes * 60:
+                print('Out of time: the next run goes on from', file_name(lang, slug, number), flush=True)
+                return
             seconds, size, timings = synthesize(voice, pieces, path)
             info = {'lang': lang, 'slug': slug, 'number': number, 'title': title,
                     'seconds': seconds, 'bytes': size, 'version': VERSION,
@@ -240,6 +251,8 @@ def main():
                 json.dump({'version': VERSION, 'sentences': timings}, handle, separators=(',', ':'))
             print('{} {}s audio in {:.0f}s'.format(file_name(lang, slug, number), seconds,
                                                    time.time() - started), flush=True)
+            if args.publish:
+                subprocess.run(shlex.split(args.publish) + [path], check=True)
 
 
 if __name__ == '__main__':

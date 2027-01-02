@@ -2,16 +2,17 @@
 #
 # For every language, scripts/make_audiobooks.py reads each chapter or scene
 # of the site's works with an open Piper voice (downloaded from Hugging Face)
-# and the MP3s go to the GitHub release "audiobooks", which serves them to
-# the site's player (flaskblog/audiobooks.py). Parts already in the release
-# are made again only when their text has changed. The last job writes flaskblog/audiobooks.json (the list
-# of parts, with their length) and flaskblog/audiobook_timings/ (when each
+# and each goes at once to the GitHub release of its language
+# ("audiobooks-uk"). Parts already in a release are made again only when
+# their text has changed. The MP3s are then copied to Cloudflare R2, from
+# where the site's player takes them (flaskblog/audiobooks.py). The last job
+# writes flaskblog/audiobooks.json (the list of parts, with their length) and flaskblog/audiobook_timings/ (when each
 # sentence is read, for the text shown while listening) and commits them to
 # dev, which redeploys the site with the new audio.
 #
 # Runs when the texts or the script change on dev, and on demand
 # (Actions → Audiobooks → Run workflow). To make a part again with the same
-# text, delete its .mp3 and .mp3.json from the release first.
+# text, delete its .mp3.json from every release that has it first.
 name: Audiobooks
 
 on:
@@ -49,25 +50,27 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RELEASE: audiobooks
-  # GitHub takes 1,000 files in a release: the Azure voices, three files a
-  # part, go to one of their own (those made before it are in the first one;
-  # where both have a part, the second one's is the newer).
-  AZURE_RELEASE: audiobooks-azure
   GH_TOKEN: ${{ github.token }}
 
 jobs:
+  # GitHub takes 1,000 files in a release, and a part has three: every
+  # language has a release of its own (audiobooks-uk), and one for each Azure
+  # voice (audiobooks-azure-uk). The first two, "audiobooks" (full) and
+  # "audiobooks-azure", keep what they have; scripts/audiobook_files.sh
+  # downloads from all of them.
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Make sure the release exists
+      - name: Make sure the releases exist
         run: |
-          gh release view "$RELEASE" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$RELEASE" -R "$GITHUB_REPOSITORY" --title "Audiobooks" --latest=false \
-              --notes "Audio of the site's reading works, one MP3 per chapter or scene, read by the Piper speech synthesiser (scripts/make_audiobooks.py, listed in flaskblog/audiobooks.json). Voices: upc_ona (CC BY-SA 3.0 ES), tetiana (Apache 2.0), kristin (public domain), davefx (CC0), siwis (CC BY 4.0), thorsten (CC0). Texts: public domain (Jack London, Shakespeare) or translations made for the site."
-          gh release view "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --title "Audiobooks, Azure voices" --latest=false \
-              --notes "The site's reading works read by Microsoft Azure neural voices (scripts/azure_audiobooks.py)."
+          notes="Audio of the site's reading works, one MP3 per chapter or scene (scripts/make_audiobooks.py, listed in flaskblog/audiobooks.json, with the voices and their licences). Texts: public domain or translations made for the site."
+          for lang in ca uk en es fr de; do
+            for release in "audiobooks-$lang" "audiobooks-azure-$lang" "audiobooks-azure2-$lang"; do
+              gh release view "$release" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+                gh release create "$release" -R "$GITHUB_REPOSITORY" --title "Audiobooks: ${release#audiobooks-}" \
+                  --latest=false --notes "$notes"
+            done
+          done
 
   speak:
     needs: release
@@ -79,7 +82,9 @@ jobs:
         include:
           - {lang: ca, voice: ca/ca_ES/upc_ona/medium/ca_ES-upc_ona-medium}
           - {lang: en, voice: en/en_US/kristin/medium/en_US-kristin-medium}
-          - {lang: uk, voice: uk/uk_UA/tetiana/high/uk_UA-tetiana-high}
+          # This voice is slow, and a job may take under six hours: the long novel apart.
+          - {lang: uk, voice: uk/uk_UA/tetiana/high/uk_UA-tetiana-high, works: '--only martin-eden'}
+          - {lang: uk, voice: uk/uk_UA/tetiana/high/uk_UA-tetiana-high, works: '--skip martin-eden'}
           - {lang: es, voice: es/es_ES/davefx/medium/es_ES-davefx-medium}
           - {lang: fr, voice: fr/fr_FR/siwis/medium/fr_FR-siwis-medium}
           - {lang: de, voice: de/de_DE/thorsten/medium/de_DE-thorsten-medium}
@@ -100,21 +105,17 @@ jobs:
           curl -sSfL -o "voices/$name.onnx.json" "$base.onnx.json"
       - name: Parts already published
         run: |
-          mkdir -p out
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "${{ matrix.lang }}-*.mp3.json" --dir out || true
+          bash scripts/audiobook_files.sh out "${{ matrix.lang }}-*.mp3.json"
           ls out | wc -l
-      - name: Read aloud
+      # Each part is published as soon as it is read, and the reading stops in
+      # time: what is made is kept, and the next run goes on from there.
+      - name: Read aloud and publish
         env:
           OMP_NUM_THREADS: '4'
-        run: python scripts/make_audiobooks.py --voices voices --out out --langs ${{ matrix.lang }}
-      - name: Publish the new parts
-        run: |
-          shopt -s nullglob
-          files=(out/*.mp3)
-          if [ ${#files[@]} -eq 0 ]; then echo "Nothing new."; exit 0; fi
-          for mp3 in "${files[@]}"; do
-            gh release upload "$RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
-          done
+        run: >-
+          python scripts/make_audiobooks.py --voices voices --out out --langs ${{ matrix.lang }}
+          ${{ matrix.works }} --minutes 320
+          --publish "bash scripts/audiobook_publish.sh audiobooks-${{ matrix.lang }}"
 
   # Works read by people: LibriVox recordings (public domain), matched word
   # by word to the site's text by scripts/librivox_audiobooks.py
@@ -149,8 +150,7 @@ jobs:
           pip install -r requirements.txt faster-whisper
       - name: Parts already published
         run: |
-          mkdir -p out
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "en-*.mp3.json" --dir out || true
+          bash scripts/audiobook_files.sh out "en-*.mp3.json"
       - name: Listen and match
         env:
           OMP_NUM_THREADS: '4'
@@ -161,7 +161,7 @@ jobs:
           for mp3 in out/*.mp3; do
             # Only the parts made here (their .mp3.json says "librivox").
             grep -q '"source": "librivox"' "$mp3.json" || continue
-            gh release upload "$RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
+            bash scripts/audiobook_publish.sh audiobooks-en "$mp3"
           done
 
   # The works read again by Azure neural voices (scripts/azure_audiobooks.py,
@@ -206,9 +206,7 @@ jobs:
       - if: steps.ready.outputs.go == 'yes'
         name: Parts already published
         run: |
-          mkdir -p out
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*-azure-*.mp3.json" --dir out || true
-          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3.json" --dir out --clobber || true
+          bash scripts/audiobook_files.sh out "*-azure-*.mp3.json" "*-azure2-*.mp3.json"
       - if: steps.ready.outputs.go == 'yes'
         name: Read aloud with Azure and publish
         env:
@@ -226,7 +224,8 @@ jobs:
             left=$(( left - 60000 ))
             made=(out/*-$VOICE-*.mp3)
             for mp3 in "${made[@]}"; do
-              gh release upload "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --clobber "$mp3" "$mp3.json" "${mp3%.mp3}.timing.json"
+              name=${mp3#out/}
+              bash scripts/audiobook_publish.sh "audiobooks-$VOICE-${name%%-*}" "$mp3"
               rm "$mp3"
             done
             if [ "$code" = 0 ]; then echo "Every part is read."; exit 0; fi
@@ -235,49 +234,11 @@ jobs:
           done
           echo "Quota or budget reached; the next monthly run goes on."
 
-  # The MP3s again on GitHub Pages, which serves them as audio/mpeg (the
-  # release serves downloads, which iPhones and older Android refuse to
-  # play). Needs Settings → Pages → Source: GitHub Actions; until then this
-  # job fails and the site keeps playing from the release.
-  pages:
-    needs: [speak, librivox, azure]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    outputs:
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - name: The published MP3s
-        run: |
-          mkdir -p site/audio
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3" --dir site/audio
-          # Only the works' own voices: with the Azure ones it would pass
-          # GitHub Pages' 1 GB (R2, where the site plays from, has them all).
-          rm -f site/audio/*-azure-*.mp3
-          touch site/.nojekyll
-          echo '<!doctype html><meta charset="utf-8"><title>Audiobooks</title><p>Audio of the reading works of the site (one MP3 per chapter or scene).</p>' > site/index.html
-          du -sh site
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      # A large artifact (600 MB) is not always listed right after its
-      # upload, and deploy-pages then finds none: give it a moment.
-      - name: Wait for the artifact to be listed
-        run: sleep 45
-      - id: deploy
-        uses: actions/deploy-pages@v5
-
-  # The MP3s also in Cloudflare R2 (10 GB free, downloads not charged),
+  # The MP3s in Cloudflare R2 (10 GB free, downloads not charged),
   # once its secrets are set: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID,
   # R2_SECRET_ACCESS_KEY, R2_BUCKET and R2_PUBLIC_URL (the bucket's public
   # address). The site then plays from there; without them this job does
-  # nothing and GitHub Pages stays in use.
+  # nothing and GitHub Pages is used.
   r2:
     needs: [speak, librivox, azure]
     if: always()
@@ -294,6 +255,7 @@ jobs:
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
       R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
     steps:
+      - uses: actions/checkout@v7
       - id: sync
         name: Copy the MP3s to R2
         run: |
@@ -301,14 +263,50 @@ jobs:
             echo "R2 is not set up: nothing to do."; exit 0
           fi
           pip install -q awscli
-          mkdir -p audio
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3" --dir audio
-          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3" --dir audio --clobber || true
+          bash scripts/audiobook_files.sh audio "*.mp3"
           # Only what changed (size or new); the content type lets every browser play it.
           aws s3 sync audio "s3://$R2_BUCKET/audio" --size-only --content-type audio/mpeg \
             --cache-control "public, max-age=86400" \
             --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
           echo "synced=yes" >> "$GITHUB_OUTPUT"
+
+  # The MP3s again on GitHub Pages, which serves them as audio/mpeg (the
+  # release serves downloads, which iPhones and older Android refuse to
+  # play), only without R2: Pages has 1 GB, and the books have outgrown it.
+  # What was published there before stays. Needs Settings → Pages → Source:
+  # GitHub Actions.
+  pages:
+    needs: [speak, librivox, azure, r2]
+    if: always() && needs.r2.result == 'success' && needs.r2.outputs.synced != 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The published MP3s
+        run: |
+          bash scripts/audiobook_files.sh site/audio "*.mp3"
+          # Only the works' own voices, for the 1 GB.
+          rm -f site/audio/*-azure-*.mp3 site/audio/*-azure2-*.mp3
+          touch site/.nojekyll
+          echo '<!doctype html><meta charset="utf-8"><title>Audiobooks</title><p>Audio of the reading works of the site (one MP3 per chapter or scene).</p>' > site/index.html
+          du -sh site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      # A large artifact (600 MB) is not always listed right after its
+      # upload, and deploy-pages then finds none: give it a moment.
+      - name: Wait for the artifact to be listed
+        run: sleep 45
+      - id: deploy
+        uses: actions/deploy-pages@v5
 
   manifest:
     needs: [speak, librivox, azure, pages, r2]
@@ -325,18 +323,17 @@ jobs:
         env:
           R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
         run: |
-          mkdir -p out
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.mp3.json" --dir out
-          gh release download "$RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.timing.json" --dir out || true
-          gh release download "$AZURE_RELEASE" -R "$GITHUB_REPOSITORY" --pattern "*.json" --dir out --clobber || true
-          # From R2 when it is set up, else GitHub Pages, else the release.
-          base=https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE}/
-          if [ "${{ needs.pages.result }}" = success ] && [ -n "${{ needs.pages.outputs.url }}" ]; then
-            base="${{ needs.pages.outputs.url }}audio/"
-          fi
-          if [ "${{ needs.r2.outputs.synced }}" = yes ] && [ -n "$R2_PUBLIC_URL" ]; then
+          # From R2 when it is set up, else GitHub Pages. When neither has the
+          # new files, the list stays as it is: it would lead to nothing.
+          base=
+          if [ "${{ needs.r2.outputs.synced }}" = yes ]; then
             base="${R2_PUBLIC_URL%/}/audio/"
+          elif [ "${{ needs.pages.result }}" = success ]; then
+            base="${{ needs.pages.outputs.url }}audio/"
+          else
+            echo "The files were not copied to where the site plays from: the list stays."; exit 1
           fi
+          bash scripts/audiobook_files.sh out "*.mp3.json" "*.timing.json"
           echo "Playing from $base"
           python scripts/make_audiobooks.py --out out --manifest --base "$base"
       - name: Commit flaskblog/audiobooks.json and the timings

@@ -343,6 +343,121 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual([{'file': 'uk-martin-eden-azure-01.mp3', 'seconds': 12, 'bytes': 6, 'number': 1}], azure['parts'])
 
 
+FAKE_GH = r"""#!/usr/bin/env bash
+# The gh commands of the two scripts, with a folder for each release.
+cd "$RELEASES"
+what=$2 release=$3
+shift 3
+case $what in
+  list) printf 'audiobooks\naudiobooks-uk\naudiobooks-empty\n' ;;
+  view) ls "$release" ;;
+  upload)
+    if [ -e refuse ]; then rm refuse; exit 1; fi
+    for file in "$@"; do if [ -f "$file" ]; then cp "$file" "$release"; echo "${file##*/}" >> log; fi; done ;;
+  download)
+    if [ -e broken ]; then exit 1; fi
+    while [ $# -gt 0 ]; do
+      case $1 in --pattern) pattern=$2 ;; --dir) dir=$2 ;; esac
+      shift
+    done
+    cp "$release"/$pattern "$dir" ;;
+esac
+"""
+
+
+class ReleaseScriptTests(unittest.TestCase):
+    """scripts/audiobook_publish.sh and audiobook_files.sh, with a gh of our own."""
+
+    def setUp(self):
+        import tempfile
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.home = folder.name
+        for name in ('bin', 'audiobooks', 'audiobooks-uk', 'audiobooks-empty', 'made'):
+            os.mkdir(os.path.join(self.home, name))
+        self.put('bin/gh', FAKE_GH)
+        os.chmod(os.path.join(self.home, 'bin', 'gh'), 0o755)
+
+    def put(self, name, text=''):
+        with open(os.path.join(self.home, name), 'w') as handle:
+            handle.write(text)
+
+    def read(self, name):
+        with open(os.path.join(self.home, name)) as handle:
+            return handle.read()
+
+    def run_script(self, name, *args):
+        import subprocess
+        script = os.path.join(os.path.dirname(__file__), '..', '..', 'scripts', name)
+        return subprocess.run(['bash', script] + list(args), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(
+            os.environ, PATH=os.path.join(self.home, 'bin') + os.pathsep + os.environ['PATH'],
+            RELEASES=self.home, GITHUB_REPOSITORY='a/b', RETRY_SECONDS='0')).returncode
+
+    def test_the_description_is_published_last(self):
+        for end in ('.mp3', '.mp3.json', '.timing.json'):
+            self.put('made/uk-othello-01' + end)
+        self.put('refuse')  # the first try fails
+        self.assertEqual(0, self.run_script('audiobook_publish.sh', 'audiobooks-uk',
+                                            os.path.join(self.home, 'made', 'uk-othello-01.mp3')))
+        self.assertEqual(['uk-othello-01.mp3', 'uk-othello-01.timing.json', 'uk-othello-01.mp3.json'],
+                         self.read('log').split())
+
+    def test_from_every_release_the_newer_wins(self):
+        self.put('audiobooks/uk-othello-01.mp3.json', 'old')
+        self.put('audiobooks/en-othello-01.mp3.json', 'english')
+        self.put('audiobooks-uk/uk-othello-01.mp3.json', 'new')
+        out = os.path.join(self.home, 'out')
+        self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3.json', '*.timing.json'))
+        self.assertEqual(['en-othello-01.mp3.json', 'uk-othello-01.mp3.json'], sorted(os.listdir(out)))
+        self.assertEqual('new', self.read('out/uk-othello-01.mp3.json'))
+
+    def test_a_failed_download_is_an_error(self):
+        self.put('audiobooks/uk-othello-01.mp3.json')
+        out = os.path.join(self.home, 'out')
+        self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3.json'))
+        self.put('broken')
+        self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3'))  # nothing of the kind
+        self.assertEqual(1, self.run_script('audiobook_files.sh', out, '*.mp3.json'))
+
+
+class MakeAudiobooksTests(unittest.TestCase):
+    """scripts/make_audiobooks.py: each part is published as soon as it is read."""
+
+    def run_main(self, *args):
+        import importlib
+        import sys
+        import tempfile
+        import types
+        scripts = os.path.join(os.path.dirname(__file__), '..', '..', 'scripts')
+        sys.path.insert(0, scripts)
+        self.addCleanup(sys.path.remove, scripts)
+        module = importlib.import_module('make_audiobooks')
+        done = []
+        parts = [('martin-eden', 1, 'M', ['a']), ('othello', 1, 'O', ['b']), ('othello', 2, 'O', ['c'])]
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.dict(sys.modules, piper=types.SimpleNamespace(PiperVoice=mock.Mock())), \
+                mock.patch.object(module, 'parts', return_value=parts), \
+                mock.patch.object(module, 'synthesize', side_effect=lambda voice, pieces, path: (
+                    done.append('read ' + os.path.basename(path)), (1, 1, []))[1]), \
+                mock.patch.object(module.subprocess, 'run', side_effect=lambda command, check: done.append(
+                    ' '.join(command[:-1] + [os.path.basename(command[-1])]))), \
+                mock.patch('builtins.print'), \
+                mock.patch.object(sys, 'argv', ['x', '--voices', 'v', '--out', out, '--langs', 'uk'] + list(args)):
+            module.main()
+        return done
+
+    def test_published_one_by_one(self):
+        self.assertEqual(['read uk-othello-01.mp3', 'send uk uk-othello-01.mp3',
+                          'read uk-othello-02.mp3', 'send uk uk-othello-02.mp3'],
+                         self.run_main('--skip', 'martin-eden', '--publish', 'send uk'))
+
+    def test_one_work(self):
+        self.assertEqual(['read uk-martin-eden-01.mp3'], self.run_main('--only', 'martin-eden'))
+
+    def test_out_of_time(self):
+        self.assertEqual([], self.run_main('--minutes', '0.0000000001'))
+
+
 class AzureScriptTests(unittest.TestCase):
 
     def test_chunks_and_ssml(self):
