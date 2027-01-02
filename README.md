@@ -1880,12 +1880,19 @@ the plays. Voices: Catalan `upc_ona` (CC BY-SA 3.0 ES), Ukrainian `tetiana`
 French `siwis` (CC BY 4.0), German `thorsten` (CC0).
 
 `.github/workflows/audiobooks.yml` runs it on GitHub (one job per
-language) when the texts or the script change on `dev`, or on demand: the
-MP3s become assets of the release `audiobooks` (GitHub serves them, with
-seeking; the site stores nothing), and the last job commits
+language; the slow Ukrainian voice has two) when the texts or the script change
+on `dev`, or on demand. Each part is published as soon as it is read
+(`scripts/audiobook_publish.sh`) and the reading stops before GitHub's limit of
+six hours, so what is made is kept and the next run goes on. GitHub takes 1,000
+files in a release and a part has three: every language has its own,
+`audiobooks-<lang>`, and one for each Azure voice, `audiobooks-azure-<lang>`;
+the first two, `audiobooks` (full) and `audiobooks-azure`, keep what they have.
+`scripts/audiobook_files.sh` downloads from all of them, the newer recording
+winning. The job `r2` copies the MP3s to Cloudflare R2, where the site plays
+them from (10 GB free), and the last job commits
 `flaskblog/audiobooks.json`, the list of parts with their length
 (`flaskblog/audiobooks.py`). Without that file the pages and links are not
-shown. Parts already in the release are made again only when their text
+shown. Parts already in a release are made again only when their text
 has changed: each recording keeps a fingerprint of the text it read
 (`"text"` in its `.mp3.json`); an older one without it is judged by the
 places of its sentences in `audiobook_timings/`. LibriVox recordings are
@@ -1949,8 +1956,8 @@ workflow's job `azure` runs with the secrets `AZURE_SPEECH_KEY` and
 `AZURE_SPEECH_REGION` (none: it does nothing), shortest works first; the
 free tier's 500,000 characters a month cover only part of the ~2 million,
 so it stops when they are used up (nothing is charged on F0) and the
-monthly run (2nd of each month) goes on. GitHub Pages keeps only the
-works' own voices (its 1 GB); R2 has them all. A second Azure
+monthly run (2nd of each month) goes on. GitHub Pages, with its
+1 GB, is used only without R2. A second Azure
 voice, a man's (`second` in `azure_voices.json`, files `-azure2-`), is read by a
 manual run with *voice* `azure2`.
 

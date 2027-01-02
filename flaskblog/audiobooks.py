@@ -1,11 +1,11 @@
 """Audiobooks: the reading works read aloud, to listen to like a podcast.
 
 The MP3s (one per chapter or scene, made with Piper by
-scripts/make_audiobooks.py) are assets of the GitHub release
-``audiobooks``; GitHub serves them, with seeking, so the site stores and
+scripts/make_audiobooks.py) are kept in GitHub releases and copied to
+Cloudflare R2, which serves them, with seeking, so the site stores and
 streams nothing. ``flaskblog/audiobooks.json`` lists them::
 
-    {"base": "https://github.com/<owner>/<repo>/releases/download/audiobooks/",
+    {"base": "https://<bucket>.r2.dev/audio/",
      "voices": {"ca": "Piper voice ...", ...},
      "works": {"ca": {"martin-eden": [{"file": "ca-martin-eden-01.mp3",
                                        "seconds": 1690, "bytes": 8450000}, ...]}}}
