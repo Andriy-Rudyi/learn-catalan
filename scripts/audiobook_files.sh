@@ -4,29 +4,27 @@
 # GitHub takes 1,000 files in a release, so there are several: "audiobooks",
 # the first one, full; "audiobooks-azure", the first one of the Azure voices;
 # then one for each language and Azure voice (audiobooks-uk,
-# audiobooks-azure-uk). They are read from the oldest to the newest: where two
-# have a part, the newer recording wins. A download that fails is an error,
-# or the books in it would be taken for not recorded.
+# audiobooks-azure-uk). Where two have a file, the newer release's wins. A
+# download that fails is an error, or the books in it would be taken for not
+# recorded.
+#
+# The files come from their public addresses: through the API each would be a
+# request, of the 1,000 an hour a repository's workflows have.
 set -euo pipefail
 folder=$1
 shift
 mkdir -p "$folder"
-releases=$(gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName,publishedAt \
-  --jq '[.[] | select(.tagName | test("^audiobooks(-|$)"))] | sort_by(.publishedAt) | .[].tagName')
-for release in $releases; do
-  names=$(gh release view "$release" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+all=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
+  '.[] | select(.tag_name | test("^audiobooks(-|$)")) | .published_at as $at | .assets[] |
+   select(.state == "uploaded") | "\($at) \(.name) \(.browser_download_url)"' | sort)
+declare -A address=()
+while read -r _at name url; do
   for pattern in "$@"; do
-    found=no
-    while IFS= read -r name; do
-      # shellcheck disable=SC2053
-      if [[ $name == $pattern ]]; then found=yes; break; fi
-    done <<< "$names"
-    if [ "$found" = no ]; then continue; fi
-    for try in 1 2 3; do
-      if gh release download "$release" -R "$GITHUB_REPOSITORY" --pattern "$pattern" --dir "$folder" --clobber; then continue 2; fi
-      sleep $(( try * ${RETRY_SECONDS:-15} ))
-    done
-    echo "$pattern of $release could not be downloaded" >&2
-    exit 1
+    # shellcheck disable=SC2053
+    if [[ $name == $pattern ]]; then address[$name]=$url; fi
   done
-done
+done <<< "$all"
+echo "${#address[@]} files"
+for name in "${!address[@]}"; do
+  printf '%s\0%s\0' "$folder/$name" "${address[$name]}"
+done | xargs -0 -r -n 2 -P 12 curl -sSfL --retry "${RETRIES:-6}" --retry-all-errors --connect-timeout 20 -o

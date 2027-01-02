@@ -333,6 +333,9 @@ class ManifestTests(unittest.TestCase):
                     json.dump(info, handle)
             target = os.path.join(out, 'manifest.json')
             with mock.patch.object(module, 'MANIFEST', target), mock.patch.object(module, 'TIMINGS', os.path.join(out, 't')):
+                module.write_manifest(out, 'https://x/', {'uk-martin-eden-01.mp3'})
+                with open(target) as handle:
+                    self.assertEqual({}, json.load(handle)['editions'])
                 module.write_manifest(out, 'https://x/')
             with open(target) as handle:
                 data = json.load(handle)
@@ -344,23 +347,21 @@ class ManifestTests(unittest.TestCase):
 
 
 FAKE_GH = r"""#!/usr/bin/env bash
-# The gh commands of the two scripts, with a folder for each release.
+# The gh api calls of the two scripts, with a folder for each release.
 cd "$RELEASES"
-what=$2 release=$3
-shift 3
-case $what in
-  list) printf 'audiobooks\naudiobooks-uk\naudiobooks-empty\n' ;;
-  view) ls "$release" ;;
-  upload)
-    if [ -e refuse ]; then rm refuse; exit 1; fi
-    for file in "$@"; do if [ -f "$file" ]; then cp "$file" "$release"; echo "${file##*/}" >> log; fi; done ;;
-  download)
-    if [ -e broken ]; then exit 1; fi
-    while [ $# -gt 0 ]; do
-      case $1 in --pattern) pattern=$2 ;; --dir) dir=$2 ;; esac
-      shift
-    done
-    cp "$release"/$pattern "$dir" ;;
+case "$*" in
+  *rate_limit*) if [ -e busy ]; then rm busy; echo "3 0"; echo waited >> log; else echo "900 0"; fi ;;
+  *--paginate*)
+    for file in audiobooks/* audiobooks-uk/*; do
+      if [ -f "$file" ]; then echo "${file%%/*} ${file##*/} file://$PWD/$file"; fi
+    done ;;
+  *"releases/tags/"*) echo "release 7"; for file in audiobooks-uk/*; do echo "${file##*/} ${file##*/}"; done ;;
+  *DELETE*) rm "audiobooks-uk/${4##*/}"; echo "delete ${4##*/}" >> log ;;
+  *uploads.github.com*)
+    if [ -e refuse ]; then rm refuse; echo refused >> log; exit 1; fi
+    cp "$8" audiobooks-uk; echo "${4##*name=}" >> log ;;
+  "release upload"*) if [ -e other ]; then cp "$6" audiobooks-uk; echo "other ${6##*/}" >> log; else exit 1; fi ;;
+  *) exit 1 ;;
 esac
 """
 
@@ -391,20 +392,40 @@ class ReleaseScriptTests(unittest.TestCase):
         script = os.path.join(os.path.dirname(__file__), '..', '..', 'scripts', name)
         return subprocess.run(['bash', script] + list(args), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(
             os.environ, PATH=os.path.join(self.home, 'bin') + os.pathsep + os.environ['PATH'],
-            RELEASES=self.home, GITHUB_REPOSITORY='a/b', RETRY_SECONDS='0')).returncode
+            RELEASES=self.home, GITHUB_REPOSITORY='a/b', RETRY_SECONDS='0', RETRIES='0')).returncode
 
-    def test_the_description_is_published_last(self):
+    def publish(self):
         for end in ('.mp3', '.mp3.json', '.timing.json'):
-            self.put('made/uk-othello-01' + end)
-        self.put('refuse')  # the first try fails
+            self.put('made/uk-othello-01' + end, 'new')
         self.assertEqual(0, self.run_script('audiobook_publish.sh', 'audiobooks-uk',
                                             os.path.join(self.home, 'made', 'uk-othello-01.mp3')))
-        self.assertEqual(['uk-othello-01.mp3', 'uk-othello-01.timing.json', 'uk-othello-01.mp3.json'],
-                         self.read('log').split())
+        return self.read('log').split('\n')[:-1]
+
+    def test_the_description_is_published_last(self):
+        self.assertEqual(['uk-othello-01.mp3', 'uk-othello-01.timing.json', 'uk-othello-01.mp3.json'], self.publish())
+
+    def test_it_waits_and_tries_again(self):
+        self.put('busy')
+        self.put('refuse')
+        self.assertEqual(['waited', 'refused', 'uk-othello-01.mp3', 'uk-othello-01.timing.json',
+                          'uk-othello-01.mp3.json'], self.publish())
+
+    def test_the_other_way_to_upload(self):
+        self.put('refuse')
+        self.put('other')
+        self.assertEqual(['refused', 'other uk-othello-01.mp3', 'uk-othello-01.timing.json',
+                          'uk-othello-01.mp3.json'], self.publish())
+
+    def test_a_part_read_again_takes_the_place_of_the_old_one(self):
+        self.put('audiobooks-uk/uk-othello-01.mp3.json', 'old')
+        self.put('audiobooks-uk/uk-othello-01.mp3', 'old')
+        self.assertEqual(['delete uk-othello-01.mp3.json', 'delete uk-othello-01.mp3'], self.publish()[:2])
+        self.assertEqual('new', self.read('audiobooks-uk/uk-othello-01.mp3'))
 
     def test_from_every_release_the_newer_wins(self):
         self.put('audiobooks/uk-othello-01.mp3.json', 'old')
         self.put('audiobooks/en-othello-01.mp3.json', 'english')
+        self.put('audiobooks/en-othello-01.mp3', 'sound')
         self.put('audiobooks-uk/uk-othello-01.mp3.json', 'new')
         out = os.path.join(self.home, 'out')
         self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3.json', '*.timing.json'))
@@ -412,12 +433,54 @@ class ReleaseScriptTests(unittest.TestCase):
         self.assertEqual('new', self.read('out/uk-othello-01.mp3.json'))
 
     def test_a_failed_download_is_an_error(self):
-        self.put('audiobooks/uk-othello-01.mp3.json')
         out = os.path.join(self.home, 'out')
-        self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3.json'))
-        self.put('broken')
-        self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3'))  # nothing of the kind
-        self.assertEqual(1, self.run_script('audiobook_files.sh', out, '*.mp3.json'))
+        self.assertEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3'))  # nothing yet
+        self.put('bin/gh', '#!/usr/bin/env bash\necho "1 uk-othello-01.mp3 file:///nowhere/uk-othello-01.mp3"\n')
+        self.assertNotEqual(0, self.run_script('audiobook_files.sh', out, '*.mp3'))
+
+
+class R2Tests(unittest.TestCase):
+    """scripts/audiobook_r2.py: never over the free 10 GB."""
+
+    def setUp(self):
+        import sys
+        scripts = os.path.join(os.path.dirname(__file__), '..', '..', 'scripts')
+        sys.path.insert(0, scripts)
+        self.addCleanup(sys.path.remove, scripts)
+        import audiobook_r2
+        self.module = audiobook_r2
+
+    def test_order_and_limit(self):
+        files = {'uk-othello-azure-01.mp3': 1, 'uk-martin-eden-01.mp3': 5, 'uk-martin-eden-02.mp3': 5,
+                 'uk-othello-01.mp3': 4, 'en-othello-01.mp3': 3, 'ca-othello-01.mp3': 2}
+        there = {'en-othello-01.mp3': 2, 'ca-othello-01.mp3': 2}
+        copied = ['en-othello-01.mp3', 'uk-othello-01.mp3', 'uk-martin-eden-01.mp3', 'uk-martin-eden-02.mp3',
+                  'uk-othello-azure-01.mp3']
+        self.assertEqual((copied, []), self.module.plan(files, there, 100, 116))
+        self.assertEqual((copied[:3], copied[3:]), self.module.plan(files, there, 100, 111))
+        self.assertEqual(([], copied), self.module.plan(files, there, 120, 111))
+
+    def test_copy(self):
+        sent = {}
+
+        class Bucket:
+            def get_paginator(self, _name):
+                return self
+
+            def paginate(self, Bucket):
+                return [{'Contents': [{'Key': 'clips/ca/1.mp3', 'Size': 7}, {'Key': 'audio/ca-othello-01.mp3', 'Size': 2}]},
+                        {}]
+
+            def put_object(self, Key, Body, ContentType, **_rest):
+                sent[Key] = (Body.read(), ContentType)
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch('builtins.print') as say:
+            for name, sound in (('ca-othello-01.mp3', b'ab'), ('uk-othello-01.mp3', b'abc'), ('uk-othello-02.mp3', b'abc')):
+                with open(os.path.join(folder, name), 'wb') as handle:
+                    handle.write(sound)
+            self.assertEqual(['ca-othello-01.mp3', 'uk-othello-01.mp3'], self.module.copy(Bucket(), 'b', folder, 13))
+        self.assertEqual({'audio/uk-othello-01.mp3': (b'abc', 'audio/mpeg')}, sent)
+        self.assertIn('::warning::No room in R2 for 1 parts', say.call_args[0][0])
 
 
 class MakeAudiobooksTests(unittest.TestCase):
