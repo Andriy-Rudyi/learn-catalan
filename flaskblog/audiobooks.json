@@ -16,6 +16,68 @@
  },
  "works": {
   "ca": {
+   "alice-in-wonderland": [
+    {
+     "file": "ca-alice-in-wonderland-01.mp3",
+     "seconds": 688,
+     "bytes": 3441502
+    },
+    {
+     "file": "ca-alice-in-wonderland-02.mp3",
+     "seconds": 683,
+     "bytes": 3415249
+    },
+    {
+     "file": "ca-alice-in-wonderland-03.mp3",
+     "seconds": 603,
+     "bytes": 3017535
+    },
+    {
+     "file": "ca-alice-in-wonderland-04.mp3",
+     "seconds": 864,
+     "bytes": 4321698
+    },
+    {
+     "file": "ca-alice-in-wonderland-05.mp3",
+     "seconds": 738,
+     "bytes": 3688098
+    },
+    {
+     "file": "ca-alice-in-wonderland-06.mp3",
+     "seconds": 885,
+     "bytes": 4424490
+    },
+    {
+     "file": "ca-alice-in-wonderland-07.mp3",
+     "seconds": 833,
+     "bytes": 4166400
+    },
+    {
+     "file": "ca-alice-in-wonderland-08.mp3",
+     "seconds": 856,
+     "bytes": 4278465
+    },
+    {
+     "file": "ca-alice-in-wonderland-09.mp3",
+     "seconds": 842,
+     "bytes": 4211722
+    },
+    {
+     "file": "ca-alice-in-wonderland-10.mp3",
+     "seconds": 725,
+     "bytes": 3627494
+    },
+    {
+     "file": "ca-alice-in-wonderland-11.mp3",
+     "seconds": 671,
+     "bytes": 3354384
+    },
+    {
+     "file": "ca-alice-in-wonderland-12.mp3",
+     "seconds": 767,
+     "bytes": 3834514
+    }
+   ],
    "martin-eden": [
     {
      "file": "ca-martin-eden-01.mp3",
@@ -356,9 +418,144 @@
      "seconds": 95,
      "bytes": 474775
     }
+   ],
+   "rikki-tikki-tavi": [
+    {
+     "file": "ca-rikki-tikki-tavi-01.mp3",
+     "seconds": 2139,
+     "bytes": 10693224
+    }
+   ],
+   "the-gift-of-the-magi": [
+    {
+     "file": "ca-the-gift-of-the-magi-01.mp3",
+     "seconds": 765,
+     "bytes": 3823673
+    }
+   ],
+   "the-last-leaf": [
+    {
+     "file": "ca-the-last-leaf-01.mp3",
+     "seconds": 862,
+     "bytes": 4310596
+    }
+   ],
+   "winnie-the-pooh": [
+    {
+     "file": "ca-winnie-the-pooh-01.mp3",
+     "seconds": 784,
+     "bytes": 3919543
+    },
+    {
+     "file": "ca-winnie-the-pooh-02.mp3",
+     "seconds": 559,
+     "bytes": 2794579
+    },
+    {
+     "file": "ca-winnie-the-pooh-03.mp3",
+     "seconds": 443,
+     "bytes": 2216359
+    },
+    {
+     "file": "ca-winnie-the-pooh-04.mp3",
+     "seconds": 538,
+     "bytes": 2692310
+    },
+    {
+     "file": "ca-winnie-the-pooh-05.mp3",
+     "seconds": 923,
+     "bytes": 4617665
+    },
+    {
+     "file": "ca-winnie-the-pooh-06.mp3",
+     "seconds": 1024,
+     "bytes": 5120522
+    },
+    {
+     "file": "ca-winnie-the-pooh-07.mp3",
+     "seconds": 1120,
+     "bytes": 5599477
+    },
+    {
+     "file": "ca-winnie-the-pooh-08.mp3",
+     "seconds": 1136,
+     "bytes": 5680979
+    },
+    {
+     "file": "ca-winnie-the-pooh-09.mp3",
+     "seconds": 948,
+     "bytes": 4737959
+    },
+    {
+     "file": "ca-winnie-the-pooh-10.mp3",
+     "seconds": 720,
+     "bytes": 3597975
+    }
    ]
   },
   "de": {
+   "alice-in-wonderland": [
+    {
+     "file": "de-alice-in-wonderland-01.mp3",
+     "seconds": 571,
+     "bytes": 2855184
+    },
+    {
+     "file": "de-alice-in-wonderland-02.mp3",
+     "seconds": 583,
+     "bytes": 2913567
+    },
+    {
+     "file": "de-alice-in-wonderland-03.mp3",
+     "seconds": 532,
+     "bytes": 2662269
+    },
+    {
+     "file": "de-alice-in-wonderland-04.mp3",
+     "seconds": 739,
+     "bytes": 3693061
+    },
+    {
+     "file": "de-alice-in-wonderland-05.mp3",
+     "seconds": 631,
+     "bytes": 3155592
+    },
+    {
+     "file": "de-alice-in-wonderland-06.mp3",
+     "seconds": 762,
+     "bytes": 3812179
+    },
+    {
+     "file": "de-alice-in-wonderland-07.mp3",
+     "seconds": 760,
+     "bytes": 3799902
+    },
+    {
+     "file": "de-alice-in-wonderland-08.mp3",
+     "seconds": 734,
+     "bytes": 3671510
+    },
+    {
+     "file": "de-alice-in-wonderland-09.mp3",
+     "seconds": 758,
+     "bytes": 3792196
+    },
+    {
+     "file": "de-alice-in-wonderland-10.mp3",
+     "seconds": 659,
+     "bytes": 3297175
+    },
+    {
+     "file": "de-alice-in-wonderland-11.mp3",
+     "seconds": 595,
+     "bytes": 2973257
+    },
+    {
+     "file": "de-alice-in-wonderland-12.mp3",
+     "seconds": 638,
+     "bytes": 3189028
+    }
+   ],
    "erste-geschichten": [
     {
      "file": "de-erste-geschichten-01.mp3",
@@ -394,8 +591,310 @@
    "martin-eden": [
     {
      "file": "de-martin-eden-01.mp3",
-     "seconds": 1348,
-     "bytes": 6742465
+     "seconds": 1376,
+     "bytes": 6878433
+    },
+    {
+     "file": "de-martin-eden-02.mp3",
+     "seconds": 1166,
+     "bytes": 5831445
+    },
+    {
+     "file": "de-martin-eden-03.mp3",
+     "seconds": 880,
+     "bytes": 4398498
+    },
+    {
+     "file": "de-martin-eden-04.mp3",
+     "seconds": 610,
+     "bytes": 3050710
+    },
+    {
+     "file": "de-martin-eden-05.mp3",
+     "seconds": 735,
+     "bytes": 3674253
+    },
+    {
+     "file": "de-martin-eden-06.mp3",
+     "seconds": 919,
+     "bytes": 4597682
+    },
+    {
+     "file": "de-martin-eden-07.mp3",
+     "seconds": 1330,
+     "bytes": 6649992
+    },
+    {
+     "file": "de-martin-eden-08.mp3",
+     "seconds": 979,
+     "bytes": 4895869
+    },
+    {
+     "file": "de-martin-eden-09.mp3",
+     "seconds": 1015,
+     "bytes": 5076767
+    },
+    {
+     "file": "de-martin-eden-10.mp3",
+     "seconds": 729,
+     "bytes": 3647216
+    },
+    {
+     "file": "de-martin-eden-11.mp3",
+     "seconds": 884,
+     "bytes": 4421486
+    },
+    {
+     "file": "de-martin-eden-12.mp3",
+     "seconds": 596,
+     "bytes": 2979004
+    },
+    {
+     "file": "de-martin-eden-13.mp3",
+     "seconds": 1241,
+     "bytes": 6206824
+    },
+    {
+     "file": "de-martin-eden-14.mp3",
+     "seconds": 1383,
+     "bytes": 6914090
+    },
+    {
+     "file": "de-martin-eden-15.mp3",
+     "seconds": 900,
+     "bytes": 4500767
+    },
+    {
+     "file": "de-martin-eden-16.mp3",
+     "seconds": 972,
+     "bytes": 4861257
+    },
+    {
+     "file": "de-martin-eden-17.mp3",
+     "seconds": 817,
+     "bytes": 4084637
+    },
+    {
+     "file": "de-martin-eden-18.mp3",
+     "seconds": 520,
+     "bytes": 2599706
+    },
+    {
+     "file": "de-martin-eden-19.mp3",
+     "seconds": 809,
+     "bytes": 4045322
+    },
+    {
+     "file": "de-martin-eden-20.mp3",
+     "seconds": 828,
+     "bytes": 4141322
+    },
+    {
+     "file": "de-martin-eden-21.mp3",
+     "seconds": 721,
+     "bytes": 3603722
+    },
+    {
+     "file": "de-martin-eden-22.mp3",
+     "seconds": 805,
+     "bytes": 4023249
+    },
+    {
+     "file": "de-martin-eden-23.mp3",
+     "seconds": 707,
+     "bytes": 3535935
+    },
+    {
+     "file": "de-martin-eden-24.mp3",
+     "seconds": 1053,
+     "bytes": 5262890
+    },
+    {
+     "file": "de-martin-eden-25.mp3",
+     "seconds": 1186,
+     "bytes": 5928490
+    },
+    {
+     "file": "de-martin-eden-26.mp3",
+     "seconds": 1303,
+     "bytes": 6515853
+    },
+    {
+     "file": "de-martin-eden-27.mp3",
+     "seconds": 1562,
+     "bytes": 7812049
+    },
+    {
+     "file": "de-martin-eden-28.mp3",
+     "seconds": 664,
+     "bytes": 3322253
+    },
+    {
+     "file": "de-martin-eden-29.mp3",
+     "seconds": 1198,
+     "bytes": 5991184
+    },
+    {
+     "file": "de-martin-eden-30.mp3",
+     "seconds": 1016,
+     "bytes": 5082122
+    },
+    {
+     "file": "de-martin-eden-31.mp3",
+     "seconds": 1070,
+     "bytes": 5351837
+    },
+    {
+     "file": "de-martin-eden-32.mp3",
+     "seconds": 639,
+     "bytes": 3196996
+    },
+    {
+     "file": "de-martin-eden-33.mp3",
+     "seconds": 738,
+     "bytes": 3692408
+    },
+    {
+     "file": "de-martin-eden-34.mp3",
+     "seconds": 741,
+     "bytes": 3703641
+    },
+    {
+     "file": "de-martin-eden-35.mp3",
+     "seconds": 563,
+     "bytes": 2815086
+    },
+    {
+     "file": "de-martin-eden-36.mp3",
+     "seconds": 922,
+     "bytes": 4609698
+    },
+    {
+     "file": "de-martin-eden-37.mp3",
+     "seconds": 1067,
+     "bytes": 5334988
+    },
+    {
+     "file": "de-martin-eden-38.mp3",
+     "seconds": 562,
+     "bytes": 2809600
+    },
+    {
+     "file": "de-martin-eden-39.mp3",
+     "seconds": 884,
+     "bytes": 4417828
+    },
+    {
+     "file": "de-martin-eden-40.mp3",
+     "seconds": 795,
+     "bytes": 3976228
+    },
+    {
+     "file": "de-martin-eden-41.mp3",
+     "seconds": 800,
+     "bytes": 4000000
+    },
+    {
+     "file": "de-martin-eden-42.mp3",
+     "seconds": 1125,
+     "bytes": 5625861
+    },
+    {
+     "file": "de-martin-eden-43.mp3",
+     "seconds": 1123,
+     "bytes": 5615543
+    },
+    {
+     "file": "de-martin-eden-44.mp3",
+     "seconds": 965,
+     "bytes": 4823641
+    },
+    {
+     "file": "de-martin-eden-45.mp3",
+     "seconds": 1722,
+     "bytes": 8611135
+    },
+    {
+     "file": "de-martin-eden-46.mp3",
+     "seconds": 1386,
+     "bytes": 6930808
+    }
+   ],
+   "othello": [
+    {
+     "file": "de-othello-01.mp3",
+     "seconds": 532,
+     "bytes": 2659657
+    },
+    {
+     "file": "de-othello-02.mp3",
+     "seconds": 317,
+     "bytes": 1585894
+    },
+    {
+     "file": "de-othello-03.mp3",
+     "seconds": 1114,
+     "bytes": 5570090
+    },
+    {
+     "file": "de-othello-04.mp3",
+     "seconds": 951,
+     "bytes": 4757028
+    },
+    {
+     "file": "de-othello-05.mp3",
+     "seconds": 39,
+     "bytes": 196179
+    },
+    {
+     "file": "de-othello-06.mp3",
+     "seconds": 1133,
+     "bytes": 5665175
+    },
+    {
+     "file": "de-othello-07.mp3",
+     "seconds": 193,
+     "bytes": 963135
+    },
+    {
+     "file": "de-othello-08.mp3",
+     "seconds": 31,
+     "bytes": 153861
+    },
+    {
+     "file": "de-othello-09.mp3",
+     "seconds": 1488,
+     "bytes": 7439020
+    },
+    {
+     "file": "de-othello-10.mp3",
+     "seconds": 666,
+     "bytes": 3330351
+    },
+    {
+     "file": "de-othello-11.mp3",
+     "seconds": 1028,
+     "bytes": 5137894
+    },
+    {
+     "file": "de-othello-12.mp3",
+     "seconds": 828,
+     "bytes": 4138057
+    },
+    {
+     "file": "de-othello-13.mp3",
+     "seconds": 350,
+     "bytes": 1751771
+    },
+    {
+     "file": "de-othello-14.mp3",
+     "seconds": 535,
+     "bytes": 2676114
+    },
+    {
+     "file": "de-othello-15.mp3",
+     "seconds": 1337,
+     "bytes": 6684996
     }
    ],
    "pu-der-baer": [
@@ -408,6 +907,79 @@
      "file": "de-pu-der-baer-02.mp3",
      "seconds": 154,
      "bytes": 772702
+    }
+   ],
+   "rikki-tikki-tavi": [
+    {
+     "file": "de-rikki-tikki-tavi-01.mp3",
+     "seconds": 1837,
+     "bytes": 9183086
+    }
+   ],
+   "the-gift-of-the-magi": [
+    {
+     "file": "de-the-gift-of-the-magi-01.mp3",
+     "seconds": 683,
+     "bytes": 3417077
+    }
+   ],
+   "the-last-leaf": [
+    {
+     "file": "de-the-last-leaf-01.mp3",
+     "seconds": 789,
+     "bytes": 3943575
+    }
+   ],
+   "winnie-the-pooh": [
+    {
+     "file": "de-winnie-the-pooh-01.mp3",
+     "seconds": 730,
+     "bytes": 3650612
+    },
+    {
+     "file": "de-winnie-the-pooh-02.mp3",
+     "seconds": 512,
+     "bytes": 2562220
+    },
+    {
+     "file": "de-winnie-the-pooh-03.mp3",
+     "seconds": 397,
+     "bytes": 1985437
+    },
+    {
+     "file": "de-winnie-the-pooh-04.mp3",
+     "seconds": 466,
+     "bytes": 2330384
+    },
+    {
+     "file": "de-winnie-the-pooh-05.mp3",
+     "seconds": 840,
+     "bytes": 4200359
+    },
+    {
+     "file": "de-winnie-the-pooh-06.mp3",
+     "seconds": 1002,
+     "bytes": 5010547
+    },
+    {
+     "file": "de-winnie-the-pooh-07.mp3",
+     "seconds": 1048,
+     "bytes": 5242122
+    },
+    {
+     "file": "de-winnie-the-pooh-08.mp3",
+     "seconds": 1078,
+     "bytes": 5389845
+    },
+    {
+     "file": "de-winnie-the-pooh-09.mp3",
+     "seconds": 814,
+     "bytes": 4070269
+    },
+    {
+     "file": "de-winnie-the-pooh-10.mp3",
+     "seconds": 651,
+     "bytes": 3256686
     }
    ]
   },
@@ -897,6 +1469,181 @@
      "file": "en-sense-and-sensibility-15.mp3",
      "seconds": 881,
      "bytes": 4407771
+    },
+    {
+     "file": "en-sense-and-sensibility-16.mp3",
+     "seconds": 725,
+     "bytes": 3625012
+    },
+    {
+     "file": "en-sense-and-sensibility-17.mp3",
+     "seconds": 606,
+     "bytes": 3030988
+    },
+    {
+     "file": "en-sense-and-sensibility-18.mp3",
+     "seconds": 547,
+     "bytes": 2737763
+    },
+    {
+     "file": "en-sense-and-sensibility-19.mp3",
+     "seconds": 1025,
+     "bytes": 5123004
+    },
+    {
+     "file": "en-sense-and-sensibility-20.mp3",
+     "seconds": 839,
+     "bytes": 4196179
+    },
+    {
+     "file": "en-sense-and-sensibility-21.mp3",
+     "seconds": 1017,
+     "bytes": 5083559
+    },
+    {
+     "file": "en-sense-and-sensibility-22.mp3",
+     "seconds": 982,
+     "bytes": 4911543
+    },
+    {
+     "file": "en-sense-and-sensibility-23.mp3",
+     "seconds": 818,
+     "bytes": 4090514
+    },
+    {
+     "file": "en-sense-and-sensibility-24.mp3",
+     "seconds": 713,
+     "bytes": 3564016
+    },
+    {
+     "file": "en-sense-and-sensibility-25.mp3",
+     "seconds": 655,
+     "bytes": 3274579
+    },
+    {
+     "file": "en-sense-and-sensibility-26.mp3",
+     "seconds": 881,
+     "bytes": 4407379
+    },
+    {
+     "file": "en-sense-and-sensibility-27.mp3",
+     "seconds": 888,
+     "bytes": 4440424
+    },
+    {
+     "file": "en-sense-and-sensibility-28.mp3",
+     "seconds": 504,
+     "bytes": 2519641
+    },
+    {
+     "file": "en-sense-and-sensibility-29.mp3",
+     "seconds": 1337,
+     "bytes": 6685518
+    },
+    {
+     "file": "en-sense-and-sensibility-30.mp3",
+     "seconds": 1046,
+     "bytes": 5229584
+    },
+    {
+     "file": "en-sense-and-sensibility-31.mp3",
+     "seconds": 1318,
+     "bytes": 6592130
+    },
+    {
+     "file": "en-sense-and-sensibility-32.mp3",
+     "seconds": 889,
+     "bytes": 4445518
+    },
+    {
+     "file": "en-sense-and-sensibility-33.mp3",
+     "seconds": 1053,
+     "bytes": 5266939
+    },
+    {
+     "file": "en-sense-and-sensibility-34.mp3",
+     "seconds": 926,
+     "bytes": 4629551
+    },
+    {
+     "file": "en-sense-and-sensibility-35.mp3",
+     "seconds": 827,
+     "bytes": 4136751
+    },
+    {
+     "file": "en-sense-and-sensibility-36.mp3",
+     "seconds": 1062,
+     "bytes": 5308996
+    },
+    {
+     "file": "en-sense-and-sensibility-37.mp3",
+     "seconds": 1550,
+     "bytes": 7748179
+    },
+    {
+     "file": "en-sense-and-sensibility-38.mp3",
+     "seconds": 1030,
+     "bytes": 5149649
+    },
+    {
+     "file": "en-sense-and-sensibility-39.mp3",
+     "seconds": 684,
+     "bytes": 3422171
+    },
+    {
+     "file": "en-sense-and-sensibility-40.mp3",
+     "seconds": 896,
+     "bytes": 4482220
+    },
+    {
+     "file": "en-sense-and-sensibility-41.mp3",
+     "seconds": 898,
+     "bytes": 4489012
+    },
+    {
+     "file": "en-sense-and-sensibility-42.mp3",
+     "seconds": 633,
+     "bytes": 3163037
+    },
+    {
+     "file": "en-sense-and-sensibility-43.mp3",
+     "seconds": 1239,
+     "bytes": 6194677
+    },
+    {
+     "file": "en-sense-and-sensibility-44.mp3",
+     "seconds": 1894,
+     "bytes": 9468735
+    },
+    {
+     "file": "en-sense-and-sensibility-45.mp3",
+     "seconds": 754,
+     "bytes": 3771428
+    },
+    {
+     "file": "en-sense-and-sensibility-46.mp3",
+     "seconds": 1023,
+     "bytes": 5114775
+    },
+    {
+     "file": "en-sense-and-sensibility-47.mp3",
+     "seconds": 837,
+     "bytes": 4183641
+    },
+    {
+     "file": "en-sense-and-sensibility-48.mp3",
+     "seconds": 464,
+     "bytes": 2320326
+    },
+    {
+     "file": "en-sense-and-sensibility-49.mp3",
+     "seconds": 1434,
+     "bytes": 7169828
+    },
+    {
+     "file": "en-sense-and-sensibility-50.mp3",
+     "seconds": 881,
+     "bytes": 4405290
     }
    ],
    "the-gift-of-the-magi": [
@@ -967,20 +1714,853 @@
    ]
   },
   "es": {
+   "alice-in-wonderland": [
+    {
+     "file": "es-alice-in-wonderland-01.mp3",
+     "seconds": 626,
+     "bytes": 3129077
+    },
+    {
+     "file": "es-alice-in-wonderland-02.mp3",
+     "seconds": 636,
+     "bytes": 3180408
+    },
+    {
+     "file": "es-alice-in-wonderland-03.mp3",
+     "seconds": 562,
+     "bytes": 2810645
+    },
+    {
+     "file": "es-alice-in-wonderland-04.mp3",
+     "seconds": 811,
+     "bytes": 4055902
+    },
+    {
+     "file": "es-alice-in-wonderland-05.mp3",
+     "seconds": 694,
+     "bytes": 3471673
+    },
+    {
+     "file": "es-alice-in-wonderland-06.mp3",
+     "seconds": 804,
+     "bytes": 4022596
+    },
+    {
+     "file": "es-alice-in-wonderland-07.mp3",
+     "seconds": 785,
+     "bytes": 3927510
+    },
+    {
+     "file": "es-alice-in-wonderland-08.mp3",
+     "seconds": 806,
+     "bytes": 4030302
+    },
+    {
+     "file": "es-alice-in-wonderland-09.mp3",
+     "seconds": 781,
+     "bytes": 3903608
+    },
+    {
+     "file": "es-alice-in-wonderland-10.mp3",
+     "seconds": 680,
+     "bytes": 3400882
+    },
+    {
+     "file": "es-alice-in-wonderland-11.mp3",
+     "seconds": 635,
+     "bytes": 3176228
+    },
+    {
+     "file": "es-alice-in-wonderland-12.mp3",
+     "seconds": 722,
+     "bytes": 3608294
+    }
+   ],
+   "first-stories": [
+    {
+     "file": "es-first-stories-01.mp3",
+     "seconds": 89,
+     "bytes": 442906
+    },
+    {
+     "file": "es-first-stories-02.mp3",
+     "seconds": 91,
+     "bytes": 453616
+    },
+    {
+     "file": "es-first-stories-03.mp3",
+     "seconds": 99,
+     "bytes": 495543
+    },
+    {
+     "file": "es-first-stories-04.mp3",
+     "seconds": 92,
+     "bytes": 459102
+    },
+    {
+     "file": "es-first-stories-05.mp3",
+     "seconds": 99,
+     "bytes": 494237
+    },
+    {
+     "file": "es-first-stories-06.mp3",
+     "seconds": 92,
+     "bytes": 461714
+    }
+   ],
    "martin-eden": [
     {
      "file": "es-martin-eden-01.mp3",
      "seconds": 1479,
      "bytes": 7393306
+    },
+    {
+     "file": "es-martin-eden-02.mp3",
+     "seconds": 1304,
+     "bytes": 6520686
+    },
+    {
+     "file": "es-martin-eden-03.mp3",
+     "seconds": 919,
+     "bytes": 4593371
+    },
+    {
+     "file": "es-martin-eden-04.mp3",
+     "seconds": 630,
+     "bytes": 3152326
+    },
+    {
+     "file": "es-martin-eden-05.mp3",
+     "seconds": 740,
+     "bytes": 3700767
+    },
+    {
+     "file": "es-martin-eden-06.mp3",
+     "seconds": 979,
+     "bytes": 4895347
+    },
+    {
+     "file": "es-martin-eden-07.mp3",
+     "seconds": 1347,
+     "bytes": 6737241
+    },
+    {
+     "file": "es-martin-eden-08.mp3",
+     "seconds": 1084,
+     "bytes": 5420539
+    },
+    {
+     "file": "es-martin-eden-09.mp3",
+     "seconds": 1102,
+     "bytes": 5512098
+    },
+    {
+     "file": "es-martin-eden-10.mp3",
+     "seconds": 775,
+     "bytes": 3875918
+    },
+    {
+     "file": "es-martin-eden-11.mp3",
+     "seconds": 926,
+     "bytes": 4629812
+    },
+    {
+     "file": "es-martin-eden-12.mp3",
+     "seconds": 623,
+     "bytes": 3116016
+    },
+    {
+     "file": "es-martin-eden-13.mp3",
+     "seconds": 1312,
+     "bytes": 6558433
+    },
+    {
+     "file": "es-martin-eden-14.mp3",
+     "seconds": 1495,
+     "bytes": 7476898
+    },
+    {
+     "file": "es-martin-eden-15.mp3",
+     "seconds": 1042,
+     "bytes": 5212473
+    },
+    {
+     "file": "es-martin-eden-16.mp3",
+     "seconds": 1034,
+     "bytes": 5170155
+    },
+    {
+     "file": "es-martin-eden-17.mp3",
+     "seconds": 890,
+     "bytes": 4450482
+    },
+    {
+     "file": "es-martin-eden-18.mp3",
+     "seconds": 543,
+     "bytes": 2713992
+    },
+    {
+     "file": "es-martin-eden-19.mp3",
+     "seconds": 844,
+     "bytes": 4218253
+    },
+    {
+     "file": "es-martin-eden-20.mp3",
+     "seconds": 874,
+     "bytes": 4370286
+    },
+    {
+     "file": "es-martin-eden-21.mp3",
+     "seconds": 781,
+     "bytes": 3905045
+    },
+    {
+     "file": "es-martin-eden-22.mp3",
+     "seconds": 832,
+     "bytes": 4158694
+    },
+    {
+     "file": "es-martin-eden-23.mp3",
+     "seconds": 807,
+     "bytes": 4034090
+    },
+    {
+     "file": "es-martin-eden-24.mp3",
+     "seconds": 1126,
+     "bytes": 5629779
+    },
+    {
+     "file": "es-martin-eden-25.mp3",
+     "seconds": 1221,
+     "bytes": 6104816
+    },
+    {
+     "file": "es-martin-eden-26.mp3",
+     "seconds": 1356,
+     "bytes": 6780604
+    },
+    {
+     "file": "es-martin-eden-27.mp3",
+     "seconds": 1732,
+     "bytes": 8661159
+    },
+    {
+     "file": "es-martin-eden-28.mp3",
+     "seconds": 783,
+     "bytes": 3917453
+    },
+    {
+     "file": "es-martin-eden-29.mp3",
+     "seconds": 1378,
+     "bytes": 6889796
+    },
+    {
+     "file": "es-martin-eden-30.mp3",
+     "seconds": 1048,
+     "bytes": 5240555
+    },
+    {
+     "file": "es-martin-eden-31.mp3",
+     "seconds": 1135,
+     "bytes": 5673012
+    },
+    {
+     "file": "es-martin-eden-32.mp3",
+     "seconds": 690,
+     "bytes": 3449992
+    },
+    {
+     "file": "es-martin-eden-33.mp3",
+     "seconds": 799,
+     "bytes": 3995690
+    },
+    {
+     "file": "es-martin-eden-34.mp3",
+     "seconds": 780,
+     "bytes": 3898384
+    },
+    {
+     "file": "es-martin-eden-35.mp3",
+     "seconds": 604,
+     "bytes": 3020408
+    },
+    {
+     "file": "es-martin-eden-36.mp3",
+     "seconds": 954,
+     "bytes": 4771918
+    },
+    {
+     "file": "es-martin-eden-37.mp3",
+     "seconds": 1135,
+     "bytes": 5673535
+    },
+    {
+     "file": "es-martin-eden-38.mp3",
+     "seconds": 580,
+     "bytes": 2901682
+    },
+    {
+     "file": "es-martin-eden-39.mp3",
+     "seconds": 915,
+     "bytes": 4573518
+    },
+    {
+     "file": "es-martin-eden-40.mp3",
+     "seconds": 831,
+     "bytes": 4152947
+    },
+    {
+     "file": "es-martin-eden-41.mp3",
+     "seconds": 826,
+     "bytes": 4131526
+    },
+    {
+     "file": "es-martin-eden-42.mp3",
+     "seconds": 1169,
+     "bytes": 5844767
+    },
+    {
+     "file": "es-martin-eden-43.mp3",
+     "seconds": 1198,
+     "bytes": 5990008
+    },
+    {
+     "file": "es-martin-eden-44.mp3",
+     "seconds": 1005,
+     "bytes": 5024261
+    },
+    {
+     "file": "es-martin-eden-45.mp3",
+     "seconds": 1756,
+     "bytes": 8781714
+    },
+    {
+     "file": "es-martin-eden-46.mp3",
+     "seconds": 1469,
+     "bytes": 7347069
+    }
+   ],
+   "othello": [
+    {
+     "file": "es-othello-01.mp3",
+     "seconds": 502,
+     "bytes": 2509845
+    },
+    {
+     "file": "es-othello-02.mp3",
+     "seconds": 317,
+     "bytes": 1584065
+    },
+    {
+     "file": "es-othello-03.mp3",
+     "seconds": 1023,
+     "bytes": 5116343
+    },
+    {
+     "file": "es-othello-04.mp3",
+     "seconds": 917,
+     "bytes": 4587363
+    },
+    {
+     "file": "es-othello-05.mp3",
+     "seconds": 36,
+     "bytes": 181159
+    },
+    {
+     "file": "es-othello-06.mp3",
+     "seconds": 1089,
+     "bytes": 5444702
+    },
+    {
+     "file": "es-othello-07.mp3",
+     "seconds": 164,
+     "bytes": 821159
+    },
+    {
+     "file": "es-othello-08.mp3",
+     "seconds": 29,
+     "bytes": 144718
+    },
+    {
+     "file": "es-othello-09.mp3",
+     "seconds": 1466,
+     "bytes": 7331004
+    },
+    {
+     "file": "es-othello-10.mp3",
+     "seconds": 654,
+     "bytes": 3268310
+    },
+    {
+     "file": "es-othello-11.mp3",
+     "seconds": 991,
+     "bytes": 4955037
+    },
+    {
+     "file": "es-othello-12.mp3",
+     "seconds": 803,
+     "bytes": 4014628
+    },
+    {
+     "file": "es-othello-13.mp3",
+     "seconds": 336,
+     "bytes": 1680718
+    },
+    {
+     "file": "es-othello-14.mp3",
+     "seconds": 539,
+     "bytes": 2695314
+    },
+    {
+     "file": "es-othello-15.mp3",
+     "seconds": 1338,
+     "bytes": 6689959
+    }
+   ],
+   "rikki-tikki-tavi": [
+    {
+     "file": "es-rikki-tikki-tavi-01.mp3",
+     "seconds": 1976,
+     "bytes": 9880555
+    }
+   ],
+   "the-gift-of-the-magi": [
+    {
+     "file": "es-the-gift-of-the-magi-01.mp3",
+     "seconds": 711,
+     "bytes": 3553828
+    }
+   ],
+   "the-last-leaf": [
+    {
+     "file": "es-the-last-leaf-01.mp3",
+     "seconds": 810,
+     "bytes": 4050547
+    }
+   ],
+   "winnie-the-pooh": [
+    {
+     "file": "es-winnie-the-pooh-01.mp3",
+     "seconds": 736,
+     "bytes": 3681959
+    },
+    {
+     "file": "es-winnie-the-pooh-02.mp3",
+     "seconds": 528,
+     "bytes": 2640065
+    },
+    {
+     "file": "es-winnie-the-pooh-03.mp3",
+     "seconds": 410,
+     "bytes": 2049306
+    },
+    {
+     "file": "es-winnie-the-pooh-04.mp3",
+     "seconds": 501,
+     "bytes": 2504620
+    },
+    {
+     "file": "es-winnie-the-pooh-05.mp3",
+     "seconds": 866,
+     "bytes": 4328490
+    },
+    {
+     "file": "es-winnie-the-pooh-06.mp3",
+     "seconds": 978,
+     "bytes": 4890514
+    },
+    {
+     "file": "es-winnie-the-pooh-07.mp3",
+     "seconds": 1068,
+     "bytes": 5339951
+    },
+    {
+     "file": "es-winnie-the-pooh-08.mp3",
+     "seconds": 1101,
+     "bytes": 5507657
+    },
+    {
+     "file": "es-winnie-the-pooh-09.mp3",
+     "seconds": 876,
+     "bytes": 4379298
+    },
+    {
+     "file": "es-winnie-the-pooh-10.mp3",
+     "seconds": 703,
+     "bytes": 3514906
     }
    ]
   },
   "fr": {
+   "alice-in-wonderland": [
+    {
+     "file": "fr-alice-in-wonderland-01.mp3",
+     "seconds": 629,
+     "bytes": 3147624
+    },
+    {
+     "file": "fr-alice-in-wonderland-02.mp3",
+     "seconds": 625,
+     "bytes": 3125159
+    },
+    {
+     "file": "fr-alice-in-wonderland-03.mp3",
+     "seconds": 555,
+     "bytes": 2774857
+    },
+    {
+     "file": "fr-alice-in-wonderland-04.mp3",
+     "seconds": 833,
+     "bytes": 4164963
+    },
+    {
+     "file": "fr-alice-in-wonderland-05.mp3",
+     "seconds": 674,
+     "bytes": 3372016
+    },
+    {
+     "file": "fr-alice-in-wonderland-06.mp3",
+     "seconds": 827,
+     "bytes": 4134008
+    },
+    {
+     "file": "fr-alice-in-wonderland-07.mp3",
+     "seconds": 813,
+     "bytes": 4064784
+    },
+    {
+     "file": "fr-alice-in-wonderland-08.mp3",
+     "seconds": 820,
+     "bytes": 4098220
+    },
+    {
+     "file": "fr-alice-in-wonderland-09.mp3",
+     "seconds": 790,
+     "bytes": 3951673
+    },
+    {
+     "file": "fr-alice-in-wonderland-10.mp3",
+     "seconds": 641,
+     "bytes": 3204310
+    },
+    {
+     "file": "fr-alice-in-wonderland-11.mp3",
+     "seconds": 641,
+     "bytes": 3205224
+    },
+    {
+     "file": "fr-alice-in-wonderland-12.mp3",
+     "seconds": 703,
+     "bytes": 3515820
+    }
+   ],
    "martin-eden": [
     {
      "file": "fr-martin-eden-01.mp3",
      "seconds": 1445,
      "bytes": 7224947
+    },
+    {
+     "file": "fr-martin-eden-02.mp3",
+     "seconds": 1266,
+     "bytes": 6329339
+    },
+    {
+     "file": "fr-martin-eden-03.mp3",
+     "seconds": 923,
+     "bytes": 4615575
+    },
+    {
+     "file": "fr-martin-eden-04.mp3",
+     "seconds": 612,
+     "bytes": 3059069
+    },
+    {
+     "file": "fr-martin-eden-05.mp3",
+     "seconds": 752,
+     "bytes": 3762416
+    },
+    {
+     "file": "fr-martin-eden-06.mp3",
+     "seconds": 968,
+     "bytes": 4839314
+    },
+    {
+     "file": "fr-martin-eden-07.mp3",
+     "seconds": 1371,
+     "bytes": 6853355
+    },
+    {
+     "file": "fr-martin-eden-08.mp3",
+     "seconds": 1052,
+     "bytes": 5262759
+    },
+    {
+     "file": "fr-martin-eden-09.mp3",
+     "seconds": 1092,
+     "bytes": 5462073
+    },
+    {
+     "file": "fr-martin-eden-10.mp3",
+     "seconds": 773,
+     "bytes": 3864816
+    },
+    {
+     "file": "fr-martin-eden-11.mp3",
+     "seconds": 910,
+     "bytes": 4549486
+    },
+    {
+     "file": "fr-martin-eden-12.mp3",
+     "seconds": 605,
+     "bytes": 3027200
+    },
+    {
+     "file": "fr-martin-eden-13.mp3",
+     "seconds": 1300,
+     "bytes": 6498220
+    },
+    {
+     "file": "fr-martin-eden-14.mp3",
+     "seconds": 1489,
+     "bytes": 7443200
+    },
+    {
+     "file": "fr-martin-eden-15.mp3",
+     "seconds": 1045,
+     "bytes": 5224359
+    },
+    {
+     "file": "fr-martin-eden-16.mp3",
+     "seconds": 1024,
+     "bytes": 5120653
+    },
+    {
+     "file": "fr-martin-eden-17.mp3",
+     "seconds": 874,
+     "bytes": 4368849
+    },
+    {
+     "file": "fr-martin-eden-18.mp3",
+     "seconds": 552,
+     "bytes": 2759706
+    },
+    {
+     "file": "fr-martin-eden-19.mp3",
+     "seconds": 858,
+     "bytes": 4289175
+    },
+    {
+     "file": "fr-martin-eden-20.mp3",
+     "seconds": 859,
+     "bytes": 4296228
+    },
+    {
+     "file": "fr-martin-eden-21.mp3",
+     "seconds": 764,
+     "bytes": 3822628
+    },
+    {
+     "file": "fr-martin-eden-22.mp3",
+     "seconds": 868,
+     "bytes": 4341159
+    },
+    {
+     "file": "fr-martin-eden-23.mp3",
+     "seconds": 769,
+     "bytes": 3843135
+    },
+    {
+     "file": "fr-martin-eden-24.mp3",
+     "seconds": 1100,
+     "bytes": 5502563
+    },
+    {
+     "file": "fr-martin-eden-25.mp3",
+     "seconds": 1199,
+     "bytes": 5995755
+    },
+    {
+     "file": "fr-martin-eden-26.mp3",
+     "seconds": 1358,
+     "bytes": 6792751
+    },
+    {
+     "file": "fr-martin-eden-27.mp3",
+     "seconds": 1657,
+     "bytes": 8285779
+    },
+    {
+     "file": "fr-martin-eden-28.mp3",
+     "seconds": 742,
+     "bytes": 3709910
+    },
+    {
+     "file": "fr-martin-eden-29.mp3",
+     "seconds": 1344,
+     "bytes": 6720784
+    },
+    {
+     "file": "fr-martin-eden-30.mp3",
+     "seconds": 1058,
+     "bytes": 5292669
+    },
+    {
+     "file": "fr-martin-eden-31.mp3",
+     "seconds": 1111,
+     "bytes": 5557682
+    },
+    {
+     "file": "fr-martin-eden-32.mp3",
+     "seconds": 687,
+     "bytes": 3436016
+    },
+    {
+     "file": "fr-martin-eden-33.mp3",
+     "seconds": 807,
+     "bytes": 4035526
+    },
+    {
+     "file": "fr-martin-eden-34.mp3",
+     "seconds": 773,
+     "bytes": 3865339
+    },
+    {
+     "file": "fr-martin-eden-35.mp3",
+     "seconds": 587,
+     "bytes": 2934465
+    },
+    {
+     "file": "fr-martin-eden-36.mp3",
+     "seconds": 947,
+     "bytes": 4737045
+    },
+    {
+     "file": "fr-martin-eden-37.mp3",
+     "seconds": 1105,
+     "bytes": 5523461
+    },
+    {
+     "file": "fr-martin-eden-38.mp3",
+     "seconds": 576,
+     "bytes": 2882351
+    },
+    {
+     "file": "fr-martin-eden-39.mp3",
+     "seconds": 910,
+     "bytes": 4549224
+    },
+    {
+     "file": "fr-martin-eden-40.mp3",
+     "seconds": 824,
+     "bytes": 4119641
+    },
+    {
+     "file": "fr-martin-eden-41.mp3",
+     "seconds": 803,
+     "bytes": 4016196
+    },
+    {
+     "file": "fr-martin-eden-42.mp3",
+     "seconds": 1151,
+     "bytes": 5754253
+    },
+    {
+     "file": "fr-martin-eden-43.mp3",
+     "seconds": 1154,
+     "bytes": 5771102
+    },
+    {
+     "file": "fr-martin-eden-44.mp3",
+     "seconds": 989,
+     "bytes": 4946677
+    },
+    {
+     "file": "fr-martin-eden-45.mp3",
+     "seconds": 1755,
+     "bytes": 8777665
+    },
+    {
+     "file": "fr-martin-eden-46.mp3",
+     "seconds": 1449,
+     "bytes": 7243363
+    }
+   ],
+   "othello": [
+    {
+     "file": "fr-othello-01.mp3",
+     "seconds": 625,
+     "bytes": 3124245
+    },
+    {
+     "file": "fr-othello-02.mp3",
+     "seconds": 361,
+     "bytes": 1806890
+    },
+    {
+     "file": "fr-othello-03.mp3",
+     "seconds": 1289,
+     "bytes": 6442841
+    },
+    {
+     "file": "fr-othello-04.mp3",
+     "seconds": 1070,
+     "bytes": 5351445
+    },
+    {
+     "file": "fr-othello-05.mp3",
+     "seconds": 47,
+     "bytes": 233665
+    },
+    {
+     "file": "fr-othello-06.mp3",
+     "seconds": 1284,
+     "bytes": 6418677
+    },
+    {
+     "file": "fr-othello-07.mp3",
+     "seconds": 211,
+     "bytes": 1053257
+    },
+    {
+     "file": "fr-othello-08.mp3",
+     "seconds": 33,
+     "bytes": 164049
+    },
+    {
+     "file": "fr-othello-09.mp3",
+     "seconds": 1735,
+     "bytes": 8673045
+    },
+    {
+     "file": "fr-othello-10.mp3",
+     "seconds": 749,
+     "bytes": 3747526
+    },
+    {
+     "file": "fr-othello-11.mp3",
+     "seconds": 1148,
+     "bytes": 5739755
+    },
+    {
+     "file": "fr-othello-12.mp3",
+     "seconds": 919,
+     "bytes": 4592979
+    },
+    {
+     "file": "fr-othello-13.mp3",
+     "seconds": 400,
+     "bytes": 2002286
+    },
+    {
+     "file": "fr-othello-14.mp3",
+     "seconds": 616,
+     "bytes": 3079053
+    },
+    {
+     "file": "fr-othello-15.mp3",
+     "seconds": 1500,
+     "bytes": 7501975
     }
    ],
    "premieres-histoires": [
@@ -1015,6 +2595,27 @@
      "bytes": 489143
     }
    ],
+   "rikki-tikki-tavi": [
+    {
+     "file": "fr-rikki-tikki-tavi-01.mp3",
+     "seconds": 2022,
+     "bytes": 10111086
+    }
+   ],
+   "the-gift-of-the-magi": [
+    {
+     "file": "fr-the-gift-of-the-magi-01.mp3",
+     "seconds": 712,
+     "bytes": 3562449
+    }
+   ],
+   "the-last-leaf": [
+    {
+     "file": "fr-the-last-leaf-01.mp3",
+     "seconds": 811,
+     "bytes": 4057077
+    }
+   ],
    "winnie-l-ourson": [
     {
      "file": "fr-winnie-l-ourson-01.mp3",
@@ -1026,34 +2627,500 @@
      "seconds": 168,
      "bytes": 840228
     }
+   ],
+   "winnie-the-pooh": [
+    {
+     "file": "fr-winnie-the-pooh-01.mp3",
+     "seconds": 787,
+     "bytes": 3936784
+    },
+    {
+     "file": "fr-winnie-the-pooh-02.mp3",
+     "seconds": 550,
+     "bytes": 2747820
+    },
+    {
+     "file": "fr-winnie-the-pooh-03.mp3",
+     "seconds": 428,
+     "bytes": 2141518
+    },
+    {
+     "file": "fr-winnie-the-pooh-04.mp3",
+     "seconds": 516,
+     "bytes": 2581028
+    },
+    {
+     "file": "fr-winnie-the-pooh-05.mp3",
+     "seconds": 893,
+     "bytes": 4464849
+    },
+    {
+     "file": "fr-winnie-the-pooh-06.mp3",
+     "seconds": 1022,
+     "bytes": 5110857
+    },
+    {
+     "file": "fr-winnie-the-pooh-07.mp3",
+     "seconds": 1080,
+     "bytes": 5400947
+    },
+    {
+     "file": "fr-winnie-the-pooh-08.mp3",
+     "seconds": 1131,
+     "bytes": 5655118
+    },
+    {
+     "file": "fr-winnie-the-pooh-09.mp3",
+     "seconds": 888,
+     "bytes": 4438335
+    },
+    {
+     "file": "fr-winnie-the-pooh-10.mp3",
+     "seconds": 695,
+     "bytes": 3477682
+    }
    ]
   },
   "uk": {
+   "alice-in-wonderland": [
+    {
+     "file": "uk-alice-in-wonderland-01.mp3",
+     "seconds": 754,
+     "bytes": 3772473
+    },
+    {
+     "file": "uk-alice-in-wonderland-02.mp3",
+     "seconds": 764,
+     "bytes": 3821714
+    },
+    {
+     "file": "uk-alice-in-wonderland-03.mp3",
+     "seconds": 649,
+     "bytes": 3247412
+    },
+    {
+     "file": "uk-alice-in-wonderland-04.mp3",
+     "seconds": 939,
+     "bytes": 4695510
+    },
+    {
+     "file": "uk-alice-in-wonderland-05.mp3",
+     "seconds": 804,
+     "bytes": 4022596
+    },
+    {
+     "file": "uk-alice-in-wonderland-06.mp3",
+     "seconds": 950,
+     "bytes": 4751282
+    },
+    {
+     "file": "uk-alice-in-wonderland-07.mp3",
+     "seconds": 927,
+     "bytes": 4633339
+    },
+    {
+     "file": "uk-alice-in-wonderland-08.mp3",
+     "seconds": 920,
+     "bytes": 4600947
+    },
+    {
+     "file": "uk-alice-in-wonderland-09.mp3",
+     "seconds": 917,
+     "bytes": 4585796
+    },
+    {
+     "file": "uk-alice-in-wonderland-10.mp3",
+     "seconds": 796,
+     "bytes": 3982759
+    },
+    {
+     "file": "uk-alice-in-wonderland-11.mp3",
+     "seconds": 714,
+     "bytes": 3570024
+    },
+    {
+     "file": "uk-alice-in-wonderland-12.mp3",
+     "seconds": 790,
+     "bytes": 3949845
+    }
+   ],
+   "first-stories": [
+    {
+     "file": "uk-first-stories-01.mp3",
+     "seconds": 99,
+     "bytes": 496588
+    },
+    {
+     "file": "uk-first-stories-02.mp3",
+     "seconds": 101,
+     "bytes": 507559
+    },
+    {
+     "file": "uk-first-stories-03.mp3",
+     "seconds": 108,
+     "bytes": 538775
+    },
+    {
+     "file": "uk-first-stories-04.mp3",
+     "seconds": 107,
+     "bytes": 537208
+    },
+    {
+     "file": "uk-first-stories-05.mp3",
+     "seconds": 110,
+     "bytes": 550661
+    },
+    {
+     "file": "uk-first-stories-06.mp3",
+     "seconds": 107,
+     "bytes": 534204
+    }
+   ],
    "martin-eden": [
     {
      "file": "uk-martin-eden-01.mp3",
-     "seconds": 1648,
-     "bytes": 8239282
+     "seconds": 1646,
+     "bytes": 8228179
     },
     {
      "file": "uk-martin-eden-02.mp3",
-     "seconds": 1445,
-     "bytes": 7227298
+     "seconds": 1443,
+     "bytes": 7213714
     },
     {
      "file": "uk-martin-eden-03.mp3",
-     "seconds": 1044,
-     "bytes": 5220179
+     "seconds": 1039,
+     "bytes": 5194841
     },
     {
      "file": "uk-martin-eden-04.mp3",
-     "seconds": 722,
-     "bytes": 3608424
+     "seconds": 721,
+     "bytes": 3603984
     },
     {
      "file": "uk-martin-eden-05.mp3",
      "seconds": 854,
      "bytes": 4270106
+    },
+    {
+     "file": "uk-martin-eden-06.mp3",
+     "seconds": 1100,
+     "bytes": 5502171
+    },
+    {
+     "file": "uk-martin-eden-07.mp3",
+     "seconds": 1537,
+     "bytes": 7683918
+    },
+    {
+     "file": "uk-martin-eden-08.mp3",
+     "seconds": 1186,
+     "bytes": 5928751
+    },
+    {
+     "file": "uk-martin-eden-09.mp3",
+     "seconds": 1228,
+     "bytes": 6140343
+    },
+    {
+     "file": "uk-martin-eden-10.mp3",
+     "seconds": 884,
+     "bytes": 4421355
+    },
+    {
+     "file": "uk-martin-eden-11.mp3",
+     "seconds": 1021,
+     "bytes": 5105894
+    },
+    {
+     "file": "uk-martin-eden-12.mp3",
+     "seconds": 682,
+     "bytes": 3410155
+    },
+    {
+     "file": "uk-martin-eden-13.mp3",
+     "seconds": 1430,
+     "bytes": 7151673
+    },
+    {
+     "file": "uk-martin-eden-14.mp3",
+     "seconds": 1657,
+     "bytes": 8286955
+    },
+    {
+     "file": "uk-martin-eden-15.mp3",
+     "seconds": 1120,
+     "bytes": 5602612
+    },
+    {
+     "file": "uk-martin-eden-16.mp3",
+     "seconds": 1112,
+     "bytes": 5560816
+    },
+    {
+     "file": "uk-martin-eden-17.mp3",
+     "seconds": 939,
+     "bytes": 4694465
+    },
+    {
+     "file": "uk-martin-eden-18.mp3",
+     "seconds": 602,
+     "bytes": 3010743
+    },
+    {
+     "file": "uk-martin-eden-19.mp3",
+     "seconds": 976,
+     "bytes": 4881502
+    },
+    {
+     "file": "uk-martin-eden-20.mp3",
+     "seconds": 976,
+     "bytes": 4879282
+    },
+    {
+     "file": "uk-martin-eden-21.mp3",
+     "seconds": 871,
+     "bytes": 4357094
+    },
+    {
+     "file": "uk-martin-eden-22.mp3",
+     "seconds": 957,
+     "bytes": 4784196
+    },
+    {
+     "file": "uk-martin-eden-23.mp3",
+     "seconds": 852,
+     "bytes": 4261094
+    },
+    {
+     "file": "uk-martin-eden-24.mp3",
+     "seconds": 1257,
+     "bytes": 6287673
+    },
+    {
+     "file": "uk-martin-eden-25.mp3",
+     "seconds": 1339,
+     "bytes": 6692963
+    },
+    {
+     "file": "uk-martin-eden-26.mp3",
+     "seconds": 1532,
+     "bytes": 7662106
+    },
+    {
+     "file": "uk-martin-eden-27.mp3",
+     "seconds": 1850,
+     "bytes": 9249306
+    },
+    {
+     "file": "uk-martin-eden-28.mp3",
+     "seconds": 813,
+     "bytes": 4063216
+    },
+    {
+     "file": "uk-martin-eden-29.mp3",
+     "seconds": 1481,
+     "bytes": 7405845
+    },
+    {
+     "file": "uk-martin-eden-30.mp3",
+     "seconds": 1185,
+     "bytes": 5927445
+    },
+    {
+     "file": "uk-martin-eden-31.mp3",
+     "seconds": 1214,
+     "bytes": 6071510
+    },
+    {
+     "file": "uk-martin-eden-32.mp3",
+     "seconds": 773,
+     "bytes": 3865861
+    },
+    {
+     "file": "uk-martin-eden-33.mp3",
+     "seconds": 873,
+     "bytes": 4363363
+    },
+    {
+     "file": "uk-martin-eden-34.mp3",
+     "seconds": 847,
+     "bytes": 4235102
+    },
+    {
+     "file": "uk-martin-eden-35.mp3",
+     "seconds": 650,
+     "bytes": 3249894
+    },
+    {
+     "file": "uk-martin-eden-36.mp3",
+     "seconds": 1066,
+     "bytes": 5330155
+    },
+    {
+     "file": "uk-martin-eden-37.mp3",
+     "seconds": 1206,
+     "bytes": 6032718
+    },
+    {
+     "file": "uk-martin-eden-38.mp3",
+     "seconds": 617,
+     "bytes": 3086890
+    },
+    {
+     "file": "uk-martin-eden-39.mp3",
+     "seconds": 995,
+     "bytes": 4973453
+    }
+   ],
+   "othello": [
+    {
+     "file": "uk-othello-01.mp3",
+     "seconds": 656,
+     "bytes": 3279282
+    },
+    {
+     "file": "uk-othello-02.mp3",
+     "seconds": 377,
+     "bytes": 1884343
+    },
+    {
+     "file": "uk-othello-03.mp3",
+     "seconds": 1348,
+     "bytes": 6737894
+    },
+    {
+     "file": "uk-othello-04.mp3",
+     "seconds": 1131,
+     "bytes": 5656686
+    },
+    {
+     "file": "uk-othello-05.mp3",
+     "seconds": 46,
+     "bytes": 230269
+    },
+    {
+     "file": "uk-othello-06.mp3",
+     "seconds": 1354,
+     "bytes": 6768849
+    },
+    {
+     "file": "uk-othello-07.mp3",
+     "seconds": 237,
+     "bytes": 1185175
+    },
+    {
+     "file": "uk-othello-08.mp3",
+     "seconds": 37,
+     "bytes": 184686
+    },
+    {
+     "file": "uk-othello-09.mp3",
+     "seconds": 1783,
+     "bytes": 8917159
+    },
+    {
+     "file": "uk-othello-10.mp3",
+     "seconds": 787,
+     "bytes": 3933910
+    },
+    {
+     "file": "uk-othello-11.mp3",
+     "seconds": 1164,
+     "bytes": 5818122
+    },
+    {
+     "file": "uk-othello-12.mp3",
+     "seconds": 970,
+     "bytes": 4852375
+    },
+    {
+     "file": "uk-othello-13.mp3",
+     "seconds": 415,
+     "bytes": 2076735
+    },
+    {
+     "file": "uk-othello-14.mp3",
+     "seconds": 610,
+     "bytes": 3049535
+    },
+    {
+     "file": "uk-othello-15.mp3",
+     "seconds": 1605,
+     "bytes": 8027037
+    }
+   ],
+   "rikki-tikki-tavi": [
+    {
+     "file": "uk-rikki-tikki-tavi-01.mp3",
+     "seconds": 2236,
+     "bytes": 11180539
+    }
+   ],
+   "the-gift-of-the-magi": [
+    {
+     "file": "uk-the-gift-of-the-magi-01.mp3",
+     "seconds": 814,
+     "bytes": 4070661
+    }
+   ],
+   "the-last-leaf": [
+    {
+     "file": "uk-the-last-leaf-01.mp3",
+     "seconds": 951,
+     "bytes": 4753633
+    }
+   ],
+   "winnie-the-pooh": [
+    {
+     "file": "uk-winnie-the-pooh-01.mp3",
+     "seconds": 873,
+     "bytes": 4365714
+    },
+    {
+     "file": "uk-winnie-the-pooh-02.mp3",
+     "seconds": 614,
+     "bytes": 3069257
+    },
+    {
+     "file": "uk-winnie-the-pooh-03.mp3",
+     "seconds": 493,
+     "bytes": 2465698
+    },
+    {
+     "file": "uk-winnie-the-pooh-04.mp3",
+     "seconds": 579,
+     "bytes": 2895935
+    },
+    {
+     "file": "uk-winnie-the-pooh-05.mp3",
+     "seconds": 1038,
+     "bytes": 5188179
+    },
+    {
+     "file": "uk-winnie-the-pooh-06.mp3",
+     "seconds": 1189,
+     "bytes": 5945730
+    },
+    {
+     "file": "uk-winnie-the-pooh-07.mp3",
+     "seconds": 1262,
+     "bytes": 6310400
+    },
+    {
+     "file": "uk-winnie-the-pooh-08.mp3",
+     "seconds": 1286,
+     "bytes": 6429126
+    },
+    {
+     "file": "uk-winnie-the-pooh-09.mp3",
+     "seconds": 1022,
+     "bytes": 5112555
+    },
+    {
+     "file": "uk-winnie-the-pooh-10.mp3",
+     "seconds": 820,
+     "bytes": 4102400
     }
    ]
   }
