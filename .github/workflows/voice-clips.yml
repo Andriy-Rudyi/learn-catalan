@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Clips already made, and the dictionary
@@ -82,7 +82,7 @@ jobs:
         lang: [ca, ca2, en, es, fr, de, uk]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Copy the new clips to R2
