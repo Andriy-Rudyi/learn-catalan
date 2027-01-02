@@ -234,6 +234,24 @@ jobs:
           done
           echo "Quota or budget reached; the next monthly run goes on."
 
+  # Whether the bucket answers and how full it is, told at the start: the
+  # copy itself comes hours later. Nothing is copied here.
+  r2-room:
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          if [ -z "$R2_BUCKET" ]; then echo "R2 is not set up."; exit 0; fi
+          pip install -q boto3
+          mkdir none
+          python scripts/audiobook_r2.py --audio none --list there.txt --limit 9800
+          wc -l there.txt
+
   # The MP3s in Cloudflare R2 (10 GB free, downloads not charged),
   # once its secrets are set: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID,
   # R2_SECRET_ACCESS_KEY, R2_BUCKET and R2_PUBLIC_URL (the bucket's public
